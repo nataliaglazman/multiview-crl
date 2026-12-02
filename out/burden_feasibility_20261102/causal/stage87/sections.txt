@@ -1,0 +1,18 @@
+== The lesion's section read from each code (test subjects, 5-fold logistic regression; chance .25)
+  c10_scb_s56    holds  section accuracy T1 0.79 / FLAIR 0.81
+  c10_scb_s57    fails  section accuracy T1 0.89 / FLAIR 0.90
+  c10_scb_s58    fails  section accuracy T1 0.86 / FLAIR 0.83
+  c10_scb_s59    fails  section accuracy T1 0.89 / FLAIR 0.89
+  c10_scb_s60    holds  section accuracy T1 0.83 / FLAIR 0.83
+  c10_scb_s61    holds  section accuracy T1 0.86 / FLAIR 0.87
+  c10_scb_s62    fails  section accuracy T1 0.86 / FLAIR 0.89
+  c10_scb_s63    holds  section accuracy T1 0.84 / FLAIR 0.85
+  c10_scb_s64    fails  section accuracy T1 0.89 / FLAIR 0.89
+  c10_scb_s65    fails  section accuracy T1 0.92 / FLAIR 0.92
+  c8_scb_s56     fails  section accuracy T1 0.64 / FLAIR 0.65
+  c8_scb_s57     fails  section accuracy T1 0.81 / FLAIR 0.81
+  c8_scb_s58     fails  section accuracy T1 0.86 / FLAIR 0.89
+  c8_scb_s59     fails  section accuracy T1 0.83 / FLAIR 0.83
+  c8_scb_s60     fails  section accuracy T1 0.80 / FLAIR 0.80
+  c10_scb: mean 0.86 / 0.87 over 10 codes
+  c8_scb: mean 0.79 / 0.79 over 5 codes

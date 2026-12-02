@@ -1,0 +1,21 @@
+seed 4: step, holds, last T1/FLAIR, ventricle-burden worst T1/FLAIR, rho1 | T1 own parts | the lost direction's main weights (T1)
+   60000  fails  last +0.01/+0.01  worst +0.35/+0.34  rho1 0.58 | brai 0.94 vent 0.60 burd 0.50 thic 0.75 temp 0.80 lr 0.47 sulc 0.67 | lr +0.61 vent +0.55 burd -0.45  curves [2, 2]
+   70000  fails  last +0.02/+0.02  worst +0.35/+0.35  rho1 0.56 | brai 0.93 vent 0.60 burd 0.49 thic 0.75 temp 0.81 lr 0.48 sulc 0.68 | lr +0.61 vent +0.56 burd -0.45
+   80000  fails  last +0.03/+0.03  worst +0.35/+0.35  rho1 0.48 | brai 0.94 vent 0.57 burd 0.50 thic 0.75 temp 0.78 lr 0.50 sulc 0.68 | lr +0.60 vent +0.58 burd -0.45
+   90000  fails  last +0.03/+0.03  worst +0.38/+0.41  rho1 0.53 | brai 0.94 vent 0.59 burd 0.52 thic 0.75 temp 0.81 lr 0.49 sulc 0.66 | lr +0.62 vent +0.57 burd -0.41  curves [2, 2]
+  100000  fails  last +0.07/+0.07  worst +0.42/+0.44  rho1 0.48 | brai 0.94 vent 0.66 burd 0.52 thic 0.76 temp 0.79 lr 0.44 sulc 0.68 | lr +0.67 vent +0.51 burd -0.43
+  110000  fails  last +0.10/+0.06  worst +0.46/+0.46  rho1 0.40 | brai 0.94 vent 0.67 burd 0.53 thic 0.76 temp 0.81 lr 0.44 sulc 0.68 | lr +0.70 vent +0.50 burd -0.40
+  120000  fails  last +0.09/+0.10  worst +0.47/+0.47  rho1 0.47 | brai 0.94 vent 0.67 burd 0.56 thic 0.76 temp 0.79 lr 0.42 sulc 0.71 | lr +0.72 vent +0.50 burd -0.39  curves [2, 2]
+
+seed 42: step, holds, last T1/FLAIR, ventricle-burden worst T1/FLAIR, rho1 | T1 own parts | the lost direction's main weights (T1)
+   60000  holds  last +0.44/+0.43  worst +0.46/+0.45  rho1 0.32 | brai 0.94 vent 0.59 burd 0.55 thic 0.70 temp 0.85 lr 0.85 sulc 0.75 | burd +0.70 vent -0.67 sulc -0.14  curves [2, 2]
+   70000  holds  last +0.49/+0.45  worst +0.50/+0.46  rho1 0.38 | brai 0.94 vent 0.62 burd 0.57 thic 0.72 temp 0.86 lr 0.82 sulc 0.76 | burd +0.71 vent -0.67 lr -0.17
+   80000  holds  last +0.52/+0.50  worst +0.54/+0.52  rho1 0.40 | brai 0.94 vent 0.66 burd 0.60 thic 0.72 temp 0.85 lr 0.81 sulc 0.76 | vent +0.68 burd -0.67 lr +0.24
+   90000  holds  last +0.55/+0.51  worst +0.56/+0.53  rho1 0.49 | brai 0.93 vent 0.67 burd 0.61 thic 0.73 temp 0.85 lr 0.80 sulc 0.77 | vent +0.69 burd -0.64 lr +0.26  curves [1, 1]
+  100000  holds  last +0.55/+0.55  worst +0.58/+0.57  rho1 0.45 | brai 0.93 vent 0.70 burd 0.61 thic 0.70 temp 0.85 lr 0.79 sulc 0.77 | vent +0.66 burd -0.60 thic +0.32
+  110000  holds  last +0.55/+0.54  worst +0.58/+0.56  rho1 0.48 | brai 0.92 vent 0.69 burd 0.61 thic 0.71 temp 0.85 lr 0.77 sulc 0.76 | vent +0.70 thic +0.43 lr +0.39
+  120000  holds  last +0.57/+0.55  worst +0.58/+0.56  rho1 0.49 | brai 0.92 vent 0.69 burd 0.61 thic 0.72 temp 0.84 lr 0.77 sulc 0.77 | burd +0.83 vent -0.50 lr -0.20  curves [1, 1]
+
+seed 4: unresolved
+seed 42: stable
+STAGE 86: unresolved

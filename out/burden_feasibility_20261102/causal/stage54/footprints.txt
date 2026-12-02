@@ -1,0 +1,306 @@
+image maps for out/burden_feasibility_20261102/bank_causal_nofield, t1_04
+ssl_uni_jitter_nopatch_restail_t104_causal_nofield_predict1_c24_20k: trained
+ssl_uni_jitter_nopatch_restail_t104_causal_nofield_predict1_c24_20k: twin
+ssl_uni_jitter_nopatch_restail_t104_causal_nofield_predict1_c24_20k_s2: trained
+ssl_uni_jitter_nopatch_restail_t104_causal_nofield_predict1_c24_20k_s2: twin
+ssl_uni_jitter_nopatch_restail_t104_causal_nofield_predict1_c10_20k: trained
+ssl_uni_jitter_nopatch_restail_t104_causal_nofield_predict1_c10_20k: twin
+image maps for out/burden_feasibility_20261102/bank_causal_nofield_fixedpos, t1_04
+ssl_uni_jitter_nopatch_restail_t104_causal_nofield_fixedpos_predict1_c10_20k: trained
+ssl_uni_jitter_nopatch_restail_t104_causal_nofield_fixedpos_predict1_c10_20k: twin
+ssl_uni_jitter_nopatch_restail_t104_causal_nofield_fixedpos_predict1_c10_20k_s2: trained
+ssl_uni_jitter_nopatch_restail_t104_causal_nofield_fixedpos_predict1_c10_20k_s2: twin
+ssl_uni_jitter_nopatch_restail_t104_causal_nofield_fixedpos_abl_codebatch_predict1_c10_20k: trained
+ssl_uni_jitter_nopatch_restail_t104_causal_nofield_fixedpos_abl_codebatch_predict1_c10_20k: twin
+ssl_uni_jitter_nopatch_restail_t104_causal_nofield_fixedpos_abl_codebatch_predict1_c10_20k_s2: trained
+ssl_uni_jitter_nopatch_restail_t104_causal_nofield_fixedpos_abl_codebatch_predict1_c10_20k_s2: twin
+ssl_uni_jitter_nopatch_restail_t104_causal_nofield_fixedpos_predict1_c8_20k: trained
+ssl_uni_jitter_nopatch_restail_t104_causal_nofield_fixedpos_predict1_c8_20k: twin
+ssl_uni_jitter_nopatch_restail_t104_causal_nofield_predict1_c24_20k  step 20000, Jacobians on 300 training subjects, footprints weighted by variation
+  T1: 24 of 24 directions carry gradient (twin 24); the code's mean footprint covers 253 cells (twin 237)
+                       MCC    KL  cells per subj interior outside resid |corr|   twin:   MCC    KL  cells
+    units              .44   .09    193        4      .84     .00   .84    .09           .36   .02    219
+    pooled rotation    .65   .25    184        6      .80     .00   .80    .12           .39   .06    201
+    subject rotation   .62   .20    180        5      .80     .00   .80    .16           .38   .06    202
+    random rotations   .59   .06    220        4   MCC sd 0.016           .38   .02    226
+    per target: R2 | image map cells | readout: KL, r(image) | pooled: |r|, KL, cos(readout), r(image) | subject: |r|, cos(readout) | twin pooled |r|
+    brain        .95 |   994 |   .10   .09 |   .78   .10   .63   .10 |   .68   .37 |   .51
+    ventricle    .88 |    75 |   .08   .54 |   .55   .07   .22  -.09 |   .57   .19 |   .52
+    burden       .79 |   904 |   .21  -.11 |   .73   .16  -.34  -.11 |   .69  -.41 |   .49
+    thickness    .91 |   723 |   .11   .13 |   .74   .25   .42  -.01 |   .82   .31 |   .52
+    temporal     .91 |   406 |   .22   .38 |   .70   .28   .97   .40 |   .64   .96 |   .30
+    lr           .89 |   839 |   .05   .10 |   .80   .10   .64  -.02 |   .59   .44 |   .13
+    sulcal       .66 |   857 |   .11   .10 |   .22   .26  -.06  -.03 |   .35   .85 |   .24
+    lesion x     .90 |   702 |   .16  -.10 |   .54   .47   .69  -.03 |   .62   .63 |   .18
+    lesion y     .90 |   708 |   .18  -.06 |   .53   .38   .55  -.06 |   .58   .56 |   .11
+    lesion z     .88 |   890 |   .11  -.05 |   .63   .44   .32  -.02 |   .51   .31 |   .12
+  FLAIR: 24 of 24 directions carry gradient (twin 24); the code's mean footprint covers 259 cells (twin 193)
+                       MCC    KL  cells per subj interior outside resid |corr|   twin:   MCC    KL  cells
+    units              .40   .06    216        5      .83     .00   .80    .07           .35   .02    182
+    pooled rotation    .68   .20    191        6      .81     .00   .78    .13           .35   .04    174
+    subject rotation   .67   .17    196        6      .81     .00   .78    .13           .36   .04    175
+    random rotations   .59   .04    234        5   MCC sd 0.020           .35   .02    186
+    per target: R2 | image map cells | readout: KL, r(image) | pooled: |r|, KL, cos(readout), r(image) | subject: |r|, cos(readout) | twin pooled |r|
+    brain        .94 |  1018 |   .06   .02 |   .82   .07   .79  -.00 |   .88   .79 |   .55
+    ventricle    .87 |    66 |   .07   .66 |   .57   .04   .44   .21 |   .68  -.09 |   .51
+    burden       .79 |   986 |   .15  -.08 |   .71   .17  -.26  -.06 |   .72  -.21 |   .51
+    thickness    .91 |   797 |   .12   .22 |   .82   .17   .55   .05 |   .61   .01 |   .45
+    temporal     .90 |   661 |   .16   .31 |   .75   .19   .96   .34 |   .69   .96 |   .19
+    lr           .90 |   796 |   .07  -.06 |   .76   .21   .64  -.11 |   .74   .77 |   .10
+    sulcal       .72 |   608 |   .17   .21 |   .32   .16   .71   .25 |   .38   .66 |   .13
+    lesion x     .89 |   820 |   .12  -.03 |   .64   .35   .75  -.01 |   .58   .71 |   .31
+    lesion y     .90 |   909 |   .09   .15 |   .51   .22   .05   .08 |   .53   .40 |   .17
+    lesion z     .89 |  1102 |   .06   .03 |   .57   .32   .26  -.08 |   .60   .54 |   .25
+
+ssl_uni_jitter_nopatch_restail_t104_causal_nofield_predict1_c24_20k_s2  step 20000, Jacobians on 300 training subjects, footprints weighted by variation
+  T1: 24 of 24 directions carry gradient (twin 24); the code's mean footprint covers 265 cells (twin 245)
+                       MCC    KL  cells per subj interior outside resid |corr|   twin:   MCC    KL  cells
+    units              .42   .09    208        4      .82     .00   .84    .07           .34   .02    233
+    pooled rotation    .72   .26    190        7      .79     .00   .81    .15           .34   .04    221
+    subject rotation   .60   .22    193        6      .79     .00   .81    .14           .35   .04    222
+    random rotations   .57   .07    227        5   MCC sd 0.017           .35   .02    237
+    per target: R2 | image map cells | readout: KL, r(image) | pooled: |r|, KL, cos(readout), r(image) | subject: |r|, cos(readout) | twin pooled |r|
+    brain        .94 |   994 |   .09   .09 |   .82   .11   .81   .10 |   .76   .53 |   .47
+    ventricle    .85 |    75 |   .07   .35 |   .70   .13   .47  -.19 |   .53   .27 |   .45
+    burden       .77 |   904 |   .18  -.10 |   .65   .09  -.40  -.07 |   .72  -.42 |   .47
+    thickness    .89 |   723 |   .12   .14 |   .85   .24   .66   .00 |   .64   .32 |   .49
+    temporal     .89 |   406 |   .24   .45 |   .88   .29   .98   .44 |   .45   .97 |   .25
+    lr           .88 |   839 |   .08   .02 |   .82   .11   .67  -.08 |   .61   .73 |   .10
+    sulcal       .66 |   857 |   .08   .16 |   .30   .09   .50   .14 |   .49   .60 |   .15
+    lesion x     .93 |   702 |   .13  -.01 |   .62   .25   .35   .06 |   .54   .29 |   .18
+    lesion y     .90 |   708 |   .13   .07 |   .49   .17   .25  -.04 |   .51   .20 |   .15
+    lesion z     .87 |   890 |   .09  -.05 |   .46   .16   .02  -.02 |   .50   .22 |   .29
+  FLAIR: 24 of 24 directions carry gradient (twin 24); the code's mean footprint covers 267 cells (twin 208)
+                       MCC    KL  cells per subj interior outside resid |corr|   twin:   MCC    KL  cells
+    units              .43   .06    226        5      .81     .00   .83    .08           .37   .02    200
+    pooled rotation    .66   .19    211        6      .79     .00   .81    .14           .34   .03    194
+    subject rotation   .63   .17    210        6      .79     .00   .81    .16           .35   .03    195
+    random rotations   .58   .04    243        6   MCC sd 0.019           .35   .02    203
+    per target: R2 | image map cells | readout: KL, r(image) | pooled: |r|, KL, cos(readout), r(image) | subject: |r|, cos(readout) | twin pooled |r|
+    brain        .94 |  1018 |   .06   .04 |   .72   .09   .72   .03 |   .66   .64 |   .45
+    ventricle    .83 |    66 |   .04   .15 |   .81   .09   .57  -.25 |   .65   .01 |   .47
+    burden       .78 |   986 |   .12  -.07 |   .47   .15   .08  -.01 |   .45  -.44 |   .55
+    thickness    .90 |   797 |   .10   .22 |   .63   .13   .84   .20 |   .87   .69 |   .43
+    temporal     .89 |   661 |   .12   .30 |   .75   .15   .88   .29 |   .70   .86 |   .22
+    lr           .89 |   796 |   .08  -.05 |   .78   .06   .75  -.12 |   .70   .74 |   .20
+    sulcal       .70 |   608 |   .15   .24 |   .50   .11   .93   .22 |   .35   .55 |   .08
+    lesion x     .92 |   820 |   .08   .02 |   .52   .42   .07  -.00 |   .57   .46 |   .30
+    lesion y     .91 |   909 |   .07   .23 |   .51   .27   .15   .11 |   .51   .14 |   .19
+    lesion z     .87 |  1102 |   .06   .08 |   .47   .47   .67   .11 |   .43   .17 |   .26
+
+ssl_uni_jitter_nopatch_restail_t104_causal_nofield_predict1_c10_20k  step 20000, Jacobians on 300 training subjects, footprints weighted by variation
+  T1: 10 of 10 directions carry gradient (twin 10); the code's mean footprint covers 221 cells (twin 231)
+                       MCC    KL  cells per subj interior outside resid |corr|   twin:   MCC    KL  cells
+    units              .39   .10    161        3      .88     .00   .89    .04           .32   .02    218
+    pooled rotation    .41   .16    165        5      .83     .00   .83    .15           .32   .05    203
+    subject rotation   .40   .15    168        5      .83     .00   .83    .14           .30   .05    203
+    random rotations   .42   .07    194        4   MCC sd 0.025           .30   .02    219
+    per target: R2 | image map cells | readout: KL, r(image) | pooled: |r|, KL, cos(readout), r(image) | subject: |r|, cos(readout) | twin pooled |r|
+    brain        .65 |   994 |   .06   .01 |   .37   .07  -.31  -.01 |   .31  -.13 |   .44
+    ventricle    .57 |    75 |   .13  -.15 |   .58   .15  -.02  -.02 |   .21  -.22 |   .54
+    burden       .60 |   904 |   .15  -.10 |   .20   .14   .28  -.01 |   .40   .42 |   .49
+    thickness    .66 |   723 |   .09  -.02 |   .48   .14   .19  -.05 |   .69   .70 |   .31
+    temporal     .79 |   406 |   .20   .39 |   .58   .37   .90   .39 |   .55   .90 |   .14
+    lr           .80 |   839 |   .05  -.02 |   .55   .19   .10  -.05 |   .62   .15 |   .07
+    sulcal       .28 |   857 |   .09  -.09 |   .12   .09   .31   .06 |   .04  -.03 |   .22
+    lesion x     .61 |   702 |   .07  -.06 |   .49   .14   .20  -.03 |   .53   .52 |   .09
+    lesion y     .73 |   708 |   .13   .13 |   .63   .23   .64   .23 |   .70   .68 |   .09
+    lesion z     .77 |   890 |   .04  -.02 |   .52   .08   .23  -.04 |   .64   .30 |   .10
+  FLAIR: 10 of 10 directions carry gradient (twin 10); the code's mean footprint covers 238 cells (twin 190)
+                       MCC    KL  cells per subj interior outside resid |corr|   twin:   MCC    KL  cells
+    units              .42   .06    187        4      .86     .00   .85    .06           .27   .02    184
+    pooled rotation    .43   .10    200        5      .82     .00   .81    .12           .26   .03    179
+    subject rotation   .49   .09    207        5      .82     .00   .81    .12           .25   .03    180
+    random rotations   .42   .05    218        5   MCC sd 0.023           .26   .02    184
+    per target: R2 | image map cells | readout: KL, r(image) | pooled: |r|, KL, cos(readout), r(image) | subject: |r|, cos(readout) | twin pooled |r|
+    brain        .64 |  1018 |   .07  -.00 |   .64   .07   .52   .00 |   .68   .54 |   .50
+    ventricle    .53 |    66 |   .11  -.22 |   .50   .12   .14  -.00 |   .17  -.11 |   .28
+    burden       .57 |   986 |   .11  -.10 |   .06   .09   .16   .01 |   .37  -.10 |   .36
+    thickness    .61 |   797 |   .04   .03 |   .21   .05  -.21  -.03 |   .46  -.12 |   .33
+    temporal     .81 |   661 |   .12   .32 |   .61   .16   .92   .33 |   .55   .89 |   .18
+    lr           .80 |   796 |   .07  -.09 |   .72   .08   .60  -.01 |   .84   .90 |   .07
+    sulcal       .26 |   608 |   .06  -.09 |   .27   .10   .46   .04 |   .35   .35 |   .11
+    lesion x     .64 |   820 |   .05  -.01 |   .49   .07   .45   .00 |   .53   .56 |   .11
+    lesion y     .73 |   909 |   .08   .17 |   .62   .12   .61   .17 |   .45   .35 |   .12
+    lesion z     .75 |  1102 |   .03   .09 |   .62   .13   .46   .14 |   .69   .59 |   .19
+
+ssl_uni_jitter_nopatch_restail_t104_causal_nofield_fixedpos_predict1_c10_20k  step 20000, Jacobians on 300 training subjects, footprints weighted by variation
+  T1: 10 of 10 directions carry gradient (twin 10); the code's mean footprint covers 283 cells (twin 334)
+                       MCC    KL  cells per subj interior outside resid |corr|   twin:   MCC    KL  cells
+    units              .36   .11    216       27      .65     .00   .68    .07           .25   .02    321
+    pooled rotation    .44   .17    325       52      .61     .00   .66    .12           .29   .04    308
+    subject rotation   .34   .13    312       51      .61     .00   .66    .15           .29   .04    310
+    random rotations   .38   .05    286       28   MCC sd 0.027           .25   .02    324
+    per target: R2 | image map cells | readout: KL, r(image) | pooled: |r|, KL, cos(readout), r(image) | subject: |r|, cos(readout) | twin pooled |r|
+    brain        .43 |   995 |   .21  -.06 |   .30   .13  -.64   .04 |   .17  -.69 |   .42
+    ventricle    .47 |    76 |   .24   .08 |   .47   .14  -.49   .66 |   .21  -.83 |   .39
+    burden       .56 |   272 |   .51   .64 |   .50   .52   .94   .44 |   .25   .76 |   .23
+    thickness    .44 |   723 |   .12  -.06 |   .16   .06  -.84   .08 |   .25  -.85 |   .39
+    temporal     .65 |   396 |   .07   .53 |   .60   .18   .45   .49 |   .54   .41 |   .32
+    lr           .75 |   835 |   .06   .13 |   .75   .07   .91   .08 |   .71   .80 |   .11
+    sulcal       .55 |   857 |   .06  -.11 |   .28   .08  -.55   .09 |   .25  -.21 |   .18
+    lesion x     .20 |   623 |   .03   .11 |   .35   .07  -.61  -.04 |   .31   .75 |   .20
+    lesion y     .59 |   728 |   .02   .03 |   .42   .05   .33   .05 |   .52   .24 |   .51
+    lesion z     .36 |   723 |   .04   .01 |   .30   .41  -.57  -.00 |   .46   .42 |   .14
+  FLAIR: 10 of 10 directions carry gradient (twin 10); the code's mean footprint covers 292 cells (twin 127)
+                       MCC    KL  cells per subj interior outside resid |corr|   twin:   MCC    KL  cells
+    units              .43   .07    266       26      .62     .00   .66    .07           .30   .02    121
+    pooled rotation    .50   .15    363       45      .59     .00   .65    .10           .24   .04    120
+    subject rotation   .43   .12    370       46      .59     .00   .65    .12           .26   .04    121
+    random rotations   .43   .04    301       30   MCC sd 0.026           .27   .02    124
+    per target: R2 | image map cells | readout: KL, r(image) | pooled: |r|, KL, cos(readout), r(image) | subject: |r|, cos(readout) | twin pooled |r|
+    brain        .49 |  1020 |   .04  -.01 |   .48   .06  -.06   .01 |   .44  -.07 |   .62
+    ventricle    .56 |    68 |   .05   .20 |   .42   .37   .88   .08 |   .21  -.65 |   .35
+    burden       .64 |   809 |   .27   .41 |   .41   .43   .91   .46 |   .40   .90 |   .19
+    thickness    .63 |   800 |   .02  -.04 |   .36   .10   .72   .05 |   .39   .69 |   .22
+    temporal     .76 |   650 |   .06   .21 |   .79   .10   .89   .24 |   .56   .87 |   .18
+    lr           .77 |   801 |   .09   .09 |   .66   .13   .95   .11 |   .58   .89 |   .10
+    sulcal       .61 |   607 |   .05  -.03 |   .41   .09   .84  -.07 |   .43   .61 |   .02
+    lesion x     .21 |   595 |   .03   .16 |   .33   .06  -.43  -.09 |   .22  -.64 |   .38
+    lesion y     .49 |   769 |   .02   .02 |   .38   .03   .22   .09 |   .46  -.41 |   .44
+    lesion z     .30 |   754 |   .02   .03 |   .24   .10   .67  -.01 |   .24   .40 |   .27
+
+ssl_uni_jitter_nopatch_restail_t104_causal_nofield_fixedpos_predict1_c10_20k_s2  step 20000, Jacobians on 300 training subjects, footprints weighted by variation
+  T1: 10 of 10 directions carry gradient (twin 10); the code's mean footprint covers 284 cells (twin 314)
+                       MCC    KL  cells per subj interior outside resid |corr|   twin:   MCC    KL  cells
+    units              .40   .07    264       29      .60     .00   .63    .06           .22   .01    306
+    pooled rotation    .51   .19    280       39      .60     .00   .65    .11           .23   .02    300
+    subject rotation   .49   .11    279       43      .60     .00   .65    .14           .22   .02    301
+    random rotations   .46   .06    272       27   MCC sd 0.028           .22   .01    308
+    per target: R2 | image map cells | readout: KL, r(image) | pooled: |r|, KL, cos(readout), r(image) | subject: |r|, cos(readout) | twin pooled |r|
+    brain        .68 |   995 |   .05  -.03 |   .33   .09   .08   .01 |   .52  -.07 |   .51
+    ventricle    .61 |    76 |   .06   .45 |   .35   .29  -.20  -.16 |   .25  -.13 |   .20
+    burden       .70 |   272 |   .15   .84 |   .57   .44   .93   .78 |   .64   .19 |   .18
+    thickness    .63 |   723 |   .06  -.03 |   .43   .33   .66  -.06 |   .35  -.46 |   .41
+    temporal     .74 |   396 |   .18   .40 |   .53   .31   .95   .37 |   .59   .95 |   .17
+    lr           .70 |   835 |   .06   .08 |   .68   .09   .32   .05 |   .45  -.03 |   .00
+    sulcal       .71 |   857 |   .08   .07 |   .66   .15   .84  -.01 |   .62   .93 |   .15
+    lesion x     .29 |   623 |   .05   .04 |   .17   .08   .04   .03 |   .20   .18 |   .14
+    lesion y     .62 |   728 |   .02   .09 |   .71   .04   .26   .10 |   .54  -.33 |   .30
+    lesion z     .39 |   723 |   .02   .11 |   .21   .08   .25   .09 |   .37  -.17 |   .14
+  FLAIR: 10 of 10 directions carry gradient (twin 10); the code's mean footprint covers 271 cells (twin 193)
+                       MCC    KL  cells per subj interior outside resid |corr|   twin:   MCC    KL  cells
+    units              .43   .05    268       28      .61     .00   .63    .07           .26   .01    183
+    pooled rotation    .51   .13    331       50      .60     .00   .65    .14           .25   .02    184
+    subject rotation   .47   .10    322       51      .60     .00   .65    .16           .26   .02    184
+    random rotations   .47   .04    278       26   MCC sd 0.028           .27   .01    188
+    per target: R2 | image map cells | readout: KL, r(image) | pooled: |r|, KL, cos(readout), r(image) | subject: |r|, cos(readout) | twin pooled |r|
+    brain        .64 |  1020 |   .02  -.02 |   .59   .07  -.41   .01 |   .63  -.38 |   .48
+    ventricle    .59 |    68 |   .06   .46 |   .16   .08  -.63  -.17 |   .21   .20 |   .18
+    burden       .71 |   809 |   .19   .49 |   .67   .35   .99   .47 |   .64   .90 |   .18
+    thickness    .59 |   800 |   .02   .00 |   .31   .14   .59   .07 |   .32   .58 |   .59
+    temporal     .70 |   650 |   .03   .13 |   .65   .07   .84   .21 |   .39   .78 |   .24
+    lr           .69 |   801 |   .05   .08 |   .66   .07   .82   .07 |   .72   .84 |   .01
+    sulcal       .69 |   607 |   .07   .11 |   .56   .08   .86   .02 |   .42   .88 |   .06
+    lesion x     .28 |   595 |   .02   .10 |   .48   .03   .78   .05 |   .18   .67 |   .27
+    lesion y     .59 |   769 |   .01   .04 |   .63   .02   .74   .05 |   .51  -.07 |   .56
+    lesion z     .37 |   754 |   .01   .04 |   .22   .34  -.75  -.03 |   .21   .39 |   .18
+
+ssl_uni_jitter_nopatch_restail_t104_causal_nofield_fixedpos_abl_codebatch_predict1_c10_20k  step 20000, Jacobians on 300 training subjects, footprints weighted by variation
+  T1: 10 of 10 directions carry gradient (twin 10); the code's mean footprint covers 391 cells (twin 334)
+                       MCC    KL  cells per subj interior outside resid |corr|   twin:   MCC    KL  cells
+    units              .60   .08    356       30      .57     .01   .53    .57           .25   .02    321
+    pooled rotation    .69   .20    387       67      .56     .01   .53    .32           .29   .04    308
+    subject rotation   .64   .17    402       71      .56     .01   .53    .46           .29   .04    310
+    random rotations   .63   .06    361       34   MCC sd 0.023           .25   .02    324
+    per target: R2 | image map cells | readout: KL, r(image) | pooled: |r|, KL, cos(readout), r(image) | subject: |r|, cos(readout) | twin pooled |r|
+    brain        .95 |   995 |   .06   .01 |   .87   .13   .70   .02 |   .93   .76 |   .42
+    ventricle    .93 |    76 |   .15   .84 |   .82   .15   .02  -.25 |   .82  -.07 |   .39
+    burden       .84 |   272 |   .44   .76 |   .75   .61   .98   .78 |   .62  -.80 |   .23
+    thickness    .91 |   723 |   .09   .14 |   .71   .13   .56   .13 |   .84   .66 |   .39
+    temporal     .91 |   396 |   .11   .36 |   .36   .34  -.12   .02 |   .52  -.64 |   .32
+    lr           .91 |   835 |   .07   .17 |   .79   .14   .50   .04 |   .51   .56 |   .11
+    sulcal       .79 |   857 |   .06   .09 |   .53   .06   .83   .12 |   .22   .58 |   .18
+    lesion x     .38 |   623 |   .08   .02 |   .44   .19  -.04  -.05 |   .16   .94 |   .20
+    lesion y     .73 |   728 |   .05   .12 |   .77   .12   .01   .12 |   .49  -.37 |   .51
+    lesion z     .47 |   723 |   .04   .10 |   .20   .08   .18   .12 |   .40   .32 |   .14
+  FLAIR: 10 of 10 directions carry gradient (twin 10); the code's mean footprint covers 436 cells (twin 127)
+                       MCC    KL  cells per subj interior outside resid |corr|   twin:   MCC    KL  cells
+    units              .57   .08    417       31      .52     .01   .43    .55           .30   .02    121
+    pooled rotation    .65   .22    425       66      .52     .01   .44    .28           .24   .04    120
+    subject rotation   .66   .19    427       66      .52     .01   .44    .34           .26   .04    121
+    random rotations   .65   .07    414       29   MCC sd 0.028           .27   .02    124
+    per target: R2 | image map cells | readout: KL, r(image) | pooled: |r|, KL, cos(readout), r(image) | subject: |r|, cos(readout) | twin pooled |r|
+    brain        .95 |  1020 |   .05   .01 |   .73   .22  -.22  -.03 |   .93   .64 |   .62
+    ventricle    .92 |    68 |   .29   .69 |   .82   .22   .03  -.20 |   .82   .04 |   .35
+    burden       .87 |   809 |   .30   .46 |   .54   .45   .99   .45 |   .62   .99 |   .19
+    thickness    .92 |   800 |   .06   .10 |   .80   .33   .48   .18 |   .78   .50 |   .22
+    temporal     .91 |   650 |   .06   .19 |   .81   .10   .35   .14 |   .68   .46 |   .18
+    lr           .93 |   801 |   .14   .17 |   .08   .34   .01  -.11 |   .41   .81 |   .10
+    sulcal       .83 |   607 |   .12   .12 |   .75   .15   .96   .12 |   .37   .08 |   .02
+    lesion x     .40 |   595 |   .09   .18 |   .39   .07  -.53  -.07 |   .35   .81 |   .38
+    lesion y     .74 |   769 |   .05   .16 |   .82   .08   .29   .11 |   .74   .18 |   .44
+    lesion z     .46 |   754 |   .05   .24 |   .46   .19   .02  -.07 |   .57   .45 |   .27
+
+ssl_uni_jitter_nopatch_restail_t104_causal_nofield_fixedpos_abl_codebatch_predict1_c10_20k_s2  step 20000, Jacobians on 300 training subjects, footprints weighted by variation
+  T1: 10 of 10 directions carry gradient (twin 10); the code's mean footprint covers 437 cells (twin 314)
+                       MCC    KL  cells per subj interior outside resid |corr|   twin:   MCC    KL  cells
+    units              .62   .08    348       40      .57     .01   .48    .33           .22   .01    306
+    pooled rotation    .67   .18    364       70      .55     .01   .47    .33           .23   .02    300
+    subject rotation   .61   .13    375       64      .55     .01   .47    .51           .22   .02    301
+    random rotations   .63   .07    395       56   MCC sd 0.021           .22   .01    308
+    per target: R2 | image map cells | readout: KL, r(image) | pooled: |r|, KL, cos(readout), r(image) | subject: |r|, cos(readout) | twin pooled |r|
+    brain        .94 |   995 |   .05  -.01 |   .92   .07   .71  -.01 |   .88   .26 |   .51
+    ventricle    .90 |    76 |   .13   .83 |   .81   .15  -.27  -.35 |   .80  -.26 |   .20
+    burden       .86 |   272 |   .48   .80 |   .44   .60  1.00   .80 |   .69   .99 |   .18
+    thickness    .91 |   723 |   .12   .13 |   .60   .24  -.27  -.09 |   .72   .45 |   .41
+    temporal     .89 |   396 |   .15   .44 |   .68   .22   .96   .43 |   .50  -.13 |   .17
+    lr           .92 |   835 |   .11   .12 |   .79   .16   .73   .00 |   .62   .68 |   .00
+    sulcal       .83 |   857 |   .07   .05 |   .46   .06   .94   .06 |   .09   .19 |   .15
+    lesion x     .31 |   623 |   .06   .14 |   .21   .04   .14   .07 |   .34   .44 |   .14
+    lesion y     .71 |   728 |   .07   .02 |   .59   .11  -.49   .04 |   .73  -.57 |   .30
+    lesion z     .47 |   723 |   .06   .07 |   .35   .14   .14  -.07 |   .54   .38 |   .14
+  FLAIR: 10 of 10 directions carry gradient (twin 10); the code's mean footprint covers 437 cells (twin 193)
+                       MCC    KL  cells per subj interior outside resid |corr|   twin:   MCC    KL  cells
+    units              .61   .08    377       35      .51     .01   .43    .31           .26   .01    183
+    pooled rotation    .65   .19    427       64      .48     .01   .43    .24           .25   .02    184
+    subject rotation   .63   .14    414       68      .48     .01   .43    .53           .26   .02    184
+    random rotations   .63   .07    425       40   MCC sd 0.042           .27   .01    188
+    per target: R2 | image map cells | readout: KL, r(image) | pooled: |r|, KL, cos(readout), r(image) | subject: |r|, cos(readout) | twin pooled |r|
+    brain        .94 |  1020 |   .06   .01 |   .79   .18   .19   .03 |   .93   .15 |   .48
+    ventricle    .90 |    68 |   .25   .68 |   .80   .25  -.22  -.22 |   .82   .96 |   .18
+    burden       .87 |   809 |   .35   .46 |   .33   .50  1.00   .45 |   .71   .98 |   .18
+    thickness    .92 |   800 |   .13   .03 |   .67   .13  -.18  -.05 |   .75  -.22 |   .59
+    temporal     .89 |   650 |   .09   .25 |   .78   .08   .77   .33 |   .45   .15 |   .24
+    lr           .92 |   801 |   .15   .11 |   .68   .17   .92   .04 |   .45   .89 |   .01
+    sulcal       .86 |   607 |   .09   .09 |   .46   .04   .80   .03 |   .28   .55 |   .06
+    lesion x     .31 |   595 |   .07   .09 |   .12   .25   .32   .01 |   .15   .41 |   .27
+    lesion y     .70 |   769 |   .05   .06 |   .78   .16  -.08   .07 |   .77  -.13 |   .56
+    lesion z     .45 |   754 |   .07   .18 |   .20   .16   .83   .12 |   .55   .80 |   .18
+
+ssl_uni_jitter_nopatch_restail_t104_causal_nofield_fixedpos_predict1_c8_20k  step 20000, Jacobians on 300 training subjects, footprints weighted by variation
+  T1: 8 of 8 directions carry gradient (twin 8); the code's mean footprint covers 249 cells (twin 331)
+                       MCC    KL  cells per subj interior outside resid |corr|   twin:   MCC    KL  cells
+    units              .42   .08    215       20      .65     .00   .65    .05           .22   .02    318
+    pooled rotation    .43   .17    268       38      .63     .00   .64    .12           .24   .03    313
+    subject rotation   .43   .14    253       37      .63     .00   .64    .16           .20   .03    313
+    random rotations   .40   .05    253       24   MCC sd 0.039           .22   .02    322
+    per target: R2 | image map cells | readout: KL, r(image) | pooled: |r|, KL, cos(readout), r(image) | subject: |r|, cos(readout) | twin pooled |r|
+    brain        .57 |   995 |   .09   .01 |   .58   .23  -.14  -.05 |   .47   .87 |   .58
+    ventricle    .64 |    76 |   .08   .09 |     -     -     -     - |   .49   .90 |   .39
+    burden       .68 |   272 |   .28   .67 |   .27   .53   .85   .81 |     -     - |   .21
+    thickness    .60 |   723 |   .06   .03 |   .47   .13   .48   .10 |   .45  -.71 |   .29
+    temporal     .73 |   396 |   .12   .41 |   .46   .22   .97   .37 |   .53   .97 |   .19
+    lr           .74 |   835 |   .05   .03 |   .78   .05   .87   .02 |   .68   .42 |     -
+    sulcal       .41 |   857 |   .04  -.03 |   .47   .13   .53  -.03 |   .38   .43 |     -
+    lesion x     .20 |   623 |   .03   .05 |     -     -     -     - |     -     - |   .09
+    lesion y     .61 |   728 |   .04   .06 |   .60   .04   .38   .00 |   .39  -.22 |   .49
+    lesion z     .40 |   723 |   .05   .08 |   .34   .06   .24   .06 |   .41   .12 |   .22
+  FLAIR: 8 of 8 directions carry gradient (twin 8); the code's mean footprint covers 258 cells (twin 124)
+                       MCC    KL  cells per subj interior outside resid |corr|   twin:   MCC    KL  cells
+    units              .45   .08    252       21      .63     .00   .67    .08           .25   .02    118
+    pooled rotation    .47   .14    318       34      .60     .00   .66    .11           .21   .03    121
+    subject rotation   .44   .11    310       33      .60     .00   .66    .14           .20   .03    120
+    random rotations   .42   .05    267       19   MCC sd 0.035           .22   .02    121
+    per target: R2 | image map cells | readout: KL, r(image) | pooled: |r|, KL, cos(readout), r(image) | subject: |r|, cos(readout) | twin pooled |r|
+    brain        .56 |  1020 |   .05   .00 |   .50   .19  -.35  -.01 |   .55   .84 |   .64
+    ventricle    .59 |    68 |   .05   .20 |     -     -     -     - |   .40  -.32 |   .13
+    burden       .65 |   809 |   .22   .40 |   .35   .49   .88   .45 |     -     - |   .20
+    thickness    .58 |   800 |   .05   .02 |   .46   .08   .48   .02 |   .46   .39 |   .41
+    temporal     .76 |   650 |   .06   .26 |   .64   .08   .95   .25 |   .55   .82 |   .10
+    lr           .76 |   801 |   .06   .02 |   .83   .07   .97   .01 |   .63   .73 |     -
+    sulcal       .48 |   607 |   .06   .05 |   .49   .10   .91   .02 |   .47   .91 |     -
+    lesion x     .28 |   595 |   .02   .04 |     -     -     -     - |   .38   .15 |   .36
+    lesion y     .59 |   769 |   .03  -.00 |   .62   .04   .73  -.04 |   .45   .16 |   .55
+    lesion z     .40 |   754 |   .03   .01 |   .36   .06   .03   .02 |     -     - |   .36
+

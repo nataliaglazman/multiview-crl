@@ -1,0 +1,33 @@
+s66: contrast chosen 1.09 (null 0.67) | oracle QR basis 1.54, rotated 1.30 (best on test 1.07; null 0.48, 95th 0.60) | random median 2.89, rotated 1.97 1.74 1.81 1.87 2.05 | linear last T1 chosen -0.03 oracle 0.46 all10 0.47 | refit 1.009 vs logged 1.009
+      own R2 from the chosen chart (T1): brain 0.07 ventricle 0.71 burden 0.52 thickness 0.68 temporal 0.74 lr 0.21 sulcal 0.68
+      own R2 from the oracle chart (T1): brain 0.94 ventricle 0.77 burden 0.52 thickness 0.68 temporal 0.87 lr 0.89 sulcal 0.68
+s67: contrast chosen 0.85 (null 0.58) | oracle QR basis 1.51, rotated 1.20 (best on test 1.11; null 0.50, 95th 0.63) | random median 2.16, rotated 1.75 1.32 2.04 1.57 1.67 | linear last T1 chosen 0.13 oracle 0.56 all10 0.57 | refit 0.766 vs logged 0.766
+      own R2 from the chosen chart (T1): brain 0.24 ventricle 0.76 burden 0.55 thickness 0.67 temporal 0.68 lr 0.57 sulcal 0.68
+      own R2 from the oracle chart (T1): brain 0.94 ventricle 0.79 burden 0.64 thickness 0.71 temporal 0.82 lr 0.62 sulcal 0.73
+s68: contrast chosen 0.87 (null 0.56) | oracle QR basis 2.03, rotated 1.42 (best on test 1.32; null 0.64, 95th 0.73) | random median 3.06, rotated 2.21 2.42 1.73 2.76 1.72 | linear last T1 chosen 0.02 oracle 0.38 all10 0.37 | refit 0.763 vs logged 0.763
+      own R2 from the chosen chart (T1): brain 0.33 ventricle 0.55 burden 0.50 thickness 0.48 temporal 0.83 lr 0.68 sulcal 0.54
+      own R2 from the oracle chart (T1): brain 0.94 ventricle 0.67 burden 0.57 thickness 0.73 temporal 0.88 lr 0.79 sulcal 0.63
+s69: contrast chosen 0.86 (null 0.58) | oracle QR basis 1.98, rotated 1.21 (best on test 1.21; null 0.67, 95th 0.81) | random median 3.05, rotated 2.73 3.55 1.77 1.73 3.24 | linear last T1 chosen -0.04 oracle 0.54 all10 0.55 | refit 1.019 vs logged 1.019
+      own R2 from the chosen chart (T1): brain 0.04 ventricle 0.65 burden 0.55 thickness 0.70 temporal 0.81 lr 0.81 sulcal 0.66
+      own R2 from the oracle chart (T1): brain 0.94 ventricle 0.78 burden 0.56 thickness 0.75 temporal 0.89 lr 0.91 sulcal 0.70
+s70: contrast chosen 0.93 (null 0.58) | oracle QR basis 1.94, rotated 1.40 (best on test 1.27; null 0.58, 95th 0.82) | random median 3.01, rotated 1.31 2.41 2.04 2.03 1.83 | linear last T1 chosen -0.02 oracle 0.59 all10 0.59 | refit 0.678 vs logged 0.678
+      own R2 from the chosen chart (T1): brain 0.05 ventricle 0.69 burden 0.54 thickness 0.65 temporal 0.72 lr 0.86 sulcal 0.67
+      own R2 from the oracle chart (T1): brain 0.94 ventricle 0.78 burden 0.59 thickness 0.77 temporal 0.89 lr 0.88 sulcal 0.68
+s71: contrast chosen 0.85 (null 0.62) | oracle QR basis 1.63, rotated 1.10 (best on test 1.10; null 0.57, 95th 0.70) | random median 2.31, rotated 1.79 1.78 1.67 1.76 1.97 | linear last T1 chosen -0.00 oracle 0.57 all10 0.57 | refit 0.990 vs logged 0.990
+      own R2 from the chosen chart (T1): brain 0.06 ventricle 0.78 burden 0.60 thickness 0.62 temporal 0.76 lr 0.49 sulcal 0.66
+      own R2 from the oracle chart (T1): brain 0.94 ventricle 0.82 burden 0.61 thickness 0.70 temporal 0.86 lr 0.65 sulcal 0.71
+s72: contrast chosen 0.69 (null 0.54) | oracle QR basis 1.38, rotated 1.18 (best on test 1.04; null 0.51, 95th 0.63) | random median 3.21, rotated 2.28 1.45 2.36 1.47 2.17 | linear last T1 chosen 0.00 oracle 0.43 all10 0.43 | refit 0.803 vs logged 0.803
+      own R2 from the chosen chart (T1): brain 0.04 ventricle 0.52 burden 0.55 thickness 0.57 temporal 0.53 lr 0.80 sulcal 0.65
+      own R2 from the oracle chart (T1): brain 0.94 ventricle 0.56 burden 0.55 thickness 0.74 temporal 0.80 lr 0.92 sulcal 0.72
+s73: contrast chosen 0.71 (null 0.50) | oracle QR basis 1.85, rotated 1.37 (best on test 1.36; null 0.57, 95th 0.72) | random median 2.76, rotated 2.31 1.86 2.26 2.00 2.18 | linear last T1 chosen -0.03 oracle 0.54 all10 0.54 | refit 0.668 vs logged 0.668
+      own R2 from the chosen chart (T1): brain 0.02 ventricle 0.57 burden 0.53 thickness 0.56 temporal 0.34 lr 0.90 sulcal 0.53
+      own R2 from the oracle chart (T1): brain 0.94 ventricle 0.78 burden 0.56 thickness 0.73 temporal 0.81 lr 0.92 sulcal 0.59
+s74: contrast chosen 1.04 (null 0.55) | oracle QR basis 1.74, rotated 1.13 (best on test 1.13; null 0.52, 95th 0.62) | random median 2.20, rotated 2.18 1.82 1.55 1.55 1.63 | linear last T1 chosen -0.02 oracle 0.49 all10 0.49 | refit 0.932 vs logged 0.932
+      own R2 from the chosen chart (T1): brain 0.45 ventricle 0.63 burden 0.50 thickness 0.36 temporal 0.61 lr 0.42 sulcal 0.51
+      own R2 from the oracle chart (T1): brain 0.94 ventricle 0.73 burden 0.57 thickness 0.71 temporal 0.86 lr 0.68 sulcal 0.69
+s75: contrast chosen 0.90 (null 0.57) | oracle QR basis 1.69, rotated 1.38 (best on test 1.29; null 0.53, 95th 0.61) | random median 4.00, rotated 4.09 6.28 3.84 2.46 5.18 | linear last T1 chosen -0.01 oracle 0.61 all10 0.62 | refit 1.038 vs logged 1.038
+      own R2 from the chosen chart (T1): brain 0.21 ventricle 0.73 burden 0.53 thickness 0.59 temporal 0.50 lr 0.58 sulcal 0.61
+      own R2 from the oracle chart (T1): brain 0.94 ventricle 0.83 burden 0.62 thickness 0.73 temporal 0.87 lr 0.90 sulcal 0.67
+
+rotated oracle below chosen in 0 of 10 (best restart on test: 1); rotated oracle above its QR basis's exact-independence null's 95th percentile in 10 of 10; codes where some rotated random subspace is below the rotated oracle: 1 of 10
+the own part the chosen chart reads worst, by code: brain brain brain brain brain brain brain brain thickness brain

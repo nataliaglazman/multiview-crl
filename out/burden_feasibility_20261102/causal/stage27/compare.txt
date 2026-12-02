@@ -1,0 +1,51 @@
+e: volume-reading error in voxels, own R2 = SD^2 / (SD^2 + e^2); big: e in the largest third of lesions; agree: correlation of the T1 and FLAIR readings
+
+ceiling_uni_jitter_nopatch_restail_t104_causal_c24_10k
+                        raw  jitter1  jitter8    train
+  step                10000    10000    10000    10000
+  subjects             1000     1000     1000     1000
+  own-part SD          19.9     19.9     19.9     18.9
+  image t1             10.7     10.7     10.7     10.8
+  image flair           7.8      7.8      7.8      7.6
+  map t1               19.6     21.0     18.9     10.2
+  map flair             8.9      9.7      8.0      7.3
+  gap t1               24.0     24.3     23.7     15.8
+  gap flair             9.8      9.7      8.9      8.1
+  pooled t1            18.7     19.5     17.7      9.0
+  pooled flair          7.4      8.3      7.0      5.3
+  code t1              16.9     17.6     16.6      4.6
+  code flair            6.2      6.4      5.8      3.2
+  map t1 big           27.2     27.6     28.2     11.8
+  map flair big         7.9      8.2      6.8      7.0
+  code t1 big          20.2     21.1     21.8      4.2
+  code flair big        5.0      5.4      4.6      3.0
+  agree image         +0.86    +0.86    +0.86    +0.85
+  agree map           +0.71    +0.68    +0.72    +0.84
+  agree gap           +0.57    +0.57    +0.59    +0.71
+  agree pooled        +0.71    +0.68    +0.71    +0.89
+  agree code          +0.74    +0.73    +0.75    +0.96
+
+ssl_uni_jitter_nopatch_restail_t104_causal_c24_20k
+                        raw  jitter1  jitter8    train
+  step                20000    20000    20000    20000
+  subjects             1000     1000     1000     1000
+  own-part SD          19.9     19.9     19.9     18.9
+  image t1             10.7     10.7     10.7     10.8
+  image flair           7.8      7.8      7.8      7.6
+  map t1               21.2     21.8     19.8     18.0
+  map flair            20.1     23.3     19.3     18.2
+  gap t1               19.7     19.4     18.6     17.2
+  gap flair            20.7     20.3     19.7     18.3
+  pooled t1            19.5     20.4     18.7     16.8
+  pooled flair         19.1     19.9     18.0     16.0
+  code t1              23.2     23.0     22.3     19.2
+  code flair           22.3     22.6     21.6     18.0
+  map t1 big           50.2     44.0     38.7     30.0
+  map flair big        28.9     41.6     27.1     25.4
+  code t1 big          52.4     52.3     51.5     39.7
+  code flair big       39.6     44.5     37.8     33.2
+  agree image         +0.86    +0.86    +0.86    +0.85
+  agree map           +0.58    +0.53    +0.59    +0.70
+  agree gap           +0.63    +0.63    +0.65    +0.71
+  agree pooled        +0.64    +0.61    +0.66    +0.75
+  agree code          +0.72    +0.72    +0.76    +0.89

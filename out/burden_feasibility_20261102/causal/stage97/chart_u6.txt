@@ -1,0 +1,63 @@
+  certificate: rebuild mean 0.0586 (<= 0.0628), worst direction 0.1505 (<= 0.1681); rho1 parent 0.35, chart 0.81 (null95 0.07)
+s97_c10_f97_s66: parent ssl_uni_jitter_nopatch_restail_t104_causal_nofield_fixedpos_abl_codebatch_predict1_c10_20k_a100_s66, shared k 10, 6-unit chart held-out losses 0.072 0.059 0.061 0.071 0.065
+  parent holds  last +0.49/+0.46  worst +0.51/+0.48  curves [4, 4]  rho1 0.35 | own brai 0.94/0.94 vent 0.79/0.72 burd 0.55/0.54 thic 0.72/0.71 temp 0.84/0.84 lr 0.89/0.88 sulc 0.68/0.75
+  linear fails  last -0.02/-0.02  worst +0.46/+0.42  curves [3, 4] | own brai 0.23/0.23 vent 0.71/0.65 burd 0.47/0.44 thic 0.48/0.48 temp 0.23/0.22 lr 0.56/0.56 sulc 0.12/0.13
+  chart  fails  last -0.02/-0.01  worst +0.30/+0.28  curves [2, 2]  rho1 0.81 | own brai 0.85/0.86 vent 0.59/0.55 burd 0.35/0.33 thic 0.44/0.41 temp 0.47/0.47 lr 0.87/0.87 sulc 0.32/0.36
+  certificate: rebuild mean 0.0980 (<= 0.1046), worst direction 0.1681 (<= 0.1852); rho1 parent 0.37, chart 0.81 (null95 0.06)
+s97_c10_f97_s67: parent ssl_uni_jitter_nopatch_restail_t104_causal_nofield_fixedpos_abl_codebatch_predict1_c10_20k_a100_s67, shared k 10, 6-unit chart held-out losses 0.113 0.099 0.111 0.105 0.101
+  parent holds  last +0.59/+0.58  worst +0.63/+0.59  curves [3, 3]  rho1 0.37 | own brai 0.94/0.94 vent 0.80/0.77 burd 0.64/0.62 thic 0.73/0.73 temp 0.80/0.83 lr 0.62/0.65 sulc 0.74/0.79
+  linear fails  last -0.02/-0.02  worst +0.51/+0.50  curves [2, 2] | own brai 0.87/0.86 vent 0.68/0.64 burd 0.51/0.51 thic 0.50/0.52 temp 0.11/0.11 lr 0.23/0.23 sulc 0.42/0.45
+  chart  fails  last -0.02/-0.02  worst +0.14/+0.13  curves [2, 2]  rho1 0.81 | own brai 0.83/0.83 vent 0.57/0.53 burd 0.15/0.13 thic 0.31/0.33 temp 0.75/0.77 lr 0.58/0.57 sulc 0.11/0.11
+  certificate: rebuild mean 0.0585 (<= 0.0624), worst direction 0.1306 (<= 0.1453); rho1 parent 0.26, chart 0.80 (null95 0.06)
+s97_c10_f97_s68: parent ssl_uni_jitter_nopatch_restail_t104_causal_nofield_fixedpos_abl_codebatch_predict1_c10_20k_a100_s68, shared k 10, 6-unit chart held-out losses 0.068 0.059 0.074 0.078 0.070
+  parent holds  last +0.45/+0.40  worst +0.53/+0.47  curves [4, 4]  rho1 0.26 | own brai 0.94/0.94 vent 0.71/0.63 burd 0.57/0.57 thic 0.75/0.77 temp 0.86/0.86 lr 0.79/0.81 sulc 0.67/0.71
+  linear fails  last -0.01/-0.01  worst +0.16/+0.14  curves [3, 3] | own brai 0.93/0.93 vent 0.56/0.50 burd 0.16/0.16 thic 0.69/0.72 temp 0.04/0.05 lr 0.22/0.26 sulc 0.18/0.18
+  chart  fails  last -0.02/-0.02  worst +0.30/+0.28  curves [1, 1]  rho1 0.80 | own brai 0.90/0.90 vent 0.47/0.44 burd 0.41/0.42 thic 0.59/0.63 temp 0.69/0.71 lr 0.55/0.60 sulc 0.10/0.09
+  certificate: rebuild mean 0.0603 (<= 0.0643), worst direction 0.1439 (<= 0.1557); rho1 parent 0.36, chart 0.83 (null95 0.06)
+s97_c10_f97_s69: parent ssl_uni_jitter_nopatch_restail_t104_causal_nofield_fixedpos_abl_codebatch_predict1_c10_20k_a100_s69, shared k 10, 6-unit chart held-out losses 0.066 0.058 0.062 0.064 0.060
+  parent holds  last +0.56/+0.54  worst +0.57/+0.56  curves [3, 3]  rho1 0.36 | own brai 0.94/0.95 vent 0.81/0.74 burd 0.58/0.58 thic 0.78/0.78 temp 0.87/0.87 lr 0.91/0.92 sulc 0.73/0.74
+  linear fails  last -0.02/-0.01  worst +0.40/+0.41  curves [3, 3] | own brai 0.31/0.32 vent 0.45/0.42 burd 0.44/0.44 thic 0.39/0.40 temp 0.23/0.22 lr 0.16/0.17 sulc 0.68/0.67
+  chart  fails  last -0.03/-0.03  worst +0.21/+0.23  curves [2, 2]  rho1 0.83 | own brai 0.89/0.90 vent 0.64/0.57 burd 0.22/0.24 thic 0.52/0.51 temp 0.31/0.31 lr 0.82/0.81 sulc 0.22/0.22
+  certificate: rebuild mean 0.0663 (<= 0.0709), worst direction 0.2155 (<= 0.2352); rho1 parent 0.06, chart 0.83 (null95 0.06)
+s97_c10_f97_s70: parent ssl_uni_jitter_nopatch_restail_t104_causal_nofield_fixedpos_abl_codebatch_predict1_c10_20k_a100_s70, shared k 10, 6-unit chart held-out losses 0.069 0.076 0.068 0.077 0.068
+  parent holds  last +0.61/+0.58  worst +0.61/+0.59  curves [3, 3]  rho1 0.06 | own brai 0.94/0.94 vent 0.81/0.77 burd 0.61/0.60 thic 0.78/0.78 temp 0.87/0.86 lr 0.88/0.88 sulc 0.70/0.74
+  linear fails  last -0.02/-0.02  worst +0.03/+0.03  curves [3, 3] | own brai 0.55/0.54 vent 0.62/0.58 burd 0.07/0.06 thic 0.09/0.11 temp 0.66/0.64 lr 0.56/0.56 sulc 0.51/0.54
+  chart  fails  last -0.02/-0.02  worst +0.31/+0.33  curves [1, 1]  rho1 0.83 | own brai 0.89/0.90 vent 0.70/0.65 burd 0.31/0.33 thic 0.57/0.54 temp 0.72/0.72 lr 0.81/0.79 sulc 0.16/0.19
+  certificate: rebuild mean 0.0857 (<= 0.0908), worst direction 0.1296 (<= 0.1430); rho1 parent 0.31, chart 0.70 (null95 0.06)
+s97_c10_f97_s71: parent ssl_uni_jitter_nopatch_restail_t104_causal_nofield_fixedpos_abl_codebatch_predict1_c10_20k_a100_s71, shared k 10, 6-unit chart held-out losses 0.120 0.084 0.091 0.094 0.122
+  parent holds  last +0.60/+0.58  worst +0.61/+0.60  curves [3, 3]  rho1 0.31 | own brai 0.93/0.94 vent 0.84/0.81 burd 0.62/0.62 thic 0.73/0.73 temp 0.84/0.83 lr 0.66/0.67 sulc 0.73/0.77
+  linear fails  last -0.01/-0.01  worst +0.42/+0.42  curves [2, 2] | own brai 0.48/0.49 vent 0.78/0.77 burd 0.42/0.42 thic 0.47/0.47 temp 0.30/0.28 lr 0.19/0.20 sulc 0.62/0.65
+  chart  fails  last -0.03/-0.03  worst +0.20/+0.15  curves [2, 3]  rho1 0.70 | own brai 0.84/0.86 vent 0.60/0.60 burd 0.22/0.17 thic 0.40/0.39 temp 0.40/0.40 lr 0.83/0.82 sulc 0.23/0.19
+  certificate: rebuild mean 0.0571 (<= 0.0605), worst direction 0.1638 (<= 0.1802); rho1 parent 0.45, chart 0.80 (null95 0.07)
+s97_c10_f97_s72: parent ssl_uni_jitter_nopatch_restail_t104_causal_nofield_fixedpos_abl_codebatch_predict1_c10_20k_a100_s72, shared k 10, 6-unit chart held-out losses 0.069 0.065 0.069 0.068 0.075
+  parent holds  last +0.48/+0.46  worst +0.51/+0.48  curves [4, 4]  rho1 0.45 | own brai 0.94/0.94 vent 0.59/0.60 burd 0.57/0.55 thic 0.76/0.73 temp 0.78/0.81 lr 0.91/0.92 sulc 0.73/0.79
+  linear fails  last -0.01/-0.01  worst +0.12/+0.11  curves [3, 3] | own brai 0.48/0.48 vent 0.21/0.21 burd 0.43/0.42 thic 0.34/0.33 temp 0.31/0.31 lr 0.47/0.49 sulc 0.67/0.71
+  chart  fails  last -0.01/-0.01  worst +0.21/+0.21  curves [3, 2]  rho1 0.80 | own brai 0.87/0.88 vent 0.24/0.24 burd 0.47/0.48 thic 0.56/0.56 temp 0.73/0.72 lr 0.35/0.36 sulc 0.15/0.16
+  certificate: rebuild mean 0.0567 (<= 0.0602), worst direction 0.1768 (<= 0.1940); rho1 parent 0.38, chart 0.81 (null95 0.06)
+s97_c10_f97_s73: parent ssl_uni_jitter_nopatch_restail_t104_causal_nofield_fixedpos_abl_codebatch_predict1_c10_20k_a100_s73, shared k 10, 6-unit chart held-out losses 0.073 0.061 0.061 0.058 0.067
+  parent holds  last +0.57/+0.59  worst +0.57/+0.59  curves [3, 3]  rho1 0.38 | own brai 0.94/0.94 vent 0.80/0.75 burd 0.58/0.61 thic 0.74/0.76 temp 0.79/0.79 lr 0.92/0.92 sulc 0.61/0.73
+  linear fails  last -0.02/-0.02  worst -0.01/-0.02  curves [3, 3] | own brai 0.90/0.90 vent 0.34/0.30 burd 0.12/0.13 thic 0.57/0.60 temp 0.26/0.27 lr 0.42/0.40 sulc 0.45/0.53
+  chart  fails  last -0.02/-0.02  worst +0.32/+0.35  curves [1, 1]  rho1 0.81 | own brai 0.92/0.91 vent 0.63/0.56 burd 0.39/0.44 thic 0.56/0.57 temp 0.75/0.75 lr 0.73/0.72 sulc 0.12/0.11
+  certificate: rebuild mean 0.0772 (<= 0.0821), worst direction 0.1268 (<= 0.1437); rho1 parent 0.43, chart 0.79 (null95 0.06)
+s97_c10_f97_s74: parent ssl_uni_jitter_nopatch_restail_t104_causal_nofield_fixedpos_abl_codebatch_predict1_c10_20k_a100_s74, shared k 10, 6-unit chart held-out losses 0.078 0.075 0.084 0.100 0.111
+  parent holds  last +0.52/+0.47  worst +0.54/+0.53  curves [3, 4]  rho1 0.43 | own brai 0.94/0.93 vent 0.76/0.73 burd 0.58/0.57 thic 0.72/0.74 temp 0.84/0.85 lr 0.67/0.67 sulc 0.69/0.74
+  linear fails  last -0.02/-0.02  worst +0.36/+0.36  curves [3, 3] | own brai 0.33/0.34 vent 0.44/0.41 burd 0.46/0.46 thic 0.38/0.41 temp 0.40/0.42 lr 0.26/0.27 sulc 0.64/0.67
+  chart  fails  last -0.02/-0.02  worst +0.27/+0.26  curves [1, 1]  rho1 0.79 | own brai 0.89/0.90 vent 0.54/0.51 burd 0.30/0.28 thic 0.33/0.34 temp 0.54/0.56 lr 0.75/0.72 sulc 0.33/0.35
+  certificate: rebuild mean 0.0575 (<= 0.0613), worst direction 0.1498 (<= 0.1637); rho1 parent 0.34, chart 0.79 (null95 0.06)
+s97_c10_f97_s75: parent ssl_uni_jitter_nopatch_restail_t104_causal_nofield_fixedpos_abl_codebatch_predict1_c10_20k_a100_s75, shared k 10, 6-unit chart held-out losses 0.067 0.066 0.062 0.066 0.065
+  parent holds  last +0.61/+0.61  worst +0.62/+0.62  curves [3, 3]  rho1 0.34 | own brai 0.94/0.94 vent 0.84/0.78 burd 0.62/0.63 thic 0.76/0.75 temp 0.85/0.85 lr 0.90/0.90 sulc 0.72/0.77
+  linear fails  last -0.01/-0.02  worst +0.58/+0.58  curves [3, 3] | own brai 0.37/0.37 vent 0.77/0.72 burd 0.58/0.58 thic 0.13/0.12 temp 0.28/0.26 lr 0.28/0.27 sulc 0.48/0.53
+  chart  fails  last -0.02/-0.03  worst +0.50/+0.50  curves [1, 1]  rho1 0.79 | own brai 0.90/0.89 vent 0.60/0.53 burd 0.52/0.53 thic 0.50/0.46 temp 0.77/0.77 lr 0.72/0.70 sulc 0.17/0.19
+
+cell s97_c10_f97 (6-unit charts)
+  s97_c10_f97_s66 parent holds rho1 0.35  linear fails  chart fails rho1 0.81
+  s97_c10_f97_s67 parent holds rho1 0.37  linear fails  chart fails rho1 0.81
+  s97_c10_f97_s68 parent holds rho1 0.26  linear fails  chart fails rho1 0.80
+  s97_c10_f97_s69 parent holds rho1 0.36  linear fails  chart fails rho1 0.83
+  s97_c10_f97_s70 parent holds rho1 0.06  linear fails  chart fails rho1 0.83
+  s97_c10_f97_s71 parent holds rho1 0.31  linear fails  chart fails rho1 0.70
+  s97_c10_f97_s72 parent holds rho1 0.45  linear fails  chart fails rho1 0.80
+  s97_c10_f97_s73 parent holds rho1 0.38  linear fails  chart fails rho1 0.81
+  s97_c10_f97_s74 parent holds rho1 0.43  linear fails  chart fails rho1 0.79
+  s97_c10_f97_s75 parent holds rho1 0.34  linear fails  chart fails rho1 0.79
+  parents holding 10 of 10; chart holds in 0, linear chart in 0: fails

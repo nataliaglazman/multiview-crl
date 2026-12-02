@@ -1,0 +1,12 @@
+c8_20k_flair_t1_gap                      source style 0.03  other style -0.00  content (7 factors + lesion centre) 0.10  content + source style 0.13
+c8_20k_flair_t1_image                    source style 0.04  other style -0.00  content (7 factors + lesion centre) 0.15  content + source style 0.21
+c8_20k_s3_flair_t1_gap                   source style 0.04  other style -0.00  content (7 factors + lesion centre) 0.17  content + source style 0.24
+c8_20k_s3_flair_t1_image                 source style 0.03  other style -0.00  content (7 factors + lesion centre) 0.21  content + source style 0.26
+c8_20k_s3_t1_flair_gap                   source style 0.06  other style -0.00  content (7 factors + lesion centre) 0.05  content + source style 0.13
+c8_20k_s3_t1_flair_image                 source style 0.05  other style -0.00  content (7 factors + lesion centre) 0.07  content + source style 0.10
+c8_20k_s4_flair_t1_gap                   source style 0.02  other style -0.00  content (7 factors + lesion centre) 0.16  content + source style 0.19
+c8_20k_s4_flair_t1_image                 source style 0.02  other style -0.00  content (7 factors + lesion centre) 0.20  content + source style 0.22
+c8_20k_s4_t1_flair_gap                   source style -0.00  other style -0.00  content (7 factors + lesion centre) -0.01  content + source style -0.01
+c8_20k_s4_t1_flair_image                 source style 0.04  other style -0.00  content (7 factors + lesion centre) 0.16  content + source style 0.19
+c8_20k_t1_flair_gap                      source style 0.04  other style -0.00  content (7 factors + lesion centre) 0.13  content + source style 0.18
+c8_20k_t1_flair_image                    source style 0.04  other style -0.00  content (7 factors + lesion centre) 0.11  content + source style 0.15

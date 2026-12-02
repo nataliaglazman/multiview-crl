@@ -1,0 +1,14 @@
+== Faint factor check S4 (regime A, 2,000 subjects, batch 32): complete codes of 6 seeds; factor 4's reading
+   enters each view's input multiplied by a; style = independent inputs per view
+   a     style  w5     w8     | factor 4's R2 at w5, w8 (min over views, mean over seeds)
+   1.0   0      6/6    6/6    | 0.98, 0.97
+   1.0   4      6/6    6/6    | 0.75, 0.69
+   0.3   0      6/6    6/6    | 0.98, 0.98
+   0.3   4      6/6    6/6    | 0.71, 0.69
+   0.1   0      6/6    6/6    | 0.96, 0.97
+   0.1   4      0/6    0/6    | -0.00, 0.06
+
+S4-0, the control (a 1, no style, width 5: 6/6 complete): met
+S4a, does faintness cause failures (a .1, width 5, incomplete: no style 0/6, style 6/6): works
+S4b, does width fix it (a .1, incomplete at width 5: 6, at 8: 6): fails
+S4c, which factor (factor 4 lost in 12 of 12 incomplete codes): works

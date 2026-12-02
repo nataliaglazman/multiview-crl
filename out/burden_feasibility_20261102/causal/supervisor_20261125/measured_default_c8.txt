@@ -1,0 +1,52 @@
+assessing ssl_uni_jitter_nopatch_restail_t104_causal_nofield_fixedpos_abl_codebatch_predict1_c8_20k_s3
+ssl_uni_jitter_nopatch_restail_t104_causal_nofield_fixedpos_abl_codebatch_predict1_c8_20k_s3  step 20000, 8 units, bank bank_causal_nofield_fixedpos; anchors brain, ventricle, thickness, temporal as their measured values (label noise 0.0)
+  truth among the anchors, concealed factors latent: brain - thickness, brain - ventricle, temporal - thickness, temporal - ventricle (induced); the SCM's edges touching a concealed factor: burden -> temporal, temporal -> sulcal, ventricle -> burden
+  ceilings, PC on the test subjects' true variables (300 rows x 20):
+    the anchors: F1 0.75 ± 0.00; truth edges held brain - thickness 1.00, brain - ventricle 1.00, temporal - thickness 1.00, temporal - ventricle (induced) 0.00; false edges per graph 1.0
+    all seven factors, against the SCM: F1 0.83 ± 0.02; edges held brain - thickness 1.00, brain - ventricle 1.00, burden - temporal 0.00, burden - ventricle 1.00, sulcal - temporal 1.00, temporal - thickness 1.00; temporal - ventricle (induced) 0.00; false edges per graph 1.1
+  trained code:
+    step 1, anchored slots, test R2 T1 / FLAIR: brain 0.94 / 0.94, ventricle 0.92 / 0.92, thickness 0.92 / 0.92, temporal 0.93 / 0.92
+    step 2, novel block: 3 components. Each shared direction taken: held-out agreement (null95), and R2 from the other view's anchors and counted factors (dropped at 0.2 or above): 0.99 (0.09) R2 0.47 dropped, 0.98 (0.09) R2 0.01, 0.97 (0.10) R2 0.42 dropped, 0.91 (0.10) R2 0.03, 0.90 (0.10) R2 0.05, 0.55 (0.09) R2 0.38 dropped; stopped at 0.47 (0.09)
+    block content, R2 of supervised readouts (scoring only), T1 / FLAIR:
+      burden own   full code 0.55 / 0.55, block 0.58 / 0.58, dropped directions 0.04 / 0.04
+      lr own       full code 0.92 / 0.92, block 0.90 / 0.90, dropped directions 0.02 / 0.02
+      sulcal own   full code 0.72 / 0.76, block 0.72 / 0.72, dropped directions 0.03 / 0.04
+      lesion x     full code 0.33 / 0.28, block 0.09 / 0.08, dropped directions -0.00 / -0.00
+      lesion y     full code 0.69 / 0.68, block 0.04 / 0.04, dropped directions 0.04 / 0.05
+      lesion z     full code 0.46 / 0.45, block 0.03 / 0.04, dropped directions 0.04 / 0.03
+    step 2 trace, each direction examined, with the targets it correlates with at |r| .3 or more:
+       1 0.99 R2 0.47 dropped: -
+       2 0.98 R2 0.01 counted: lr own 0.95 / 0.95, lesion x 0.30 / 0.28
+       3 0.97 R2 0.42 dropped: -
+       4 0.91 R2 0.03 counted: burden own 0.65 / 0.64, sulcal own 0.50 / 0.50
+       5 0.90 R2 0.05 counted: sulcal own 0.68 / 0.67, burden own 0.41 / 0.45
+       6 0.55 R2 0.38 dropped: -
+       7 0.47 stop: -
+    step 3, each component named after a concealed target, |r| (random rotations of the block: mean |r| 0.71 / 0.71, T1 / FLAIR):
+      T1    cca: lr own 0.95, burden own 0.65, sulcal own 0.68
+      T1    ica: lr own 0.94, burden own 0.63, sulcal own 0.72
+      FLAIR cca: lr own 0.95, burden own 0.64, sulcal own 0.67
+      FLAIR ica: lr own 0.95, sulcal own 0.82, burden own 0.74
+    step 4, PC on the anchors and the components, T1 / FLAIR: F1 against the anchors' truth 0.74 ± 0.05 / 0.72 ± 0.06
+      truth edges held brain - thickness 1.00 / 1.00, brain - ventricle 1.00 / 1.00, temporal - thickness 1.00 / 1.00, temporal - ventricle (induced) 0.10 / 0.05
+      false edges among the anchors per graph 1.0 / 1.0; edges touching a component per graph 0.3 / 0.4 (all false; chance at most about 0.8)
+  untrained twin (floor):
+    step 1, anchored slots, test R2 T1 / FLAIR: brain 0.24 / 0.33, ventricle 0.10 / 0.18, thickness 0.14 / 0.28, temporal 0.11 / 0.15
+    step 2, novel block: 0 components. Each shared direction taken: held-out agreement (null95), and R2 from the other view's anchors and counted factors (dropped at 0.2 or above): none; stopped at 0.38 (0.09)
+    block content, R2 of supervised readouts (scoring only), T1 / FLAIR:
+      burden own   full code 0.00 / -0.01, block 0.00 / 0.00, dropped directions 0.00 / 0.00
+      lr own       full code -0.01 / 0.00, block 0.00 / 0.00, dropped directions 0.00 / 0.00
+      sulcal own   full code 0.00 / -0.00, block 0.00 / 0.00, dropped directions 0.00 / 0.00
+      lesion x     full code 0.01 / 0.13, block 0.00 / 0.00, dropped directions 0.00 / 0.00
+      lesion y     full code 0.26 / 0.22, block 0.00 / 0.00, dropped directions 0.00 / 0.00
+      lesion z     full code 0.14 / 0.13, block 0.00 / 0.00, dropped directions 0.00 / 0.00
+    step 2 trace, each direction examined, with the targets it correlates with at |r| .3 or more:
+       1 0.38 stop: -
+    step 3, each component named after a concealed target, |r| (random rotations of the block: mean |r| -, T1 / FLAIR):
+      T1    cca: none
+      T1    ica: none
+      FLAIR cca: none
+      FLAIR ica: none
+    step 4, PC on the anchors and the components, T1 / FLAIR: F1 against the anchors' truth 0.75 ± 0.00 / 0.75 ± 0.00
+      truth edges held brain - thickness 1.00 / 1.00, brain - ventricle 1.00 / 1.00, temporal - thickness 1.00 / 1.00, temporal - ventricle (induced) 0.00 / 0.00
+      false edges among the anchors per graph 1.0 / 1.0; edges touching a component per graph 0.0 / 0.0 (all false; chance at most about 0.0)

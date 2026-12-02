@@ -1,0 +1,66 @@
+Stage 105 (/home/ng24/projects/multiview-crl/out/burden_feasibility_20261102/causal/stage105/score.json). Subjects per anchor, training + held-out: views within 30 days (the rules' subjects); every subject with the anchor (described)
+  icv          990 + 385; 1075 + 412
+  brain        977 + 383; 1062 + 410
+  ventricle    982 + 384; 1067 + 411
+  hippocampus  934 + 366; 1018 + 393
+  thickness    740 + 279; 822 + 306
+  wmh          977 + 383; 1062 + 410
+  asymmetry    759 + 286; 841 + 313
+
+H1, training put anatomy in the code: WORKS
+  16-unit pick: adjusted anchors read >= 0.10 above the untrained twin: T1 5 of 6, FLAIR 5 of 6
+  20-unit pick: adjusted anchors read >= 0.10 above the untrained twin: T1 6 of 6, FLAIR 5 of 6
+  32-unit pick: adjusted anchors read >= 0.10 above the untrained twin: T1 6 of 6, FLAIR 6 of 6
+
+H2, the method's chart keeps its parent's anatomy: UNRESOLVED (largest drop +0.055)
+  16 units, chart at 11: T1 icv -0.006 brain +0.005 ventricle +0.006 hippocampus +0.028 thickness -0.006 wmh +0.012 asymmetry -0.041; FLAIR icv +0.010 brain +0.025 ventricle +0.005 hippocampus +0.024 thickness -0.013 wmh +0.008 asymmetry -0.033
+  20 units, chart at 14: T1 icv +0.026 brain +0.007 ventricle +0.016 hippocampus +0.006 thickness +0.055 wmh -0.008 asymmetry -0.020; FLAIR icv +0.048 brain +0.028 ventricle +0.019 hippocampus +0.004 thickness +0.014 wmh -0.003 asymmetry -0.032
+  32 units, chart at 24 (described): T1 icv -0.028 brain -0.035 ventricle +0.001 hippocampus +0.000 thickness +0.034 wmh -0.009 asymmetry -0.019; FLAIR icv -0.014 brain -0.051 ventricle -0.001 hippocampus +0.003 thickness +0.033 wmh +0.000 asymmetry +0.002
+
+H3 (described): the anchor width beside the label-free reading
+  adni_codebatch_predict1_c16_20k_s2: anchors need 9 units; the label-free reading is 10
+  adni_codebatch_predict1_c16_20k_s42: anchors need 8 units; the label-free reading is 9
+  adni_codebatch_predict1_c16_20k_s1: anchors need 8 units; the label-free reading is 10
+  adni_codebatch_predict1_c20_20k_s42: anchors need 11 units; the label-free reading is 13
+  adni_codebatch_predict1_c20_20k_s1: anchors need 12 units; the label-free reading is 13
+  adni_codebatch_predict1_c20_20k_s2: anchors need 9 units; the label-free reading is 10
+  adni_codebatch_predict1_c32_20k_s1: anchors need 15 units; the label-free reading is 23
+  adni_codebatch_predict1_c32_20k_s42: anchors need 12 units; the label-free reading is 20
+  adni_codebatch_predict1_c32_20k_s2: anchors need 12 units; the label-free reading is 19
+
+Described: held-out R2 by representation (kernel; T1 / FLAIR)
+                                                        icv         brain     ventricle   hippocampus     thickness           wmh     asymmetry
+  adni_codebatch_predict1_c16_20k_s2          +0.55 / +0.54 +0.46 / +0.54 +0.78 / +0.76 +0.36 / +0.37 +0.10 / +0.12 +0.25 / +0.23 -0.02 / -0.01
+  adni_codebatch_predict1_c20_20k_s42         +0.59 / +0.55 +0.54 / +0.57 +0.78 / +0.76 +0.39 / +0.42 +0.09 / +0.10 +0.25 / +0.29 -0.04 / -0.01
+  adni_codebatch_predict1_c32_20k_s1          +0.56 / +0.56 +0.55 / +0.57 +0.78 / +0.77 +0.35 / +0.37 +0.13 / +0.13 +0.28 / +0.28 -0.06 / -0.03
+  adni_codebatch_predict1_c16_20k_s2@untrained+0.23 / +0.26 +0.22 / +0.24 +0.04 / +0.15 +0.07 / +0.16 -0.08 / -0.02 +0.00 / +0.09 -0.04 / -0.09
+  adni_codebatch_predict1_c20_20k_s42@untrained+0.36 / +0.39 +0.30 / +0.24 +0.04 / +0.08 +0.16 / +0.05 -0.06 / -0.08 -0.00 / +0.07 -0.19 / -0.07
+  adni_codebatch_predict1_c32_20k_s1@untrained+0.29 / +0.32 +0.16 / +0.33 -0.02 / +0.21 +0.13 / +0.19 -0.23 / -0.00 -0.08 / +0.14 -0.29 / -0.20
+  adni_codebatch_predict1_c16_20k_s2_u11      +0.56 / +0.54 +0.45 / +0.52 +0.78 / +0.75 +0.34 / +0.34 +0.11 / +0.13 +0.23 / +0.22 +0.02 / +0.03
+  adni_codebatch_predict1_c20_20k_s42_u14     +0.56 / +0.50 +0.53 / +0.55 +0.77 / +0.75 +0.38 / +0.41 +0.04 / +0.08 +0.25 / +0.29 -0.02 / +0.02
+  adni_codebatch_predict1_c32_20k_s1_u24      +0.58 / +0.58 +0.59 / +0.62 +0.78 / +0.77 +0.35 / +0.36 +0.10 / +0.09 +0.29 / +0.28 -0.04 / -0.04
+  image                                       +0.57 / +0.53 +0.52 / +0.54 +0.80 / +0.77 +0.35 / +0.44 +0.10 / +0.13 +0.31 / +0.55 +0.12 / +0.05
+
+Described: site (PTID prefix) read from the code, balanced accuracy T1 / FLAIR (chance)
+  adni_codebatch_predict1_c16_20k_s42          0.05 / 0.04 (0.024, 42 sites)
+  adni_codebatch_predict1_c16_20k_s1           0.06 / 0.06 (0.024, 42 sites)
+  adni_codebatch_predict1_c16_20k_s2           0.05 / 0.06 (0.024, 42 sites)
+  adni_codebatch_predict1_c20_20k_s42          0.06 / 0.09 (0.024, 42 sites)
+  adni_codebatch_predict1_c20_20k_s1           0.07 / 0.07 (0.024, 42 sites)
+  adni_codebatch_predict1_c20_20k_s2           0.06 / 0.05 (0.024, 42 sites)
+  adni_codebatch_predict1_c32_20k_s42          0.08 / 0.06 (0.024, 42 sites)
+  adni_codebatch_predict1_c32_20k_s1           0.07 / 0.07 (0.024, 42 sites)
+  adni_codebatch_predict1_c32_20k_s2           0.05 / 0.03 (0.024, 42 sites)
+  adni_codebatch_predict1_c16_20k_s42@untrained 0.03 / 0.03 (0.024, 42 sites)
+  adni_codebatch_predict1_c16_20k_s1@untrained 0.02 / 0.02 (0.024, 42 sites)
+  adni_codebatch_predict1_c16_20k_s2@untrained 0.02 / 0.04 (0.024, 42 sites)
+  adni_codebatch_predict1_c20_20k_s42@untrained 0.04 / 0.04 (0.024, 42 sites)
+  adni_codebatch_predict1_c20_20k_s1@untrained 0.03 / 0.01 (0.024, 42 sites)
+  adni_codebatch_predict1_c20_20k_s2@untrained 0.04 / 0.05 (0.024, 42 sites)
+  adni_codebatch_predict1_c32_20k_s42@untrained 0.03 / 0.04 (0.024, 42 sites)
+  adni_codebatch_predict1_c32_20k_s1@untrained 0.03 / 0.03 (0.024, 42 sites)
+  adni_codebatch_predict1_c32_20k_s2@untrained 0.03 / 0.04 (0.024, 42 sites)
+  adni_codebatch_predict1_c16_20k_s2_u11       0.06 / 0.06 (0.024, 42 sites)
+  adni_codebatch_predict1_c20_20k_s42_u14      0.06 / 0.07 (0.024, 42 sites)
+  adni_codebatch_predict1_c32_20k_s1_u24       0.06 / 0.07 (0.024, 42 sites)
+  image                                        0.10 / 0.11 (0.024, 42 sites)

@@ -18,6 +18,9 @@ causal_adj.npy (9 x 9, parent by child).
 --lesion-position fixed (a diagnostic) puts the lesion at the white-matter voxel nearest FIXED_CENTRE that can hold it,
 instead of at its drawn position, so the lesion's position is no longer a latent of its own: it moves only with the
 anatomy. The position is still drawn, so every other latent, the lesion's size and every image's style are unchanged.
+--lesion-position sections (stage 87) keeps a coarse position: the lesion goes to the white-matter voxel nearest the one
+of SECTION_CENTRES closest to the position the renderer drew for it, so the position is reduced to one of four
+sections, again with no new random draw.
 Writes {split}_{t1_00,t1_04,flair}.npy (float16), {split}_{zc,vox}.npy, {split}_cells.npy (16^3 mean load).
 """
 
@@ -48,6 +51,10 @@ CAUSAL_EDGES = ((0, 1), (1, 2), (0, 5), (2, 6), (5, 6), (6, 8))
 # on 200 training subjects of the causal bank: total SD 2.7 voxels against 12.1 with drawn positions; 56% of subjects
 # get exactly this voxel.
 FIXED_CENTRE = (27, 22, 37)
+# --lesion-position sections: k-means (k = 4, seed 0) of the drawn lesion positions of bank_causal_nofield's 2,000
+# training subjects (each the load-weighted centre of its 16^3 train_cells, in 64^3 voxels), rounded; each centre's
+# section held 23-27% of them.
+SECTION_CENTRES = ((23, 27, 32), (24, 37, 31), (40, 32, 37), (40, 31, 27))
 
 
 def causal_scm(seed):
@@ -119,19 +126,53 @@ def fixed_quantiles(white, spacing, reach, target):
     ]
 
 
+def drawn_voxel(white, spacing, reach, quantiles):
+    """The voxel (64^3 indices) where the renderer's _burden_in_white_matter puts one lesion for its placement
+    ``quantiles`` (x, y, z), by the renderer's own admissible set and x, y|x, z|x,y choice. None if no voxel fits."""
+    positions = np.argwhere(white)
+    if not len(positions):
+        return None
+    lower, upper = positions.min(0), positions.max(0) + 1
+    box = white[tuple(slice(int(a), int(c)) for a, c in zip(lower, upper))]
+    admissible = distance_transform_edt(np.pad(box, 1), sampling=spacing)[1:-1, 1:-1, 1:-1] > reach + 1e-7
+    if not admissible.any():
+        return None
+
+    def choose(counts, quantile):
+        cumulative = np.cumsum(counts, dtype=np.int64)
+        return int(np.searchsorted(cumulative, quantile * cumulative[-1], side="right"))
+
+    qx, qy, qz = (float(v) for v in np.asarray(quantiles, dtype=np.float64).reshape(3))
+    ix = choose(admissible.sum((1, 2)), qx)
+    iy = choose(admissible[ix].sum(1), qy)
+    iz = choose(admissible[ix, iy], qz)
+    return lower + np.array([ix, iy, iz])
+
+
+def section_of(voxel):
+    """The index of the SECTION_CENTRES entry nearest a 64^3 voxel."""
+    return int(np.argmin(np.linalg.norm(np.asarray(SECTION_CENTRES) - np.asarray(voxel), axis=1)))
+
+
 def set_position(renderer, position):
-    """--lesion-position fixed on one renderer: its one lesion goes to the admissible voxel nearest FIXED_CENTRE in
-    place of the drawn placement quantiles. The sphere, its size and its containment stay the renderer's own."""
+    """--lesion-position fixed or sections on one renderer: its one lesion goes to the admissible voxel nearest
+    FIXED_CENTRE, or nearest the section centre closest to its drawn position, in place of the drawn placement
+    quantiles. The sphere, its size and its containment stay the renderer's own."""
     if position == "random":
         return
     if renderer.lesion_count != 1:
-        raise ValueError("--lesion-position fixed places one lesion")
+        raise ValueError(f"--lesion-position {position} places one lesion")
     real = renderer._burden_in_white_matter
     spacing = 2.0 / (renderer.res - 1)
     reach = renderer.lesion_radius + spacing / 2
 
     def place(tissue_map, burden, quantiles):
-        q = fixed_quantiles(tissue_map.detach().cpu().numpy() == 2, spacing, reach, FIXED_CENTRE)
+        white = tissue_map.detach().cpu().numpy() == 2
+        target = FIXED_CENTRE
+        if position == "sections":
+            drawn = drawn_voxel(white, spacing, reach, quantiles.detach().double().cpu().numpy()[0])
+            target = None if drawn is None else SECTION_CENTRES[section_of(drawn)]
+        q = None if target is None else fixed_quantiles(white, spacing, reach, target)
         return real(tissue_map, burden, quantiles if q is None else torch.tensor(q, dtype=torch.float64))
 
     renderer._burden_in_white_matter = place
@@ -230,7 +271,7 @@ def main():
     p.add_argument("--causal", action="store_true")
     p.add_argument("--field", choices=("lesion", "smooth", "off"), default="lesion")
     p.add_argument("--gain", choices=("on", "off"), default="on")
-    p.add_argument("--lesion-position", choices=("random", "fixed"), default="random")
+    p.add_argument("--lesion-position", choices=("random", "fixed", "sections"), default="random")
     p.add_argument("--sizes", type=int, nargs=3, default=[2000, 400, 1000], metavar=("TRAIN", "VAL", "TEST"))
     a = p.parse_args()
     os.makedirs(a.root, exist_ok=True)

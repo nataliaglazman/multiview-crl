@@ -41,6 +41,34 @@ class ContinueCheckTest(unittest.TestCase):
         self.assertEqual(CC.rules({42: dips})[42], "lost")
         self.assertEqual(CC.rules({42: wobbly})[42], "unstable")
 
+    def test_rules_86b(self):
+        def series(lasts, holds=()):
+            return [(120000, False, (0.09, 0.10))] + [(120000 + 10000 * (i + 1), i in holds, last)
+                                                       for i, last in enumerate(lasts)]
+        rising = [(0.11, 0.12), (0.12, 0.13), (0.13, 0.14), (0.15, 0.15), (0.16, 0.17), (0.18, 0.19)]
+        flat = [(0.10, 0.10)] * 6
+        one_view = rising[:4] + [(0.20, 0.13), (0.21, 0.14)]
+        self.assertEqual(CC.rules_86b({4: series(rising)})[4], "still creeping")
+        self.assertEqual(CC.rules_86b({4: series(flat)})[4], "stalled")
+        self.assertEqual(CC.rules_86b({4: series(one_view)})[4], "stalled")
+        late = rising[:4] + [(0.41, 0.42), (0.43, 0.44)]
+        self.assertEqual(CC.rules_86b({4: series(late, holds={4, 5})})[4], "repaired")
+        self.assertEqual(CC.rules_86b({4: series(late, holds={4})})[4], "still creeping")
+
+    def test_stage_86b_starts_from_stage_86s_last_checkpoint(self):
+        cfg = CC.STAGES["86b"]
+        self.assertEqual(cfg["start"], 120000)
+        self.assertEqual(cfg["starts"][4].name, f"{CC.P86}_s4_at120000")
+        self.assertEqual(cfg["starts"][4].parent, CC.STAGES["86"]["at"])
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp = Path(tmp)
+            run = tmp / "runs" / "x_plus40k_plus60k_plus60k_a100_s4"
+            run.mkdir(parents=True)
+            (run / "report.json").write_text("{}")
+            (run / "model_10000.pt").write_bytes(b"w")
+            pairs = CC.points([run], at=tmp / "at", starts=cfg["starts"], start=cfg["start"])
+            self.assertEqual([p.split("=")[0] for p in pairs], ["cont_at120000_s4", "cont_at130000_s4"])
+
 
 if __name__ == "__main__":
     unittest.main()

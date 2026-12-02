@@ -1,0 +1,21 @@
+adni_codebatch_predict1_c20_20k_s1: s 20, reads 13, band [0.063, 0.129), knee 11, score 0.194  TwoNN 11.59 / 11.38 (sphere 11.07 / 11.02)
+  bounds 2:1.125 3:1.082 4:1.011 5:0.952 6:0.840 7:0.773 8:0.645 9:0.597 10:0.655 11:0.214 12:0.129 13:0.063 14:0.040 15:0.030 16:0.034 17:0.026 18:0.011 19:0.006
+  directions on unseen subjects: 20 above 0.5, 18 above 0.8, 8 above 0.9 (on held-out training subjects: 19 above .9)
+  unseen r 0.99 0.96 0.97 0.97 0.94 0.92 0.91 0.90 0.89 0.87 0.88 0.83 0.82 0.87 0.86 0.86 0.82 0.81 0.77 0.73
+adni_codebatch_predict1_c20_20k_s2: s 20, reads 10, band [0.041, 0.419), knee 10, score -0.672  TwoNN 9.56 / 10.16 (sphere 9.15 / 9.87)
+  bounds 2:1.115 3:1.109 4:1.035 5:0.895 6:0.742 7:0.659 8:0.469 9:0.419 10:0.041 11:0.042 12:0.035 13:0.040 14:0.025 15:0.032 16:0.033 17:0.017 18:0.013 19:0.012
+  directions on unseen subjects: 20 above 0.5, 19 above 0.8, 9 above 0.9 (on held-out training subjects: 20 above .9)
+  unseen r 0.99 0.96 0.98 0.97 0.96 0.94 0.92 0.90 0.90 0.90 0.89 0.89 0.87 0.86 0.84 0.81 0.86 0.85 0.84 0.76
+adni_codebatch_predict1_c20_20k_s42: s 20, reads 13, band [0.047, 0.243), knee 10, score 0.207  TwoNN 11.12 / 11.63 (sphere 10.86 / 10.93)
+  bounds 2:1.105 3:1.125 4:1.023 5:0.865 6:0.752 7:0.756 8:0.623 9:0.596 10:0.354 11:0.285 12:0.243 13:0.047 14:0.025 15:0.025 16:0.019 17:0.012 18:0.013 19:0.008
+  directions on unseen subjects: 20 above 0.5, 16 above 0.8, 8 above 0.9 (on held-out training subjects: 20 above .9)
+  unseen r 0.99 0.97 0.96 0.97 0.93 0.93 0.92 0.88 0.91 0.89 0.89 0.84 0.87 0.85 0.78 0.82 0.81 0.77 0.76 0.76
+
+pick adni_codebatch_predict1_c20_20k_s42 (cross-seed score 0.207): k = 13
+  rule 1 (k 13 against 17): run C once more at 16 units
+  rule 2 (band [0.047, 0.243) contains .05-.15): works
+  adni_codebatch_predict1_c20_20k_s1: 3 targets
+  adni_codebatch_predict1_c20_20k_s2: 3 targets
+  adni_codebatch_predict1_c20_20k_s42: 3 targets
+  adni_codebatch_predict1_c20_20k_s42_u14: 2 targets
+D: adni_codebatch_predict1_c20_20k_s42 charted at k + 1 = 14 units: worst-direction bound 0.025; cross-seed score 0.185 against its parent's 0.207 (-0.021; rule 3 described only)

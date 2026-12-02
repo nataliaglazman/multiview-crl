@@ -1,0 +1,139 @@
+--- warm.py (1bf7c96, sha256 69506dc9)
++++ warm_an.py
+@@ -52,6 +52,16 @@
+                 --critic-lr sets their learning rate (default 1e-3, their own AdamW group without weight decay). The
+                 weights are logged at each eval. Needs TailCode pooling and InfoNCE, and none of --queue,
+                 --hard-negatives, --half-views or --supervise; remainder and both need --remainder-units.
++  --anisotropic  AnInfoNCE (Rusak et al., AISTATS 2025, eq. 3) in place of the main InfoNCE (HANDOFF stage 100; this
++                file is the cluster's tracked warm.py, sha256 69506dc9..., plus this option). Each view is standardized
++                over the batch and put on the unit sphere, as for the recipe's cosine; a pair's similarity is minus its
++                squared distance weighted by one learnable positive weight per code unit, shared by the two views, with
++                no temperature: the weights' size takes its place. They start at 1 / (2 tau), where the logits are
++                (cosine - 1) / tau, so step 0 is the recipe's loss. --critic-lr sets their learning rate (default 1e-3,
++                their own AdamW group without weight decay, on the log of the weights). They are logged at each eval
++                with the critic weights (as "an"), and the recipe's cosine loss on the same code is logged as "cosine".
++                Needs TailCode pooling, InfoNCE and --patch-weight 0, and none of --queue, --hard-negatives,
++                --critic-weights, --entropy-units, --projector, --tau, --half-views, --remainder-units or --supervise.
+   --supervise volume  a diagnostic, never the method: in place of the global InfoNCE, each view's code units are read
+                 by their own linear map and regressed (MSE) on the rendered lesion volume, standardized on the training
+                 subjects, so the recipe's backbone, pool and head are trained with labels along the code's own path,
+@@ -143,7 +153,8 @@
+         [--t1key t1_00] [--uniform | --code-batches K] [--queue N] [--decorrelate W] [--group-dropout P]
+         [--jitter V] [--rotate D] [--shared-jitter] [--patch-weight W] [--content-units N] [--seed S]
+         [--remainder-units K [--remainder-neighbours M] [--remainder-every N] [--remainder-weight W]
+-         [--remainder-space main|gap]] [--critic-weights main|remainder|both [--critic-lr LR]] [--supervise volume]
++         [--remainder-space main|gap]] [--critic-weights main|remainder|both [--critic-lr LR]] [--anisotropic]
++        [--supervise volume]
+         [--predict-weight W [--predict-momentum M] [--predict-ridge R] [--predict-hidden H]
+          [--predict-batches same|uniform]] [--harmonic-weight W [--harmonic-hidden H] [--harmonic-lr LR]]
+         [--tau T] [--projector H]
+@@ -348,6 +359,18 @@
+         return F.softplus(self.theta)
+ 
+ 
++class AnisotropicWeights(nn.Module):
++    """--anisotropic: AnInfoNCE's diagonal metric, one positive weight per code unit, the exponential of a parameter that
++    starts where every weight is ``start``."""
++
++    def __init__(self, units, start):
++        super().__init__()
++        self.theta = nn.Parameter(torch.full((units,), float(np.log(start))))
++
++    def forward(self):
++        return self.theta.exp()
++
++
+ class CodeGauge:
+     """Running per-view mean and SD of the online content code: the queue's stand-in for per-batch standardization,
+     which cannot reach codes from earlier batches. Same spread-about-the-running-mean rule as TailCode."""
+@@ -685,6 +708,21 @@
+     return total
+ 
+ 
++def anisotropic_infonce(code, units, weight):
++    """--anisotropic: AnInfoNCE (Rusak et al. 2025, eq. 3) on the recipe's code. Each view is standardized over the batch
++    and put on the unit sphere, as the recipe's cosine does; a pair's similarity is minus its squared distance weighted
++    by ``weight`` (units,), with no temperature. Cross-view negatives only, both directions summed, as the recipe's
++    InfoNCE. With every weight 1 / (2 tau) the logits are (cosine - 1) / tau, so the loss is the recipe's."""
++    b = code.shape[0] // 2
++    hz = F.normalize(T.standardize_contrastive_code(torch.stack([code[:b, :units], code[b:, :units]])), dim=-1)
++    target = torch.arange(b, device=code.device)
++    total = 0.0
++    for i, j in ((0, 1), (1, 0)):
++        logits = -((hz[i].unsqueeze(1) - hz[j].unsqueeze(0)).square() * weight).sum(-1)
++        total = total + F.cross_entropy(logits, target)
++    return total
++
++
+ def bridge_infonce(code, units, entropy_units, tau, sim):
+     """--entropy-units, the bridge: the recipe's InfoNCE on the first ``entropy_units`` (its alignment and its entropy,
+     on the same cosine) plus alignment alone on the units after them, (1 - their cosine) / tau per direction, both
+@@ -1078,7 +1116,14 @@
+         default=None,
+         help="A learnable weight per code unit inside the cosine of the main InfoNCE, the remainder term or both",
+     )
+-    p.add_argument("--critic-lr", type=float, default=None, help="Learning rate of --critic-weights (default 1e-3)")
++    p.add_argument(
++        "--critic-lr", type=float, default=None, help="Learning rate of --critic-weights or --anisotropic (default 1e-3)"
++    )
++    p.add_argument(
++        "--anisotropic",
++        action="store_true",
++        help="AnInfoNCE: a learnable weight per code unit in a weighted squared distance on the sphere, no temperature",
++    )
+     p.add_argument("--queue", type=int, default=0, help="Negatives from a momentum-encoder queue of this many subjects")
+     p.add_argument("--queue-momentum", type=float, default=0.99)
+     p.add_argument("--t1key", default="t1_00")
+@@ -1297,8 +1342,30 @@
+             "--supervise needs TailCode pooling, --patch-weight 0 and InfoNCE, and none of --queue, --hard-negatives,"
+             " --decorrelate, --half-views or --remainder-units"
+         )
+-    if a.critic_weights is None and a.critic_lr is not None:
+-        raise ValueError("--critic-lr needs --critic-weights")
++    if a.critic_weights is None and not a.anisotropic and a.critic_lr is not None:
++        raise ValueError("--critic-lr needs --critic-weights or --anisotropic")
++    if a.anisotropic:
++        a.critic_lr = 1e-3 if a.critic_lr is None else a.critic_lr
++        if (
++            a.pool == "gap"
++            or a.contrastive_loss_type != "infonce"
++            or a.patch_weight != 0
++            or a.queue
++            or a.hard_negatives
++            or a.critic_weights is not None
++            or a.entropy_units
++            or a.projector is not None
++            or a.tau is not None
++            or a.half_views is not None
++            or a.remainder_units is not None
++            or a.supervise
++            or not a.critic_lr > 0
++        ):
++            raise ValueError(
++                "--anisotropic needs TailCode pooling, InfoNCE and --patch-weight 0, none of --queue, --hard-negatives,"
++                " --critic-weights, --entropy-units, --projector, --tau, --half-views, --remainder-units or --supervise,"
++                " and a positive --critic-lr"
++            )
+     if a.critic_weights is not None:
+         a.critic_lr = 1e-3 if a.critic_lr is None else a.critic_lr
+         if (
+@@ -1517,6 +1584,8 @@
+     for term, width in (("main", units), ("remainder", rest)):
+         if a.critic_weights in (term, "both"):
+             critic[term] = CriticWeights(width).to(a.device)
++    if a.anisotropic:
++        critic["an"] = AnisotropicWeights(units, 1 / (2 * args.tau)).to(a.device)
+     if len(critic):
+         print("critic weights on", ", ".join(critic), "learning rate", a.critic_lr, flush=True)
+     if a.frozen_backbone:
+@@ -1793,6 +1862,10 @@
+                 terms = {"hard": hard_negative_infonce(code, units, args.tau, a.hard_negatives, sim)}
+                 with torch.no_grad():  # the recipe's loss, for comparison with every other arm
+                     terms["global"] = T.contrastive_loss(code, model, args, sim, crit, None)
++            elif "an" in critic:
++                terms = {"global": anisotropic_infonce(code, units, critic["an"]())}
++                with torch.no_grad():  # the recipe's cosine loss on this code, for comparison with every other arm
++                    terms["cosine"] = T.contrastive_loss(code, model, args, sim, crit, None)
+             elif "main" in critic:
+                 terms = {"global": hard_negative_infonce(code, units, args.tau, 0.0, sim, critic["main"]())}
+                 with torch.no_grad():  # the equal-weight loss, for comparison with every other arm

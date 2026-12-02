@@ -1,0 +1,6 @@
+s95_c10_acb_s36: holds (stage 85: holds), largest own-part gap 0.000: repeats
+s95_c10_acb_s37: holds (stage 85: holds), largest own-part gap 0.000: repeats
+s95_c10_acb_s38: holds (stage 85: holds), largest own-part gap 0.000: repeats
+s95_c10_acb_s39: holds (stage 85: holds), largest own-part gap 0.000: repeats
+s95_c10_acb_s40: holds (stage 85: holds), largest own-part gap 0.000: repeats
+check: passes

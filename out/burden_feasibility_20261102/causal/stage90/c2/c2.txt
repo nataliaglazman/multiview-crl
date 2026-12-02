@@ -1,0 +1,21 @@
+adni_codebatch_predict1_c16_20k_s1: s 16, reads 10, band [0.068, 0.179), knee 8, score -0.255  TwoNN 8.79 / 9.76 (sphere 8.83 / 8.98)
+  bounds 2:1.075 3:0.933 4:0.821 5:0.673 6:0.548 7:0.446 8:0.286 9:0.179 10:0.068 11:0.052 12:0.024 13:0.033 14:0.012 15:0.008
+  directions on unseen subjects: 16 above 0.5, 16 above 0.8, 8 above 0.9 (on held-out training subjects: 16 above .9)
+  unseen r 0.99 0.97 0.97 0.97 0.95 0.94 0.90 0.91 0.89 0.90 0.88 0.88 0.88 0.85 0.81 0.81
+adni_codebatch_predict1_c16_20k_s2: s 16, reads 10, band [0.077, 0.534), knee 10, score 0.409  TwoNN 10.61 / 10.67 (sphere 10.24 / 10.31)
+  bounds 2:1.112 3:1.104 4:0.981 5:0.836 6:0.831 7:0.534 8:0.630 9:0.553 10:0.077 11:0.044 12:0.024 13:0.011 14:0.005 15:0.004
+  directions on unseen subjects: 16 above 0.5, 15 above 0.8, 6 above 0.9 (on held-out training subjects: 16 above .9)
+  unseen r 0.99 0.97 0.97 0.96 0.94 0.92 0.89 0.88 0.89 0.87 0.85 0.85 0.86 0.88 0.82 0.79
+adni_codebatch_predict1_c16_20k_s42: s 16, reads 9, band [0.048, 0.103), knee 8, score -0.219  TwoNN 9.25 / 9.13 (sphere 8.93 / 8.48)
+  bounds 2:1.122 3:0.913 4:0.876 5:0.836 6:0.564 7:0.538 8:0.103 9:0.048 10:0.022 11:0.022 12:0.035 13:0.036 14:0.008 15:0.013
+  directions on unseen subjects: 16 above 0.5, 16 above 0.8, 8 above 0.9 (on held-out training subjects: 16 above .9)
+  unseen r 0.98 0.97 0.97 0.97 0.95 0.96 0.92 0.89 0.89 0.90 0.90 0.90 0.84 0.84 0.85 0.84
+
+pick adni_codebatch_predict1_c16_20k_s2 (cross-seed score 0.409): k = 10
+  rule 1 (k 10 against 13): fails
+  rule 2 (band [0.077, 0.534) contains .05-.15): fails
+  adni_codebatch_predict1_c16_20k_s1: 3 targets
+  adni_codebatch_predict1_c16_20k_s2: 3 targets
+  adni_codebatch_predict1_c16_20k_s2_u11: 2 targets
+  adni_codebatch_predict1_c16_20k_s42: 3 targets
+D: adni_codebatch_predict1_c16_20k_s2 charted at k + 1 = 11 units: worst-direction bound 0.044; cross-seed score 0.433 against its parent's 0.409 (+0.024; rule 3 described only)

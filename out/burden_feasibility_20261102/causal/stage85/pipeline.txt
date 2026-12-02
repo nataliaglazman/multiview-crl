@@ -1,0 +1,29 @@
+== Stage 85: the method per triple of seeds (the top cross-seed score among three, charted at its rule width)
+
+  c10_acb (|C| 7): 5 of 5 wide codes hold; the method succeeds in 4 of 10 triples; the pick holds in 10 of the 10 triples with a holder; the 7-unit chart holds in 3 of the 5 holders
+    c10_acb_s36    holds  score +0.92  rho1 0.35  width 7  | 6: fails 0.181  7: holds 0.017  8: holds 0.002
+    c10_acb_s37    holds  score +0.94  rho1 0.35  width 7  | 6: fails 0.264  7: fails 0.025  8: holds 0.003
+    c10_acb_s38    holds  score +0.93  rho1 0.31  width 7  | 6: fails 0.286  7: holds 0.020  8: holds 0.007
+    c10_acb_s39    holds  score +0.93  rho1 0.31  width 7  | 6: fails 0.135  7: holds 0.012  8: holds 0.004
+    c10_acb_s40    holds  score +0.94  rho1 0.31  width 7  | 6: fails 0.180  7: fails 0.026  8: holds 0.004
+
+  c10_auni (|C| 7): 0 of 5 wide codes hold; the method succeeds in 0 of 10 triples; the pick holds in 0 of the 0 triples with a holder; the 7-unit chart holds in 0 of the 0 holders
+    c10_auni_s36   fails  score +0.85  rho1 0.48  width 6  | 6: fails 0.082  7: fails 0.044  8: fails 0.028
+    c10_auni_s37   fails  score +0.78  rho1 0.46  width 6  | 6: fails 0.095  7: fails 0.056  8: fails 0.026
+    c10_auni_s38   fails  score +0.91  rho1 0.59  width 6  | 6: fails 0.066  7: fails 0.057  8: fails 0.021
+    c10_auni_s39   fails  score +0.90  rho1 0.51  width 7  | 6: fails 0.128  7: fails 0.029  8: fails 0.021
+    c10_auni_s40   fails  score +0.84  rho1 0.52  width 6  | 6: fails 0.072  7: fails 0.049  8: fails 0.025
+
+  c13_dcb (|C| 10): 0 of 10 wide codes hold; the method succeeds in 0 of 120 triples; the pick holds in 0 of the 0 triples with a holder; the 10-unit chart holds in 0 of the 0 holders
+    c13_dcb_s46    fails  score +0.67  rho1 0.66  width 10  | 9: fails 0.120  10: fails 0.047  11: fails 0.016
+    c13_dcb_s47    fails  score +0.66  rho1 0.68  width 9  | 9: fails 0.093  10: fails 0.046  11: fails 0.018
+    c13_dcb_s48    fails  score +0.58  rho1 0.64  width 9  | 9: fails 0.069  10: fails 0.041  11: fails 0.028
+    c13_dcb_s49    fails  score +0.56  rho1 0.59  width 9  | 9: fails 0.044  10: fails 0.029  11: fails 0.017
+    c13_dcb_s50    fails  score +0.79  rho1 0.73  width 9  | 9: fails 0.088  10: fails 0.057  11: fails 0.018
+    c13_dcb_s51    fails  score +0.79  rho1 0.59  width 10  | 9: fails 0.112  10: fails 0.056  11: fails 0.017
+    c13_dcb_s52    fails  score +0.66  rho1 0.65  width 9  | 9: fails 0.047  10: fails 0.026  11: fails 0.013
+    c13_dcb_s53    fails  score +0.86  rho1 0.71  width 10  | 9: fails 0.123  10: fails 0.030  11: fails 0.013
+    c13_dcb_s54    fails  score +0.57  rho1 0.65  width 9  | 9: fails 0.069  10: fails 0.030  11: fails 0.020
+    c13_dcb_s55    fails  score +0.78  rho1 0.68  width 9  | 9: fails 0.066  10: fails 0.036  11: fails 0.014
+
+  rules: E1 fails; E2 fails; E3 rests on code batches

@@ -36,6 +36,22 @@ def bundle(path, z, adjacency, features, own=None):
 
 
 class TabularBenchmarkTests(unittest.TestCase):
+    def test_rbf_decoder_reads_factors_a_vector_holds_non_linearly(self):
+        rng = np.random.default_rng(3)
+        z = rng.normal(size=(600, 3))
+        x = np.column_stack([z[:, 0] + z[:, 1] ** 2, z[:, 1], z[:, 2] ** 3 + z[:, 2]])
+        fit, held = np.arange(400), np.arange(400, 600)
+        ridge = tabular_benchmark.decode_factors(x, z, fit, held)
+        np.testing.assert_array_equal(ridge, tabular_benchmark.decode_factors(x, z, fit, held, "ridge"))
+        rbf = tabular_benchmark.decode_factors(x, z, fit, held, "rbf")
+
+        def r2(decoded):
+            return 1 - ((z[held] - decoded) ** 2).mean(0) / z[held].var(0)
+
+        self.assertLess(r2(ridge)[0], 0.6)  # z0 is mixed with a square of z1: out of a straight line's reach
+        self.assertGreater(r2(rbf)[0], 0.9)
+        self.assertTrue(np.all(r2(rbf) > 0.9))
+
     def test_potential_outcomes_on_fixed_rows(self):
         z, adjacency, _, _ = cohort()
         args = dict(seed=2, effect=-0.75, heterogeneity=0.4, image_adjacency=adjacency)

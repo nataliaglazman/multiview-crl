@@ -1,0 +1,25 @@
+== Check S5: the bank's SCM and hold rule; codes that hold (last own-part direction R2 >= .40, both views)
+   arm        w8     w10
+   ordinary   0/6    0/6  
+   code       0/6    0/6  
+
+   each own part's R2 from the code (min over views, mean over seeds):
+   arm        w     brain  ventri  burden  thickn  tempor      lr  sulcal   last
+   ordinary   8     0.29    0.54    0.02    0.55    0.54    0.58    0.55   0.00
+   ordinary   10    0.23    0.56    0.04    0.54    0.54    0.40    0.52   -0.00
+   code       8     0.93    0.59    0.09    0.59    0.60    0.92    0.57   0.08
+   code       10    0.92    0.59    0.09    0.59    0.59    0.92    0.58   0.07
+
+S5-0, the bank's default (ordinary batches, width 10: 6 of 6 fail): works
+S5a, code batches restore (width 10: code 0, ordinary 0 hold): fails
+S5c, which part (a child's own part is the weakest in 24 of 24 failing codes): works
+
+   described: each own part's sharing, from one view's readings (linear R2 T1 / FLAIR; the two estimates'
+   correlation)
+   brain      0.98 / 0.98   corr 0.98
+   ventricle  0.84 / 0.84   corr 0.85
+   burden     0.31 / 0.82   corr 0.51
+   thickness  0.83 / 0.83   corr 0.84
+   temporal   0.83 / 0.84   corr 0.85
+   lr         0.98 / 0.98   corr 0.98
+   sulcal     0.83 / 0.83   corr 0.84

@@ -1,0 +1,34 @@
+== Check: L against stage 87's sections.json, and the exports against stage 87's pool exports
+  largest |L - stage 87| 0.0000 (allowed .01); largest export difference 0.0e+00 (allowed 1e-4): passes
+
+== Section accuracy per view, T1 / FLAIR (chance .25); burden's own part (ridge) from code / pooled / moments
+  c10_scb_s56  holds  L 0.79/0.81 N 0.92/0.95 P 0.95/0.96 G 0.97/0.98 M 0.98/0.96  (M tail 0.92/0.90, raw 0.98/0.96)  burden own code 0.52 pooled 0.49 tail-m 0.31 raw-m 0.55 (T1)
+  c10_scb_s57  fails  L 0.89/0.90 N 0.92/0.93 P 0.94/0.95 G 0.96/0.97 M 0.97/0.97  (M tail 0.91/0.90, raw 0.97/0.97)  burden own code 0.50 pooled 0.53 tail-m 0.27 raw-m 0.53 (T1)
+  c10_scb_s58  fails  L 0.86/0.83 N 0.92/0.94 P 0.96/0.97 G 0.98/0.99 M 0.98/0.97  (M tail 0.90/0.89, raw 0.98/0.97)  burden own code 0.43 pooled 0.48 tail-m 0.26 raw-m 0.56 (T1)
+  c10_scb_s59  fails  L 0.89/0.89 N 0.92/0.93 P 0.94/0.96 G 0.97/0.98 M 0.98/0.96  (M tail 0.90/0.87, raw 0.98/0.96)  burden own code 0.32 pooled 0.31 tail-m 0.28 raw-m 0.52 (T1)
+  c10_scb_s60  holds  L 0.83/0.83 N 0.95/0.93 P 0.95/0.95 G 0.97/0.98 M 0.98/0.96  (M tail 0.89/0.84, raw 0.98/0.96)  burden own code 0.50 pooled 0.37 tail-m 0.24 raw-m 0.52 (T1)
+  c10_scb_s61  holds  L 0.86/0.87 N 0.94/0.96 P 0.95/0.97 G 0.98/0.99 M 0.98/0.98  (M tail 0.92/0.91, raw 0.98/0.98)  burden own code 0.45 pooled 0.51 tail-m 0.28 raw-m 0.57 (T1)
+  c10_scb_s62  fails  L 0.86/0.89 N 0.92/0.94 P 0.95/0.95 G 0.97/0.98 M 0.96/0.96  (M tail 0.93/0.90, raw 0.96/0.96)  burden own code 0.49 pooled 0.53 tail-m 0.29 raw-m 0.55 (T1)
+  c10_scb_s63  holds  L 0.84/0.85 N 0.91/0.92 P 0.93/0.95 G 0.97/0.97 M 0.97/0.96  (M tail 0.90/0.89, raw 0.97/0.96)  burden own code 0.50 pooled 0.51 tail-m 0.30 raw-m 0.52 (T1)
+  c10_scb_s64  fails  L 0.89/0.89 N 0.97/0.96 P 0.95/0.97 G 0.97/0.99 M 0.97/0.97  (M tail 0.89/0.87, raw 0.97/0.97)  burden own code 0.51 pooled 0.50 tail-m 0.26 raw-m 0.50 (T1)
+  c10_scb_s65  fails  L 0.92/0.92 N 0.96/0.97 P 0.96/0.95 G 0.98/0.98 M 0.98/0.96  (M tail 0.92/0.90, raw 0.98/0.96)  burden own code 0.42 pooled 0.26 tail-m 0.26 raw-m 0.52 (T1)
+  c8_scb_s56   fails  L 0.64/0.65 N 0.87/0.87 P 0.92/0.92 G 0.96/0.95 M 0.97/0.95  (M tail 0.89/0.86, raw 0.97/0.95)  burden own code 0.29 pooled 0.47 tail-m 0.26 raw-m 0.50 (T1)
+  c8_scb_s57   fails  L 0.81/0.81 N 0.89/0.89 P 0.96/0.95 G 0.97/0.97 M 0.97/0.97  (M tail 0.90/0.90, raw 0.97/0.97)  burden own code 0.44 pooled 0.53 tail-m 0.25 raw-m 0.56 (T1)
+  c8_scb_s58   fails  L 0.86/0.89 N 0.93/0.93 P 0.94/0.97 G 0.97/0.98 M 0.97/0.96  (M tail 0.91/0.89, raw 0.97/0.96)  burden own code 0.17 pooled 0.38 tail-m 0.20 raw-m 0.51 (T1)
+  c8_scb_s59   fails  L 0.83/0.83 N 0.91/0.91 P 0.93/0.93 G 0.97/0.97 M 0.96/0.96  (M tail 0.92/0.88, raw 0.96/0.96)  burden own code 0.36 pooled -14.97 tail-m 0.30 raw-m 0.52 (T1)
+  c8_scb_s60   fails  L 0.80/0.80 N 0.86/0.86 P 0.92/0.93 G 0.94/0.96 M 0.96/0.95  (M tail 0.90/0.88, raw 0.96/0.95)  burden own code 0.18 pooled 0.31 tail-m 0.26 raw-m 0.53 (T1)
+
+== The rules (means over the 10 10-unit codes and both views)
+  means: L 0.866  N 0.938  P 0.954  G 0.976  M 0.968 (tail 0.897, raw 0.968)
+  step 1, the probe (N - L +0.072): yes
+  step 2, the head and loss (P - N +0.016): no
+  step 3, the pooling (M - P +0.014): no
+  what follows: none of the written cases: described; the user decides
+
+== 'Complete' on the quarter bank from now on: holds and N >= T = min(.95, 0.978 - .03) = 0.948
+  stage 87's holders passing: 1 of 4 (c10_scb_s61)
+
+== Described
+  10-unit holders (4): L 0.835  N 0.936  P 0.953  G 0.977  M 0.969
+  10-unit failures (6): L 0.886  N 0.940  P 0.954  G 0.976  M 0.968
+  8-unit failures (5): L 0.792  N 0.891  P 0.937  G 0.965  M 0.962

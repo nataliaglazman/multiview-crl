@@ -1,0 +1,25 @@
+== The backbone's shared part (GAP and raw map moments, both views), charted; test subjects
+   complete = holds and section N >= .948; the code's own verdict (stage 87 holds, stage 91's N) beside it
+  c10_scb_s56  s  41 | code holds (N 0.94) | 8u f N 0.96 last -0.01 bound 0.577 | 9u f N 0.94 last -0.02 bound 0.517 | 10u f N 0.95 last +0.01 bound 0.500
+  c10_scb_s57  s  39 | code fails (N 0.92) | 8u f N 0.95 last -0.02 bound 0.563 | 9u f N 0.94 last -0.01 bound 0.528 | 10u f N 0.95 last +0.00 bound 0.516
+  c10_scb_s58  s  48 | code fails (N 0.93) | 8u f N 0.97 last -0.02 bound 0.639 | 9u f N 0.94 last -0.01 bound 0.611 | 10u f N 0.96 last +0.01 bound 0.592
+  c10_scb_s59  s  44 | code fails (N 0.93) | 8u f N 0.94 last -0.02 bound 0.622 | 9u f N 0.95 last -0.02 bound 0.574 | 10u f N 0.97 last -0.01 bound 0.526
+  c10_scb_s60  s  41 | code holds (N 0.94) | 8u f N 0.95 last -0.02 bound 0.561 | 9u f N 0.95 last -0.03 bound 0.541 | 10u f N 0.96 last -0.03 bound 0.452
+  c10_scb_s61  s  45 | code complete (N 0.95) | 8u f N 0.95 last -0.02 bound 0.655 | 9u f N 0.96 last -0.02 bound 0.611 | 10u f N 0.96 last -0.02 bound 0.565
+  c10_scb_s62  s  40 | code fails (N 0.93) | 8u f N 0.95 last -0.02 bound 0.570 | 9u f N 0.97 last -0.02 bound 0.591 | 10u f N 0.97 last -0.03 bound 0.547
+  c10_scb_s63  s  42 | code holds (N 0.91) | 8u f N 0.94 last -0.02 bound 0.596 | 9u f N 0.96 last -0.01 bound 0.567 | 10u f N 0.96 last -0.01 bound 0.541
+  c10_scb_s64  s  41 | code fails (N 0.96) | 8u f N 0.95 last -0.01 bound 0.620 | 9u f N 0.95 last -0.02 bound 0.532 | 10u f N 0.94 last -0.01 bound 0.511
+  c10_scb_s65  s  44 | code fails (N 0.96) | 8u f N 0.94 last -0.01 bound 0.643 | 9u f N 0.94 last -0.02 bound 0.588 | 10u f N 0.94 last +0.01 bound 0.553
+  c8_scb_s56   s  42 | code fails (N 0.87) | 8u f N 0.94 last -0.02 bound 0.661 | 9u f N 0.94 last -0.02 bound 0.597 | 10u f N 0.96 last -0.02 bound 0.552
+  c8_scb_s57   s  43 | code fails (N 0.89) | 8u f N 0.92 last -0.00 bound 0.668 | 9u f N 0.93 last -0.01 bound 0.654 | 10u f N 0.95 last -0.03 bound 0.582
+  c8_scb_s58   s  44 | code fails (N 0.93) | 8u f N 0.94 last -0.02 bound 0.602 | 9u f N 0.95 last -0.01 bound 0.552 | 10u f N 0.94 last -0.02 bound 0.540
+  c8_scb_s59   s  45 | code fails (N 0.91) | 8u f N 0.91 last -0.02 bound 0.680 | 9u f N 0.93 last -0.02 bound 0.648 | 10u f N 0.92 last -0.03 bound 0.636
+  c8_scb_s60   s  44 | code fails (N 0.86) | 8u f N 0.92 last -0.02 bound 0.638 | 9u f N 0.91 last -0.02 bound 0.597 | 10u f N 0.93 last +0.01 bound 0.571
+
+== Rule B: the 9-unit backbone chart is complete in 0 of 10 S10cb runs: fails
+  c10_scb 8-unit charts: complete 0, hold 0 of 10; section N mean 0.948
+  c8_scb 8-unit charts: complete 0, hold 0 of 5; section N mean 0.924
+  c10_scb 9-unit charts: complete 0, hold 0 of 10; section N mean 0.949
+  c8_scb 9-unit charts: complete 0, hold 0 of 5; section N mean 0.932
+  c10_scb 10-unit charts: complete 0, hold 0 of 10; section N mean 0.956
+  c8_scb 10-unit charts: complete 0, hold 0 of 5; section N mean 0.940

@@ -1,0 +1,8 @@
+Post hoc (not a rule): does the GCM statistic rank complete codes below incomplete ones? AUC over 10 x 10 replicate
+pairs; mean T complete / incomplete
+  p 4  N 500  rho_w 0.2: AUC 0.63 (2.7/3.0) | rho_w 0.35: AUC 0.96 (2.6/4.7) | rho_w 0.5: AUC 1.00 (2.7/6.1) | rho_w 0.78: AUC 1.00 (3.0/8.2)
+  p 4  N 1000 rho_w 0.2: AUC 0.99 (2.7/5.0) | rho_w 0.35: AUC 1.00 (2.7/7.4) | rho_w 0.5: AUC 1.00 (2.9/9.4) | rho_w 0.78: AUC 1.00 (2.6/12.2)
+  p 4  N 2000 rho_w 0.2: AUC 1.00 (2.7/5.7) | rho_w 0.35: AUC 1.00 (2.8/9.1) | rho_w 0.5: AUC 1.00 (2.9/11.9) | rho_w 0.78: AUC 1.00 (3.0/16.1)
+  p 64 N 500  rho_w 0.2: AUC 0.23 (4.4/3.9) | rho_w 0.35: AUC 0.61 (4.5/4.8) | rho_w 0.5: AUC 0.95 (4.7/6.1) | rho_w 0.78: AUC 1.00 (4.7/8.2)
+  p 64 N 1000 rho_w 0.2: AUC 0.48 (5.3/5.1) | rho_w 0.35: AUC 0.88 (5.8/7.5) | rho_w 0.5: AUC 1.00 (6.0/9.6) | rho_w 0.78: AUC 1.00 (6.3/12.4)
+  p 64 N 2000 rho_w 0.2: AUC 0.31 (6.4/5.8) | rho_w 0.35: AUC 1.00 (6.9/9.1) | rho_w 0.5: AUC 1.00 (7.2/12.0) | rho_w 0.78: AUC 1.00 (7.8/16.1)

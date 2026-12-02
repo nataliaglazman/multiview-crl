@@ -1,0 +1,31 @@
+== Cross-seed completeness within each cell (stage 84 A's procedure)
+
+  an8: pairs right 9/9 (median variant 9/9)
+    an8_s6           holds  score +0.86  median +0.92  ceiling 0.78  shared k 8  rho1 0.39
+    an8_s13          fails  score +0.86  median +0.91  ceiling 0.78  shared k 8  rho1 0.32
+    an8_s11          fails  score +0.81  median +0.87  ceiling 0.68  shared k 8  rho1 0.28
+    an8_s8           fails  score +0.80  median +0.83  ceiling 0.79  shared k 8  rho1 0.43
+    an8_s9           fails  score +0.76  median +0.86  ceiling 0.71  shared k 8  rho1 0.35
+    an8_s7           fails  score +0.76  median +0.86  ceiling 0.73  shared k 8  rho1 0.31
+    an8_s10          fails  score +0.75  median +0.80  ceiling 0.75  shared k 8  rho1 0.38
+    an8_s12          fails  score +0.68  median +0.81  ceiling 0.77  shared k 8  rho1 0.48
+    an8_s15          fails  score +0.54  median +0.65  ceiling 0.70  shared k 8  rho1 0.57
+    an8_s14          fails  score +0.53  median +0.59  ceiling 0.72  shared k 8  rho1 0.68
+    K = 2: 9 subsets have a holder; the top score holds in 8 of them, a random pick in 4.5
+    K = 3: 36 subsets have a holder; the top score holds in 32 of them, a random pick in 12.0
+    K = 4: 84 subsets have a holder; the top score holds in 76 of them, a random pick in 21.0
+
+  c8: pairs right 25/25 (median variant 25/25)
+    c8_s6            holds  score +0.90  median +0.94  ceiling 0.82  shared k 8  rho1 0.34
+    c8_s13           holds  score +0.90  median +0.93  ceiling 0.81  shared k 8  rho1 0.32
+    c8_s11           holds  score +0.90  median +0.93  ceiling 0.82  shared k 8  rho1 0.41
+    c8_s12           holds  score +0.89  median +0.95  ceiling 0.81  shared k 8  rho1 0.44
+    c8_s10           holds  score +0.86  median +0.90  ceiling 0.77  shared k 8  rho1 0.36
+    c8_s15           fails  score +0.78  median +0.85  ceiling 0.81  shared k 8  rho1 0.46
+    c8_s8            fails  score +0.51  median +0.56  ceiling 0.83  shared k 8  rho1 0.67
+    c8_s14           fails  score +0.50  median +0.61  ceiling 0.80  shared k 8  rho1 0.67
+    c8_s7            fails  score +0.30  median +0.46  ceiling 0.86  shared k 8  rho1 0.68
+    c8_s9            fails  score +0.25  median +0.35  ceiling 0.86  shared k 8  rho1 0.58
+    K = 2: 35 subsets have a holder; the top score holds in 35 of them, a random pick in 22.5
+    K = 3: 110 subsets have a holder; the top score holds in 110 of them, a random pick in 60.0
+    K = 4: 205 subsets have a holder; the top score holds in 205 of them, a random pick in 105.0

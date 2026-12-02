@@ -105,6 +105,42 @@ class PanelCheckTest(unittest.TestCase):
         self.assertEqual(picks[("a", "c", "d")], ("a", True))
         self.assertEqual(sum(r["success"] for r in rows), 4)
 
+    def test_stage87_rules_from_reports(self):
+        import json
+        import tempfile
+        from pathlib import Path
+
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp = Path(tmp)
+            rows = {f"c10_scb_s{s}": {"run": f"r10_{s}", "cell": "c10_scb", "holds": s != 59, "rho1": 0.4}
+                    for s in (56, 57, 58, 59)}
+            rows.update({f"c8_scb_s{s}": {"run": f"r8_{s}", "cell": "c8_scb", "holds": s == 56, "rho1": 0.5}
+                         for s in (56, 57, 58, 59, 60)})
+            (tmp / "detect.json").write_text(json.dumps({"rows": rows}))
+            ten = [x for x in rows if x.startswith("c10")]
+            q = {f"{a}|{b}": (0.2 if a.endswith("s59") else 0.9) for a in ten for b in ten if a != b}
+            (tmp / "panel.json").write_text(json.dumps({"q": q}))
+            charts = []
+            for u in (6, 7, 8, 9):
+                report = {f"u{u}_{x}": {"run": rows[x]["run"], "units": u,
+                                        "chart": {"holds": u >= 7 and rows[x]["holds"]},
+                                        "certificate": {"worst_upper95": 0.3 if u == 6 else 0.02}} for x in ten}
+                charts.append(tmp / f"chart_u{u}.json")
+                charts[-1].write_text(json.dumps(report))
+            PC.pipeline_stage(tmp / "out.json", tmp / "detect.json", tmp / "panel.json", charts, stage=87)
+            out = json.loads((tmp / "out.json").read_text())
+            self.assertEqual(out["cells"]["c10_scb"]["success"], 4)  # every triple's top score holds and charts at 7
+            self.assertEqual(out["rules"], {"S1": "works", "S2": "the coarse position crowds out the weak factors"})
+            self.assertEqual(out["c8_scb_holds"], [1, 5])
+
+    def test_sections_of_reads_the_lesion_cell(self):
+        import section_check
+
+        cells = np.zeros((4, 16, 16, 16), dtype=np.float32)
+        for k, centre in enumerate(section_check.bank.SECTION_CENTRES):
+            cells[(k, *(int(c) // 4 for c in centre))] = 1.0
+        np.testing.assert_array_equal(section_check.sections_of(cells), [0, 1, 2, 3])
+
     def test_completeness_is_a_worst_direction_ratio(self):
         e_ref = np.diag([0.9, 0.5])
         self.assertAlmostEqual(PC.completeness(np.diag([0.9, 0.5]), e_ref), 1.0)

@@ -318,11 +318,13 @@ def pipeline_cell(labels, q, held, charts, k=3):
     return rows, width
 
 
-STAGE85 = {"c10_acb": 7, "c10_auni": 7, "c13_dcb": 10}  # each cell's |C|
+STAGE85 = {"c10_acb": 7, "c10_auni": 7, "c13_dcb": 10}  # each charted cell's |C|
+STAGE87 = {"c10_scb": 7}  # the sections bank: the seven factors (the section is described, not counted)
+SPECS = {85: STAGE85, 87: STAGE87}
 
 
-def pipeline_stage(out, detect, panel, chart_paths):
-    """Stage 85's rules E1-E3 from the detect report, the cross-seed report and the charts at three widths."""
+def pipeline_stage(out, detect, panel, chart_paths, stage=85):
+    """Stage 85's rules E1-E3, or stage 87's S1-S2, from the detect report, the cross-seed report and the charts."""
     cells, held, rho1 = cells_from_detect(detect)
     label_of = {run: label for members in cells.values() for label, run in members}
     q = {tuple(key.split("|")): v for key, v in json.loads(Path(panel).read_text())["q"].items()}
@@ -332,8 +334,9 @@ def pipeline_stage(out, detect, panel, chart_paths):
             charts.setdefault(label_of[row["run"]], {})[int(row["units"])] = (
                 bool(row["chart"]["holds"]), float(row["certificate"]["worst_upper95"]))
     report = {"cells": {}}
-    print("== Stage 85: the method per triple of seeds (the top cross-seed score among three, charted at its rule width)")
-    for cell, n_c in STAGE85.items():
+    print(f"== Stage {stage}: the method per triple of seeds (the top cross-seed score among three, charted at its rule "
+          f"width)")
+    for cell, n_c in SPECS[stage].items():
         if cell not in cells:
             print(f"\n  {cell}: missing")
             continue
@@ -358,14 +361,27 @@ def pipeline_stage(out, detect, panel, chart_paths):
                   f"width {width[x]}  | {marks}")
     c = report["cells"]
     rules = {}
-    if "c10_acb" in c:
-        rules["E1"] = verdict(c["c10_acb"]["success"], c["c10_acb"]["triples"], 8, 5)
-    if "c13_dcb" in c:
-        share = c["c13_dcb"]["success"] / c["c13_dcb"]["triples"]
-        rules["E2"] = "works" if share >= 0.8 else "fails" if share <= 0.5 else "unresolved"
-    if "c10_acb" in c and "c10_auni" in c:
-        gap = c["c10_acb"]["holds"] - c["c10_auni"]["holds"]
-        rules["E3"] = "rests on code batches" if gap >= 2 else "does not rest on code batches"
+
+    def share_rule(cell):
+        share = c[cell]["success"] / c[cell]["triples"]
+        return "works" if share >= 0.8 else "fails" if share <= 0.5 else "unresolved"
+
+    if stage == 85:
+        if "c10_acb" in c:
+            rules["E1"] = verdict(c["c10_acb"]["success"], c["c10_acb"]["triples"], 8, 5)
+        if "c13_dcb" in c:
+            rules["E2"] = share_rule("c13_dcb")
+        if "c10_acb" in c and "c10_auni" in c:
+            gap = c["c10_acb"]["holds"] - c["c10_auni"]["holds"]
+            rules["E3"] = "rests on code batches" if gap >= 2 else "does not rest on code batches"
+    else:
+        if "c10_scb" in c:
+            rules["S1"] = share_rule("c10_scb")
+        if "c8_scb" in cells:
+            n8 = sum(held[x] for x, _ in cells["c8_scb"])
+            report["c8_scb_holds"] = [n8, len(cells["c8_scb"])]
+            print(f"\n  c8_scb (8 units): {n8} of {len(cells['c8_scb'])} hold (the fixed bank: 5 of 10)")
+            rules["S2"] = "the coarse position crowds out the weak factors" if n8 <= 1 else "no clear crowding"
     report["rules"] = rules
     print("\n  rules: " + "; ".join(f"{k} {v}" for k, v in rules.items()))
     write_json(out, report)
@@ -410,6 +426,7 @@ def main():
     p.add_argument("--detect", type=Path, help="panel, pipeline: a pool_check.py detect report")
     p.add_argument("--panel", type=Path, help="pipeline: the panel step's report")
     p.add_argument("--charts", nargs="*", type=Path, default=[], help="pipeline: chart_check.py reports")
+    p.add_argument("--stage", type=int, default=85, choices=sorted(SPECS), help="pipeline: whose cells and rules")
     a = p.parse_args()
     if a.what == "completeness":
         completeness_stage(a.out)
@@ -418,7 +435,7 @@ def main():
     elif a.what == "panel":
         panel_stage(a.out, a.detect)
     else:
-        pipeline_stage(a.out, a.detect, a.panel, a.charts)
+        pipeline_stage(a.out, a.detect, a.panel, a.charts, a.stage)
 
 
 if __name__ == "__main__":

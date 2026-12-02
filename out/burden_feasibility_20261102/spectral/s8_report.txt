@@ -1,0 +1,21 @@
+== Check S8: fixes from causal inference, in S6's setting (no faintness, batch 32); complete = all 7 own parts'
+   kernel R2 >= .7 of the readings' ceiling in both views (6 seeds per cell)
+
+   coupling s = 0.4
+   ordinary w10                   complete 1/6, hold 0/6 | brain 0.77 ventr 0.76 burde 0.74 thick 0.74 tempo 0.75 lr 0.74 sulca 0.69
+   ordinary w13                   complete 0/6, hold 0/6 | brain 0.78 ventr 0.73 burde 0.71 thick 0.73 tempo 0.70 lr 0.74 sulca 0.67
+   code w10                       complete 5/6, hold 1/6 | brain 0.96 ventr 0.78 burde 0.76 thick 0.79 tempo 0.77 lr 0.95 sulca 0.73
+   mixed w10                      complete 1/6, hold 0/6 | brain 0.65 ventr 0.73 burde 0.73 thick 0.73 tempo 0.74 lr 0.71 sulca 0.70
+   partial w10                    complete 3/6, hold 0/6 | brain 0.74 ventr 0.76 burde 0.75 thick 0.76 tempo 0.76 lr 0.78 sulca 0.71
+   residual w10 + 3 residual units complete 1/6, hold 0/6 | brain 0.76 ventr 0.75 burde 0.73 thick 0.74 tempo 0.75 lr 0.79 sulca 0.69
+
+   coupling s = 0.2
+   ordinary w10                   complete 0/6, hold 0/6 | brain 0.72 ventr 0.42 burde 0.37 thick 0.44 tempo 0.47 lr 0.71 sulca 0.32
+   ordinary w13                   complete 0/6, hold 0/6 | brain 0.74 ventr 0.40 burde 0.32 thick 0.44 tempo 0.45 lr 0.78 sulca 0.29
+   code w10                       complete 0/6, hold 0/6 | brain 0.96 ventr 0.49 burde 0.44 thick 0.52 tempo 0.49 lr 0.95 sulca 0.39
+   mixed w10                      complete 0/6, hold 0/6 | brain 0.68 ventr 0.46 burde 0.37 thick 0.50 tempo 0.46 lr 0.71 sulca 0.35
+   partial w10                    complete 0/6, hold 0/6 | brain 0.68 ventr 0.44 burde 0.40 thick 0.49 tempo 0.46 lr 0.70 sulca 0.34
+   residual w10 + 3 residual units complete 0/6, hold 0/6 | brain 0.75 ventr 0.40 burde 0.33 thick 0.42 tempo 0.43 lr 0.76 sulca 0.32
+
+S8a, conditioning on the dominant content (partial minus mixed, s .4 / .2: [2, 0]): works
+S8b, the residual term (residual minus ordinary at width 13, s .4 / .2: [1, 0]): unresolved

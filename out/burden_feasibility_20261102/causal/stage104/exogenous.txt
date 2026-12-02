@@ -1,0 +1,14 @@
+s66: kept 10, dependence 1.0091 | exogenous linear T1 -0.02/0.50 FLAIR -0.02/0.48 (fails), kernel T1 0.44 FLAIR 0.47 (complete) | pca linear fails | standard u7 linear holds
+s67: kept 10, dependence 0.7659 | exogenous linear T1 0.15/0.52 FLAIR 0.17/0.50 (fails), kernel T1 0.43 FLAIR 0.43 (complete) | pca linear fails | standard u7 linear fails
+s68: kept 10, dependence 0.7626 | exogenous linear T1 0.05/0.40 FLAIR 0.04/0.35 (fails), kernel T1 0.35 FLAIR 0.32 (not) | pca linear fails | standard u7 linear fails
+s69: kept 10, dependence 1.0188 | exogenous linear T1 -0.02/0.55 FLAIR -0.02/0.53 (fails), kernel T1 0.44 FLAIR 0.49 (complete) | pca linear fails | standard u7 linear holds
+s70: kept 10, dependence 0.6780 | exogenous linear T1 -0.01/0.51 FLAIR -0.02/0.49 (fails), kernel T1 0.50 FLAIR 0.48 (complete) | pca linear fails | standard u7 linear holds
+s71: kept 10, dependence 0.9895 | exogenous linear T1 0.02/0.60 FLAIR 0.02/0.60 (fails), kernel T1 0.37 FLAIR 0.34 (not) | pca linear fails | standard u7 linear holds
+s72: kept 10, dependence 0.8028 | exogenous linear T1 -0.00/0.47 FLAIR 0.00/0.46 (fails), kernel T1 0.39 FLAIR 0.34 (not) | pca linear fails | standard u7 linear fails
+s73: kept 10, dependence 0.6676 | exogenous linear T1 -0.01/0.50 FLAIR -0.02/0.51 (fails), kernel T1 0.27 FLAIR 0.30 (not) | pca linear fails | standard u7 linear fails
+s74: kept 10, dependence 0.9322 | exogenous linear T1 -0.02/0.50 FLAIR -0.02/0.48 (fails), kernel T1 0.31 FLAIR 0.34 (not) | pca linear fails | standard u7 linear holds
+s75: kept 10, dependence 1.0385 | exogenous linear T1 -0.01/0.53 FLAIR -0.01/0.55 (fails), kernel T1 0.45 FLAIR 0.41 (complete) | pca linear fails | standard u7 linear holds
+
+X1, linear readability at |C| (exogenous chart holds linearly in 0 of 10): fails
+X2, keeps the content (complete read non-linearly in 5 of 10): fails
+described: PCA to 7 holds linearly in 0 of 10; stage 97's standard charts: 7 units 6, 8 units 8

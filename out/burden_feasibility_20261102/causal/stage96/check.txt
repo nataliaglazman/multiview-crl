@@ -1,0 +1,11 @@
+s96_c10_acb_s36: holds (before: holds), largest own-part gap 0.000: repeats
+s96_c10_acb_s37: fails (before: fails), largest own-part gap 0.000: repeats
+s96_c10_acb_s38: holds (before: holds), largest own-part gap 0.000: repeats
+s96_c10_acb_s39: holds (before: holds), largest own-part gap 0.000: repeats
+s96_c10_acb_s40: fails (before: fails), largest own-part gap 0.000: repeats
+check: passes
+s96_c10_scb_s56: fails (before: fails), largest own-part gap 0.000: repeats
+s96_c10_scb_s60: fails (before: fails), largest own-part gap 0.000: repeats
+s96_c10_scb_s61: fails (before: fails), largest own-part gap 0.000: repeats
+s96_c10_scb_s63: fails (before: fails), largest own-part gap 0.000: repeats
+check: passes

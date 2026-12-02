@@ -1,0 +1,9 @@
+step, holds, last T1/FLAIR, ventricle-burden worst T1/FLAIR, rho1 | T1 own parts
+  200000  fails  last +0.20/+0.22  worst +0.55/+0.54  rho1 0.39 | brai 0.93 vent 0.73 burd 0.59 thic 0.74 temp 0.77 lr 0.40 sulc 0.68
+  250000  fails  last +0.20/+0.22  worst +0.54/+0.54  rho1 0.42 | brai 0.93 vent 0.72 burd 0.57 thic 0.75 temp 0.77 lr 0.42 sulc 0.70
+  300000  fails  last +0.20/+0.21  worst +0.53/+0.54  rho1 0.41 | brai 0.92 vent 0.71 burd 0.57 thic 0.74 temp 0.77 lr 0.43 sulc 0.70
+  350000  fails  last +0.20/+0.21  worst +0.55/+0.57  rho1 0.37 | brai 0.91 vent 0.71 burd 0.59 thic 0.74 temp 0.76 lr 0.40 sulc 0.70
+  400000  fails  last +0.22/+0.22  worst +0.55/+0.56  rho1 0.40 | brai 0.91 vent 0.73 burd 0.58 thic 0.74 temp 0.75 lr 0.42 sulc 0.70
+
+last value 200,000 -> 400,000: 0.198 / 0.216 -> 0.223 / 0.223 (+0.026 / +0.007; per 10,000 steps +0.0013 / +0.0004); holds at two consecutive scored checkpoints: never
+STAGE 103: plateau, does not repair

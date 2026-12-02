@@ -1,0 +1,27 @@
+== c11_scb: complete = holds and section N >= 0.948 (test subjects; N an RBF SVM, L logistic)
+  c11_scb_s56  fails (last +0.11)  N 0.919/0.918  L 0.865/0.876: not complete | rule width 8 (band [0.072, 0.183)) | chart at 9: fails, N 0.944: not complete
+  c11_scb_s57  holds (last +0.53)  N 0.970/0.965  L 0.961/0.962: COMPLETE | rule width 7 (band [0.070, open)) | chart at 8: fails, N 0.963: not complete
+  c11_scb_s58  holds (last +0.50)  N 0.962/0.967  L 0.950/0.945: COMPLETE | rule width 7 (band [0.052, open)) | chart at 8: holds, N 0.954: complete
+  c11_scb_s59  holds (last +0.52)  N 0.969/0.974  L 0.946/0.949: COMPLETE | rule width 7 (band [0.057, open)) | chart at 8: fails, N 0.972: not complete
+  c11_scb_s60  holds (last +0.47)  N 0.953/0.953  L 0.924/0.932: COMPLETE | rule width 7 (band [0.097, open)) | chart at 8: fails, N 0.956: not complete
+  c11_scb_s61  fails (last +0.20)  N 0.893/0.910  L 0.837/0.830: not complete | rule width 8 (band [0.052, 0.133)) | chart at 9: fails, N 0.925: not complete
+  c11_scb_s62  fails (last +0.32)  N 0.903/0.922  L 0.805/0.816: not complete | rule width 8 (band [0.045, 0.143)) | chart at 9: fails, N 0.922: not complete
+  c11_scb_s63  holds (last +0.52)  N 0.973/0.968  L 0.943/0.949: COMPLETE | rule width 8 (band [0.023, 0.126)) | chart at 9: holds, N 0.976: complete
+  c11_scb_s64  fails (last +0.37)  N 0.939/0.957  L 0.891/0.900: not complete | rule width 7 (band [0.093, open)) | chart at 8: fails, N 0.951: not complete
+  c11_scb_s65  fails (last +0.10)  N 0.939/0.944  L 0.925/0.926: not complete | rule width 8 (band [0.036, 0.102)) | chart at 9: fails, N 0.953: not complete
+
+rule A1: 5 of 10 codes complete: fails
+rule A2: the chart at the rule's width + 1 complete in 2 of 5 complete codes: fails
+described: 5 of 10 hold by the old rule; section N mean 0.945, L mean 0.907
+
+== c11_scb against c10_scb, seed by seed (complete / holds; N)
+  s56: c10_scb holds (N 0.937) -> c11_scb fails (N 0.918)
+  s57: c10_scb fails (N 0.924) -> c11_scb complete (N 0.967)
+  s58: c10_scb fails (N 0.930) -> c11_scb complete (N 0.965)
+  s59: c10_scb fails (N 0.927) -> c11_scb complete (N 0.971)
+  s60: c10_scb holds (N 0.941) -> c11_scb complete (N 0.953)
+  s61: c10_scb complete (N 0.952) -> c11_scb fails (N 0.902)
+  s62: c10_scb fails (N 0.931) -> c11_scb fails (N 0.912)
+  s63: c10_scb holds (N 0.914) -> c11_scb complete (N 0.971)
+  s64: c10_scb fails (N 0.964) -> c11_scb fails (N 0.948)
+  s65: c10_scb fails (N 0.963) -> c11_scb fails (N 0.941)

@@ -1,0 +1,70 @@
+Stage 101: does the worst-direction prediction gap point at what a failing 8-unit code lost?
+Codes: 8 holders, 7 failures (stage 95's verdicts).
+
+R1, image summaries (101 features, 64 components)
+  G1 the reference holds the own parts: fails (T1 last 0.08 worst 0.13 | FLAIR last 0.04 worst 0.09)
+  G2 AUC of the worst gap, failures above holders: kernel 0.750 -> unresolved; linear 0.411 (described)
+  G3 failures whose worst-gap direction points at their lost direction: 1 of 7 -> fails
+  verdict: does not qualify
+  code  verdict  worst gap T1 / FLAIR (kernel)  (linear)        cosine T1 / FLAIR  own R2  boosted R2
+  s42   fails    0.481 / 0.513            0.824 / 0.818    0.64 / 0.60        0.04 / 0.00  0.41 / 0.33
+  s2    holds    0.506 / 0.517            0.823 / 0.829    0.29 / 0.74        -0.00 / -0.01  0.55 / 0.34
+  s3    holds    0.414 / 0.499            0.829 / 0.842    0.29 / 0.57        0.01 / -0.01  0.34 / 0.25
+  s4    fails    0.500 / 0.543            0.843 / 0.859    0.63 / 0.76        0.02 / 0.00  0.48 / 0.36
+  s5    holds    0.526 / 0.537            0.832 / 0.848    0.37 / 0.67        -0.00 / -0.01  0.53 / 0.34
+  s6    holds    0.458 / 0.488            0.835 / 0.837    0.30 / 0.58        -0.00 / -0.01  0.45 / 0.36
+  s7    fails    0.498 / 0.512            0.708 / 0.739    0.89 / 0.77        0.02 / 0.02  0.46 / 0.34
+  s8    fails    0.513 / 0.514            0.821 / 0.840    0.50 / 0.27        -0.00 / -0.00  0.51 / 0.39
+  s9    fails    0.483 / 0.549            0.820 / 0.833    0.74 / 0.42        0.02 / -0.00  0.42 / 0.20
+  s10   holds    0.480 / 0.512            0.830 / 0.832    0.21 / 0.77        -0.00 / -0.00  0.47 / 0.20
+  s11   holds    0.487 / 0.501            0.851 / 0.855    0.15 / 0.60        -0.00 / -0.01  0.47 / 0.34
+  s12   holds    0.438 / 0.493            0.832 / 0.837    0.27 / 0.60        0.01 / -0.00  0.43 / 0.30
+  s13   holds    0.534 / 0.536            0.845 / 0.853    0.24 / 0.64        -0.00 / -0.00  0.51 / 0.33
+  s14   fails    0.588 / 0.604            0.847 / 0.855    0.36 / 0.93        -0.00 / 0.04  0.58 / 0.47
+  s15   fails    0.530 / 0.527            0.846 / 0.855    0.14 / 0.48        0.00 / -0.01  0.56 / 0.44
+
+R2, untrained network (448 features, 64 components)
+  G1 the reference holds the own parts: fails (T1 last -0.06 worst -0.02 | FLAIR last -0.04 worst 0.00)
+  G2 AUC of the worst gap, failures above holders: kernel 0.393 -> fails; linear 0.393 (described)
+  G3 failures whose worst-gap direction points at their lost direction: 5 of 7 -> works
+  verdict: does not qualify
+  code  verdict  worst gap T1 / FLAIR (kernel)  (linear)        cosine T1 / FLAIR  own R2  boosted R2
+  s42   fails    0.274 / 0.225            0.293 / 0.327    0.55 / 0.71        -0.10 / -0.09  -0.55 / -0.55
+  s2    holds    0.275 / 0.236            0.288 / 0.323    0.63 / 0.43        -0.10 / -0.08  -0.63 / -0.69
+  s3    holds    0.237 / 0.196            0.305 / 0.341    0.79 / 0.51        -0.11 / -0.08  -0.51 / -0.78
+  s4    fails    0.249 / 0.238            0.291 / 0.332    0.92 / 0.73        -0.11 / -0.08  -0.49 / -0.78
+  s5    holds    0.269 / 0.249            0.303 / 0.329    0.43 / 0.34        -0.11 / -0.08  -0.53 / -0.79
+  s6    holds    0.275 / 0.263            0.271 / 0.321    0.49 / 0.09        -0.11 / -0.09  -0.58 / -0.68
+  s7    fails    0.262 / 0.217            0.321 / 0.349    0.80 / 0.72        -0.11 / -0.09  -0.55 / -0.57
+  s8    fails    0.233 / 0.235            0.295 / 0.329    0.81 / 0.74        -0.12 / -0.08  -0.51 / -0.69
+  s9    fails    0.242 / 0.202            0.274 / 0.324    0.75 / 0.61        -0.11 / -0.09  -0.49 / -0.64
+  s10   holds    0.263 / 0.236            0.314 / 0.335    0.66 / 0.33        -0.11 / -0.09  -0.49 / -0.68
+  s11   holds    0.217 / 0.217            0.275 / 0.323    0.77 / 0.59        -0.11 / -0.08  -0.43 / -0.76
+  s12   holds    0.238 / 0.222            0.270 / 0.317    0.73 / 0.39        -0.11 / -0.08  -0.46 / -0.79
+  s13   holds    0.254 / 0.186            0.303 / 0.344    0.64 / 0.35        -0.11 / -0.08  -0.51 / -0.77
+  s14   fails    0.209 / 0.217            0.269 / 0.311    0.83 / 0.96        -0.11 / -0.08  -0.35 / -0.81
+  s15   fails    0.233 / 0.223            0.254 / 0.321    0.71 / 0.71        -0.05 / -0.08  -0.33 / -0.73
+
+R3, a complete 10-unit code, control (10 features, 10 components)
+  G1 the reference holds the own parts: passes (T1 last 0.49 worst 0.51 | FLAIR last 0.46 worst 0.48)
+  G2 AUC of the worst gap, failures above holders: kernel 1.000 -> works; linear 0.232 (described)
+  G3 failures whose worst-gap direction points at their lost direction: 6 of 7 -> works
+  verdict: has something to push on (control, described)
+  code  verdict  worst gap T1 / FLAIR (kernel)  (linear)        cosine T1 / FLAIR  own R2  boosted R2
+  s42   fails    0.510 / 0.469            0.939 / 0.937    0.94 / 0.93        0.52 / 0.60  0.77 / 0.84
+  s2    holds    0.110 / 0.092            0.937 / 0.939    0.41 / 0.56        0.36 / 0.28  0.80 / 0.84
+  s3    holds    0.073 / 0.079            0.932 / 0.935    0.45 / 0.15        -0.00 / 0.20  0.86 / 0.85
+  s4    fails    0.482 / 0.418            0.931 / 0.934    0.95 / 0.95        0.62 / 0.68  0.80 / 0.84
+  s5    holds    0.120 / 0.085            0.939 / 0.940    0.05 / 0.25        0.04 / 0.03  0.86 / 0.85
+  s6    holds    0.096 / 0.059            0.932 / 0.932    0.10 / 0.06        0.08 / 0.02  0.85 / 0.85
+  s7    fails    0.633 / 0.602            0.924 / 0.919    0.93 / 0.92        0.56 / 0.63  0.79 / 0.85
+  s8    fails    0.602 / 0.542            0.919 / 0.921    0.96 / 0.95        0.63 / 0.64  0.87 / 0.89
+  s9    fails    0.565 / 0.496            0.921 / 0.920    0.97 / 0.97        0.53 / 0.56  0.76 / 0.78
+  s10   holds    0.094 / 0.089            0.931 / 0.936    0.05 / 0.62        0.08 / 0.04  0.85 / 0.85
+  s11   holds    0.080 / 0.083            0.935 / 0.938    0.04 / 0.59        0.07 / 0.39  0.85 / 0.83
+  s12   holds    0.071 / 0.062            0.933 / 0.932    0.32 / 0.35        0.07 / 0.08  0.84 / 0.83
+  s13   holds    0.105 / 0.090            0.936 / 0.934    0.37 / 0.31        0.07 / 0.07  0.85 / 0.85
+  s14   fails    0.475 / 0.460            0.934 / 0.936    0.96 / 0.97        0.61 / 0.63  0.83 / 0.82
+  s15   fails    0.128 / 0.104            0.929 / 0.933    0.66 / 0.81        0.32 / 0.48  0.81 / 0.80
+
+Overall: neither R1 nor R2 qualifies; the term goes to section 9 unless the user decides otherwise

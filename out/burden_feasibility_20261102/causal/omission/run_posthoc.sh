@@ -1,0 +1,7 @@
+#!/bin/bash
+cd /home/ng24/projects/multiview-crl
+export OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=4 MKL_NUM_THREADS=4 PYTHONPATH=/home/ng24/projects/multiview-crl/out/burden_feasibility_20261102:out/regional_pilot_20261028/shim:.
+PY=~/miniconda3/envs/monai_env/bin/python
+mkdir -p /home/ng24/projects/multiview-crl/out/burden_feasibility_20261102/causal/omission/posthoc
+nice -n 10 $PY /home/ng24/projects/multiview-crl/out/burden_feasibility_20261102/omission_gap.py /home/ng24/projects/multiview-crl/out/burden_feasibility_20261102/causal/omission/posthoc/omission.json /home/ng24/projects/multiview-crl/out/burden_feasibility_20261102/runs/ssl_uni_jitter_nopatch_restail_t104_causal_nofield_fixedpos_abl_codebatch_predict1_c8_20k /home/ng24/projects/multiview-crl/out/burden_feasibility_20261102/runs/ssl_uni_jitter_nopatch_restail_t104_causal_nofield_fixedpos_abl_codebatch_predict1_c8_20k_s4 /home/ng24/projects/multiview-crl/out/burden_feasibility_20261102/runs/ssl_uni_jitter_nopatch_restail_t104_causal_nofield_fixedpos_abl_codebatch_predict1_c8_20k_s3 > /home/ng24/projects/multiview-crl/out/burden_feasibility_20261102/causal/omission/posthoc/omission.txt 2>&1
+$PY /home/ng24/projects/multiview-crl/out/burden_feasibility_20261102/causal/omission/decompose_d.py /home/ng24/projects/multiview-crl/out/burden_feasibility_20261102/causal/omission/posthoc > /home/ng24/projects/multiview-crl/out/burden_feasibility_20261102/causal/omission/posthoc/decompose.txt 2>&1

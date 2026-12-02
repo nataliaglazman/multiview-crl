@@ -1,0 +1,24 @@
+step, holds, last T1/FLAIR, ventricle-burden worst T1/FLAIR, rho1 | T1 own parts
+start:
+  180000  fails  last +0.19/+0.16  worst +0.54/+0.53  rho1 0.42 | brai 0.93 vent 0.72 burd 0.58 thic 0.75 temp 0.79 lr 0.42 sulc 0.69  curves [2, 2]
+lr 1e-4:
+  185000  fails  last +0.22/+0.22  worst +0.54/+0.55  rho1 0.38 | brai 0.93 vent 0.73 burd 0.58 thic 0.76 temp 0.77 lr 0.42 sulc 0.70
+  190000  fails  last +0.20/+0.19  worst +0.53/+0.55  rho1 0.41 | brai 0.93 vent 0.73 burd 0.56 thic 0.75 temp 0.78 lr 0.43 sulc 0.70
+  195000  fails  last +0.21/+0.20  worst +0.55/+0.55  rho1 0.41 | brai 0.93 vent 0.73 burd 0.58 thic 0.76 temp 0.78 lr 0.43 sulc 0.70
+  200000  fails  last +0.20/+0.22  worst +0.55/+0.54  rho1 0.39 | brai 0.93 vent 0.73 burd 0.59 thic 0.74 temp 0.77 lr 0.40 sulc 0.68  curves [2, 2]
+lr 3e-4:
+  185000  fails  last +0.23/+0.23  worst +0.52/+0.51  rho1 0.44 | brai 0.94 vent 0.70 burd 0.58 thic 0.76 temp 0.81 lr 0.49 sulc 0.71
+  190000  fails  last +0.19/+0.22  worst +0.55/+0.57  rho1 0.51 | brai 0.94 vent 0.74 burd 0.60 thic 0.75 temp 0.78 lr 0.42 sulc 0.69
+  195000  fails  last +0.21/+0.21  worst +0.55/+0.57  rho1 0.43 | brai 0.94 vent 0.73 burd 0.59 thic 0.76 temp 0.79 lr 0.44 sulc 0.70
+  200000  fails  last +0.24/+0.26  worst +0.56/+0.55  rho1 0.41 | brai 0.94 vent 0.75 burd 0.60 thic 0.73 temp 0.79 lr 0.45 sulc 0.71  curves [2, 2]
+lr 1e-3:
+  185000  fails  last +0.07/+0.06  worst +0.39/+0.39  rho1 0.59 | brai 0.92 vent 0.67 burd 0.52 thic 0.77 temp 0.89 lr 0.58 sulc 0.63
+  190000  fails  last +0.09/+0.09  worst +0.46/+0.49  rho1 0.67 | brai 0.87 vent 0.76 burd 0.52 thic 0.78 temp 0.89 lr 0.44 sulc 0.69
+  195000  fails  last +0.08/+0.11  worst +0.54/+0.52  rho1 0.65 | brai 0.87 vent 0.76 burd 0.60 thic 0.78 temp 0.88 lr 0.39 sulc 0.68
+  200000  fails  last +0.07/+0.12  worst +0.53/+0.52  rho1 0.68 | brai 0.87 vent 0.75 burd 0.59 thic 0.78 temp 0.88 lr 0.36 sulc 0.70  curves [2, 2]
+
+level (last value averaged over 195,000 and 200,000), T1 / FLAIR; the start 0.188 / 0.162
+  control 1e-4: 0.202 / 0.208
+  lr 3e-4: 0.222 / 0.238, +0.020 / +0.030 against the control: not faster; no cost (largest own-part drop +0.018, thickness T1)
+  lr 1e-3: 0.077 / 0.113, -0.124 / -0.096 against the control: not faster; costs (largest own-part drop +0.061, brain T1)
+STAGE 93: unresolved

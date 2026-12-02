@@ -1,0 +1,26 @@
+  cont_at120000_s4 fails  last 0.09/0.10  worst 0.47/0.47  rho1 0.47 rho2 0.40
+EXPORT ssl_uni_jitter_nopatch_restail_t104_causal_nofield_fixedpos_abl_codebatch_predict1_c8_20k_plus40k_plus60k_plus60k_a100_s4_at130000.npz {'code_train': (2, 2000, 8), 'gap_train': (2, 2000, 64), 'code_test': (2, 1000, 8), 'gap_test': (2, 1000, 64), 'zc_test': (1000, 9)} step 10000
+  cont_at130000_s4 fails  last 0.14/0.14  worst 0.49/0.49  rho1 0.43 rho2 0.36
+EXPORT ssl_uni_jitter_nopatch_restail_t104_causal_nofield_fixedpos_abl_codebatch_predict1_c8_20k_plus40k_plus60k_plus60k_a100_s4_at140000.npz {'code_train': (2, 2000, 8), 'gap_train': (2, 2000, 64), 'code_test': (2, 1000, 8), 'gap_test': (2, 1000, 64), 'zc_test': (1000, 9)} step 20000
+  cont_at140000_s4 fails  last 0.16/0.14  worst 0.49/0.49  rho1 0.37 rho2 0.40
+EXPORT ssl_uni_jitter_nopatch_restail_t104_causal_nofield_fixedpos_abl_codebatch_predict1_c8_20k_plus40k_plus60k_plus60k_a100_s4_at150000.npz {'code_train': (2, 2000, 8), 'gap_train': (2, 2000, 64), 'code_test': (2, 1000, 8), 'gap_test': (2, 1000, 64), 'zc_test': (1000, 9)} step 30000
+  cont_at150000_s4 fails  last 0.16/0.15  worst 0.52/0.53  rho1 0.47 rho2 0.36
+EXPORT ssl_uni_jitter_nopatch_restail_t104_causal_nofield_fixedpos_abl_codebatch_predict1_c8_20k_plus40k_plus60k_plus60k_a100_s4_at160000.npz {'code_train': (2, 2000, 8), 'gap_train': (2, 2000, 64), 'code_test': (2, 1000, 8), 'gap_test': (2, 1000, 64), 'zc_test': (1000, 9)} step 40000
+  cont_at160000_s4 fails  last 0.15/0.17  worst 0.53/0.53  rho1 0.42 rho2 0.37
+EXPORT ssl_uni_jitter_nopatch_restail_t104_causal_nofield_fixedpos_abl_codebatch_predict1_c8_20k_plus40k_plus60k_plus60k_a100_s4_at170000.npz {'code_train': (2, 2000, 8), 'gap_train': (2, 2000, 64), 'code_test': (2, 1000, 8), 'gap_test': (2, 1000, 64), 'zc_test': (1000, 9)} step 50000
+  cont_at170000_s4 fails  last 0.16/0.18  worst 0.52/0.52  rho1 0.39 rho2 0.40
+EXPORT ssl_uni_jitter_nopatch_restail_t104_causal_nofield_fixedpos_abl_codebatch_predict1_c8_20k_plus40k_plus60k_plus60k_a100_s4_at180000.npz {'code_train': (2, 2000, 8), 'gap_train': (2, 2000, 64), 'code_test': (2, 1000, 8), 'gap_test': (2, 1000, 64), 'zc_test': (1000, 9)} step 60000
+  cont_at180000_s4 fails  last 0.19/0.16  worst 0.54/0.53  rho1 0.42 rho2 0.37
+
+  cont_at120000 rho1 by rank (h holds, f fails): 0.47f; pairs right 0/0
+  cont_at130000 rho1 by rank (h holds, f fails): 0.43f; pairs right 0/0
+  cont_at140000 rho1 by rank (h holds, f fails): 0.37f; pairs right 0/0
+  cont_at150000 rho1 by rank (h holds, f fails): 0.47f; pairs right 0/0
+  cont_at160000 rho1 by rank (h holds, f fails): 0.42f; pairs right 0/0
+  cont_at170000 rho1 by rank (h holds, f fails): 0.39f; pairs right 0/0
+  cont_at180000 rho1 by rank (h holds, f fails): 0.42f; pairs right 0/0
+
+  DETECTOR: AUC nan over 7 failures and 0 holders; within-cell pairs right 0/0 (needed 80%): described only (fewer than 2 holders or 2 failures)
+  stage 75's ranges as a cut: holders at or under .56 0/0, failures at or over .45 2/7; a cut at .50 classifies 0/7
+
+Saved out/burden_feasibility_20261102/causal/stage86b/detect.json

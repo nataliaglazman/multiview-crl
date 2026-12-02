@@ -1,0 +1,17 @@
+== Check S7a: the bank-like setting at the bank's coupling (scale .4, no faintness, batch 32)
+   complete = all 7 own parts' kernel R2 >= .7 of the readings' ceiling in both views; hold = the bank's rule
+   ordinary  w8 complete 2/6, hold 0/6 | w10 complete 1/6, hold 0/6
+   code      w8 complete 6/6, hold 2/6 | w10 complete 5/6, hold 1/6
+   mixed     w8 complete 1/6, hold 0/6 | w10 complete 1/6, hold 0/6
+   ordinary  w10 code/ceiling: brain 0.77 ventr 0.76 burde 0.74 thick 0.74 tempo 0.75 lr 0.74 sulca 0.69
+   code      w10 code/ceiling: brain 0.96 ventr 0.78 burde 0.76 thick 0.79 tempo 0.77 lr 0.95 sulca 0.73
+   mixed     w10 code/ceiling: brain 0.65 ventr 0.73 burde 0.73 thick 0.73 tempo 0.74 lr 0.71 sulca 0.70
+
+S7a (width 10: mixed 1, code 5, ordinary 1 of 6): fails
+
+== Check S7b: S4's failing case (regime A, a .1, 4 style inputs) with mixed batches; complete = every factor's
+   kernel R2 >= .5 in both views (ordinary and code batches: 0 of 6 at both widths)
+   width 5: 0 of 6 complete; factor 4's R2 -0.02; factors 1-3's lowest 0.87
+   width 8: 0 of 6 complete; factor 4's R2 0.00; factors 1-3's lowest 0.82
+
+S7b (complete in at least 4 of 6 at width 5 or 8): fails

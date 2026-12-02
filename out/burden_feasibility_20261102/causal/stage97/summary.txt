@@ -1,0 +1,29 @@
+F1: 10 of 10 wide codes complete (linear hold rule): works
+    s66 holds +0.46 s67 holds +0.58 s68 holds +0.40 s69 holds +0.54 s70 holds +0.58 s71 holds +0.58 s72 holds +0.46 s73 holds +0.57 s74 holds +0.47 s75 holds +0.61
+F2: the top cross-seed score is complete in 120 of 120 triples with a complete code (100%): works
+F3: the width rule reads 7 in 10 of 10 complete codes (s66 7, s67 7, s68 7, s69 7, s70 7, s71 7, s72 7, s73 7, s74 7, s75 7): works
+F4: 7-unit charts of complete codes complete read non-linearly: 10 of 10 (failing: none): works
+    described: read linearly, 6 of 10
+F5: 8-unit charts of complete codes linearly readable: 8 of 10 (failing: [68, 71]): unresolved
+F6: the pick's 8-unit chart passes the linear rule in 93 of 120 triples (78%): unresolved
+    described: the pick's 7-unit chart complete read non-linearly in 120 of 120
+    s66: bias +0.007 / -0.005, F1 -0.014 / -0.022: keeps
+    s67: bias +0.002 / +0.002, F1 +0.000 / +0.000: keeps
+    s68: bias -0.001 / +0.001, F1 -0.011 / +0.000: keeps
+    s69: bias +0.022 / +0.020, F1 +0.000 / +0.000: moves
+    s70: bias +0.012 / +0.013, F1 +0.003 / +0.000: keeps
+    s71: bias +0.026 / +0.011, F1 +0.011 / -0.014: moves
+    s72: bias +0.012 / +0.012, F1 +0.017 / +0.003: keeps
+    s73: bias +0.012 / +0.007, F1 +0.011 / +0.022: keeps
+    s74: bias +0.009 / -0.001, F1 +0.008 / +0.025: keeps
+    s75: bias +0.021 / +0.013, F1 +0.000 / +0.003: moves
+F7: 7 of 10 8-unit charts keep their parent's causal estimates (70%): unresolved
+    described, complete codes, T1 / FLAIR: rbf bias, image-tabular F1 (rbf decoder), PC F1 (rbf decoder)
+    10-unit codes  0.080 / 0.073   0.949 / 0.952   0.906 / 0.923
+    8-unit charts  0.092 / 0.080   0.952 / 0.954   0.913 / 0.923
+    7-unit charts  0.092 / 0.078   0.960 / 0.951   0.925 / 0.914
+
+Threshold sweep (added before any result): counts at .30 .35 .40 .45 .50
+  F1, wide codes, linear                          10  10  10   9   6   of 10
+  F4, 7-unit charts of complete codes, kernel     10  10  10  10  10   of 10
+  F5, 8-unit charts of complete codes, linear     10   9   8   6   5   of 10

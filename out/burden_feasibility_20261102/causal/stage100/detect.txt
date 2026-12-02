@@ -1,0 +1,34 @@
+EXPORT ssl_uni_jitter_nopatch_restail_t104_causal_nofield_fixedpos_abl_codebatch_predict1_aninfonce_c8_20k_a100_s6.npz {'code_train': (2, 2000, 8), 'gap_train': (2, 2000, 64), 'code_test': (2, 1000, 8), 'gap_test': (2, 1000, 64), 'zc_test': (1000, 9)} step 20000
+  an8_s6           holds  last 0.49/0.44  worst 0.50/0.45  rho1 0.39 rho2 0.26
+  c8_s6            holds  last 0.62/0.63  worst 0.64/0.63  rho1 0.34 rho2 0.21
+  an8_s7           fails  last 0.31/0.25  worst 0.32/0.25  rho1 0.31 rho2 0.18
+  c8_s7            fails  last -0.00/-0.00  worst 0.03/0.03  rho1 0.68 rho2 0.50
+EXPORT ssl_uni_jitter_nopatch_restail_t104_causal_nofield_fixedpos_abl_codebatch_predict1_aninfonce_c8_20k_a100_s8.npz {'code_train': (2, 2000, 8), 'gap_train': (2, 2000, 64), 'code_test': (2, 1000, 8), 'gap_test': (2, 1000, 64), 'zc_test': (1000, 9)} step 20000
+  an8_s8           fails  last 0.29/0.28  worst 0.45/0.45  rho1 0.43 rho2 0.20
+  c8_s8            fails  last 0.03/0.01  worst 0.37/0.33  rho1 0.67 rho2 0.34
+  an8_s9           fails  last 0.24/0.25  worst 0.30/0.33  rho1 0.35 rho2 0.34
+  c8_s9            fails  last -0.02/-0.02  worst 0.16/0.17  rho1 0.58 rho2 0.38
+  an8_s10          fails  last 0.14/0.11  worst 0.33/0.29  rho1 0.38 rho2 0.33
+  c8_s10           holds  last 0.62/0.58  worst 0.62/0.59  rho1 0.36 rho2 0.19
+EXPORT ssl_uni_jitter_nopatch_restail_t104_causal_nofield_fixedpos_abl_codebatch_predict1_aninfonce_c8_20k_a100_s11.npz {'code_train': (2, 2000, 8), 'gap_train': (2, 2000, 64), 'code_test': (2, 1000, 8), 'gap_test': (2, 1000, 64), 'zc_test': (1000, 9)} step 20000
+  an8_s11          fails  last 0.33/0.36  worst 0.39/0.40  rho1 0.28 rho2 0.14
+  c8_s11           holds  last 0.56/0.54  worst 0.57/0.55  rho1 0.41 rho2 0.18
+  an8_s12          fails  last 0.15/0.16  worst 0.28/0.27  rho1 0.48 rho2 0.28
+  c8_s12           holds  last 0.52/0.54  worst 0.53/0.55  rho1 0.44 rho2 0.36
+  an8_s13          fails  last 0.41/0.39  worst 0.41/0.40  rho1 0.32 rho2 0.30
+  c8_s13           holds  last 0.46/0.49  worst 0.49/0.51  rho1 0.32 rho2 0.28
+EXPORT ssl_uni_jitter_nopatch_restail_t104_causal_nofield_fixedpos_abl_codebatch_predict1_aninfonce_c8_20k_a100_s14.npz {'code_train': (2, 2000, 8), 'gap_train': (2, 2000, 64), 'code_test': (2, 1000, 8), 'gap_test': (2, 1000, 64), 'zc_test': (1000, 9)} step 20000
+  an8_s14          fails  last 0.01/-0.00  worst 0.26/0.24  rho1 0.68 rho2 0.26
+  c8_s14           fails  last -0.00/-0.01  worst 0.32/0.32  rho1 0.67 rho2 0.43
+  an8_s15          fails  last 0.01/-0.01  worst 0.07/0.06  rho1 0.57 rho2 0.41
+  c8_s15           fails  last 0.30/0.26  worst 0.39/0.33  rho1 0.46 rho2 0.35
+
+  an8          rho1 by rank (h holds, f fails): 0.28f < 0.31f < 0.32f < 0.35f < 0.38f < 0.39h < 0.43f < 0.48f < 0.57f < 0.68f; pairs right 4/9
+               K = 3: 36 of 120 subsets have a holder; the lowest rho1 holds in 6 of them, a random pick in 12.0
+  c8           rho1 by rank (h holds, f fails): 0.32h < 0.34h < 0.36h < 0.41h < 0.44h < 0.46f < 0.58f < 0.67f < 0.67f < 0.68f; pairs right 25/25
+               K = 3: 110 of 120 subsets have a holder; the lowest rho1 holds in 110 of them, a random pick in 60.0
+
+  DETECTOR: AUC 0.69 over 14 failures and 6 holders; within-cell pairs right 29/34 (needed 80%): unresolved
+  stage 75's ranges as a cut: holders at or under .56 6/6, failures at or over .45 8/14; a cut at .50 classifies 12/20
+
+Saved out/burden_feasibility_20261102/causal/stage100/detect.json

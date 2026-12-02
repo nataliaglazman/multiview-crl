@@ -1,0 +1,13 @@
+== S11cb charted at 6-10 units: worst-direction bound w, total rebuild loss T (sum over directions), H holds
+  c11_scb_s56  fails    reads 8 (band [0.072, 0.183)) | 6:f w 0.236 T 1.54 | 7:f w 0.183 T 0.93 | 8:f w 0.072 T 0.31 | 9:f w 0.021 T 0.09 | 10:f w 0.001 T 0.00
+  c11_scb_s57  complete reads 7 (band [0.070, 0.237)) | 6:f w 0.237 T 1.18 | 7:f w 0.070 T 0.34 | 8:f w 0.022 T 0.12 | 9:H w 0.004 T 0.02 | 10:H w 0.002 T 0.00
+  c11_scb_s58  complete reads 7 (band [0.052, 0.231)) | 6:f w 0.231 T 1.21 | 7:f w 0.052 T 0.31 | 8:H w 0.019 T 0.10 | 9:H w 0.009 T 0.03 | 10:H w 0.001 T 0.00
+  c11_scb_s59  complete reads 7 (band [0.057, 0.250)) | 6:f w 0.250 T 1.30 | 7:f w 0.057 T 0.32 | 8:f w 0.025 T 0.10 | 9:H w 0.005 T 0.02 | 10:H w 0.001 T 0.00
+  c11_scb_s60  complete reads 7 (band [0.097, 0.225)) | 6:f w 0.225 T 1.40 | 7:f w 0.097 T 0.55 | 8:f w 0.029 T 0.13 | 9:H w 0.004 T 0.02 | 10:H w 0.001 T 0.00
+  c11_scb_s61  fails    reads 8 (band [0.052, 0.133)) | 6:f w 0.252 T 1.33 | 7:f w 0.133 T 0.59 | 8:f w 0.052 T 0.25 | 9:f w 0.002 T 0.01 | 10:f w 0.001 T 0.00
+  c11_scb_s62  fails    reads 8 (band [0.045, 0.143)) | 6:f w 0.233 T 1.37 | 7:f w 0.143 T 0.73 | 8:f w 0.045 T 0.15 | 9:f w 0.006 T 0.02 | 10:f w 0.001 T 0.00
+  c11_scb_s63  complete reads 8 (band [0.023, 0.126)) | 6:f w 0.273 T 1.30 | 7:f w 0.126 T 0.64 | 8:f w 0.023 T 0.14 | 9:H w 0.008 T 0.03 | 10:H w 0.001 T 0.00
+  c11_scb_s64  fails    reads 7 (band [0.093, 0.274)) | 6:f w 0.274 T 1.23 | 7:f w 0.093 T 0.43 | 8:f w 0.017 T 0.07 | 9:f w 0.004 T 0.01 | 10:f w 0.001 T 0.00
+  c11_scb_s65  fails    reads 8 (band [0.036, 0.102)) | 6:f w 0.198 T 1.34 | 7:f w 0.102 T 0.46 | 8:f w 0.036 T 0.13 | 9:f w 0.004 T 0.02 | 10:f w 0.001 T 0.00
+
+the worst-direction rule over 6-10 units reads, in the five complete codes: [7, 7, 7, 7, 8]

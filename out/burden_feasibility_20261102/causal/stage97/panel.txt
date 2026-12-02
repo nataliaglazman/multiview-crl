@@ -1,0 +1,16 @@
+== Cross-seed completeness within each cell (stage 84 A's procedure)
+
+  c10_f97: pairs right 0/0 (median variant 0/0)
+    c10_f97_s74      holds  score +0.89  median +0.91  ceiling 0.74  shared k 10  rho1 0.43
+    c10_f97_s68      holds  score +0.89  median +0.91  ceiling 0.78  shared k 10  rho1 0.26
+    c10_f97_s75      holds  score +0.88  median +0.92  ceiling 0.73  shared k 10  rho1 0.34
+    c10_f97_s70      holds  score +0.88  median +0.93  ceiling 0.79  shared k 10  rho1 0.06
+    c10_f97_s66      holds  score +0.86  median +0.90  ceiling 0.78  shared k 10  rho1 0.35
+    c10_f97_s73      holds  score +0.84  median +0.91  ceiling 0.78  shared k 10  rho1 0.38
+    c10_f97_s69      holds  score +0.84  median +0.92  ceiling 0.81  shared k 10  rho1 0.36
+    c10_f97_s67      holds  score +0.83  median +0.88  ceiling 0.79  shared k 10  rho1 0.37
+    c10_f97_s71      holds  score +0.80  median +0.91  ceiling 0.76  shared k 10  rho1 0.31
+    c10_f97_s72      holds  score +0.80  median +0.85  ceiling 0.78  shared k 10  rho1 0.45
+    K = 2: 45 subsets have a holder; the top score holds in 45 of them, a random pick in 45.0
+    K = 3: 120 subsets have a holder; the top score holds in 120 of them, a random pick in 120.0
+    K = 4: 210 subsets have a holder; the top score holds in 210 of them, a random pick in 210.0

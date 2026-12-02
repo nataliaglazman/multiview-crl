@@ -8,9 +8,10 @@ import json
 from pathlib import Path
 
 import numpy as np
+from sklearn.kernel_ridge import KernelRidge
 from sklearn.linear_model import RidgeCV
 from sklearn.metrics import r2_score
-from sklearn.model_selection import train_test_split
+from sklearn.model_selection import GridSearchCV, train_test_split
 from sklearn.preprocessing import StandardScaler
 
 from eval.causal.effect_estimation import (
@@ -30,6 +31,8 @@ from eval.protocol.compare_bundles import parse_named
 
 DEFAULT_SEEDS = tuple(range(10))
 VIEW_NAMES = {"1": "T1", "2": "FLAIR", "both": "paired"}
+DECODERS = ("ridge", "rbf")
+RBF_GRID = {"alpha": [1e-3, 1e-2, 1e-1, 1.0], "gamma": [0.003, 0.01, 0.03, 0.1, 0.3, 1.0]}
 
 
 def load_arms(paths, floors, view, discovery):
@@ -102,10 +105,15 @@ def load_arms(paths, floors, view, discovery):
     return z, names, adjacency, arms, reference["identity"], own
 
 
-def decode_factors(x, z, fit, held):
-    """Fit one shared ridge readout, with one penalty chosen across all image factors."""
+def decode_factors(x, z, fit, held, decoder="ridge"):
+    """Fit one shared readout of all image factors on the fitting rows: ridge, with one penalty chosen across all
+    factors, or (decoder "rbf") kernel ridge with an RBF kernel, its penalty and width chosen by 3-fold CV, for
+    vectors that hold the factors non-linearly."""
     x_scale, z_scale = StandardScaler().fit(x[fit]), StandardScaler().fit(z[fit])
-    model = RidgeCV(alphas=(0.1, 1.0, 10.0, 100.0))
+    if decoder == "rbf":
+        model = GridSearchCV(KernelRidge(kernel="rbf"), RBF_GRID, cv=3)
+    else:
+        model = RidgeCV(alphas=(0.1, 1.0, 10.0, 100.0))
     model.fit(x_scale.transform(x[fit]), z_scale.transform(z[fit]))
     return z_scale.inverse_transform(model.predict(x_scale.transform(x[held])))
 
@@ -312,7 +320,7 @@ def benchmark(z, names, adjacency, arms, identity, own, args):
             raise ValueError("Too few held-out rows for discovery at this graph width. Increase --graph-fraction.")
         decoded["oracle factors"] = z[held]
         for key, arm in arms.items():
-            decoded[key] = decode_factors(arm["X"], z, fit, held)
+            decoded[key] = decode_factors(arm["X"], z, fit, held, getattr(args, "decoder", "ridge"))
             readout_r2[key] = dict(zip(names, r2_score(z[held], decoded[key], multioutput="raw_values").tolist()))
 
     # The proxies' shared directions depend on the vectors alone, not on the task, so they are counted once.
@@ -431,6 +439,13 @@ def main(argv=None):
         "--overlap", type=float, default=0.1, help="Lower bound on true treatment and control probabilities"
     )
     parser.add_argument("--learner", choices=LEARNERS, default="linear")
+    parser.add_argument(
+        "--decoder",
+        choices=DECODERS,
+        default="ridge",
+        help="How the discovery task reads the image factors from each vector: ridge, or rbf (kernel ridge) for vectors"
+        " that hold them non-linearly",
+    )
     parser.add_argument(
         "--clip", type=float, default=0.025, help="Lower bound on fitted treatment and control probabilities"
     )

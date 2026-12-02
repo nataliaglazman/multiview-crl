@@ -1,0 +1,12 @@
+== Check S6: coupling (the children's own-part scale) with no faintness; ordinary batches.
+   complete = every own part's kernel R2 at least .7 of the readings' ceiling in both views;
+   the bank's linear hold rule (last >= .40) beside it
+   scale batch   w8 complete  w10 complete | w8 hold  w10 hold | own parts' code/ceiling ratio at w10 (min over views)
+   0.2   32     0/6          0/6          | 0/6      0/6      | brain 0.72 ventr 0.42 burde 0.37 thick 0.44 tempo 0.47 lr 0.71 sulca 0.32
+   0.4   32     2/6          1/6          | 0/6      0/6      | brain 0.77 ventr 0.76 burde 0.74 thick 0.74 tempo 0.75 lr 0.74 sulca 0.69
+   0.4   256    -            0/6          | -        0/6      | brain 0.35 ventr 0.47 burde 0.45 thick 0.46 tempo 0.49 lr 0.38 sulca 0.38
+   0.8   32     6/6          6/6          | 6/6      0/6      | brain 0.80 ventr 0.86 burde 0.88 thick 0.85 tempo 0.83 lr 0.90 sulca 0.85
+
+S6a, does coupling cause the loss (width 10: scale .8 6/6, scale .2 0/6): works
+S6b, is it the batch budget (scale .4, width 10: batch 256 0/6, batch 32 1/6): fails
+S6c, which parts (only children's own parts lost in 13 of 27 incomplete codes): fails

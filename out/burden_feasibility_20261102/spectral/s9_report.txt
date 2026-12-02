@@ -1,0 +1,6 @@
+== Check S9: S4's failing case (regime A, a .1, 4 style inputs) with partial batches; complete = every factor's
+   kernel R2 >= .5 in both views (ordinary, code and mixed batches: 0 of 6 at both widths)
+   width 5: 0 of 6 complete; factor 4's R2 -0.01; factors 1-3's lowest 0.81
+   width 8: 0 of 6 complete; factor 4's R2 0.01; factors 1-3's lowest 0.77
+
+S9 (complete in at least 4 of 6 at width 5 or 8): fails

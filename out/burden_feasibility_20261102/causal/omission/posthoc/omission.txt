@@ -1,0 +1,39 @@
+ssl_uni_jitter_nopatch_restail_t104_causal_nofield_fixedpos_abl_codebatch_predict1_c8_20k  step 20000, 8 units
+  t1->flair    image  R2 from H 0.318 (Z + ridge), from Z 0.306 (mlp), gap 0.0127 [0.0096, 0.0159]; D spectrum 0.0020 0.0017 0.0016 0.0011
+      own part      Z    +D    +H : brain 0.94 +0.01 +0.03  ventricle 0.43 +0.21 +0.33  burden 0.30 +0.09 +0.21  thickness 0.71 +0.01 +0.08  temporal 0.85 +0.00 +0.03  lr 0.84 +0.03 +0.08  sulcal 0.68 +0.02 +0.03
+      nuisance  +D : lesion x +0.287  lesion y +0.031  lesion z +0.025  t1 gain +0.552  flair gain -0.000  t1 bias +0.219  flair bias -0.000  t1 noise +0.135  flair noise +0.001
+  t1->flair    gap    R2 from H 0.437 (Z + ridge), from Z 0.423 (mlp), gap 0.0141 [0.0108, 0.0175]; D spectrum 0.0026 0.0018 0.0016 0.0014
+      own part      Z    +D    +H : brain 0.94 +0.01 +0.03  ventricle 0.43 +0.23 +0.33  burden 0.30 +0.14 +0.21  thickness 0.71 +0.02 +0.08  temporal 0.85 +0.00 +0.03  lr 0.84 +0.03 +0.08  sulcal 0.68 +0.03 +0.03
+      nuisance  +D : lesion x +0.338  lesion y +0.022  lesion z +0.040  t1 gain +0.600  flair gain -0.000  t1 bias +0.229  flair bias -0.000  t1 noise +0.211  flair noise +0.001
+  flair->t1    image  R2 from H 0.324 (Z + ridge), from Z 0.309 (mlp), gap 0.0151 [0.0125, 0.0181]; D spectrum 0.0018 0.0015 0.0010 0.0008
+      own part      Z    +D    +H : brain 0.94 +0.00 +0.03  ventricle 0.41 +0.16 +0.23  burden 0.32 +0.06 +0.16  thickness 0.73 +0.02 +0.05  temporal 0.85 +0.01 +0.05  lr 0.84 +0.02 +0.08  sulcal 0.73 +0.02 +0.03
+      nuisance  +D : lesion x +0.319  lesion y +0.044  lesion z -0.017  flair gain +0.414  t1 gain -0.000  flair bias +0.232  t1 bias +0.001  flair noise +0.100  t1 noise -0.000
+  flair->t1    gap    R2 from H 0.451 (Z + ridge), from Z 0.433 (mlp), gap 0.0176 [0.0132, 0.0227]; D spectrum 0.0040 0.0035 0.0023 0.0020
+      own part      Z    +D    +H : brain 0.94 +0.00 +0.03  ventricle 0.41 +0.17 +0.23  burden 0.32 +0.09 +0.16  thickness 0.73 +0.02 +0.05  temporal 0.85 +0.01 +0.05  lr 0.84 +0.03 +0.08  sulcal 0.73 +0.02 +0.03
+      nuisance  +D : lesion x +0.374  lesion y +0.019  lesion z +0.004  flair gain +0.429  t1 gain -0.000  flair bias +0.204  t1 bias +0.001  flair noise +0.107  t1 noise -0.000
+ssl_uni_jitter_nopatch_restail_t104_causal_nofield_fixedpos_abl_codebatch_predict1_c8_20k_s4  step 20000, 8 units
+  t1->flair    image  R2 from H 0.315 (Z + ridge), from Z 0.296 (mlp), gap 0.0190 [0.0159, 0.0222]; D spectrum 0.0026 0.0018 0.0015 0.0011
+      own part      Z    +D    +H : brain 0.94 +0.00 +0.02  ventricle 0.59 +0.12 +0.20  burden 0.38 +0.07 +0.17  thickness 0.72 +0.03 +0.05  temporal 0.85 +0.01 +0.01  lr 0.56 +0.16 +0.29  sulcal 0.65 +0.03 +0.06
+      nuisance  +D : lesion x +0.267  lesion y +0.018  lesion z -0.018  t1 gain +0.506  flair gain -0.000  t1 bias +0.162  flair bias -0.000  t1 noise +0.021  flair noise +0.001
+  t1->flair    gap    R2 from H -32738.054 (Z + mlp), from Z 0.431 (mlp), gap -32738.4857 [-99843.4775, 0.0140]; D spectrum 32739.0192 0.0037 0.0032 0.0026
+      own part      Z    +D    +H : brain 0.94 +0.00 +0.02  ventricle 0.59 +0.03 +0.20  burden 0.38 -0.01 +0.17  thickness 0.72 +0.01 +0.05  temporal 0.85 +0.00 +0.01  lr 0.56 +0.10 +0.29  sulcal 0.65 +0.01 +0.06
+      nuisance  +D : lesion x +0.026  lesion y -0.021  lesion z -0.010  t1 gain +0.239  flair gain -0.000  t1 bias +0.039  flair bias -0.000  t1 noise +0.008  flair noise +0.001
+  flair->t1    image  R2 from H 0.323 (Z + ridge), from Z 0.307 (mlp), gap 0.0160 [0.0133, 0.0191]; D spectrum 0.0020 0.0011 0.0010 0.0009
+      own part      Z    +D    +H : brain 0.94 +0.01 +0.02  ventricle 0.52 +0.14 +0.19  burden 0.39 +0.07 +0.16  thickness 0.75 +0.00 +0.02  temporal 0.86 +0.00 +0.02  lr 0.56 +0.14 +0.27  sulcal 0.69 +0.04 +0.06
+      nuisance  +D : lesion x +0.415  lesion y +0.011  lesion z +0.002  flair gain +0.421  t1 gain +0.002  flair bias +0.143  t1 bias +0.000  flair noise +0.140  t1 noise -0.001
+  flair->t1    gap    R2 from H 0.459 (Z + ridge), from Z 0.442 (mlp), gap 0.0166 [0.0137, 0.0198]; D spectrum 0.0017 0.0016 0.0011 0.0009
+      own part      Z    +D    +H : brain 0.94 +0.00 +0.02  ventricle 0.52 +0.17 +0.19  burden 0.39 +0.11 +0.16  thickness 0.75 +0.01 +0.02  temporal 0.86 +0.01 +0.02  lr 0.56 +0.18 +0.27  sulcal 0.69 +0.03 +0.06
+      nuisance  +D : lesion x +0.371  lesion y +0.011  lesion z +0.017  flair gain +0.515  t1 gain -0.000  flair bias +0.220  t1 bias +0.001  flair noise +0.104  t1 noise -0.000
+ssl_uni_jitter_nopatch_restail_t104_causal_nofield_fixedpos_abl_codebatch_predict1_c8_20k_s3  step 20000, 8 units
+  t1->flair    image  R2 from H 0.370 (Z + ridge), from Z 0.365 (mlp), gap 0.0044 [0.0031, 0.0057]; D spectrum 0.0007 0.0004 0.0003 0.0002
+      own part      Z    +D    +H : brain 0.94 +0.00 +0.03  ventricle 0.83 +0.01 +0.05  burden 0.55 +0.03 +0.12  thickness 0.78 +0.01 +0.02  temporal 0.84 +0.01 +0.04  lr 0.92 -0.00 +0.01  sulcal 0.72 +0.01 +0.05
+      nuisance  +D : lesion x +0.241  lesion y +0.003  lesion z +0.014  t1 gain +0.587  flair gain -0.000  t1 bias +0.204  flair bias -0.000  t1 noise +0.187  flair noise +0.000
+  t1->flair    gap    R2 from H 0.482 (Z + ridge), from Z 0.476 (mlp), gap 0.0056 [0.0039, 0.0073]; D spectrum 0.0008 0.0005 0.0004 0.0003
+      own part      Z    +D    +H : brain 0.94 +0.00 +0.03  ventricle 0.83 +0.03 +0.05  burden 0.55 +0.06 +0.12  thickness 0.78 +0.01 +0.02  temporal 0.84 +0.02 +0.04  lr 0.92 -0.00 +0.01  sulcal 0.72 +0.00 +0.05
+      nuisance  +D : lesion x +0.227  lesion y +0.001  lesion z +0.019  t1 gain +0.691  flair gain -0.000  t1 bias +0.219  flair bias -0.000  t1 noise +0.141  flair noise +0.000
+  flair->t1    image  R2 from H 0.370 (Z + ridge), from Z 0.366 (mlp), gap 0.0043 [0.0030, 0.0058]; D spectrum 0.0009 0.0004 0.0002 0.0002
+      own part      Z    +D    +H : brain 0.94 +0.00 +0.02  ventricle 0.81 +0.01 +0.03  burden 0.55 +0.07 +0.13  thickness 0.77 +0.00 +0.02  temporal 0.85 +0.01 +0.03  lr 0.92 -0.00 +0.01  sulcal 0.76 +0.01 +0.02
+      nuisance  +D : lesion x +0.284  lesion y +0.024  lesion z -0.014  flair gain +0.483  t1 gain -0.001  flair bias +0.199  t1 bias +0.001  flair noise +0.102  t1 noise -0.000
+  flair->t1    gap    R2 from H 0.474 (Z + ridge), from Z 0.469 (mlp), gap 0.0045 [0.0029, 0.0063]; D spectrum 0.0008 0.0006 0.0004 0.0002
+      own part      Z    +D    +H : brain 0.94 +0.00 +0.02  ventricle 0.81 +0.02 +0.03  burden 0.55 +0.04 +0.13  thickness 0.77 +0.00 +0.02  temporal 0.85 +0.00 +0.03  lr 0.92 -0.00 +0.01  sulcal 0.76 +0.01 +0.02
+      nuisance  +D : lesion x +0.368  lesion y +0.009  lesion z -0.003  flair gain +0.471  t1 gain -0.000  flair bias +0.199  t1 bias +0.001  flair noise +0.107  t1 noise -0.000

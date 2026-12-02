@@ -1,0 +1,47 @@
+== B. Threshold bands of the chart's width rule (worst-direction 95% bound; rule .10)
+  fixed c10 (stage 84 B, restated) (|C| = 7): passes (.05-.15 inside); common band [0.033, 0.172)
+    s2   parent holds  5: 0.318*  6: 0.306*  7: 0.010  8: 0.003  -> width 7  band [0.010, 0.306)
+    s3   parent holds  5: 0.275*  6: 0.172*  7: 0.033  8: 0.017  -> width 7  band [0.033, 0.172)
+    s4   parent fails  5: 0.217*  6: 0.081*  7: 0.057*  8: 0.036*  -> width 6  band [0.081, 0.217)
+    s42  parent holds  5: 0.344*  6: 0.270*  7: 0.028  8: 0.002  -> width 7  band [0.028, 0.270)
+    s5   parent holds  5: 0.297*  6: 0.233*  7: 0.028  8: 0.002  -> width 7  band [0.028, 0.233)
+  fixed c12 (A) (|C| = 7): fails; common band [0.077, 0.191)
+    s3   parent holds  6: 0.236*  7: 0.042*  8: 0.017  9: 0.007  -> width 7  band [0.042, 0.236)
+    s4   parent holds  6: 0.264*  7: 0.077*  8: 0.031*  9: 0.005  -> width 7  band [0.077, 0.264)
+    s42  parent holds  6: 0.191*  7: 0.049*  8: 0.031  9: 0.022  -> width 7  band [0.049, 0.191)
+  fixed c16 (A) (|C| = 7): described (its holding parents do not all read |C|)
+    s3   parent holds  6: 0.353*  7: 0.082*  8: 0.063*  9: 0.045  -> width 7  band [0.082, 0.353)
+    s4   parent holds  6: 0.273*  7: 0.141*  8: 0.076*  9: 0.022*  -> width 8  band [0.076, 0.141)
+    s42  parent fails  6: 0.246*  7: 0.176*  8: 0.038*  9: 0.024*  -> width 8  band [0.038, 0.176)
+  drawn c12 (C) (|C| = 10): described (its holding parents do not all read |C|)
+    s3   parent fails  9: 0.081*  10: 0.049*  11: 0.002*  -> width 9  band [0.081, open above)
+    s4   parent fails  9: 0.086*  10: 0.030*  11: 0.007*  -> width 9  band [0.086, open above)
+    s42  parent fails  9: 0.031*  10: 0.020*  11: 0.001*  -> width 9  band [0.031, open above)
+  drawn c14 (C) (|C| = 10): described (its holding parents do not all read |C|)
+    s3   parent fails  9: 0.107*  10: 0.046*  11: 0.036*  -> width 10  band [0.046, 0.107)
+    s4   parent fails  9: 0.059*  10: 0.040*  11: 0.023*  -> width 9  band [0.059, open above)
+    s42  parent fails  9: 0.059*  10: 0.029*  11: 0.031*  -> width 9  band [0.059, open above)
+  drawn c16 (C) (|C| = 10): described (its holding parents do not all read |C|)
+    s3   parent fails  9: 0.095*  10: 0.085*  11: 0.055*  -> width 9  band [0.095, open above)
+    s4   parent fails  9: 0.268*  10: 0.143*  11: 0.071*  -> width 11  band [0.071, 0.143)
+    s42  parent fails  9: 0.072*  10: 0.041*  11: 0.033*  -> width 9  band [0.072, open above)
+  (* = the chart at that width fails the hold rule)
+
+== A. The chart's width from too-wide parents (fixed bank): rule A
+  width 7 in 4 of 5 holding parents: unresolved
+
+== C. The chart's width on the drawn bank (|C| = 10): rule C
+  width 10 in 0 of 0 holding 12-unit parents: described only (no holding 12-unit parent)
+  described, drawn c14 (C): width 10 in 0 of 0 holding parents
+  described, drawn c16 (C): width 10 in 0 of 0 holding parents
+
+== C, described: lesion centre R2 (mean of x, y, z; T1 / FLAIR) from each drawn-bank parent and chart
+  c12_s42 parent 0.88/0.89  chart9 0.88/0.89  chart10 0.90/0.91  chart11 0.89/0.90
+  c12_s3  parent 0.88/0.89  chart9 0.86/0.87  chart10 0.92/0.93  chart11 0.90/0.91
+  c12_s4  parent 0.82/0.84  chart9 0.83/0.83  chart10 0.84/0.85  chart11 0.83/0.84
+  c14_s42 parent 0.92/0.92  chart9 0.95/0.95  chart10 0.95/0.95  chart11 0.94/0.94
+  c14_s3  parent 0.90/0.91  chart9 0.91/0.92  chart10 0.92/0.93  chart11 0.92/0.93
+  c14_s4  parent 0.89/0.88  chart9 0.94/0.94  chart10 0.91/0.91  chart11 0.93/0.93
+  c16_s42 parent 0.94/0.94  chart9 0.94/0.95  chart10 0.96/0.96  chart11 0.93/0.94
+  c16_s3  parent 0.90/0.92  chart9 0.92/0.93  chart10 0.86/0.88  chart11 0.93/0.94
+  c16_s4  parent 0.84/0.85  chart9 0.88/0.88  chart10 0.87/0.88  chart11 0.88/0.88

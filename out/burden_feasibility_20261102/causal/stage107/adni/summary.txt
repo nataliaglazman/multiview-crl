@@ -1,0 +1,16 @@
+Stage 107 R3: TwoNN on ADNI's codes (same-visit subjects; fitting = training split)
+
+R3 unresolved: TwoNN medians at 16 / 20 / 24 / 32 units 8.27 / 9.99 / 9.83 / 11.08; span 2.81
+
+per code: TwoNN (all; a half / a quarter / an eighth of the subjects, mean of 8 draws) | Levina-Bickel | noise ratio (trace of e's covariance over m's) | fit / read subjects
+  c16_s42  16 units: TwoNN 8.27 (8.32 / 8.68 / 7.85) | LB 7.96 | noise 0.018 | 1016 / 396
+  c16_s1   16 units: TwoNN 8.26 (8.59 / 8.65 / 8.74) | LB 8.43 | noise 0.019 | 1016 / 396
+  c16_s2   16 units: TwoNN 9.18 (9.71 / 10.09 / 10.01) | LB 9.42 | noise 0.019 | 1016 / 396
+  c20_s42  20 units: TwoNN 9.99 (10.50 / 10.81 / 9.99) | LB 10.09 | noise 0.023 | 1016 / 396
+  c20_s1   20 units: TwoNN 10.30 (10.39 / 10.84 / 10.20) | LB 10.25 | noise 0.021 | 1016 / 396
+  c20_s2   20 units: TwoNN 8.90 (9.18 / 9.63 / 8.74) | LB 8.82 | noise 0.021 | 1016 / 396
+  u24_s42  24 units: TwoNN 8.93 (9.76 / 10.64 / 9.69) | LB 10.11 | noise 0.030 | 1016 / 396
+  u24_s1   24 units: TwoNN 10.73 (11.51 / 12.07 / 11.18) | LB 11.76 | noise 0.034 | 1016 / 396
+  c32_s42  32 units: TwoNN 11.08 (11.47 / 12.09 / 10.93) | LB 11.08 | noise 0.026 | 1016 / 396
+  c32_s1   32 units: TwoNN 11.63 (12.05 / 12.46 / 12.05) | LB 11.83 | noise 0.027 | 1016 / 396
+  c32_s2   32 units: TwoNN 10.25 (10.61 / 10.93 / 10.55) | LB 10.35 | noise 0.025 | 1016 / 396

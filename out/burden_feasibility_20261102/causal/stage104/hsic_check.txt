@@ -1,0 +1,3 @@
+restart losses 0.008834 0.004038 0.010500 0.008856 0.006556
+stage 97 logged 0.008834 0.004038 0.010500 0.008856 0.006556
+largest loss gap 0.00e+00, largest test-code gap 0.00e+00: reproduces

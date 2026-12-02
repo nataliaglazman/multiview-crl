@@ -1,0 +1,21 @@
+A. Holds by each readout (both measures >= .40 in both views): linear / kernel
+  main bank, charts at |C| = 7, parents hold          7 /  9 of  9   weaker view's last value: linear +0.31 to +0.56, kernel +0.59 to +0.64
+  quarter bank, charts at |C| = 8 (stage 87)          0 /  4 of  4   weaker view's last value: linear +0.14 to +0.38, kernel +0.48 to +0.55
+  quarter bank, charts at |C| = 8 (stage 92)          1 /  5 of  5   weaker view's last value: linear +0.00 to +0.44, kernel +0.51 to +0.57
+  trained at 8 units, holders                         8 /  8 of  8   weaker view's last value: linear +0.46 to +0.62, kernel +0.60 to +0.67
+  trained at 8 units, failures                        0 /  1 of  7   weaker view's last value: linear -0.02 to +0.26, kernel +0.07 to +0.56
+  quarter bank, 6-unit charts (control)               0 /  0 of  4   weaker view's last value: linear -0.02 to -0.02, kernel +0.29 to +0.34
+  main bank, charts at |C| + 1 = 8                    9 /  9 of  9   weaker view's last value: linear +0.47 to +0.62, kernel +0.62 to +0.65
+  quarter bank, charts at |C| + 1 = 9                 5 /  5 of  5   weaker view's last value: linear +0.44 to +0.52, kernel +0.58 to +0.60
+  main bank, 7-unit chart of the failing parent s4    0 /  0 of  1   weaker view's last value: linear -0.00 to -0.00, kernel +0.18 to +0.18
+
+A1: 18 of 18 charts at |C| hold read non-linearly: works
+A2: 1 of 7 trained failures hold read non-linearly: works
+A3: 0 of 4 6-unit charts hold read non-linearly: works
+
+B. Discovery, means T1 / FLAIR: image-tabular F1 and PC F1, ridge decoder -> rbf decoder
+  P10, 10-unit parents that hold     image-tabular 0.947 / 0.936 -> 0.953 / 0.960   PC 0.906 / 0.899 -> 0.899 / 0.911
+  C8, their 8-unit charts            image-tabular 0.931 / 0.928 -> 0.946 / 0.959   PC 0.888 / 0.876 -> 0.902 / 0.922
+  M8, trained at 8 units, holders    image-tabular 0.936 / 0.942 -> 0.942 / 0.955   PC 0.931 / 0.918 -> 0.903 / 0.918
+  M8, trained at 8 units, failures   image-tabular 0.831 / 0.856 -> 0.898 / 0.890   PC 0.848 / 0.837 -> 0.873 / 0.871
+B1: holders minus charts, rbf decoder: image-tabular -0.004 / -0.003, PC +0.002 / -0.004: works

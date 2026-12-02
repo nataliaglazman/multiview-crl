@@ -13,14 +13,15 @@ Repo-wide conventions are in `CLAUDE.md` at the root.
   T1/FLAIR brain-MRI bank with a known causal model, the matched-width code (8 units for 7 factors) keeps all seven
   factors in only about half of training runs, and no change to training fixes that.
 - **The method: identify wide, chart narrow.** Train slightly wider (10 units), keep the run whose code best
-  predicts the other runs' codes, and compress it with a non-linear chart. On fresh seeds (stage 85) the wide codes,
-  the pick and the label-free width (7) replicate, but the chart at the rule's width (|C|) dropped a factor in 2 of 5
-  codes (rule E1 fails), and in 4 of 4 with the lesion in one of four sections (stage 87, S1 fails). One unit wider
-  it has held in 17 of 17. Where the lesion's position is shared, complete wide codes are rare (sections 4 of 10,
-  drawn bank 0 of 19), and without code batches there are none.
-- **30 Nov, 09:29:** stage 86b (seed 4 to 180,000 steps) submitted as `burden-s86b-cont` (one A100, about 6–9
-  hours). A watcher on the PC scores it when its log says DONE (`causal/stage86b/wait.log`, then `summary.txt`).
-  Stages 85, 86 and 87 are read (section 6, items 71–73).
+  predicts the other runs' codes, and compress it with a non-linear chart. On fresh seeds (stages 85 and 97) the wide
+  codes, the pick and the label-free width (7) replicate. Read non-linearly, charts at the rule's width (|C|) are
+  complete in 28 of 28 on both banks (stages 96 and 97); the linear hold rule passes 14 of 28. So what fails at |C|
+  is linear readability, not content. One unit wider, charts pass the linear rule in 25 of 27 (stage 97: 8 of 10).
+  Where the lesion's position is shared, complete wide codes are rare (sections 4 of 10, drawn bank 0 of 19), and
+  without code batches there are none.
+- **30 Nov, 18:35:** stage 86b read (section 6, item 74): still creeping, as expected. At 180,000 steps (nine times
+  the recipe) seed 4 still fails. Its last value is .19 / .16, up from .09 / .10 at 120,000 and under half the .40
+  it needs. Stages 85, 86 and 87 are read (section 6, items 71–73).
 - **30 Nov, about 10:15:** stage 90's rules are written (the label-free width on ADNI, section 6). Part A runs on the
   PC; B and C wait for the user's OK to use the cluster.
 - **30 Nov, about 10:50:** stage 91's rules are written (where the quarter bank's section is lost; no training;
@@ -28,6 +29,114 @@ Repo-wide conventions are in `CLAUDE.md` at the root.
 - **30 Nov, 12:49:** stage 90 C (three ADNI code-batch seeds at 20 units) submitted as `burden-s90-c`.
 - **30 Nov, about 13:00:** stage 92's rules are written. It covers the quarter bank at 11 units (two Run:ai jobs) and
   the backbone's shared part charted (PC, no training); section 6.
+- **30 Nov, 16:44:** stage 90 C finished. Its pick reads 13 units, four below the first guess of 17. So the rules call
+  for C's one repeat at 16 units (C2, planned in section 6). It was submitted at 16:57 as `burden-s90-c2`, with the
+  user's OK.
+- **30 Nov, 19:57:** stage 90 C2 finished; rule 1 fails (section 6). The 16-unit pick reads 10, against 13 at 20 units
+  and 14–17 at 24. On ADNI the label-free width follows the trained width; there is no stable |C| at 16–24 units.
+- **1 Dec, 10:03:** stage 90 C3 submitted as `burden-s90-c3`: three ADNI code-batch seeds at 32 units (rule E,
+  written before, in section 6). It asks whether the reading levels off (11–15 works) or keeps climbing (19 or more
+  fails). It is scored on the cluster and needs nothing on the PC. Expected done about 14:00–15:00.
+- **1 Dec, 11:10:** stage 100 submitted as `burden-s100-a` and `-b`: AnInfoNCE at 8 units, seeds 6–15, with rule G
+  written before (section 6). Training should end about 14:15; scoring follows stage 99's on the PC.
+- **1 Dec, 14:26:** stage 100's early read settles rule G: **it fails.** AnInfoNCE holds 0 of the first 6 finished
+  seeds (the cosine reference holds 3 of the same 6), so it can reach at most 4 of 10. A learned per-unit metric does
+  not complete the matched-width code (section 6).
+- **1 Dec, 15:44:** stage 90 C3 read: **rule E fails, the ADNI reading keeps climbing.** At 32 units the pick reads
+  23 (the other seeds 19 and 20), against 10 at 16 units and 13 at 20. Every direction is still shared on unseen
+  subjects. Not final until stage 99's control (section 6, stage 90).
+- **1 Dec, 15:20:** stage 100 read in full: AnInfoNCE holds **1 of 10**, the cosine reference 5 of 10 at the same
+  seeds. Read non-linearly, AnInfoNCE's codes reach .40 in 7 of 10 (the reference's 6). It keeps the content in a form
+  the linear rule cannot read.
+- **1 Dec, 16:10:** stage 101 read (rules written 16:00, section 6): **Codex's proposed term has nothing to push on
+  at matched width.** Its worst-direction prediction gap, against fixed references (image summaries, an untrained
+  network), neither marks the failing 8-unit codes nor points at what they lost. Neither reference holds the weak own
+  parts itself. Against a complete 10-unit code the gap marks all 7 failures and points at the lost direction in 6,
+  but that reference needs the wide code first, which is the method. Stage 102's rules (the codes on independent
+  factors) are written too; it runs after stage 99's scoring.
+- **1 Dec, 19:55:** stage 99 read (item 79; section 6): **training too wide costs the causal estimates nothing, and
+  charting down costs more the wider the parent.** All 15 codes at 16, 24 and 32 units are complete. The 24- and
+  32-unit codes' rbf bias is .079 / .074, against the 10-unit codes' .080 / .073 (V1 fails), and their 8-unit charts'
+  is .121 / .109 (V2 fails; V3 unresolved, .029 above the 10-unit codes' charts). The case for the chart rests on
+  completeness and linear readability; chart from a parent slightly wider than |C|.
+- **1 Dec, 20:05:** stage 102 read (item 81; section 6): **completeness carries over to independent factors; frozen
+  readouts do not.** On `bank_nofield_fixedpos`, every complete code and chart from the main bank still holds all
+  seven factors (K1–K3 work: 8 of 8 holders, 10 of 10 10-unit codes, 10 of 10 7-unit charts read non-linearly).
+  Readouts fitted on the main bank lose .1–.2 R² on the factors with causes and nothing on brain and lr (K4 fails,
+  median worst drop .22), so readouts must be refitted when the correlations change.
+- **2 Dec, 07:15:** stage 106 A0 read (section 6): **counting the directions both views share cannot find the width
+  even where it is known.** On the main bank (|C| = 7), directions agreeing above .8 number 13–16 at 16 units and
+  16–20 at 32, with no step at 7. ADNI's stage 90 counts look the same.
+- **2 Dec, about 08:00:** stage 106's ADNI parts read (item 82; section 6): **ADNI's shared content is not the
+  scanner.** Removing site, protocol and phase leaves the agreement curve unchanged (A2 fails), no shared direction
+  is more than 8% scanner, and the codes read site at only two to three times chance (B1 unresolved). The curve is a
+  continuum (A1), and its strongest directions survive a year between scans. No width follows from it.
+- **2 Dec, about 10:05:** stage 107's banks read (item 84; section 6): **TwoNN on the two views' averaged code reads
+  the true width at every code width; the cross-view bottleneck and local PCA follow the code's width.** TwoNN medians
+  are 6.6–7.4 on the main bank (|C| = 7; codes 8 to 32 units) and 9.2 on the drawn bank (|C| = 10).
+- **2 Dec, about 10:10:** stage 107 R3 read (item 84): **on ADNI, TwoNN reads about 8–11 and rises modestly with the
+  code's width.** Medians 8.3 / 10.0 / 9.8 / 11.1 at 16 / 20 / 24 / 32 units: unresolved by the rule (span 2.8). Noise
+  does not inflate it. It agrees with stage 105's anchor width at 16–20 units and is half the label-free reading at 32
+  units. It ran on the cluster's login node with a standard-library script (the user's choice). Corrected about 11:20
+  after stage 108: "about 10" stands (true widths 7.6–10.8), but the rise may be partly the code's width itself, so
+  whether ADNI's width levels off is open; 48- and 64-unit codes would test it.
+- **2 Dec, about 11:05:** stage 108 read (item 85; section 6): **TwoNN can see a rise in width at ADNI's sample size,
+  and its ADNI readings correspond to a true width of about 11 at 32 units (9.6–13.2).** In bank-like synthetic codes
+  a true rise from 12 to 16 moves it by 2.1–4.8, but the code's width alone adds up to 1.1 at D = 12 and 2.2 at D = 16.
+  Both rules are unresolved, so wider ADNI codes are the user's call. ADNI's rise on subsets matches folding, not a soft
+  edge.
+- **2 Dec, 11:19:** stage 109 submitted as `burden-s109-c48` and `-c64` (48- and 64-unit ADNI codes, three seeds
+  each; rule W written before, section 6). Both were running by 11:30. `wait_s109.sh` copies back the aggregates
+  only; read with `adni_twonn.py read` (section 6).
+- **2 Dec, 12:37:** stage 110 submitted as `burden-s110-a` and `-b` (plain InfoNCE at 8 units, seeds 6–15; rule P
+  written before, section 6). It is the outline's matched-width baseline, the only new training before 22 Jan.
+  `causal/stage110/wait.sh` copies the runs back and starts `score.sh` on the PC; expect the read about 16:00–16:30.
+- **2 Dec, 13:58:** stage 103 read (item 86; section 6). The paper-outline session scored it at the user's request,
+  with the owning session's agreement. **Seed 4 plateaus and does not repair.**
+  - At 400,000 steps (twenty times the recipe) its last value is .22 / .22, against .20 / .22 at 200,000
+    (+.0013 / +.0004 per 10,000 steps). It fails at all four scored checkpoints.
+  - The creep seen since 130,000 has stopped. The expectation (still creeping, .28–.38) was wrong.
+- **2 Dec, 09:16:** stage 105 read (item 83; section 6). It ran on the PC, with the user's OK, after Run:ai refused or
+  stranded the cluster job. **H1 works; H2 is unresolved by .005.**
+  - Training put FreeSurfer anatomy into ADNI's codes: in every pick and view, 5–6 of the 6 adjusted anchors read
+    .10 above the untrained twin. Thickness reads weakly and asymmetry not at all.
+  - The method's charts keep that anatomy within .05 on 27 of 28 drops. The 28th is .055, on the faint thickness.
+  - The anatomy needs 8–12 units from the 16–20-unit parents, 1–2 under the label-free reading.
+  - The codes hold about what 64 image PCA components hold, and site reads weakly.
+- **1 Dec, about 11:20:** spectral check S1 started (section 5, predictions written before): a CPU simulation of
+  whether curves of well-shared factors push out a less-shared one at the matched width.
+- **1 Dec, 10:20:** stage 99 submitted (`burden-s99-c16`, `-c24`, `-c32`; rules in section 6, written before). The
+  user asked for it: train too wide, at 16, 24 and 32 units on the main bank (seeds 76–80), to test whether the causal
+  estimates get worse past |C| and whether charting down to 7 or 8 units brings them back. Training takes about 4
+  hours; a watcher then scores on the PC (`causal/stage99/wait.log`, then `summary.txt`), about 3 hours more.
+- **30 Nov, 18:22:** stage 92 A scored; both rules fail (section 6). At 11 units, 5 of 10 quarter-bank codes are
+  complete, and the cross-seed pick is one of them. But the label-free width reads 7, one under |C|, so the chart at
+  its width + 1 is complete in only 2 of 5. At |C| + 1 it is complete in 5 of 5 (post hoc).
+- **30 Nov, 22:40:** stage 93 read (section 6, item 77): unresolved by the letter, and the learning-rate route is
+  dropped. Seed 4 was continued 20,000 steps from 180,000 at three learning rates; no arm holds at any checkpoint.
+  - 3e-4 ends .020 / .030 above the control (1e-4, the restart alone): under the .05 that counts as faster, and
+    about the scatter between one arm's neighbouring checkpoints. No cost.
+  - 1e-3 damages the code: its last value falls from .19 / .16 to .07–.12, and brain's T1 R² drops .06.
+  - So a larger step does not make the slow repair practical (finding 4).
+- **1 Dec, 03:00:** stage 97 read (section 6, item 78): the method end to end on ten fresh seeds (66–75). F1–F4
+  work; F5, F6 and F7 are unresolved.
+  - Every wide code is complete (10 of 10), the width reads 7 in all, and every 7-unit chart is complete read
+    non-linearly. So the pick's 7-unit chart is complete in 120 of 120 triples. The pick itself was not tested:
+    every code was complete.
+  - One unit wider, 8 of 10 charts pass the linear rule. s68 inherits its parent's thin margin, and s71's chart fit
+    is poor. The pick lands on one of those two in 27 of 120 triples (F6, 78%).
+  - 7 of 10 charts keep their parent's causal estimates within the tight bounds; the other three's bias is
+    .021–.026 higher in T1.
+- **30 Nov, 20:35:** stage 96 read (section 6, item 76); every rule works.
+  - Charts at exactly |C| are complete read non-linearly in 18 of 18, on both banks; read linearly, 8 of 18. Six of
+    the 7 matched-width failures stay incomplete either way.
+  - With a non-linear decoder, the charts match the 8-unit runs that held on discovery.
+  - So the chart reaches the theorem's conclusion at |C|, and |C| + 1 adds linear readability.
+  - `eval.causal.tabular_benchmark` gained `--decoder rbf` (default ridge, unchanged; 12 tests pass).
+- **30 Nov, 19:55:** stage 95 read (section 6, item 75).
+  - A matched-width failure nearly doubles the effect bias (.06 → .11) and misses about two discovery edges.
+  - Charts of complete 10-unit codes keep their parent's estimates (8 of 9), at .077 / .066.
+  - R3 is unresolved by .0002: the charts sit .01 above lucky 8-unit codes, the gap their parents already had.
 - **Paper draft:** the theory section is `paper/theory-matched-width-draft.tex` (four `\todo` notes for the user).
 - **Not committed:** everything since `79ba8bc` in this checkout (stages 75–77, 84–86, `pool_check.py`,
   `panel_check.py`, `continue_check.py`, `warm.py --sufficiency-weight`, tests). The other session's work (stages
@@ -47,8 +156,35 @@ Repo-wide conventions are in `CLAUDE.md` at the root.
 - **Never edit `run_pc.sh` in place while a stage runs:** bash reads it by offset. Edit a copy and `mv` it over, or
   append below the running block.
 - **Run heavy reports one at a time** (`style_audit.py`, bundles, audits): 16 CPUs, and each uses many threads.
+- **ADNI per-subject data stays on the cluster** (the user's rule since stage 90): codes, exports, subject-id files
+  and the bank's manifest stay in the cluster checkout (`adni/`). Only aggregate reports (curves, accuracies,
+  counts) come back to the PC. Anything per subject needs the user's explicit OK first. (On 1 Dec this session
+  copied stage 90's exports to its scratchpad for about 20 minutes before the other session pointed to the rule; the
+  copies were deleted.)
 - **Another Claude session may be working in the same tree** (it writes under `causal/stage78`–`83`). Do not touch
-  its files; agree stage numbers before using one (the next free number is 93).
+  its files; agree stage numbers before using one (the next free number is 111). 110 is the paper-outline session's
+  plain-InfoNCE baseline at 8 units (seeds 6–15, Run:ai; runs `…fixedpos_abl_plain_c8_20k_a100_sN`, scripts in
+  `causal/stage110/`; the user asked for it; agreed with the other session 2 Dec 12:35). 109 is the paper-outline session's
+  48- and 64-unit ADNI codes (stage 90's recipe, three seeds per width; does TwoNN level off; Run:ai; the user asked
+  for it). It imports the cluster's `stage107/adni_purepy.py` (sha256 ce1c901f4d23) unchanged, so keep
+  `same_visit_subjects`, `code` and `estimate` as they are. 108 is the paper-outline session's
+  TwoNN calibration on synthetic codes (can TwoNN at n = 1,412 tell a width of 12 from 16; no ADNI data; it imports
+  `causal/stage107/width_estimators.py` read-only, so keep `twonn`, `levina_bickel` and `standardize` unchanged; the
+  user asked for it; read 2 Dec, item 85). 107 is this session's search for a width estimate that does not follow the code's width (no
+  training; banks, then ADNI on the login node; read 2 Dec, item 84; the user asked for it).
+  106 is this session's ADNI block audit (the cross-view agreement curve and a scanner audit of stage 90's codes; no
+  training; the user asked for it; read 2 Dec, item 82). 105 is the paper-outline session's
+  FreeSurfer anchors on ADNI (no training; claimed 1 Dec; the user asked for it). 104 is the other session's
+  exogenous chart of stage 97's ten 10-unit codes (no training; the user asked for it). 103 is the other session's seed 4
+  continued to 400,000 steps from stage 93's control arm (the user asked for it). 101 and 102 are this session's
+  offline test of a worst-direction prediction gap and its shift test on independent factors (agreed with the other
+  session 1 Dec). 100 is the other session's
+  AnInfoNCE run at 8 units (the user asked for it). 99 is this session's too-wide test of the causal estimates. 96 is
+  this session's non-linear
+  completeness check, 97 its fresh-seed test of the method, and 98 its hold-rule threshold sweeps. 93 is this
+  session's learning-rate
+  test on seed 4. 94 is held for the other session's proposed 13-unit quarter-bank run until the user
+  decides. 95 is this session's causal benchmark of the charted codes.
 - **Writing style:** define every term at first use; plain words and short sentences; numbers as T1 / FLAIR.
 - **Keep this file current:** a stage's rules before its results, its reading as a finding after.
 
@@ -139,7 +275,9 @@ Repo-wide conventions are in `CLAUDE.md` at the root.
 
 1. **Matched width holds about half the time.** The frozen recipe at 8 units on the main bank holds in 3 of 5 seeds
    on the PC (stage 64) and 5 of 10 on A100s (seeds 6–15, stage 76 B); about half of 8- and 9-unit codes hold
-   (item 51). Which seeds hold is a lottery, and the GPU type changes it (items 50, 51, 58, 61).
+   (item 51). Which seeds hold is a lottery, and the GPU type changes it (items 50, 51, 58, 61). A failure costs the
+   causal outputs: across 15 codes, the failures' effect bias is .115 / .113 against the holders' .067 / .057 (rbf
+   learner; tabular covariates alone .60), and their image–tabular F1 is .09–.11 lower (stage 95, item 75).
 2. **What is lost, and to what.** A failing code loses one own-part direction outright, usually in the
    ventricle–burden plane, and spends that unit on a curve: a non-linear function of factors it already holds.
    Holders spend one unit on curves, failures two (items 46, 56, 58). Wider codes put every unit past the seventh into
@@ -155,32 +293,55 @@ Repo-wide conventions are in `CLAUDE.md` at the root.
    times the recipe) repaired seed 42, whose lost direction rose steadily from .01 to .44 and held at the last
    checkpoint, while seed 4's stayed at .00–.03 as its gap moved between burden and left–right (item 70). To 120,000
    steps (six times the recipe, stage 86, item 72) seed 42 stays complete (last .57 / .55) and seed 4's last value
-   creeps from .01 to .10, a quarter of the way to holding, its gap settling on left–right.
+   creeps from .01 to .10, a quarter of the way to holding, its gap settling on left–right. To 180,000 steps (nine
+   times, stage 86b, item 74) seed 4 still fails. Its last value reaches .19 / .16, under half the .40 it needs, and
+   since 130,000 it has gained only about .005–.01 per 10,000 steps. A larger step does not speed it usefully (stage
+   93, item 77): over 20,000 more steps, three times the rate ends .02 / .03 above the recipe's rate, and ten times the
+   rate drops the last value to .07–.12. Twenty times the recipe does not repair it either (stage 103, item 86).
+   From 200,000 to 400,000 steps its last value moves from .20 / .22 to .22 / .22 (+.0013 / +.0004 per 10,000), and
+   it fails at every scored checkpoint: the creep has stopped.
 5. **ρ1, a failure detector at matched width, with limits.** ρ1 is the top held-out canonical correlation between the
    two views' backbone features once each is regressed on its own code (`pool_check.py detect`). At 8 units failures
    read higher than holders in 69 of 69 within-cell pairs, and the lowest ρ1 among three runs held whenever one did
    (items 59, 61). It fails at 9–10 units (7 of 10 pairs, item 60). It is measured against the run's own backbone,
    so training on it lowers it without fixing the code (items 65, 67): use it only to rank runs of one recipe.
-6. **Identify wide, chart narrow: reliable at |C| + 1, not at |C| (stages 82, 85 and 87, items 66, 71 and 73).** A
+6. **Identify wide, chart narrow: complete at |C| read non-linearly, linearly readable at |C| + 1 (stages 82, 85, 87,
+   96, 97 and 99, items 66, 71, 73, 76, 78 and 79).** Read non-linearly (kernel ridge), the charts at exactly |C| of holding
+   parents are complete in 18 of 18 on both banks, while the hold rule's linear readout passes 8 of 18. On ten fresh
+   seeds (stage 97) that is 10 of 10 (linearly 6 of 10), and one unit wider the linear rule passes 8 of 10. Below,
+   "holds" is the linear rule. A
    non-linear chart (an MLP autoencoder, shared by the views, of the wide code's whitened shared canonical directions,
    fitted on training subjects) brings a holding 9- or 10-unit code to 8 units without loss: it holds wherever its
    parent holds (13 of 13), own parts within .05. At 7 units it holds in 7 of 9; the two failures (stage 85) drop a
    weak direction and spend units on curves, as matched-width training does. With the lesion in one of four sections
    (|C| = 8, the section counted as one dimension) the chart holds at 9 units in 4 of 4 and at 8 in 0 of 4, each
-   failure losing part of burden. In all: at |C| 7 of 13, at |C| + 1 17 of 17. The best linear compression never
-   holds. Wider parents
+   failure losing part of burden. In all: at |C| 7 of 13, at |C| + 1 17 of 17; with stage 97, 13 of 23 and 25 of
+   27. The best linear compression never holds. Wider parents
    chart worse (at 8 units 12-unit parents 2 of 3, 16-unit 0 of 2; at 7 units none, stage 89 A). Downstream, stage
    82's charts match their parents: effect estimates with the rbf learner within .02, discovery of image–tabular
-   edges F1 .88–.94 against .88–.96 (the true own parts .98).
+   edges F1 .88–.94 against .88–.96 (the true own parts .98). Over all ten main-bank charts (stage 95, item 75), 8 of 9
+   with a holding parent keep its estimates. The charts' bias is .077 / .066, against .067 / .057 for codes trained at
+   8 units that hold and .115 / .113 for those that fail. Linear adjustment reads the charts worse (.117 / .113). On
+   fresh seeds (stage 97) 7 of 10 keep their parent's estimates; the other three's bias is .021–.026 higher in T1,
+   and on average the charts sit .01 above their parents (.092 / .080 against .080 / .073). Training far wider
+   (stage 99, item 79) costs the estimates nothing: complete 16-, 24- and 32-unit codes sit at .083 / .069, .076 /
+   .069 and .082 / .078. Their charts cost more the wider the parent (8-unit charts .105 / .086, .113 / .103 and
+   .130 / .115), as their rebuild bounds at 8 units grow (.05–.08 from 16 units, .12–.37 from 24 and 32). So the
+   chart serves completeness at |C| and linear readability, not the estimates, and is best taken from a parent
+   slightly wider than |C|. On independent factors (stage 102, item 81) every complete code and every 7- and 8-unit
+   chart still holds all seven factors read non-linearly (linearly 6 and 8 of 10 charts, as on the main bank, but
+   not the same ones). Readouts fitted on the main bank lose .1–.2 R² there on the factors with causes.
 7. **Label-free checks for both steps (stages 84, 85 and 87, items 68, 71 and 73).**
    - Which wide code is complete: score each run by how much of the other runs' shared content its code predicts
      (worst direction, against the other run's own other view as the ceiling). The complete code scores higher in 10
      of 10 pairs at 9–10 units (ρ1: 7) and 68 of 69 at 8; among any three runs the top score is complete in 194 of 196
-     triples that contain a complete one (stage 85: 10 of 10, every code complete). It needs a complete run among
+     triples that contain a complete one (stage 85: 10 of 10, every code complete; stage 97 again had every code
+     complete, so it adds no test). It needs a complete run among
      those compared. It is weaker where failures miss narrowly: on the sections bank 16 of 24 pairs, and the top of
      three is complete in 62 of 100 triples (a random pick 48; stage 87).
    - The chart's width: the smallest width at which the chart rebuilds the wide code within .10 (worst direction, 95%
-     bound) is 7 = |C| for every complete 10-unit code (9 of 9; 6 units: .135–.31), and 8 on the sections bank (9 of
+     bound) is 7 = |C| for every complete 10-unit code (9 of 9, and 10 of 10 on fresh seeds in stage 97; 6 units:
+     .135–.31), and 8 on the sections bank (9 of
      10 codes: the section takes one dimension); incomplete codes read one less (stage 84's seed 4: 6; stage 85's
      drawn-bank codes: 9 in 7 of 10). The bound gives the width but does not certify the chart at it: incomplete
      charts read .025–.026 at 7 units from 10-unit parents (holders up to .033), .042–.082 from 12- and 16-unit
@@ -215,6 +376,567 @@ Repo-wide conventions are in `CLAUDE.md` at the root.
 - Likely reviewer objections, and what answers them: one bank and few seeds (stage 85); dependence on code batches
   (stage 85, F10uni); a bespoke hold threshold (report threshold sweeps and standard metrics); no ADNI ground truth
   (anchors); a thin theorem (frame the contribution as diagnosis, a certified construction and a label-free width).
+- **Spectral check S1** (a simulation on CPU, no images; predictions written 1 Dec about 11:20, before any run; the
+  user asked for it). Code and results are in `spectral/`.
+  - **Question.** Does a contrastive code of width d keep the cross-view functions that rank highest? If so, curves
+    of factors the views share well push out a factor they share less well.
+  - **The account.** For Gaussian readings (Lancaster 1958; Mehler's formula), the cross-view functions are products
+    of Hermite polynomials of the readings. A function ranks at ∏ᵢ ρᵢ^kᵢ:
+    - a factor at ρᵢ;
+    - its square at ρᵢ²;
+    - a product of two factors at ρᵢρⱼ.
+
+    A code on the sphere needs n + 1 units for n factors. The predicted width is therefore the larger of n + 1 and
+    the weakest factor's rank among all functions.
+  - **The model.**
+    - Content c ~ N(0, I₄). Each view reads factor i with its own Gaussian noise, so the two readings correlate ρᵢ.
+    - Each view is mixed by its own fixed random invertible map. Two MLP encoders, one per view, are trained with
+      the recipe's InfoNCE: batch-standardized, put on the sphere, τ = .1, cross-view negatives only.
+    - Fresh samples every step, batch 256, 8,000 steps.
+  - **Regimes** (ρ of factors 1–4) and the widths predicted:
+    - A (.9, .9, .9, .85): 5. No curve ranks above factor 4, so the matched width is enough.
+    - B (.9, .9, .9, .78): 10. Six degree-2 curves of the strong factors (.81) rank above factor 4.
+    - C (.87, .87, .87, .78): 5. This is B with the strong factors made noisier: their curves fall to .757, below
+      factor 4.
+    - D (.95, .8, .8, .8): 7. Factor 1's curves of degree 2, 3 and 4 (.90, .86, .81) rank above the three weak
+      factors.
+  - **Runs.** Widths 5, 6, 7, 8, 10 and 12 (5 is the matched width), seeds 0–2.
+  - **Readout.** A factor is held when kernel ridge reads it from the code with R² ≥ .5 in both views. A code is
+    complete when it holds all four.
+  - **Rules:**
+    - **Control.** A must be complete in at least 2 of 3 seeds at every width. If it is not, the training is
+      inadequate and S1a–c are void.
+    - **S1a, the rescue.** At width 5, B complete in at most 1 of 3 and C in at least 2 of 3: works. C no better than
+      B: fails. Otherwise unresolved.
+    - **S1b, the width.** B complete in at most 1 of 3 at each of widths 5–7, and in at least 2 of 3 at 10 and 12:
+      works. B complete in 2 of 3 at width 7 or narrower: fails, because the count overstates the curves InfoNCE
+      keeps. Otherwise unresolved.
+    - **S1c, which factor.** In B's incomplete codes, factor 4 is the one lost in at least 80%: works.
+  - **Described only:** D; the curves' linear R² in the wide codes (do the extra units carry them?); the loss.
+  - **Expectation: S1a and S1c work. S1b is partial: B completes before 10, at 7–10.** InfoNCE at τ = .1 may keep
+    fewer curves than the count. Confidence is moderate.
+  - **Read 1 Dec about 12:20** (`spectral/s1_report.txt`; all 72 runs). **Every code is complete, in every regime
+    and at every width** (3 of 3 throughout). Each factor's reading has R² .96–1.00, factor 4 included.
+    - Control: met. **S1a fails** (at width 5, B is 3/3, so C cannot do better). **S1b fails** (B is complete from
+      width 5, not 10). **S1c is not testable** (B is never incomplete). D is complete from width 5, not 7.
+    - Wide codes do carry curves: at width 12, the strong factors' squares and products read linearly at R² .66–.83.
+      But the matched-width code never gives up a factor for them.
+    - **Expectation: wrong.** The population form of the account is refuted. With fresh samples and batches of 256,
+      InfoNCE on the sphere keeps every factor at the matched width, however the curves rank. That is what the
+      multiview theorem says. The ranking describes spectral (CCA-type) losses, not InfoNCE's sphere entropy.
+      S2 asks whether finite data changes this.
+- **Spectral check S2, the bank's finite data** (predictions written 1 Dec about 11:40, before any S2 run and after
+  S1's A and B were read; the user asked for it).
+  - **Why.** In S1, B was complete at every width, including 5. That refutes the population form of the account.
+    InfoNCE's sphere entropy keeps a code that fills the sphere, however the curves rank. The draft's own account
+    says matched width fails only with finite data, where entropy is seen at the batch's resolution. S2 asks whether
+    such failures appear at the bank's scale, and whether the ranking decides them.
+  - **Changes from S1 (nothing else changes):**
+    - one fixed training set of 2,000 subjects per regime, the same for every seed and width;
+    - batch 32, 20,000 steps (320 epochs, as the bank's runs);
+    - widths 5, 6, 8 and 10;
+    - seeds 0–5.
+
+    Readouts are on fresh test subjects, as in S1.
+  - **The accounts' predictions:**
+    - Finite-data entropy (the draft): matched-width failures appear and lose the weakest factor. Wider codes fail
+      less.
+    - Finite-sample ranking: failures appear mainly where curves outrank the weakest factor, B more than A and C.
+    - Neither: no failures. The bank's failure then needs something the simulation lacks, such as images,
+      view-specific style or the CNN.
+  - **Rules:**
+    - **S2-0, do failures appear?** At width 5, A, B and C have 18 codes together. 3 or more incomplete: works.
+      None: fails. 1 or 2: unresolved.
+    - **S2a, does the ranking decide?** At width 5, B has at least 3 more incomplete codes (of 6) than A, and than
+      C: works. B within 1 of the larger of A and C: fails. Otherwise unresolved. Read only if S2-0 works.
+    - **S2b, does width fix it?** Pooled over the four regimes, width 10's incomplete codes are at most half of
+      width 5's: works. Read only if width 5 has at least 3 incomplete codes.
+    - **S2c, which factor?** In incomplete codes, the weakest factor is lost (factor 4 in A–C; one of 2–4 in D) in at
+      least 80%: works.
+  - **Described only:** D; each code's weakest factor R²; the curves' linear R²; the training loss against the test
+    loss.
+  - **Expectation: S2-0 works (a few failures at width 5, mostly in B and C), S2b and S2c work, and S2a is
+    unresolved.** Confidence is low. The draft's account predicts B fails more than C, because curves of
+    better-read factors cost less agreement. So S2a cannot cleanly separate the two accounts.
+  - **Stopped 1 Dec 12:41 at the user's request**, after 30 of 96 runs; C and D never ran
+    (`spectral/s2_report_partial.txt`).
+    - **Every code that ran is complete:** A at widths 5, 6, 8 and 10 (24 of 24), and B at width 5 (6 of 6). Each
+      factor's reading has R² .96–.98.
+    - The encoders overfit the 2,000 subjects (InfoNCE 1.68 on training batches, 2.73 on fresh ones), yet still keep
+      every factor.
+    - S2-0 is not read formally, since C is missing. None of the 12 width-5 codes that ran is incomplete.
+    - **Reading:** finite data and batches of 32 do not, on their own, make InfoNCE drop a noisily shared factor at the
+      matched width. Within the rules' own terms ("neither"), the bank's failure needs something the simulation
+      lacks. S4 tests the leading candidate.
+- **Completeness is testable: check S3** (predictions written 1 Dec about 12:00, before any S3 run; the user asked
+  for it). The working note is `paper/completeness-test.md`.
+  - **The claim.** Under the multiview model (injective views, styles independent given the content), a code that
+    carries content only is complete exactly when the two views are independent given the code.
+  - **The test.** The Generalised Covariance Measure (GCM; Shah & Peters 2020):
+    - regress features of each view on the code (kernel ridge, one half of the subjects);
+    - on the other half, take the largest normalized covariance between the two views' residuals;
+    - calibrate it by a Gaussian multiplier bootstrap.
+
+    It is valid when the regressions converge, and no conditional-independence test is valid without some such
+    assumption.
+  - **The simulation.** No training: the codes are built directly, so completeness is known.
+    - The views are as in S1: factors 1–3 at ρ = .9, factor 4 at ρ_w.
+    - A complete code is a fixed random invertible map of all four readings.
+    - An incomplete code maps readings 1–3 plus the curve y₁² − 1, so factor 4 is traded for a curve, as the bank's
+      failures do.
+    - Features: each view's own input (p = 4), or that input plus 60 independent noise features (p = 64, as a
+      backbone carrying style).
+    - ρ_w ∈ {.2, .35, .5, .78}; N ∈ {500, 1000, 2000} subjects; 10 replicates per cell; α = .05.
+  - **Rules:**
+    - **S3-size.** Complete codes are rejected in at most 10% of replicates in every cell with N ≥ 1000: the test is
+      valid. N = 500 is described.
+    - **S3-power.** Incomplete codes at ρ_w = .78, the simulation's weak factor, are rejected in at least 90% of
+      replicates at N ≥ 1000 with either feature set.
+    - **S3-scaling.** The smallest ρ_w rejected in at least 80% of replicates is lower at N = 2000 than at N = 500,
+      and higher with p = 64 than with p = 4. Each part works or fails on its own.
+      - A cell where no ρ_w reaches 80% counts as above every level.
+      - N part, per feature set: works if lower at 2000 than at 500 for both feature sets; fails if lower for
+        neither. A feature set already at the lowest level (.2) at N = 500 is not testable.
+      - p part, per N: works if higher with p = 64 at 2 or 3 of the three N; fails at none; otherwise unresolved.
+  - **Expectation:** all three hold. ρ_w = .2 is detected only at N = 2000 with p = 4. The power formula behind it:
+    residual covariance ≈ ρ_w times the features' loading on factor 4, against a threshold of about √(2 log p²) / √(N/2).
+  - **Read 1 Dec about 12:50** (`spectral/s3_report.txt`; all 48 cells). **S3-size fails: the test is not valid as
+    specified.**
+    - Complete codes are rejected in 20–50% of replicates with p = 4, and in 40–100% with p = 64, against at most
+      10% allowed.
+    - **S3-power works:** ρ_w = .78 is rejected in 100%. But with the size this far off, that means little.
+    - **S3-scaling:** the N part works (the smallest detected ρ_w falls from .35 at N = 500 to .2 at 2000, for both
+      feature sets). The p part is unresolved (higher with p = 64 only at N = 1000).
+    - **Post hoc, not a rule** (`spectral/s3_ranking_posthoc.txt`): the statistic still ranks codes.
+      - With p = 4, complete codes stay flat at T ≈ 2.7 for every N, while incomplete ones climb with N (ρ_w = .78:
+        8.2, 12.2, 16.1). AUC is .96–1.00 at ρ_w ≥ .35, and .99–1.00 at ρ_w = .2 from N = 1000.
+      - With p = 64, complete codes' T grows with N (4.4 to 7.8), and ranking fails at ρ_w = .2 (AUC .23–.48).
+    - **Reading.** The equivalence stands. As run, the absolute test is miscalibrated: regression error that both
+      views share leaves their residuals correlated, the failure mode Shah & Peters warn of. With 60 noise
+      features, a single joint CV choice underfit the real ones. A comparison between codes (a ranking) works with
+      few, content-bearing features, which is how ρ1 and the cross-seed score are used. The claim, as it stands, is
+      "completeness can be compared without labels given good features", not "certified with valid p-values".
+      Untested fix: CV per feature, a finer grid, and cross-fitting both halves.
+- **Faint factor: check S4** (predictions written 1 Dec about 12:45, before any S4 run; the user asked for it).
+  - **Why.** S1 and S2 never lost a factor. In them, every factor has the same signal strength in the input; factor 4
+    is only read with more noise. In the bank, the lost direction is faint: the ventricle–burden residual left after
+    its causes, with burden barely visible in T1. Faint features are learned last, as in the bank (seed 4's slow
+    creep). So the candidate mechanism is a training-dynamics one: the matched-width code fills its last slot before
+    the faint factor arrives.
+  - **Design.** S2's setting (2,000 fixed subjects, batch 32, 20,000 steps) with regime A's ρ (.9, .9, .9, .85),
+    which S1 and S2 always completed.
+    - Factor 4's reading is multiplied by a ∈ {1, .3, .1} before each view's mixing. Its cross-view correlation is
+      unchanged, and it can still be recovered exactly.
+    - Optionally each view gets 4 style inputs (independent standard normals, not shared) mixed in with the
+      readings: 8 inputs per view.
+    - Widths 5 (matched) and 8; seeds 0–5; 72 runs. The readout is as in S1 and S2.
+  - **Rules:**
+    - **S4-0, the control.** At a = 1 without style, complete in at least 5 of 6 seeds at width 5. If not, S4a–c
+      are void.
+    - **S4a, does faintness cause failures?** At a = .1 and width 5, at least 2 of 6 seeds incomplete in at least one
+      style condition: works. All 12 complete: fails. Otherwise unresolved.
+    - **S4b, does width fix it?** At a = .1, pooled over style, width 8 has at most half of width 5's incomplete codes:
+      works. Read only if width 5 has at least 2.
+    - **S4c, which factor?** Factor 4 is lost in at least 80% of incomplete codes: works.
+  - **Described only:** a = .3; style against no style; each factor's R² by condition.
+  - **Expectation:** S4a works with style at a = .1, perhaps not without; S4b and S4c work. Confidence is low.
+  - **What follows.** If S4a works, the simulation reproduces the bank's failure, and the mechanism (faint factors
+    learned last, a full code by then) goes in the theory section. If it fails, the matched-width failure is
+    presented as an empirical finding on realistic images, with the population theorem confirmed in simulation.
+  - **Read 1 Dec about 13:30** (`spectral/s4_report.txt`; all 72 runs, the control reusing S2's identical runs).
+    - Control: met (6 of 6).
+    - **S4a works.** Faint with style: 6 of 6 incomplete at width 5, factor 4's R² about 0. Faint without style: 0 of
+      6 incomplete (R² .96).
+    - **S4b fails.** Width 8 is also 6 of 6 incomplete (R² .06).
+    - **S4c works.** Factor 4 is the one lost in 12 of 12.
+    - Described: style alone lowers every factor's R² to about .7–.8, but all hold. At a = .3 with style, all hold.
+    - **Expectation:** S4a and S4c right; S4b wrong.
+    - **Reading.** This is the first simulated loss. A factor that is faint *and* mixed with unshared style is never
+      learned, at either width, with ordinary batches. Width does not rescue it, so the cause is not too few units
+      but too little pay. That fits saturation (InfoNCE stops paying once the batch is told apart) and stage 62,
+      where plain InfoNCE lost own parts even at 10 units. On the bank the rescue is code batches. S5 tests them on
+      the bank's structure. A code-batch arm on S4's failing case would be the direct check, and was not run.
+- **The bank's own structure: check S5** (predictions written 1 Dec about 13:10, before any S5 run; the user asked
+  for it).
+  - **Why.** S1 and S2 never failed, yet on the bank plain InfoNCE loses own parts even at 10 units. Stage 62 found 4
+    own directions with uniform batches and no prediction term, 5 with the prediction term, and 7 with code batches
+    too. The candidate is saturation: InfoNCE stops paying once the batch is told apart. Strong factors separate a
+    batch of 32, so the small, weakly shared own parts earn nothing, and code batches restore the pay. S1 and S2 had
+    4 independent, equally shared factors, so they could not show this. S5 copies the bank's causal model and its
+    measure.
+  - **Content.** The bank's SCM (`bank.causal_scm(42)`):
+    - edges brain → ventricle → burden → temporal ← thickness ← brain, and temporal → sulcal; lr on its own;
+    - each child is leaky_relu(weighted parents, .2) plus .4 times its own noise; roots have unit noise;
+    - the own parts are those noises.
+  - **Views.** Each view reads all 7 factors with its own Gaussian noise of .15 (in factor units). The exception is
+    burden in T1, read at .6, because the lesion is faint there. Each view adds 3 style inputs (independent, not
+    shared), and the 10 inputs are mixed by that view's own fixed random invertible map.
+  - **Training.** Two MLP encoders (256, 256); 2,000 fixed subjects; batch 32; 20,000 steps; the recipe's InfoNCE
+    (τ = .1, batch-standardized, sphere, cross-view negatives).
+    - **Ordinary batches:** shuffled epochs.
+    - **Code batches:** every 500 steps, both views' codes for all training subjects are standardized and joined.
+      Each batch is an anchor and its 31 nearest neighbours there.
+  - **Runs.** Widths 8 (the matched width, 7 + 1) and 10; seeds 0–5; both batchings; 24 runs.
+  - **The bank's hold rule.** For each view, cross-validated ridge from the code to the 7 standardized own parts, on
+    3,000 fresh test subjects. R² is taken along every direction of the own parts' space, and the last (smallest)
+    value is read. A code holds when the last value is at least .40 in both views.
+  - **Rules:**
+    - **S5-0, does the simulation reproduce the bank's default?** Ordinary batches at width 10 fail in at least 4 of
+      6 seeds: works. In 1 or none: fails. Otherwise unresolved.
+    - **S5a, do code batches restore the own parts?** Code batches at width 10 hold in at least 5 of 6, and in at
+      least 3 more seeds than ordinary batches at width 10: works. No more than ordinary batches: fails. Otherwise
+      unresolved.
+    - **S5c, which parts are lost?** In failing codes, the own part with the lowest R² belongs to a child (ventricle,
+      burden, thickness, temporal, sulcal), not to brain or lr, in at least 80%: works.
+  - **Described only:** width 8 under both batchings (does it split as the bank's 8-unit codes do?); each own part's
+    R² per view; each own part's cross-view sharing, measured from the readings.
+  - **Expectation: S5-0, S5a and S5c work.** This is the mechanism the bank's own record suggests. Confidence is
+    moderate. The risk: a small MLP on 10 inputs may learn everything anyway, as in S1 and S2.
+  - **Read 1 Dec about 13:40** (`spectral/s5_report.txt`; all 24 runs). **Every code fails, in both batchings and at
+    both widths.** By the letter: S5-0 works, S5a fails, S5c works. **But the design was wrong, so the rules do not
+    measure what they were meant to.**
+    - The described sharing table shows the problem. T1's readings determine burden's own part with R² .31 at most:
+      T1's reading noise for burden (.6) was set too high. That is below the rule's .40, so no code could hold in
+      T1, and every verdict reflects that ceiling.
+    - The bank's complete codes do reach .40 in T1 (last values about .5–.6), so the bank reads burden's own part in
+      T1 better than this simulation did. This was a design error, made before the run, and found only in the
+      results.
+    - **Still informative (described):** code batches change the code in stage 62's direction.
+      - With ordinary batches, even the strong roots are read poorly by the linear readout: brain .23–.29, lr .40–.58.
+      - With code batches they reach .92. The children's own parts rise slightly, from about .55 to .59. Burden
+        stays near .1.
+    - **Next, if wanted:** rerun with burden's T1 noise set so that T1's ceiling is above .40, with rules rewritten
+      before the rerun.
+- **Checks S4-cb and S5b** (rules written 1 Dec about 13:50, before either ran; the user asked for both).
+  - **A design check first** (on readings, not codes; it decides nothing about codes). It computes the hold rule's
+    ceiling when the "code" is a view's own readings.
+    - At T1 burden noise .6 (S5): .29–.30 in T1, which is why S5 could not hold.
+    - At .3: .46 for the readings alone and .61 with their leaky-ReLU features in T1; .46 and .74 in FLAIR. Burden's
+      own part is .57–.62 in T1 against .75–.83 in FLAIR.
+    - Even with no faintness, a code linear in the readings tops out about .46, because own parts are non-linear in
+      the factors. The rule is reachable but tight.
+  - **S4-cb, do code batches rescue a faint factor buried in style?** S4's failing case exactly (regime A, a = .1, 4
+    style inputs, 2,000 subjects, batch 32, 20,000 steps, widths 5 and 8, seeds 0–5), but with code batches. The
+    neighbourhoods are rebuilt every 500 steps on both views' standardized codes, joined: an anchor and its 31
+    nearest.
+    - **Rule:** complete (kernel R² ≥ .5 for every factor in both views, as S4) in at least 4 of 6 seeds at width 5
+      or at width 8: works. At most 1 of 6 at both widths: fails. Otherwise unresolved. Ordinary batches were 0 of 6
+      at both widths.
+    - **Expectation: works.** Neighbour batches cannot be told apart by the strong factors alone, so the faint one
+      pays. Confidence is moderate.
+  - **S5b, S5 with burden's T1 noise at .3.** Everything else is as S5, and so are its rules (S5-0, S5a, S5c) and
+    its readout.
+    - **Expectation:** S5-0 works (ordinary batches fail at 10) and S5c works. S5a is unresolved or works: code
+      batches hold in some seeds. Confidence is low, because the rule sits close to the ceiling.
+  - **Read 1 Dec about 14:20** (`spectral/s4cb_report.txt`, `spectral/s5b_report.txt`).
+    - **S4-cb fails.** With code batches the case is 0 of 6 complete at both widths, and worse than with ordinary
+      batches: factors 1–3 fall to R² .09–.10 (.7–.8 with ordinary batches), and factor 4 stays at 0.
+    - **S5b: S5-0 works** (ordinary batches fail 6 of 6 at width 10, last direction .05–.13). **S5a fails** (code
+      batches hold in 0 of 6 at either width). **S5c fails by a hair** (a child's own part is the weakest in 19 of
+      24, 79% against 80%; the other 5 are brain or lr in ordinary-batch codes).
+    - Described: code batches lift the last direction from .06–.08 to .29–.31 and the roots' own parts from
+      .23–.63 to .91–.93, but no code reaches .40 in both views.
+    - **Expectation:** S5-0 right; S4-cb, S5a and S5c wrong.
+    - **Reading.**
+      - The simulation now reproduces the bank's *default*. Plain InfoNCE with ordinary batches fails the bank's
+        hold rule at either width, with the own parts poorly readable linearly, as stage 62 found at 10 units.
+      - It does not reproduce the *rescue*. Code batches alone help the strong factors but complete no code. With
+        a faint factor buried in style they flatten every factor: batches of near neighbours train only fine
+        distinctions and lose the code's overall layout.
+      - On the bank, code batches were never used alone. Stage 62 added them on top of the prediction term, which
+        these simulations lack. So the rescue likely needs both: code batches make the weak parts pay, and
+        prediction keeps the layout. Untested here.
+- **Coupling: check S6** (rules written 1 Dec about 15:00, before any S6 run; the user's hypothesis).
+  - **The hypothesis.** The main source is the causal coupling, not faintness. A child is recovered through its
+    parents, and its own part (the residual after them) is dropped.
+    - The mechanism: InfoNCE registers at most log B of shared information, about 3.5 nats at B = 32. Strongly
+      shared parents fill that, so information beyond them earns nothing.
+    - In the bank's own logs the loss falls from about 7 to about 0.28 in both a failing seed (s7) and a holding
+      one (s10). Both tell their batches apart.
+  - **Design.** `bank_like_sim.py` as S5, with two changes: no faintness (burden read in T1 at .15, like every
+    factor), and 3 style inputs per view, as before.
+    - The children's own-part scale s ∈ {.2, .4 (the bank), .8}. At .8 a child's own part is most of its
+      variation; at .2 it is a sliver.
+    - Ordinary batches of 32, widths 8 and 10, seeds 0–5.
+    - A mechanism arm: s = .4, width 10, batch 256 (budget log 256 ≈ 5.5 nats), seeds 0–5.
+  - **Readout.** Own parts are non-linear in the factors, so codes are judged against what the views' own readings
+    allow.
+    - For each view: kernel ridge R² (RBF, CV) of each own part from the code, and from that view's readings
+      (the ceiling), on the same test subjects.
+    - An own part is kept when the code's R² is at least .7 of the ceiling in both views. A code is complete when
+      it keeps all 7.
+    - The bank's linear hold rule is reported beside it, described only.
+  - **Rules:**
+    - **S6a, does coupling cause the loss?** At width 10, s = .8 complete in at least 4 of 6, and s = .2 in at most 2
+      of 6: works. s = .2 within 1 of s = .8: fails. Otherwise unresolved.
+    - **S6b, is it the batch budget?** At s = .4 and width 10, batch 256 complete in at least 3 more seeds than batch
+      32: works. No more: fails. Otherwise unresolved.
+    - **S6c, which parts?** In incomplete codes, every part lost is a child's own part, in at least 80% of codes:
+      works.
+  - **Described only:** width 8; the linear hold rule; each own part's ratio to its ceiling.
+  - **Expectation: S6a and S6c work; S6b works.** Confidence is moderate for S6a and S6c, low for S6b: a larger
+    batch also changes the optimization.
+  - **Read 1 Dec about 15:40** (`spectral/s6_report.txt`; all 42 runs).
+    - **S6a works.** Coupling alone, with no faintness, decides the loss. At width 10: s = .8 complete 6 of 6,
+      s = .4 (the bank) 1 of 6, s = .2 0 of 6. At width 8: 6, 2 and 0 of 6.
+      - The children's own parts suffer most. At s = .2 they keep .32–.47 of their ceiling, against .71–.72 for
+        brain and lr.
+    - **S6b fails.** Batch 256 at s = .4 is 0 of 6 (batch 32: 1 of 6), and every part keeps less (.35–.49 of
+      ceiling).
+      - Confound: at a fixed 20,000 steps, batch 256 means 2,560 epochs over the 2,000 subjects against 320. The
+        final training loss is higher (.76 against .21).
+      - So a bigger batch is not a clean test of the log B budget here. The budget account is unsupported, not
+        refuted.
+    - **S6c fails.** Only children's own parts are lost in 13 of 27 incomplete codes. The other 14 also lose a root:
+      all 6 batch-256 codes, and tight-coupling codes where brain or lr sit just under .7 of ceiling.
+    - Described: the bank's linear hold rule passes 6 of 6 at s = .8 and width 8, but 0 of 6 at width 10, though all
+      six are complete non-linearly. The wider codes hold the content in a less linear form.
+    - **Expectation:** S6a right; S6b and S6c wrong.
+    - **Reading.** The user's hypothesis is supported. The tighter children follow their parents, the more of their
+      own parts plain InfoNCE loses, with no faintness needed. At the bank's coupling it loses them in most seeds.
+      Why is still open. A larger batch did not help, but that test was confounded by epochs.
+- **Mixed batches: check S7** (rules written 1 Dec about 15:20, before any S7 run and before S6's results; the user
+  asked for it).
+  - **The idea.** Every batch is half the anchor and its 15 nearest neighbours on the current code (rebuilt every
+    500 steps on both views' standardized codes, joined) and half 16 random other subjects.
+    - The neighbour half is matched on what the code holds, so only the residuals tell those subjects apart: the
+      conditional term.
+    - The random half keeps the ordinary term, which should keep the code's overall layout. Code batches alone
+      lost it in S4-cb.
+    - It is one loss, with no prediction term.
+  - **S7a, the bank-like setting at the bank's coupling.** S6's setting: s = .4, burden read at .15 in T1 as
+    elsewhere, 3 style inputs, batch 32. Code batches and mixed batches at widths 8 and 10, seeds 0–5. Ordinary
+    batches are S6's runs of the same setting. Readout as S6: complete = all 7 own parts at least .7 of the readings'
+    ceiling in both views.
+    - **Rule:** at width 10, mixed batches complete in at least 4 of 6, and in at least 3 more seeds than the better
+      of ordinary and code batches: works. No more than the better of the two: fails. Otherwise unresolved.
+    - Read only if ordinary batches there complete in at most 2 of 6, so that there is a failure to rescue.
+      Otherwise not testable.
+  - **S7b, S4's failing case** (regime A, a = .1, 4 style inputs, 2,000 subjects, batch 32), with mixed batches,
+    widths 5 and 8, seeds 0–5. Ordinary and code batches were 0 of 6 at both widths.
+    - **Rule:** complete (kernel R² ≥ .5 for every factor in both views) in at least 4 of 6 at width 5 or 8: works.
+      At most 1 of 6 at both widths: fails. Otherwise unresolved.
+  - **Described only:** the bank's linear hold rule; width 8 in S7a; each part's ratio to its ceiling; factors 1–3
+    in S7b.
+  - **Expectation:** S7a works, with low confidence. S7b is unresolved or fails: a factor buried in style may need
+    more than conditioning.
+  - **Read 1 Dec about 16:15** (`spectral/s7_report.txt`; all runs).
+    - **S7a fails:** mixed batches complete 1 of 6 at width 10, no better than ordinary batches (1 of 6).
+    - **But code batches rescue in this setting:** 5 of 6 complete at width 10 and 6 of 6 at width 8, against
+      ordinary batches' 1 and 2. They lift the roots to .95–.96 of ceiling and every child above .73.
+    - The bank's linear hold rule stays low even then (code batches hold 1–2 of 6). That rule's ceiling here is
+      about .46 (see S4-cb's design check).
+    - **S7b fails:** in S4's faint-plus-style case, mixed batches keep factors 1–3 (R² .82–.87, where code batches
+      flattened them) but still lose factor 4 (0 of 6 at both widths).
+    - **Expectation:** S7a wrong; S7b right.
+    - **Reading.**
+      - With coupling and no faintness, conditioning on the whole current code is what works. Half random
+        negatives undo it: the easy half lets the strong factors separate the batch again.
+      - This reproduces the bank's rescue by code batches (stage 62) without a prediction term. S5b's failure of
+        code batches came from burden's faintness in T1, and from the linear rule's ceiling.
+      - A factor that is both faint and buried in style is still lost under every batching tried: ordinary, code
+        or mixed.
+- **Fixes borrowed from causal inference: check S8** (rules written 1 Dec about 16:15, before any S8 run and before
+  S7's final report; the user asked for it).
+  - **Setting:** S6's bank-like simulation with no faintness (burden read at .15 in T1), 3 style inputs, batch 32,
+    20,000 steps, at the bank's coupling (s = .4) and at tight coupling (s = .2). Seeds 0–5. Readout as S6:
+    complete = all 7 own parts at least .7 of the readings' ceiling in both views.
+  - **Arm "partial", conditioning on the parents rather than everything (the backdoor idea).** Mixed batches as in
+    S7, except that the neighbours are found on the joined code's top 2 principal directions, the dominant
+    root-like content, not on the whole code. Width 10.
+  - **Arm "residual", partialling out the code (Frisch–Waugh–Lovell, double machine learning).**
+    - Every 500 steps, each view's input is regressed on that view's current standardized code. The regression is
+      ridge on 256 random Fourier features, cross-fitted in 2 folds over the training subjects.
+    - A second encoder per view (MLP 128, 128) maps the residual inputs to 3 extra units, trained by the recipe's
+      InfoNCE across views.
+    - The main code is trained by the ordinary InfoNCE at width 10, with ordinary batches. The code read out is the
+      main 10 units plus the 3 residual units.
+  - **New baselines:** ordinary batches at width 13 (the residual arm's unit count), at both couplings. At s = .2,
+    code batches and S7's mixed batches at width 10. At s = .4, S6's and S7's runs are reused.
+  - **Rules:**
+    - **S8a, conditioning on the dominant content.** Partial complete in at least 2 more seeds than mixed batches at
+      one coupling, and in no fewer at the other: works. No more at either: fails. Otherwise unresolved.
+    - **S8b, the residual term.** Residual complete in at least 3 more seeds than ordinary batches at width 13 at one
+      coupling, and in no fewer at the other: works. No more at either: fails. Otherwise unresolved.
+  - **Described only:** each arm against code batches; each own part's ratio to its ceiling; the bank's linear hold
+    rule; the residual units' own-part content.
+  - **Expectation:** S8a unresolved or works. S8b works at s = .4, perhaps not at .2. Confidence is low: both are
+    new, untuned, and run in one pass.
+  - **Read 1 Dec about 17:10** (`spectral/s8_report.txt`; all runs). Complete codes of 6, width 10 unless stated:
+
+    | coupling | ordinary | ordinary, 13 units | code | mixed | partial | residual (10 + 3) |
+    |---|---|---|---|---|---|---|
+    | .4 (the bank) | 1 | 0 | 5 | 1 | 3 | 1 |
+    | .2 (tight) | 0 | 0 | 0 | 0 | 0 | 0 |
+
+    - **S8a works by the letter:** partial completes 2 more than mixed at .4 and the same at .2. But it stays below
+      code batches (3 against 5).
+    - **S8b is unresolved:** residual completes 1 more than ordinary batches at 13 units at .4, and none at .2.
+    - **At tight coupling nothing completes, code batches included.** Under code batches the roots reach .95–.96 of
+      their ceiling but the children only .39–.52.
+    - **Expectation:** S8a right; S8b wrong (no clear gain at .4).
+    - **Reading.**
+      - Conditioning on the dominant content helps, but conditioning on the whole code helps more. The residual term
+        adds little.
+      - Every method tried fails once children follow their causes tightly. Code batches rescue the bank's
+        coupling, not tighter coupling.
+- **Partial conditioning on the faint factor buried in style: check S9** (rules written 1 Dec about 16:50, before
+  its runs and before S8's full report; the user asked for it).
+  - **Why.** Code batches complete the bank-like codes but flattened every factor in S4's faint-plus-style case
+    (S4-cb). Mixed batches kept the layout but lost the faint factor (S7b). Partial (S8's arm) conditions only on the
+    dominant directions and keeps random subjects in every batch. Does it keep the layout *and* recover the factor
+    there? If so, it is the more general choice; if not, code batches with the prediction term stay the
+    recommendation.
+  - **Design.** S4's failing case exactly: regime A, factor 4 at a = .1, 4 style inputs, 2,000 subjects, batch 32,
+    20,000 steps, widths 5 and 8, seeds 0–5.
+    - The partial arm as in S8: every 500 steps the joined standardized code's top 2 principal directions.
+    - Each batch is an anchor and its 15 nearest neighbours on those, plus 16 random other subjects.
+  - **Rule:** complete (kernel R² ≥ .5 for every factor in both views) in at least 4 of 6 at width 5 or 8: works.
+    At most 1 of 6 at both widths: fails. Otherwise unresolved. The other batchings scored 0 of 6 at both widths.
+  - **Described only:** factors 1–3's lowest R² (is the layout kept?) and factor 4's R².
+  - **Expectation: fails.** The layout is kept, as with mixed batches, but factor 4 is still lost. Confidence is
+    moderate.
+  - **Read 1 Dec about 17:15** (`spectral/s9_report.txt`). **S9 fails:** 0 of 6 complete at both widths.
+    - The layout is kept: factors 1–3 at .77–.85.
+    - Factor 4 is lost in every seed (R² −.03 to .08).
+    - **Expectation:** right.
+    - **Reading.** No batching tried recovers a factor that is both faint and buried in unshared style: ordinary,
+      code, mixed or partial, at widths 5 and 8. Code batches are not more general than partial conditioning, and
+      partial conditioning is not more general either. That case needs something else.
+- **Check S10: views that overlap in part, then an additive-noise step** (rules written 1 Dec about 19:25, before its
+  code ran; the user asked for it). Code: `spectral/partial_views.py`. Outputs: `spectral/s10/` and
+  `s10_report.txt`.
+  - **Why.** Independence does not identify the own parts (stage 104), so a route with a guarantee is needed, and
+    each adds an ingredient. For views the ingredient is partial overlap (Yao et al. 2024).
+    - A pair of views identifies exactly the factors both see. A pair that shares one factor identifies that factor
+      on its own.
+    - Then residualize each identified factor on the earlier ones in causal order. In an additive-noise model, the
+      residual on all earlier factors is the own part (Hoyer et al. 2009; Peters et al. 2014).
+  - **Set-up:** S6's setting at couplings .4 (the bank's) and .2 (tight), with 6 seeds each.
+    - That setting is: the bank's SCM; reading noise .15 for every factor, nothing faint; 3 style inputs per view;
+      2,000 training and 3,000 test subjects; ordinary batches of 32; 20,000 steps; Adam 1e-3.
+    - **The views:** fourteen region views, two per factor f.
+      - View a reads f and its parents; for a root, one child.
+      - View b reads f and its children; for a leaf, another factor.
+      - So each pair shares exactly f, and each view's other factor is causally linked to f, the hard case.
+      - Each view reads its factors with noise .15, adds 3 style inputs of its own, and mixes them by its own fixed
+        random invertible map.
+    - **The encoders:** one 1-unit encoder per view (MLP 256, 256). Each pair trains by InfoNCE with a Euclidean
+      similarity: each unit standardized over the batch; logits −(a − b)²/τ with τ = .2; both directions. All seven
+      pairs train at once.
+    - **The two sets:** set A is the seven a-view units, set B the seven b-view units.
+    - **The additive-noise step,** fitted on training subjects: in a causal order, each unit's residual on all
+      earlier units (kernel ridge; penalty and width by 3-fold CV). Two orders: the true one, and the one RESIT
+      finds on the training units (Peters et al. 2014).
+  - **Readouts,** on the 3,000 test subjects, per set, as S6–S8:
+    - complete: each own part's kernel R² is at least .7 of the readings' ceiling;
+    - the hold rule, linear;
+    - a code is complete, or holds, when both sets are.
+    - **Identified:** a factor counts as identified in a set when both hold:
+      - its unit reads the factor at ≥ .9 of what that view's own reading of the factor gives (kernel R²);
+      - the factor explains ≥ .9 of the unit, so little else leaks in.
+  - **Rules:**
+    - **S10a, identification at .4.** All seven factors identified in both sets in at least 5 of 6 seeds: works. 3
+      or fewer: fails. 4: unresolved.
+    - **S10b, complete after the step (.4, true order).** At least 5 of 6: works. 3 or fewer: fails. For
+      reference, from S8: code batches 5 of 6, ordinary batches 1 of 6.
+    - **S10c, holds linearly after the step (.4, true order).** At least 5 of 6: works. 3 or fewer: fails. For
+      reference: ordinary batches 0 of 6, code batches 1 of 6.
+    - **S10d, tight coupling (.2, true order, complete).** At least 4 of 6: works. 1 or fewer: fails. Otherwise
+      unresolved. For reference, every batching tried: 0 of 6.
+  - **Described only:**
+    - the RESIT order (edges reversed) and its results;
+    - the units before the step;
+    - the step applied to the true readings, its ceiling;
+    - per-factor identification numbers;
+    - the hold rule at .2.
+  - **Expectation:** S10a, S10b and S10c work, with moderate confidence. S10d is unresolved, with low confidence: at
+    .2 the own part (variance .04) is close to the reading noise (.0225), which caps any method.
+  - **Caveat for the reading:** the design gives every factor a pair that shares it alone, the theory's best case. It
+    does not test whether brain regions offer such pairs, when a global factor like brain size appears in most of
+    them.
+  - **Read 1 Dec about 22:20** (`spectral/s10_report.txt`; the grid ran 20:08–22:18, not the 15–20 minutes I
+    estimated). **S10a fails (0 of 6). S10b works (6 of 6). S10c works (6 of 6). S10d fails (0 of 6).**
+
+    | | coupling .4 | coupling .2 |
+    |---|---|---|
+    | all seven identified in both sets | 0 of 6 | 0 of 6 |
+    | identified per factor (of 12 set-seeds) | temporal 4, sulcal 0, the other five 12 | temporal 0, sulcal 0, the other five 12 |
+    | the factor's share of its unit | temporal, sulcal .87; the others .94–.97 | temporal .71, sulcal .65; the others .93–.97 |
+    | units before the step: complete, holds, last | 6, 6, .42–.46 | 0, 0, .08–.11 |
+    | after the step, true order | 6, 6, .53–.56 | 0, 0, .12–.14 |
+    | after the step, RESIT's order | 6, 6, .50–.54 | 0, 0, .11–.13 |
+    | the step on the readings (its ceiling) | 6, 6, .70 | 6, 0, .37 |
+    | RESIT's order, edges reversed (of 6) | 0–3; none in half the set-seeds | 2–3 in every set-seed |
+
+    - **Expectation:** S10a wrong (expected to work); S10b and S10c right; S10d fails where I expected unresolved.
+    - **Reading.**
+      - **At the bank's coupling, both counts pass:** 6 of 6 complete and 6 of 6 hold, against code batches' 5 and 1
+        and ordinary batches' 1 and 0 in the same setting (S8).
+      - **The views do the work, not the step.** The units already complete and hold before it. The step leaves each
+        own part's kernel ratio where it was (.85–.99) and lifts the linear worst direction from .42–.46 to .53–.56.
+        That is what an invertible triangular step should do: it adds nothing a kernel readout could not already
+        reach, it only makes it linear.
+      - **RESIT's order is good enough at .4:** 6 of 6 on both counts, even with up to 3 edges reversed.
+      - **Identification is close, not clean.** Five of seven factors are identified in every set-seed. Temporal's
+        and sulcal's units carry .13 of something else at .4 and .29–.35 at .2. Likely cause: the views read their
+        factors with noise, so the best estimate of the shared factor also uses the relatives in the same view
+        (temporal's two parents; sulcal's parent, and brain). The pair's alignment then rewards leaking them, more so
+        the better the relatives predict the factor, which is tight coupling. The partial-overlap guarantee assumes
+        views that can align exactly, which noisy readings do not allow.
+      - **Tight coupling still defeats it, for two reasons.** The units leak more (above). And the own parts are
+        small: the step on the readings themselves is complete in 6 of 6 but holds in none (last .37), so at .2 the
+        linear rule is out of reach even with perfect identification, as the expectation said. The units are not
+        complete either (burden .67 and sulcal .54 of the ceiling, against .7).
+      - **What this does not show** (the caveat above): every factor gets a pair that shares it alone, and the method
+        is told which inputs form each view. Brain images do not come with such pairs, and a global factor like
+        brain size would sit in most of them.
+    - **Correction, 2 Dec about 14:05:** "in the same setting (S8)" above is too strong. The data are S6's, but the
+      loss is not. S6–S8 used the recipe's InfoNCE (codes on the sphere, τ .1) at widths 8 and 10. S10 used a
+      Euclidean similarity at τ .2, at exactly one unit per shared factor. So S10 against S8 does not isolate the
+      views. S11's control arms do.
+- **Check S11: S10 with realistic overlap, and the control S10 lacked** (rules written 2 Dec about 14:05, before its
+  code ran; the user asked for it). Code: `spectral/overlap_views.py`. Outputs: `spectral/s11/` and
+  `s11_report.txt`.
+  - **Why.** Two gaps in S10.
+    - Brain regions do not come in pairs that share one factor. Brain size shows in every view, and a region holds
+      several factors.
+    - S10 changed the loss as well as the views (correction above).
+  - **Set-up:** S10's, at coupling .4 only (S10 fails at .2 even in its best case), seeds 0–5. One change to the
+    loss: a block's squared distance is averaged over its units. S10's one-unit loss is the special case, and the
+    temperature per unit stays .2.
+  - **Arms.** A block's width is the number of factors its pair shares, as in S10.
+    - **global:** S10's fourteen views, each also reading brain. The pair for f shares {f, brain}; brain's pair
+      shares brain alone. 13 units per set.
+    - **regions:** each pair's two views read the same region {brain, f, n(f)}, each with its own noise, style and
+      mixing, like a T1 and a FLAIR crop of one region.
+      - n pairs brain–ventricle, ventricle–burden, burden–ventricle, thickness–temporal, temporal–thickness,
+        lr–sulcal and sulcal–temporal. Brain's pair reads {brain, ventricle}.
+      - 20 units per set.
+    - **control at 7, 13 and 20 units:** two views that both read all seven factors (S6's views, nothing faint),
+      one encoder per view. This is the usual setting with this loss, at S10's width and at each arm's.
+  - **Readouts** as S10, on the code itself, before any step: complete, and the linear hold rule. A code passes when
+    both sets do. For the control, set A is view a's code and set B is view b's.
+  - **Rules,** per arm over 6 seeds: complete in at least 5 works, 3 or fewer fails, 4 is unresolved. The same for
+    holds.
+    - **Attribution:** an overlap arm's "works" counts as the views' doing only if its matched-width control fails
+      the same count.
+      - S10 against control 7 (S10's code before its step passed 6 and 6).
+      - global against control 13.
+      - regions against control 20.
+    - If a control works, the loss and the width do it, and the arm says nothing about overlap.
+  - **Described only:**
+    - the block additive-noise step for global and regions: each block's residual on all earlier blocks, in the
+      true causal order of the pairs' factors;
+    - per block, each shared factor's kernel R² from the block, and the shared factors' R² of each unit;
+    - per own part, its ratio to the ceiling;
+    - the last values and the training loss.
+  - **Expectation,** with low confidence throughout:
+    - control 7 fails both counts: one 7-factor block still squeezes the children's own parts, as in S6–S8;
+    - controls 13 and 20: complete fails, holds unresolved;
+    - global works on both: brain has its own pair, so each 2-unit block needs only f besides brain;
+    - regions: complete works, holds unresolved. A block again mixes a factor with a close relative, but three
+      factors rather than seven.
 
 ## 6. Running now (rules fixed before the runs; full text in the archive's section 9)
 
@@ -337,6 +1059,37 @@ Repo-wide conventions are in `CLAUDE.md` at the root.
   `continue_check.py --stage 86b` (2 more tests; stage 86's summary reproduces unchanged).
 - **Submitted 30 Nov 09:29** (the checks passed: start model sha256 `b3fdca7c…`, warm.py stage 86's). The watcher
   (`wait_and_score.sh`, log `wait.log`) fetches and scores when the run logs DONE.
+- **Scored 30 Nov 18:11–18:31.** The run logged DONE at 18:11. `score_stage86b.sh` now waits while another scoring
+  runs on the PC, so it waited for stage 92 A's until 18:26. Results: `summary.txt`, `detect.txt`.
+- **Read 30 Nov 18:35 (item 74): still creeping, as expected.**
+
+  | steps | last T1 / FLAIR | ventricle–burden worst T1 / FLAIR | ρ1 |
+  |---|---|---|---|
+  | 120,000 (the start) | .09 / .10 | .47 / .47 | .47 |
+  | 130,000 | .14 / .14 | .49 / .49 | .43 |
+  | 140,000 | .16 / .14 | .49 / .49 | .37 |
+  | 150,000 | .16 / .15 | .52 / .53 | .47 |
+  | 160,000 | .15 / .17 | .53 / .53 | .42 |
+  | 170,000 | .16 / .18 | .52 / .52 | .39 |
+  | 180,000 | .19 / .16 | .54 / .53 | .42 |
+
+  - **Seed 4 fails at every checkpoint.** Its last value averaged over 170,000 and 180,000 is .174 / .169, at least
+    .15 in both views: still creeping. Expectation: still creeping, right. The expected level, about .20 at 180,000,
+    was a little high (.19 / .16).
+  - **The climb is slowing.**
+    - Most of the rise came in the first 10,000 steps: +.05 / +.03.
+    - Since 130,000 it has gained about .01 (T1) and .005 (FLAIR) per 10,000 steps, against stage 86's .015.
+    - On a straight line at that pace, it would reach .40 after roughly 200,000 (T1) to 500,000 (FLAIR) more steps.
+  - **Only the last value keeps it failing.**
+    - The ventricle–burden worst rises and stays above .40 (.49–.54).
+    - The lost direction stays on left–right. Its T1 weights at 180,000 are left–right +.76, ventricle +.46, burden
+      −.33, and left–right's own part is .40–.45.
+    - It still spends two units on curves; holders spend one.
+    - ρ1 moves between .37 and .47 with no trend.
+  - **Reading.** Seed 4's failure is slow learning that no affordable training repairs. Nine times the recipe takes
+    its lost direction from .01 to under .20, and the climb is slowing. Three times the recipe repaired seed 42 (item
+    70), so longer training repairs some matched-width failures and not others. The fix is not more steps: train
+    wide and pick by the cross-seed score (findings 6–7).
 
 ### Stage 87: the lesion in one of four sections (rules written 27 Nov before the bank, its code or any run)
 
@@ -822,6 +1575,206 @@ Repo-wide conventions are in `CLAUDE.md` at the root.
   - `adni_width.py` gained `final` (18 tests); the cluster's copy is now sha256 `04369a9e…`.
   - `causal/stage90/job_c.sh`, `submit_c.sh`, `wait_c.sh`. The watcher copies the aggregate reports to
     `causal/stage90/c/`.
+- **C, read 30 Nov about 16:55** (`burden-s90-c` ran 12:50–16:44: training 3.5 hours, analysis 25 minutes;
+  `causal/stage90/c/c.txt` and `final_c.json`). The pick reads k1 = 13, four below k0 = 17. So by rule 1, C runs
+  once more at k1 + 3 = 16 units. That is a new Run:ai job and waits for the user's OK.
+
+  | code | s | reads | band | knee | cross-seed score | TwoNN T1 / FLAIR (on the sphere) |
+  |---|---|---|---|---|---|---|
+  | `adni_codebatch_predict1_c20_20k_s42`, the pick | 20 | 13 | [.047, .243) | 10 | .207 | 11.12 / 11.63 (10.86 / 10.93) |
+  | `adni_codebatch_predict1_c20_20k_s1` | 20 | 13 | [.063, .129) | 11 | .194 | 11.59 / 11.38 (11.07 / 11.02) |
+  | `adni_codebatch_predict1_c20_20k_s2` | 20 | 10 | [.041, .419) | 10 | −.672 | 9.56 / 10.16 (9.15 / 9.87) |
+
+  - **Rule 1: not decided until the repeat.** The repeat's pick reading, k2, is compared with 13. Within one, rule
+    1 works; otherwise it fails.
+    - The two top codes both read 13, so k1 does not hang on their near-tie (.207 against .194).
+    - B's codes used uniform batches. C's use code batches, the method's recipe. So the move from 17 to 13 mixes the
+      recipe change with the seed-to-seed spread (B's two seeds read 14 and 17).
+  - **Rule 2: works, narrowly.** The pick's band [.047, .243) contains .05–.15; its low end is .047.
+    - The pick's bound steps from .243 at 12 units to .047 at 13, a step like the fixed bank's.
+    - s1's curve is gradual (.129 at 12 units, .063 at 13). s2 steps at 10 (.419 to .041).
+  - **Rule 3: described only** (recorded at 10:26, and fixed that way when part A's gaps overlapped).
+    - D, the pick charted at 14 units: worst-direction bound .025 on the unseen subjects.
+    - Its cross-seed score is .185, against its parent's .207 (gap −.021).
+  - **Every direction is shared on unseen subjects** (B′'s keep test): 20 of 20 in all three codes.
+    - Above .8: 16, 18 and 19 of 20 (s42, s1, s2). Above .9: 8, 8 and 9.
+    - The lowest are .76, .73 and .76.
+  - **Code batches lift the score.** Two of the three scores are positive (.207 and .194). B's uniform-batch codes
+    scored −.348 and −.060. The ceilings (each code's own other view) are .24–.41.
+  - **s2 is the outlier, and the score ranks it last.** It reads 10 and scores −.672.
+    - Its training ended at cross-view retrieval top-1 .615 on validation subjects (.773 on training subjects),
+      under its running gauge. The other two seeds ended at .875–.896 (1.000).
+    - Under the recomputed gauge, which the export uses, s2 is at .931 against .951–.953.
+  - **Expectation.** Rule 1 works: not yet known. Rule 2 fails: wrong (it works). Rule 3 works: described only.
+- **The repeat (C2), planned 30 Nov about 17:00, before it is submitted or any of its results exist.**
+  - The rules are unchanged. Three seeds (42, 1, 2) at 16 units, `adni_codebatch_predict1_c16_20k_s*`. One A100
+    job, `burden-s90-c2`, takes about 4 hours (C took 3 h 55 min).
+  - It is read as C was, with `read --previous 13 --repeat`. D moves to its pick, charted at k2 + 1. C's D above is
+    then described only.
+  - Two points, recorded now so the reading cannot choose them:
+    - Rule 2 stays applied to C's pick, as B's reading said. The repeat's pick's band is described.
+    - The read prints B's too-narrow advice ("train at 32 units first") when k > s − 3. With s at most 16, a
+      reading of 14 or 15 triggers it. In the repeat that line is described only, and rule 1 decides as written.
+  - Scripts: `causal/stage90/job_c2.sh`, `submit_c2.sh`, `wait_c2.sh`. Reports come back to `causal/stage90/c2/`.
+    The cluster's `stage90/adni_width.py` is reused unchanged (sha256 `04369a9e…`).
+  - **Expectation, written before it runs: k2 is 12–14, so rule 1 works after the repeat.** Confidence is moderate.
+    - For: the two top 20-unit codes read 13, and TwoNN puts both views near 11 at 20 and 24 units.
+    - Against: if the reading follows the parent's width (11 or less at 16 units), ADNI's width is a tolerance tied
+      to how wide the code is trained, not a fixed number.
+  - **C2 submitted 30 Nov 16:57** as `burden-s90-c2`, with the user's OK (given about 16:56). The dry run's checks
+    passed. `job_c2.sh` was copied to the cluster's `stage90/` (sha256 `27495cc0…`). The watcher, `wait_c2.sh`, logs
+    to `causal/stage90/c2_wait.log`. Expected done about 21:00.
+- **C2, read 30 Nov about 20:05** (`burden-s90-c2` ran 16:57–19:57: training 2 h 40 min; `causal/stage90/c2/c2.txt`
+  and `final_c2.json`). **Rule 1 fails:** the repeat's pick reads k2 = 10, three below k1 = 13.
+
+  | code | s | reads | band | knee | cross-seed score | TwoNN T1 / FLAIR (on the sphere) |
+  |---|---|---|---|---|---|---|
+  | `adni_codebatch_predict1_c16_20k_s2`, the pick | 16 | 10 | [.077, .534) | 10 | .409 | 10.61 / 10.67 (10.24 / 10.31) |
+  | `adni_codebatch_predict1_c16_20k_s42` | 16 | 9 | [.048, .103) | 8 | −.219 | 9.25 / 9.13 (8.93 / 8.48) |
+  | `adni_codebatch_predict1_c16_20k_s1` | 16 | 10 | [.068, .179) | 8 | −.255 | 8.79 / 9.76 (8.83 / 8.98) |
+
+  - **The reading follows the trained width.** Every pass's codes, by the written worst-direction rule:
+    - 24 units (B, uniform batches): 14 and 17;
+    - 20 units (C): 13, 13 and 10;
+    - 16 units (C2): 10, 10 and 9.
+
+    TwoNN falls with width too: 10.2–12.8, then 9.6–11.6, then 8.5–10.7.
+  - **Every direction is still shared on unseen subjects** (16 of 16 in all three codes; 15–16 above .8; the lowest
+    .79–.84). So at each width tried, the codes fill their units with content the two views share on new subjects.
+  - **Rule 2 stays as decided on C's pick** (works), as recorded before C2.
+    - The repeat's pick's band, [.077, .534), does not contain .05–.15. Its bound steps from .553 at 9 units to
+      .077 at 10.
+  - **D on the repeat's pick (11 units), described only:** worst-direction bound .044. Its cross-seed score is .433,
+    against its parent's .409 (+.024).
+  - **The pick changed seat.** s2 was C's lowest score (−.672) and is C2's top (.409); the other two now score below
+    zero. The ceilings are .47–.57, against C's .24–.41.
+  - **Post hoc, described only: the total-loss reading tracks the width too.** With a .25 cut-off it reads:
+    - 20 and 21 at 24 units;
+    - 13, 14 and 12 at 20 units;
+    - 9, 10 and 11 at 16 units.
+
+    So the trend is not the worst-direction rule's looseness. On the synthetic banks that looseness pulls readings
+    down as the code widens; on ADNI the readings rise with it.
+  - **Expectation:** k2 12–14 and rule 1 works: wrong. The "against" case written before C2 holds.
+  - **Stage 90's verdicts:**
+    - A works;
+    - rule 1 fails;
+    - rule 2 works on C's pick (narrowly);
+    - rule 3 is described only.
+  - **Reading.** On ADNI this procedure finds no stable width. At 16–24 units the codes use every unit for content
+    both views share on new subjects. The chart's width is then a tolerance tied to the trained width (about the
+    width − 6), not ADNI's |C|. ADNI's shared content, anatomy plus the scanner a session's views share, is at least
+    as wide as the widest code tried, or has no sharp width.
+- **C3, one pass at 32 units (rules written 1 Dec about 10:05, before it is submitted or any of its results exist;
+  the user asked for it).** It changes none of stage 90's verdicts above.
+  - **Why.** C2 leaves two readings open:
+    - the reading levels off once the code is wide enough (ADNI has a width, and 16–20 units were too narrow to show
+      it);
+    - or it keeps following the trained width (no width within reach).
+
+    A pass at 32 units, 12 above C's, tells them apart. B's too-narrow line names the same width.
+  - **What runs.** As C2, at 32 units: three seeds (42, 1, 2), `adni_codebatch_predict1_c32_20k_s*`, in one A100
+    job, `burden-s90-c3`.
+    - About 4–5 hours: training 2.7–3.5 hours as before, then charts at every width from 2 to 31. Widths at or past s
+      are skipped.
+    - `read` runs with no `--previous`: stage 90's rule 1 is decided, so it prints no rule 1 line. Its rule 2 line is
+      described only.
+    - D, the pick charted at k3 + 1, is described only.
+  - **Rule E, on the pick's reading k3** (the cross-seed pick, read by the written worst-direction rule: bound at most
+    .10):
+    - **11–15, levels off: works.** k3 is within two of C's 13. ADNI then has a label-free width of about 13–15, and
+      the 16-unit codes were too narrow to show it.
+    - **19 or more, keeps climbing: fails.** At least half of the 12 units added since C show up in the reading. The
+      width then follows the trained width up to 32 units, and we report that.
+    - **Anything else (10 or less, or 16–18): unresolved**, described as it falls.
+  - **Described only:**
+    - the other two codes' readings, and every band;
+    - the total-loss reading at the .25 cut-off (post hoc on C2);
+    - TwoNN, and how many directions are shared on unseen subjects;
+    - the too-narrow line (k3 > s − 3), and D.
+  - **Expectation, written before it runs: rule E fails, with k3 about 19–24.** Confidence is moderate.
+    - For: three passes rise with width under both rules (worst direction and total loss). Every direction stays
+      shared on unseen subjects. TwoNN rises with width too (8.5–10.7 at 16 units, 9.6–11.6 at 20, 10.2–12.8 at 24).
+    - Against: TwoNN stays under 13 at every width. If the extra units carry non-linear functions of content about 13
+      wide, a 13–15-unit chart rebuilds them and the reading stays put.
+  - **Read beside a control (added 1 Dec about 10:35, before any result of C3 or stage 99; described only).**
+    - The risk: a climbing reading could come from the rule on wide parents rather than from ADNI. On the synthetic
+      banks the rule read within one of |C| from parents up to 16 units (stage 89), but no parent there was as wide
+      as ADNI's.
+    - The control: stage 99 (the other session's) trains main-bank codes at 24 and 32 units (|C| = 7). It charts
+      them at 7 and 8 units with certificates.
+    - I read those bounds read-only, from `causal/stage99/chart_u8.json` (keys `s99_c24_f99_s*` and
+      `s99_c32_f99_s*`; `certificate.worst_upper95`).
+    - The read covers all ten parents, complete or not, since on ADNI no label picks codes either. The complete ones
+      (`detect.json`) are shown apart.
+      - 8 or more of the ten meet .10 at 8 units: the rule does not climb from wide parents where |C| is known, so a
+        climb on ADNI is ADNI's.
+      - 5 or fewer: the rule itself climbs from wide parents, and C3 cannot separate ADNI's content from the rule.
+      - 6 or 7: unresolved.
+  - Scripts: `causal/stage90/job_c3.sh`, `submit_c3.sh`, `wait_c3.sh`. Reports come back to `causal/stage90/c3/`.
+    The cluster's `stage90/adni_width.py` is reused unchanged (sha256 `04369a9e…`).
+  - **C3 submitted 1 Dec 10:03** as `burden-s90-c3`, with the user's OK (given about 10:00).
+    - The first try, at 10:01, stopped at the submit step: the Run:ai login on `aicheadnode` had expired. The user
+      logged in again.
+    - `submit_c3.sh` now stops at its first check when `runai` cannot list jobs.
+    - `job_c3.sh` was copied to the cluster's `stage90/` (sha256 `11e72075…`).
+    - The watcher, `wait_c3.sh`, logs to `causal/stage90/c3_wait.log`. Expected done about 14:00–15:00.
+- **C3, read 1 Dec about 15:50** (`burden-s90-c3` ran 10:04–15:44: training about 4.5 hours, charts at 2–31 units
+  about an hour; `causal/stage90/c3/c3.txt`). **Rule E fails: the reading keeps climbing.** The pick reads k3 = 23,
+  and the other two seeds read 19 and 20. All three are at or above the 19 that means "keeps climbing".
+
+  | code | s | reads | band | knee | cross-seed score | TwoNN T1 / FLAIR |
+  |---|---|---|---|---|---|---|
+  | `adni_codebatch_predict1_c32_20k_s1`, the pick | 32 | 23 | [.059, .137) | 11 | −.999 | 14.34 / 13.78 |
+  | `adni_codebatch_predict1_c32_20k_s42` | 32 | 20 | [.080, .113) | 14 | −1.883 | 12.64 / 12.70 |
+  | `adni_codebatch_predict1_c32_20k_s2` | 32 | 19 | [.086, .150) | 16 | −2.048 | 11.58 / 11.68 |
+
+  - **The series** (worst-direction rule, picks in bold): 16 units **10** (9, 10); 20 units **13** (13, 10); 24
+    units 14 and 17 (uniform batches); 32 units **23** (19, 20). The reading is about .6–.7 of the trained width,
+    with no sign of levelling off.
+  - **Described:**
+    - The total-loss reading at .25 is 27, 28 and 28.
+    - Every direction is still shared on unseen subjects (32 of 32 above .5; 20–24 above .8; 7–12 above .9).
+    - TwoNN rises slowly (11.6–14.3, against 10.2–12.8 at 24 units).
+    - The cross-seed scores are all negative (−1.0 to −2.0): the seeds agree less with one another than at 16
+      and 20 units.
+    - Rule 2's band misses .05–.15. The too-narrow line is not triggered (23 ≤ 29). D, the pick at 24 units, has
+      bound .054.
+  - **Expectation** (fails, k3 about 19–24): right.
+  - **Reading.** On ADNI the label-free width follows the trained width up to 32 units. Each wider code fills its
+    extra units with directions both views share on new subjects, more weakly the further down the list. There is
+    no gap within reach: a continuum of shared content, as today's simulations suggest real anatomy, with its many
+    coupled measures, would give.
+    - **Not final until the control:** stage 99's 7- and 8-unit chart bounds for the main bank's 24- and 32-unit
+      parents (rule written above) show whether the rule itself climbs on wide parents. They arrive with the
+      other session's scoring, about 19:30–20:00.
+- **C3's control, read 1 Dec about 18:55** (`causal/stage99/chart_u8.json` and `chart_u7.json`, finished 18:34 and
+  18:39; read-only; `certificate.worst_upper95`). **0 of the 10 meet .10 at 8 units, so by the rule the rule itself
+  climbs from wide parents.** C3 cannot separate ADNI's content from the rule.
+
+  | main-bank parent (\|C\| = 7) | 8-unit worst bound | 7-unit worst bound | holds (`detect.json`) |
+  |---|---|---|---|
+  | 16 units, s76–80 (described) | .047–.075 (5 of 5 ≤ .10) | .076–.138 (3 of 5) | 5 of 5 |
+  | 24 units, s76–80 | .122, .271, .143, .247, .255 | .200–.367 | 5 of 5 |
+  | 32 units, s76–80 | .340, .372, .191, .263, .363 | .262–.505 | 5 of 5 |
+
+  - All ten wide parents hold (last .60–.68), so the complete ones are the same ten, and 0 of 10 meet .10 among
+    them too.
+  - The bound grows with parent width: the 8-unit median is about .055 at 16 units, .247 at 24 and .340 at 32.
+    Even the mean bound at 8 units reaches .065–.139 from 32-unit parents.
+  - **Reading.**
+    - Where \|C\| is known, a wide parent fills its extra units with shared directions that an 8-unit chart cannot
+      rebuild to within .10. So the chart-rebuild rule reads more than \|C\| from parents 3–5 times wider than the
+      content.
+    - It reads within one of \|C\| from 16-unit parents, as stage 89 found, but not from 24 or 32.
+    - So ADNI's climb (9–10 at 16 units, 10–13 at 20, 19–23 at 32) is not evidence that ADNI's content is that
+      wide.
+    - The bank validates the rule from parents up to about 2.3 times \|C\| (16 units at \|C\| = 7), and it fails at
+      3.4 times (24 units).
+    - Suppose the limit scales with the content's width. Then ADNI's 16- and 20-unit parents fall inside it, for
+      content 9–13 wide, and they read 9–10 and 10–13. So ADNI's shared content is about 9–13 wide.
+    - The scaling is an assumption. A bank control at 20 units would test it.
+    - (Corrected about 19:10. The first version of this reading called only the 16-unit reading trustworthy.)
 
 ### Stage 91: where is the lesion's section lost? (no training; rules written 30 Nov about 10:50, before its code and any result; the user asked for it)
 
@@ -1012,8 +1965,1834 @@ Repo-wide conventions are in `CLAUDE.md` at the root.
   - A's two jobs were submitted with the user's OK (given 30 Nov about 13:00), beside stage 90 C on the cluster.
   - A's scoring runs on the PC after B.
   - `runs/` gets A's ten runs under new names, checked on both machines first.
-- **Files:** `backbone_chart.py`, `tests/test_backbone_chart.py`, and `causal/stage92/` (`submit_a.sh`, `wait_a.sh`,
-  `score_a.sh`, `b/`).
+- **Files:** `backbone_chart.py`, `section_complete.py`, `tests/test_backbone_chart.py`, and `causal/stage92/`
+  (`submit_a.sh`, `wait_a.sh`, `score_a.sh`, `describe_a.py`, `b/`).
+- **Status:** A was submitted 30 Nov 12:54 as `burden-s92-s11a` and `-s11b`. At 14:40 its runs were at step 10,950
+  (0.58 s/step), so they should finish about 16:10.
+  - The scoring was written at about 14:50, before any of A's results:
+    - `section_complete.py` holds rules A1 and A2 and the S10cb comparison.
+    - It was rehearsed on stage 87's known c10 data: 4 of 10 hold, N .938, L .866, 1 complete (s61), rule width 8,
+      as stages 87 and 91 found.
+  - `wait_a.sh` runs in the background on the PC. It polls the cluster every 10 minutes. When all ten runs log DONE,
+    it runs `score_a.sh` with FETCH=1:
+    - copy the runs back; bundles; detect; panel;
+    - charts at 7–10 units with saved chart codes;
+    - `section_complete.py`, writing `causal/stage92/a.txt`.
+  - The scoring takes about 1.5 hours on the PC, ending well before stage 86b's scoring there, around 19:30.
+- **B, read 30 Nov** (`causal/stage92/b/b.txt`): rule B fails.
+  - The 9-unit backbone chart is complete in 0 of 10 S10cb runs. No backbone chart holds at 8, 9 or 10 units, in any
+    of the fifteen runs: last values −.03 to +.01, so one own-part direction is lost outright.
+  - Their rebuild bounds are .45–.68, against .01–.03 for the codes' charts.
+  - The section is read well: N .94–.97 (S8cb .91–.96).
+  - The backbone's shared part has s = 39–48 directions, mostly curves of the eight latents. Whitened, each counts
+    alike, so an 8–10-unit chart cannot rebuild them and drops an own part.
+  - So charting the backbone's whitened shared part does not bypass the head's trade; it does worse than the codes.
+  - **Expectation:** works, 8–10 of 10: wrong.
+- **A, read 30 Nov about 18:40.** The runs took 12:54–15:53 on Run:ai and were scored on the PC 15:53–18:22
+  (`causal/stage92/a.txt`, `detect.txt`, `panel.txt`). The described numbers below are in `a_described.txt`, from
+  `describe_a.py` (written after `a.txt`; it changes no verdict). **Both rules fail.**
+  - **Rule A1 fails: 5 of 10 S11cb codes are complete** (8 needed; 5 or fewer fails).
+    - Every code that holds is complete (5 of 5). At 10 units, 4 held and 1 was complete.
+    - The section's N: .953–.971 in the complete codes. Over all ten it averages .945 (L .907), against S10cb's .938
+      (L .866).
+    - Burden's own part from the code (ridge R², T1 / FLAIR): .53–.57 in the complete codes, .38–.49 in the failures.
+      S10cb's codes read .32–.54.
+    - The successful seeds change with width:
+      - s57, s58 and s59 failed at 10 units and are complete at 11;
+      - s61, S10cb's one complete code, fails at 11;
+      - s56 held at 10 and fails at 11.
+  - **Rule A2 fails: 2 of 5.** The chart at the rule's width + 1 is complete only for s58 (8 units) and s63 (9 units).
+    - The rule's width reads 7 in four of the five complete codes (s57–s60), one below this bank's |C| of 8.
+      - Their 7-unit bounds are .052–.097, under .10, yet every 7-unit chart fails. Last values run −.03 to +.01, so
+        an own part is lost outright.
+      - Their bands are open at the top, because 7 was the narrowest width charted.
+    - So A2 judged them at 8 units, where all of stage 87's charts failed. Here 1 of those 4 holds (s58).
+    - At 10 units the same rule read 8 in 9 of 10 codes, with 7-unit bounds of .101–.134 (s59: .034).
+    - On this bank the 7-unit bound straddles .10: .03–.18 across both trained widths. There is no step like the
+      fixed bank's (.135–.31 at |C| − 1, .010–.033 at |C|).
+  - **Described, post hoc: every complete code's 9-unit chart (|C| + 1) is complete:** 5 of 5, N .957–.977.
+    - The tally of |C| + 1 charts of holding parents goes from 17 of 17 to 22 of 22.
+    - Their 8-unit charts (|C|) are complete in 1 of 5.
+  - **The label-free pick finds a complete code.**
+    - The five complete codes take the top five cross-seed scores (.85–.90, against .62–.72 for the failures).
+      Pairs right: 25 of 25.
+    - In every subset of 2, 3 or 4 codes that contains a complete one, the top score is complete.
+    - ρ1 separates them too (AUC 1.00; holders .32–.47, failures .51–.68).
+  - **Expectation.**
+    - A1 unresolved, with 6–7 complete: wrong by one (5).
+    - A2 works: wrong, because the width read 7, not |C|.
+  - **Reading.**
+    - At |C| + 3 the quarter bank gives a complete wide code in half the seeds (1 in 10 at |C| + 2), and the
+      cross-seed score finds it whenever one is there.
+    - The weak step is the label-free width. Here the .10 rule reads |C| − 1, so its width + 1 is |C|, which loses an
+      own part or the section.
+    - Charting at |C| + 1 kept everything in 5 of 5. But on this bank only the known |C| gives that width.
+- **A′, the 11-unit codes charted at 6 units too** (described only; the user asked 30 Nov about 18:35; written before
+  it ran). A's charts went down to 7 units only, so a reading of 7 means "7 or less".
+  - `causal/stage92/run_a6.sh` charts all ten codes at 6 units exactly as `score_a.sh` charted 7–10. It writes
+    `chart_c11_scb_u6.json` and `a6.txt`: per code, each width's bound, total loss and hold, and the reading over 6–10.
+  - If every complete code's 6-unit bound is above .10, the worst-direction rule reads exactly 7 here, one under |C|.
+    If any is at or under .10, it reads 6 or less for that code.
+  - Expectation: every 6-unit bound is above .10 (stage 87's 6-unit bounds were .175–.343), so the reading is
+    exactly 7.
+  - **Read 30 Nov 19:19** (18:40–19:19; `causal/stage92/a6.txt`). Every 6-unit bound is .198–.274, above .10.
+    - So the worst-direction rule reads exactly 7 in four of the five complete codes (s63: 8), one under |C|. The
+      under-read is by one, not more.
+    - The complete codes' bands are now closed: [.052–.097, .225–.250) for the four that read 7, and [.023, .126) for
+      s63.
+    - All ten 6-unit charts fail. Their total loss is 1.18–1.54, about two dropped factors' worth.
+    - Expectation: right.
+- **Post hoc, 30 Nov about 18:35, from charts already scored (no new fits): the total rebuild loss as the width test.**
+  - The idea: judge a chart by its total rebuild loss (the sum of the per-direction losses, in units of one
+    direction), not by its worst direction. A dropped factor then costs the same total however thinly it is spread.
+  - Tabulated over every certificate kept: fixed bank 10-unit (stages 82, 84, 85), 12- and 16-unit (stage 89 A);
+    quarter bank 10-unit (stage 87) and 11-unit (stage 92).
+  - **At |C| − 1, where a factor is dropped outright, the total is at least .31:**
+    - fixed 10-unit parents at 6 units: .58–.85; fixed 12-unit parents at 6: .98–1.14;
+    - the quarter bank's holders at 7 units: .39–.58 (10-unit parents) and .31–.64 (11-unit, complete codes).
+  - **At |C| it is at most .14 from 10- and 11-unit parents.** Fixed 10-unit at 7: .04–.14; quarter 10-unit at 8:
+    .05–.10; quarter 11-unit at 8: .10–.14. From 12-unit parents it is .19–.32 at 7 units, where those charts fail,
+    and .09–.16 at 8.
+  - **The working range.** The 21 holding parents are the fixed bank's 10- and 12-unit codes and the quarter bank's
+    10-unit holders and 11-unit complete codes. In all 21, the chart one unit above the reading holds:
+    - for any total-loss cut-off from .163 to .315, about a factor of two. At .25 it reads |C| in 19 and |C| + 1 in
+      two (12-unit s4 and s42).
+    - The worst-direction rule does the same only from .033 to .056, a narrow window that excludes its .10.
+    - On stage 92's complete codes the total-loss rule reads 8 (5 of 5), and their 9-unit charts are complete (5 of 5).
+  - From 16-unit parents (|C| + 9) it overshoots, reading 9 for both holders: the small losses of 16 directions add up.
+    Their 10-unit charts were never fitted.
+  - This was found after the results, so it is a candidate rule. It needs fresh runs, with its rules written first,
+    before it counts as a finding.
+
+### Stage 93: does a higher learning rate speed seed 4's repair? (rules written 30 Nov about 19:45, before any of its runs; the user asked for it)
+
+- **Why.** At 180,000 steps seed 4's last value is .19 / .16. Since 130,000 it has gained only about .005–.01 per
+  10,000 steps (stage 86b). The recipe trains at a fixed rate of 1e-4 (AdamW), and no stage has changed it. If the
+  repair is a slow drift along a weak but steady push, the step size should set its speed.
+- **Start:** stage 86b's final model, the scored 180,000-step point: last .19 / .16, ventricle–burden worst
+  .54 / .53. Its weights equal the 180,000-step checkpoint's (all 77 tensors identical).
+- **Runs.** Each arm is continued 20,000 steps with stage 86b's flags and seed, `--init-run`, and a checkpoint every
+  5,000. The three arms run side by side in one A100 job (`burden-s93-lr`, 5 CPU threads each):
+  - L1, the control: 1e-4, the recipe's rate, so the restart alone;
+  - L3: 3e-4;
+  - L10: 1e-3.
+- **Code.** `causal/stage93/warm.py` is the cluster checkout's `warm.py` (3b83c41, sha256 `69506dc9…`, the one
+  stages 86 and 86b ran) with two changes:
+  - `--lr` replaces the recipe's rate and logs it;
+  - the script finds `reference/` in the nearest folder above it.
+
+  On the cluster it runs from the untracked `stage93/` folder through `runai_warm.sh` (`WARM=stage93/warm.py`).
+  Without `--lr` it is the same code.
+- **Measures.** The last value is the hold rule's: the own-parts spectrum's weakest direction, by the 5-fold ridge
+  readout. An arm's level is its last value averaged over the 15,000- and 20,000-step checkpoints.
+- **Rules** (both views each):
+  - Faster: the arm's level is at least .05 above the control's.
+  - Repaired: the arm holds at 15,000 and at 20,000.
+  - Costs the held factors: at 20,000 some factor's own R² is more than .05 below its start value, or the
+    ventricle–burden worst is under .40.
+  - **Verdict:**
+    - a higher rate speeds the repair if L3 or L10 is faster at no cost;
+    - it speeds it at a cost if the only faster arms cost;
+    - it does not speed it if neither L3 nor L10 is at least .02 above the control in both views;
+    - otherwise unresolved.
+  - Described: the control's own gain (the restart; at 120,000 the restart gave +.05 / +.03 in 10,000 steps), every
+    checkpoint, ρ1, and curves.
+- **Expectation:**
+  - The control gains .01–.04.
+  - L3 is faster, at no cost, by .05–.10.
+  - L10 is the fastest, +.10 or more and possibly holding, or else it costs a factor.
+- **What follows, fixed now:**
+  - Faster at no cost: test the fastest such rate on the five failing A100 8-unit codes of stage 76 B (seeds 7, 8,
+    9, 14 and 15) from their 20,000-step models. Rules first, and Run:ai only with the user's OK.
+  - Not faster: the step size does not limit the repair, and the learning-rate route is dropped.
+- **Scoring:** on the PC, as stage 86b's. Each arm's kept checkpoints become pseudo-runs (`causal/stage93/lr_check.py
+  points`), then bundles, `pool_check.py detect`, and `lr_check.py summary`. The scoring waits while another runs on
+  the PC.
+- **Files:** `causal/stage93/` (`warm.py`, `job.sh`, `submit_stage93.sh`, `lr_check.py`, `score_stage93.sh`,
+  `wait_and_score.sh`).
+- **Smoke test, 30 Nov about 19:46** (PC, the stage's `warm.py`, 200 steps at 1e-3 from the start model; not a
+  result):
+  - it logs "learning rate 0.001 in place of the recipe's";
+  - its step-0 evaluation equals stage 86b's final one (code volume R² +.809 / +.830, GAP +.871 / +.889);
+  - the training InfoNCE rose from .07 to about 1.0 within 50 steps, while the evaluated R² held (.84 / .86 at step
+    200).
+- **Submitted 30 Nov 19:48** as `burden-s93-lr`, at the user's request ("can we run stage 93"). The checks passed:
+  the start model is identical on both machines (sha256 `ef6fb84d…`), the tracked `warm.py` is stage 86's, and
+  `stage93/job.sh` and `stage93/warm.py` were copied with matching checksums. The watcher (`wait_and_score.sh`, log
+  `wait.log`) scores when all three runs log DONE.
+- **Read 30 Nov 22:40 (item 77): unresolved by the letter; neither higher rate is faster, so the learning-rate route
+  is dropped.** All three runs finished (21:48, 21:48, 22:28) and were scored at 22:38 (`causal/stage93/summary.txt`).
+
+  | arm | 185,000 | 190,000 | 195,000 | 200,000 | level | against the control |
+  |---|---|---|---|---|---|---|
+  | L1, 1e-4 (the control) | .22 / .22 | .20 / .19 | .21 / .20 | .20 / .22 | .202 / .208 | |
+  | L3, 3e-4 | .23 / .23 | .19 / .22 | .21 / .21 | .24 / .26 | .222 / .238 | +.020 / +.030 |
+  | L10, 1e-3 | .07 / .06 | .09 / .09 | .08 / .11 | .07 / .12 | .077 / .113 | −.124 / −.096 |
+
+  Last value T1 / FLAIR at each checkpoint (total steps); the start, at 180,000, is .19 / .16. The level is the mean
+  over 195,000 and 200,000.
+
+  - **No arm holds at any checkpoint, and neither higher rate is faster** (.05 above the control in both views).
+  - **L3 sits between the two lines.** It is .020 / .030 above the control: under the .05 for faster, and at or over
+    the .02 below which the rate "does not speed" the repair (T1 by .0003). So the verdict is unresolved. The
+    difference is about the scatter between one arm's neighbouring checkpoints (.02–.05). It costs nothing: its
+    largest own-part drop is .018 (thickness, T1), and its ventricle–burden worst is .56 / .55 at 200,000.
+  - **L10 damages the code.** Its last value falls to .07 / .06 within 5,000 steps and stays at .07–.12. It moves
+    capacity between factors (T1 own parts, start → 200,000): temporal .79 → .88, brain .93 → .87, left–right
+    .42 → .36. Brain's drop (.061) is a cost by the rule. ρ1 rises from .42 to .59–.68: more of what the views share
+    is left outside the code. Its ventricle–burden worst dips to .39 / .39 at 185,000 and recovers to .53 / .52.
+  - **The control:** the restart alone adds .03 / .05 within 5,000 steps, then stays at .20–.22; its level is .014 /
+    .046 above the start.
+  - **Expectation:** the control's gain (.01–.04) right in T1, a little low for FLAIR (.046). L3 faster by .05–.10,
+    wrong (.02 / .03). L10 fastest or costing a factor: it costs, and it is the slowest.
+  - **What follows, as fixed before:** both higher rates are "not faster", so the learning-rate route is dropped and
+    the five failing A100 codes are not retried. The fixed wording, "the step size does not limit the repair", is
+    stronger than the data: three times the rate may add .02–.03 per 20,000 steps, within the scatter.
+  - **Reading.** A larger step does not turn seed 4's slow repair into a fast one. Three times the rate adds at most a
+    little; ten times reshuffles which factors the code keeps and loses ground. With finding 4, the practical fix for
+    matched-width failures stays training wide and picking by the cross-seed score.
+
+### Stage 95: what matched width costs the causal estimates, and whether the chart keeps them (no training; rules written 30 Nov about 19:25, before any new result; the user asked for it)
+
+- **Why.** The user asked how much matched-width failures change the causal estimates, and to measure the charted
+  10 → 8 codes. Stage 82 benchmarked five charts, one per seed; stage 56 benchmarked one 8-unit failure. This stage
+  puts every main-bank code of the frozen recipe at 8 and 10 units through one benchmark.
+- **Codes** (fixed bank, code batches, 20,000 steps; the 1,000 test subjects; verdicts as recorded, stored gauge):
+  - P10, the 10-unit parents: PC seeds 42, 2, 3, 4, 5 (stage 84; s4 fails) and A100 seeds 36–40 (stage 85; all
+    hold).
+  - C8, their 8-unit charts.
+    - Stage 82's five saved charts.
+    - Stage 85's five, charted again with `chart_check.py --units 8 --certificate --save`. Their labels are
+      `s95_c10_acb_sN`, saved in `causal/stage82/charts/` with the other session's OK.
+    - **Check first:** each repeats stage 85's verdict, with its own parts within .02 in both views. Otherwise stop.
+    - `causal/stage95/chart_bundles.py` makes the bundles: the parent's bundle with the chart's codes in place of
+      the parent's. It rebuilds stage 82's five chart bundles exactly (every array identical).
+  - M8, the 8-unit codes trained directly: PC seeds 42, 2, 3, 4, 5 (stage 64; s2, s3 and s5 hold) and A100 seeds
+    6–15 (stage 76 B; s6 and s10–s13 hold). That is 8 holders and 7 failures.
+- **Benchmark** (`eval.causal.tabular_benchmark --view each`, task seeds 0–9, as in stage 82):
+  - the linear learner, for effects and discovery; the rbf learner, for effects only;
+  - the true effect is 1, and bias is the mean estimate minus 1;
+  - adjusting for the tabular covariates alone leaves a bias of .60.
+- **Rules.** Each applies to both views. Effects are read by the rbf learner's bias, discovery by the linear run's
+  image–tabular F1.
+  - R1, the chart keeps its parent's causal estimates: for each holding parent (9), the chart's bias is within .02 of
+    its parent's and its F1 within .05. Works at 8 or 9 of 9; fails at 6 or fewer; otherwise unresolved.
+  - R2, a matched-width failure costs causal accuracy.
+    - Supported if, in both views, the M8 failures' mean bias is at least .02 above the M8 holders' or their mean F1
+      at least .04 below.
+    - Not supported if, in both views, the bias gap is under .01 and the F1 gap under .02.
+    - Otherwise unresolved.
+  - R3, charting removes that cost.
+    - Works if, in both views, the charts of holding parents have a mean bias at most .01 above the M8 holders' and
+      at least .02 below the M8 failures'.
+    - Fails if their mean bias is not below the failures'.
+    - Otherwise unresolved.
+- **Described:**
+  - every arm: bias, MAE, PC F1, image–tabular F1 by direction, orientation;
+  - the linear learner's biases (the charts are non-linear codes; in stage 82 linear adjustment read them .02–.06
+    worse than their parents);
+  - the failing parent s4 and its chart; the seed spreads.
+- **Expectation:**
+  - R1 works: stage 82's charts were within .012 of their parents with the rbf learner.
+  - R2 supported, but small: about +.03 in bias and −.06 in F1. Stage 56's one failure read +.04 and −.08 against
+    a 10-unit code.
+  - R3 works.
+- **Order and limits.**
+  - The five charts run on the GPU after the other session's stage 92 A′ check, for about 15 minutes.
+  - The benchmark runs on the CPU alone, with 4 threads at low priority, for about 30–60 minutes.
+  - Nothing is trained, and `runs/` is only read.
+- **Files:** `causal/stage95/`: `run_stage95.sh`, `chart_bundles.py`, `summary.py`, `bundles/`, `charts.txt`,
+  `tabular.txt`, `tabular_rbf.txt`, `summary.txt`.
+- **Read 30 Nov 19:55 (item 75; ran 19:15–19:49, `causal/stage95/summary.txt`).**
+  - **Check: passes.** The five re-charted codes repeat stage 85's verdicts, with own parts identical to three
+    decimals. Stage 82's five chart bundles were rebuilt exactly.
+
+  | codes (means over seeds), T1 / FLAIR | effect bias, rbf | effect bias, linear | image–tabular F1 | PC F1 |
+  |---|---|---|---|---|
+  | P10, 10-unit parents that hold (9) | .074 / .062 | .088 / .081 | .947 / .936 | .906 / .899 |
+  | C8, their 8-unit charts (9) | .077 / .066 | .117 / .113 | .931 / .928 | .888 / .876 |
+  | M8, trained at 8 units, holders (8) | .067 / .057 | .078 / .071 | .936 / .942 | .931 / .918 |
+  | M8, trained at 8 units, failures (7) | .115 / .113 | .136 / .131 | .831 / .856 | .848 / .837 |
+  | the failing parent s4 → its chart | .131 / .130 → .134 / .138 | .159 / .155 → .193 / .212 | .862 / .837 → .841 / .853 | |
+
+  (Tabular covariates alone leave .60; the true factors −.005.)
+  - **R1 works:** 8 of 9 charts keep their parent's estimates. The one miss, s37, is image–tabular F1 −.054 in T1
+    against the .05 allowed; its bias is within .002.
+  - **R2 supported, and larger than expected.** The failures' bias is +.048 / +.056 above the holders', and their F1
+    .105 / .086 below. Adjusting for a failing code removes 81% of the image-driven confounding; for a holder,
+    89–90%. The failures vary: .074–.156 in T1. The mildest is s15, the near miss (last .30 / .26).
+  - **R3 unresolved, by .0002.**
+    - The charts' mean bias is .0102 / .0094 above the holders' (allowed: .01) and .038 / .047 below the
+      failures'. They close 79% / 83% of the failures' gap.
+    - The rest is their parents': the charts are within .004 of their 10-unit parents, which sit .007 / .005 above
+      the 8-unit holders.
+  - **With linear adjustment the charts read worse:** .117 / .113, against .078 / .071 for the 8-unit holders. As in
+    stage 82, a chart holds the factors in curved form, so linear AIPW uses it less well.
+  - **Expectation:**
+    - R1 works: right.
+    - R2 supported but small: supported, and the cost is larger than expected (+.05 bias and −.09 to −.11 F1,
+      against the expected +.03 and −.06).
+    - R3 works: wrong, unresolved by .0002.
+  - **Reading.**
+    - A matched-width failure costs the causal outputs. The effect bias nearly doubles (.06 → .11), and discovery
+      misses about two edges.
+    - A chart of a complete 10-unit code gives its parent's causal answers at 8 units when a flexible learner reads
+      it.
+    - So identify wide, chart narrow recovers most of what a lucky matched-width run gets. It leaves about .01 of
+      bias, which belongs to the 10-unit parent, not the chart.
+    - A chart cannot repair an incomplete parent: s4's chart is as biased as its parent.
+
+### Stage 96: are charts at exactly |C| complete when read non-linearly, and does a non-linear decoder change stage 95's discovery? (no training; rules written 30 Nov about 20:35, before any of its results; the user asked for it)
+
+- **Why.**
+  - The hold rule reads own parts with a ridge readout, which is linear. Yao et al.'s theorem promises only a
+    one-to-one function of the content, linear or not.
+  - A check on 30 Nov, made after seeing results and with no rules, suggested that charts at |C| keep every own part
+    non-linearly while failing the linear rule:
+    - five quarter-bank charts read .51–.57 with kernel ridge;
+    - four 8-unit codes trained directly did not (.11–.25).
+  - The benchmark's discovery task also decodes the factors linearly.
+  - This stage tests both with rules.
+- **A, codes.** All on test subjects. The own parts come from a bundle of the same bank, with its rows checked.
+  - **The charts at |C| of parents that hold** (18):
+    - Main bank (|C| = 7), 7-unit charts of 10-unit parents: stage 82's four (s42, s2, s3, s5; saved), and stage
+      85's five (s36–40), charted again with `chart_check.py --units 7 --certificate --save` (labels `s96_…`).
+    - Quarter bank (|C| = 8), 8-unit charts: stage 92's five (11-unit parents s57, s58, s59, s60, s63; saved), and
+      stage 87's four 10-unit parents that hold (s56, s60, s61, s63), charted again at 8 units the same way.
+    - **Check first:** each re-chart repeats its stage's verdict, with its own parts within .02. Otherwise stop.
+    - By the linear rule, 8 of the 18 hold (main 7 of 9, quarter 1 of 9).
+  - **Controls:**
+    - stage 95's 8-unit codes trained directly on the main bank (8 holders, 7 failures);
+    - stage 92's 6-unit charts of parents that hold (s57–s60): six units cannot hold seven own parts one-to-one;
+    - for description only, the charts at |C| + 1: the main bank's ten 8-unit charts (stage 95) and the quarter
+      bank's five 9-unit charts (stage 92).
+  - **Readouts.** Per code and view, 5-fold on the 1,000 test subjects, two measures each read two ways:
+    - the measures: the own-parts spectrum's last value, and the ventricle–burden plane's worst direction;
+    - read by the hold rule's ridge, and by kernel ridge with an RBF kernel (penalty and width chosen by 3-fold CV
+      inside each training fold).
+
+    A code holds non-linearly when both kernel-ridge values are at least .40 in both views.
+- **A's rules:**
+  - A1, charts at |C| are complete when read non-linearly: works if at least 16 of the 18 hold non-linearly; fails at
+    12 or fewer; otherwise unresolved.
+  - A2, the readout does not rescue real losses: at most 1 of the 7 trained failures holds non-linearly. Otherwise
+    A1 is not read, because the readout is too permissive.
+  - A3, a dimension control: none of the four 6-unit charts holds non-linearly. Otherwise A1 is not read.
+  - Described: both readouts for every code; each chart's rebuild bound; the quarter bank's section, from stages 87
+    and 92.
+- **B, discovery read non-linearly.**
+  - A new `--decoder rbf` option in `eval.causal.tabular_benchmark` decodes the factors by kernel ridge, chosen by
+    3-fold CV on the fitting rows. The default, ridge, is unchanged, and a unit test covers both.
+  - It runs on stage 95's 35 bundles, with the linear learner and task seeds 0–9.
+  - B1, charts match the 8-unit holders on discovery:
+    - works if the charts of parents that hold (9) are within .02 of the holders on both measures, mean
+      image–tabular F1 and mean PC F1, in both views;
+    - fails if either measure is .04 or more below;
+    - otherwise unresolved.
+  - Described: every group's F1s with both decoders, the failures', and the readout R².
+- **Expectation:**
+  - A1 works (17–18 of 18), A2 works (0–1 of 7), A3 none.
+  - B1 works: the charts' PC F1 rises about .03 with the non-linear decoder, and the failures stay about .08 below.
+- **What follows, fixed now.**
+  - If A1 works, the paper states completeness in two senses: one-to-one (read non-linearly), and linearly
+    readable. The chart at |C| then reaches the theorem's conclusion, and |C| + 1 adds linear readability.
+  - If A1 fails, charts at |C| lose content, and |C| + 1 stays the claim.
+- **Order and limits.**
+  - The nine charts run on the GPU first, for about 30–45 minutes.
+  - The readouts and the benchmark then run on the CPU, with 4 threads at low priority, before stage 93's scoring
+    (about midnight).
+  - Nothing is trained, and `runs/` is only read.
+- **Files:** `causal/stage96/`: `run_stage96.sh`, `nonlinear_complete.py`, `charts_*.txt`, `check.txt`, `a.json`,
+  `a.txt`, `tabular_rbfdecoder.json`, `.txt`, `summary.txt`.
+- **Read 30 Nov 20:35 (item 76; ran 20:01–20:26, `causal/stage96/summary.txt`).** The check passes: all nine
+  re-charts repeat their stage's verdict, with identical own parts.
+
+  | codes | hold, ridge | hold, kernel ridge | weaker view's last value, kernel |
+  |---|---|---|---|
+  | main bank, charts at \|C\| = 7 | 7 of 9 | 9 of 9 | .59–.64 |
+  | quarter bank, charts at \|C\| = 8 | 1 of 9 | 9 of 9 | .48–.57 |
+  | trained at 8 units, holders | 8 of 8 | 8 of 8 | .60–.67 |
+  | trained at 8 units, failures | 0 of 7 | 1 of 7 (s15) | .07–.28, and s15 .56 |
+  | 6-unit quarter-bank charts (control) | 0 of 4 | 0 of 4 | .29–.34 |
+  | charts at \|C\| + 1, both banks | 14 of 14 | 14 of 14 | .58–.65 |
+  | the failing parent s4's 7-unit chart | 0 of 1 | 0 of 1 | .18 |
+
+  - **A1 works:** 18 of 18 charts at |C| hold read non-linearly. **A2 works:** 1 of 7 trained failures holds that way.
+    It is s15, the near miss (ridge .30 / .26, kernel .59 / .56). **A3 works:** 0 of 4.
+  - **B1 works.**
+    - With the rbf decoder the charts' image–tabular F1 is .946 / .959 and their PC F1 .902 / .922. The holders read
+      .942 / .955 and .903 / .918.
+    - The decoder raised the charts' F1 by .015–.046.
+    - The failures rose too, to .898 / .890 and .873 / .871, and stay .03–.07 below the holders.
+  - **Expectation:** A1–A3 and B1 right. "Failures about .08 below" was too large: they are .03–.07 below.
+  - **Reading.**
+    - Charts at exactly |C| are complete in the theorem's sense on both banks: every own part can be recovered from
+      them, non-linearly, in 18 of 18. What they lack is linear readability (8 of 18 by the hold rule). One more
+      unit gives both (14 of 14).
+    - The non-linear readout is not lenient. Six of the 7 matched-width failures stay incomplete under it (.07–.28),
+      and the 6-unit charts fail (.29–.34). So training at matched width really loses content, and the charts do
+      not.
+    - Read non-linearly, the charts match the 8-unit runs that held on discovery (within .004), as they did on
+      effects with the rbf learner (stage 95).
+    - As the rules fixed before:
+      - the paper states completeness in two senses: one-to-one, read non-linearly; and linearly readable;
+      - the chart at |C| reaches the theorem's conclusion;
+      - |C| + 1 adds linear readability.
+
+### Stage 97: the method end to end on fresh seeds (rules written 30 Nov about 21:15, before its runs; the user asked for it)
+
+- **Why.** Most of the method's evidence comes from codes already seen: stages 82, 85 and 87, and their re-reads in
+  stages 95 and 96. This stage runs the whole method on ten seeds that no bank has used, with every step's rule written
+  first. That includes stage 96's two senses of completeness and stage 95's causal outputs.
+- **Runs.**
+  - The frozen recipe at 10 units on the main bank: stage 85's F10cb arm, through the cluster's existing
+    `stage85/job.sh acb` (checksum checked against the PC's) and the checkout's tracked `warm.py`.
+  - Seeds 66–75, 20,000 steps each, as two A100 jobs of five: `burden-s97-a` (66–70) and `burden-s97-b` (71–75).
+  - Names `…fixedpos_abl_codebatch_predict1_c10_20k_a100_sN`; labels `c10_f97_sN`.
+- **Scoring** (on the PC, as in stages 85, 95 and 96):
+  - bundles, `pool_check.py detect` (the linear hold rule, and ρ1), and `panel_check.py panel` (the cross-seed
+    scores);
+  - every wide code charted at 6, 7 and 8 units (`chart_check.py --certificate --save`, labels `s97_…`);
+  - stage 96's two readouts (`nonlinear_complete.py`) of the wide codes and the charts;
+  - the causal benchmark on the wide codes and their 7- and 8-unit charts: the rbf learner for effects, and the rbf
+    decoder for discovery.
+- **Rules.**
+  - F1, the wide codes are complete (the linear hold rule): works at 8 or more of 10; fails at 6 or fewer. Stages 82
+    and 85 had 9 of 10.
+  - F2, the pick. Of the 120 triples of seeds, take those with at least one complete wide code. The top cross-seed
+    score within the triple must be complete: works at 95% or more; fails under 85%.
+  - F3, the label-free width: the smallest of 6, 7 and 8 units whose worst-direction rebuild bound (95%) is at most
+    .10. Works if every complete wide code reads 7, or all but one; fails if three or more read otherwise.
+  - F4, charts at |C| = 7 are complete read non-linearly (stage 96's kernel readout: both measures at least .40 in
+    both views). Works if the charts of all complete codes but at most one hold; fails if three or more do not.
+  - F5, charts at |C| + 1 = 8 are linearly readable (the hold rule). Thresholds as in F4.
+  - F6, the whole method. In each triple with a complete code, the pick's 8-unit chart must pass the linear hold
+    rule: works at 90% or more of those triples; fails under 75%. Described: the pick's 7-unit chart read
+    non-linearly.
+  - F7, causal answers kept. The 8-unit charts of complete codes keep their parent's estimates: the rbf learner's
+    bias within .02, and image–tabular F1 with the rbf decoder within .05, in both views. Works in 80% or more of
+    them; fails at 60% or less.
+- **Expectation:** F1 works (9–10 of 10). F2 works (about 100%). F3, F4 and F5 work. F6 works (95–100%). F7 works.
+- **What follows:** if all of them work, every step of the paper's method claim is pre-registered on fresh seeds:
+  - identify wide (F1);
+  - pick without labels (F2);
+  - the label-free width (F3);
+  - complete at |C| (F4);
+  - linearly readable at |C| + 1 (F5);
+  - end to end (F6);
+  - causal answers kept (F7).
+
+  Any rule that fails is reported as the method's limit at that step.
+- **Order and limits.**
+  - The two jobs take about 4 hours.
+  - Scoring runs on the PC after both finish: 30 charts on the GPU, the readouts and the benchmark, about 2 hours. It
+    waits while any other scoring runs.
+  - Nothing else is trained.
+- **Files:** `causal/stage97/` (`submit_stage97.sh`, `score_stage97.sh`, `wait_and_score.sh`, `summary.py`, outputs).
+- **Submitted 30 Nov 21:21** as `burden-s97-a` and `burden-s97-b`, at the user's request. The checks passed: the run
+  names are new on both machines, the cluster's `stage85/job.sh` is the PC's (sha256 `af68a59c…`), and its tracked
+  `warm.py` is stage 86's (`69506dc9…`).
+- **Added before any result (30 Nov about 21:30): a threshold sweep.** Stage 98 applies to these codes too. F1, F4
+  and F5 are also read at every threshold from .30 to .50. The verdict at .40 stays the rule; the sweep says how far
+  it carries.
+- **Read 1 Dec 03:00 (item 78): F1–F4 work; F5, F6 and F7 are unresolved.** All ten runs had finished by 01:16;
+  scoring ran 01:16–02:56 (`causal/stage97/summary.txt`).
+
+  | rule | result | verdict |
+  |---|---|---|
+  | F1, wide codes complete (linear rule) | 10 of 10 (last .40–.61) | works |
+  | F2, the pick is complete | 120 of 120 triples | works, but not a test here |
+  | F3, the label-free width | 7 in 10 of 10 | works |
+  | F4, charts at \|C\| = 7 complete, read non-linearly | 10 of 10 (lowest value .545) | works |
+  | F5, charts at \|C\| + 1 = 8 linearly readable | 8 of 10 (s68 and s71 fail) | unresolved |
+  | F6, the pick's 8-unit chart passes the linear rule | 93 of 120 triples (78%) | unresolved |
+  | F7, 8-unit charts keep their parent's causal estimates | 7 of 10 | unresolved |
+
+  - **F2 tests nothing here:** every wide code is complete, so any pick is right. The pick is tested where failures
+    exist (stages 85 and 87, finding 7).
+  - **F5's two failures differ.**
+    - s68's parent is the weakest wide code (last .45 / .40, at the bar in FLAIR). Its chart keeps the parent's own
+      parts within .04 and reads .42 / .37. It inherits a thin margin.
+    - s71's parent is strong (.60 / .58). Its 8-unit chart reads burden (.62 → .47 / .42) and sulcal depth (.73 / .77
+      → .55 / .57) less linearly: last .38 / .33. Its 7-unit chart holds linearly (.50 / .49), so the fault is this
+      chart's fit, not the parent.
+    - Both keep the content: read non-linearly they are complete (.63 / .63 and .62 / .62), and their rebuild bounds
+      (worst direction, 95%) are .003 and .020.
+  - **F6 follows from F5.** The pick lands on s68 in 15 triples and on s71 in 12: 93 of 120. Described: the pick's
+    7-unit chart, read non-linearly, is complete in 120 of 120.
+  - **F7's three moves are just over the line.** The bias of s69, s71 and s75 rises .021–.026 in T1 (the bound is
+    .02); image–tabular F1 stays within .025. On average the charts' bias is .092 / .080 against their parents'
+    .080 / .073, about .01 higher. In stage 95, codes that failed at matched width sat about .05 above those that held.
+    Over stages 95 and 97, 15 of 19 charts keep their parent's estimates.
+  - **Described, causal outputs** (T1 / FLAIR; rbf learner for the bias, rbf decoder for discovery):
+
+    | codes (10) | bias | image–tabular F1 | skeleton F1 |
+    |---|---|---|---|
+    | 10-unit parents | .080 / .073 | .949 / .952 | .906 / .923 |
+    | 8-unit charts | .092 / .080 | .952 / .954 | .913 / .923 |
+    | 7-unit charts | .092 / .078 | .960 / .951 | .925 / .914 |
+
+  - **Threshold sweep** (codes holding at .30, .35, .40, .45, .50): F1 10, 10, 10, 9, 6; F4 10 at every threshold;
+    F5 10, 9, 8, 6, 5. F4 carries across the whole range. F5 would work at .35 and fail at .45.
+  - Described: read linearly, the 7-unit charts hold in 6 of 10. The best linear compression to 8 units holds in 0 of
+    10.
+  - **Post hoc, label-free, one case each:**
+    - How linear a chart is in its parent's code (ridge R² of its units) does not flag the failures. s68's 8-unit
+      chart is among the most linear (.99), and s74's, which holds, is the least (.91, s71's .94).
+    - The rebuild bound flags s71: its 8-unit chart's .020 is the largest of the ten (the others .002–.013). It does
+      not flag s68 (.003).
+  - **Expectation:** F1–F4 right. F5 (works), F6 (95–100%) and F7 (works) were too high.
+  - **What follows, as fixed before:** the steps that work are now tested on fresh seeds: identify wide, the
+    label-free width, and complete at |C|. The pick passed only because every code was complete. The method's limits
+    are at the steps that did not work. Linear readability at |C| + 1 holds in 8 of 10 charts and depends on the
+    threshold. The causal estimates stay within the tight bounds in 7 of 10.
+  - **Reading.** The theorem's own claim, a complete code at exactly |C|, replicates end to end on fresh seeds. The
+    pick's 7-unit chart, read non-linearly, is complete in every triple. A linear read one unit wider is usually
+    there, but not always: 8 of 10 here, 25 of 27 over all stages. So the method's output is the |C| chart read
+    non-linearly. |C| + 1 is an option for linear tools, and it needs its own check.
+
+### Stage 98: hold-rule threshold sweeps on the codes already scored (no training; 30 Nov about 21:30; the user asked for it)
+
+- **Why.** The paper's reviewer table lists the bespoke .40 threshold as a weak point. This stage shows how the
+  conclusions move as the threshold moves.
+- **This is a description, not a test.** The values were already read in stages 95 and 96 and earlier, so no rule
+  written now could be blind. The blind version is part of stage 97 (above).
+- **Codes**, both measures read both ways (stage 96's readouts):
+  - stage 96's 62 codes;
+  - the ten 10-unit parents of stages 82 and 85, read now the same way.
+- **Thresholds:** .20 to .60 in steps of .05. A code holds at threshold t when both measures are at least t in both
+  views. For each group: how many codes hold at each t, by each readout, and the band of t over which the count stays
+  within one of its value at .40.
+- **Files:** `causal/stage98/` (`sweep.py`, `wide.json`, `sweep.txt`).
+- **Described 30 Nov 21:25 (`causal/stage98/sweep.txt`).** Codes holding at each threshold, ridge / kernel:
+
+  | group (n) | .30 | .35 | .40 | .45 | .50 |
+  |---|---|---|---|---|---|
+  | 10-unit codes, main bank (10) | 9 / 9 | 9 / 9 | 9 / 9 | 9 / 9 | 9 / 9 |
+  | trained at 8 units, held at .40 (8) | 8 / 8 | 8 / 8 | 8 / 8 | 8 / 8 | 7 / 8 |
+  | trained at 8 units, failed at .40 (7) | 0 / 1 | 0 / 1 | 0 / 1 | 0 / 1 | 0 / 1 |
+  | charts at \|C\|, main bank (9) | 9 / 9 | 8 / 9 | 7 / 9 | 6 / 9 | 3 / 9 |
+  | charts at \|C\|, quarter bank (9) | 4 / 9 | 3 / 9 | 1 / 9 | 0 / 9 | 0 / 8 |
+  | charts at \|C\| + 1, both banks (14) | 14 / 14 | 14 / 14 | 14 / 14 | 13 / 14 | 10 / 14 |
+  | 6-unit charts (4) | 0 / 3 | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 |
+
+  - **From .35 to .45 every conclusion stands.**
+    - The wide codes are complete 9 of 10.
+    - The 8-unit runs split 8 and 7, and the split does not move.
+    - The charts at |C| are complete read non-linearly (18 of 18), while their linear count falls as the threshold
+      rises.
+    - The charts at |C| + 1 pass both readouts.
+  - **Outside that band:**
+    - At .30 and below, the kernel readout stops discriminating. Three of four 6-unit charts, which cannot be
+      one-to-one, hold at .30.
+    - At .50 and above, codes that hold everywhere else begin to fail.
+  - **.40 sits in the middle of the band.** The non-linear verdict on charts at |C| barely moves (18 at .30–.45, 17 at
+    .50). The linear one moves at every step. So the linear failures at |C| sit at the margin of readability, not of
+    content.
+
+### Stage 99: too wide — do the causal estimates get worse, and does charting down bring them back? (rules written 1 Dec about 10:19, before its runs; the user asked for it)
+
+- **Why.** The user wants to show that the best causal estimates come at a lower width than a too-wide code's. Wider
+  than |C|, a code keeps the content but spreads it over spare units (curves, finding 2), so the effect estimator
+  works in more dimensions than the content has. The benchmark's rbf learner adds 128 kernel features whose width is
+  set by the code's (gamma 1 / d), so spare units dilute them.
+- **Runs.** The frozen recipe on the main bank (code batches, 20,000 steps) at 16, 24 and 32 units (|C| + 9, + 17,
+  + 25), seeds 76–80.
+  - Three A100 jobs of five: `burden-s99-c16`, `-c24` and `-c32`.
+  - Names `…fixedpos_abl_codebatch_predict1_cW_20k_a100_sN`; labels `cW_f99_sN`.
+  - Job script `stage99/job.sh WIDTH SEED…`: stage 85's `acb` arm with the width as an argument, through the
+    checkout's tracked `warm.py` (stage 86's, `69506dc9…`).
+- **References,** benchmarked in the same run, so every arm sees the same simulated tasks:
+  - stage 97's ten 10-unit codes, and their 7- and 8-unit charts;
+  - stage 74's 12- and 16-unit codes (seeds 42, 3, 4);
+  - stage 95's 8-unit codes, holders and failures.
+- **Scoring** (PC, as stage 97's):
+  - bundles, and `pool_check.py detect` (the linear hold rule);
+  - each new code charted at 7 and 8 units (`chart_check.py --certificate --save`, labels `s99_…`);
+  - stage 96's two readouts, and chart bundles;
+  - the causal benchmark: effects with the rbf learner (the rules) and the linear learner (described); discovery
+    with the rbf decoder (described).
+- **Measure:** an arm's bias, the mean signed error of its effect estimate over the benchmark's ten simulated tasks
+  (as in stages 95 and 97), per view. A group's value is the mean over its complete codes (the linear hold rule).
+- **Rules** (both views each):
+  - V1, too wide costs. The complete 24- and 32-unit codes, pooled, have a mean bias at least .02 above the complete
+    10-unit codes': works. Under .01 above in both views: fails. Otherwise unresolved. If fewer than four of the ten
+    are complete, V1 is unresolved, and it is read on all ten as a description.
+  - V2, charting down recovers. The 8-unit charts of those complete 24- and 32-unit codes have a mean bias at least
+    .02 below their parents': works. Under .01 below in both views: fails. Otherwise unresolved.
+  - V3, back to the reference. Those 8-unit charts sit within .02 of the 10-unit codes' 8-unit charts: works. .04
+    or more above in either view: fails. Otherwise unresolved.
+- **Described:**
+  - the 16-unit codes, the middle step, with stage 74's 12- and 16-unit codes;
+  - how many codes are complete at each width, by both readouts, and the rebuild bound at 7 and 8;
+  - the 7-unit charts;
+  - every group's bias against width, and the oracle factors' bias (the ideal);
+  - the linear learner's bias, and discovery F1 with the rbf decoder.
+- **Expectation:**
+  - V1 works, about .02–.05 above. At 10 units the codes already sit .007 / .005 above the 8-unit holders (stage 95).
+  - V2 works.
+  - V3 unresolved. Charts from parents two to four times too wide keep less of the content: stage 89 A's rebuild
+    bounds at 7 units were .042–.082 from 12- and 16-unit parents, against up to .037 from 10-unit ones.
+  - Moderate confidence.
+  - A caveat fixed now: any cost belongs to this learner, whose kernel width follows the code's width. A learner
+    tuned for each width might pay less.
+- **What follows:**
+  - V1 and V2 work: the chart is more than compression. Training too wide costs the causal estimates, and charting
+    down to |C| + 1 brings them back, so the best estimates arrive at a lower width than the trained one.
+  - V1 fails: width past |C| costs this estimator nothing. The case for charting then rests on completeness and
+    linear readability.
+  - V3 fails: train slightly wide (10 units), not far too wide, because charts from far-too-wide parents keep a cost.
+- **Order and limits:** about 4 hours of training if the three jobs run together, then about 3 hours of scoring on
+  the PC (30 charts on the GPU). The scoring waits while another runs on the PC.
+- **Files:** `causal/stage99/` (`job.sh`, `submit_stage99.sh`, `score_stage99.sh`, `wait_and_score.sh`,
+  `summary.py`).
+- **Submitted 1 Dec 10:20** as `burden-s99-c16`, `-c24` and `-c32`, at the user's request ("we should run some runs
+  that are too wide"). The checks passed:
+  - `runai` could list jobs;
+  - the run names are new on both machines;
+  - the cluster's tracked `warm.py` is stage 86's (`69506dc9…`);
+  - `stage99/job.sh` arrived intact (sha256 `94416e68…`).
+
+  All three were running at 10:21, beside the other session's `burden-s90-c3`. `summary.py` was tested on stand-in
+  data. The watcher (`wait_and_score.sh`, log `wait.log`) scores once all fifteen runs log DONE.
+- **Read-only use by the other session** (recorded in its stage 90 C3 block before any result): it reads the 7- and
+  8-unit chart certificates (`worst_upper95` in `chart_u7.json` and `chart_u8.json`) of the 24- and 32-unit codes as
+  a control for C3.
+- **Scored 1 Dec 16:14–18:49** (`causal/stage99/summary.txt`, `score.log`). Training ended about 16:10: the 16- and
+  24-unit jobs ran at about 1 s per step, against the 32-unit job's 0.6.
+- **Read 1 Dec 19:55 (item 79). V1 fails, V2 fails, V3 is unresolved.**
+  - All 15 codes are complete, read linearly and non-linearly (last values .58–.67).
+  - **V1 fails:** the ten 24- and 32-unit codes' bias is .079 / .074, against the 10-unit codes' .080 / .073
+    (−.001 / +.001). Training too wide costs this estimator nothing. The 16-unit codes sit at .083 / .069.
+  - **V2 fails:** their 8-unit charts' bias is .121 / .109, .043 / .036 above the parents. Charting down adds a cost
+    instead of removing one.
+  - **V3 unresolved:** those charts sit .029 / .029 above the 10-unit codes' 8-unit charts (.092 / .080).
+  - Described:
+    - Past 10 units the trained codes' bias does not move with width: 10 units .080 / .073, 16 .083 / .069, 24
+      .076 / .069, 32 .082 / .078 (stage 74's 12- and 16-unit codes .090 / .078 and .108 / .087, from 3 and 2
+      codes). The 8-unit codes that hold stay the best (.067 / .057), and those that fail the worst (.115 / .113).
+    - Charts cost more the wider the parent. 8-unit charts: .092 / .080 from 10 units, .105 / .086 from 16, .113 /
+      .103 from 24, .130 / .115 from 32. 7-unit charts: .092 / .078, .112 / .093, .131 / .122, .148 / .139.
+    - Rebuild bounds (worst direction, 95%): at 8 units .047–.075 from 16-unit parents, .122–.271 from 24-unit and
+      .191–.372 from 32-unit ones; at 7 units .076–.138, .200–.367 and .262–.505. The chart-width rule (bound at most
+      .10) reads 7 or 8 for 16-unit parents and more than 8 for every 24- and 32-unit parent.
+    - Linear holds: 3 of the 15 8-unit charts (c16 s76 and s80, c32 s78) and none of the 7-unit charts. Every chart
+      is complete read non-linearly.
+    - The linear learner orders everything the same way with larger biases. Discovery with the rbf decoder is flat
+      across widths and charts (image–tabular F1 .92–.97).
+  - **Expectation** (V1 works, .02–.05 above; V2 works; V3 unresolved): V1 and V2 wrong; V3 right by the letter.
+  - **Reading.** The user's idea was that the best causal estimates come at a lower width than a too-wide code's. On
+    this benchmark they do not. Past 10 units the estimates are flat, and the only narrower codes that beat them are
+    8-unit runs that happen to hold (about half the seeds). Charting costs, and costs more from a too-wide parent.
+    So, as "What follows" put it, the case for the chart rests on completeness at |C| and linear readability, not on
+    the estimates. The method should chart from a parent slightly wider than |C| (10 units), where the chart costs
+    about .01.
+  - For the other session's C3 control: no 24- or 32-unit parent meets .10 at 8 units, so on a bank with |C| = 7 the
+    label-free width also climbs once training is far too wide (recorded in its stage 90 block).
+
+### Stage 100: does AnInfoNCE complete the matched-width code? (rules written 1 Dec about 11:40, before its runs; the user asked for it)
+
+- **Why.** Rusak et al. (AISTATS 2025) show that plain InfoNCE loses latents that change more between the two views
+  than others, and that AnInfoNCE recovers them with a learned weight per code dimension.
+  - Our matched-width failures lose the weakest content direction, the ventricle–burden own part, which each view
+    reads only partly. In their terms that is a latent of lower concentration.
+  - The paper says no change to training fixes the matched width. This tests the most relevant published change.
+  - If AnInfoNCE completes our 8-unit codes, training wide and charting becomes one of two remedies. If it does not,
+    our gap is not the one it closes.
+- **The arm.** The frozen recipe at 8 units on the fixed-position bank, with the cosine InfoNCE replaced by
+  AnInfoNCE (`warm_an.py --anisotropic`).
+  - The similarity is −Σᵢ λᵢ (uᵢ − vᵢ)² on each view's batch-standardized code put on the unit sphere, with one
+    learnable λᵢ > 0 per unit, shared by the two views, and no temperature.
+  - λ starts at 1 / (2τ) = 5, where the loss is the recipe's exactly. A check on random codes agreed to 2e-7 at
+    batches of 8 and 32.
+  - λ learns at 1e-3 (AdamW on log λ, no weight decay, as `--critic-lr`'s group).
+  - Everything else is unchanged: residual input, jitter 2, rotate 3, code batches (500, 31), prediction weight 1,
+    batch 32, 20,000 steps.
+  - A 40-step smoke run on the PC trained, logged λ, saved, and built a bundle through `causal_bundle.py`.
+- **Runs.** Seeds 6–15 (stage 76 B's), as two A100 jobs of five: `burden-s100-a` (6–10) and `burden-s100-b`
+  (11–15). Names `…fixedpos_abl_codebatch_predict1_aninfonce_c8_20k_a100_sN`; labels `an8_sN`.
+- **Reference.** Stage 76 B's ten cosine-InfoNCE codes at 8 units, same seeds: 5 of 10 hold (item 61).
+  - s6, s10, s11, s12 and s13 hold; s7, s8, s9, s14 and s15 fail.
+  - Both arms are read by one `pool_check.py detect` call, so the same rule reads both.
+- **Verdict per code:** `pool_check.py detect`'s linear hold rule, as every verdict.
+- **Rule G, on the ten AnInfoNCE codes:**
+  - 8 or more hold: **works.** AnInfoNCE completes the matched-width code. The paper then presents training wide and
+    charting as one of two remedies, and drops "no change to training fixes it".
+  - 5 or fewer hold: **fails.** No better than the reference's 5 of 10, so our matched-width gap is not the one
+    AnInfoNCE closes.
+  - 6 or 7 hold: **unresolved.**
+- **Described only:**
+  - seed by seed against the reference: which of its five failures AnInfoNCE holds, and the reverse;
+  - the learned λ at the end (its spread across units);
+  - each factor's own-part R² (`detect`'s `last` and `worst`), and stage 96's non-linear readout;
+  - the cross-seed score (`panel_check.py`), and the recipe's cosine loss, logged as "cosine".
+- **Expectation, written before it runs: fails or unresolved, 4–7 of 10 hold.** Confidence is moderate.
+  - For: our failures split by seed, while AnInfoNCE's paper shows InfoNCE losing a latent in every seed. Per-unit
+    critic weights inside the cosine did not move burden's own part (stages 29 and 31, field-off bank), and nine
+    other changes at 8 units failed.
+  - Against: a learned λ lowers exactly the cost our account blames, since keeping a direction the views read only
+    partly costs agreement.
+- **Caveats, fixed now.**
+  - AnInfoNCE's assumptions hold only loosely here. The views are two modalities, the content is causally coupled
+    and not uniform, and a view reads a factor partly through rendering rather than through latent noise.
+  - Its appendix says batches must grow with dimension and concentration. This arm keeps the recipe's batch of 32,
+    as the reference had. A failure here is a failure at that batch; a larger batch would be a separate test.
+- **Scoring (PC, about an hour):** after stage 99's scoring, which the other session signals.
+  - Fetch the runs, then bundles and one `detect` with both arms.
+  - Then stage 96's readout and `panel_check.py`, both described only.
+- **Files.**
+  - `warm_an.py` is the cluster's tracked `warm.py` (1bf7c96, sha256 `69506dc9…`) plus `--anisotropic`; its diff
+    is in `causal/stage100/warm_an.diff`. On both machines it sits beside the tracked `warm.py`, which stays
+    untouched.
+  - `causal/stage100/job.sh`, `submit.sh`, `wait.sh`, `score.sh` and `summary.py` (tested on stand-in data).
+- **Submitted 1 Dec 11:09–11:10** by the user, who ran `submit.sh`. Auto mode had refused it to this session.
+  - Both jobs were running at 11:20.
+  - The cluster's copies match the PC's: `warm_an.py` sha256 `a1e18a32…`, `stage100/job.sh` `3dd7f23e…`.
+  - At step 1,100 the AnInfoNCE loss was 6.27 against the recipe's cosine loss of 7.54 on the same code, so λ was
+    already moving. Steps take 0.5 s, so training should end about 14:15.
+  - The watcher, `wait.sh` (log `wait.log`), copies the runs back. Scoring (`score.sh`) waits for the other
+    session's signal that stage 99's scoring is done.
+- **Scoring moved earlier** (the user asked for the result sooner). The other session agreed, since its training
+  runs until about 15:30–17:00. `score_early.sh` scores finished seeds as `score.sh` will.
+- **Early read, 1 Dec 14:26** (`causal/stage100/early/detect_s7_9_10_12_13_15.txt`; seeds 7, 9, 10, 12, 13 and 15,
+  each beside the same seed's reference in one detect call). **Rule G fails, whatever the last four seeds do.**
+  - AnInfoNCE holds 0 of 6. The reference holds 3 of the same 6 (s10, s12, s13).
+  - With four seeds to come, AnInfoNCE can reach at most 4 of 10, and the rule fails at 5 or fewer.
+  - Described: AnInfoNCE's failures are partial. Last values are .01–.41; s13 has .41/.39, missing by .01 in FLAIR.
+    The reference's failures sit near 0 (s7 .00, s9 −.02). At s6's end the learned λ spans 9.7 to 43.
+  - **Expectation** (fails or unresolved, 4–7 of 10): fails, and lower than expected.
+  - **Reading:** a learned per-unit metric does not complete the matched-width code. At these seeds it holds less
+    often than the cosine InfoNCE. The paper's gap is not the one AnInfoNCE closes. `score.sh` reads all ten (one
+    detect call) once they are back, for the record.
+- **Read in full, 1 Dec 15:20** (`causal/stage100/summary.txt`; all ten seeds and their references in one detect
+  call). **Rule G fails: AnInfoNCE holds 1 of 10 (s6). The cosine reference holds 5 of 10**, matching item 61 under
+  today's detect.
+  - The arms differ at s10, s11, s12 and s13, where the reference holds and AnInfoNCE fails. No seed goes the other
+    way.
+  - Described: read non-linearly (stage 96's kernel readout, last value), AnInfoNCE's codes reach at least .40 in
+    both views in 7 of 10, against the reference's 6 of 10.
+    - Its failures sit between .39 and .57 non-linearly, but .01–.41 linearly.
+    - So AnInfoNCE mostly keeps the content in a form the linear rule cannot read. Its theorem promises a linear
+      (block-orthogonal) relation to the latents, which does not hold here, where its assumptions do not.
+  - Learned λ at the end spans about 7–14 (smallest unit) to 33–43 (largest) in every seed.
+  - **Expectation** (fails or unresolved, 4–7 of 10): the verdict right, the count too high.
+
+### Stage 101: does a worst-direction prediction gap point at what a matched-width code lost? (no training; rules written 1 Dec about 16:00, before any of its results; the user agreed to it)
+
+- **Why.** Codex (another assistant the user consulted) proposed a training term for matched width.
+  - Each view's code predicts fixed features of the other scan, taken from a frozen reference.
+  - The directions the code predicts worst, compared with what the reference itself achieves across scans, get
+    extra weight, so the code keeps weak content once the strong anatomy is learned.
+  - Close relatives failed: the sufficiency term (stage 77, 0 of 10), the same on frozen targets and a frozen
+    backbone (stage 80, 0 of 3), and a weakest-local-direction loss checked offline (stage 72, AUC .67–.72). Each
+    time the largest shared direction a code missed was mostly strong factors, their curves or (probably) the
+    lesion's shift, not the lost own part.
+  - So before building the term, this checks offline whether its gap points at what failing codes lose. A loss can
+    only push on a signal that is there.
+- **Codes.** Stage 95's fifteen 8-unit codes of the frozen recipe on the main bank, from their bundles (the 1,000
+  test subjects): 8 hold (s2, 3, 5, 6, 10, 11, 12, 13) and 7 fail (s42, 4, 7, 8, 9, 14, 15).
+- **References,** each scan's features for the same subjects, fixed and label-free:
+  - R1, image summaries. For the scan and for its normative residual, the mean over each block of a 4 × 4 × 4 grid
+    of 16³-voxel blocks inside the population mask. Also the residual's SD in each block, and its quantiles .01, .1,
+    .5, .9 and .99 over the mask.
+  - R2, an untrained network: the recipe's architecture at the 8-unit s42 run's initialization, its TailCode
+    statistics filled from training subjects (`causal_bundle.py --untrained --features pooled`). 448 pooled features
+    per view.
+  - R3, a positive control (described only): a complete 10-unit code, stage 97's s66.
+  - Each reference is cut to its top 64 principal components (R3: its 10 units).
+- **The measure,** for each code and view:
+  - Targets: the other scan's reference components, whitened, so every direction counts alike.
+  - The ceiling predicts them from this scan's reference components; the code predicts them from its 8 units. Both
+    use stage 96's kernel ridge (RBF; penalty and width by 3-fold CV inside each of 5 folds). Linear ridge is
+    described.
+  - Along a target direction, the gap is the ceiling's R² minus the code's. The worst gap is the largest over all
+    directions (the top eigenvalue of the difference between the two residual covariances), at direction u*.
+  - A direction the scans do not share has a ceiling near 0, so it cannot carry a large gap. The worst gap therefore
+    falls among the reliably shared directions, as the proposal asks.
+  - A code's score is the mean of its two views' worst gaps.
+- **Rules,** for R1 and R2 separately:
+  - G1, the reference carries the weak content: its components alone hold all seven own parts by the hold rule
+    (own-parts spectrum's last value and ventricle–burden worst direction at least .40, 5-fold ridge) in both
+    scans. Otherwise G2 and G3 on that reference are described only.
+  - G2, the gap marks failures: the AUC of the score, failures above holders, at least .80: works. Under .70:
+    fails. Otherwise unresolved.
+  - G3, the gap points at the lost direction. For each failure and view, the worst-gap direction's values (targets
+    times u*) are regressed on the seven own parts (standardized; ridge), and the weights' cosine with the code's
+    weakest own-part direction (`own_directions`' `weakest_weights`) is taken. A failure points when the cosine's
+    size is at least .70 in both views. 5 or more of the 7 point: works. 2 or fewer: fails. Otherwise unresolved.
+  - **Verdict.** The proposed term has something to push on, with a given reference, only if G1 passes and G2 and
+    G3 both work. If neither R1 nor R2 qualifies, the term goes to section 9 unless the user decides otherwise.
+- **Described:** R3 throughout; the linear version; how much of each worst-gap direction the own parts explain
+  (ridge) and the seven raw factors explain (boosted, to see curves); the holders' worst gaps.
+- **Expectation:** R3 passes G2 and G3: with a complete code as the reference, a lost own part is a lost target
+  direction. R1 and R2 pass G1, and G2 may work, but G3 fails for both: their worst gap points at the lesion's
+  shift or at curves, as in stages 72 and 80. Moderate confidence.
+- **Order and files:** after stage 99's scoring; about 30 minutes on the PC (one export on the GPU).
+  `causal/stage101/` (`gap_check.py`, `run.sh`); outputs `gap.json` and `summary.txt`.
+- **Ran 1 Dec 16:01–16:08,** before stage 99's scoring rather than after, because the PC was free; the rules are
+  unchanged. A smoke test on four codes (after the rules) showed one thing worth recording before the full run.
+  Cutting R1 to 64 components drops part of its weak content: all 101 features give last .22 / .34 and
+  ventricle–burden worst .38 / .51; 64 components give .08 / .04 and .13 / .09. G1 fails either way (T1 stays under
+  .40), so the rule stands as written.
+- **Read 1 Dec 16:10, item 80** (`causal/stage101/summary.txt`, `gap.json`). **Neither fixed reference qualifies, so the term
+  goes to section 9.**
+  - R1, image summaries: **G1 fails** (last .08 / .04, ventricle–burden worst .13 / .09). Described: G2 unresolved
+    (AUC .75; every code's worst gap is .41–.60, holders' and failures' alike) and G3 fails (1 of 7). The worst-gap
+    direction carries no own-part signal (R² .00–.04). Boosted from the raw factors it reads .20–.58, so it is mostly
+    curves and other shared image variation.
+  - R2, untrained network: **G1 fails** (last −.06 / −.04). Described: G2 fails (AUC .39, failures below holders). G3
+    counts 5 of 7, but on a direction the own parts do not predict out of sample (R² about −.1), from in-sample
+    weights, so it is not read as pointing.
+  - R3, the control: G1 passes; G2 works (AUC 1.00: failures .42–.63 against holders' .06–.12, with s15 lowest at
+    .13 / .10); G3 works (6 of 7; s15 reads .66 / .81). With a complete reference the gap sees the lost direction.
+  - **Expectation** (R3 passes; R1 and R2 pass G1 but fail G3): R3 right. G1 wrong for both: the fixed references do
+    not hold the weak own parts at all.
+  - **Reading.** The gap Codex's term would push on exists only when the reference already holds every factor, which
+    on this bank means a complete wide code. With that reference the term becomes "identify wide, then distil
+    narrow", which the chart already does (complete non-linearly in 120 of 120 in stage 97). Fixed references fail
+    the proposal's own first check (G1). So the term is not built (section 9), unless the user decides otherwise.
+
+### Stage 102: do the codes still hold the factors when the factors are drawn independently? (no training; rules written 1 Dec about 16:00, before any of its results; the user agreed to it)
+
+- **Why.** On the main bank the factors are correlated (brain–ventricle .80, ventricle–burden .83), so a readout can
+  read a factor partly through its causes. On a bank with the same renderer and independent factors, a code that
+  holds each factor should keep holding it, and a readout fitted on the main bank should keep working. Codex
+  proposed this shift as the last test for its term. It also bears on the paper's claim that a complete code holds
+  the factors themselves, so it is run on the codes we have.
+- **Bank.** `bank_nofield_fixedpos`: the main bank's renderer (field off, the lesion at the same fixed site) with
+  the factors drawn independently (no `--causal`).
+  - Its 1,000 test subjects are kept when all seven factors lie inside the main bank's training range (min to max
+    over its 2,000 training subjects). That keeps 606, whose factors correlate at most .09 (counted before these
+    rules).
+  - Temporal and sulcal vary more there than on the main bank (SD .83 and .74, against .50 and .49).
+- **The frozen pipeline.** Each encoder as trained, with its stored gauge, and the main bank's own residual (its
+  population mask, mean image, 16 PCA directions and scale), rebuilt with `residual_bank.py`'s functions.
+  - On the main bank's test subjects the rebuild matches the stored residuals to float16 precision (largest
+    difference .004 / .002, checked before these rules).
+  - The independent bank's own residuals, fitted to its own population, are not used.
+- **Codes:**
+  - stage 95's fifteen 8-unit codes (8 hold, 7 fail);
+  - stage 97's ten 10-unit codes (s66–75; all ten hold on the main bank);
+  - their 7- and 8-unit charts. Each is refitted on its parent's training codes from the main bank with
+    `chart_check.py`'s own functions and seeds, then applied unchanged to the parent's codes on the independent
+    bank. Refitting s66's 7-unit chart reproduced the saved one exactly (checked before these rules); every refit is
+    compared with its saved chart.
+  - Described only: stage 99's 16-, 24- and 32-unit codes (s76–80).
+- **Readouts,** on the 606 subjects:
+  - Holding: the hold rule refitted on the independent bank (5-fold ridge). There the own parts are the factors
+    themselves. Charts are also read with stage 96's kernel readout.
+  - Frozen readout: per factor and view, a ridge readout fitted on the main bank's 1,000 test subjects and applied
+    unchanged. Its R² is set against the refitted readout's 5-fold R² on the same subjects. Their difference, the
+    drop, does not depend on how much each factor varies.
+- **Rules:**
+  - K1, holders keep holding: at least 7 of the 8 8-unit holders hold on the independent bank: works. 5 or fewer:
+    fails. 6: unresolved.
+  - K2, the method's parents keep holding: at least 9 of the ten 10-unit codes hold: works. 7 or fewer: fails. 8:
+    unresolved.
+  - K3, the method's output: the 7-unit charts, read non-linearly (stage 96's kernel readout), hold in at least 9 of
+    10: works. 7 or fewer: fails. 8: unresolved.
+  - K4, frozen readouts transfer: across the complete codes (the 8-unit holders and the 10-unit codes), the median
+    of each code's worst drop (the largest over the seven factors and two views) is at most .10: works. Above .20:
+    fails. Otherwise unresolved.
+- **Described:** the failures (a shift cannot add content, so they should keep failing); the 8-unit charts, read
+  both ways; frozen linear readouts of the charts; all 1,000 subjects, including those outside the range; which
+  factors drop; stage 99's wide codes.
+- **Expectation:**
+  - K1 and K2 work: completeness belongs to the code, and the rendering is unchanged.
+  - K3 unresolved or fails. The chart is an MLP fitted to its parent's codes on the main bank, where the factors lie
+    near a thin correlated surface. Codes from the independent bank lie off that surface, where the chart was never
+    fitted.
+  - K4 unresolved. Even a complete code's ridge readout leans on a factor's causes where the factor's own direction
+    reads noisily, and that part breaks here.
+  - Moderate confidence.
+- **What follows:** if K3 fails, the method's 7-unit output holds the content only on the population it was fitted
+  to. The paper would then report the chart as tied to its training distribution, with the chart at |C| + 1 or the
+  wide code as the safer output.
+- **Order and files:** after stage 101; about 2 hours on the PC (40 exports and 20 chart refits on the GPU).
+  `causal/stage102/` (`shift_export.py`, `shift_check.py`, `run.sh`); codes in `causal/stage102/codes/`; outputs
+  `shift.json` and `summary.txt`.
+- **Tested 1 Dec 16:20** (after the rules) on two codes and s66's charts: the exports run (about 15 s each), and the
+  refitted charts match the saved ones to 1e-6. Queued at 16:25 to start once stage 99's scoring ends
+  (`after99.sh`, log `after99.log`). The independent bank's residuals through the main pipeline are cached in
+  `causal/stage102/cache/` (1 GB; rebuilt on demand).
+- **Ran 1 Dec 18:53–19:57** (`causal/stage102/summary.txt`, `shift.json`, `run.log`): 38 exports (two were made in
+  the test), then the check. The refitted charts match the saved ones to 4e-6 and give stage 97's verdicts on the
+  main bank.
+- **Read 1 Dec 20:05 (item 81). K1, K2 and K3 work; K4 fails.**
+  - **K1 works:** 8 of 8 holders hold on the independent bank (last values .49–.75).
+  - **K2 works:** 10 of 10 10-unit codes hold (.50–.71).
+  - **K3 works:** 10 of 10 7-unit charts hold read non-linearly.
+  - **K4 fails:** the complete codes' median worst drop is .222 (range .166–.258). The factors with causes drop
+    (medians ventricle .14 / .18, burden .22 / .15, thickness .12 / .10, temporal .10 / .13, sulcal .11 / .09). The
+    two without causes do not (brain .01 / .01, lr .01 / .01).
+  - Described:
+    - Failures stay failing: 6 of 7 linearly on the kept subjects. s15 is borderline (last .39 / .41) and holds read
+      non-linearly. Their worst drops (median .247) are like the complete codes', so the drop marks the readout, not
+      the code.
+    - Stage 99's 16-, 24- and 32-unit codes: all 15 hold (last values .57–.77); worst drops .15–.27.
+    - Linear holds of the charts: 7-unit 6 of 10 on both banks, but not the same six (the main bank fails s67, s68,
+      s72 and s73; the independent bank s67, s68, s71 and s74). 8-unit 8 of 10 on both (the main bank fails s68 and
+      s71; the independent bank s71 and s74). Linear readability at |C| sits near the .40 line and moves with the
+      population.
+    - The charts' frozen readouts drop more: 7-unit .22–.56, 8-unit .21–.40.
+    - On all 1,000 subjects, including those outside the range, three borderline cases flip to holding (s15, and
+      s74's 7- and 8-unit charts); none flips the other way.
+  - **Expectation** (K1 and K2 work; K3 unresolved or fails; K4 unresolved): K1 and K2 right. K3 wrong: the chart
+    carries over to codes off the correlated surface, within the training range. K4 worse than expected.
+  - **Reading.** Completeness belongs to the code and survives a change in how the factors are correlated: every
+    complete code and every chart still holds all seven factors when they are drawn independently. What does not
+    carry over is a readout fitted under the old correlations. It reads each caused factor partly through its
+    causes, and loses .1–.2 R² when that link breaks, whichever code it reads. So readouts must be refitted when the
+    factors' correlations change; the code itself does not need to change.
+
+### Stage 103: does seed 4 repair if trained much longer? (rules written 1 Dec about 17:00, before its run; the user asked for it, "just in case")
+
+- **Why.** Seed 4, a failing 8-unit code, crept from .00 to .19 / .16 by 180,000 steps (stage 86b). At the recipe's
+  rate, stage 93's control arm took it to .20 / .22 at 200,000. Since 130,000 it has gained about .005–.01 per
+  10,000 steps, and its weakest own part is now mostly left–right asymmetry. This asks whether the creep ends in a
+  repair, a plateau, or neither, within 20 times the recipe's length.
+- **Start:** stage 93's control arm's final model (`…plus60k_plus20k_lr1e-4_a100_s4`, 200,000 steps at 1e-4).
+- **Run.** 200,000 more steps, to 400,000, with stage 93's flags and seed, `--lr 1e-4` (the recipe's rate) and
+  `--init-run`.
+  - A checkpoint every 10,000 (`--keep-checkpoints`).
+  - One Run:ai A100 job, `burden-s103-s4`, through the cluster's `stage93/warm.py` (read-only reuse; sha256 checked
+    against `causal/stage93/warm.py`).
+  - The run: `…plus60k_plus20k_lr1e-4_plus200k_a100_s4`. About 20–30 hours.
+- **Measure:** the hold rule (`pool_check.py detect`) at checkpoints 250k, 300k, 350k and 400k. Others are read only
+  if needed to place a crossing. Each is scored on the PC when the other session's PC work is idle.
+- **Rules** (both views each):
+  - **Repairs:** holds at two consecutive scored checkpoints by 400,000.
+  - **Plateau, does not repair:** the last value at 400,000 within .05 of its value at 200,000 (.20 / .22).
+  - **Otherwise still creeping:** unresolved, with the rate per 10,000 steps reported.
+  - The job may be stopped early once "repairs" is decided. Nothing else stops it early.
+- **Expectation:** still creeping, with the last value about .28–.38 at 400,000, from the rate since 130,000.
+  Confidence is moderate.
+- **Files:** `causal/stage103/job.sh`, `submit.sh`, `wait.sh`.
+- **Scored 2 Dec 13:53–13:56 by the paper-outline session**, at the user's request ("Yes, score it"). The owning
+  session agreed and ran nothing in parallel.
+  - The job ran from 1 Dec 16:34 to 2 Dec 13:22 (about 21 hours) and ended in DONE.
+  - `causal/stage103/score.sh` copied the run (88 MB) and its log back.
+  - `s103.py points` made pseudo-runs at 250,000–400,000 (stage 93's pattern; the start is stage 93's 1e-4
+    control at 200,000), and they were bundled.
+  - Then one `pool_check.py detect` call and `s103.py summary`.
+- **Read 2 Dec about 13:58 (item 86; `causal/stage103/summary.txt`): plateau, seed 4 does not repair.**
+  - It fails at every scored checkpoint.
+    - Last value: .20 / .22 at 200,000 and 250,000; .20 / .21 at 300,000 and 350,000; .22 / .22 at 400,000.
+    - So +.026 / +.007 over 200,000 steps (+.0013 / +.0004 per 10,000), within .05 in both views.
+    - The start re-reads exactly as stage 93 scored it.
+  - The ventricle–burden worst direction stays at .53–.57, so what fails is the own-parts spectrum's last value.
+    In T1 the left–right own part, where stage 86b found the gap settling, reads .40–.43 throughout. Every other
+    own part stays within .03: brain .93 → .91, ventricle .71–.73, burden .57–.59, thickness .74–.75, temporal
+    .77 → .75, sulcal .68 → .70.
+  - **Expectation** ("still creeping", about .28–.38 at 400,000; confidence moderate): **wrong.** The creep from
+    130,000 to 200,000 (about .005–.01 per 10,000) stopped. Over the next 200,000 steps it averaged about a tenth
+    of that.
+  - **Reading.** Longer training does not repair seed 4. By 200,000 steps (ten times the recipe) its code has
+    settled on a failing configuration, and twenty times the recipe leaves it there. Finding 4 now ends in a
+    plateau, not a slow creep: of the two failing seeds continued, seed 42 repaired by 60,000 steps; seed 4 crept to
+    about .20 and stopped.
+
+### Stage 104: an exogenous chart, the wide code's mutually independent directions at |C| (no training; rules written 1 Dec about 17:10, before any of its results; the user asked for it)
+
+- **Why.** In a causal model the own parts (the exogenous noises) are mutually independent. The wide 10-unit codes
+  already hold them in linearly readable form (19 of 20 pass the linear rule), but a chart at exactly |C| = 7 is
+  linearly readable in only 6 of 10 (stage 97). The best linear compression to 7 units, PCA, never holds (C13).
+  - If the own parts sit in a 7-dimensional linear subspace of the wide code's shared variates, the subspace whose
+    coordinates are mutually independent should be that one. It can be found without labels.
+  - The chart into those coordinates is linear, so the own parts would read linearly at |C| by construction.
+- **Codes:** stage 97's ten 10-unit codes (seeds 66–75), read-only from their pool exports and bundles.
+- **The exogenous chart.**
+  - Step 1 as `chart_check` (`shared_variates`, rng 0).
+  - Then W: 7 orthonormal directions of the variates, shared by the two views. W minimizes the summed pairwise HSIC
+    (Gaussian kernel, width 1, mini-batches of 400) among the 7 projected coordinates on the fitting subjects.
+  - 5 restarts. The one with the lowest dependence on the held-out training subjects is kept (no labels).
+  - The code read out: each view's test variates times W.
+- **Readout,** for each view on the 1,000 test subjects, as stage 96: the hold rule's linear readout (last value and
+  ventricle–burden worst) and its kernel ridge twin.
+- **Rules:**
+  - **X1, linear readability at |C|.** The exogenous chart passes the linear hold rule (both values ≥ .40 in both
+    views) in at least 8 of 10: works. In 6 or fewer (the standard chart's count): fails. 7: unresolved.
+  - **X2, it keeps the content.** Read non-linearly, complete in at least 9 of 10: works. 7 or fewer: fails. 8:
+    unresolved.
+- **Described only:**
+  - PCA to 7 directions on the same variates (the best linear compression);
+  - stage 97's standard 7-unit charts (6 of 10 linear, 10 of 10 non-linear) and 8-unit charts (8 of 10 linear);
+  - each exogenous coordinate's largest correlation with any single own part (the own parts are Gaussian, so a
+    rotation within the subspace is not identifiable);
+  - the dependence reached.
+- **Expectation: X1 unresolved, 6–8 of 10; X2 works.** Confidence is low. If the own parts spread partly over the
+  wide code's curve directions, a 7-dimensional linear projection loses some of them.
+- **Files:** `causal/stage104/exogenous_chart.py`; outputs `causal/stage104/exogenous.json` and `exogenous.txt`.
+- **Changed 1 Dec about 17:35, before any stage 104 result: the dependence measure.** A code check on made-up data
+  (7 independent Gaussian sources plus 3 large-variance curves of them, whitened and rotated) found HSIC too flat.
+  - With HSIC, the true subspace's held dependence was .0054 against the fits' .0057–.0067. The fits recovered the
+    sources' span at only R² .05–.41.
+  - The replacement is a cross-cumulant contrast, the sum of squared cross-cumulants: E[yᵢyⱼ²], the fourth-order
+    κᵢᵢⱼⱼ and κᵢᵢᵢⱼ, and E[yᵢyⱼyₖ]. All of these vanish for independent coordinates. It recovered the span at R²
+    .94–.96 in two of five restarts. Its held contrast told those restarts apart from the stuck ones without labels
+    (.68–.74 against 1.46–1.88). PCA recovered nothing (.00).
+  - So: the cross-cumulant contrast, full batch on the fitting subjects, 1,500 Adam steps per restart, and 10
+    restarts with the lowest held-out contrast kept. Rules X1 and X2 are unchanged.
+- **Read 1 Dec about 17:20** (`causal/stage104/exogenous.txt`, `exogenous.json`; all ten codes). **Both rules
+  fail.**
+  - **X1:** the exogenous chart holds linearly in 0 of 10 (the standard 7-unit chart: 6).
+  - **X2:** it is complete read non-linearly in only 5 of 10 (the standard chart: 10).
+  - **Described:**
+    - Its linear last value is about 0 in every code (−.02 to .17), while the ventricle–burden worst stays .35–.60.
+      So the most independent 7-dimensional subspace drops a whole own-part direction.
+    - PCA to 7 holds in 0 of 10, as expected.
+    - Each exogenous coordinate correlates at most .19–.72 with any single own part.
+    - The restarts' held contrasts range .67–2.1; the kept ones .67–1.04.
+  - **Expectation** (X1 unresolved at 6–8, X2 works): wrong on both.
+  - **Post hoc check, described only** (`causal/stage104/oracle_contrast.py`; `oracle.txt` and `oracle.json`, read
+    17:38). It runs on the second 500 test subjects. It compares the chosen subspace with an oracle that needs
+    labels: the span of the own parts' regression on the variates, fitted on the first 500.
+    - **A passing 7-unit linear chart exists.** The oracle holds by the full rule in 8 of 10 codes; all 10 variates
+      hold in 9 on these subjects. Its T1 last value is .38–.61, against .37–.62 for the whole code.
+    - **The oracle is not independent, even on its best axes.** Rotated within its span, its contrast is 1.10–1.42.
+      - That is above the 95th percentile of an exact-independence null (.60–.82) in 10 of 10 codes.
+      - It is also above the chosen subspace's .69–1.09 in 10 of 10. Taking the oracle's best restart on the test
+        subjects themselves, it is still above in 9 of 10.
+    - **Independence still carries signal:** the rotated oracle is below every rotated random subspace (1.31–6.28)
+      in 9 of 10 codes.
+    - **The chosen subspace drops the root.** The brain's own part reads at R² .02–.45 from it, against .94 from the
+      oracle. It is the worst-read own part in 9 of 10 codes; thickness is in the tenth.
+  - **Reading.**
+    - On the bank's codes the own parts are not an independent linear subspace. A child's linear direction carries
+      curves of its parents (the leaky ReLU's kink), which are uncorrelated with the parent but depend on it.
+    - So a linear subspace that holds the root beside its descendants cannot be independent. The cheapest route to
+      independence drops the root, which every curve depends on.
+    - This is the coupling problem again, seen from the chart. A linear chart cannot separate a child's own part
+      from its parent's curve; a non-linear chart can, which is arm B.
+    - **Added after this check and before any arm B result (a prediction, not a rule):** if arm B's penalty is too
+      strong, the brain's own part is the first it gives up.
+
+### Stage 104 B: an HSIC chart, stage 97's 7-unit chart plus an independence penalty on its units (no encoder training; rules written 1 Dec about 17:45, before any of its fits; the user asked for it)
+
+- **Why.** Stage 104's linear exogenous chart failed. Its diagnostic suggests that the code carries the own parts
+  partly non-linearly, so no linear projection makes them independent.
+  - The standard 7-unit chart is non-linear and already complete (10 of 10).
+  - An independence penalty on its units should move them away from the factors, which depend on one another
+    causally, and towards the own parts, which are independent.
+  - Independence alone does not identify a non-linear map (Hyvärinen & Pajunen 1999). Whether the rebuild and the
+    MLP's simplicity keep the chart near the own parts is the empirical question.
+- **Codes:** stage 97's ten 10-unit codes (seeds 66–75), from their pool exports and bundles, read-only.
+- **The chart:** `chart_check`'s steps 1 and 2, unchanged:
+  - the shared variates (rng 0);
+  - the MLP encoder 10 → 128 → 128 → 7 and its decoder;
+  - AdamW, batches of 256, early stopping (patience 300, at most 4,000 epochs), and 5 restarts;
+  - on the same GPU as stage 97.
+- **What is added:** each batch's rebuild loss gets λ times the summed pairwise HSIC of the 7 units.
+  - Each unit is standardized within the batch. The kernel is Gaussian with width 1, and the estimator is the biased
+    one.
+  - Early stopping and the kept restart both use the held-out total: the rebuild loss plus λ times the HSIC over all
+    held rows.
+- **λ, calibrated without labels before any fit:**
+  - λ₁ is the median over the ten codes of: the standard chart's kept held-out rebuild loss, divided by its units'
+    mean batch HSIC (20 batches of 256 training rows). At λ₁ the penalty starts at about the rebuild loss.
+  - Arm B1 uses λ₁. Arm B2 uses 10 λ₁.
+- **Code check, before the arms:** at λ = 0 the new fit reproduces stage 97's s66 chart: the same five restart
+  losses, and the same test codes to 1e-5.
+- **Readout:** as stage 97 (stage 96's `readouts` on the 1,000 test subjects, both views).
+- **Rules, per arm, as stage 104's:**
+  - **X1, linear readability at |C|.** At least 8 of 10 hold linearly: works. 6 or fewer: fails. 7: unresolved.
+  - **X2, it keeps the content.** At least 9 of 10 are complete read non-linearly: works. 7 or fewer: fails. 8:
+    unresolved.
+  - The idea works if an arm passes both. Two arms are tried, so a pass by one alone is weaker evidence.
+- **Described only:**
+  - which codes flip against the standard chart;
+  - the units' HSIC on the test subjects and the rebuild loss, each beside the standard chart's;
+  - each unit's largest correlation with a single own part and with a single factor (do the units look like own parts
+    or like factors?).
+- **Expectation:** B1 has X1 at 7–8 (unresolved or works) and X2 works. B2 has X1 the same or higher, with X2 at risk.
+  Confidence is low.
+- **Files:** `causal/stage104/hsic_chart.py`. Outputs: `causal/stage104/hsic_calibration.json`, `hsic_check.txt`,
+  `hsic_b1.json` and `.txt`, `hsic_b2.json` and `.txt`.
+- **Calibration and code check, 1 Dec 17:33–17:37, before any arm's fit:**
+  - **Calibration:** the ratios of held-out rebuild loss to batch HSIC run .018–.21 over the ten codes. So λ₁ =
+    .0485 and B2 uses .485.
+  - **Code check: passes.** At λ = 0 the s66 fit reproduces stage 97's five restart losses and test codes exactly
+    (gap 0).
+  - Both arms were started at 17:37 (`causal/stage104/run_hsic.sh`).
+- **Read 1 Dec 18:20** (`hsic_b1.txt`, `hsic_b2.txt`, `hsic_verdict.txt`; all ten codes in both arms). **No arm passes
+  both rules.**
+
+  | arm | X1, linear holds | X2, complete | units' HSIC, test | rebuild mean, test |
+  |---|---|---|---|---|
+  | standard chart (stage 97) | 6 | 10 | .084–.292 | .0036–.0182 |
+  | B1, λ .0485 | **6: fails** | **10: works** | .005–.009 | .0037–.0188 |
+  | B2, λ .485 | **0: fails** | **10: works** | .001–.006 | .0048–.0198 |
+
+  - **Described:**
+    - B1 flips two codes against the standard chart, one each way: s73 now holds, s71 now fails.
+    - B2's last values fall to .01–.39.
+    - Both arms bring the units close to independence at almost no rebuild cost. The noise floor for 7 independent
+      units on these rows is about .004.
+    - The units match single own parts less well than before: the mean best |corr| is .55–.65 in B1 and .43–.60 in
+      B2, against .63–.71 for the standard chart. They also match single factors less well: .52–.59 and .38–.50,
+      against .59–.73.
+  - **Expectation** (B1: X1 7–8, X2 works; B2: X1 the same or higher, X2 at risk): X2 right in both arms. X1 wrong in
+    both, and in B2 in the opposite direction.
+  - The brain prediction is not tested: B2 lost no content.
+  - **Reading.**
+    - Independent and complete units are easy to reach, but they are not the own parts. A rotation of the own parts
+      would read linearly at about 1. These units read no better than the standard chart (B1), or much worse (B2).
+    - The harder the penalty pushes towards independence, the more non-linearly the units carry the own parts. That
+      is non-linear ICA's non-identifiability in practice (Hyvärinen & Pajunen 1999; Locatello et al. 2019).
+      Independence and completeness together leave a large family of charts, and the MLP does not pick the own parts
+      from it.
+    - With stage 104's linear arm: on this bank, independence finds no exogenous coordinates, linear or non-linear.
+      An identifiability route with an extra ingredient is needed: views that overlap in part, sparse mixing,
+      environments or interventions.
+    - The practical answer stays the wide code, or the chart at |C| + 1.
+
+### Stage 105: do ADNI's codes hold FreeSurfer anatomy, and does the method's chart keep it? (no training; rules written 1 Dec about 21:10, before any of its results; the user asked for it)
+
+- **Why.** ADNI has no ground truth, and stage 90's label-free width follows the trained width. FreeSurfer's
+  measurements are the real-data counterpart of the synthetic factors (anchors, finding 8). They test what the
+  paper's ADNI section needs: that training put anatomy into the code, and that the method's chart keeps it.
+- **Scans and matching** (`adni_anchors.py table`; PC-side sources only, no cluster data).
+  - The bank's manifest has no scan dates or image IDs. The PC's LONI download trees do: `/data/natalia/ADNI` and
+    `/data/natalia/ADNI_FLAIR/ADNI`, laid out as SUBJECT/DESCRIPTION/DATE_TIME/IMAGE_ID.
+  - Each registered scan (`/data/natalia/ADNI_registered`) maps to its raw series by its description (dcm2niix
+    collapsed repeated underscores), else to the subject's only date for that kind of scan. MUSE segmentations,
+    masks and localizers are left out.
+  - FreeSurfer: UCSFFSX7 (`~/projects/siemens/data_adni/freesurfer.csv`; FreeSurfer 7.2.0 and 7.4.1 only; the latest
+    run per image). The row with the T1's image ID, else the subject's exam nearest the T1's date within 90 days.
+  - Counts over the 1,795 registered subjects (data availability, not a result):
+    - 1,792 T1s mapped;
+    - FreeSurfer matched by image ID for 1,399 and by date for 315; 78 unmatched;
+    - all seven anchors for 1,306. UCSF's QC left regions out in about 400 ADNI4 rows, mostly thickness and
+      asymmetry;
+    - all seven with both views within 30 days: 1,107.
+  - **231 of 1,779 registered pairs have T1 and FLAIR more than a year apart** (different visits); 1,543 are the same
+    day. Stage 90's codes were trained on such pairs too. Stage 106 (the other session) reads the same table.
+  - On the cluster, `score --manifest` keeps a kept bank subject only if the table names the same two scans as the
+    manifest (file names, `_brain_stripped` removed). The counts come back; the subjects do not.
+- **Anchors** (UCSFFSX7 fields):
+  - icv: ST10CV.
+  - brain: total grey matter plus cortical white matter, ST154SV + ST152SV.
+  - ventricle: log of lateral plus inferior lateral ventricles, ST37SV + ST96SV + ST30SV + ST89SV.
+  - hippocampus: ST29SV + ST88SV.
+  - thickness: mean cortical thickness, the 68 aparc regions' STxxTA weighted by area STxxSA.
+  - wmh: log(1 + ST128SV), white-matter hypointensities.
+  - asymmetry: left minus right cortical grey matter over their sum, ST147SV and ST148SV.
+  - They stand for the synthetic factors brain, ventricle, temporal (hippocampus), thickness, burden (wmh) and lr
+    (asymmetry). Sulcal has none.
+  - A QC Fail blanks anchors: OVERALLQC all of them; VENTQC ventricle; HIPPOQC hippocampus; CWMQC brain and wmh; any
+    lobe's QC thickness and asymmetry.
+- **Targets.** icv as it is, and the other six residualized on icv by a line fitted on training subjects: anatomy
+  beyond head size, the counterpart of own parts. The raw anchors are described.
+- **Readouts.**
+  - Each view's code (T1 / FLAIR) is fitted to each target on the training subjects that have it. R2 is read on the
+    held-out subjects (validation plus test) that have it.
+  - Linear: ridge, its penalty per target by leave-one-out. Kernel: `panel_check.LooKernel` (least squares, then RBF
+    kernel ridge on the residual; its setting per target by leave-one-out). The rules read the kernel.
+  - 95% intervals by paired bootstrap (1,000) over held-out subjects.
+- **Subjects.** Main: both views within 30 days. Every subject with the anchor: described.
+- **Representations.**
+  - Stage 90's nine codes (16, 20 and 32 units; seeds 42, 1, 2; code batches; gauge recomputed).
+  - Each one's untrained twin (`adni_anchors.py floor`): its architecture at its own init, TailCode's statistics and
+    gauge filled from training images.
+  - Every saved chart (2 to s − 1 units, all nine parents).
+  - The image summary: each view's 64 PCA scores on the bank's stored basis (no network).
+- **Picks** (stage 90): 16 units s2 (reads 10; the method's chart at 11), 20 units s42 (reads 13; chart at 14), 32
+  units s1 (reads 23; chart at 24).
+- **Rules.**
+  - **H1, training put anatomy in the code.** For each pick and view, count the six adjusted anchors whose kernel R2
+    is at least .10 above the pick's untrained twin.
+    - Works if every count is at least 4 of 6.
+    - Fails if any count is 2 or fewer.
+    - Otherwise unresolved.
+  - **H2, the method's chart keeps its parent's anatomy.** The 16- and 20-unit picks only: the parents inside the
+    width rule's validated range (stage 90 C3's control). Compare each one's chart at k + 1 with its parent. Take the
+    drop in kernel R2 (parent minus chart) on icv and the six adjusted anchors, in both views: 28 drops.
+    - Works if every drop is at most .05.
+    - Fails if any drop is above .10.
+    - Otherwise unresolved.
+    - The 32-unit pick's chart at 24 is described.
+  - **Described:**
+    - H3, the anchor width: the narrowest chart within .05 of its parent on icv and the six adjusted anchors in both
+      views, beside the label-free reading, for all nine parents.
+    - Every R2 with its interval, both readouts, raw and adjusted.
+    - T1 against FLAIR, and each pass's three seeds against its pick.
+    - The image summary.
+    - Site (the PTID's first three digits) read from each code, its twin, the method's charts and the image summary:
+      balanced accuracy by logistic regression over sites with at least 10 training subjects, against chance.
+    - Every subject with anchors, pairs far apart included.
+- **Expectation, written before any result** (confidence moderate for H1, moderately high for H2, low for every
+  number):
+  - **H1 works**, with 4–5 of 6 per view. Brain, ventricle, hippocampus, thickness and wmh beat the twin by .10 or more.
+    Asymmetry does not: the code reads it under .15. The risk is a strong twin: random features already read size and
+    the ventricles (twin icv .3–.6).
+  - **H2 works.** The method's charts rebuild their parents' directions to within .025–.044 (stage 90), so the drops
+    stay under .03.
+  - **H3:** anchor widths of 4–9 for every parent, under every label-free reading (9–23). The 32-unit parents' are no
+    wider than the 20-unit parents'.
+  - **The picks' kernel R2, adjusted:** icv .6–.85; brain .3–.6; ventricle .6–.8; hippocampus .2–.5; thickness .2–.5;
+    wmh .2–.5; asymmetry under .15.
+  - **T1 against FLAIR:** within .10 on every anchor but wmh, which FLAIR reads better.
+  - **Site:** well above chance in every code and in the twin.
+- **Runs.** These wait for the user's OK, which covers copying the per-subject table to the cluster.
+  - `causal/stage105/submit_s105.sh` rebuilds the table into a temporary folder and checks the cluster read-only. It
+    copies `adni_anchors.py` and `job_s105.sh` to the checkout's untracked `stage105/`, and the table to
+    `adni/stage105/anchors.csv`. It deletes the PC copy, then submits one A100 job, `burden-s105`.
+  - The job: the nine twins (GPU, about 10 minutes), then scoring (CPU, about 30–60 minutes), then the read.
+  - `wait_s105.sh` copies back only `score.json` (R2s, intervals, site accuracies, counts) and `s105.txt` into
+    `causal/stage105/`.
+  - **2 Dec: moved to the PC, with the user's OK (about 08:55).**
+    - On the cluster, Run:ai's admission webhook refused `burden-s105` twice (07:39, 07:56).
+    - The resubmission as `burden-s105b` (08:44) was accepted. Run:ai's control plane then left it and `burden-s105`
+      stuck in Deleting; neither ever got a pod.
+    - The user then OK'd copying the stage's per-subject inputs to the PC. `causal/stage105/run_pc_s105.sh` does it:
+      - It copies them to `/data/natalia/stage105_pc/`, outside the repo, and checks every file's sha256 against the
+        cluster's.
+      - It rebuilds the table and checks it against the cluster's copy (`9b483b2b54c1`).
+      - It runs the same three steps on the RTX 3090 and 16 CPUs.
+    - Only `score.json` and `s105.txt` come into the repo. The copies are deleted after the read. The rules are
+      unchanged.
+    - **Changed about 09:00, before any result: the twins' calibration batches.**
+      - The first PC run copied and checked all 232 input files and the table, then stopped in `calibrate`. ADNI's
+        1,121 training subjects left a last batch of one, which a gauge in training mode cannot standardize. The
+        cluster job would have stopped there too.
+      - The batches are now 36 near-equal ones of 31–32, still over every training subject
+        (`calibration_batches`, tested). No rule changes.
+    - **Changed about 09:10, before any result: one-target groups.**
+      - The second run exported all nine twins (about 3 minutes; all 1,552 bank subjects' scans are the table's),
+        then stopped in scoring.
+      - icv forms a group of its own, because every other anchor misses some of its subjects. RidgeCV returns a
+        single target's predictions flat, so `r2` broadcast (385, 1) targets against (385,) predictions without an
+        error. The bootstrap stopped it.
+      - `predict` now keeps one column per target, and `r2` and `boot_r2` refuse mismatched shapes (tested). Nothing
+        had been written: `score.json` is written only at the end. No rule changes.
+- **Files.** `adni_anchors.py` (24 tests in `tests/test_adni_anchors.py`). A smoke run on the PC used synthetic data
+  in ADNI's layout (the main bank, the factors standing in for anchors): floor export, charts, score with the image
+  summary, and read all ran. It is a check of the code, not of ADNI: the trained code beat its twin on every factor,
+  the 8-unit chart kept them (largest drop .02), the anchor width read 7 = |C|, and site read at chance (the labels
+  were arbitrary).
+- **Read 2 Dec 09:16** (`causal/stage105/s105.txt`, `score.json`; on the PC, 11 minutes of scoring). **H1 works. H2
+  is unresolved, by .005 on one of 28 drops.**
+  - **H1:** every pick and view has 5 or 6 of the six adjusted anchors at least .10 above its untrained twin. The
+    counts are 5 and 5 at 16 units, 6 and 5 at 20, and 6 and 6 at 32 (T1, FLAIR).
+    - Brain, ventricle, hippocampus and wmh clear the bar everywhere (margins .14–.80).
+    - Thickness clears it too (.13–.36), but the codes read it only weakly (.09–.13); its margin leans on twins at
+      or below zero.
+    - Asymmetry's three passes (20 units T1; 32 units both views) are an artefact. The codes read it below zero
+      (−.06 to −.03) and the twins further below (−.29 to −.19).
+    - Counting asymmetry as a miss, every count is still 5 of 6, so the verdict does not rest on it.
+  - **H2:** 27 of the 28 drops are at most .05.
+    - The largest is .055, thickness in T1, from the 20-unit pick's chart at 14 (interval .00–.13; parent .09,
+      chart .04).
+    - The next is .048 (icv, FLAIR, the same chart).
+    - Thickness is the anchor the codes read most weakly. By the letter H2 is unresolved; in substance the charts
+      keep the anatomy.
+    - The 32-unit pick's chart at 24 (described): drops −.05 to +.034, the largest again thickness.
+  - **Described:**
+    - **H3, the anchor width:**
+      - from the 16-unit parents, 8–9 units (label-free readings 9–10);
+      - from the 20-unit parents, 9–12 (readings 10–13);
+      - from the 32-unit parents, 12–15 (readings 19–23).
+      - So the reading sits 1–2 above what the anatomy needs at 16 and 20 units, and 7–8 above at 32, where stage
+        99's control said it overshoots. The anchor width itself also grows with the parent's width.
+    - **The picks (kernel, T1 and FLAIR):**
+      - icv .54–.59, brain .46–.57, ventricle .76–.78, hippocampus .35–.42, thickness .09–.13, wmh .23–.29,
+        asymmetry −.06 to −.01.
+      - Linear readouts are within .05 of these. Each pass's three seeds are within .08 of one another.
+    - **The image summary** (64 PCA scores per view, no network) reads as much (T1 / FLAIR):
+      - icv .57 / .53, brain .52 / .54, ventricle .80 / .77, hippocampus .35 / .44;
+      - thickness .10 / .13, wmh .31 / .55, asymmetry .12 / .05.
+      - So 16–32 shared units hold about what 64 image components hold. The exceptions are FLAIR's wmh and
+        asymmetry, which only the images carry.
+    - **T1 against FLAIR:** within .10 on every anchor, wmh included (the codes read .23–.29 in both views). The
+      FLAIR image reads wmh at .55, so the shared code keeps only the part of the lesion load that T1 also sees.
+    - **Untrained twins:** icv .23–.39, brain .16–.33, every other anchor at most .21.
+    - **Site** (balanced accuracy over 42 sites, chance .024):
+      - codes .03–.09, twins .01–.05;
+      - the method's charts .06–.07, the image summary .10–.11.
+      - Weak, as stage 106 found, and above an untrained network.
+    - **Every subject with anchors** (pairs a year or more apart included): within .06 of the same-visit numbers.
+    - **Raw anchors** read high mostly through head size (brain .88–.92, ventricle .93–.95). That is why the rules
+      use the adjusted ones.
+  - **Expectation** (H1 works with 4–5 per view; H2 works with drops under .03; anchor widths 4–9, no wider at 32
+    than at 20; icv .6–.85 and thickness .2–.5; FLAIR reads wmh better; site well above chance in code and twin):
+    - H1 right, at 5–6 per view. The twin was weaker than feared (icv .23–.39 against .3–.6).
+    - H2 wrong: two drops above .03, one above .05.
+    - The anchor widths are wrong on both counts.
+    - icv is slightly low and thickness well under its range; the other anchors are in range.
+    - wmh is wrong for the codes and right for the image.
+    - Site is wrong: weak in the codes and at chance in the twins.
+  - **Reading.**
+    - ADNI's shared codes hold FreeSurfer anatomy that training put there. Brain, ventricle and hippocampal volume
+      and white-matter lesion load all read well above an untrained network. Cortical thickness reads only faintly,
+      and asymmetry not at all.
+    - The method's chart at k + 1 keeps that anatomy from the 16- and 20-unit parents: within .05 on 27 of 28
+      drops, and .055 on the faintest anchor.
+    - At 16–20 units the label-free width sits 1–2 units above the anatomy's width, so it does not throw anatomy
+      away. Whether ADNI has a stable |C| stays open: the anchors' width also grows with the parent's.
+    - The codes are compact rather than richer: 16 units hold about what 64 image components hold.
+    - For the paper, this is the ADNI evidence that the narrow chart keeps the anatomy, with H2's .055 reported as
+      it is.
+  - **Files:** `causal/stage105/s105.txt`, `score.json` (aggregates only; no subject ID) and `logs/stage105_pc.log`.
+    The per-subject copies in `/data/natalia/stage105_pc/` were deleted after the read.
+
+### Stage 106: how wide is ADNI's shared content, and how much of it is the scanner? (no training; rules written 1 Dec about 22:30, before any of its results; the user asked for it)
+
+- **Why.** Stage 90 found no stable width on ADNI: every unit of every code carries content that both views share on
+  unseen subjects. Those were point counts, with no control where the width is known. And a session's two views
+  share their scanner as well as their anatomy. The user asked whether any trustworthy count exists.
+- **Terms.**
+  - **Agreement curve.** Each view's code is standardized on the fitting subjects, and CCA between the T1 and FLAIR
+    codes (chart_check's, ridge 1e-3) is fitted on them. Each canonical direction is read on the reading subjects as
+    the correlation between its T1 and FLAIR variates. It gets a 95% interval by bootstrap over those subjects (1,000
+    draws) and a shuffled-pairing null (200 draws, 95th percentile).
+  - **d.9, d.8, d.5:** the number of directions whose lower bound is above .9, .8 and .5.
+  - **Largest drop:** the largest step between neighbours in the curve sorted from high to low.
+  - **Scanner labels:**
+    - site: the subject ID's first three digits; sites with at least 15 subjects;
+    - T1 and FLAIR protocol families: the series description in each scan's file name, lower case; the six
+      commonest of each;
+    - ADNI4 protocol: MSV or ADNI4 in either name;
+    - phase and field strength: from the FreeSurfer row that stage 105's table matched (by image ID, or a scan up
+      to 90 days away).
+- **Parts.**
+  - **A0, the control on the main bank** (|C| = 7; PC): the curve on stage 99's 16-, 24- and 32-unit codes
+    (s76–80). Each bundle's 1,000 test subjects are split at random (seed 0): 600 fit, 400 read. Described: the
+    eight 8-unit holders and stage 97's ten 10-unit codes.
+  - **A, ADNI's curve** (cluster): stage 90's eleven codes (16, 20 and 32 units at seeds 42, 1 and 2, code batches;
+    24 units at seeds 42 and 1, uniform batches).
+    - Subjects: the kept bank subjects whose table row names the same two scans as the manifest (stage 105's check)
+      and whose two views were acquired within 30 days of each other (same visit).
+    - Fitting: those in the training split. Reading: those in validation and test.
+  - **A′, the scanner removed:** each view's code minus its ridge fit on the one-hot scanner labels (rare values
+    pooled; fitted on the fitting subjects), then the curve again.
+  - **A3, views from different visits** (described): the same directions read on held-out subjects whose two views
+    are more than a year apart.
+  - **B, the scanner audit:** per code and view, on every same-visit subject.
+    - Balanced accuracy of 5-fold logistic regression (C = 1, stratified folds) for site, both protocol families,
+      the ADNI4 protocol, phase, field strength and diagnosis (CN / MCI / AD). Each is set against 100 label
+      shuffles (95th percentile).
+    - Each canonical direction's scanner share: the 5-fold ridge R2 of its variate (the mean of the two views') from
+      the one-hot scanner labels.
+- **Rules.**
+  - **A0, can the curve find |C| where it is known?**
+    - Works if d.8 is 6–8 in at least 4 of 5 codes at each of 16, 24 and 32 units.
+    - Fails if the median d.8 at 32 units is at least 12.
+    - Otherwise unresolved.
+  - **A1, does ADNI's curve have a gap?** On the three 32-unit codes.
+    - Gap if in at least 2 of 3 the largest drop is at least .20 and every direction after it is below .5.
+    - Continuum if in at least 2 of 3 the largest drop is under .10.
+    - Otherwise unresolved.
+  - **A2, is part of ADNI's shared content the scanner?** On the three 20-unit codes, d.8 before and after A′.
+    - Works if d.8 falls by at least 3 in at least 2 of 3.
+    - Fails if it falls by at most 1 in at least 2 of 3.
+    - Otherwise unresolved.
+  - **B1, do the codes read the scanner?** On the three 20-unit codes. A label's margin is its balanced accuracy
+    minus its null.
+    - Works if in at least 2 of 3, site, the T1 protocol or the ADNI4 protocol has a margin of at least .10 in both
+      views.
+    - Fails if in at least 2 of 3, all three have margins under .05 in both views.
+    - Otherwise unresolved.
+  - **Described:** every code in every part; d.9 and d.5; the counts above the null; each direction's scanner share;
+    T1 against FLAIR; diagnosis.
+- **Seen before these rules:** stage 90's point counts on all held-out pairs (no intervals, visits not separated).
+  - At 32 units: 32 of 32 directions above .5, 20–24 above .8, 7–12 above .9.
+  - At 24 units: 24 of 24 above .5, 20 above .8.
+  - A1's expectation leans on them. Nothing from A0, A′, A3 or B has been seen.
+- **Expectation** (confidence moderate for A0, high for A1 and B1, low for A2 and for every number):
+  - **A0 fails.** A wide code fills its extra units with curves of the seven factors, and the views share those too
+    (stage 92: the backbone shares 39–48 directions built from eight latents). d.8 follows the trained width: at
+    least 11 at 16 units, 16 at 24 and 20 at 32.
+  - **A1: continuum,** with largest drops of .03–.08.
+  - **A2 unresolved or works:** d.8 falls by 2–4. The scanner is a few of the shared directions, not most of them.
+  - **B1 works.**
+    - Site reads .15–.40 (chance about .03), and the ADNI4 protocol .80–.95 (chance .5).
+    - T1 and FLAIR are within .05 of each other.
+    - Diagnosis reads .45–.55 (chance .33).
+  - **A3:** the first five directions keep their agreement to within .05; later ones lose .10–.20.
+- **What the stage can and cannot say.**
+  - If A0 fails, the curve is a lower bound on how many linear directions the views share, not a width.
+  - A width then needs a non-linear count. Two candidates: stage 90's chart within the range stage 99's control
+    validates (9–13, under its scaling assumption), and stage 105's anchor width.
+  - Removing the scanner labels also removes anatomy that differs between sites, so A′ overstates the scanner's
+    part.
+- **Runs.**
+  - A0 on the PC (`adni_audit.py bank`), a few minutes.
+  - A, A′, A3 and B on the cluster in one CPU-only Run:ai job, `burden-s106` (no GPU, 8 cores: a timing on synthetic
+    data of ADNI's size put B at about 2 minutes; the user approved the cluster route and the table's copy on 1 Dec
+    about 22:15).
+    - It is submitted only after stage 105's table is on the cluster, checked against the sha256 that session
+      reports.
+    - It reads stage 90's exports, the bank's manifest and the table in place.
+    - It writes `adni/stage106/audit.json` and `summary.txt`: curves, intervals, accuracies and counts, nothing per
+      subject. Only those two come back to `causal/stage106/`.
+- **Files** (in `causal/stage106/`): `adni_audit.py` (subcommands `bank`, `audit` and `read`; 8 tests in
+  `test_adni_audit.py` on synthetic codes in ADNI's layout, fake IDs), `bank.sh`, `submit_s106.sh`, `job_s106.sh`
+  and `wait_s106.sh`.
+- **A0 read 2 Dec about 07:15** (`causal/stage106/bank.json`, `bank_summary.txt`; ran 07:11–07:12). **A0 fails: the
+  curve follows the trained width even where |C| = 7.** d.8 at 16 / 24 / 32 units: 13–16 / 16–18 / 16–20 (median 17
+  at 32); none of the 15 is 6–8.
+
+  | trained width (codes) | d.9 | d.8 | d.5 | 7th / 8th direction | lowest |
+  |---|---|---|---|---|---|
+  | 8, holders (8) | 6–7 | 8 | 8 | .91–.93 / .88–.91 | .88–.91 |
+  | 10 (10) | 6–8 | 9–10 | 10 | .91–.95 / .89–.93 | .83–.89 |
+  | 16 (5) | 8–10 | 13–16 | 16 | .94–.95 / .93–.95 | .75–.84 |
+  | 24 (5) | 9–11 | 16–18 | 21–24 | .94–.96 / .92–.95 | .33–.62 |
+  | 32 (5) | 9–13 | 16–20 | 24–29 | .94–.97 / .93–.95 | .15–.42 |
+
+  - No curve steps down after its 7th direction: the 7th and 8th agree at .88–.97 at every width. The largest drops
+    (.02–.28) fall anywhere from direction 2 to 31, mostly near the end.
+  - Expectation: the verdict was right. The numbers were right at 16 and 24 units (at least 11 and 16) and a little
+    high at 32 (expected at least 20; got 16–20).
+  - **Reading.** Where the content is known to be 7 wide, a matched-width code's 8th unit is shared nearly as well as
+    its seven factors, and wider codes fill their extra units with directions the views also share. The count of
+    shared linear directions is a property of the code, not of the content, so on ADNI it cannot give the width,
+    whatever A1 shows.
+  - ADNI's point counts (stage 90) look like the bank's. Above .9 / .8 / .5 at 32 units: ADNI 7–12 / 20–24 / 32, the
+    bank 12–14 / 18–22 / 25–30 (point counts). ADNI's strongest directions are a little weaker and its weakest a
+    little stronger; ADNI's CCA was fitted on about 1,100 subjects against the bank's 600, which can lift the weakest.
+- **A, A′, A3 and B read 2 Dec about 08:00 (item 82)** (`causal/stage106/audit.json`, `summary.txt`; aggregates only,
+  checked for IDs before the copy). `burden-s106` ran 07:49–07:53 on `dgx1-a`. Run:ai showed it as Failed ("issues
+  with your connection to the cluster") while it ran; its log is the reliable signal. The first submission, at
+  07:39, was refused by Run:ai's admission webhook and never started.
+  - **Subjects.** All 1,552 kept bank subjects pass the table check (same two scans). 1,412 are same visit (fit 1,016,
+    read 396), 137 have views more than a year apart (34 held out), 3 are in between.
+  - **Labels kept:** 41 sites (1,221 subjects); six families each for T1 (1,158) and FLAIR (1,340); phase ADNI3 /
+    ADNI4. Field strength is 3T for everyone, so B skips it. The scanner design has 61 columns.
+  - **A1: continuum.** Largest drops .11 / .04 / .07 (32 units, s42 / s1 / s2).
+  - **A2 fails.** d.8 falls by 1, 0 and 0 at 20 units when the scanner labels are removed. Every curve is unchanged
+    to within about .02, and no canonical direction's scanner share exceeds .08 (any code).
+  - **B1 unresolved** (works in 0, fails in 0). Margins over the null at 20 units, T1 / FLAIR:
+    - site .01–.03 (balanced accuracy .04–.06; chance .02);
+    - T1 protocol .03–.05;
+    - ADNI4 protocol .08–.11 (s2: .108 / .098, so it misses "both views" by .002);
+    - phase .08–.11; diagnosis .07–.08 (accuracy .41–.43; chance .33).
+    - Every code reads the same within about .05: site .04–.08, protocol era .58–.63, diagnosis .38–.44. T1 and FLAIR
+      agree within .02.
+  - **A3 (described; 34 subjects).** The first five directions keep their agreement to within .02–.04 when the views
+    are more than a year apart. The later half loses .03–.18 on average (point estimates; d.8 by lower bounds is not
+    comparable at this sample size).
+  - **Expectation.** A1 right. A2 wrong (expected falls of 2–4). B1 wrong in size: site was expected at .15–.40 and
+    the ADNI4 protocol at .80–.95; they read .04–.08 and .58–.63. Diagnosis expected .45–.55, read .38–.44. A3
+    right for the first five; the later directions lose a little less than the .10–.20 expected in most codes.
+  - **Reading.**
+    - ADNI's shared content is not the scanner. Site, protocol family and phase explain at most 8% of any shared
+      direction, and removing them leaves the curve where it was. The codes read site at two to three times chance
+      and the protocol era a little above it.
+    - The strongest shared directions survive a year between scans; the weaker ones are partly tied to the visit.
+      Slow anatomical change, position or acquisition that differs between visits would all do this; 34 subjects
+      cannot tell them apart.
+    - With A0: the continuum is what a contrastive code shows even when the content is 7 wide, and here it is not
+      made of scanner labels. So stage 106 removes the scanner as an explanation but gives no width. The candidates
+      for a width stay the chart within its validated range (9–13, under its scaling assumption) and stage 105's
+      anchor width.
+    - For later causal work on ADNI: the codes carry little site, so site confounding is a small concern, but site
+      and protocol era still belong in any model as covariates.
+
+### Stage 107: a width estimate that does not follow the code's width (no training; rules written 2 Dec about 09:15, before any of its results; the user asked for it)
+
+- **Why.** Counting the directions both views share follows the trained width even where |C| = 7 (stage 106 A0). Stage
+  90's chart reading climbs from parents wider than about 2.3 × |C|. A trustworthy estimate must have four properties:
+  - non-linear, so that curved storage of the content does not count as extra width;
+  - cross-view, so that one view's noise cannot pass for content;
+  - judged on total shared information, not on the single worst direction;
+  - proven where |C| is known, at every trained width, before it is read on ADNI.
+- **Data** (no training; nothing new on the GPU).
+  - **Main bank** (|C| = 7): stage 106 A0's 33 codes (eight 8-unit holders; ten 10-unit codes, s66–75; five each at
+    16, 24 and 32 units, s76–80). They come from their `causal/pool/` exports: codes of the 2,000 training and 1,000
+    test subjects, and the test subjects' latents.
+  - **ADNI's sizes are matched.** Fitting uses 1,016 random training subjects and reading uses 396 random test
+    subjects (seed 0), as on ADNI (stage 106's same-visit split). Where an estimator needs no fitting it uses both
+    sets together (1,412). The full sizes (2,000 / 1,000) are described.
+  - **Drawn bank** (|C| = 10; supporting): the 19 code-batch codes at 12, 13, 14 and 16 units that have pool exports.
+  - Each view's code is standardized on the fitting subjects. m is the two views' mean per subject and e is half
+    their difference.
+- **Estimators.**
+  - **E1, cross-view bottleneck.**
+    - For k = 1 … K (K = min(width, 24)), one MLP squeezes a view's code into k numbers and a second MLP predicts
+      the other view's code from them. Each MLP has two hidden layers of 64 (SiLU) and is trained by full-batch Adam
+      on the fitting subjects, both directions. Two restarts; the lower training loss is kept.
+    - A reading subject's error is its squared error summed over units, averaged over the two directions.
+    - The reading is the smallest k whose mean error exceeds the best k's by no more than 1.96 paired-bootstrap
+      standard errors (1,000 draws over reading subjects).
+  - **E2, local cross-view PCA.**
+    - For each subject, take its nearest 5% of subjects in m. D is the local covariance of m minus the local
+      covariance of e: an estimate of the shared variation's own local covariance.
+    - The local dimension counts D's eigenvalues larger than the size of its most negative one. Noise can push D
+      negative; shared variation cannot.
+    - The reading is the median local dimension. Described: 2.5%, 10% and 20% neighbourhoods.
+  - **E3, intrinsic-dimension baselines** on m: TwoNN (maximum likelihood) and Levina–Bickel (10–20 neighbours,
+    MacKay–Ghahramani average).
+- **Premise check P0** (described, not a gate).
+  - Main bank, 16–32 units: on the 1,000 test subjects (5-fold, kernel ridge with stage 96's grid), predict each
+    view's code from (a) the 7 true factors and (b) the other view's code.
+  - (a) at least (b) less .02 means the shared content lies within the 7 factors. (a) below that is ambiguous: extra
+    shared content, or a regressor that cannot learn the curved map from 7 numbers while (b) is nearly the
+    identity.
+  - Negative control: the codes read latents 3 and 4, which the renderer does not use, at R2 under .05.
+- **Rules.**
+  - **R1, which estimators are trusted (main bank).** Each estimator's median reading over seeds at each width (8,
+    10, 16, 24, 32 units).
+    - Trusted if every median is 6–8 and the 32-unit median is within 1 of the 10-unit median.
+    - Fails if the 32-unit median is at least 3 above the 10-unit median, or any median lies outside 5–9.
+    - Otherwise unresolved.
+  - **R2, does a trusted estimator track |C|?** (drawn bank; supporting). The median over the 19 codes: 9–11
+    tracks; 8 or below is stuck; otherwise unresolved.
+    - Few drawn-bank codes hold every factor (0 of 19 by the linear hold rule), so a low reading can mean the codes
+      lack content.
+  - **R3, ADNI** (trusted estimators only; run later). The median reading over seeds at 16, 20, 24 (two seeds) and
+    32 units.
+    - Stable if the four medians span at most 2. ADNI's width is then the median over the eleven codes.
+    - Climbs if the 32-unit median is at least 4 above the 16-unit one: no sharp width within reach.
+    - Otherwise unresolved.
+    - Same protocol as the bank: E1 fits on the 1,016 same-visit training subjects and reads on the 396 held out;
+      E2 and E3 use all 1,412.
+    - Where it runs (a cluster CPU job, or stage 105's PC copy of the codes) is the user's call.
+- **Expectation** (confidence low throughout).
+  - P0: (a) at least (b) less .02 in most codes; latents 3 and 4 under .05.
+  - **E1 trusted,** reading 6–7. A weak factor may fall under the test at these sizes, so 6 is possible.
+  - **E2 unresolved or fails.** At 5% neighbourhoods a 7-dimensional surface is not yet flat, so curvature adds
+    dimensions at 24–32 units.
+  - **E3 fails.** TwoNN and Levina–Bickel read 8–12 and climb with width, noise inflating them.
+  - R2: E1 reads 8–10 on the drawn bank.
+  - R3, if E1 is trusted: ADNI reads 9–14 and climbs mildly. A stable reading would be a surprise.
+- **Runs.** On the PC, light CPU, only after stage 105's PC run finishes (that session asked for the CPUs). Files in
+  `causal/stage107/`: `width_estimators.py` (tests in `test_width_estimators.py` on curved synthetic codes of known
+  width) and `bank.sh`.
+- **Change to E1, 2 Dec about 09:50, before any bank result** (only synthetic codes had been run).
+  - **What.** A fifth of the fitting subjects is held back (seed 0). Each model trains up to 6,000 steps and is kept
+    at the step with the lowest loss on them, checked every 100 steps. Of the two restarts, the one with the lower
+    held-back loss is used. It replaces a fixed 2,000 steps and the choice by training loss.
+  - **Why.** On synthetic codes a fixed length either undertrained strongly folded surfaces or overfitted gentle
+    ones. Everything else, including R1–R3, is unchanged.
+- **Synthetic checks before any bank result** (`curved_codes` in the tests: latents uniform on [−1, 1], embedded by
+  random sine features, each view with its own noise; ADNI's sizes; E2 at 5%):
+
+  | latents, units, curvature, noise | E1 | E2 | TwoNN | Levina–Bickel |
+  |---|---|---|---|---|
+  | 3, 12, gentle (scale .7), .05 | 3 | 5 | 5.1 | 3.6 |
+  | 3, 12, folded (1.5), .05 | 9 | 9 | 3.7 | 3.2 |
+  | 7, 16, moderate (1.0), .3 | 13 | 13 | 10.2 | 8.5 |
+  | 7, 32, moderate (1.0), .3 | 14 | 19 | 10.7 | 9.1 |
+  | 7, 32, gentle (.5), .3 | 8 | 7 | 15.1 | 11.7 |
+
+  - E1 and E2 read the width only when the content lies on a gently curved surface. On folded or moderately curved
+    ones, about 800 fitting subjects are too few for a k-unit bottleneck to learn the map, so units beyond the true
+    width keep helping. TwoNN and Levina–Bickel are off in both directions, noise inflating them.
+  - **Expectation revised, before any bank result:** E1 trusted only if the bank's codes are gently curved. The hold
+    rule's linear readability (own parts at .40 or more) suggests moderate curvature, so E1 is now about even between
+    trusted and fails. E2 as before (unresolved or fails), E3 fails.
+- **Banks read 2 Dec about 10:05 (item 84)** (`causal/stage107/bank.json`, `summary.txt`; ran 09:24–09:57).
+  - **R1: TwoNN is trusted; E1 and E2 fail; Levina–Bickel is unresolved.** Medians over seeds at 8 / 10 / 16 / 24 / 32
+    units, ADNI's sizes:
+
+    | estimator | 8 | 10 | 16 | 24 | 32 | R1 | every code |
+    |---|---|---|---|---|---|---|---|
+    | E1 bottleneck | 8 | 10 | 14 | 18 | 20 | fails | 8–23 |
+    | E2 local PCA | 8 | 9 | 10 | 10 | 9 | fails (10 > 9) | 8–12 |
+    | E3 TwoNN | 6.6 | 6.7 | 7.2 | 7.2 | 7.4 | **trusted** | 6.2–7.9 |
+    | E3 Levina–Bickel | 5.6 | 5.5 | 6.0 | 6.2 | 6.3 | unresolved (under 6 at 8, 10) | 5.3–6.8 |
+
+  - **R2: TwoNN tracks.** 9.2 over the 19 drawn-bank codes (|C| = 10; 8.4–9.7; 9.3 / 9.2 / 9.0 / 9.2 at 12 / 13 /
+    14 / 16 units). Described: E1 and E2 read each drawn code's full width (12–16); Levina–Bickel 8.2–8.5.
+  - **Full sizes** (2,000 / 1,000) give the same picture: TwoNN 6.6–7.5, E1 8 / 10 / 14 / 17 / 20.
+  - **P0: ambiguous by its own note.** From the 7 factors the codes read .865–.927; from the other view .912–.962.
+    So (a) is below (b) less .02 in all 15 codes, by .04–.05. Latents 3 and 4 read −.021 to .008: the codes carry
+    nothing the renderer does not draw.
+  - **Noise checks** (described; added after the bank results). The bank's views disagree by .006–.061 of their
+    shared variation (trace of e's covariance over m's). TwoNN falls by .6–.9 from all 1,412 subjects to an eighth.
+    That is its small-sample bias, so it is the reference for ADNI.
+  - **Expectation.** E1 wrong (expected trusted, then about even; it follows the width). E2 right (fails). E3 wrong:
+    TwoNN, expected to fail, is the one estimator trusted; Levina–Bickel is unresolved, not failing.
+  - **Reading.**
+    - The simplest estimator works where the clever ones fail. TwoNN uses only each subject's two nearest
+      neighbours. At that scale the curved surface is flat, so curvature adds nothing. The bank's views agree so
+      closely that noise does not inflate it either. It reads 7 from codes 8 to 32 units wide, and 9 where |C| = 10.
+    - The bottleneck fails for the reason the synthetic checks showed: with about 800 fitting subjects, a narrow
+      network cannot learn the curved map, so units up to the code's width keep helping. E2's neighbourhoods of 71
+      subjects are not yet flat.
+    - TwoNN's weakness is noise. ADNI's views agree less than the bank's, so its ADNI reading must carry the noise
+      checks: a disagreement ratio well above the bank's, or a fall well beyond .6–.9 on an eighth of the subjects,
+      marks inflation.
+    - P0's gap of .04–.05 cannot be split between extra shared content and the regressor's limit. TwoNN's rise from
+      6.6 at 8 units to 7.2–7.4 at 16–32 leaves room for at most a little.
+  - **R3 next:** TwoNN on ADNI's eleven codes, with E2, Levina–Bickel and the noise checks described. It waits for
+    the user's choice of where it runs.
+- **R3, ADNI, read 2 Dec about 10:10 (item 84)** (`causal/stage107/adni/r3.json`, `summary.txt`; aggregates only,
+  checked for IDs before the copy).
+  - **How it ran.** The user chose the cluster's login node (no Run:ai, no data off the cluster). The login node has
+    no numpy, so `causal/stage107/adni_purepy.py` uses the standard library only. On the PC it matches the numpy
+    versions to six decimals (TwoNN, Levina–Bickel, noise ratio) and stage 106's subject selection exactly (4 tests
+    in `test_adni_purepy.py`). It ran 10:05–10:06 at nice 10 on 1,412 same-visit subjects (fit 1,016, read 396).
+  - E2 was not run on ADNI: it failed R1, and the login node has no linear algebra.
+  - **R3 unresolved.** TwoNN medians at 16 / 20 / 24 / 32 units: 8.3 / 10.0 / 9.8 / 11.1. They span 2.8 (stable
+    needs at most 2), and the 32-unit median is 2.8 above the 16-unit one (climbs needs 4).
+    - Per code: 8.3–9.2 at 16 units, 8.9–10.3 at 20, 8.9–10.7 at 24, 10.3–11.6 at 32. Levina–Bickel is within
+      about 1 of TwoNN in every code (8.0–11.8). On the bank it ran about 1 lower.
+  - **Noise checks: no sign of inflation.** ADNI's views disagree by .018–.034 of their shared variation, inside the
+    bank's range (.006–.061; .045–.061 for its 16–32-unit codes). On a half, a quarter or an eighth of the subjects
+    ADNI's TwoNN does not fall; it rises by up to 1.3 at a quarter. The bank's fell .6–.9.
+  - **Beside the other ADNI widths:**
+
+    | parent width | TwoNN | anchor width (stage 105) | label-free chart reading (stage 90) |
+    |---|---|---|---|
+    | 16 | 8.3–9.2 | 8–9 | 9–10 |
+    | 20 | 8.9–10.3 | 9–12 | 10–13 |
+    | 24 | 8.9–10.7 | – | 14, 17 |
+    | 32 | 10.3–11.6 | 12–15 | 19–23 |
+
+  - **Expectation** (written for E1, the hoped-for estimator: ADNI reads 9–14 and climbs mildly): right in spirit
+    for TwoNN, which reads 8–12 and rises mildly, though not by enough to count as climbing.
+  - **Reading.**
+    - On ADNI the one estimator validated on the banks reads about 8–11. It is not inflated by noise, and it agrees
+      with the FreeSurfer anchor width at 16 and 20 units. It is half or less of what the label-free chart reads
+      from the widest codes (19–23).
+    - Unlike on the bank, it rises with the code's width: by 2.8 from 16 to 32 units, against 0.2 on the bank. So
+      no sharp width appears. A wider code captures more of a shared content that has no sharp edge, and the
+      TwoNN-on-subsets rise points the same way: more dimensions show at coarser scales.
+    - A defensible statement for the paper: ADNI's shared content has an intrinsic dimension of about 10 (8–12
+      across codes 16 to 32 units wide). It rises modestly with the code's width, so it has no sharp edge. It sits
+      near the anatomy's own width and far below the label-free reading from wide codes.
+  - **Corrected 2 Dec about 11:20, after stage 108 (item 85; the paper-outline session's TwoNN calibration).** Three
+    parts of the reading above change; the verdicts do not.
+    - **"About 10" stands.** On bank-like synthetic codes, ADNI's medians correspond to true widths of 7.6 / 9.7 /
+      9.5 / 10.8 at 16 / 20 / 24 / 32 units (9.6–13.2 at 32), so TwoNN is not reading ADNI low.
+    - **The subset rise does not point to a soft edge** (withdrawn). Soft-edged synthetic contents fall on subsets
+      in every condition (−2.0 to −0.3). Only strongly folded content rises, and only in 64-unit codes; at 32 units
+      none rises by more than +0.36. What makes ADNI's codes rise on subsets is open.
+    - **"No sharp edge" is not shown.** The code's width alone raises TwoNN: from 32 to 64 units by up to +1.1 at a
+      true width of 12 and +1.1 to +2.2 at 16. So part of ADNI's rise of 2.8 from 16 to 32 units could be narrow
+      codes squeezing a fixed content. A ceiling and growth are both open.
+    - **The disagreement-ratio check is not diagnostic.** Random noise at ADNI's ratio (.025) inflates TwoNN far
+      above the bank's reading, so most of both data sets' view disagreement is systematic: a smooth difference
+      between the views' maps, which adds no dimension. The evidence against noise inflation is the subset check
+      alone. Random noise makes TwoNN fall on subsets, and ADNI's does not.
+    - **The paper statement becomes:** ADNI's shared content has an intrinsic dimension of about 10, about 11 from
+      32-unit codes, near the anatomy's own width and far below the label-free reading from wide codes. Whether it
+      levels off is open. Stage 108 gives the test: 48- and 64-unit ADNI codes, with thresholds that allow for the
+      width effect. Training them is the user's call.
+
+### Stage 108: can TwoNN see a width of 12 to 16 at ADNI's sample size? (no training; rules written 2 Dec about 10:52, before any of its results; the user asked for it)
+
+- **Why.** Stage 107's one trusted estimator, TwoNN, reads ADNI at 8.3 / 10.0 / 9.8 / 11.1 from 16- to 32-unit codes
+  (R3 unresolved). Wider ADNI codes (48, 64 units) would show whether that rise levels off or keeps climbing, but only
+  if TwoNN can still see a rise at those widths with 1,412 subjects. It reads low as the dimension grows: 9.2 on the
+  drawn bank (|C| = 10), and −0.24 on 7 flat noise-free latents (stage 107's synthetic checks). So a plateau could be
+  the estimator saturating rather than the content ending. This stage measures how far it sees before any wider
+  training is proposed.
+- **Synthetic codes** (`causal/stage108/twonn_calibration.py`; numpy only, no ADNI data).
+  - D shared latents with sd 1/√3 each: uniform (on [−1, 1]) or Gaussian.
+  - Embedded by W random sine features, sin(c·w + b), with w ~ N(0, s²) and b uniform. s is set so that the phase c·w
+    has sd σ, whatever D is: 0.75 (gentle) or 1.5 (folded).
+  - Each view adds its own Gaussian noise, scaled so that the views' disagreement (stage 107's noise ratio, trace of
+    e's covariance over m's, set before standardizing) is .025 (ADNI's codes: .018–.034) or .06 (the main bank's
+    32-unit codes: .059–.080).
+  - Stage 107's protocol: n = 1,412; each view standardized on the first 1,016; m the views' mean; TwoNN and
+    Levina–Bickel imported from `causal/stage107/width_estimators.py`.
+  - Conditions: latent law (2) × σ (2) × noise (2) × W (32, 64) = 16. D = 7, 10, 12, 14, 16, 20, 24. Ten draws per
+    condition and D, each a fresh embedding and sample.
+- **Rules.**
+  - **R1, can TwoNN see a rise from 12 to 16?** Per condition, Δ = mean TwoNN at D = 16 minus mean TwoNN at D = 12.
+    - Sees if Δ ≥ 2.5 in all 16 conditions.
+    - Saturates if Δ < 1.5 in at least 8 of 16.
+    - Otherwise unresolved.
+  - **R2, does the code's width alone move TwoNN?** For each of the 8 condition pairs that differ only in W, δ = mean
+    TwoNN at W = 64 minus mean TwoNN at W = 32, at D = 12 and at D = 16 (16 values).
+    - Clean if every |δ| ≤ 0.5.
+    - Confounded if |δ| ≥ 1.5 in at least 8 of 16.
+    - Otherwise unresolved.
+  - **What they decide.** Training 48- and 64-unit ADNI codes is worth proposing to the user if R1 sees and R2 is
+    clean, and not worth it if R1 saturates or R2 is confounded. Otherwise the numbers go to the user.
+  - Why 2.5 and 1.5: a wider-code test would call "keeps climbing" at 2 or more above the 32-unit median and "levels
+    off" within 1 of it. A true rise of 4 must move TwoNN by more than 2 to register; under 1.5 it could pass for
+    levelling off.
+- **Described.**
+  - D1: TwoNN and Levina–Bickel against D in every condition (mean and sd over draws), and the noise ratio after
+    standardizing.
+  - D2, the bank anchor: D = 7 at W = 32 against the main bank's 32-unit codes (7.43; 6.91–7.87), and D = 10 against
+    the drawn bank (medians 9.0–9.3). Conditions whose D = 7, W = 32 mean lies in 6.91–7.87 are called bank-like.
+  - D3: ADNI's medians (8.3 / 10.0 / 9.8 / 11.1) mapped to the D at which each condition's mean reading equals them
+    (linear interpolation), over all conditions and over the bank-like ones.
+  - D4, the subset signature: TwoNN on a half, a quarter and an eighth of the subjects (stage 107's `noise_checks`, 8
+    draws each) in every cell. The main bank falls .6–.9 at an eighth; ADNI rises .4–1.7 at a quarter. Also run on
+    two soft-edged contents: 24 latents whose sds shrink by a factor of .9 or .8 per latent. Which contents, if any,
+    rise at a quarter?
+  - D5, sample size: D = 10, 12 and 16 at n = 706, 1,412, 2,824 and 5,648 (W = 32, noise .025, both latent laws and
+    both σ; five draws).
+- **Expectation** (confidence low unless stated).
+  - TwoNN reads within .5 of D at 7 and increasingly low above 10: about 11 at 12, 13–14 at 16, 16–17 at 20. Δ about
+    2.5–3 for uniform latents and 2–2.5 for Gaussian ones, so R1 unresolved, leaning towards sees.
+  - R2 clean: at a fixed D the code's width barely matters, as on the main bank (7.25 → 7.43 from 16 to 32 units).
+  - D3: ADNI's 32-unit median maps to a D of 12–14, its 16-unit median to about 9.
+  - D4 (moderate confidence): noise, small samples and soft edges all make TwoNN fall on subsets; only folding can make
+    it rise. So no gently curved content reproduces ADNI's rise, and the soft-edged ones fall.
+- **Runs.** On the PC, CPU only, 4 threads, about 10 minutes. Files in `causal/stage108/`: `twonn_calibration.py`,
+  its tests in `test_twonn_calibration.py`, `calibration.json`, `summary.txt`.
+- **Change before any result at n = 1,412, 2 Dec about 10:57.**
+  - **What was seen.** The end-to-end test (n = 400, two draws; Gaussian latents, σ 0.75, noise .025, W 32 and 64)
+    read TwoNN 9.1 at D = 7. Random noise spread over every unit at ADNI's disagreement ratio inflates TwoNN far above
+    the main bank's 7.43, which the bank reaches at a higher ratio (.06). So most of the banks' view disagreement
+    must be systematic, a smooth difference between the two views' maps. That adds no dimension to m; only random
+    noise does.
+  - **What changed.**
+    - Two noise levels were added, 0 and .005, so there are 32 conditions. D5 runs at noise 0 and .025.
+    - R1 and R2 are judged on the bank-like conditions: D2's definition, unchanged (the W = 32 twin reads D = 7 within
+      6.91–7.87, and both widths are kept). If none is bank-like, they are judged on all 32. Their verdicts over all
+      32 are described.
+    - "All 16" becomes "every judged condition", and "at least 8 of 16" becomes "at least half". The thresholds are
+      unchanged.
+  - The test's other numbers are not results and are not used, but they were seen: D = 12 and 16 read 12.2 and 13.1 at
+    W = 32, and 12.4 and 15.0 at W = 64.
+  - The 16 tests pass.
+- **Read 2 Dec about 11:05 (item 85)** (`causal/stage108/calibration.json`, `summary.txt`; ran 10:58–11:00). The times
+  above were corrected at the read from the run log's clock: rules about 10:52, the end-to-end test about 10:55, the
+  change about 10:57, the run from 10:58.
+  - **Judged on 14 bank-like conditions of 32:** noise 0 or .005, plus uniform σ 1.5 at .025. Every other condition
+    with noise .025 or .06 reads D = 7 too high (8.7–11.4).
+  - **R1 unresolved, close to sees.** A true rise from 12 to 16 moves TwoNN by 2.1–4.8: 11 of 14 conditions reach 2.5,
+    and the three short ones are gently curved at W = 32 (2.09, 2.19, 2.45). None is under 1.5, so TwoNN does not
+    saturate at n = 1,412. Over all 32 conditions: 1.8–4.8.
+  - **R2 unresolved.** The code's width alone moves TwoNN, always upwards. From 32 to 64 units it adds −0.01 to +1.10 at
+    D = 12 (median +0.40) and +1.10 to +2.23 at D = 16 (median +1.29). A 32-unit embedding compresses a wide or
+    strongly folded content.
+  - **Decision: unresolved; the numbers go to the user.**
+  - **D1 and D2.** Bank-like medians at D = 7 / 10 / 12 / 14 / 16 / 20 / 24:
+    - W = 32: 7.7 / 10.0 / 11.7 / 13.3 / 15.1 / 17.4 / 17.9;
+    - W = 64: 7.6 / 10.4 / 12.4 / 14.3 / 16.4 / 20.9 / 24.4.
+    - TwoNN reads near the truth up to about 14, then low where D crowds a 32-unit code. At D = 10 the bank-like
+      conditions read 9.1–11.0, and the drawn bank's 9.2 sits at the low end.
+  - **D3.** ADNI's medians correspond to true widths of 7.6 / 9.7 / 9.5 / 10.8 at 16 / 20 / 24 / 32 units (bank-like
+    medians; at 32 units 9.6–13.2). TwoNN is not biased low there: "about 10" stands, and about 11 at 32 units.
+  - **D4.**
+    - Only strongly folded content (σ 1.5) rises on a quarter of the subjects, and only at W = 64 (5 bank-like cells,
+      +0.41 to +0.78). At W = 32 no content rises by more than +0.36.
+    - Gently curved content changes by −1.70 to +0.09. Soft-edged contents fall in every condition (−2.00 to −0.31).
+    - Soft-edged content shrinking by .8 per latent reads 9.3–11.1 in bank-like conditions, like ADNI's 32-unit codes,
+      but it falls on subsets and ADNI's does not.
+  - **D5.** Sample size barely matters. From 1,412 to 5,648 subjects TwoNN moves by −0.4 to +0.9; at 706 it moves by
+    −1.0 to +0.4.
+  - **Expectation.**
+    - The bias was right at W = 32 (low from about 16 on) and wrong at W = 64, where folded content reads near the
+      truth up to 24.
+    - R1 right (unresolved, leaning towards sees). R2 wrong: the width alone adds about 1.3 at D = 16.
+    - D3 wrong: ADNI's 32-unit median maps to about 11 (9.6–13.2), not 12–14, and its 16-unit median to 7.6, not 9.
+    - D4 right.
+  - **Reading.**
+    - TwoNN can see a rise in width at ADNI's sample size, and more subjects would not sharpen it. Its ADNI readings
+      are about the true widths bank-like synthetic codes would have: about 11 at 32 units.
+    - Wider ADNI codes would separate a ceiling from growth, if the width effect is allowed for. If the content stays
+      at about 11, 64-unit codes should read 0 to about 1.1 above the 32-unit ones (the width effect at D = 12). If it
+      grows to about 15, they should read about 3 or more above (the rise plus the width effect). A rule for that test
+      needs those thresholds, not "within 1" and "2 or more". Three seeds per width give medians good to about ±0.7:
+      ADNI's seed spread within a width is 1–1.8.
+    - Two corrections to stage 107's reading:
+      - ADNI's rise on subsets does not point to a soft edge: soft-edged contents fall on subsets in every condition
+        here. In synthetic codes only strongly folded content rises, and only at 64 units. What makes 16–32-unit codes
+        rise is open.
+      - Part of ADNI's rise with the code's width could be narrow codes compressing a fixed content, which R2 shows
+        directly. Random features compress more than trained encoders: the main bank lost about 0.8 at 8 units against
+        32 (D/W .875). So how much of ADNI's 2.8 this explains is open.
+
+### Stage 109: does ADNI's TwoNN level off in wider codes? (48 and 64 units; rules written 2 Dec about 11:15, before it is submitted or any of its results exist; the user asked for it)
+
+- **Why.** TwoNN reads ADNI at 8.3 / 10.0 / 9.8 / 11.1 from 16- to 32-unit codes (stage 107). In bank-like synthetic
+  codes those readings are true widths of about 7.6 / 9.7 / 9.5 / 10.8 (stage 108). Whether the rise levels off is
+  open. Stage 108 says wider codes can tell a ceiling from growth: TwoNN sees a true rise from 12 to 16 as 2.1–4.8,
+  and widening a code from 32 to 64 units alone adds −0.01 to +1.10 at a true width of 12.
+- **What runs.**
+  - Stage 90's recipe at 48 and 64 units: C3's flags with `--content-units` 48 or 64, `warm.py … cold 20000 2000`.
+    Three seeds (42, 1, 2) per width, side by side in one A100 job per width: `burden-s109-c48` and
+    `burden-s109-c64`. Runs `adni_codebatch_predict1_c{48,64}_20k_s*` in `adni/runs` and `adni/logs`. About 4.5–5.5
+    hours each, the two in parallel.
+  - In the same job: each code exported with `stage90/adni_width.py export`, as stage 90 did. Then TwoNN with stage
+    107's `adni_purepy.py`, imported unchanged: the same 1,412 same-visit subjects (1,016 fitting, 396 reading), with
+    Levina–Bickel, the noise ratio and TwoNN on a half, a quarter and an eighth of the subjects. No charts.
+  - The exports stay in `adni/stage109/`. Only the aggregate reports come back.
+- **Rule W**, on the median TwoNN over seeds at each width, against stage 107's 32-unit median (11.08):
+  - **Levels off** if the 48- and 64-unit medians both lie within 1.2 of it (9.88–12.28).
+  - **Keeps growing** if the 64-unit median is at least 3 above it (14.08 or more) and the 48-unit median is above it.
+  - Otherwise unresolved.
+  - A width counts only if at least 2 of its 3 codes train and score; otherwise the rule is incomplete.
+  - Why 1.2 and 3: from 32 to 64 units the width effect alone is at most 1.1 at a true width of 12 (stage 108), and a
+    true rise of about 4 shows as 2.1–4.8 plus that effect. ADNI's seeds spread by 1–1.8 within a width, so a median
+    of three is good to about ±0.7.
+- **Described.** Every code's TwoNN, Levina–Bickel, noise ratio and subset readings (a reading that falls on subsets
+  would point to noise); the series from 16 to 64 units; each run's training time.
+- **Expectation** (confidence low): unresolved, leaning towards growth. Continuing the 20–32-unit slope (about 0.09
+  per unit) gives about 12.5 at 48 units and 14 at 64. The subset readings do not fall, as at 16–32 units.
+- **Scripts** (`causal/stage109/`): `job_s109.sh` (inside Run:ai, `UNITS=48` or `64`); `adni_twonn.py` (the scoring
+  and the read, standard library only); `submit_s109.sh` (PC: read-only checks, copies with checksums, submits both
+  jobs); `wait_s109.sh` (PC: watches the logs, copies back aggregates only).
+- **Submitted 2 Dec 11:19** (the user's OK: "let's try training the wider codes"; they renewed the Run:ai login).
+  Before submitting: the three tests passed, and every read-only check passed. The cluster's `stage90/adni_width.py`
+  is 04369a9e05ec and its `stage107/adni_purepy.py` is ce1c901f4d23, both the PC's. The anchor table is
+  9b483b2b54c1. The copies in `stage109/` are `job_s109.sh` a880833b0faa and `adni_twonn.py` 89f2e18cba47.
+  Both jobs were Pending at 11:20 (low priority, preemptible). `wait_s109.sh` is watching from the PC. Read with
+  `python3 causal/stage109/adni_twonn.py read causal/stage109/twonn_c48.json causal/stage109/twonn_c64.json
+  --reference causal/stage107/adni/r3.json --summary causal/stage109/summary.txt`.
+
+### Stage 110: does plain InfoNCE, the theorem's own objective, hold at the matched width? (rules written 2 Dec about 12:35, before its runs, scripts or results; the user asked for it)
+
+- **Why.** The paper says that even a strong recipe misses identifiable content at the matched width. That needs a
+  baseline: the theorem's training objective as stated, InfoNCE with independent uniform negatives and nothing else,
+  at the same width, seeds and GPU type. The outline lists it as the only new training before 22 Jan (to be read by
+  13 Dec). Earlier evidence points the same way but is not this comparison:
+  - stage 62 (one seed, 10 units) kept 4 of 7 own directions with uniform batches and no prediction term;
+  - stage 85's arm without code batches (uniform batches with the prediction term) held 0 of 5 at 10 units.
+- **The arm.** The cluster's tracked `warm.py` (1bf7c96, sha256 `69506dc9…`, the one that trained stage 100) at 8
+  units on the fixed-position bank, with stage 76 B's flags minus the recipe's two training additions:
+  - `--uniform` (32 distinct subjects drawn uniformly per batch) in place of `--code-batches 500
+    --code-neighbours 31`. Without either flag `warm.py` matches batches on the true anatomy labels, so `--uniform`
+    is needed.
+  - No `--predict-weight` (default 0): no cross-view prediction term.
+  - Unchanged: the residual input, TailCode pooling, `--t1key t1_04`, jitter 2, rotate 3, `--patch-weight 0`,
+    InfoNCE (τ = .1, cosine on batch-standardized codes, cross-view negatives), batch 32, 20,000 steps, an eval every
+    2,000.
+  - So it differs from the reference only in how negatives are drawn and in the prediction term. It does not test
+    a different encoder or input (GAP pooling, raw scans); stage 62's single-seed ablations cover those.
+- **Runs.** Seeds 6–15 as two A100 jobs of five, through `runai_warm.sh` with 3 CPU threads: `burden-s110-a` (6–10)
+  and `burden-s110-b` (11–15). Names `ssl_uni_jitter_nopatch_restail_t104_causal_nofield_fixedpos_abl_plain_c8_20k_a100_sN`;
+  labels `plain8_sN`. Training about 2.5–3 hours.
+- **Reference.** Stage 76 B's ten codes at 8 units, same seeds, A100s: 5 of 10 hold (s6, s10, s11, s12, s13; item 61,
+  matched under today's detect in stage 100). Both arms are read by one `pool_check.py detect` call.
+- **Verdict per code:** `detect`'s linear hold rule, as every verdict.
+- **Rule P, on the ten plain codes:**
+  - **2 or fewer hold: the recipe is stronger.** The paper reports plain InfoNCE's count beside the recipe's 5 of 10
+    as the matched-width baseline: the theorem's own objective misses more often; the recipe's additions raise the
+    rate to about half, and no further change raises it more (finding 3).
+  - **5 or more hold: the additions do not help at matched width.** The paper drops "strong recipe" from the claim
+    and reports the failure rate as the objective's own.
+  - **3 or 4 hold: unresolved.**
+  - At ten seeds, 2 against 5 is not a significant difference by itself (one-sided Fisher p ≈ .17; 0 against 5 is
+    p ≈ .016). The rule is a reading fixed in advance, not a test; the paired seeds are described.
+- **Described only:**
+  - seed by seed against the reference: which of its five holders plain InfoNCE also holds, and the reverse;
+  - each code's last and worst own-part R² per view (`detect`'s `last` and `worst`);
+  - stage 96's non-linear readout (kernel last value) for both arms, since the headline may define "complete"
+    non-linearly;
+  - the InfoNCE loss and the cross-view code correlation at the last eval, against the reference (the losses are
+    not comparable across batch rules: code batches hold harder negatives).
+- **Incomplete runs.** The rule reads all ten seeds; a seed that does not finish is rerun once before reading.
+- **Expectation** (written before it runs; confidence high): **the recipe is stronger, 0–2 of 10 hold.** Stage 85's
+  arm without code batches held none at 10 units, and code batches beat uniform batches on every factor (items 41,
+  42 and 44). In check S4, a faint factor was never learned with ordinary batches at either width: strong factors
+  tell a uniform batch apart, so the weak own parts earn nothing. Against: the reference's failures are a seed
+  lottery at 8 units, and the arm keeps every input and pooling choice that helps.
+- **Scoring (PC, about an hour).** `wait.sh` copies the runs back. `score.sh` waits while another scoring runs on the
+  PC, then builds bundles, makes one `detect` call with both arms, runs stage 96's readout, then `summary.py` (rule
+  P). The cross-seed panel score is not computed.
+- **Files** (`causal/stage110/`): `job.sh`, `submit.sh`, `wait.sh`, `score.sh`, `summary.py`, `test_summary.py`.
+- **Amended before submission, about 12:36** (no run existed): the described "validation top-1" became the
+  cross-view code correlation, since `report.json` holds no top-1, and the line on incomplete runs was added.
+- **Submitted 2 Dec 12:37** with the user's OK ("Yes, submit"). Before it, `test_summary.py` passed (3 tests) and
+  every read-only check in `submit.sh` passed. The cluster's tracked `warm.py` is 69506dc92387, and the copy of
+  `stage110/job.sh` is cfaebfe55daa. Stage 85's arm without code batches ran these exact flags plus `--predict-weight
+  1` and finished. `wait.sh` (PC, in the background) copies the runs back and starts `score.sh` when all ten are
+  done.
+  - All ten were training at 13:04. Job a (6–10) started at 12:48 and job b (11–15) at about 13:03. The logged
+    command is the rule's: `--pool tail --t1key t1_04 --uniform --residual --jitter 2 --rotate 3 --patch-weight 0
+    --content-units 8 --contrastive-loss-type infonce`, with no code batches or prediction term. Steps take about
+    0.33 s, so training should end about 15:00–15:15 and the read come about 16:00–16:30.
 
 ### Not scored: stage 79 (scored in stage 89 C, 27 Nov; the section below is the earlier note)
 
@@ -1026,11 +3805,15 @@ Repo-wide conventions are in `CLAUDE.md` at the root.
    code is complete. For the user to decide: test charting at |C| + 1 on fresh main-bank seeds, rules first (Run:ai,
    about three hours of training), or present the chart at |C| as unreliable and |C| + 1 as the width that has held.
    Either way code batches are part of the method (E3); present them as conditioned negatives.
-2. Where the lesion's position is shared (stage 87: 4 of 10 complete wide codes; drawn bank: 0 of 19) the method
-   rarely has a complete code to chart. Say so in the paper as its limit, unless the user wants it tested further.
-3. ADNI: stage 90 (rules written 30 Nov). First guess from the 24-unit codes' charts; three code-batch seeds at the
-   guess + 3; the pick charted at its reading + 1. FreeSurfer anchors come after it. The gauge is recomputed before
-   any export (stage 73).
+2. Where the lesion's position is shared, complete wide codes are rare: stage 87 had 4 of 10 holding wide codes at
+   10 units, and the drawn bank 0 of 19. At 11 units (stage 92 A), 5 of 10 are complete, and the cross-seed score
+   finds them. But the label-free width reads |C| − 1 there, so the chart at its width + 1 fails (2 of 5). At
+   |C| + 1 it held 5 of 5 (post hoc). For the user: a width rule that holds on this bank (rules first), or present
+   it as the method's limit.
+3. ADNI: stage 90 is done. The label-free width follows the trained width (16 units read 9–10, 20 read 10–13, 24
+   read 14–17), so rule 1 fails and ADNI has no stable |C| at these widths. For the user: a wider pass (for example
+   32 units) to see whether the reading levels off, or treat ADNI's width as a chosen tolerance and check what the
+   code keeps, against FreeSurfer anchors. The gauge is recomputed before any export (stage 73).
 4. The paper: resolve the theory draft's `\todo` notes; threshold sweeps and standard metrics for the hold rule.
 5. Housekeeping: score stage 79 (the other session's); merge the two branches and commit when the user asks.
 
@@ -1055,13 +3838,26 @@ Repo-wide conventions are in `CLAUDE.md` at the root.
 | 84 | label-free completeness; chart width | both work | 68 |
 | 85 | the method on fresh seeds, a second bank, without code batches | E1 fails (7-unit chart 3 of 5; 8 units 5 of 5), E2 fails (no complete wide code), needs code batches | 71 |
 | 86 | 120,000 steps on two failures | unresolved: one stays repaired; the other creeps to .10 | 72 |
-| 86b | seed 4 to 180,000 steps | submitted 30 Nov 09:29; about 6–9 hours | – |
+| 86b | seed 4 to 180,000 steps | still creeping: last .09 / .10 → .19 / .16, never holds; about .005–.01 per 10,000 steps since 130,000 | 74 |
 | 87 | the lesion in one of four sections: the method and matched width | S1 fails (0 of 120: 4 of 10 wide codes complete; every 8-unit chart fails, every 9-unit one holds), S2: the position crowds (0 of 5) | 73 |
 | 88 | do alignment and entropy tell a complete 8-unit code from an incomplete one? | entropy is blind to the lost direction; alignment sits at its floor; the loss prefers complete codes weakly (47 of 59 pairs) | – |
 | 89 | label-free width checks | A unresolved (7 in 4 of 5), B mixed, C only TwoNN with its own offset passes, D fails on both banks (post hoc: jump at 8 on the fixed bank) | – |
-| 90 | the label-free width on ADNI | A works (7 in 12 of 12 at ADNI's size); B and B′: k0 17 (seeds 14, 17), all 24 directions shared on unseen subjects, no sharp width; C waits for the user | – |
+| 90 | the label-free width on ADNI | A works (7 in 12 of 12 at ADNI's size); B and B′: k0 17 (seeds 14, 17), all 24 directions shared on unseen subjects, no sharp width; C: the pick reads 13 (seeds 13, 13, 10), rule 2 works (a step at 13); C2 at 16 units reads 10 (seeds 10, 10, 9): rule 1 fails, the width follows the trained width | – |
 | 91 | where is the quarter bank's section lost (code, head, pooling)? | mostly a probe effect: code .94 nonlinear (.87 linear), backbone .98; not the pooling; burden lost after it | – |
-| 92 | the quarter bank at 11 units (|C| + 3); the backbone's shared part charted | rules written 30 Nov; A on Run:ai, B on the PC | – |
+| 92 | the quarter bank at 11 units (|C| + 3); the backbone's shared part charted | A1 fails (5 of 10 complete, every holder; the cross-seed pick is complete, 25/25 pairs), A2 fails (2 of 5: the width reads 7, one under |C|; 9-unit charts 5 of 5, post hoc); B fails (0 of 10 backbone charts hold) | – |
+| 93 | does a higher learning rate speed seed 4's repair (1e-4, 3e-4, 1e-3 from 180,000 steps)? | unresolved by the letter: no arm holds; 3e-4 is .020 / .030 above the control (not faster, no cost); 1e-3 drops the last value to .08 / .11 and costs brain .06; the route is dropped | 77 |
+| 108 | can TwoNN see a width of 12 to 16 at ADNI's sample size? (synthetic codes, no ADNI data; on the PC) | R1 unresolved, close to sees (a true rise from 12 to 16 moves TwoNN by 2.1–4.8 in the 14 bank-like conditions; none under 1.5); R2 unresolved (the code's width alone, 32 → 64 units, adds −0.01 to +1.10 at D = 12 and +1.10 to +2.23 at D = 16); ADNI's medians correspond to true widths 7.6 / 9.7 / 9.5 / 10.8 (32 units: 9.6–13.2); sample size barely matters; only folded content rises on subsets, soft edges fall. Wider ADNI codes: the user's call. | 85 |
+| 107 | a width estimate that does not follow the code's width (banks first) | R1: TwoNN trusted (medians 6.6–7.4 on the main bank at 8–32 units, |C| = 7); E1 bottleneck fails (8–20, follows the width); E2 local PCA fails (8–10); Levina–Bickel unresolved (5.5–6.3). R2: TwoNN tracks (9.2 on the drawn bank, |C| = 10). P0 ambiguous. R3 (ADNI) unresolved: TwoNN 8.3 / 10.0 / 9.8 / 11.1 at 16 / 20 / 24 / 32 units, not noise-inflated, near the anchor width; about 10 (stage 108: true widths 7.6–10.8); whether it levels off is open. | 84 |
+| 106 | how wide is ADNI's shared content, and how much of it is the scanner? (agreement curve with intervals; main-bank control; scanner audit) | A0 fails (on the main bank, |C| = 7, d.8 follows the trained width: 13–16 at 16 units, 16–20 at 32); A1 continuum; A2 fails (removing site, protocol and phase moves d.8 by 1, 0, 0; scanner share ≤ .08 per direction); B1 unresolved (site .04–.08, chance .02; protocol era .58–.63). The count gives no width, and the shared content is not the scanner. | 82 |
+| 105 | do ADNI's codes hold FreeSurfer anatomy, and does the method's chart keep it? (no training; run on the PC) | H1 works (5–6 of 6 adjusted anchors ≥ .10 above the untrained twin in every pick and view; asymmetry's passes are an artefact of negative R²); H2 unresolved (27 of 28 drops ≤ .05; thickness in T1 .055, from the 20-unit pick's chart at 14); anchors need 8–9 / 9–12 / 12–15 units at 16 / 20 / 32 (readings 9–10 / 10–13 / 19–23); 64 image PCA scores read as much; site .03–.09 (chance .024) | 83 |
+| 103 | does seed 4 repair if trained much longer (200,000 → 400,000 steps at the recipe's rate)? | plateau, does not repair: last .20 / .22 → .22 / .22 (+.0013 / +.0004 per 10,000), fails at 250k–400k; the creep stopped (expectation, still creeping, wrong) | 86 |
+| 102 | on independent factors (`bank_nofield_fixedpos`), do codes and charts fitted on the main bank still hold the factors, and do frozen readouts transfer? | K1 works (8 of 8 holders), K2 works (10 of 10 10-unit codes), K3 works (10 of 10 7-unit charts read non-linearly); K4 fails (median worst drop .22: caused factors lose .1–.2, root factors nothing). Completeness carries over; frozen readouts do not | 81 |
+| 101 | does a worst-direction prediction gap (Codex's proposed term) point at what failing 8-unit codes lose? | neither fixed reference qualifies: both fail G1 (they do not hold the weak own parts); image summaries G2 .75, G3 1 of 7; untrained network G2 .39. The control (a complete 10-unit code) works: AUC 1.00, 6 of 7 point. The gap exists only against a complete wide code | 80 |
+| 99 | too wide: do the causal estimates get worse at 16–32 units, and does charting down to 7–8 bring them back? | V1 fails (24 and 32 units .079 / .074 against 10 units .080 / .073: too wide costs nothing); V2 fails (their 8-unit charts .121 / .109, worse); V3 unresolved (+.029 / +.029). Charts cost more the wider the parent; all 15 codes complete | 79 |
+| 98 | the hold rule at thresholds .20–.60, both readouts (described; values already seen) | every conclusion stands from .35 to .45; below .35 the kernel readout stops discriminating, above .45 complete codes start to fail | – |
+| 97 | the method end to end on fresh seeds 66–75 (10 units; pick; width; charts at 7 and 8 read both ways; causal answers) | F1 works (10 of 10 complete), F2 works (not a test: every code complete), F3 works (7 in 10 of 10), F4 works (10 of 10 charts at \|C\| complete read non-linearly); F5 unresolved (8 of 10 charts at \|C\| + 1 linearly readable), F6 unresolved (78% of triples), F7 unresolved (7 of 10 keep the causal estimates; the rest .021–.026 over) | 78 |
+| 96 | charts at exactly |C| read non-linearly; discovery with a non-linear decoder | A1 works (18 of 18 charts at \|C\| complete read non-linearly; 8 of 18 linearly), A2 works (1 of 7 trained failures, the near miss s15), A3 works (0 of 4 6-unit charts); B1 works (with a non-linear decoder the charts match the 8-unit holders on discovery within .004) | 76 |
+| 95 | what matched width costs the causal estimates; do 10 → 8 charts keep them? | R1 works (8 of 9 charts keep their parent's estimates); R2 supported (failures: bias .115 against .067, F1 −.09 to −.11); R3 unresolved by .0002 (charts .077: 79–83% of the gap closed; the rest is the 10-unit parents') | 75 |
 
 ## 9. Tried and dropped (do not retry without a new reason)
 
@@ -1073,3 +3869,8 @@ Repo-wide conventions are in `CLAUDE.md` at the root.
 - Two views as proxies for each other (proximal two-stage least squares, item 37); own parts by variance
   heterogeneity across age or sex (item 38); the theory's bridge (stage 46b, item 38): none removes the gap.
 - At 8 units: every lever in finding 3.
+- A higher learning rate for a slowly repairing matched-width failure (stage 93, item 77): three times the rate adds
+  .02–.03 over 20,000 steps, within the checkpoint scatter; ten times damages the code.
+- Codex's worst-direction prediction term against fixed references (image summaries, an untrained network; stage
+  101): the references do not hold the weak own parts, and the gap neither marks failing codes nor points at the
+  lost direction. It works only against a complete wide code, which is the method itself.

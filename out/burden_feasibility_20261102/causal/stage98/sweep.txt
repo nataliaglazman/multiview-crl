@@ -1,0 +1,12 @@
+Codes holding at each threshold (both measures >= t in both views): ridge / kernel
+group                                      n      0.20      0.25      0.30      0.35      0.40      0.45      0.50      0.55      0.60   band within 1 of .40 (ridge; kernel)
+10-unit codes, main bank                  10    9/9       9/9       9/9       9/9       9/9       9/9       9/9       8/9       4/9      0.20-0.55; 0.20-0.60
+trained at 8 units, held at .40            8    8/8       8/8       8/8       8/8       8/8       8/8       7/8       3/8       1/8      0.20-0.50; 0.20-0.60
+trained at 8 units, failed at .40          7    1/3       1/2       0/1       0/1       0/1       0/1       0/1       0/1       0/0      0.20-0.60; 0.25-0.60
+charts at |C| = 7, main bank               9    9/9       9/9       9/9       8/9       7/9       6/9       3/9       1/9       0/8      0.35-0.45; 0.20-0.60
+charts at |C| = 8, quarter bank (87)       4    3/4       3/4       3/4       2/4       0/4       0/4       0/3       0/0       0/0      0.40-0.60; 0.20-0.50
+charts at |C| = 8, quarter bank (92)       5    2/5       2/5       1/5       1/5       1/5       0/5       0/5       0/2       0/0      0.20-0.60; 0.20-0.50
+charts at |C| + 1 = 8, main bank           9    9/9       9/9       9/9       9/9       9/9       9/9       8/9       7/9       4/9      0.20-0.50; 0.20-0.60
+charts at |C| + 1 = 9, quarter bank        5    5/5       5/5       5/5       5/5       5/5       4/5       2/5       0/5       0/1      0.20-0.45; 0.20-0.55
+6-unit charts, quarter bank                4    0/4       0/4       0/3       0/0       0/0       0/0       0/0       0/0       0/0      0.20-0.60; 0.35-0.60
+7-unit chart of a failing parent           1    0/0       0/0       0/0       0/0       0/0       0/0       0/0       0/0       0/0      0.20-0.60; 0.20-0.60

@@ -1,0 +1,12 @@
+== Spectral check S2 (2,000 training subjects, batch 32): complete codes per regime and width (held: kernel R2 >= .5 in both views)
+   regime  rho                       predicted  w5    w6    w8    w10 
+   A       (0.9, 0.9, 0.9, 0.85)         5      6/6   6/6   6/6   6/6 
+   B       (0.9, 0.9, 0.9, 0.78)        10      6/6     -      -      -  
+   C       (0.87, 0.87, 0.87, 0.78)      5        -      -      -      -  
+   D       (0.95, 0.8, 0.8, 0.8)         7        -      -      -      -  
+
+S2-0, do failures appear (width 5, incomplete: A 0, B 0, C 0 of 6 each): fails
+S2a, does the ranking decide: not read (S2-0 did not work)
+S2b, does width fix it: not read (width 5 has 0 incomplete codes)
+S2c, which factor (the weakest lost in 0 of 0 incomplete codes): not testable (no incomplete code)
+   described: InfoNCE at batch 32, training batches 1.675 against fresh ones 2.729 (mean of all runs)

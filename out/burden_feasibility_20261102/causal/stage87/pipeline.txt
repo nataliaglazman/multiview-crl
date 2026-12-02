@@ -1,0 +1,17 @@
+== Stage 87: the method per triple of seeds (the top cross-seed score among three, charted at its rule width)
+
+  c10_scb (|C| 7): 4 of 10 wide codes hold; the method succeeds in 0 of 120 triples; the pick holds in 62 of the 100 triples with a holder; the 7-unit chart holds in 0 of the 4 holders
+    c10_scb_s56    holds  score +0.85  rho1 0.49  width 8  | 6: fails 0.343  7: fails 0.101  8: fails 0.029  9: holds 0.001
+    c10_scb_s57    fails  score +0.67  rho1 0.67  width 8  | 6: fails 0.235  7: fails 0.117  8: fails 0.029  9: fails 0.001
+    c10_scb_s58    fails  score +0.79  rho1 0.63  width 8  | 6: fails 0.226  7: fails 0.104  8: fails 0.024  9: fails 0.001
+    c10_scb_s59    fails  score +0.64  rho1 0.55  width 7  | 6: fails 0.175  7: fails 0.034  8: fails 0.005  9: fails 0.001
+    c10_scb_s60    holds  score +0.82  rho1 0.44  width 8  | 6: fails 0.216  7: fails 0.134  8: fails 0.021  9: holds 0.001
+    c10_scb_s61    holds  score +0.86  rho1 0.41  width 8  | 6: fails 0.232  7: fails 0.131  8: fails 0.010  9: holds 0.002
+    c10_scb_s62    fails  score +0.70  rho1 0.65  width 8  | 6: fails 0.191  7: fails 0.104  8: fails 0.043  9: fails 0.002
+    c10_scb_s63    holds  score +0.77  rho1 0.55  width 8  | 6: fails 0.201  7: fails 0.132  8: fails 0.015  9: holds 0.001
+    c10_scb_s64    fails  score +0.85  rho1 0.42  width 8  | 6: fails 0.225  7: fails 0.120  8: fails 0.035  9: fails 0.002
+    c10_scb_s65    fails  score +0.90  rho1 0.27  width 8  | 6: fails 0.230  7: fails 0.124  8: fails 0.018  9: fails 0.001
+
+  c8_scb (8 units): 0 of 5 hold (the fixed bank: 5 of 10)
+
+  rules: S1 fails; S2 the coarse position crowds out the weak factors

@@ -1,0 +1,85 @@
+Stage 102: codes fitted on the main bank, read on independent factors (606 of 1,000 test subjects inside the main bank's training range)
+
+K1 8-unit holders keep holding (linear): 8 of 8 -> works
+K2 10-unit codes keep holding (linear): 10 of 10 -> works
+K3 7-unit charts hold read non-linearly: 10 of 10 -> works
+K4 median worst frozen-readout drop, complete codes: 0.222 -> fails
+
+Per code (kept subjects): holds linear / kernel | last, ven-bur worst T1 ; FLAIR (linear) | worst drop (factor) | holds linear on all 1,000
+ 8-unit holders
+  m8_s2     holds / holds | 0.64, 0.64 ; 0.65, 0.67 | 0.225 (burden) | holds
+  m8_s3     holds / holds | 0.59, 0.63 ; 0.64, 0.67 | 0.217 (burden) | holds
+  m8_s5     holds / holds | 0.58, 0.63 ; 0.68, 0.69 | 0.228 (burden) | holds
+  m8_s6     holds / holds | 0.70, 0.73 ; 0.75, 0.76 | 0.238 (burden) | holds
+  m8_s10    holds / holds | 0.68, 0.69 ; 0.68, 0.69 | 0.166 (burden) | holds
+  m8_s11    holds / holds | 0.65, 0.66 ; 0.68, 0.69 | 0.251 (burden) | holds
+  m8_s12    holds / holds | 0.62, 0.64 ; 0.68, 0.70 | 0.224 (burden) | holds
+  m8_s13    holds / holds | 0.49, 0.55 ; 0.63, 0.67 | 0.258 (burden) | holds
+ 8-unit failures
+  m8_s42    fails / fails | 0.02, 0.16 ; 0.04, 0.15 | 0.215 (ventricle) | fails
+  m8_s4     fails / fails | 0.04, 0.46 ; -0.02, 0.43 | 0.257 (ventricle) | fails
+  m8_s7     fails / fails | 0.02, 0.11 ; 0.01, 0.10 | 0.209 (ventricle) | fails
+  m8_s8     fails / fails | 0.09, 0.59 ; 0.03, 0.56 | 0.247 (ventricle) | fails
+  m8_s9     fails / fails | -0.04, 0.37 ; -0.03, 0.33 | 0.191 (ventricle) | fails
+  m8_s14    fails / fails | -0.01, 0.51 ; -0.01, 0.53 | 0.266 (burden) | fails
+  m8_s15    fails / holds | 0.39, 0.56 ; 0.41, 0.54 | 0.257 (ventricle) | holds
+ 10-unit codes
+  w10_s66   holds / holds | 0.57, 0.63 ; 0.61, 0.66 | 0.199 (ventricle) | holds
+  w10_s67   holds / holds | 0.55, 0.70 ; 0.61, 0.69 | 0.219 (burden) | holds
+  w10_s68   holds / holds | 0.63, 0.65 ; 0.60, 0.67 | 0.249 (ventricle) | holds
+  w10_s69   holds / holds | 0.66, 0.66 ; 0.68, 0.68 | 0.253 (burden) | holds
+  w10_s70   holds / holds | 0.65, 0.68 ; 0.70, 0.73 | 0.222 (burden) | holds
+  w10_s71   holds / holds | 0.64, 0.66 ; 0.61, 0.70 | 0.215 (temporal) | holds
+  w10_s72   holds / holds | 0.61, 0.63 ; 0.60, 0.66 | 0.222 (ventricle) | holds
+  w10_s73   holds / holds | 0.64, 0.65 ; 0.71, 0.72 | 0.201 (burden) | holds
+  w10_s74   holds / holds | 0.60, 0.68 ; 0.50, 0.70 | 0.217 (burden) | holds
+  w10_s75   holds / holds | 0.65, 0.65 ; 0.71, 0.72 | 0.220 (burden) | holds
+ 16-unit codes (stage 99)
+  w16_s76   holds / holds | 0.64, 0.70 ; 0.72, 0.75 | 0.219 (burden) | holds
+  w16_s77   holds / holds | 0.68, 0.69 ; 0.67, 0.70 | 0.212 (ventricle) | holds
+  w16_s78   holds / holds | 0.66, 0.69 ; 0.68, 0.71 | 0.267 (ventricle) | holds
+  w16_s79   holds / holds | 0.63, 0.68 ; 0.65, 0.71 | 0.196 (burden) | holds
+  w16_s80   holds / holds | 0.65, 0.67 ; 0.68, 0.69 | 0.244 (burden) | holds
+ 24-unit codes (stage 99)
+  w24_s76   holds / holds | 0.70, 0.71 ; 0.73, 0.76 | 0.225 (burden) | holds
+  w24_s77   holds / holds | 0.72, 0.73 ; 0.71, 0.72 | 0.211 (ventricle) | holds
+  w24_s78   holds / holds | 0.68, 0.75 ; 0.68, 0.75 | 0.222 (ventricle) | holds
+  w24_s79   holds / holds | 0.70, 0.72 ; 0.72, 0.73 | 0.148 (burden) | holds
+  w24_s80   holds / holds | 0.73, 0.75 ; 0.73, 0.75 | 0.192 (burden) | holds
+ 32-unit codes (stage 99)
+  w32_s76   holds / holds | 0.59, 0.67 ; 0.71, 0.75 | 0.247 (burden) | holds
+  w32_s77   holds / holds | 0.63, 0.74 ; 0.57, 0.75 | 0.200 (burden) | holds
+  w32_s78   holds / holds | 0.73, 0.74 ; 0.77, 0.79 | 0.205 (burden) | holds
+  w32_s79   holds / holds | 0.69, 0.71 ; 0.73, 0.75 | 0.166 (burden) | holds
+  w32_s80   holds / holds | 0.72, 0.73 ; 0.77, 0.77 | 0.220 (burden) | holds
+ 7-unit charts of the 10-unit codes (refit vs saved, largest difference 3.8e-06)
+  c7_s66    holds / holds | 0.53, 0.59 ; 0.55, 0.60 | 0.300 (burden) | holds
+  c7_s67    fails / holds | 0.11, 0.61 ; 0.11, 0.58 | 0.378 (sulcal) | fails
+  c7_s68    fails / holds | 0.38, 0.60 ; 0.42, 0.54 | 0.242 (ventricle) | fails
+  c7_s69    holds / holds | 0.57, 0.59 ; 0.56, 0.58 | 0.329 (burden) | holds
+  c7_s70    holds / holds | 0.49, 0.52 ; 0.51, 0.55 | 0.384 (burden) | holds
+  c7_s71    fails / holds | 0.29, 0.55 ; 0.33, 0.59 | 0.252 (sulcal) | fails
+  c7_s72    holds / holds | 0.51, 0.53 ; 0.47, 0.50 | 0.556 (ventricle) | holds
+  c7_s73    holds / holds | 0.53, 0.60 ; 0.62, 0.68 | 0.215 (burden) | holds
+  c7_s74    fails / holds | 0.34, 0.37 ; 0.32, 0.37 | 0.280 (burden) | holds
+  c7_s75    holds / holds | 0.43, 0.45 ; 0.54, 0.62 | 0.344 (burden) | holds
+ 8-unit charts of the 10-unit codes (refit vs saved, largest difference 1.9e-06)
+  c8_s66    holds / holds | 0.56, 0.61 ; 0.59, 0.64 | 0.233 (ventricle) | holds
+  c8_s67    holds / holds | 0.50, 0.68 ; 0.57, 0.66 | 0.209 (burden) | holds
+  c8_s68    holds / holds | 0.61, 0.64 ; 0.58, 0.66 | 0.237 (ventricle) | holds
+  c8_s69    holds / holds | 0.63, 0.64 ; 0.59, 0.62 | 0.248 (burden) | holds
+  c8_s70    holds / holds | 0.65, 0.65 ; 0.67, 0.68 | 0.282 (burden) | holds
+  c8_s71    fails / holds | 0.21, 0.44 ; 0.29, 0.49 | 0.401 (lr) | fails
+  c8_s72    holds / holds | 0.60, 0.63 ; 0.56, 0.64 | 0.291 (ventricle) | holds
+  c8_s73    holds / holds | 0.61, 0.62 ; 0.62, 0.64 | 0.232 (burden) | holds
+  c8_s74    fails / holds | 0.39, 0.53 ; 0.36, 0.55 | 0.342 (burden) | holds
+  c8_s75    holds / holds | 0.62, 0.63 ; 0.58, 0.62 | 0.240 (burden) | holds
+
+Median drop per factor over the complete codes (T1 / FLAIR):
+  brain      0.008 / 0.014
+  ventricle  0.137 / 0.176
+  burden     0.219 / 0.152
+  thickness  0.116 / 0.103
+  temporal   0.095 / 0.126
+  lr         0.006 / 0.009
+  sulcal     0.114 / 0.088

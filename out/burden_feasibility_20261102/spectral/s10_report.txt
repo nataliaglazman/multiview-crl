@@ -1,0 +1,36 @@
+== Check S10: views that overlap in part, then the additive-noise step (S6's setting; 6 seeds per coupling;
+   complete = every own part's kernel R2 >= .7 of the readings' ceiling in both sets; holds = the linear rule
+   in both sets)
+
+   coupling s = 0.4 (6 seeds): all seven identified in both sets 0/6
+     brain     identified 12/12 set-seeds; unit's R2 of the factor / its reading's 0.99; factor's R2 of the unit 0.97
+     ventricle identified 12/12 set-seeds; unit's R2 of the factor / its reading's 0.99; factor's R2 of the unit 0.95
+     burden    identified 12/12 set-seeds; unit's R2 of the factor / its reading's 0.98; factor's R2 of the unit 0.95
+     thickness identified 12/12 set-seeds; unit's R2 of the factor / its reading's 0.98; factor's R2 of the unit 0.94
+     temporal  identified 4/12 set-seeds; unit's R2 of the factor / its reading's 0.95; factor's R2 of the unit 0.87
+     lr        identified 12/12 set-seeds; unit's R2 of the factor / its reading's 0.99; factor's R2 of the unit 0.96
+     sulcal    identified 0/12 set-seeds; unit's R2 of the factor / its reading's 0.95; factor's R2 of the unit 0.87
+   units before the step           complete 6/6, holds 6/6, last 0.42-0.46 | brain 0.99 ventr 0.90 burde 0.88 thick 0.91 tempo 0.87 lr 0.99 sulca 0.85
+   after the step, true order      complete 6/6, holds 6/6, last 0.53-0.56 | brain 0.99 ventr 0.89 burde 0.87 thick 0.90 tempo 0.86 lr 0.99 sulca 0.85
+   after the step, RESIT's order   complete 6/6, holds 6/6, last 0.50-0.54 | brain 0.99 ventr 0.89 burde 0.87 thick 0.91 tempo 0.86 lr 0.98 sulca 0.85
+   the step on the readings        complete 6/6, holds 6/6, last 0.70-0.70 | brain 1.00 ventr 1.00 burde 1.00 thick 1.00 tempo 1.00 lr 1.00 sulca 1.00
+   RESIT's order: edges reversed per set-seed [0, 0, 2, 0, 1, 0, 2, 1, 3, 0, 1, 0] (of 6)
+
+   coupling s = 0.2 (6 seeds): all seven identified in both sets 0/6
+     brain     identified 12/12 set-seeds; unit's R2 of the factor / its reading's 0.99; factor's R2 of the unit 0.97
+     ventricle identified 12/12 set-seeds; unit's R2 of the factor / its reading's 0.99; factor's R2 of the unit 0.94
+     burden    identified 12/12 set-seeds; unit's R2 of the factor / its reading's 0.99; factor's R2 of the unit 0.93
+     thickness identified 12/12 set-seeds; unit's R2 of the factor / its reading's 0.99; factor's R2 of the unit 0.93
+     temporal  identified 0/12 set-seeds; unit's R2 of the factor / its reading's 0.89; factor's R2 of the unit 0.71
+     lr        identified 12/12 set-seeds; unit's R2 of the factor / its reading's 0.99; factor's R2 of the unit 0.97
+     sulcal    identified 0/12 set-seeds; unit's R2 of the factor / its reading's 0.85; factor's R2 of the unit 0.65
+   units before the step           complete 0/6, holds 0/6, last 0.08-0.11 | brain 0.99 ventr 0.75 burde 0.66 thick 0.78 tempo 0.79 lr 0.99 sulca 0.58
+   after the step, true order      complete 0/6, holds 0/6, last 0.12-0.14 | brain 0.99 ventr 0.75 burde 0.67 thick 0.77 tempo 0.77 lr 0.99 sulca 0.54
+   after the step, RESIT's order   complete 0/6, holds 0/6, last 0.11-0.13 | brain 0.99 ventr 0.75 burde 0.66 thick 0.75 tempo 0.77 lr 0.98 sulca 0.54
+   the step on the readings        complete 6/6, holds 0/6, last 0.37-0.37 | brain 1.00 ventr 0.98 burde 1.00 thick 0.99 tempo 0.99 lr 1.00 sulca 0.99
+   RESIT's order: edges reversed per set-seed [3, 3, 3, 3, 3, 3, 2, 3, 3, 2, 3, 3] (of 6)
+
+S10a, identification at .4 (0 of 6): fails
+S10b, complete after the step at .4, true order (6 of 6; code batches 5, ordinary 1): works
+S10c, holds after the step at .4, true order (6 of 6; ordinary 0, code batches 1): works
+S10d, tight coupling, complete after the step, true order (0 of 6; every batching 0): fails

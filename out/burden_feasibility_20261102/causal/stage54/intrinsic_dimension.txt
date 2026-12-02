@@ -1,0 +1,142 @@
+ssl_uni_jitter_nopatch_restail_t104_causal_nofield_predict1_c24_20k
+ssl_uni_jitter_nopatch_restail_t104_causal_nofield_predict1_c24_20k_s2
+ssl_uni_jitter_nopatch_restail_t104_causal_nofield_predict1_c10_20k
+ssl_uni_jitter_nopatch_restail_t104_causal_nofield_fixedpos_predict1_c10_20k
+ssl_uni_jitter_nopatch_restail_t104_causal_nofield_fixedpos_predict1_c10_20k_s2
+ssl_uni_jitter_nopatch_restail_t104_causal_nofield_fixedpos_abl_codebatch_predict1_c10_20k
+ssl_uni_jitter_nopatch_restail_t104_causal_nofield_fixedpos_abl_codebatch_predict1_c10_20k_s2
+ssl_uni_jitter_nopatch_restail_t104_causal_nofield_fixedpos_predict1_c8_20k
+calibration for out/burden_feasibility_20261102/bank_causal_nofield
+calibration for out/burden_feasibility_20261102/bank_causal_nofield_fixedpos
+out/burden_feasibility_20261102/bank_causal_nofield: calibration on 1000 test subjects
+                                         TwoNN N TwoNN N/2 TwoNN N/4 TwoNN N/8   MLE k10   MLE k20
+    latents (7 factors)                     6.37      6.57      6.61      6.05      6.10      5.83
+    latents (7 + lesion centre)             8.09      7.96      7.12      7.28      7.16      6.84
+    10 latents -> 10 units, noise 0.0       6.99      6.79      6.52      6.42      6.39      6.06
+    10 latents -> 10 units, noise 0.1       7.29      7.12      6.81      6.51      6.57      6.23
+    10 latents -> 10 units, noise 0.3       8.14      8.09      7.70      7.17      7.47      7.04
+    Gaussian, 10 units                      9.58      9.34      9.11      9.00      9.14      8.81
+    10 latents -> 24 units, noise 0.0       7.95      7.79      7.34      7.14      7.07      6.73
+    10 latents -> 24 units, noise 0.1       8.52      8.18      7.71      7.35      7.40      6.98
+    10 latents -> 24 units, noise 0.3      11.41     10.59      9.92      9.17      9.63      8.79
+    Gaussian, 24 units                     18.48     17.02     17.57     16.93     17.42     16.59
+
+  ssl_uni_jitter_nopatch_restail_t104_causal_nofield_predict1_c24_20k  step 20000, 24 units
+   T1
+    code                                    7.85      8.02      8.10      8.30      7.60      7.85
+    code on the sphere                      7.69      7.76      8.12      8.27      7.43      7.60
+    backbone GAP                            8.81      9.20      9.22      9.64      8.94      8.93
+    twin code                              15.50     15.49     14.35     13.33     13.57     12.64
+    twin GAP                               10.53      9.91      8.50      8.10      8.35      7.34
+   FLAIR
+    code                                    8.23      7.47      8.05      8.17      7.75      7.82
+    code on the sphere                      7.81      7.14      7.94      8.17      7.50      7.61
+    backbone GAP                            9.25      9.70      9.30     10.00      8.85      8.79
+    twin code                              14.30     14.36     13.57     13.34     13.08     12.07
+    twin GAP                               10.60      9.87      9.37      7.81      8.78      7.36
+  ssl_uni_jitter_nopatch_restail_t104_causal_nofield_predict1_c24_20k_s2  step 20000, 24 units
+   T1
+    code                                    7.84      7.69      7.88      7.91      7.75      7.88
+    code on the sphere                      7.58      7.54      7.84      7.76      7.57      7.67
+    backbone GAP                            8.80      9.14      9.15      9.83      8.90      8.79
+    twin code                              14.99     14.50     13.86     13.03     13.57     12.57
+    twin GAP                               11.22     10.06      8.61      7.49      8.30      7.33
+   FLAIR
+    code                                    7.94      7.96      7.92      8.13      7.95      8.01
+    code on the sphere                      7.68      7.66      7.97      8.15      7.73      7.81
+    backbone GAP                            9.70      9.72      9.29      9.25      8.91      8.85
+    twin code                              16.12     15.21     13.78     12.14     13.11     12.40
+    twin GAP                               10.71     10.33      9.51      8.10      8.84      7.72
+  ssl_uni_jitter_nopatch_restail_t104_causal_nofield_predict1_c10_20k  step 20000, 10 units
+   T1
+    code                                    6.43      6.54      6.78      6.76      6.53      6.56
+    code on the sphere                      6.33      6.18      6.44      6.51      6.31      6.36
+    backbone GAP                            7.48      7.82      7.97      8.12      7.63      7.56
+    twin code                               8.90      8.76      8.51      8.66      8.50      8.18
+    twin GAP                               10.53      9.91      8.50      8.10      8.35      7.34
+   FLAIR
+    code                                    6.62      6.38      6.56      6.49      6.51      6.62
+    code on the sphere                      6.57      6.22      6.16      6.23      6.29      6.41
+    backbone GAP                            8.49      8.03      8.16      8.32      7.82      7.62
+    twin code                               8.96      9.04      8.64      8.62      8.56      8.16
+    twin GAP                               10.60      9.87      9.37      7.81      8.78      7.36
+
+out/burden_feasibility_20261102/bank_causal_nofield_fixedpos: calibration on 1000 test subjects
+                                         TwoNN N TwoNN N/2 TwoNN N/4 TwoNN N/8   MLE k10   MLE k20
+    latents (7 factors)                     6.37      6.57      6.61      6.05      6.10      5.83
+    latents (7 + lesion centre)             5.84      5.89      5.73      5.28      5.54      5.39
+    10 latents -> 8 units, noise 0.0        5.54      5.33      5.10      4.98      5.04      4.85
+    10 latents -> 8 units, noise 0.1        6.08      5.68      5.46      5.30      5.33      5.09
+    10 latents -> 8 units, noise 0.3        6.85      6.70      6.41      6.22      6.30      6.01
+    Gaussian, 8 units                       7.64      8.04      7.62      7.55      7.56      7.31
+    10 latents -> 10 units, noise 0.0       5.45      5.39      5.10      5.05      5.19      5.01
+    10 latents -> 10 units, noise 0.1       5.98      5.85      5.53      5.30      5.57      5.29
+    10 latents -> 10 units, noise 0.3       7.94      7.58      7.05      6.74      7.06      6.54
+    Gaussian, 10 units                     10.05     10.08      9.26      8.68      9.10      8.79
+
+  ssl_uni_jitter_nopatch_restail_t104_causal_nofield_fixedpos_predict1_c10_20k  step 20000, 10 units
+   T1
+    code                                    5.79      5.69      5.60      5.61      5.45      5.48
+    code on the sphere                      5.57      5.54      5.38      5.45      5.22      5.29
+    backbone GAP                            7.50      7.47      7.29      6.84      6.62      6.33
+    twin code                               9.28      9.42      9.20      8.59      8.77      8.36
+    twin GAP                                9.92      9.06      8.10      7.29      7.85      6.90
+   FLAIR
+    code                                    6.06      5.47      5.59      5.34      5.60      5.51
+    code on the sphere                      5.85      5.43      5.43      5.24      5.40      5.31
+    backbone GAP                            7.38      6.89      7.05      6.54      6.70      6.32
+    twin code                               8.58      8.90      8.37      8.24      8.40      7.94
+    twin GAP                                9.51      9.41      8.42      7.13      7.94      6.84
+  ssl_uni_jitter_nopatch_restail_t104_causal_nofield_fixedpos_predict1_c10_20k_s2  step 20000, 10 units
+   T1
+    code                                    5.99      5.98      6.02      5.90      5.65      5.72
+    code on the sphere                      5.72      5.76      5.85      5.64      5.42      5.47
+    backbone GAP                            7.64      7.20      6.66      6.66      6.66      6.52
+    twin code                               9.34      9.53      9.17      9.33      8.94      8.54
+    twin GAP                                9.50      8.88      7.48      7.00      7.78      6.74
+   FLAIR
+    code                                    6.06      5.80      5.97      6.09      5.82      5.79
+    code on the sphere                      5.82      5.63      5.84      5.95      5.55      5.56
+    backbone GAP                            7.45      7.01      7.09      6.58      6.67      6.40
+    twin code                               9.18      8.50      8.23      8.07      8.21      7.94
+    twin GAP                               10.13      8.56      8.00      7.14      7.88      6.89
+  ssl_uni_jitter_nopatch_restail_t104_causal_nofield_fixedpos_abl_codebatch_predict1_c10_20k  step 20000, 10 units
+   T1
+    code                                    6.23      6.13      5.80      5.07      5.20      4.85
+    code on the sphere                      6.34      6.02      5.82      5.40      5.30      4.99
+    backbone GAP                            7.60      7.52      6.92      6.40      6.68      6.47
+    twin code                               9.28      9.42      9.20      8.59      8.77      8.36
+    twin GAP                                9.92      9.06      8.10      7.29      7.85      6.90
+   FLAIR
+    code                                    5.97      5.71      5.62      5.06      5.29      4.97
+    code on the sphere                      6.31      6.24      5.95      5.40      5.43      5.08
+    backbone GAP                            7.29      7.25      6.99      6.69      6.73      6.47
+    twin code                               8.58      8.90      8.37      8.24      8.40      7.94
+    twin GAP                                9.51      9.41      8.42      7.13      7.94      6.84
+  ssl_uni_jitter_nopatch_restail_t104_causal_nofield_fixedpos_abl_codebatch_predict1_c10_20k_s2  step 20000, 10 units
+   T1
+    code                                    6.30      5.94      5.78      5.50      5.53      5.17
+    code on the sphere                      6.47      6.06      5.83      5.42      5.58      5.21
+    backbone GAP                            7.60      7.53      7.04      6.79      6.64      6.33
+    twin code                               9.34      9.53      9.17      9.33      8.94      8.54
+    twin GAP                                9.50      8.88      7.48      7.00      7.78      6.74
+   FLAIR
+    code                                    5.75      5.83      5.69      5.21      5.36      5.15
+    code on the sphere                      5.94      5.79      5.72      5.20      5.42      5.11
+    backbone GAP                            7.57      7.17      7.13      6.62      6.71      6.37
+    twin code                               9.18      8.50      8.23      8.07      8.21      7.94
+    twin GAP                               10.13      8.56      8.00      7.14      7.88      6.89
+  ssl_uni_jitter_nopatch_restail_t104_causal_nofield_fixedpos_predict1_c8_20k  step 20000, 8 units
+   T1
+    code                                    5.00      5.07      5.24      5.33      5.27      5.29
+    code on the sphere                      4.79      4.91      5.04      5.17      5.14      5.13
+    backbone GAP                            6.85      7.00      6.65      6.38      6.44      6.18
+    twin code                               7.52      7.60      7.45      7.40      7.47      7.17
+    twin GAP                                9.92      9.06      8.10      7.29      7.85      6.90
+   FLAIR
+    code                                    5.65      5.39      5.42      5.56      5.38      5.38
+    code on the sphere                      5.58      5.21      5.06      5.29      5.12      5.14
+    backbone GAP                            6.78      6.72      6.58      6.50      6.54      6.20
+    twin code                               7.69      7.66      7.64      7.19      7.29      6.96
+    twin GAP                                9.51      9.41      8.42      7.13      7.94      6.84
+
