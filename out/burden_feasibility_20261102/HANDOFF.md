@@ -169,17 +169,95 @@ Repo-wide conventions are in `CLAUDE.md` at the root.
   - **Read this way, the crops (S12, S13) are complete in every crop arm:** 6 of 6 at 7, 11 and 18 units, against
     0–3 of 6 for whole views at the same widths.
   - **But read on the whole view, crops plus whole views at 7 units are not complete (0 of 6).** And on the main
-    bank the method's charts already give completeness (stage 96: 18 of 18 at |C|; stage 97: 10 of 10).
-  - **The open comparison is crops against the method itself,** and on banks where the method's completeness is
-    not consistent: stage 92 A, 5 of 10 complete at 11 units; stage 85 E2, no complete wide code on the second bank.
+    bank the method's charts already hold when read non-linearly (stage 96: 18 of 18 at |C|; stage 97: 10 of 10).
+  - **The open comparison is crops against the method itself,** and on the harder banks.
+  - **Corrected 3 Dec about 15:45** (a read-only search of both handoff files, checked against the source lines).
+    - The counts above are not all the same measure. Stage 96's and 97's are the kernel hold: both kernel-ridge
+      values at least .40 in both views (line "A code holds non-linearly …" in stage 96). They are not .7 of the
+      ceiling, a rule used only in the simulations S6–S13.
+    - The harder-bank counts I cited before (stage 92 A's 5 of 10, stage 85 E2's none; also finding 10's 0 of 5,
+      0 of 19 and 4 of 10) are linear hold counts. Stage 92's adds a section-accuracy condition.
+    - So the harder banks were never read non-linearly, and whether the method's completeness is inconsistent there
+      is open. Stage 116 reads them (section 6).
 - **3 Dec, about 15:20: stage 114 read. Rule X levels off,** but slowly. The calibrated width is 16.78 at 256 units
   against 15.65 at 128 (+1.13). The rise per doubling goes 3.10, 1.41, 1.13, and all three seeds rise about 2.5 from
   64 to 256. ADNI's calibrated width is about 16–17 at 256 units and still gaining about 1 per doubling.
+  - **Corrected about 15:50** (described, post hoc; Codex's code audit, item 3). The calibration's view noise
+    (.025 at most) was below ADNI's own (.06–.07). At ADNI's measured noise the calibrated widths are about 2 lower:
+    13.54 at 128 units and 14.24 at 256 (+0.69). Rule X still levels off. So quote about 14 at 256 units at ADNI's
+    noise, or 16–17 at the calibration's (section 6, stage 114).
 - **3 Dec, about 15:20: stage 115b read.**
   - **The kernel test (primary) fails B2** (Δ −0.06 to +0.22). The image block links to age, sex and MMSE for
     codes and twins alike, and never to NfL, p-tau217 or Aβ42/40.
   - **The linear block test is unresolved** (Δ +0.58 to +1.32), with stage 115's NfL and GFAP pattern.
   - So the code's extra biomarker links depend on a linear test and do not survive the kernel test.
+- **3 Dec, about 15:40: check S14 and the autoencoder comparison settle it: the NfL link is not claimed.**
+  - S14 (section 5; synthetic, ADNI-shaped): the kernel test is not underpowered. It finds real image–NfL links as
+    often as the linear test.
+  - But with no link and NfL and the image both depending on age non-linearly, the linear test reports one in 30% of
+    draws, and the kernel test in none. Verdict: spurious only.
+  - The other session's autoencoder comparison (read in its block): a reconstruction autoencoder, and even an
+    untrained one, links NfL by the linear test (.42–1.00).
+  - So ADNI's linear NfL link most likely reflects non-linear age, not anatomy the method found.
+- **3 Dec, about 15:40: stage 116 started** (section 6). It reads the harder banks' existing codes non-linearly,
+  since a search of both handoffs (corrected in the 11:25 entry) found they were only ever read linearly.
+- **3 Dec, 15:46: stage 116 read, and the completeness table (the user's step 2).** Complete means both kernel-ridge
+  values (own parts' last value, ventricle–burden worst direction) are at least .40 in both views (stage 96's rule).
+  In the simulations it means every own part is at least .7 of the ceiling.
+
+  | bank | representation | complete, non-linear | linear holds | source |
+  |---|---|---|---|---|
+  | main | trained 10u, code batches | 15 of 15 | 15 of 15 | 116 |
+  | main | trained 10u, no code batches | 0 of 5 | 0 of 5 | 116 |
+  | main | 7u charts at \|C\| of 10u parents | 9 of 9; 10 of 10 | 7 of 9; 6 of 10 | 96 A1; 97 F4 |
+  | main | 8u charts at \|C\| + 1 | 14 of 14 (main and quarter) | 14 of 14 | 96 |
+  | main | trained 8u (matched width): holders; failures | 8 of 8; 1 of 7 | 8 of 8; 0 of 7 | 96 A2 |
+  | main | trained 16–32u | all 15 | all 15 | 99 |
+  | quarter | trained 8u | 0 of 5 | 0 of 5 | 116 |
+  | quarter | trained 10u | **8 of 10** | 4 of 10 | 116 |
+  | quarter | trained 11u | 7 of 10 | 5 of 10 | 116 |
+  | quarter | 8u charts at \|C\| of 10–11u parents | 9 of 9 | 1 of 9 | 96 A1 |
+  | quarter | 6u charts (below \|C\|, control) | 0 of 4 | 0 of 4 | 96 A3 |
+  | drawn | trained 13u | **0 of 10** | 0 of 10 | 116 |
+  | drawn | trained 12, 14, 16u | 0 of 3 each | 0 of 3 each | 116 (stage 79's codes) |
+  | main | trained 8u, the recipe (matched width) | 6 of 10 | 5 of 10 | 116 |
+  | main | trained 8u, AnInfoNCE; Euclidean E | 7 of 10; 7 of 10 | 1 of 10; 3 of 10 | 116 (stages 100, 111) |
+  | main | trained 8u, plain batches: plain InfoNCE; Euclidean EP | 0 of 10; 0 of 10 | 0 of 10; 0 of 10 | 116 (stages 110, 111) |
+  | independent | 7u charts | 10 of 10 | 6 of 10 | 102 K3 |
+  | simulation | overlap or crop views (S10–S13) | 6 of 6 in every overlap or crop arm | 0–6 of 6 | S10–S13 |
+  | simulation | whole views at the same width (S11–S13) | 0–3 of 6 | 0 of 6 | S11–S13 |
+
+  - **Reading:**
+    - Read non-linearly, the method is consistently complete on the main bank. Its charts at |C| and |C| + 1 are
+      complete on the quarter bank too (9 of 9, 14 of 14).
+    - The quarter bank's trained 10–11u codes are mostly complete (15 of 20).
+    - It fails where the lesion's exact position is shared (drawn bank, 0 of 19 at 12–16u) and without code batches
+      (0 of 5 at 10u; 0 of 10 at 8u, twice).
+    - **Matched width is not consistent even non-linearly:** the recipe at 8 units is 6 of 10, and the best loss
+      variants 7 of 10. So the method's train-wide-then-chart step is what makes completeness consistent: charts at
+      |C| are 19 of 19 and wide codes 15 of 15.
+  - ADNI has no factors, so no completeness count.
+- **3 Dec, 15:40–15:46: the user's step 1 also covered GFAP and amyloid/tau,** asked "what about GFAP? and
+  amyloid/tau?".
+  - GFAP: the code links it more than the twin in every analysis (kernel .02–.10 against .00; linear .12–.50 against
+    .00), and unlike NfL the autoencoder does not. But GFAP rises with age, and S14 simulated the age artefact only
+    for NfL.
+  - Proposed, not run: the linear block test on ADNI with age entered non-linearly (a spline), and a marginal
+    image–p-tau217 test. A small cluster CPU job, waiting for the user's go-ahead.
+  - p-tau217 and Aβ42/40 never link to the image in any block-level graph, for either test, code, twin or
+    autoencoder. They link through APOE4 and MMSE.
+- **3 Dec, about 15:50: Codex's code audit triaged** (`CODE_AUDIT_20261203.md`, response section at its end).
+  Nothing is committed.
+  - **Tools fixed; no recorded result changes:**
+    - `adni_width.chart` writes subject IDs and the parent's step into chart files. `adni_anchors` and
+      `biomarker_graph.load_chart` stop on reordered rows. Older charts still load and are named.
+    - `block_graph.linear_p` is rank-aware: a constant column gave p = 2.6e-42 and now gives 1. On full-rank inputs
+      it is unchanged (21 of 21 S14 graphs identical).
+    - `chart` no longer crashes when every requested width is wider than the shared part.
+  - **Stage 114 calibration at ADNI's noise:** see the correction under the stage 114 read above.
+  - **No action:** the autoencoder's validation-based epoch choice (it claims no link), and checkpoint resume order
+    (deliberate).
+  - Cluster jobs load stage-folder copies, so the fixes apply only once a stage copies the new files.
 - **3 Dec, about 15:20: training quality of every ADNI code, at the user's question** ("have we tested these results
   for alignment quality etc? how sure can we be that the model is being trained well").
   - Read from warm.py's own evaluation lines, which run every 2,000 steps on validation subjects; step 0 is the
@@ -290,7 +368,9 @@ Repo-wide conventions are in `CLAUDE.md` at the root.
   copied stage 90's exports to its scratchpad for about 20 minutes before the other session pointed to the rule; the
   copies were deleted.)
 - **Another Claude session may be working in the same tree** (it writes under `causal/stage78`–`83`). Do not touch
-  its files; agree stage numbers before using one (the next free number is 116; multiview-crl-e0 plans 116 for an autoencoder baseline, paused). 115 and its
+  its files; agree stage numbers before using one (the next free number is 117). 116 is multiview-crl-e0's non-linear re-read of the harder banks' existing codes
+  (claimed 3 Dec about 15:45; the user asked for it, step 2 of the recommendations). The autoencoder baseline once
+  planned as 116 became the other session's stage 115b follow-up. 115 and its
   extension 115b (the image as one block node) are multiview-crl-e0's causal discovery on ADNI's codes with
   plasma biomarkers (claimed 3 Dec about 11:00; the user asked for it; writes under `causal/stage115/`). 114 is multiview-crl-e0's 256-unit ADNI
   codes (stage 113's design one width up; claimed 3 Dec about 10:15; the user asked for it). 113 is multiview-crl-e0's wider ADNI
@@ -1287,6 +1367,29 @@ Repo-wide conventions are in `CLAUDE.md` at the root.
     - **If (S) holds:** the NfL link is not claimed.
   - **Expectation** (confidence low): (S) holds. NfL rises steeply with age, and linear conditioning cannot remove
     that. (P) may also hold at small γ.
+  - **Read 3 Dec 15:40** (`causal/stage115/s14.txt`; the run took 15:30–15:39). **Verdict: spurious only.**
+
+    | scenario | γ | κ | linear f(NfL) | kernel f(NfL) |
+    |---|---|---|---|---|
+    | P0 | 0 | 0 | .00 | .00 |
+    | P1 | .1 | 0 | .10 | .05 |
+    | P2 | .2 | 0 | .45 | .35 |
+    | P3 | .3 | 0 | .85 | .90 |
+    | S1 | 0 | .5 | .00 | .00 |
+    | S2 | 0 | 1.0 | **.30** | **.00** |
+    | PS | .2 | 1.0 | .75 | .40 |
+
+    - **(P) does not hold.** The kernel test detects a real monotone link about as often as the linear test.
+    - **(S) holds.** With no link but a strong non-linear age dependence in both NfL and the image, the linear test
+      links them in 30% of draws and the kernel test never does. With a real link it adds a spurious part on top (PS:
+      .75 against .40).
+    - Sanity checks: image–age 1.00 for both tests; image–MMSE .80–.95.
+    - Expectation: (S) right; (P) "may also hold" wrong.
+    - **Reading for ADNI.** Stage 115b's kernel test would have found a real image–NfL link of moderate strength, and
+      found none; the linear test's .54–.56 fits non-linear age confounding. The stage 115 autoencoder comparison
+      agrees: an untrained encoder links NfL linearly (.42–.48).
+    - **The NfL link is not claimed.** Linear-test biomarker links on ADNI need the kernel test, or age entered
+      non-linearly, before they mean anything.
 
 ## 6. Running now (rules fixed before the runs; full text in the archive's section 9)
 
@@ -4602,6 +4705,19 @@ Repo-wide conventions are in `CLAUDE.md` at the root.
     again.
   - **Training quality at 256 units** (logs, step 20,000): the recalibrated cross-view top-1 among the validation
     subjects is .967–.980 (.988–.999 among 32). See the 3 Dec training-quality entry in section 1 for every width.
+  - **Described, post hoc (3 Dec about 15:50; Codex's code audit, item 3; the expectation was written in the script
+    before it ran).** The calibration drew view noise ratios of 0, .005 and .025, but ADNI's codes measure .051–.063
+    at 128 units and .069–.072 at 256.
+    - Redrawn at each width's median ADNI noise (.0602 and .0693), in the four (law, sigma) pairs, ten draws per
+      width: `causal/stage114/noise_sensitivity.py`, summary `noise_sensitivity.txt`.
+    - T_128 = 13.54 and T_256 = 14.24, so +0.69. With both widths at .0602 the rise is +1.13; at .0693, +1.32. By
+      seed, +1.95, +0.37 and +0.13.
+    - Rule X's verdict stands under every version: levels off. The calibrated level is about 2 lower, so ADNI's width
+      at 256 units reads about 14 at its own noise, against 16–17 at the calibration's.
+    - The expectation held: noise raises TwoNN at a fixed width, so the widths fall, and ADNI's noise grows with the
+      code's width, so the matched rise is smaller than +1.13.
+    - The synthetic noise lands on target at sigma 1.5 and about .02 high at sigma .75. Stage 108's generator sets it
+      before standardizing, and the original conditions overshot the same way.
 
 ### Stage 114 follow-up: fresh matched seeds and anatomy retention
 
@@ -4955,6 +5071,96 @@ Repo-wide conventions are in `CLAUDE.md` at the root.
   `biomarker_graph.py` from `causal/stage115/`. Run `job.sh` from the cluster checkout root.
   The job uses an A100 and Stage 115b's installed graph dependencies.
   The aggregate comparison is `adni/stage115b_autoencoder/graphs.csv`; exports stay on the cluster.
+- **Read by multiview-crl-e0 at the user's request, 3 Dec about 15:35** (copied `graphs.csv` after the subject-ID
+  check; 50 subsamples; background knowledge on). The rows give the share of subsamples in which the image block
+  links each node.
+  - **Kernel test, all subjects:** no representation links p-tau217, and NfL hardly at all. The autoencoder links
+    NfL .00 / .12 (T1 / FLAIR), its untrained version .10 / .00, the chart .00 / .00 and its twin .00 / .00.
+    - MMSE links the chart (.60 / .94) and twin (.48 / .98) more than the autoencoder (.16 / .04).
+    - The untrained autoencoder links Aβ42/40 in FLAIR (.64).
+  - **Linear test, all subjects:** the autoencoder links NfL .06 / **1.00** and MMSE 1.00 / 1.00. The chart links
+    NfL .18 / .02 and GFAP .30 / .50. **The untrained autoencoder links NfL .48 / .42** and Aβ42/40 .44 in FLAIR.
+  - **Held-out subjects, kernel test:** none of the four links any disease marker beyond .04.
+  - **Reading.** A linear-test NfL link is not specific to contrastive training: reconstruction codes and even an
+    untrained encoder show it. With stage 115b, the biomarker links are not evidence for the method.
+
+### Stage 116: are the harder banks' codes complete when read non-linearly? (no training; rules written 3 Dec about 15:40, before any of its results; the user asked for it: "yes let's do 1 and 2", step 2 being "re-score the evidence by your completeness criterion")
+
+- **Why.** The user's criterion is consistent completeness, read non-linearly (11:25). The results that show the
+  method failing were all read linearly: the drawn bank (0 of 19), the quarter bank (stage 87's 4 of 10, stage 92 A's
+  5 of 10) and no code batches (stage 85's 0 of 5). Only the main bank's codes and charts were read non-linearly
+  (stages 96–99, 102 K3, 104). This stage reads the harder banks' existing codes with stage 96's kernel readout,
+  unchanged.
+- **Codes** (existing bundles on the PC; test subjects; no new training):
+  - drawn bank, 13 units, seeds 46–55 (stage 85 D13cb);
+  - quarter bank, 10 units, seeds 56–65 (stage 87);
+  - quarter bank, 11 units, seeds 56–65 (stage 92 A);
+  - quarter bank, 8 units, seeds 56–60 (stage 87 S8cb);
+  - main bank, 10 units without code batches, seeds 36–40 (stage 85 F10uni);
+  - **references:** main bank, 10 units with code batches, seeds 36–40 (stage 85) and 66–75 (stage 97).
+- **Readout:** `causal/stage96/nonlinear_complete.py measure`, unchanged. Per code and view it reads two measures,
+  the own-parts spectrum's last value and the ventricle–burden plane's worst direction, each by ridge and by kernel
+  ridge. **A code is complete when both kernel values are at least .40 in both views** (stage 96's rule).
+- **Rule C, per group:**
+  - **consistent** if at least 80% of the codes are complete (8 of 10, 4 of 5);
+  - **inconsistent** if 60% or fewer (6 of 10, 3 of 5);
+  - otherwise unresolved.
+- **Described:** every code's kernel and ridge values, and the comparison with each group's linear count.
+- **Expectation** (confidence low):
+  - the references are consistent (at least 14 of 15);
+  - no code batches: 1–3 of 5;
+  - quarter 10 and 11 units: 6–9 of 10, higher than read linearly;
+  - drawn bank 13 units: 0–3 of 10, since burden's and sulcal's own parts stayed .23–.44 linearly;
+  - quarter 8 units: 0–2 of 5.
+- **Run:** on the PC, `nice -n 10`, one group at a time, after S14 (the user's step 1).
+- **Read 3 Dec 15:46** (`causal/stage116/summary.txt`, per-group `*.json` and `*.txt`; the run took 15:40–15:46).
+  Files: `run_stage116.sh` and `summarize.py`.
+
+  | group | complete, kernel | rule C | linear | weakest kernel value per code |
+  |---|---|---|---|---|
+  | main, 10 units, code batches (references) | 15 of 15 | consistent | 15 of 15 | .58–.66 |
+  | main, 10 units, no code batches | 0 of 5 | inconsistent | 0 of 5 | .11–.37 |
+  | quarter, 8 units | 0 of 5 | inconsistent | 0 of 5 | .12–.28 |
+  | quarter, 10 units | **8 of 10** | **consistent** | 4 of 10 | .27–.60 |
+  | quarter, 11 units | 7 of 10 | unresolved | 5 of 10 | .34–.60 |
+  | drawn, 13 units | **0 of 10** | inconsistent | 0 of 10 | .07–.34 |
+
+  - **Read non-linearly, the quarter bank is mostly complete at 10–11 units** (15 of 20, against 9 of 20 linearly).
+    Its linear failures were largely non-linear encoding, not loss. The two incomplete 10-unit codes (s59, s62) and
+    the three 11-unit ones (s56, s62, s65) sit at .34–.42, just under the bar.
+  - **The drawn bank is not complete even non-linearly** (0 of 10, weakest values .07–.34). Where the lesion's exact
+    position is shared content, it crowds out the weakest own parts. This is the method's real limit, not a readout
+    artefact.
+  - **Without code batches the main bank's codes are incomplete either way** (0 of 5). Code batches are required.
+  - **Expectation:** references, the quarter bank at 10–11 units, the drawn bank and the quarter bank at 8 units
+    right. No code batches wrong (0 of 5, not 1–3).
+- **Extended 3 Dec about 15:59, before these groups ran,** to finish the table (the user: "yes"). Same readout and
+  rule C.
+  - Matched width on the main bank, 8 units, seeds 6–15 each:
+    - the recipe (`codebatch_predict1_c8`);
+    - stage 100's AnInfoNCE;
+    - stage 110's plain InfoNCE;
+    - stage 111's Euclidean loss, E (`codebatch_predict1_euc`) and EP (`plain_euc`).
+  - Stage 79's drawn-bank codes at 12, 14 and 16 units, seeds 42, 3 and 4. With 3 codes, rule C reads 3 of 3
+    consistent, 1 or fewer inconsistent, 2 unresolved.
+  - **Expectation:**
+    - the recipe at 8 units about half complete, as it about half holds;
+    - plain InfoNCE 0–2 of 10;
+    - AnInfoNCE and Euclidean E near their kernel last-value counts (7 of 10), EP 0 of 10;
+    - the drawn bank at 12–16 units 0–1 of 3 per width.
+- **Extension read 3 Dec 16:06** (`summary.txt` rewritten; `run_stage116b.sh`; the run took 15:59–16:06).
+  - Main bank, 8 units:
+    - the recipe 6 of 10, inconsistent (linear 5 of 10; weakest kernel values .07–.67);
+    - AnInfoNCE 7 of 10, unresolved (linear 1);
+    - plain InfoNCE 0 of 10 (weakest .01–.23);
+    - Euclidean E 7 of 10, unresolved (linear 3);
+    - Euclidean EP 0 of 10 (weakest −.02 to .11).
+  - Drawn bank, 12, 14 and 16 units: 0 of 3 each (weakest .06–.37).
+  - Expectation: right in every group.
+  - **Reading:**
+    - At matched width, completeness depends on the seed even read non-linearly (6–7 of 10 with code batches).
+    - Plain batches never give it (0 of 20).
+    - The drawn bank fails at every width tried (0 of 19).
 
 ### Not scored: stage 79 (scored in stage 89 C, 27 Nov; the section below is the earlier note)
 
@@ -5008,6 +5214,8 @@ Repo-wide conventions are in `CLAUDE.md` at the root.
 | 91 | where is the quarter bank's section lost (code, head, pooling)? | mostly a probe effect: code .94 nonlinear (.87 linear), backbone .98; not the pooling; burden lost after it | – |
 | 92 | the quarter bank at 11 units (|C| + 3); the backbone's shared part charted | A1 fails (5 of 10 complete, every holder; the cross-seed pick is complete, 25/25 pairs), A2 fails (2 of 5: the width reads 7, one under |C|; 9-unit charts 5 of 5, post hoc); B fails (0 of 10 backbone charts hold) | – |
 | 93 | does a higher learning rate speed seed 4's repair (1e-4, 3e-4, 1e-3 from 180,000 steps)? | unresolved by the letter: no arm holds; 3e-4 is .020 / .030 above the control (not faster, no cost); 1e-3 drops the last value to .08 / .11 and costs brain .06; the route is dropped | 77 |
+| 116 | are the harder banks' codes complete when read non-linearly (stage 96's kernel readout, existing codes)? | references 15 of 15; quarter 10u 8 of 10 (linear 4) and 11u 7 of 10 (linear 5); drawn 0 of 19 at 12–16u; no code batches 0 of 5; quarter 8u 0 of 5; main 8u recipe 6 of 10, AnInfoNCE and Euclidean E 7 of 10, plain batches 0 of 20. The quarter bank's linear failures were mostly non-linear encoding; the drawn bank's and matched width's are real | – |
+| S14 | do 115b's kernel and linear block tests disagree on NfL from power or from a spurious link? | spurious only: the kernel test finds real links as often as the linear one; with non-linear age effects and no link, the linear test links in 30% of draws and the kernel test in none; ADNI's NfL link is not claimed | – |
 | 115b | the same graph with the image as one block node (kernel and linear block tests, 50 subsamples of 80%) | kernel (primary): B2 fails (Δ −0.06 to +0.22): the image links age, sex and MMSE for codes and twins alike, never NfL; linear: unresolved (Δ +0.58 to +1.32), stage 115's NfL and GFAP pattern | – |
 | 114 | does ADNI's calibrated width stop growing between 128 and 256 units? | rule X levels off (16.78 against 15.65, +1.13); per doubling 3.10, 1.41, 1.13; all three seeds rise about 2.5 from 64 to 256, so slow growth, not a stop | – |
 | 115 | in a PC graph with age, sex, education, APOE4, plasma p-tau217, Aβ42/40, NfL, GFAP and MMSE, do the method's ADNI charts (11, 14 units) link to them where their untrained twins (same width) do not? plain and with background knowledge | B1 unresolved in both (Δ +0.60, +0.17, +1.08, +0.69; 570 subjects): charts link NfL (.50–.74 vs .10–.32) and GFAP (.15–.48 vs .06–.14) far more often, MMSE slightly more; neither links p-tau217 or Aβ42/40 directly; background knowledge only fixes the direction at age and sex | – |

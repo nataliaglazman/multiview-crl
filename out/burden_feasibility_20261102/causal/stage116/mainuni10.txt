@@ -1,0 +1,5 @@
+mainuni10_s36    linear last +0.03/+0.01 pair +0.24/+0.25 fails | kernel last +0.14/+0.17 pair +0.30/+0.32 fails
+mainuni10_s37    linear last +0.00/+0.02 pair +0.10/+0.11 fails | kernel last +0.11/+0.15 pair +0.19/+0.24 fails
+mainuni10_s38    linear last +0.09/+0.08 pair +0.24/+0.24 fails | kernel last +0.27/+0.22 pair +0.39/+0.36 fails
+mainuni10_s39    linear last +0.16/+0.13 pair +0.39/+0.37 fails | kernel last +0.37/+0.41 pair +0.53/+0.53 fails
+mainuni10_s40    linear last +0.03/+0.00 pair +0.24/+0.18 fails | kernel last +0.21/+0.14 pair +0.37/+0.27 fails

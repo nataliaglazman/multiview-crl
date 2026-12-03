@@ -1,0 +1,10 @@
+main8euc_s6      linear last +0.31/+0.31 pair +0.31/+0.32 fails | kernel last +0.47/+0.51 pair +0.48/+0.51 holds
+main8euc_s7      linear last +0.30/+0.30 pair +0.31/+0.31 fails | kernel last +0.54/+0.54 pair +0.55/+0.54 holds
+main8euc_s8      linear last +0.29/+0.32 pair +0.54/+0.54 fails | kernel last +0.54/+0.59 pair +0.62/+0.64 holds
+main8euc_s9      linear last +0.24/+0.23 pair +0.26/+0.26 fails | kernel last +0.40/+0.36 pair +0.44/+0.39 fails
+main8euc_s10     linear last -0.00/-0.00 pair +0.53/+0.47 fails | kernel last +0.29/+0.34 pair +0.60/+0.56 fails
+main8euc_s11     linear last +0.55/+0.52 pair +0.57/+0.54 holds | kernel last +0.63/+0.61 pair +0.64/+0.63 holds
+main8euc_s12     linear last +0.48/+0.51 pair +0.51/+0.52 holds | kernel last +0.64/+0.62 pair +0.64/+0.62 holds
+main8euc_s13     linear last +0.38/+0.38 pair +0.55/+0.54 fails | kernel last +0.62/+0.61 pair +0.66/+0.64 holds
+main8euc_s14     linear last +0.45/+0.40 pair +0.53/+0.49 holds | kernel last +0.63/+0.61 pair +0.64/+0.62 holds
+main8euc_s15     linear last +0.07/+0.06 pair +0.16/+0.16 fails | kernel last +0.17/+0.15 pair +0.25/+0.22 fails

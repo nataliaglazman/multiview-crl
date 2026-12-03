@@ -1,0 +1,10 @@
+main8plaineuc_s6 linear last -0.01/-0.01 pair +0.05/+0.06 fails | kernel last +0.00/-0.01 pair +0.07/+0.07 fails
+main8plaineuc_s7 linear last +0.00/-0.02 pair +0.03/+0.03 fails | kernel last +0.05/+0.02 pair +0.07/+0.04 fails
+main8plaineuc_s8 linear last +0.00/-0.00 pair +0.17/+0.19 fails | kernel last +0.13/+0.11 pair +0.30/+0.29 fails
+main8plaineuc_s9 linear last -0.01/-0.01 pair +0.09/+0.11 fails | kernel last +0.06/+0.05 pair +0.16/+0.16 fails
+main8plaineuc_s10 linear last -0.01/-0.01 pair +0.04/+0.02 fails | kernel last +0.07/-0.01 pair +0.15/+0.06 fails
+main8plaineuc_s11 linear last -0.01/-0.01 pair +0.02/+0.02 fails | kernel last +0.17/+0.11 pair +0.18/+0.12 fails
+main8plaineuc_s12 linear last -0.01/-0.01 pair +0.02/+0.03 fails | kernel last +0.08/+0.02 pair +0.15/+0.10 fails
+main8plaineuc_s13 linear last -0.01/-0.01 pair +0.16/+0.14 fails | kernel last +0.04/-0.02 pair +0.19/+0.13 fails
+main8plaineuc_s14 linear last +0.00/-0.00 pair +0.04/+0.04 fails | kernel last +0.07/+0.10 pair +0.10/+0.14 fails
+main8plaineuc_s15 linear last -0.01/-0.01 pair -0.00/-0.00 fails | kernel last +0.06/+0.03 pair +0.09/+0.06 fails

@@ -1,0 +1,15 @@
+main10_s36       linear last +0.61/+0.63 pair +0.62/+0.63 holds | kernel last +0.65/+0.65 pair +0.66/+0.65 holds
+main10_s37       linear last +0.58/+0.58 pair +0.62/+0.61 holds | kernel last +0.66/+0.64 pair +0.66/+0.64 holds
+main10_s38       linear last +0.63/+0.61 pair +0.64/+0.62 holds | kernel last +0.69/+0.65 pair +0.69/+0.66 holds
+main10_s39       linear last +0.54/+0.54 pair +0.55/+0.55 holds | kernel last +0.62/+0.62 pair +0.62/+0.63 holds
+main10_s40       linear last +0.63/+0.62 pair +0.63/+0.63 holds | kernel last +0.66/+0.68 pair +0.67/+0.68 holds
+main10_s66       linear last +0.49/+0.46 pair +0.51/+0.48 holds | kernel last +0.60/+0.58 pair +0.61/+0.58 holds
+main10_s67       linear last +0.59/+0.58 pair +0.63/+0.59 holds | kernel last +0.66/+0.63 pair +0.67/+0.63 holds
+main10_s68       linear last +0.45/+0.40 pair +0.53/+0.47 holds | kernel last +0.63/+0.62 pair +0.65/+0.63 holds
+main10_s69       linear last +0.56/+0.54 pair +0.57/+0.56 holds | kernel last +0.65/+0.62 pair +0.65/+0.63 holds
+main10_s70       linear last +0.61/+0.58 pair +0.61/+0.59 holds | kernel last +0.65/+0.65 pair +0.65/+0.66 holds
+main10_s71       linear last +0.60/+0.58 pair +0.61/+0.60 holds | kernel last +0.66/+0.65 pair +0.67/+0.65 holds
+main10_s72       linear last +0.48/+0.46 pair +0.51/+0.48 holds | kernel last +0.60/+0.60 pair +0.61/+0.61 holds
+main10_s73       linear last +0.57/+0.59 pair +0.57/+0.59 holds | kernel last +0.61/+0.64 pair +0.61/+0.64 holds
+main10_s74       linear last +0.52/+0.47 pair +0.54/+0.53 holds | kernel last +0.62/+0.61 pair +0.63/+0.62 holds
+main10_s75       linear last +0.61/+0.61 pair +0.62/+0.62 holds | kernel last +0.66/+0.64 pair +0.66/+0.65 holds

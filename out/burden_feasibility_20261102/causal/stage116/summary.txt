@@ -1,0 +1,143 @@
+== Stage 116: the harder banks' codes read non-linearly (stage 96's kernel readout: complete when the own parts' last value and the ventricle-burden worst direction are both >= .40 by kernel ridge, in both views)
+
+main bank, 10 units, code batches (references: stages 85, 97): complete (kernel) 15 of 15 -> consistent; linear 15 of 15; weakest kernel value per code 0.58-0.66
+   main10_s36       kernel last 0.65/0.65 pair 0.66/0.65 complete | linear last 0.61/0.63 pair 0.62/0.63
+   main10_s37       kernel last 0.66/0.64 pair 0.66/0.64 complete | linear last 0.58/0.58 pair 0.62/0.61
+   main10_s38       kernel last 0.69/0.65 pair 0.69/0.66 complete | linear last 0.63/0.61 pair 0.64/0.62
+   main10_s39       kernel last 0.62/0.62 pair 0.62/0.63 complete | linear last 0.54/0.54 pair 0.55/0.55
+   main10_s40       kernel last 0.66/0.68 pair 0.67/0.68 complete | linear last 0.63/0.62 pair 0.63/0.63
+   main10_s66       kernel last 0.60/0.58 pair 0.61/0.58 complete | linear last 0.49/0.46 pair 0.51/0.48
+   main10_s67       kernel last 0.66/0.63 pair 0.67/0.63 complete | linear last 0.59/0.58 pair 0.63/0.59
+   main10_s68       kernel last 0.63/0.62 pair 0.65/0.63 complete | linear last 0.45/0.40 pair 0.53/0.47
+   main10_s69       kernel last 0.65/0.62 pair 0.65/0.63 complete | linear last 0.56/0.54 pair 0.57/0.56
+   main10_s70       kernel last 0.65/0.65 pair 0.65/0.66 complete | linear last 0.61/0.58 pair 0.61/0.59
+   main10_s71       kernel last 0.66/0.65 pair 0.67/0.65 complete | linear last 0.60/0.58 pair 0.61/0.60
+   main10_s72       kernel last 0.60/0.60 pair 0.61/0.61 complete | linear last 0.48/0.46 pair 0.51/0.48
+   main10_s73       kernel last 0.61/0.64 pair 0.61/0.64 complete | linear last 0.57/0.59 pair 0.57/0.59
+   main10_s74       kernel last 0.62/0.61 pair 0.63/0.62 complete | linear last 0.52/0.47 pair 0.54/0.53
+   main10_s75       kernel last 0.66/0.64 pair 0.66/0.65 complete | linear last 0.61/0.61 pair 0.62/0.62
+
+main bank, 10 units, no code batches (stage 85 F10uni): complete (kernel) 0 of 5 -> inconsistent; linear 0 of 5; weakest kernel value per code 0.11-0.37
+   mainuni10_s36    kernel last 0.14/0.17 pair 0.30/0.32 not | linear last 0.03/0.01 pair 0.24/0.25
+   mainuni10_s37    kernel last 0.11/0.15 pair 0.19/0.24 not | linear last 0.00/0.02 pair 0.10/0.11
+   mainuni10_s38    kernel last 0.27/0.22 pair 0.39/0.36 not | linear last 0.09/0.08 pair 0.24/0.24
+   mainuni10_s39    kernel last 0.37/0.41 pair 0.53/0.53 not | linear last 0.16/0.13 pair 0.39/0.37
+   mainuni10_s40    kernel last 0.21/0.14 pair 0.37/0.27 not | linear last 0.03/0.00 pair 0.24/0.18
+
+quarter bank, 8 units (stage 87 S8cb): complete (kernel) 0 of 5 -> inconsistent; linear 0 of 5; weakest kernel value per code 0.12-0.28
+   quarter8_s56     kernel last 0.20/0.21 pair 0.24/0.28 not | linear last 0.09/0.10 pair 0.17/0.21
+   quarter8_s57     kernel last 0.35/0.28 pair 0.39/0.31 not | linear last 0.08/0.08 pair 0.34/0.29
+   quarter8_s58     kernel last 0.13/0.12 pair 0.23/0.24 not | linear last -0.02/-0.02 pair 0.05/0.06
+   quarter8_s59     kernel last 0.19/0.21 pair 0.48/0.49 not | linear last -0.01/-0.01 pair 0.35/0.34
+   quarter8_s60     kernel last 0.14/0.12 pair 0.17/0.14 not | linear last 0.02/0.01 pair 0.04/0.04
+
+quarter bank, 10 units (stage 87): complete (kernel) 8 of 10 -> consistent; linear 4 of 10; weakest kernel value per code 0.27-0.60
+   quarter10_s56    kernel last 0.54/0.54 pair 0.55/0.57 complete | linear last 0.50/0.49 pair 0.52/0.53
+   quarter10_s57    kernel last 0.48/0.52 pair 0.54/0.54 complete | linear last 0.37/0.40 pair 0.49/0.49
+   quarter10_s58    kernel last 0.44/0.45 pair 0.45/0.46 complete | linear last 0.37/0.40 pair 0.39/0.42
+   quarter10_s59    kernel last 0.27/0.29 pair 0.32/0.36 not | linear last 0.17/0.16 pair 0.22/0.23
+   quarter10_s60    kernel last 0.60/0.60 pair 0.61/0.61 complete | linear last 0.48/0.50 pair 0.50/0.51
+   quarter10_s61    kernel last 0.54/0.53 pair 0.54/0.54 complete | linear last 0.42/0.42 pair 0.44/0.44
+   quarter10_s62    kernel last 0.42/0.40 pair 0.49/0.50 not | linear last 0.22/0.24 pair 0.44/0.42
+   quarter10_s63    kernel last 0.52/0.51 pair 0.52/0.52 complete | linear last 0.48/0.46 pair 0.49/0.48
+   quarter10_s64    kernel last 0.56/0.53 pair 0.57/0.57 complete | linear last 0.43/0.37 pair 0.51/0.47
+   quarter10_s65    kernel last 0.51/0.52 pair 0.53/0.53 complete | linear last 0.38/0.40 pair 0.40/0.42
+
+quarter bank, 11 units (stage 92 A): complete (kernel) 7 of 10 -> unresolved; linear 5 of 10; weakest kernel value per code 0.34-0.60
+   quarter11_s56    kernel last 0.34/0.34 pair 0.47/0.48 not | linear last 0.15/0.11 pair 0.40/0.38
+   quarter11_s57    kernel last 0.59/0.59 pair 0.60/0.60 complete | linear last 0.53/0.56 pair 0.54/0.57
+   quarter11_s58    kernel last 0.59/0.59 pair 0.59/0.60 complete | linear last 0.51/0.50 pair 0.52/0.52
+   quarter11_s59    kernel last 0.59/0.60 pair 0.59/0.60 complete | linear last 0.52/0.53 pair 0.52/0.53
+   quarter11_s60    kernel last 0.60/0.60 pair 0.61/0.62 complete | linear last 0.49/0.47 pair 0.52/0.51
+   quarter11_s61    kernel last 0.41/0.43 pair 0.51/0.53 complete | linear last 0.20/0.20 pair 0.40/0.42
+   quarter11_s62    kernel last 0.42/0.39 pair 0.45/0.43 not | linear last 0.37/0.32 pair 0.41/0.38
+   quarter11_s63    kernel last 0.61/0.59 pair 0.61/0.59 complete | linear last 0.52/0.52 pair 0.53/0.52
+   quarter11_s64    kernel last 0.46/0.43 pair 0.48/0.48 complete | linear last 0.41/0.37 pair 0.44/0.44
+   quarter11_s65    kernel last 0.36/0.35 pair 0.51/0.51 not | linear last 0.13/0.10 pair 0.41/0.39
+
+drawn bank, 13 units (stage 85 D13cb): complete (kernel) 0 of 10 -> inconsistent; linear 0 of 10; weakest kernel value per code 0.07-0.34
+   drawn13_s46      kernel last 0.14/0.16 pair 0.37/0.33 not | linear last 0.04/0.06 pair 0.30/0.29
+   drawn13_s47      kernel last 0.13/0.18 pair 0.38/0.38 not | linear last 0.01/0.01 pair 0.34/0.31
+   drawn13_s48      kernel last 0.13/0.13 pair 0.36/0.35 not | linear last 0.00/0.01 pair 0.30/0.30
+   drawn13_s49      kernel last 0.11/0.15 pair 0.35/0.31 not | linear last -0.01/-0.01 pair 0.26/0.24
+   drawn13_s50      kernel last 0.29/0.24 pair 0.31/0.26 not | linear last 0.22/0.18 pair 0.23/0.20
+   drawn13_s51      kernel last 0.32/0.32 pair 0.39/0.36 not | linear last 0.09/0.11 pair 0.33/0.33
+   drawn13_s52      kernel last 0.07/0.08 pair 0.36/0.35 not | linear last 0.02/0.00 pair 0.31/0.30
+   drawn13_s53      kernel last 0.34/0.34 pair 0.40/0.40 not | linear last 0.26/0.26 pair 0.35/0.35
+   drawn13_s54      kernel last 0.16/0.18 pair 0.31/0.29 not | linear last 0.07/0.08 pair 0.24/0.24
+   drawn13_s55      kernel last 0.25/0.27 pair 0.37/0.34 not | linear last 0.19/0.23 pair 0.33/0.32
+
+main bank, 8 units, the recipe (matched width): complete (kernel) 6 of 10 -> inconsistent; linear 5 of 10; weakest kernel value per code 0.07-0.67
+   main8recipe_s6   kernel last 0.67/0.67 pair 0.68/0.68 complete | linear last 0.62/0.63 pair 0.64/0.63
+   main8recipe_s7   kernel last 0.11/0.12 pair 0.14/0.15 not | linear last -0.00/-0.00 pair 0.03/0.03
+   main8recipe_s8   kernel last 0.28/0.27 pair 0.47/0.46 not | linear last 0.03/0.01 pair 0.37/0.33
+   main8recipe_s9   kernel last 0.07/0.07 pair 0.25/0.26 not | linear last -0.02/-0.02 pair 0.16/0.17
+   main8recipe_s10  kernel last 0.66/0.61 pair 0.67/0.62 complete | linear last 0.62/0.58 pair 0.62/0.59
+   main8recipe_s11  kernel last 0.64/0.60 pair 0.64/0.60 complete | linear last 0.56/0.54 pair 0.57/0.55
+   main8recipe_s12  kernel last 0.63/0.62 pair 0.63/0.63 complete | linear last 0.52/0.54 pair 0.53/0.55
+   main8recipe_s13  kernel last 0.62/0.63 pair 0.62/0.63 complete | linear last 0.46/0.49 pair 0.49/0.51
+   main8recipe_s14  kernel last 0.19/0.20 pair 0.37/0.37 not | linear last -0.00/-0.01 pair 0.32/0.32
+   main8recipe_s15  kernel last 0.59/0.56 pair 0.62/0.58 complete | linear last 0.30/0.26 pair 0.39/0.33
+
+main bank, 8 units, AnInfoNCE (stage 100): complete (kernel) 7 of 10 -> unresolved; linear 1 of 10; weakest kernel value per code 0.18-0.54
+   main8aninfonce_s6 kernel last 0.57/0.54 pair 0.57/0.55 complete | linear last 0.49/0.44 pair 0.50/0.45
+   main8aninfonce_s7 kernel last 0.47/0.41 pair 0.47/0.42 complete | linear last 0.31/0.25 pair 0.32/0.25
+   main8aninfonce_s8 kernel last 0.49/0.52 pair 0.59/0.59 complete | linear last 0.29/0.28 pair 0.45/0.45
+   main8aninfonce_s9 kernel last 0.39/0.42 pair 0.42/0.45 not | linear last 0.24/0.25 pair 0.30/0.33
+   main8aninfonce_s10 kernel last 0.43/0.43 pair 0.54/0.48 complete | linear last 0.14/0.11 pair 0.33/0.29
+   main8aninfonce_s11 kernel last 0.50/0.51 pair 0.52/0.53 complete | linear last 0.33/0.36 pair 0.39/0.40
+   main8aninfonce_s12 kernel last 0.41/0.41 pair 0.50/0.47 complete | linear last 0.15/0.16 pair 0.28/0.27
+   main8aninfonce_s13 kernel last 0.56/0.51 pair 0.56/0.51 complete | linear last 0.41/0.39 pair 0.41/0.40
+   main8aninfonce_s14 kernel last 0.18/0.18 pair 0.39/0.38 not | linear last 0.01/-0.00 pair 0.26/0.24
+   main8aninfonce_s15 kernel last 0.21/0.19 pair 0.25/0.22 not | linear last 0.01/-0.01 pair 0.07/0.06
+
+main bank, 8 units, plain InfoNCE (stage 110): complete (kernel) 0 of 10 -> inconsistent; linear 0 of 10; weakest kernel value per code 0.01-0.23
+   main8plain_s6    kernel last 0.23/0.24 pair 0.41/0.42 not | linear last 0.04/0.02 pair 0.27/0.29
+   main8plain_s7    kernel last 0.08/0.08 pair 0.09/0.10 not | linear last 0.00/0.01 pair 0.02/0.02
+   main8plain_s8    kernel last 0.09/0.09 pair 0.23/0.20 not | linear last -0.01/-0.01 pair 0.11/0.09
+   main8plain_s9    kernel last 0.05/0.10 pair 0.15/0.18 not | linear last -0.01/-0.01 pair 0.08/0.07
+   main8plain_s10   kernel last 0.02/0.04 pair 0.05/0.08 not | linear last -0.00/0.00 pair 0.05/0.04
+   main8plain_s11   kernel last 0.09/0.04 pair 0.10/0.05 not | linear last -0.01/-0.01 pair 0.02/0.01
+   main8plain_s12   kernel last 0.13/0.13 pair 0.27/0.26 not | linear last 0.00/-0.01 pair 0.14/0.15
+   main8plain_s13   kernel last 0.11/0.10 pair 0.30/0.24 not | linear last -0.01/-0.01 pair 0.21/0.19
+   main8plain_s14   kernel last 0.05/0.01 pair 0.19/0.16 not | linear last -0.01/-0.01 pair 0.15/0.18
+   main8plain_s15   kernel last 0.03/0.05 pair 0.08/0.10 not | linear last -0.01/-0.01 pair 0.03/0.02
+
+main bank, 8 units, Euclidean loss E (stage 111): complete (kernel) 7 of 10 -> unresolved; linear 3 of 10; weakest kernel value per code 0.15-0.62
+   main8euc_s6      kernel last 0.47/0.51 pair 0.48/0.51 complete | linear last 0.31/0.31 pair 0.31/0.32
+   main8euc_s7      kernel last 0.54/0.54 pair 0.55/0.54 complete | linear last 0.30/0.30 pair 0.31/0.31
+   main8euc_s8      kernel last 0.54/0.59 pair 0.62/0.64 complete | linear last 0.29/0.32 pair 0.54/0.54
+   main8euc_s9      kernel last 0.40/0.36 pair 0.44/0.39 not | linear last 0.24/0.23 pair 0.26/0.26
+   main8euc_s10     kernel last 0.29/0.34 pair 0.60/0.56 not | linear last -0.00/-0.00 pair 0.53/0.47
+   main8euc_s11     kernel last 0.63/0.61 pair 0.64/0.63 complete | linear last 0.55/0.52 pair 0.57/0.54
+   main8euc_s12     kernel last 0.64/0.62 pair 0.64/0.62 complete | linear last 0.48/0.51 pair 0.51/0.52
+   main8euc_s13     kernel last 0.62/0.61 pair 0.66/0.64 complete | linear last 0.38/0.38 pair 0.55/0.54
+   main8euc_s14     kernel last 0.63/0.61 pair 0.64/0.62 complete | linear last 0.45/0.40 pair 0.53/0.49
+   main8euc_s15     kernel last 0.17/0.15 pair 0.25/0.22 not | linear last 0.07/0.06 pair 0.16/0.16
+
+main bank, 8 units, Euclidean loss EP, plain batches (stage 111): complete (kernel) 0 of 10 -> inconsistent; linear 0 of 10; weakest kernel value per code -0.02-0.11
+   main8plaineuc_s6 kernel last 0.00/-0.01 pair 0.07/0.07 not | linear last -0.01/-0.01 pair 0.05/0.06
+   main8plaineuc_s7 kernel last 0.05/0.02 pair 0.07/0.04 not | linear last 0.00/-0.02 pair 0.03/0.03
+   main8plaineuc_s8 kernel last 0.13/0.11 pair 0.30/0.29 not | linear last 0.00/-0.00 pair 0.17/0.19
+   main8plaineuc_s9 kernel last 0.06/0.05 pair 0.16/0.16 not | linear last -0.01/-0.01 pair 0.09/0.11
+   main8plaineuc_s10 kernel last 0.07/-0.01 pair 0.15/0.06 not | linear last -0.01/-0.01 pair 0.04/0.02
+   main8plaineuc_s11 kernel last 0.17/0.11 pair 0.18/0.12 not | linear last -0.01/-0.01 pair 0.02/0.02
+   main8plaineuc_s12 kernel last 0.08/0.02 pair 0.15/0.10 not | linear last -0.01/-0.01 pair 0.02/0.03
+   main8plaineuc_s13 kernel last 0.04/-0.02 pair 0.19/0.13 not | linear last -0.01/-0.01 pair 0.16/0.14
+   main8plaineuc_s14 kernel last 0.07/0.10 pair 0.10/0.14 not | linear last 0.00/-0.00 pair 0.04/0.04
+   main8plaineuc_s15 kernel last 0.06/0.03 pair 0.09/0.06 not | linear last -0.01/-0.01 pair -0.00/-0.00
+
+drawn bank, 12 units (stage 79): complete (kernel) 0 of 3 -> inconsistent; linear 0 of 3; weakest kernel value per code 0.06-0.20
+   drawn12_s42      kernel last 0.06/0.07 pair 0.40/0.37 not | linear last -0.02/-0.02 pair 0.36/0.31
+   drawn12_s3       kernel last 0.12/0.15 pair 0.30/0.29 not | linear last 0.01/0.02 pair 0.24/0.23
+   drawn12_s4       kernel last 0.20/0.24 pair 0.32/0.31 not | linear last 0.05/0.08 pair 0.29/0.28
+
+drawn bank, 14 units (stage 79): complete (kernel) 0 of 3 -> inconsistent; linear 0 of 3; weakest kernel value per code 0.10-0.26
+   drawn14_s42      kernel last 0.11/0.13 pair 0.40/0.38 not | linear last 0.06/0.07 pair 0.37/0.36
+   drawn14_s3       kernel last 0.26/0.31 pair 0.41/0.36 not | linear last 0.17/0.19 pair 0.34/0.31
+   drawn14_s4       kernel last 0.10/0.17 pair 0.29/0.27 not | linear last 0.03/0.06 pair 0.25/0.24
+
+drawn bank, 16 units (stage 79): complete (kernel) 0 of 3 -> inconsistent; linear 0 of 3; weakest kernel value per code 0.07-0.37
+   drawn16_s42      kernel last 0.07/0.14 pair 0.36/0.36 not | linear last -0.03/-0.01 pair 0.29/0.30
+   drawn16_s3       kernel last 0.37/0.38 pair 0.41/0.42 not | linear last 0.30/0.33 pair 0.39/0.40
+   drawn16_s4       kernel last 0.17/0.21 pair 0.47/0.48 not | linear last 0.12/0.14 pair 0.44/0.43
