@@ -1,0 +1,12 @@
+Stage 109: does ADNI's TwoNN level off in wider codes?
+
+Rule W keeps growing: median TwoNN 13.75 at 48 units and 14.65 at 64, against 11.08 at 32 (levels off: both within 1.2; keeps growing: 64 at least 3.0 above, 48 above)
+Series (medians, stage 107 then 109): 16: 8.27 / 20: 9.99 / 24: 9.83 / 32: 11.08 / 48: 13.75 / 64: 14.65
+
+per code: TwoNN (a half / a quarter / an eighth of the subjects, mean of 8 draws) | Levina-Bickel | noise ratio | fit / read subjects
+  c48_s1   48 units: TwoNN 13.75 (14.24 / 14.90 / 13.56) | LB 13.96 | noise 0.037 | 1016 / 396
+  c48_s2   48 units: TwoNN 15.31 (16.00 / 16.37 / 15.14) | LB 15.53 | noise 0.040 | 1016 / 396
+  c48_s42  48 units: TwoNN 11.80 (12.56 / 12.87 / 12.45) | LB 12.30 | noise 0.033 | 1016 / 396
+  c64_s1   64 units: TwoNN 14.43 (15.13 / 15.77 / 15.17) | LB 14.99 | noise 0.039 | 1016 / 396
+  c64_s2   64 units: TwoNN 15.18 (15.79 / 16.99 / 15.35) | LB 15.55 | noise 0.048 | 1016 / 396
+  c64_s42  64 units: TwoNN 14.65 (15.86 / 16.52 / 15.11) | LB 16.01 | noise 0.041 | 1016 / 396

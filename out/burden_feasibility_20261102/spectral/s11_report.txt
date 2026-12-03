@@ -1,0 +1,57 @@
+== Check S11: S10 with realistic overlap, and its control (S10's setting at .4; 6 seeds per arm; on the code
+   itself: complete = every own part's kernel R2 >= .7 of the readings' ceiling in both sets; holds = the
+   linear rule in both sets)
+
+   S10 (7 units, one factor per pair), its code before the step: complete 6/6, holds 6/6, last 0.42-0.46
+
+   global (13 units per set; blocks [1, 2, 2, 2, 2, 2, 2]; 6 seeds)
+     the code              complete 6/6, holds 0/6, last 0.22-0.28 | brain 1.01 ventr 0.96 burde 0.84 thick 0.93 tempo 0.87 lr 0.97 sulca 0.86
+     after the block step  complete 6/6, holds 6/6, last 0.53-0.56 | brain 1.00 ventr 0.91 burde 0.80 thick 0.89 tempo 0.84 lr 0.97 sulca 0.83
+       block brain     shares brain                                    factors' R2 from it 0.97; units explained by them 0.97
+       block ventricle shares ventr/brain                              factors' R2 from it 0.91 0.91; units explained by them 0.92
+       block burden    shares burde/brain                              factors' R2 from it 0.93 0.94; units explained by them 0.91
+       block thickness shares thick/brain                              factors' R2 from it 0.93 0.94; units explained by them 0.91
+       block temporal  shares tempo/brain                              factors' R2 from it 0.87 0.96; units explained by them 0.91
+       block lr        shares lr/brain                                 factors' R2 from it 0.96 0.96; units explained by them 0.96
+       block sulcal    shares sulca/brain                              factors' R2 from it 0.87 0.96; units explained by them 0.93
+     final loss 3.204 3.062 2.982 3.053 2.990 3.016
+
+   regions (20 units per set; blocks [2, 3, 3, 3, 3, 3, 3]; 6 seeds)
+     the code              complete 6/6, holds 0/6, last 0.20-0.25 | brain 1.01 ventr 1.05 burde 0.96 thick 0.98 tempo 0.99 lr 0.96 sulca 0.98
+     after the block step  complete 6/6, holds 0/6, last 0.20-0.22 | brain 0.90 ventr 0.92 burde 0.87 thick 0.85 tempo 0.90 lr 0.93 sulca 0.92
+       block brain     shares brain/ventr                              factors' R2 from it 0.81 0.85; units explained by them 0.91
+       block ventricle shares ventr/brain/burde                        factors' R2 from it 0.80 0.84 0.84; units explained by them 0.86
+       block burden    shares burde/brain/ventr                        factors' R2 from it 0.76 0.82 0.80; units explained by them 0.87
+       block thickness shares thick/brain/tempo                        factors' R2 from it 0.80 0.76 0.82; units explained by them 0.86
+       block temporal  shares tempo/brain/thick                        factors' R2 from it 0.80 0.76 0.80; units explained by them 0.86
+       block lr        shares lr/brain/sulca                           factors' R2 from it 0.95 0.96 0.84; units explained by them 0.92
+       block sulcal    shares sulca/brain/tempo                        factors' R2 from it 0.85 0.95 0.85; units explained by them 0.86
+     final loss 2.177 2.076 2.066 2.043 2.041 2.072
+
+   control7 (7 units per set; blocks [7]; 6 seeds)
+     the code              complete 0/6, holds 0/6, last -0.01-0.01 | brain 0.60 ventr 0.58 burde 0.60 thick 0.61 tempo 0.66 lr 0.84 sulca 0.64
+       block all       shares brain/ventr/burde/thick/tempo/lr/sulca   factors' R2 from it 0.65 0.67 0.66 0.64 0.73 0.83 0.72; units explained by them 0.79
+     final loss 0.425 0.366 0.404 0.375 0.304 0.399
+
+   control13 (13 units per set; blocks [13]; 6 seeds)
+     the code              complete 1/6, holds 0/6, last 0.16-0.22 | brain 0.76 ventr 0.70 burde 0.69 thick 0.73 tempo 0.71 lr 0.74 sulca 0.71
+       block all       shares brain/ventr/burde/thick/tempo/lr/sulca   factors' R2 from it 0.77 0.76 0.77 0.76 0.71 0.73 0.69; units explained by them 0.62
+     final loss 0.159 0.096 0.136 0.128 0.114 0.173
+
+   control20 (20 units per set; blocks [20]; 6 seeds)
+     the code              complete 0/6, holds 0/6, last 0.05-0.10 | brain 0.81 ventr 0.68 burde 0.64 thick 0.67 tempo 0.67 lr 0.77 sulca 0.66
+       block all       shares brain/ventr/burde/thick/tempo/lr/sulca   factors' R2 from it 0.80 0.79 0.79 0.78 0.72 0.76 0.68; units explained by them 0.52
+     final loss 0.101 0.073 0.063 0.076 0.072 0.090
+
+S11a, global: complete 6 of 6 works; holds 0 of 6 fails
+S11b, regions: complete 6 of 6 works; holds 0 of 6 fails
+S11c, control 7: complete 0 of 6 fails; holds 0 of 6 fails
+S11c, control 13: complete 1 of 6 fails; holds 0 of 6 fails
+S11c, control 20: complete 0 of 6 fails; holds 0 of 6 fails
+
+attribution, s10 against control7, complete: arm works, control fails: the views' doing
+attribution, s10 against control7, holds: arm works, control fails: the views' doing
+attribution, global against control13, complete: arm works, control fails: the views' doing
+attribution, global against control13, holds: arm fails, control fails: not attributable
+attribution, regions against control20, complete: arm works, control fails: the views' doing
+attribution, regions against control20, holds: arm fails, control fails: not attributable

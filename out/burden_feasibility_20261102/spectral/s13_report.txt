@@ -1,0 +1,54 @@
+== Check S13: S12's crops at the correct dense size, one 7-unit code (S11's setting at .4; 6 seeds per arm;
+   on the code itself: complete = every own part's kernel R2 >= .7 of the readings' ceiling in both sets;
+   holds = the linear rule in both sets). Per own part: kernel R2 / ceiling and linear R2, each the worse
+   set, seed mean.
+
+   dense_crops (7 units per set; blocks ventricle 1, lesion 1, global 4, temporal 1; 6 seeds)
+     the code             complete 6/6, holds 0/6, last 0.03-0.04
+       kernel/ceiling brain 0.94 ventr 0.83 burde 0.94 thick 0.78 tempo 0.75 lr 0.97 sulca 0.87
+       linear R2      brain 0.74 ventr 0.44 burde 0.69 thick 0.27 tempo 0.57 lr 0.92 sulca 0.69
+     burden on ventricle  complete 6/6, holds 0/6, last 0.03-0.04
+       kernel/ceiling brain 0.93 ventr 0.82 burde 0.94 thick 0.77 tempo 0.75 lr 0.97 sulca 0.87
+       linear R2      brain 0.73 ventr 0.44 burde 0.77 thick 0.26 tempo 0.57 lr 0.92 sulca 0.69
+       block ventricle shares ventr                              factors' R2 from it 0.96; units explained by them 0.95
+       block lesion    shares burde                              factors' R2 from it 0.96; units explained by them 0.95
+       block global    shares brain/thick/sulca/lr               factors' R2 from it 0.79 0.83 0.80 0.95; units explained by them 0.90
+       block temporal  shares tempo                              factors' R2 from it 0.39; units explained by them 0.39
+     final loss 2.141 1.890 2.057 2.029 1.897 1.899
+
+   dense_crops_whole (7 units per set; blocks ventricle 1, lesion 1, global 4, temporal 1; 6 seeds)
+     the code             complete 0/6, holds 0/6, last 0.03-0.04
+       kernel/ceiling brain 0.92 ventr 0.62 burde 0.71 thick 0.70 tempo 0.77 lr 0.96 sulca 0.80
+       linear R2      brain 0.72 ventr 0.33 burde 0.51 thick 0.38 tempo 0.57 lr 0.90 sulca 0.61
+     burden on ventricle  complete 0/6, holds 0/6, last 0.03-0.04
+       kernel/ceiling brain 0.91 ventr 0.61 burde 0.71 thick 0.70 tempo 0.76 lr 0.96 sulca 0.80
+       linear R2      brain 0.72 ventr 0.34 burde 0.55 thick 0.38 tempo 0.57 lr 0.90 sulca 0.61
+       block ventricle shares ventr                              factors' R2 from it 0.91; units explained by them 0.90
+       block lesion    shares burde                              factors' R2 from it 0.91; units explained by them 0.90
+       block global    shares brain/thick/sulca/lr               factors' R2 from it 0.67 0.77 0.76 0.93; units explained by them 0.87
+       block temporal  shares tempo                              factors' R2 from it 0.37; units explained by them 0.39
+     final loss 2.488 2.263 2.305 2.355 2.290 2.243
+
+   control7 (7 units per set; blocks whole 7; 6 seeds)
+     the code             complete 0/6, holds 0/6, last -0.01-0.01
+       kernel/ceiling brain 0.60 ventr 0.58 burde 0.60 thick 0.61 tempo 0.66 lr 0.84 sulca 0.64
+       linear R2      brain 0.33 ventr 0.42 burde 0.41 thick 0.44 tempo 0.51 lr 0.74 sulca 0.42
+       block whole     shares brain/ventr/burde/thick/tempo/lr/sulca factors' R2 from it 0.65 0.67 0.66 0.64 0.73 0.83 0.72; units explained by them 0.79
+     final loss 0.425 0.366 0.404 0.375 0.304 0.399
+
+   beside them, S12 (described):
+     S12 crops        (11 units) complete 6/6, holds 0/6, last 0.05-0.12; linear R2 0.77 0.50 0.69 0.42 0.51 0.93 0.66
+     S12 crops_whole  (18 units) complete 6/6, holds 0/6, last 0.22-0.32; linear R2 0.89 0.67 0.77 0.61 0.63 0.93 0.71
+     S12 control11    (11 units) complete 3/6, holds 0/6, last 0.22-0.37; linear R2 0.38 0.56 0.55 0.55 0.58 0.38 0.56
+     S12 control18    (18 units) complete 0/6, holds 0/6, last 0.05-0.12; linear R2 0.14 0.53 0.49 0.45 0.48 0.37 0.51
+
+S13, dense_crops: complete 6 of 6 works; holds 0 of 6 fails
+S13, dense_crops_whole: complete 0 of 6 fails; holds 0 of 6 fails
+S13, control7: complete 0 of 6 fails; holds 0 of 6 fails
+
+attribution, dense_crops against control7, complete: arm works, control fails: the views' doing
+attribution, dense_crops against control7, holds: arm fails, control fails: not attributable
+attribution, dense_crops_whole against control7, complete: arm fails, control fails: not attributable
+attribution, dense_crops_whole against control7, holds: arm fails, control fails: not attributable
+
+decision (fixed before): region crops stay dropped at both sizes: no dense arm holds where control 7 does not

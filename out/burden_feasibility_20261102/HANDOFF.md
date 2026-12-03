@@ -96,6 +96,134 @@ Repo-wide conventions are in `CLAUDE.md` at the root.
   - At 400,000 steps (twenty times the recipe) its last value is .22 / .22, against .20 / .22 at 200,000
     (+.0013 / +.0004 per 10,000 steps). It fails at all four scored checkpoints.
   - The creep seen since 130,000 has stopped. The expectation (still creeping, .28–.38) was wrong.
+- **2 Dec, about 15:10:** stage 109 read (item 87; section 6). **Rule W keeps growing: ADNI's TwoNN does not level
+  off by 64 units.**
+  - Medians: 13.75 at 48 units and 14.65 at 64, against 11.08 at 32; the series from 16 units is 8.3 / 10.0 / 9.8 /
+    11.1 / 13.8 / 14.7.
+  - Stage 108's calibration (post hoc) puts the 64-unit codes at a true width of about 14, against about 11 for the
+    32-unit codes, so the rise is not the code's width alone.
+  - Subsets do not fall, and the noise ratio stays small (.033–.048).
+  - For the paper, ADNI's width is a stated tolerance checked against the FreeSurfer anchors (8–12 units, stage 105),
+    with this series as the sensitivity analysis.
+- **2 Dec, 16:01:** check S12 started (section 5, rules written about 15:58, before its code ran; the user
+  asked: "can we at least test it?"). It runs S11's simulator with the crops this bank's renderer allows (ventricle,
+  lesion, temporal, cortex) to see whether region-crop views would hold the own parts before any image code is
+  built. CPU only, `nice -n 10`, 6 jobs × 2 threads; restarted 16:53 with thread caps (see section 5). **Read
+  17:50: the crops make the code complete (6 of 6) but never linearly readable (0 of 6). Region crops on images are
+  not proposed.** Log `spectral/s12_run.log`, report
+  `spectral/s12_report.txt`.
+- **2 Dec, 16:16:** stage 112 submitted as `burden-s112` (section 6; rules written about 16:10; the user chose
+  Run:ai). It is the ADNI causal benchmark, the plan's E8d, with no training. A simulated treatment and outcome,
+  confounded through stage 105's FreeSurfer anchors and ADNIMERGE's age, sex, education and APOE4, are estimated
+  with each adjustment set: the picks' codes, twins and charts. Read with `causal/stage112/fetch_s112.sh`.
+  - **The first run was a design failure** (my bug: the anchors were not standardized; and ADNIMERGE lacked 723
+    subjects).
+  - **112b (the fix; the user's OK) read about 18:10:** E1 works, E2 unresolved (11 of 20), E3 fails.
+    - On 226 held-out subjects the codes remove .38–.63 of general anatomical confounding (their twins −.12 to .11).
+    - They remove .77–1.05 of what is specific to the ventricles, but little that is specific to brain, the
+      hippocampus or thickness.
+    - The image's 64 principal components do as well.
+    - The charts keep their parents' estimates on all 826 subjects but not, by the letter, on the noisy held-out
+      ones.
+- **2 Dec, 16:38:** stage 113 submitted as `burden-s113-c96` and `-c128` (96- and 128-unit ADNI codes, three seeds
+  each, with a TwoNN calibration at those widths; rule V written before, section 6; the user asked: "i think we should
+  try a wider run to see if adni levels off"). **Read about 22:15: rule V levels off, at the edge.**
+  - Calibrated widths 11.1 / 14.2 / 15.1 / 15.7 at 32 / 64 / 96 / 128 units: each 32 units adds less (+3.1, +0.9,
+    +0.5). From 64 to 128 units the rise is +1.41; the rule's limit is 1.5, and "keeps growing" needed 3.
+  - By seed (post hoc) the 64 → 128 rise is +0.5, +1.6 and +1.8, so two seeds sit just past the limit.
+  - Raw TwoNN medians are 15.82 at 96 units and 16.63 at 128 (14.65 at 64). Up to 1.37 of such a rise is the wider
+    code itself.
+  - For the paper: the width series behind the stated tolerance slows to about 15–16 (calibrated) by 128 units. It
+    has not been shown to stop.
+- **2 Dec, 20:03:** stage 111 scored (section 6). **Rule L: check S10's Euclidean loss does not help at matched width,
+  in either arm.** With the recipe it holds 3 of 10, against 5 of 10 at the same seeds (read non-linearly 7 against
+  6); with plain batches 0 of 10, as stage 110's plain InfoNCE (0 of 10, its `summary.txt`). The sphere is not what
+  costs the matched-width code.
+- **3 Dec, 10:16:** stage 114 submitted as `burden-s114-c256` (256-unit ADNI codes, three seeds, with the
+  calibration extended to 256 units; rule X written before, section 6; the user asked: "let's try one with a bigger
+  size"). It levels off if the calibrated width stays within 1.5 of 128 units' 15.65, and keeps growing if it is 3 or
+  more above. Expect the read in about 3–6 hours; `wait_s114.sh` writes `causal/stage114/summary.txt`.
+- **3 Dec, 10:27:** check S13 started (section 5, rules written about 10:26, before its code ran; the user asked:
+  "also can we try to run it at the correct dense vector size?"). S12's crops with one 7-unit code, one unit per
+  factor, where the temporal and cortex crops share one global block, against two whole views at 7 units. CPU only,
+  `nice -n 10`, about 45 minutes. Report `spectral/s13_report.txt`. **Read 11:20: the crops at 7 units are
+  complete (6 of 6, against 0 of 6 for two whole views at 7) but never linearly readable (weakest direction
+  .03–.04). With crops beside the whole views, the whole view's code is complete in 0 of 6. Region crops stay
+  dropped.**
+- **3 Dec, 11:22:** stage 115 submitted as `burden-s115` (section 6; CPU only). It runs causal discovery with
+  causal-learn's PC on the method's charts (11 and 14 units), with age, sex, education, APOE4, the four plasma
+  markers and MMSE, plain and with background knowledge (no edges into age, sex or APOE4).
+  - The first submission failed at the twin chart. The twins share too few directions to chart at 11 units.
+  - At the user's choice, each twin enters as its top shared directions at the same width. Resubmitted at 11:27.
+  - `wait_s115.sh` copies back the aggregates.
+  - **Read about 11:50 (resubmitted 11:40 as `burden-s115b`; 570 subjects): B1 unresolved in both versions**
+    (Δ +0.60, +0.17, +1.08, +0.69).
+    - The method's charts link NfL (.50–.74 against .10–.32) and GFAP (.15–.48 against .06–.14) to anatomy far more
+      often than their twins, and MMSE slightly more often.
+    - Neither links p-tau217 or Aβ42/40 directly.
+    - The background knowledge changes only the direction at age and sex, which the plain run pointed the wrong way.
+- **3 Dec, about 11:25: the user's decision on the criterion.** "the thing is i don't think we need to chase linear
+  readability; we need consistent completeness, even if it's non-linear".
+  - **The target is completeness:** every own part's kernel R² at least .7 of the readings' ceiling, in both views,
+    and consistently across seeds. The linear hold rule is described from now on, not required.
+  - **Read this way, the crops (S12, S13) are complete in every crop arm:** 6 of 6 at 7, 11 and 18 units, against
+    0–3 of 6 for whole views at the same widths.
+  - **But read on the whole view, crops plus whole views at 7 units are not complete (0 of 6).** And on the main
+    bank the method's charts already give completeness (stage 96: 18 of 18 at |C|; stage 97: 10 of 10).
+  - **The open comparison is crops against the method itself,** and on banks where the method's completeness is
+    not consistent: stage 92 A, 5 of 10 complete at 11 units; stage 85 E2, no complete wide code on the second bank.
+- **3 Dec, about 15:20: stage 114 read. Rule X levels off,** but slowly. The calibrated width is 16.78 at 256 units
+  against 15.65 at 128 (+1.13). The rise per doubling goes 3.10, 1.41, 1.13, and all three seeds rise about 2.5 from
+  64 to 256. ADNI's calibrated width is about 16–17 at 256 units and still gaining about 1 per doubling.
+- **3 Dec, about 15:20: stage 115b read.**
+  - **The kernel test (primary) fails B2** (Δ −0.06 to +0.22). The image block links to age, sex and MMSE for
+    codes and twins alike, and never to NfL, p-tau217 or Aβ42/40.
+  - **The linear block test is unresolved** (Δ +0.58 to +1.32), with stage 115's NfL and GFAP pattern.
+  - So the code's extra biomarker links depend on a linear test and do not survive the kernel test.
+- **3 Dec, about 15:20: training quality of every ADNI code, at the user's question** ("have we tested these results
+  for alignment quality etc? how sure can we be that the model is being trained well").
+  - Read from warm.py's own evaluation lines, which run every 2,000 steps on validation subjects; step 0 is the
+    untrained network. The logs are copied back for 16, 20, 32 (stage 90), 48, 64 (stage 109), 96, 128 (stage 113)
+    and 256 units (stage 114), three seeds each.
+  - **The objective is learned well at every width:**
+    - Cross-view retrieval with the recalibrated gauge, the one the exports use (stage 73): top-1 among all
+      validation subjects is .93–.99, against .02–.10 untrained. Among 32 it is .98–1.00.
+    - The held-out InfoNCE is 0.32–2.33, against 5.96–9.43 untrained (chance in batches of 32: 3.47).
+  - **Widening changes things:**
+    - The matching units' cross-view r falls from .82–.89 (16–20 units) to .49–.65 (96–128) and .35–.50 (256).
+    - Effective rank rises from 8–10 at 16 units to 22–27 at 256.
+    - The centred modality probe on the recalibrated code rises from .50–.54 (chance; 16 units) to .59–.63
+      (128–256). Wide codes carry a little view-specific signal.
+  - **Memorisation grows with width.** On the stored gauge, training against validation top-1 differs by up to .33
+    at 256 units (seed 1: .90 against .58).
+  - The stored-gauge validation top-1 swings between evaluations, the known gauge effect (stage 73). The exports use
+    the recalibrated gauge.
+  - **What this does not show:** that the aligned content is anatomy. That was tested separately: stage 105
+    (FreeSurfer anchors above the twin), stage 106 (not the scanner), stage 112b (confounding) and stages 115 and 115b
+    (biomarkers).
+- **3 Dec, about 15:20: the region bank (the user asked "what happened with the region training?").**
+  - It is stage 68 of the `region-bank` worktree. That is not main's stage 68, which is ADNI.
+  - The lesion falls in one of three regions, with the region a node ventricle → region ← lr. It was built 24 Nov
+    (`bank_causal_nofield_region`: BANK DONE, RESIDUAL DONE), with its rules written.
+  - **It was never trained:** none of its five runs (`…causal_nofield_region_abl_codebatch_predict1_c10_20k_s*`)
+    exists. The archive shows it waiting for the GPU behind stages 69–71, with the order left to the user; it was
+    never scheduled.
+  - Its code is uncommitted in the worktree (`bank.py` region mode, `causal_bundle.py --region`, `region_check.py`,
+    `region_spots.py`, a `run_pc.sh` block, tests). Running it now would need a new stage number.
+- **3 Dec, 15:17: the other session's follow-ups on the cluster** (logs read, not Run:ai's labels, which mislead
+  again: "Failed" on runs whose logs say DONE, "Running" with no pod).
+  - **Width replication** (`burden-s114r-*`):
+    - 128 units: seeds 201–204 DONE (after three attempts each), seed 205 at step 9,600.
+    - 256 units: seed 201 DONE, 202 at 19,700, 203 at 18,400, 204 at 4,450, 205 at 2,400.
+  - **The chart jobs (`burden-s114-chart-s1`, `-s2`, `-s42`, `-s42-retry`) are crash-looping.**
+    - Every attempt (5–8 per seed) stops at building the untrained twin and leaves an empty `floors/`. The job does
+      not keep the error output.
+    - It calls stage 105's older copy of `adni_anchors.py` (`stage105/`, 2 Dec 07:56, 39,657 bytes), not the newer
+      copy stage 112 used for the same step (40,365 bytes). That is a candidate cause, not checked.
+  - **The 14-unit autoencoder (`burden-s115b-ae14`):** trained by 15:03; scoring at 2,000 of 2,040 graphs at 15:13.
+  - The other session changed `causal/stage115/block_graph.py` and `biomarker_graph.py` at 14:32, for the autoencoder
+    job. Stage 115b's results come from the earlier copies on the cluster (`block_graph.py` 39e108261428,
+    `biomarker_graph.py` de7ba2556383).
 - **2 Dec, 09:16:** stage 105 read (item 83; section 6). It ran on the PC, with the user's OK, after Run:ai refused or
   stranded the cluster job. **H1 works; H2 is unresolved by .005.**
   - Training put FreeSurfer anatomy into ADNI's codes: in every pick and view, 5–6 of the 6 adjusted anchors read
@@ -162,11 +290,20 @@ Repo-wide conventions are in `CLAUDE.md` at the root.
   copied stage 90's exports to its scratchpad for about 20 minutes before the other session pointed to the rule; the
   copies were deleted.)
 - **Another Claude session may be working in the same tree** (it writes under `causal/stage78`–`83`). Do not touch
-  its files; agree stage numbers before using one (the next free number is 111). 110 is the paper-outline session's
+  its files; agree stage numbers before using one (the next free number is 116; multiview-crl-e0 plans 116 for an autoencoder baseline, paused). 115 and its
+  extension 115b (the image as one block node) are multiview-crl-e0's causal discovery on ADNI's codes with
+  plasma biomarkers (claimed 3 Dec about 11:00; the user asked for it; writes under `causal/stage115/`). 114 is multiview-crl-e0's 256-unit ADNI
+  codes (stage 113's design one width up; claimed 3 Dec about 10:15; the user asked for it). 113 is multiview-crl-e0's wider ADNI
+  codes (96 and 128 units, with a TwoNN calibration at those widths; claimed 2 Dec about 16:30; the user asked for
+  it; read 2 Dec about 22:15). 112 is multiview-crl-e0's ADNI causal
+  benchmark (plan item E8d; no training; ADNI per-subject data stays on the cluster; writes under `causal/stage112/`;
+  claimed 2 Dec about 16:10; the user asked for it). 111 is multiview-crl-62's Euclidean
+  loss (S10's, no sphere, τ .2) on the main bank at 8 units, seeds 6–15 (claimed 2 Dec; the user asked for it). 110 is
+  the paper-outline session's
   plain-InfoNCE baseline at 8 units (seeds 6–15, Run:ai; runs `…fixedpos_abl_plain_c8_20k_a100_sN`, scripts in
   `causal/stage110/`; the user asked for it; agreed with the other session 2 Dec 12:35). 109 is the paper-outline session's
   48- and 64-unit ADNI codes (stage 90's recipe, three seeds per width; does TwoNN level off; Run:ai; the user asked
-  for it). It imports the cluster's `stage107/adni_purepy.py` (sha256 ce1c901f4d23) unchanged, so keep
+  for it; read 2 Dec, item 87). It imports the cluster's `stage107/adni_purepy.py` (sha256 ce1c901f4d23) unchanged, so keep
   `same_visit_subjects`, `code` and `estimate` as they are. 108 is the paper-outline session's
   TwoNN calibration on synthetic codes (can TwoNN at n = 1,412 tell a width of 12 from 16; no ADNI data; it imports
   `causal/stage107/width_estimators.py` read-only, so keep `twonn`, `levina_bickel` and `standardize` unchanged; the
@@ -352,7 +489,9 @@ Repo-wide conventions are in `CLAUDE.md` at the root.
 9. **ADNI so far.** The 24-unit recipe trained on ADNI (stage 68). Its evaluated code dipped mid-training because
    evaluation read TailCode's gauge through stored running statistics; recomputed on clean training images, the dip
    is gone (stage 73). On the synthetic bank the stored statistics change one hold verdict of 55 (stage 78). The
-   method of findings 6–7 has not run on ADNI.
+   method of findings 6–7 has not run on ADNI. ADNI's shared width has no plateau: the FreeSurfer anatomy needs 8–12
+   units (stage 105), while TwoNN on the two views' averaged code reads about 8–11 at 16–32 units and still rises,
+   to 13.75 at 48 and 14.65 at 64 (about 14 calibrated) (stages 107–109, items 84, 85, 87).
 10. **Where the method stops (stages 79, 85 and 87, items 71 and 73).** It needs a complete wide code to start from.
     Without code batches no 10-unit code is complete (0 of 5; every factor weaker, brain's own part most). On the drawn
     bank, where the lesion's exact position is shared content, none is at 12–16 units (0 of 19: stage 79's nine, stage
@@ -937,6 +1076,217 @@ Repo-wide conventions are in `CLAUDE.md` at the root.
     - global works on both: brain has its own pair, so each 2-unit block needs only f besides brain;
     - regions: complete works, holds unresolved. A block again mixes a factor with a close relative, but three
       factors rather than seven.
+  - **Read 2 Dec about 15:45** (`spectral/s11_report.txt`; the grid ran 14:07–15:42). **The views give completeness
+    but not linear readability on the code itself; the loss alone gives neither.**
+
+    | arm (units per set) | complete | holds | last | after the block step (described) |
+    |---|---|---|---|---|
+    | S10, one factor per pair (7) | 6 of 6 | 6 of 6 | .42–.46 | 6 and 6, last .53–.56 |
+    | global (13) | **6 of 6, works** | **0 of 6, fails** | .22–.28 | **6 and 6, last .53–.56** |
+    | regions (20) | **6 of 6, works** | **0 of 6, fails** | .20–.25 | 6 and 0, last .20–.22 |
+    | control 7 | **0, fails** | **0, fails** | −.01 to .01 | — |
+    | control 13 | **1, fails** | **0, fails** | .16–.22 | — |
+    | control 20 | **0, fails** | **0, fails** | .05–.10 | — |
+
+    - **Attribution:** S10 against control 7, both counts the views' doing. Global against control 13 and regions
+      against control 20, completeness the views' doing; holds not attributable (arm and control both fail).
+    - **Expectation:** control 7 right. Controls 13 and 20: completeness right; holds fail where I expected
+      unresolved. Global: completeness right, holds wrong (0, not works). Regions: completeness right; holds fail
+      where I expected unresolved.
+    - **Reading.**
+      - **S10's success came from its views, not its loss.** With both views reading all seven factors, the same
+        loss at 7 units keeps the factors themselves at only .64–.83 (kernel R² from the code) and every own part
+        below .7 of the ceiling but lr. The correction under S10 stands, and stage 111 (section 6) loses its
+        simulated support (noted there).
+      - **Overlapping views make every own part recoverable even with brain in every view and three factors per
+        pair.** Each own part's kernel ratio is .84–1.0 (global) and .96–1.05 (regions), against .58–.84 for the
+        controls at the same widths. The blocks hold their shared factors (.76–.97) and little else (.86–.97 of
+        each unit explained by them).
+      - **Linear readability needs more than overlap.** On the code itself no overlap arm holds. Where each block
+        is its factor plus the global one (global), the block step (each block's residual on the earlier blocks,
+        brain's own block first) brings all six to hold at .53–.56, as high as S10. Where blocks share a causal
+        neighbour (regions), the step does nothing (.20–.22): a block holds a factor later in the order, so its
+        residual on earlier blocks cannot isolate one own part.
+      - **For real images:** the views would need pairs whose shared content is one structure plus global
+        factors, and a known causal order to residualize in. Region crops that overlap in one structure would be
+        the test; neighbouring structures in the same crop would put it in the regions case. That is a new
+        project, not a run before January.
+- **Check S12: the crops this bank allows** (rules written 2 Dec about 15:58, before its code ran; the user asked
+  for it: "can we at least test it?"). Session multiview-crl-e0; multiview-crl-62 agreed the number. Code:
+  `spectral/crop_views.py`, which imports `overlap_views.py`, `partial_views.py` and `bank_like_sim.py` unchanged.
+  Outputs: `spectral/s12/` and `s12_report.txt`.
+  - **Why.** S11 says linear readability came from views only where each pair shared one factor plus a global one,
+    with a known causal order for the block step. Before building region crops on images, check whether the crops
+    this bank's renderer allows are that case.
+  - **What the bank allows** (`eval/synthetic/synthetic_dataset.py` with `reference/flags.txt`: identifiable
+    ventricle, sulcal mode atrophy, temporal σ .18, local deformations not centred, clean content, fixed lesion
+    position):
+    - brain size, cortical thickness, the sulcal clefts and the left–right gradient move the cortex everywhere, so a
+      crop with cortex in it shows all four;
+    - the ventricle is read off the undeformed radius at the centre, so a central crop without cortex shows it alone;
+    - the lesion sits at one white-matter spot beside the ventricles, so a crop around it shows burden. Its placement
+      avoids CSF, so on the bank that crop also sees the ventricle a little; S12 leaves that out (the best case);
+    - temporal atrophy is a bilateral bump at the inferior lateral cortex, so a temporal crop shows it with the four
+      global factors.
+  - **Set-up:** S11's, unchanged: coupling .4, reading noise .15 per view, 3 style inputs and its own mixing per
+    view, 2,000 training and 3,000 test subjects, ordinary batches of 32, 20,000 steps, Adam 1e-3, S11's loss (a
+    block's squared distance averaged over its units, τ .2 per unit), seeds 0–5. A pair is one crop seen in two
+    modalities (views a and b); a block's width is the number of factors its crop shows.
+  - **Arms.**
+    - **crops:** ventricle {ventricle}, lesion {burden}, temporal {temporal, brain, thickness, sulcal, lr}, cortex
+      {brain, thickness, sulcal, lr}: blocks 1, 1, 5, 4, 11 units per set.
+    - **crops + whole:** the same four pairs and the whole-brain pair (both views read all seven) at 7 units: 18
+      units per set. It asks whether crops added to the views the paper uses complete or straighten the code.
+    - **control11, control18:** two whole views reading all seven, at 11 and 18 units (S11's control at each crop
+      arm's total width).
+  - **Readouts,** on the 3,000 test subjects per set, on the code itself, as S11: complete (every own part's kernel
+    R² at least .7 of the readings' ceiling) and holds (the linear rule, last ≥ .40); a code passes when both sets
+    do. Ceiling readings: one per factor and side, from the crop that shows it alone or, for the four global
+    factors, the cortex crop; the whole view's in crops + whole and the controls.
+  - **Rules,** per arm over 6 seeds, as S11: complete in at least 5 works, 3 or fewer fails, 4 unresolved; the same
+    for holds. Attribution against the arm's width-matched control, as S11.
+  - **Decision fixed now:** region crops on images are proposed only if a crop arm holds (works) and its control
+    does not. A crop arm that is complete but does not hold adds nothing the chart does not already give (stages 96
+    and 97), and the image version is not built.
+  - **Described only:** each block's contents (as S11); each own part's linear R² and kernel ratio; the one block
+    step these crops order causally, burden's block residualized on the ventricle's (burden's only parent), then
+    the readouts again. No order exists for the rest: the cortex block holds brain, an ancestor of the local
+    factors, and sulcal, a descendant of temporal.
+  - **Expectation** (confidence moderate): crops complete (works) and holds fails (0–2 of 6), S11's regions case:
+    the cortex block keeps thickness and sulcal with their parents. Crops + whole the same. Controls: complete 0–1,
+    holds 0. The local step lifts burden's own part but not the code's last direction.
+  - **Run:** `nice -n 10`, 6 jobs × 2 threads (about 35–40 minutes per crop run, 2 per control, by S11's timing).
+  - **Restarted 16:53, no result lost.** The 16:01 start set torch's threads but not OpenMP, MKL or OpenBLAS.
+    - Each worker opened about 20 threads, and the load rose to about 72 while the CPUs sat 84% idle in
+      synchronization.
+    - At 16:53 no run had finished, so nothing had been written.
+    - The rerun sets `OMP_NUM_THREADS`, `MKL_NUM_THREADS` and `OPENBLAS_NUM_THREADS` to 2, as for every other
+      parallel job here. The design and rules are unchanged.
+  - **Read 2 Dec 17:50** (`spectral/s12_report.txt`; the rerun took 57 minutes). **The crops make the code complete
+    but not linearly readable. Region crops on images are not proposed, by the decision fixed before.**
+
+    | arm (units per set) | complete | holds | last |
+    |---|---|---|---|
+    | crops (11) | **6 of 6, works** | **0 of 6, fails** | .05–.12 |
+    | crops + whole (18) | **6 of 6, works** | **0 of 6, fails** | .22–.32 |
+    | control 11 | 3 of 6, fails | 0 of 6, fails | .22–.37 |
+    | control 18 | 0 of 6, fails | 0 of 6, fails | .05–.12 |
+
+    - **Attribution:** in both crop arms completeness is the views' doing. Holds is not attributable: the arms and
+      their controls all fail.
+    - **The local blocks are clean.** The ventricle's and the lesion's blocks each hold their factor at .96, with .95
+      of their units explained by it. The cortex block holds brain, thickness and sulcal at .76–.82 and lr at .93.
+      The temporal block holds temporal at .73–.74.
+    - **What stays non-linear.** Each own part's linear R² in the crops arm: thickness .42, ventricle .50, temporal
+      .51, sulcal .66, burden .69, brain .77, lr .93.
+    - **The local step** (burden's block on the ventricle's) lifts burden's own part from .69 to .76 (.77 to .81
+      with the whole pair). The code's last direction does not move.
+    - **Expectation:** right for both crop arms. Control 11 was complete in 3 of 6, not the expected 0–1.
+    - **Reading.**
+      - On this bank the crops isolate the ventricles and the lesion cleanly. But the four global factors share every
+        cortex crop, and the own parts of their children stay non-linear in the code: thickness given brain, and
+        temporal through it.
+      - The crops add completeness, which the chart already gives (stages 96 and 97), and not the linear readability
+        the chart lacks at |C|.
+      - S11's working case needs every factor to have a crop of its own, beside the global ones, with a known
+        order. This bank's renderer does not allow that, and brains probably do not either.
+- **Check S13: S12's crops at the correct dense size, one 7-unit code** (rules written 3 Dec about 10:26, before
+  its code ran; the user asked for it: "also can we try to run it at the correct dense vector size?"). Session
+  multiview-crl-e0. Code: `spectral/dense_crops.py`, which imports `crop_views.py`, `overlap_views.py`,
+  `partial_views.py` and `bank_like_sim.py` unchanged. Outputs: `spectral/s13/` and `s13_report.txt`.
+  - **Why.** S12's crop code had 11 units per set (18 with the whole pair) for 7 factors. The four global factors
+    were counted twice, in a 5-unit temporal block and a 4-unit cortex block, and its controls matched those widths.
+    The paper's question is at matched width, which under this Euclidean loss is |C| = 7. As in Yao et al.'s partial
+    overlap, the global factors should get one block that the temporal and cortex crops share.
+  - **The one change: one 7-unit code**, laid out as blocks ventricle 1, lesion 1, global 4 (brain, thickness,
+    sulcal, lr) and temporal 1.
+    - Each view's encoder writes only the blocks its crop shows: the ventricle and lesion crops their unit, the
+      cortex crop the global block, the temporal crop the global block and the temporal unit, a whole view all
+      seven.
+    - Any two views of a subject that share a block are a positive pair on the units they share, with S11's loss on
+      those units (a block's squared distance averaged over its units, τ .2 per unit); the loss is the mean over
+      pairs, as in S12. So the temporal and cortex crops are also positives on the global block.
+    - Everything else is S12's: the same views, mixings, data, seeds 0–5, 20,000 steps, Adam 1e-3, batches of 32.
+  - **Arms.**
+    - **dense crops:** S12's four crop pairs. The code per set is that side's ventricle and lesion units, the
+      cortex view's global block and the temporal view's seventh unit: 7 units.
+    - **dense crops + whole:** the same pairs and the whole-brain pair. The code per set is that side's whole view,
+      7 units. It asks whether crop views beside the whole views fix the whole view's code at matched width.
+    - **control 7:** two whole views at 7 units, through S12's `crop_views.run` unchanged.
+  - **Readouts,** rules and attribution as S12: complete (every own part's kernel R² at least .7 of the readings'
+    ceiling) and holds (the linear rule, last ≥ .40), both sets; per arm over 6 seeds, at least 5 works, 3 or fewer
+    fails, 4 unresolved. Each dense arm is attributed against control 7.
+  - **Decision fixed now:** region crops are proposed for images (as views beside the whole T1 and FLAIR, after
+    January) only if a dense arm holds (works) and control 7 does not. Otherwise the crop idea stays dropped at
+    both sizes.
+  - **Described only:** each own part's kernel ratio and linear R²; each block's contents; the local step (burden's
+    unit residualized on the ventricle's), then the readouts again; the loss; S12's arms beside these.
+  - **Expectation** (confidence low): control 7 fails both (S11's control 7: 0 and 0, last about 0). Both dense
+    arms complete (works) but do not hold (0–2 of 6), because the global block still mixes brain, thickness and
+    sulcal as S12's cortex block did. Last about .05–.25 for dense crops and .10–.30 with the whole pair: above
+    control 7 but under .40.
+  - **Run:** `nice -n 10`, 6 jobs × 2 threads, with OpenMP, MKL and OpenBLAS capped at 2 (about 45 minutes, by
+    S12's timing). A 30-step smoke run first.
+  - **Started 10:27.** The smoke run passed: 8 positive pairs for dense crops, 25 with the whole pair, each on the
+    units its two views share. Log `spectral/s13_run.log`; the report is written to `spectral/s13_report.txt` when
+    the grid ends.
+  - **Read 3 Dec 11:20** (`spectral/s13_report.txt`; the grid ran 10:27–11:20). **At the correct dense size the crops
+    still give completeness but not linear readability, and the whole view does not inherit either. Region crops
+    stay dropped at both sizes, by the decision fixed before.**
+
+    | arm (7 units per set) | complete | holds | last |
+    |---|---|---|---|
+    | dense crops | **6 of 6, works** | **0 of 6, fails** | .03–.04 |
+    | dense crops + whole (read on the whole view) | 0 of 6, fails | 0 of 6, fails | .03–.04 |
+    | control 7 | 0 of 6, fails | 0 of 6, fails | −.01 to .01 |
+
+    - **Attribution:** dense crops' completeness is the views' doing (control 7 fails). Holds is not attributable.
+    - **The shared global block works as designed.** It holds brain, thickness, sulcal and lr at .79–.95, and they
+      explain .90 of its units, as S12's cortex block did. The ventricle and lesion units hold their factors at .96.
+    - **The temporal unit holds temporal at only .39.** What the temporal crop shares beyond the global block is not
+      one clean unit.
+    - **Linear readability is worse than at S12's 11 units:** thickness .27 (S12 .42), ventricle .44 (.50); weakest
+      direction .03–.04 (.05–.12).
+    - **With the whole pair, the whole view's 7 units hold the global factors but not the local ones.** Brain is at
+      .92 of the ceiling and lr at .96, but the ventricle's own part is at .62 and burden's at .71. The crop terms do
+      not carry the clean one-factor blocks over to the whole view.
+    - **Expectation:** right for dense crops (complete, not holding) and control 7. Wrong for dense crops + whole: I
+      expected it complete; it was complete in 0 of 6.
+- **Check S14: why stage 115b's kernel and linear block tests disagree on NfL** (rules written 3 Dec about 15:30,
+  before its code ran; the user approved: "yes let's do 1 and 2"). Session multiview-crl-e0.
+  - Code: `causal/stage115/power_check.py`, which imports `block_graph.py`'s tests and PC unchanged. Outputs:
+    `causal/stage115/s14.json` and `s14.txt`. CPU only, synthetic, no ADNI data.
+  - **Why.** On ADNI the linear block test links the image to NfL (16-unit code: .54 and .56 of subsamples), and the
+    kernel test never does. Two explanations fit:
+    - **(P) power:** a weak monotone link that the linear test detects and the kernel test misses at 456 rows with
+      multi-dimensional conditioning sets;
+    - **(S) spurious:** no link, but NfL and the image both depend on age non-linearly. Conditioning on age linearly
+      leaves an image–NfL dependence that the linear test reports and the kernel test, which conditions
+      non-linearly, removes.
+  - **Generator** (ADNI-shaped):
+    - 456 rows, the size of 115b's subsamples. The nine tabular nodes follow stage 115's tabular graph: age → NfL,
+      age → GFAP, education → MMSE, APOE4 → p-tau217, APOE4 → Aβ42/40, p-tau217 → Aβ42/40, NfL → p-tau217,
+      p-tau217 → GFAP, p-tau217 → MMSE, NfL → GFAP, GFAP → MMSE. Coefficients .3–.4, unit noise; sex and APOE4
+      discrete.
+    - A 14-unit image block, a random orthogonal mix of six latents: age (strong), sex, MMSE's parent, a disease
+      latent and two free ones, plus noise. Then normal scores, as in 115b.
+    - Scenarios, 20 draws each:
+      - **P0–P3:** age effects linear; image → NfL through the disease latent at γ = 0, .1, .2, .3.
+      - **S1, S2:** γ = 0; NfL = exp(κ·age) and the image's age latent = age + κ·age², at κ = .5 and 1.0.
+      - **PS:** γ = .2 with κ = 1.0.
+  - **Readout:** f, the share of draws whose PC graph (causal-learn PC with the block test, α .01, background
+    knowledge on, as 115b) has image adjacent to NfL. Per test and scenario. Image–age and image–MMSE are described
+    as sanity checks.
+  - **Rules:**
+    - **(P) holds** if some γ gives a linear f of at least .5 and a kernel f of at most .1.
+    - **(S) holds** if S2 (κ 1.0) gives a linear f of at least .3 and a kernel f of at most .1.
+    - Verdicts: power only, spurious only, both (the check cannot decide; a real-data check with age entered
+      non-linearly would), or neither.
+  - **For the paper:**
+    - **If (P) only:** the linear NfL link stands, with the caveat that the kernel test is underpowered here.
+    - **If (S) holds:** the NfL link is not claimed.
+  - **Expectation** (confidence low): (S) holds. NfL rises steeply with age, and linear conditioning cannot remove
+    that. (P) may also hold at small γ.
 
 ## 6. Running now (rules fixed before the runs; full text in the archive's section 9)
 
@@ -3730,6 +4080,47 @@ Repo-wide conventions are in `CLAUDE.md` at the root.
   Both jobs were Pending at 11:20 (low priority, preemptible). `wait_s109.sh` is watching from the PC. Read with
   `python3 causal/stage109/adni_twonn.py read causal/stage109/twonn_c48.json causal/stage109/twonn_c64.json
   --reference causal/stage107/adni/r3.json --summary causal/stage109/summary.txt`.
+- **Finished.** All six runs trained, three side by side per A100: 48 units from 11:29 to 13:34 (2 h 05 min), 64
+  units from 11:30 to 14:58 (3 h 28 min). Exports took 2–4 minutes, and TwoNN about 20 seconds per width. The
+  watcher copied back only the aggregates (`twonn_c48.json`, `twonn_c64.json`, the TwoNN, job and training logs). A
+  second watcher that another session started at 14:02 was stopped at once and copied nothing.
+- **Read 2 Dec about 15:10 (item 87; `causal/stage109/summary.txt`): rule W keeps growing.**
+  - The median TwoNN is **13.75 at 48 units and 14.65 at 64**, against 11.08 at 32: the 64-unit median is 3.57
+    above it (at least 3 needed), and the 48-unit median is above it.
+  - Series of medians, 16 / 20 / 24 / 32 / 48 / 64 units: 8.27 / 9.99 / 9.83 / 11.08 / 13.75 / 14.65.
+  - Per code, TwoNN (a half / a quarter / an eighth of the subjects) | Levina–Bickel | noise ratio:
+    - 48 units: s42 11.80 (12.56 / 12.87 / 12.45) | 12.30 | .033; s1 13.75 (14.24 / 14.90 / 13.56) | 13.96 | .037;
+      s2 15.31 (16.00 / 16.37 / 15.14) | 15.53 | .040.
+    - 64 units: s42 14.65 (15.86 / 16.52 / 15.11) | 16.01 | .041; s1 14.43 (15.13 / 15.77 / 15.17) | 14.99 | .039;
+      s2 15.18 (15.79 / 16.99 / 15.35) | 15.55 | .048.
+    - The same 1,412 subjects throughout (1,016 fitting, 396 reading).
+  - Described:
+    - Levina–Bickel agrees (12.3–16.0).
+    - Subsets: the half and the quarter read 0.5–1.9 higher than all subjects, and the eighth −0.2 to +0.7. At
+      16–32 units those were 0.0–1.7 and −0.4 to +0.8. No code falls on the half or the quarter, so nothing points
+      to noise.
+    - The noise ratio rises with the width (.018–.034 at 16–32 units, .033–.048 here) but stays small.
+    - The 48-unit seeds spread widely (11.80–15.31); the 64-unit seeds agree (14.43–15.18).
+    - The step from 48 to 64 units (+0.90) is much smaller than the one from 32 to 48 (+2.67).
+  - Described, post hoc (stage 108's calibration, not in the rules): on its bank-like conditions:
+    - The 64-unit median corresponds to a true width of about 14.3 (W = 64 conditions; 12.9–17.5).
+    - The 32-unit median corresponds to about 11.3 (W = 32 conditions; 10.1–13.2).
+    - The 48-unit median corresponds to 13.4 (W = 64) to 14.5 (W = 32).
+    - So the rise is not the code's width alone: the 64-unit codes hold about three more dimensions of shared
+      variation than the 32-unit codes.
+  - **Expectation** (unresolved, leaning towards growth; about 12.5 at 48 and 14 at 64; subsets do not fall):
+    **the verdict wrong** (it crossed into "keeps growing"). The direction and the 64-unit level are about right; the
+    48-unit level is higher than expected. Subsets right.
+  - **Reading.** ADNI's shared content, as these codes see it, has no width that levels off by 64 units. TwoNN rises
+    from about 8 at 16 units to about 15 at 64 (about 14 after calibration).
+    - A slowing near 14–15 between 48 and 64 units is possible, given the small last step and the 48-unit spread,
+      but not shown.
+    - The anatomy FreeSurfer measures needs 8–12 units (stage 105). So the extra dimensions are beyond it. Stage 106
+      found that the 16–32-unit codes' shared directions are not the scanner; the 48- and 64-unit codes were not
+      audited.
+    - What the extra dimensions are stays open: finer anatomy, or session-level effects both scans share.
+    - For the paper: ADNI's width is a stated tolerance, checked against the FreeSurfer anchors, with this series as
+      the sensitivity analysis. No further ADNI width stage is planned before 22 Jan.
 
 ### Stage 110: does plain InfoNCE, the theorem's own objective, hold at the matched width? (rules written 2 Dec about 12:35, before its runs, scripts or results; the user asked for it)
 
@@ -3794,6 +4185,777 @@ Repo-wide conventions are in `CLAUDE.md` at the root.
     --content-units 8 --contrastive-loss-type infonce`, with no code batches or prediction term. Steps take about
     0.33 s, so training should end about 15:00–15:15 and the read come about 16:00–16:30.
 
+### Stage 111: does check S10's Euclidean loss hold at the matched width on the bank? (rules written 2 Dec about 15:25, before its code, runs or results; the user asked for it)
+
+- **Why.** The paper says no change to training fixes the matched-width code (8 units for 7 factors). The recipe
+  holds every own part linearly in 5 of 10 seeds (stage 76 B). Check S10's loss has never been tried on the bank.
+  - Each view's code is standardized over the batch, as the recipe's is, but not put on the sphere.
+  - A pair's logit is minus its squared distance averaged over the code's units, over τ = .2.
+  - For rows all of length √8 (8 standardized units), these logits are exactly the recipe's (cosine − 1)/.1. So the
+    one change is that a row's length now counts.
+  - A possible mechanism: at 8 units, the cosine sees only a 7-dimensional sphere, and 7 factors must be bent around
+    it. That would cost linear readability but not content, which is what fails at |C| (stages 96–97: kernel 28 of
+    28, linear 14 of 28). If so, this loss should hold more often.
+  - Check S11's control arms test the same loss in simulation tonight. Neither result waits for the other.
+- **Code:** `causal/stage111/warm_euc.py`. It is the cluster's tracked warm.py (commit 1bf7c96, sha256 69506dc9…, the
+  version stages 76 B, 100 and 110 ran) plus one option, `--euclidean TAU`.
+  - In place of the main InfoNCE it uses `euclidean_infonce`: logits −mean over units of (a − b)², over TAU, on the
+    batch-standardized code. Cross-view negatives only, both directions summed, as the recipe's.
+  - The recipe's cosine loss on the same code is logged as "cosine" and not trained.
+  - It refuses `--tau`, `--queue`, `--hard-negatives`, `--critic-weights`, `--entropy-units`, `--projector`,
+    `--half-views`, `--remainder-units`, `--supervise`, a patch loss and GAP pooling.
+  - The diff against warm.py is `causal/stage111/warm_euc.diff`; the tests are `test_warm_euc.py`.
+- **Arms.** Seeds 6–15; 20,000 steps, eval every 2,000; five seeds per Run:ai A100 job, THREADS=3, through
+  `runai_warm.sh` with `WARM=warm_euc.py`.
+  - Amended about 15:27, before any run: the copy sits beside the tracked warm.py in the cluster checkout's
+    feasibility folder, as stage 100's warm_an.py did, because warm.py reads `reference/flags.txt` from its own
+    folder. The rules first said `WARM=stage111/warm_euc.py`.
+  - **E, the recipe with the loss (primary):** stage 76 B's 8-unit flags (stage 100's minus `--anisotropic`) plus
+    `--euclidean 0.2`. Reference: stage 76 B at the same seeds, 5 of 10 hold (s6, s10, s11, s12, s13).
+  - **EP, plain with the loss:** stage 110's flags (`--uniform`, no prediction term) plus `--euclidean 0.2`.
+    Reference: stage 110 at the same seeds.
+  - Jobs `burden-s111-e-a` (6–10), `-e-b` (11–15), `-p-a` and `-p-b`. Runs
+    `…fixedpos_abl_codebatch_predict1_euc_c8_20k_a100_sN` and `…fixedpos_abl_plain_euc_c8_20k_a100_sN`, new on both
+    machines.
+- **Verdict per code:** `detect`'s linear hold rule, as every verdict. One `detect` call holds all four arms: E,
+  stage 76 B's recipe, EP, and stage 110's plain codes.
+- **Rule L,** for each arm on its ten codes, the same thresholds:
+  - **8 or more hold: the loss repairs the matched-width code.** For E, the paper's claim changes from "no change to
+    training fixes it" to "the sphere costs it, and this loss fixes it", and the loss enters the method.
+  - **5 or fewer hold: the loss does not help.** The claim stands, with one more change that does not fix it.
+  - **6 or 7: unresolved.**
+  - Against the reference's 5 of 10, 8 is not significant by itself (one-sided Fisher p ≈ .18; 9: .07; 10: .016).
+    The rule is a reading fixed in advance, not a test; the paired seeds are described.
+  - The paper's reading rests on E. EP says whether the loss also needs code batches and the prediction term.
+- **Incomplete runs:** a seed that does not finish is rerun once before reading. The rule reads all ten.
+- **Described only:**
+  - seed by seed against each reference: which of its holders the new arm also holds, and the reverse;
+  - stage 96's non-linear readout on the new codes;
+  - each run's last-eval losses, the trained Euclidean one and the logged cosine, and its cross-view code correlation.
+- **Scoring (PC):** `wait.sh` copies the runs back. `score.sh` starts only after stage 110's scoring has finished,
+  and waits on the usual list of scoring processes. It builds bundles, makes one `detect` call with all four arms,
+  runs stage 96's readout on the new codes, then `summary.py` (rule L).
+- **Expectation** (confidence low):
+  - E: unresolved, 6–8 of 10, leaning towards repair. For: S10's units hold linearly with this loss (6 of 6), and
+    the sphere mechanism above fits stages 96–97. Against: S11 has not yet separated the loss from the views, and the
+    mechanism is untested.
+  - EP: 2–5 of 10. Plain batches have never held well on the bank (stage 85's arm without code batches held 0 of 5
+    at 10 units).
+- **Files** (`causal/stage111/`): `warm_euc.py` (9e105d57b0a4), `warm_euc.diff`, `job.sh` (ee39cedfa1ad),
+  `submit.sh`, `wait.sh`, `score.sh`, `summary.py`, `test_warm_euc.py` and `test_summary.py`.
+- **Ready, 2 Dec about 15:32; not submitted.**
+  - 11 tests pass. The loss matches a direct computation, and with every row rescaled to length √8 it equals the
+    recipe's cosine loss at τ .1 exactly. A row's length changes it but not the cosine; each view's shift and scale
+    do not change it; one unit still gets a gradient. The script refuses the excluded options and a non-positive TAU.
+  - A 60-step smoke run of each arm on the PC's bank ran to DONE. It printed the Euclidean line, rebuilt the code
+    batches (arm E), and logged `global` (the trained loss) beside `cosine`. At step 50, arm E logged 12.30 / 12.83
+    against stage 76 B s6's 12.50, and arm EP 7.38 / 8.73.
+  - `submit.sh` makes every read-only check first and stops on any failure. `DRY=1` makes the checks without copying
+    or submitting.
+- **Check S11's control 7, around these rules.** Its first run's file was written at 15:24, a minute before the rules,
+  and the other five at 15:26–15:31; I first read the S11 log at 15:32. In simulation, S10's loss with ordinary views
+  at 7 units is complete in 0 of 6 and holds in 0 of 6 (last −.01 to .01). So in simulation the loss alone does not
+  rescue the matched-width code, and S10's success came from its views. The rules and expectation above stand as
+  written. Whether to submit, and with which arms, is the user's call.
+- **Submitted by the user, both arms as written** (all four jobs; the run was not from this session).
+  - According to multiview-crl-e0, which saw them on Run:ai at 16:59:
+    - arm E running since 15:37, at steps 7,150–13,250;
+    - arm EP since 15:54 and 16:10, at steps 7,800–12,850.
+  - This session has not checked the cluster itself. Its attempt to start `wait.sh`, at 17:00, was blocked by the
+    permission classifier. The user runs it, or allows it.
+  - The submission came before check S11's full read (15:42); E only had been the recommendation since then. The
+    rules stand for both arms.
+- **Read 2 Dec 20:03** (`causal/stage111/summary.txt`, `a.txt`). `wait.sh` ran from about 17:05 (started outside this
+  session), copied all 20 runs at 19:19, and `score.sh` scored them. **Rule L: the loss does not help, in both arms.**
+  - **E, the recipe with the loss: 3 of 10 hold** (s11, s12, s14), against stage 76 B's 5 of 10 at the same seeds.
+    It gains s14 and loses s6, s10 and s13.
+  - **EP, plain batches with the loss: 0 of 10,** as stage 110's plain InfoNCE at the same seeds (0 of 10, its
+    `summary.txt`).
+  - Described:
+    - Read non-linearly (stage 96's kernel readout, last ≥ .40 in both views): E 7 of 10, against the recipe's 6 of
+      10 (stage 110's summary); EP 0 of 10.
+    - E's failures are mostly partial: last .24–.38 in five seeds (s6, s7, s8, s9, s13), near 0 in two (s10 −.00,
+      s15 .07). The recipe's failures at these seeds are mostly outright: near 0 in s7, s8, s9 and s14, .30 in s15.
+    - Last-eval losses: E trained .272–.326 with the logged cosine at .209–.251, cross-view code correlation
+      .966–.993; EP .263–.287, cosine .208–.227, correlation .894–.937.
+  - **Expectation** (E unresolved, 6–8, leaning towards repair; EP 2–5): **wrong for both.**
+  - **Reading.** Taking the code off the sphere does not repair the matched-width code, with or without the recipe's
+    additions. The sphere mechanism is not supported, and finding 3 stands with one more change that does not fix
+    it. Under the 3 Dec criterion (completeness, read non-linearly) E is no more consistent than the recipe (7
+    against 6 of 10). The loss does not enter the method.
+
+### Stage 112: on real scans, does adjusting for the code remove confounding that runs through anatomy, and does the chart keep it? (no training; rules written 2 Dec about 16:10, before its code and any result; the user asked for it)
+
+- **Why.** Finding 3 on the banks: holding the own parts is what the causal estimates need. ADNI has no known causal
+  model, so the outcome is simulated on real data (the 24 Nov plan's E8d, a P0 item that has not run): real anatomy
+  (stage 105's FreeSurfer anchors) and real covariates drive a simulated treatment and outcome, so the true effect is
+  known. Session multiview-crl-e0; multiview-crl-62 and -b9 agreed the number.
+- **Subjects.** Stage 105's main subjects (T1 and FLAIR within 30 days) with all six anchors below present after QC
+  and the four covariates present. **Main: the held-out subjects** (validation plus test), whose codes no training
+  saw. All subjects: described.
+- **Covariates W** (from `ADNIMERGE_23Oct2024.csv`): age at the T1's date (baseline age plus the time since
+  baseline), sex, years of education, APOE4 alleles.
+- **Anatomy Z:** icv and the five adjusted anchors brain, ventricle, hippocampus, thickness and wmh (stage 105's
+  main targets). Asymmetry is left out: no code reads it (stage 105).
+- **Own parts U_j,** for each of the five adjusted anchors: its residual on icv, the other four and W, by RBF kernel
+  ridge cross-fitted in 5 folds over the subjects used. Anatomy specific to one structure, the counterpart of the
+  banks' own parts.
+- **Tasks** (`simulate_tabular`'s effect task with real covariates; 20 seeds each; effect 1, confounding 1, overlap
+  .1, no heterogeneity):
+  - the image score S and the covariate score C are each a seeded-sign, equal-weight sum of standardized columns,
+    restandardized;
+  - treatment: Bernoulli with propensity .1 + .8 × logistic(S + C); outcome: S + C + treatment + N(0, 1). The true
+    effect is 1 for every subject;
+  - **G, general anatomy:** S over the six columns of Z;
+  - **O_j, one structure's own part,** for each of the five: S = U_j alone.
+- **Adjustment sets,** each with W: AIPW with 5 cross-fitting folds (`eval.causal.effect_estimation.estimate_ate`,
+  learner rbf; linear described), on the same folds for every set within a seed.
+  - W alone: it leaves the anatomy's confounding, so it is the reference.
+  - Z, the anchors themselves: the oracle.
+  - Each pick's code, per view: 16 units s2 and 20 units s42 (stage 90's picks).
+  - Its untrained twin, as stage 105 built them.
+  - Its method chart, as stage 105 read them: 11 units from 16 units s2, 14 from 20 units s42.
+  - Described only: each view's 64 image PCA scores, the 32-unit pick s1 and its chart at 24.
+- **Measure:** for each task and set, the bias, the mean over seeds of (estimate − 1). In this design the
+  confounding is positive in every seed, so the bias does not cancel across seeds. **The share of confounding
+  removed is 1 − bias / bias of W alone.** Also reported: the seeds' spread, 95% interval coverage, and the oracle.
+- **Calibration** (not a rule): the oracle should remove at least .80 in every task. Where it does not, that task
+  is too noisy at this sample size. It is reported and kept out of the rules' counts, and if that leaves G
+  unreadable, the read is a design failure.
+- **Rules:**
+  - **E1, the code adjusts for anatomy (task G):** for each pick and view (4 codes), the code removes at least .10
+    more than its untrained twin. 4 of 4: works. 2 or fewer: fails. 3: unresolved.
+  - **E2, it adjusts for single structures (tasks O):** count the cells (pick, view, structure; 20 in all) where the
+    code removes at least .10 more than its twin. 15 or more: works. 10 or fewer: fails. Otherwise unresolved.
+  - **E3, the method's chart keeps it:** for each task, pick and view (24 cells), compare the chart's share with its
+    parent's. Works if every cell is within .05 of its parent (none lower by more than .05). Fails if any cell is
+    more than .10 lower. Otherwise unresolved. These are stage 105 H2's thresholds.
+- **Expectation** (confidence moderate):
+  - E1 works. Stage 105's codes read anatomy far above their twins, though the twins already read head size and the
+    ventricles.
+  - E2 unresolved: ventricle, hippocampus and brain pass; thickness (read weakly by every code) and wmh in T1 fail;
+    wmh in FLAIR passes.
+  - E3 works or unresolved, the risk being thickness (stage 105's largest drop, .055).
+  - The oracle removes about .9, and W alone removes some of G's confounding through age and sex but none of the
+    O tasks' (by construction).
+- **Where it runs** (the user's call). The per-subject inputs are on the cluster (`adni/`), and ADNI per-subject
+  data stays there without the user's explicit OK. Either:
+  - **(a)** a Run:ai job in the container (the twins on its GPU, then CPU scoring), copying back only aggregates; or
+  - **(b)** as stage 105 on 2 Dec: copy the inputs to `/data/natalia/stage112_pc/` (outside the repo) with sha256
+    checks, rebuild the twins on the RTX 3090 and score on the PC, then delete the copies after the read.
+  - Either way only aggregates (shares, biases, counts) enter `causal/stage112/`, checked for anything shaped like a
+    subject ID first.
+- **Files** (`causal/stage112/`): `adni_confounding.py` (reuses `adni_anchors.py`'s loaders and picks unchanged)
+  and `test_adni_confounding.py` (10 tests). The route's job script is written once the user picks the route.
+- **Amended 2 Dec about 16:15, before any ADNI data was read:** with a task left out by the calibration, E2 counts
+  the cells left at the same shares, 75% or more works and 50% or fewer fails (15 and 10 of 20), and E3 counts the
+  calibrated tasks' cells. The scores' seeds: one draw per seed of the signs (shared by every task and subset), and
+  one of treatment and outcome noise.
+- **Smoke, 2 Dec about 16:12** (toy subjects in ADNI's layout, no ADNI data; `adni_confounding.py smoke`): a check
+  of the code, not of ADNI. It ran end to end, both subsets and both learners.
+  - The oracle removes .91–1.09 in every task, and W alone leaves .51–.72 of bias.
+  - The toy code beats its twin by .37–.86, so E1 and E2 work.
+  - E3 fails, as it should: the toy chart is the code's first k + 1 units, built to drop content.
+- **Ready 2 Dec about 16:15; not run.** It waits for the user's choice of route ((a) or (b) above).
+- **Route (a), the user's choice about 16:15 ("Run:ai job"). Submitted 2 Dec 16:16 as `burden-s112`.**
+  - `submit_s112.sh` checked, read-only:
+    - the three picks' exports, runs and charts;
+    - the anchor table (9b483b2b54c1);
+    - the bank's manifest and bases;
+    - `eval/causal/effect_estimation.py`, equal on both machines (9abe312da47e);
+    - no earlier output.
+  - It then copied `adni_confounding.py` (dd77fe1a7c43), the PC's `adni_anchors.py` (da8b2c4ebbc8) and
+    `job_s112.sh` (24e1e852d23f) to the checkout's untracked `stage112/`, and ADNIMERGE (6aa20ed578b2) to
+    `adni/stage112/`.
+  - The job builds the three twins with the cluster's tracked `warm.py` and `code_audit.py`, then scores with 16
+    workers.
+  - `fetch_s112.sh` copies `score.json` and `s112.txt` back once the log says DONE, after checking each for anything
+    shaped like a subject ID.
+- **Read 2 Dec about 16:40 (`causal/stage112/s112.txt`, `score.json`): a design failure, caught by the
+  calibration.** The job ran in about 20 minutes.
+  - The oracle (the anchors themselves) removed −.02 of task G's confounding. In the O tasks it removed −.70 to
+    .34, except O:brain (.83).
+  - So G and four of the five O tasks were left out. E1 is unreadable, and E2 and E3 rest on O:brain alone and mean
+    nothing. No result about the codes stands.
+  - **Cause 1, my bug.** `estimate_ate` puts the image block on one common scale, which is right for a code. The
+    anchors went in raw (icv in mm³, thickness in mm), so the oracle in effect saw icv and brain alone. They must be
+    standardized first.
+  - **Cause 2, coverage.** Only 128 held-out subjects (487 in all) had all six anchors and the four covariates.
+    Counted on the cluster, aggregates only:
+    - 1,107 of the 1,505 same-visit subjects have all six anchors;
+    - ADNIMERGE (Oct 2024) has no row at all for 723 of the 1,505, the later enrolments;
+    - 181 more lack APOE4.
+  - **Proposed rerun (112b), for the user to approve:**
+    - the anchors standardized;
+    - the covariates from the PC's newer ADNI tables (`siemens/data_adni/demographics.csv` and `apoe.csv`, Jan 2026,
+      which include ADNI4), copied to the cluster as ADNIMERGE was;
+    - the same rules.
+- **Stage 112b, approved 2 Dec about 16:44 ("Rerun, all four covariates"), before any of its results.**
+  - **Unchanged:** the rules, the tasks, the subjects' definition and the four covariates (age, sex, education,
+    APOE4).
+  - **Changed:**
+    - the anchors enter the oracle set standardized (`adjustment_sets`; the bug);
+    - the covariates come from `demographics.csv` (PTGENDER 1 or 2, PTDOB month and year, PTEDUCAT; each field from
+      the subject's last valid row) and `apoe.csv` (GENOTYPE; the 4 alleles counted);
+    - age is the T1's date minus the 15th of the birth month;
+    - stage 112's three twins are reused.
+  - **Tests:** 12 pass, including a regression test of the bug. In a toy task, raw-scale anchors remove under .6 of
+    the confounding and standardized ones over .85.
+  - **Scripts:** `job_s112b.sh`, `submit_s112b.sh` and `fetch_s112b.sh`. The aggregates come back as
+    `causal/stage112/b_score.json` and `b_s112b.txt`.
+  - **Submitted 16:45 as `burden-s112b`.** It queued behind stage 111's GPUs, then ran 18:05–18:06: the twins were
+    reused, and scoring took about a minute.
+- **Read 2 Dec about 18:10 (`causal/stage112/b_s112b.txt`): E1 works, E2 unresolved (11 of 20), E3 fails.**
+  - **Subjects:** 226 held-out (main) and 826 in all (described), up from 128 and 487.
+  - **Calibration:** every task is calibrated. The anchors remove .83–1.36 of the confounding (rbf), and their
+    interval covers the truth in .95–1.00 of seeds.
+  - **E1, general anatomy (G):** every pick and view beats its twin by at least .10 (+.41 to +.69). The codes remove
+    .38–.63 of G's confounding; their twins remove −.12 to .11.
+  - **E2, single structures:** 11 of 20 cells pass, so it is unresolved.
+    - Ventricle passes 4 of 4: the codes remove .77–1.05.
+    - wmh passes 3 of 4: FLAIR at both picks, T1 at 16 units. The codes remove .11–.41.
+    - Hippocampus passes 2 of 4 and brain 2 of 4, both FLAIR only. The codes remove −.02 to .18 and .07–.31.
+    - Thickness passes 0 of 4: the codes remove .02–.17.
+  - **E3, the chart:** it fails by the letter. The worst drop is −.36, ventricle at 20 units in FLAIR; six cells drop
+    more than .10, all on the O tasks.
+  - **Described:**
+    - **The twins are erratic at this size.** Their shares range from −.94 to 1.83, for example 20 units T1 on
+      O:brain. Several E2 cells turn on the twin's swing more than on the code.
+    - **On all 826 subjects** the twins are steady (−.06 to .21), and every chart stays within .05 of its parent in
+      every task. The held-out drops are within this sample's noise, but the rule reads the held-out subjects.
+    - **The image summary** (64 PCA scores per view) removes as much as the codes or more: G .78 / .89 held-out and
+      .35 / .43 in all, against the codes' .38–.63 and .35–.39.
+    - **The linear learner** gives the same picture.
+  - **Expectation:** E1 right and E2's verdict right. Within E2, ventricle and FLAIR's wmh passed as expected, but
+    brain and the hippocampus did worse than expected. E3 wrong: it fails rather than works or unresolved.
+  - **Reading.**
+    - On real scans, adjusting for the code removes about half of the confounding that runs through general anatomy,
+      and most of what is specific to the ventricles. It removes little that is specific to brain volume, the
+      hippocampus or cortical thickness.
+    - The image's own 64 principal components do as well, as stage 105 found for reading the anchors.
+    - The chart's loss on the held-out subjects is not seen on all subjects. At 226 subjects the comparison is too
+      noisy to tell a chart's loss from estimation noise.
+    - The plan's E8a (3-fold ADNI training, so that every subject gets an out-of-sample code) would put the main read
+      on about 826 subjects. That needs new training and is the user's call.
+
+### Stage 113: does ADNI's shared width level off at 96 or 128 units? (rules written 2 Dec about 16:35, before its calibration, runs or results; the user asked for it: "i think we should try a wider run to see if adni levels off")
+
+- **Why.** Stage 109 found that TwoNN keeps growing to 64 units: 14.65, about a true 14 by stage 108's calibration.
+  But the last step was small: +0.90 from 48 to 64 units, against +2.67 from 32 to 48. So whether it levels off is
+  still open. The code's width alone moves TwoNN, and with ADNI's 1,412 subjects TwoNN reads low at larger widths.
+  Stage 108 calibrated both only for 32–64 units and true widths 7–24, so this stage calibrates its own widths
+  first. multiview-crl-62 suggested the same. Session multiview-crl-e0.
+- **Part C, the calibration** (PC, numpy only, no ADNI data; it runs before the jobs are submitted):
+  - Stage 108's synthetic codes and protocol are imported unchanged from `twonn_calibration.py` (`codes`, `measure`,
+    `inverse`, n = 1,412 with 1,016 fitting).
+  - Its seven bank-like (law, σ, noise) conditions, at W = 32, 64, 96 and 128 and true widths D = 10, 12, 14, 16,
+    18, 20, 24, 28 and 32, with ten draws each.
+  - For each condition and W, the mean TwoNN over draws traces a curve against D. ADNI's median at a width W maps to
+    the D where that curve reaches it. **T_W is the median of those D over the seven conditions.**
+- **Part A, the runs:** stage 109's design at 96 and 128 units.
+  - Stage 90's C3 recipe with `--content-units` 96 or 128, seeds 42, 1 and 2 side by side in one A100 job per width
+    (`burden-s113-c96`, `burden-s113-c128`), runs `adni_codebatch_predict1_c{96,128}_20k_s*`.
+  - Each code is exported with `stage90/adni_width.py`. TwoNN runs through the cluster's `stage109/adni_twonn.py`,
+    unchanged, on stage 109's 1,412 same-visit subjects.
+  - Exports stay on the cluster; only aggregates come back.
+- **Rule V,** on the calibrated widths, with T_64 from stage 109's 64-unit median (14.65) on this stage's
+  calibration:
+  - **Readable** only if TwoNN still sees growth at 128 units: in every bank-like condition, the W = 128 curve rises
+    by at least 1.5 from D = 16 to D = 20. Otherwise rule V is described only, since a plateau could be the
+    estimator saturating.
+  - **Levels off** if T_96 and T_128 both lie within 1.5 of T_64.
+  - **Keeps growing** if T_128 is at least 3 above T_64 and T_96 is above T_64.
+  - Otherwise unresolved.
+  - A width counts only if at least 2 of its 3 codes train and score. A median past the D = 32 curve counts as
+    T above 32.
+  - Why 1.5 and 3: ADNI's seeds spread within a width (48 units 11.8–15.3, 64 units 14.4–15.2), so a median of three
+    is good to about ±0.7 in TwoNN and about ±1 in calibrated width. A rise of 3 is clearly past that.
+- **Described:**
+  - every code's TwoNN, Levina–Bickel, noise ratio and subset readings;
+  - the series of raw medians and of calibrated widths from 16 to 128 units;
+  - the raw medians against 64's, read by stage 109's thresholds (within 1.2: levels off; 3 or more above: keeps
+    growing);
+  - the training times.
+- **Expectation** (confidence low): raw medians about 15.5 at 96 and 16.5 at 128, of which the width effect is most
+  or all. T_128 − T_64 between 0 and 2, so it levels off or is unresolved, leaning towards levels off.
+- **Cost:** two A100 jobs side by side. Stage 109 took 2 h 05 at 48 units and 3 h 28 at 64; at 96–128 units, about
+  5–7 hours.
+- **Files** (`causal/stage113/`): `calibration.py` (part C and rule V's read) and its tests; `job_s113.sh`,
+  `submit_s113.sh` and `wait_s113.sh`, adapted from stage 109's.
+- **Amended about 16:36, before part C's real run:** D = 7 added to the calibration's widths. The one-draw plumbing
+  check put the 32-unit reading (described only) below one condition's D = 10 point.
+- **Part C read 16:37, before any run** (`calibration.json`, `calibration_before_runs.txt`; 10 draws, about 1 minute):
+  - **Readable:** every W = 128 curve rises 2.53–5.10 from D = 16 to 20.
+  - **The width alone,** at D = 14–18: 64 → 96 units −.13 to +.93; 64 → 128 units +.11 to +1.37 (32 → 64: +.58 to
+    +3.40).
+  - **T_32 = 11.14 and T_64 = 14.24.** So "levels off" means T_96 and T_128 within 12.74–15.74, and "keeps growing"
+    means T_128 at least 17.24 with T_96 above 14.24.
+- **Submitted 2 Dec 16:38** as `burden-s113-c96` and `burden-s113-c128` (the user's request, about 16:30). 5 tests
+  passed. Every read-only check passed:
+  - `adni_width.py` 04369a9e05ec, `adni_purepy.py` ce1c901f4d23 and `adni_twonn.py` 89f2e18cba47 are the PC's;
+  - the table is 9b483b2b54c1;
+  - every run name is new.
+  - The cluster's copy of `job_s113.sh` is 41911740ebee.
+  - `wait_s113.sh` watches from the PC, copies back aggregates (each checked for subject IDs) and writes
+    `summary.txt`.
+- **Read 2 Dec about 22:15** (`causal/stage113/summary.txt`): **rule V levels off, at the edge.** All 6 codes
+  trained and scored with no tracebacks. The jobs queued behind stage 111's GPUs, then ran 17:42–19:56 (c96) and
+  17:47–22:10 (c128).
+  - **Readable:** yes (part C).
+  - **Calibrated widths:** T_96 = 15.11 and T_128 = 15.65, against T_64 = 14.24 (T_32 = 11.14). So T_96 − T_64 =
+    +0.87 and T_128 − T_64 = +1.41, both within 1.5. Each of the seven conditions puts the 64 → 128 rise at +1.1 to
+    +1.9; three of them are at 1.5 or more.
+  - Each 32 units adds less: +3.10 (32 → 64), +0.87 (64 → 96), +0.54 (96 → 128).
+  - **Raw TwoNN** (seeds 42 / 1 / 2): 14.90 / 15.82 / 17.92 at 96 units and 15.50 / 16.63 / 17.67 at 128 (medians
+    15.82 and 16.63). Within a width the seeds spread by 2–3, more than the rise.
+  - **By seed** (post hoc; each seed's 64-unit code from stage 109, on this calibration): T_64 / T_96 / T_128 are
+    14.24 / 14.46 / 14.78 (seed 42), 14.05 / 15.11 / 15.65 (seed 1) and 14.71 / 16.86 / 16.52 (seed 2). The 64 → 128
+    rises are +0.54, +1.60 and +1.81: two seeds sit just past the 1.5 limit, none near the 3 of "keeps growing".
+  - **Described:**
+    - By stage 109's thresholds on the raw medians: unresolved (+1.17 at 96, +1.98 at 128). The calibration puts
+      up to 1.37 of a 64 → 128 rise on the code's width alone.
+    - Raw series from 16 units: 8.27 / 9.99 / 9.83 / 11.08 / 13.75 / 14.65 / 15.82 / 16.63.
+    - Levina–Bickel 16.7–19.4. Noise ratio .049–.063 (64 units: .039–.048).
+    - Subsets read higher than the full set, as at 64 units (a half 16.5–19.3, a quarter 17.3–20.8).
+    - Training, three seeds side by side: c96 2 h 11, c128 4 h 21.
+  - **Expectation** (raw about 15.5 and 16.5; T_128 − T_64 between 0 and 2, leaning levels off): held.
+  - **Reading.** ADNI's calibrated width slows to about 15–16 by 128 units (seeds 14.8–16.5). Growth fell from
+    about 3 per 32 units (32 → 64) to about 0.5–1. Whether it stops cannot be told at a seed spread of 2–3. For the
+    paper, the sensitivity series behind the stated tolerance (section 1, stage 109) now ends in this slowdown.
+
+### Stage 114: does ADNI's calibrated width stop growing between 128 and 256 units? (rules written 3 Dec about 10:15, before its calibration, run or results; the user asked for it: "let's try one with a bigger size")
+
+- **Why.** Stage 113 found that ADNI's calibrated width levels off by rule V, but only just: T_128 − T_64 = +1.41,
+  against the limit of 1.5. By seed the rises are +0.54, +1.60 and +1.81, and each 32 units still adds 0.5–0.9. A code
+  twice as wide separates a stop (T_256 near T_128) from a slow climb: at 0.5 per 32 units, T_256 would be about 2
+  above T_128. I had said more widths would not settle it while the seeds spread by 2–3; the user chose to try one.
+  Session multiview-crl-e0.
+- **Part C, the calibration** (PC, numpy only, no ADNI data; it runs before the job is submitted):
+  - Stage 113's `calibration.json` is copied unchanged, so W = 32–128 keep their draws and values (T_64 = 14.24,
+    T_96 = 15.11, T_128 = 15.65).
+  - W = 256 is drawn with stage 108's codes and protocol (`twonn_calibration.py`, through stage 113's module,
+    unchanged), in the same seven bank-like conditions, at D = 7–32, ten draws each.
+  - T_256 is the median over the conditions of the D where each condition's W = 256 curve reaches ADNI's 256-unit
+    median.
+- **Part A, the run:** stage 113's design at 256 units.
+  - C3's recipe with `--content-units 256`; seeds 42, 1 and 2 side by side in one A100 job (`burden-s114-c256`); runs
+    `adni_codebatch_predict1_c256_20k_s*`.
+  - Exported with `stage90/adni_width.py`. TwoNN runs through the cluster's `stage109/adni_twonn.py`, unchanged, on
+    the same 1,412 subjects.
+  - Exports stay on the cluster; only aggregates come back.
+- **Rule X,** on the calibrated widths, against T_128 = 15.65:
+  - **Readable** only if TwoNN still sees growth at 256 units: in every bank-like condition, the W = 256 curve rises
+    by at least 1.5 from D = 16 to D = 20. Otherwise rule X is described only.
+  - **Levels off** if T_256 lies within 1.5 of T_128 (14.15–17.15).
+  - **Keeps growing** if T_256 is at least 3 above T_128 (18.65 or more).
+  - Otherwise unresolved.
+  - The width counts only if at least 2 of its 3 codes train and score. A median past the D = 32 curve counts as T
+    above 32.
+  - The thresholds are rule V's, for the same reason: a median of three is good to about ±1 in calibrated width.
+- **Described:**
+  - every code's TwoNN, Levina–Bickel, noise ratio and subset readings;
+  - the series of raw medians and of calibrated widths from 16 to 256 units;
+  - by seed, each seed's calibrated width at 64, 128 and 256 units, and its rises;
+  - the raw median against 128's 16.63, read by stage 109's thresholds (within 1.2: levels off; 3 or more above:
+    keeps growing);
+  - the width alone, 128 → 256 units, at D = 14–18;
+  - the training time.
+- **Expectation** (confidence low): a raw median of about 17.5–18.5, with the width alone adding about 1–2. T_256
+  about 16–17, so T_256 − T_128 between −0.5 and +1.5: levels off.
+- **Cost:** one A100 job, three seeds side by side: about 3–6 hours (stage 113: 2 h 11 at 96 units, 4 h 21 at 128).
+- **Files** (`causal/stage114/`): `calibration_256.py` (part C and rule X's read) and its tests; `job_s114.sh`,
+  `submit_s114.sh` and `wait_s114.sh`, adapted from stage 113's.
+- **Part C read 10:15, before the run** (`calibration.json`, `calibration_before_run.txt`; about 30 seconds):
+  - **Readable:** every W = 256 curve rises 2.80–5.07 from D = 16 to 20.
+  - Stage 113's widths are unchanged: a test checks the copied draws, and T_64 = 14.24 and T_128 = 15.65 again.
+  - **The width alone,** at D = 14–18: 128 → 256 units −0.15 to +0.52 (64 → 128: +0.11 to +1.37). TwoNN's width
+    effect flattens past 128 units, so the expectation's "about 1–2" was wrong before the run.
+  - In raw TwoNN at 256 units, "levels off" (T_256 14.15–17.15) means a median of about 15.0–18.5, and "keeps
+    growing" (T_256 at least 18.65) means about 20.3 or more. T_256 = T_128 is a raw 16.7, about 128 units' 16.63.
+- **Submitted 3 Dec 10:16** as `burden-s114-c256` (the user's request, about 10:10). 6 tests passed. Every read-only
+  check passed:
+  - `adni_width.py` 04369a9e05ec, `adni_purepy.py` ce1c901f4d23 and `adni_twonn.py` 89f2e18cba47 are the PC's;
+  - the table is 9b483b2b54c1;
+  - the run names are new, and no other job was running or pending in the project.
+  - The cluster's copy of `job_s114.sh` is d83c73d5deed.
+  - `wait_s114.sh` (started 10:17) watches from the PC, copies back aggregates (each checked for subject IDs) and
+    writes `summary.txt`.
+- **From 10:26 Run:ai's phase reads Failed** ("There are issues with your connection to the cluster"), but the job
+  runs. At 10:41–10:42 the pod `burden-s114-c256-lc74s` was Running on dgxa100-b, and all three seeds were training
+  (steps 3,000–4,000 of 20,000, logs written seconds before). This is the same display fault as burden-s106 on 2 Dec,
+  so it was not resubmitted when the user asked at 10:40: a second copy would duplicate the runs. Expect it about
+  13:00–13:30 (the slowest seed runs at 0.48 s/step).
+- **Checked again 10:55 at the user's question:** still Running, steps 5,000–6,100, logs written 10 seconds before.
+- **Read 3 Dec** (`causal/stage114/summary.txt`; the job finished 12:35, and the read was reported about 15:20).
+  **Rule X: levels off.** T_256 = 16.78 against T_128 = 15.65, so +1.13, within 1.5.
+  - Raw TwoNN at 256 units: 18.07, 17.75, 18.62 (seeds 42, 1, 2; median 18.07). Against 128's 16.63 that is +1.43,
+    unresolved by stage 109's raw thresholds (described).
+  - Calibrated series: 11.14 / 14.24 / 15.11 / 15.65 / 16.78 at 32 / 64 / 96 / 128 / 256 units. The rise per doubling
+    goes 3.10, 1.41, 1.13.
+  - **By seed:** 128 → 256 is +2.00, +0.87 and +0.70. **64 → 256 is +2.53, +2.47 and +2.51, the same in all three
+    seeds.**
+  - Expectation (raw about 18, T_256 about 16–17, levels off): held. The width-alone guess of 1–2 was wrong; part C
+    gave −0.15 to +0.52.
+  - **Reading.** By the rule the width levels off. But it has not stopped: the calibrated width still gains about 1.1
+    per doubling of the code, and the three seeds agree closely from 64 to 256. ADNI's calibrated width is about 16–17
+    at 256 units. The other session's replication at seeds 201–205 (the follow-up below) tests the 128 → 256 step
+    again.
+  - **Training quality at 256 units** (logs, step 20,000): the recalibrated cross-view top-1 among the validation
+    subjects is .967–.980 (.988–.999 among 32). See the 3 Dec training-quality entry in section 1 for every width.
+
+### Stage 114 follow-up: fresh matched seeds and anatomy retention
+
+- **Submitted 3 Dec with the user's go-ahead.** Run:ai accepted ten `burden-s114r-cWIDTH-sSEED`
+  training jobs and three `burden-s114-chart-sSEED` jobs. The shared anchor table checksum matched Stage 114.
+  At 14:37 eight training logs were advancing. The remaining 256-unit seeds 204 and 205 were pending.
+  The original seed-42 chart pods exited with errors and Run:ai could not retrieve their logs.
+  Submitted `burden-s114-chart-s42-retry` with a persistent attempt log. Its pod was pending at 14:42.
+
+- **Width replication.** Train 128- and 256-unit codes with Stage 114's recipe for 20,000 steps at seeds
+  201–205, on the same bank. Score on Stage 114's 1,412 subjects with its TwoNN route and frozen calibration.
+  Read Rule X on the two calibrated medians once all five pairs are available. Report every paired change and a
+  descriptive 95% bootstrap interval for the medians' difference, resampling whole seed pairs. Expect a rise
+  within 1.5 dimensions, with some individual seeds over 1.5. An interval extending above 1.5 leaves uncertainty
+  about the leveling-off threshold even if the primary point estimate meets it.
+- **Anatomy retention.** Fit 14-, 17- and 20-unit charts with the Stage 90 method and five restarts on each
+  of Stage 114's three original 256-unit codes. Chart fitting and direction selection use training subjects.
+  For each chart compare held-out kernel R² to the 256-unit parent and to the same-width top shared directions
+  of its untrained twin, as in Stage 115. Read each of Stage 105's seven adjusted targets in both views through
+  its shared readout on the same-visit subjects. A width meets the retention rule when all 14 anchor-view
+  readings per seed are within 0.05 R² of the parent or better, for all three seeds. An unavailable chart
+  leaves that width unconfirmed. Report chart-minus-twin by anchor as context. Expect 17 and 20 to keep most
+  parent readings, with 14 dropping more; whether 17 meets the all-anchor rule is open.
+- **Cluster entry points.** Files are under `causal/stage114_followup/` locally. Place `job_width.sh`,
+  `job_charts.sh` and `chart_retention.py` under `out/burden_feasibility_20261102/stage114_followup/`
+  in the cluster checkout. Use `bash causal/stage114_followup/runai_commands.sh` from the experiment
+  directory to print the ten training and three chart job commands. The jobs use the existing Stage 90,
+  105, 109, 112b and 115 scripts on the cluster. The chart jobs can run independently of the new training.
+- **Reading.** From each `adni/stage114_followup/cWIDTH_sSEED/` copy back only `twonn.json`, giving
+  each copy a distinct name. Pass the ten files to `replication.py`. For chart jobs, collect the
+  `retention.txt` files from `adni/stage114_followup/charts_sSEED/`. Apply the existing subject-ID check
+  before copying aggregate reports. Chart arrays, twins and individual subject records stay on the cluster.
+
+### Stage 115: in a causal graph with blood biomarkers and MMSE, does ADNI's code link to them where its untrained twin does not? (rules written 3 Dec about 11:05, before its code ran and before any biomarker or MMSE value met a code; the user asked for it: "can we also do causal discovery on the codes with blood biomarkers?", and chose the design: "I don't want to use freesurfer measures; i want to only use the rest of the tabular data, with MMSE. i only want to use the code and compare this to the graph deteremined by its untrained twin in the same condition")
+
+- **Why.** Causal discovery is what the paper uses the code for. ADNI has no true graph, so the comparison is the
+  user's: the code's graph against the graph its untrained twin gives under the same conditions. Session
+  multiview-crl-e0.
+- **Feasibility count, 3 Dec about 10:58** (counts only, before this design): of the bank's 1,412 main subjects,
+  1,116 have a UPenn plasma draw; 738 within 90 days of the T1, 863 within 180 (237 held-out), 902 within 365.
+  `upenn-plasma.csv` (97cbdc819ff1) was copied to the cluster's `adni/stage115/` for it. `blood.csv` and
+  `blood_fnih.csv` are one file (the FNIH study: 406 subjects, mostly early visits) and are not used.
+- **Subjects.** The bank's main subjects: kept in the manifest, with T1 and FLAIR at most 30 days apart by the
+  manifest's dates. Of these, those with a plasma draw within 180 days of the T1, an MMSE within 180 days, and the
+  four covariates. **Main: all of them**; the codes saw no biomarker or MMSE in training. Held-out only: described.
+- **Nodes:** nine tabular variables and an image block.
+  - Covariates, as stage 112b, from `demographics.csv` and `apoe.csv`: age at the T1, sex, years of education,
+    APOE4 alleles.
+  - Plasma, from the draw nearest the T1 (`upenn-plasma.csv`): log p-tau217 and Aβ42/40 (Fujirebio), log NfL and
+    log GFAP (Quanterix).
+  - MMSE: the total score (MMSCORE) at the visit nearest the T1 (`mmse.csv`).
+  - The image block: one representation's units in one view.
+  - No FreeSurfer measure, diagnosis or image summary enters.
+- **Representations:** stage 112's picks' codes (16 units s2, 20 units s42), each view, and their untrained twins
+  (stage 112's floors). That gives 8 graphs in 4 code–twin pairs.
+- **Discovery:** PC-stable with Fisher-z tests at α = .01, on normal scores (each variable's ranks mapped to normal
+  quantiles over the subjects used), with no depth limit.
+  - It is implemented in numpy, because causal-learn is not in the container. Before the run it is checked against
+    causal-learn's PC on synthetic data, on the PC.
+  - Orientation is described only: age, sex, education and APOE4 take no arrows from the rest; then v-structures and
+    Meek's first rule.
+- **Measure:** 100 bootstrap resamples of the subjects, the same resamples for a code and its twin. A tabular
+  variable's **link frequency f** is the share of resamples in which it is adjacent to at least one image unit.
+- **Rule B1, the code links disease variables that its twin does not.** For each pick and view (4 code–twin pairs),
+  Δ = the sum over p-tau217, Aβ42/40, NfL, GFAP and MMSE of f(code) − f(twin). Works if Δ ≥ 1.0 in all 4 pairs.
+  Fails if Δ < 0.5 in 2 or more. Otherwise unresolved.
+- **Described:**
+  - every variable's f in each graph, the covariates' too;
+  - how many image units each tabular variable touches;
+  - the tabular edges' frequencies in each graph, and their agreement between code and twin;
+  - the full-sample graphs with orientations;
+  - held-out only; α = .05.
+- **Expectation** (confidence low): the twins read head size and the ventricles (stage 105), so they link age and sex
+  and perhaps MMSE and NfL. The codes link MMSE and p-tau217 more often. Δ about 0.5–1.5: B1 unresolved, leaning
+  works in FLAIR.
+- **Route:** a Run:ai job, as stage 112b. `mmse.csv` joins the tables in `adni/stage115/`, and only aggregates come
+  back, each checked for anything shaped like a subject ID.
+- **Files** (`causal/stage115/`): `overlap.py` (the count), `biomarker_graph.py` and its tests, and the job, submit
+  and fetch scripts.
+- **Amended 3 Dec about 11:15, before any run, at the user's request:** "can you also include a version that
+  intriduces background knowledge; with age and sex and genotype,t here are no incoming edges? look at the
+  causallearn documentation to see how that works".
+  - **Discovery runs causal-learn's own `pc`** (0.1.4.8: stable, Fisher-z, uc_rule 0, uc_priority 2), not a numpy
+    port. causal-learn's orientation depends on its edge order and its directed-path bookkeeping, which a port would
+    have to copy exactly.
+    - The container lacks causal-learn, so the job installs it offline from wheels copied to the cluster:
+      causal-learn, momentchi2, pydot, pyparsing, matplotlib 3.9.4 and its compiled parts. They are public PyPI
+      wheels for Python 3.12, used only so that causal-learn imports.
+    - On synthetic data of this size (860 rows, 29 nodes) one PC run takes about 1 second.
+  - **Two versions of every graph:** plain, and with background knowledge.
+    - The background knowledge is a `BackgroundKnowledge` that forbids every edge into age, sex and APOE4:
+      `add_forbidden_by_node(v, a)` for each of the three nodes a and every other node v. Education is not
+      constrained.
+    - In causal-learn this removes the edges among the three in the skeleton (each is forbidden both ways). It also
+      orients every edge touching them outward before the collider step, and keeps the collider and Meek steps from
+      pointing into them.
+    - On synthetic data the plain run put 3 arrows into the three nodes, and the run with background knowledge put
+      none.
+  - **B1 is read in both versions,** with the same thresholds.
+  - **Orientation is described in both versions:** for each tabular node, the share of resamples with an arrow from
+    an image unit into it, and from it into an image unit. This replaces the orientation described above (my own
+    tiers, which included education).
+- **Ready 3 Dec about 11:15, not submitted.**
+  - 5 tests pass on toy data, including an end-to-end run. With the background knowledge, causal-learn put no arrow
+    into age, sex or APOE4 and removed the edges among them; the plain run did point into them.
+  - The wheels install offline and causal-learn imports from them (matplotlib 3.9.4 on numpy 1.26).
+  - The submit script's read-only checks passed (`adni_confounding.py` d63605f56b51, `adni_anchors.py` da8b2c4ebbc8,
+    the plasma table 97cbdc819ff1, the exports and twins present). But Run:ai's login on aicheadnode had expired
+    ("the token has expired"), so the user has to run `runai login` before the submission.
+  - At about 11:15 the user asked which codes the runs use and wants "the correct code dimensionality". As
+    written, they use the two ruled picks at full width (16 units s2, 20 units s42) and their twins.
+- **Amended 3 Dec about 11:20, before any run, by the user's choice of code size** ("Method's charts, 11 & 14").
+  The user re-logged in to Run:ai about 11:18.
+  - **The image block is each pick's method chart, not its full code:** 11 units from the 16-unit code (s2) and 14
+    from the 20-unit code (s42). These are stage 90's saved charts (`adni/stage90/{c2,c}/charts/*_u11.npz`,
+    `*_u14.npz`).
+  - **Each twin is charted the same way in the job,** at its pick's chart width: `adni_width.py chart --agree-on
+    unseen` with 5 restarts, stage 90's command and flags.
+  - If a twin's shared part is too narrow for that width, it is charted at the widest width the shared part allows.
+    The pair is flagged in the read, and B1 still counts it.
+  - B1 and everything described are read on these charts.
+- **Submitted 3 Dec 11:22 as `burden-s115`,** a CPU-only Run:ai job (no GPU); it started at 11:22:28.
+  - 5 tests pass, now with chart inputs and the flag for a narrower twin chart.
+  - Every read-only check passed. These cluster copies are the PC's: `adni_width.py` 04369a9e05ec, `chart_check.py`
+    978d7496f9c3, `adni_confounding.py` d63605f56b51, `adni_anchors.py` da8b2c4ebbc8 and the plasma table
+    97cbdc819ff1. The two picks' exports, twins and 11- and 14-unit charts are present.
+  - Copied to the cluster: `biomarker_graph.py` (ec4493cc9556), `job_s115.sh` (6b0790523cd1), the nine wheels, and
+    `mmse.csv` (448f5fd81875, into `adni/stage115/`).
+  - `wait_s115.sh` copies back `graphs.json`, `s115.txt` and the job log, each first checked for subject IDs.
+- **The first submission failed at the twin chart, before any scoring.**
+  - The twin of the 16-unit code keeps only 3 shared T1–FLAIR directions on unseen subjects, so the chart step can
+    chart it at 2 units at most, not 11. Its first stage is in the twin's chart JSON: training canonical correlations
+    .72, .60, .49, .33, .29, …
+  - With no width to chart, `adni_width.py chart` raises (an empty `max()` in `reading`), so the 11:20 fallback
+    never ran.
+  - Run:ai restarted the pod twice; I deleted the workload at about 11:25. Nothing was scored.
+- **Amended 3 Dec about 11:27, before any scoring, by the user's choice** ("Same width, top shared").
+  - Each twin enters at its pick's chart width (11, 14) as its top shared T1–FLAIR directions. This is the chart
+    step's first stage as stage 90 ran it (`adni_width.unseen_variates`: its split, standardization and CCA on the
+    fitting rows, seed 0) without the keep test.
+  - Both graphs in a pair now have the same number of image nodes. The twin's training canonical correlations are
+    recorded.
+  - The 11:20 fallback (a narrower twin chart) is dropped, and the job no longer charts the twins.
+  - 5 tests pass.
+- **The 11:27 submission failed at the subject join, before any PC run.** Run:ai restarted it twice; I deleted it at
+  about 11:31.
+  - The bank manifest's own date columns are mostly empty: its T1 date is blank in 1,579 of 1,606 rows. So my
+    same-visit filter, which read them, kept no subject.
+  - **Fixed (no change to the design):** the main subjects are now defined as in stages 105, 109 and 112 and in the
+    feasibility count. That is: kept in the manifest, the scan table's row naming the same two scans, and the T1–FLAIR
+    gap at most 30 days. Dates and the gap come from stage 105's scan table (`adni/stage105/anchors.csv`,
+    9b483b2b54c1). Only its scan columns are read, none of its FreeSurfer columns, and its covariates' T1 dates are
+    the same ones.
+  - 5 tests pass. The toy subjects now carry dates only in a scan table, with no FreeSurfer values.
+  - **Counts on the login node** (standard library, counts only):
+    - 1,412 main subjects;
+    - 1,400 with an MMSE within 180 days;
+    - 1,129 with an APOE genotype;
+    - 607 with a plasma draw within 180 days that has all four markers;
+    - **about 570 with every node, 163 of them held-out.**
+  - NfL and GFAP are missing (non-positive codes) in 451 of the table's 2,178 draws, and Aβ42/40 in 6. That is why
+    607 is lower than the feasibility count's 863 with any draw. The rules ask for every node, so the four markers
+    stay.
+- **Resubmitted 11:40 as `burden-s115b`.** Run:ai still listed the deleted `burden-s115` as Deleting, with no pods,
+  so the job name is now a setting of the submit and wait scripts.
+  - It started at 11:40:38. causal-learn imported (numpy 1.26.4, matplotlib 3.9.4), and scoring began at 11:40:50.
+  - Its subject counts: 1,412 main, 1,129 with the covariates, 607 with plasma, 1,400 with MMSE, **570 with every
+    node**.
+  - The first watcher quit on the previous run's traceback, still in the old `score.log`. It was restarted on the
+    fresh logs.
+- **Read 3 Dec about 11:50** (`causal/stage115/s115.txt`, `graphs.json`; the job ran 11:40–11:44). **B1 is unresolved
+  in both versions:** Δ = +0.60 (16-unit pick, T1), +0.17 (16, FLAIR), +1.08 (20, T1), +0.69 (20, FLAIR). One pair
+  reaches 1.0 and one is under 0.5. Subjects: 570 with every node (163 held-out).
+
+  Link frequency f, all subjects, α .01, plain; the version with background knowledge is within .02 in every cell.
+  Codes are the method's charts (11, 14 units); twins are their top shared directions at the same width.
+
+  | | age | sex | educ. | APOE4 | p-tau217 | Aβ42/40 | NfL | GFAP | MMSE |
+  |---|---|---|---|---|---|---|---|---|---|
+  | 16 code T1 | 1.00 | 1.00 | .63 | .21 | .02 | .03 | .55 | .46 | .75 |
+  | 16 twin T1 | .67 | 1.00 | .32 | .07 | .04 | .21 | .11 | .14 | .71 |
+  | 16 code FLAIR | 1.00 | 1.00 | .50 | .30 | .02 | .04 | .50 | .15 | .90 |
+  | 16 twin FLAIR | .82 | 1.00 | .38 | .25 | .19 | .07 | .29 | .08 | .81 |
+  | 20 code T1 | 1.00 | 1.00 | .68 | .23 | .06 | .11 | .74 | .44 | .86 |
+  | 20 twin T1 | .93 | 1.00 | .51 | .20 | .23 | .14 | .10 | .06 | .60 |
+  | 20 code FLAIR | 1.00 | 1.00 | .69 | .26 | .04 | .28 | .50 | .48 | .91 |
+  | 20 twin FLAIR | .98 | 1.00 | .83 | .14 | .16 | .12 | .32 | .08 | .84 |
+
+  - **What the codes add over their twins:** neurodegeneration and astrocyte markers. NfL is .50–.74 against
+    .10–.32 in all four pairs, and GFAP .15–.48 against .06–.14. MMSE is high for both (.75–.91 against .60–.84).
+  - **What neither links directly:** p-tau217 and Aβ42/40 (codes .02–.28, twins .04–.23). The twins are slightly
+    higher on p-tau217, which pulls Δ down. These markers reach the image only through other nodes: APOE4 → p-tau217
+    → MMSE, and NfL → p-tau217.
+  - **Background knowledge:**
+    - It barely changes the skeleton; B1 is the same to .01.
+    - It fixes the direction at age and sex. In the plain graphs an image unit points into age in 59–100% of
+      resamples and into sex in 35–79%. With the background knowledge, no arrow points into age, sex or APOE4, and age
+      and sex point into the units.
+    - Arrows from a unit into MMSE are unchanged (codes .41–.79, twins .50–.68).
+  - **Full-sample graphs:**
+    - The tabular part is the same for every representation: age → NfL, age → GFAP, education → MMSE, APOE4 →
+      p-tau217, APOE4 → Aβ42/40, p-tau217 → Aβ42/40, NfL → p-tau217, p-tau217 → GFAP, p-tau217 → MMSE, NfL → GFAP,
+      GFAP → MMSE. Only the age–NfL edge is undirected in the plain version.
+    - Every code graph attaches MMSE to an image unit, and the 20-unit charts also attach NfL (u3 → NfL in both
+      views). Twins attach MMSE in FLAIR only and never NfL.
+  - **Described:**
+    - Held-out only (163): the NfL gap holds (codes .54–.61, twins .09–.19); MMSE is noisy (codes .08–.69, twins
+      .17–.50).
+    - At α .05 every link is more frequent, with the same pattern: NfL .78–.90 against .28–.67, GFAP .31–.73
+      against .20–.34, and p-tau217 higher in the twins.
+  - **Expectation** (twins link age and sex and perhaps MMSE and NfL; codes add MMSE and p-tau217; B1 unresolved,
+    leaning works in FLAIR): **partly wrong**. B1 is unresolved, but the codes add NfL and GFAP, not p-tau217, and
+    FLAIR is not the stronger view.
+  - **Caveats:**
+    - These are cross-sectional data, so PC's arrows are not causal evidence beyond the background knowledge.
+    - Fisher-z on normal scores sees only monotone dependence. Anatomy held non-linearly in the chart (the user's
+      completeness criterion, 11:25) can be missed. A kernel test (KCI) would match that criterion but is far slower.
+- **Figure, 3 Dec about 12:05** (at the user's request): https://claude.ai/artifact/S1B386nspfi7RF1YsHVrcj (private).
+  - Version 1 was a results page. Version 2 is, as the user asked, the causal graph alone in a conventional layered
+    layout (dagre, top to bottom, background variables on the top row). Every edge carries its mark: arrow, dashed
+    for undirected, or double arrow for conflicting.
+  - Controls: code or twin, the four codes, background knowledge on or off, and all or held-out subjects.
+  - It draws only the saved full-sample edges, every edge touching a tabular node. The edges among image units were
+    only counted, so they are not drawn.
+  - `biomarker_graph.py full` (tested; it reproduces the saved edges exactly and adds the unit–unit ones) and
+    `job_s115_full.sh` are ready. Submitting them was blocked by the permission classifier at about 12:00. The user
+    OK'd it ("sure"), and it was submitted 12:09 as `burden-s115-full`.
+  - **Done by about 12:12** (`causal/stage115/full_graphs.json`, checked for subject IDs). All 48 graphs reproduce
+    `graphs.json` exactly: the same edges touching a tabular node, and the same number of edges between image units.
+  - **Figure version 3** draws the complete graphs. Edges between image units are lighter, and a control hides them
+    for the compact view. Units with no edge at all sit in a bottom row; they appear in 26 of the 48 graphs, mostly
+    the twins'.
+  - **The user asked whether version 2 is right; it looks different from version 1.** Version 1 drew each image
+    link from the resample frequency f (any f ≥ .05). Version 2 draws the one PC graph on all subjects. The two
+    agree, checked over the 16 graphs × 9 nodes on all subjects at α .01:
+    - every full-sample unit edge has f ≥ .50 (52 of 52, median .98);
+    - nodes without one mostly have f < .5 (76 of 92), but 16 have f .50–.71. For example, education in the 20-unit
+      T1 code has f .68 and no edge.
+  - **Caveat on f (the stage's measure, described now):** the resamples draw with replacement. Each holds about 63%
+    distinct subjects, but Fisher-z still counts n = 570, so weak links pass in many resamples and f runs high
+    against the full-sample graph.
+    - Code and twin share the resamples, so B1's comparison is matched, but the levels of f overstate how often a link
+      would recur in a new sample.
+    - Subsampling without replacement would avoid this.
+
+### Stage 115b: stage 115 with the image as one block node (rules written 3 Dec about 12:20, before its code ran; the user asked for it: "what if we were to treat the block as an actual block instead of individual units?", then "both tests")
+
+- **Why.** The method identifies the shared content as a block, up to an invertible map. The chart's units are one
+  basis of it, so unit-level edges (stage 115's u9 → u8 → u5 …) depend on that basis. One block node asks the
+  question stage 115 is about, invariant to the basis. Session multiview-crl-e0.
+- **Data, unchanged from stage 115:**
+  - the same 570 subjects (163 held-out) and the same nine tabular nodes;
+  - the same charts (11 and 14 units) and twins (top shared directions at the same width);
+  - the same normal scores, through `biomarker_graph.prepare`, imported unchanged.
+- **Graph:** ten nodes, the nine tabular ones and **image**, the chart's or twin's units as one multivariate node.
+  causal-learn's own `pc` (stable, uc_rule 0, uc_priority 2), plain and with the same background knowledge (no edge
+  into age, sex or APOE4). A block-aware test is plugged in through PC's test factory; causal-learn's files are not
+  modified.
+- **Two tests,** each used for every test PC makes:
+  - **linear:** a partial canonical-correlation test, Bartlett's χ² on the canonical correlations of X's and Y's
+    residuals on Z, with p·q degrees of freedom. It is the multivariate counterpart of Fisher-z and equals it in
+    spirit when both sides are single variables.
+  - **kernel:** causal-learn's KCI (`KCI_UInd`, `KCI_CInd`; Gaussian kernels, median-heuristic widths, gamma
+    approximation), with the block as one multi-dimensional variable. It sees non-linear dependence, which is the
+    user's completeness criterion. **The kernel test is the primary reading.**
+- **Resampling:** subsamples of 80% without replacement, the same draws for a code and its twin. This fixes stage
+  115's bootstrap inflation. **f** is the share of subsamples in which a tabular node is adjacent to the image node.
+  Each pair also gets the full-sample graph.
+- **Rule B2, per test:** for each pick and view (4 code–twin pairs), Δ = the sum over p-tau217, Aβ42/40, NfL, GFAP and
+  MMSE of f(code) − f(twin). Works if Δ ≥ 1.0 in all 4 pairs; fails if Δ < 0.5 in 2 or more; otherwise unresolved.
+  These are B1's thresholds. Each test gets its own verdict; the kernel test's is the main one.
+- **Described:**
+  - f for every node, both tests and both versions;
+  - arrow shares into and out of the image node;
+  - the full-sample graphs with their marks;
+  - held-out only; the linear test at α .05;
+  - tabular-edge agreement with stage 115;
+  - running time.
+- **Expectation** (confidence low):
+  - Both tests link the image to age and sex for code and twin.
+  - The code adds NfL and MMSE, and probably GFAP; neither links p-tau217 or Aβ42/40 often.
+  - The kernel test links more than the linear one, for both.
+  - B2 is unresolved (linear) and unresolved or works (kernel).
+  - With background knowledge, age, sex and APOE4 point into the image. The image's edges to NfL and MMSE are mostly
+    undirected or point out of the image.
+- **Cost and route:** one CPU-only Run:ai job, as stage 115, with the user's go-ahead ("both tests"). The subsample
+  count is fixed after a timing check on synthetic data (50 planned, 30 if the kernel test would take over an hour).
+  Only aggregates come back.
+- **Files** (`causal/stage115/`): `block_graph.py` and its tests, `job_s115b.sh`.
+- **Before any run, about 12:19:**
+  - The first draft of the kernel test kept causal-learn's default kernel width (`est_width='empirical'`), not the
+    rules' median heuristic. On a synthetic 14-dimensional block it gave the same p (.469) for every variable, even
+    one correlated .70 with a unit. That width ignores the data's scale, so in 14 dimensions the kernel matrix is
+    near the identity.
+  - With `est_width='median'`, as the rules say, it finds the planted dependences (p 10⁻⁹ to 0) and leaves the
+    independent pair alone (.73). A test now guards this.
+  - 6 tests pass. A kernel PC run on 456 rows takes about 25 s, a linear one 0.1 s. **So 50 subsamples, as
+    planned.**
+- **Submitted 3 Dec 12:20 as `burden-s115-block`,** a CPU-only Run:ai job (24–32 cores, 30 workers), with the user's
+  go-ahead ("both tests"). It started at 12:20:35. `burden-s115b` was already the name of stage 115's resubmission.
+  - Copies: `block_graph.py` 39e108261428 and `job_s115b.sh` d8a462d14421. The cluster's `biomarker_graph.py`
+    (de7ba2556383) is the PC's.
+  - A background watcher copies back `blocks.json` and `s115b.txt` once the log says DONE, each checked for subject
+    IDs.
+- **Read 3 Dec about 15:20** (`causal/stage115/s115b.txt`, `blocks.json`; the job ran 12:20–12:53, 57,791 CPU
+  seconds for the kernel test and 533 for the linear one). **B2 by the kernel test, the primary reading: fails in both
+  versions** (Δ +0.12, −0.06, +0.22, −0.00). **By the linear test: unresolved** (Δ +0.90, +1.32, +1.14, +0.58).
+  The background knowledge changes no Δ.
+  - **Kernel test, all 570 subjects, background knowledge on:**
+    - The image links to sex in every graph (1.00) and to age in every code graph (1.00; twins .58–1.00).
+    - MMSE links for codes and twins alike: codes .22–.94, twins .14–.98.
+    - NfL, p-tau217 and Aβ42/40 never link to the image for either. GFAP links .02–.10 for codes, never for twins.
+      Education links .06–.28 for codes, 0–.10 for twins.
+    - So by the kernel test the code's graph and its twin's are nearly the same.
+  - **Linear test:** the code's block links NfL (.54 and .56 for the 16-unit code; .18 and .02 for the 20-unit
+    code), GFAP (.12–.50) and MMSE (.70–1.00) more often than the twin's, which never links NfL or GFAP (MMSE
+    .24–.94). This is stage 115's pattern, at the block level.
+  - **Full-sample graphs:**
+    - With background knowledge, every graph has age → image and sex → image. MMSE is attached in 7 of 8 kernel
+      graphs, oriented both ways.
+    - Linear: image → NfL for both 16-unit codes and image → GFAP for the 20-unit FLAIR code. No twin graph links
+      either.
+  - **Held-out only (163):** by the kernel test the image links only to age (codes .84–.98, twins 0–.08) and sex. No
+    disease marker links for either.
+  - **Expectation** (code adds NfL and MMSE; the kernel test links more than the linear one): **wrong.** The kernel
+    test links less: it never finds NfL.
+  - **Reading.** The code's extra links to NfL and GFAP (stage 115; the linear block test here) do not survive the
+    kernel test. Two explanations fit, and this stage cannot separate them:
+    - the links are weak and monotone, which a linear test detects with more power;
+    - or the kernel test's conditional versions lose power with multi-dimensional conditioning sets at 456 rows, so
+      PC removes edges it should keep.
+    - Either way, by the primary rule this stage gives no evidence that the trained code links disease markers more
+      than its twin. Only age, sex and MMSE link robustly, and the twin links them too.
+
+### Stage 115b follow-up: 14-unit reconstruction baseline
+
+- **Submitted 3 Dec as `burden-s115b-ae14`** with the user's go-ahead. The inputs were present.
+  The pod was pending at the first check. Run:ai displayed its recurring cluster connection error.
+
+- Fit separate 3D convolutional autoencoders to T1 and FLAIR on the original ADNI training split.
+  Each maps a scan pooled to a 16³ grid through 14 values and reconstructs that grid from those values.
+  Select each checkpoint by validation reconstruction loss. Training uses only image intensities.
+- Compare the two 14-unit codes with the 14-unit Stage 115b chart from the 20-unit seed 42 model.
+  Include each method's untrained control. Use the same cohort order, 50 subsamples, linear and
+  nonlinear block tests, and graph settings as 115b. Describe the four representations' link
+  frequencies for every factor on the full and held-out cohorts. Expect stable age links and weak
+  held-out biomarker links for both trained models. This checks whether ordinary reconstruction
+  produces the same graph pattern as contrastive training and charting.
+- Scripts are in `causal/stage115b_autoencoder/`. On the cluster, place that folder directly
+  under the experiment directory with copies of the updated `block_graph.py` and
+  `biomarker_graph.py` from `causal/stage115/`. Run `job.sh` from the cluster checkout root.
+  The job uses an A100 and Stage 115b's installed graph dependencies.
+  The aggregate comparison is `adni/stage115b_autoencoder/graphs.csv`; exports stay on the cluster.
+
 ### Not scored: stage 79 (scored in stage 89 C, 27 Nov; the section below is the earlier note)
 
 - Stage 74's width sweep repeated on the drawn bank (do the label-free width rules land on 11?). Its three Run:ai jobs
@@ -3846,6 +5008,13 @@ Repo-wide conventions are in `CLAUDE.md` at the root.
 | 91 | where is the quarter bank's section lost (code, head, pooling)? | mostly a probe effect: code .94 nonlinear (.87 linear), backbone .98; not the pooling; burden lost after it | – |
 | 92 | the quarter bank at 11 units (|C| + 3); the backbone's shared part charted | A1 fails (5 of 10 complete, every holder; the cross-seed pick is complete, 25/25 pairs), A2 fails (2 of 5: the width reads 7, one under |C|; 9-unit charts 5 of 5, post hoc); B fails (0 of 10 backbone charts hold) | – |
 | 93 | does a higher learning rate speed seed 4's repair (1e-4, 3e-4, 1e-3 from 180,000 steps)? | unresolved by the letter: no arm holds; 3e-4 is .020 / .030 above the control (not faster, no cost); 1e-3 drops the last value to .08 / .11 and costs brain .06; the route is dropped | 77 |
+| 115b | the same graph with the image as one block node (kernel and linear block tests, 50 subsamples of 80%) | kernel (primary): B2 fails (Δ −0.06 to +0.22): the image links age, sex and MMSE for codes and twins alike, never NfL; linear: unresolved (Δ +0.58 to +1.32), stage 115's NfL and GFAP pattern | – |
+| 114 | does ADNI's calibrated width stop growing between 128 and 256 units? | rule X levels off (16.78 against 15.65, +1.13); per doubling 3.10, 1.41, 1.13; all three seeds rise about 2.5 from 64 to 256, so slow growth, not a stop | – |
+| 115 | in a PC graph with age, sex, education, APOE4, plasma p-tau217, Aβ42/40, NfL, GFAP and MMSE, do the method's ADNI charts (11, 14 units) link to them where their untrained twins (same width) do not? plain and with background knowledge | B1 unresolved in both (Δ +0.60, +0.17, +1.08, +0.69; 570 subjects): charts link NfL (.50–.74 vs .10–.32) and GFAP (.15–.48 vs .06–.14) far more often, MMSE slightly more; neither links p-tau217 or Aβ42/40 directly; background knowledge only fixes the direction at age and sex | – |
+| 113 | does ADNI's shared width level off at 96 or 128 units (three seeds each, with a TwoNN calibration at those widths)? | rule V levels off, at the edge: calibrated widths 14.24 / 15.11 / 15.65 at 64 / 96 / 128 units (+1.41 against the limit of 1.5); by seed (post hoc) +0.54, +1.60, +1.81; raw medians 15.82 and 16.63; growth slows from about 3 to 0.5–1 per 32 units (expectation, leaning levels off, held) | – |
+| 112 | does adjusting for ADNI's codes remove simulated anatomical confounding (plan item E8d; no training)? | 112b (after a design failure): E1 works (codes remove .38–.63 of general confounding, twins −.12 to .11); E2 unresolved (11 of 20; ventricles .77–1.05, little for brain, hippocampus and thickness); E3 fails by the letter on 226 held-out subjects (worst −.36; within .05 on all 826); the image's 64 PCA components do as well | – |
+| 111 | does check S10's Euclidean loss (no sphere, τ .2) hold at 8 units, with the recipe (E) and with plain batches (EP)? | rule L, the loss does not help, in both arms: E 3 of 10 (the recipe 5 of 10 at the same seeds; gains s14, loses s6, s10, s13; read non-linearly 7 against 6); EP 0 of 10 (plain InfoNCE 0 of 10); expectation (E 6–8, EP 2–5) wrong | – |
+| 109 | does ADNI's TwoNN level off in wider codes (48 and 64 units, stage 90's recipe, three seeds each)? | rule W keeps growing: medians 13.75 at 48 and 14.65 at 64 against 11.08 at 32; calibrated (post hoc) about 14 against 11; subsets do not fall; no levelling off by 64 units (expectation, unresolved, wrong) | 87 |
 | 108 | can TwoNN see a width of 12 to 16 at ADNI's sample size? (synthetic codes, no ADNI data; on the PC) | R1 unresolved, close to sees (a true rise from 12 to 16 moves TwoNN by 2.1–4.8 in the 14 bank-like conditions; none under 1.5); R2 unresolved (the code's width alone, 32 → 64 units, adds −0.01 to +1.10 at D = 12 and +1.10 to +2.23 at D = 16); ADNI's medians correspond to true widths 7.6 / 9.7 / 9.5 / 10.8 (32 units: 9.6–13.2); sample size barely matters; only folded content rises on subsets, soft edges fall. Wider ADNI codes: the user's call. | 85 |
 | 107 | a width estimate that does not follow the code's width (banks first) | R1: TwoNN trusted (medians 6.6–7.4 on the main bank at 8–32 units, |C| = 7); E1 bottleneck fails (8–20, follows the width); E2 local PCA fails (8–10); Levina–Bickel unresolved (5.5–6.3). R2: TwoNN tracks (9.2 on the drawn bank, |C| = 10). P0 ambiguous. R3 (ADNI) unresolved: TwoNN 8.3 / 10.0 / 9.8 / 11.1 at 16 / 20 / 24 / 32 units, not noise-inflated, near the anchor width; about 10 (stage 108: true widths 7.6–10.8); whether it levels off is open. | 84 |
 | 106 | how wide is ADNI's shared content, and how much of it is the scanner? (agreement curve with intervals; main-bank control; scanner audit) | A0 fails (on the main bank, |C| = 7, d.8 follows the trained width: 13–16 at 16 units, 16–20 at 32); A1 continuum; A2 fails (removing site, protocol and phase moves d.8 by 1, 0, 0; scanner share ≤ .08 per direction); B1 unresolved (site .04–.08, chance .02; protocol era .58–.63). The count gives no width, and the shared content is not the scanner. | 82 |

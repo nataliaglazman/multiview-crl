@@ -1,0 +1,56 @@
+== Check S12: the crops this bank allows (S11's setting at .4; 6 seeds per arm; on the code itself:
+   complete = every own part's kernel R2 >= .7 of the readings' ceiling in both sets; holds = the linear
+   rule in both sets). Per own part: kernel R2 / ceiling and linear R2, each the worse set, seed mean.
+
+   crops (11 units per set; blocks ventricle 1, lesion 1, temporal 5, cortex 4; 6 seeds)
+     the code             complete 6/6, holds 0/6, last 0.05-0.12
+       kernel/ceiling brain 0.96 ventr 0.88 burde 0.93 thick 0.87 tempo 0.77 lr 0.99 sulca 0.86
+       linear R2      brain 0.77 ventr 0.50 burde 0.69 thick 0.42 tempo 0.51 lr 0.93 sulca 0.66
+     burden on ventricle  complete 6/6, holds 0/6, last 0.05-0.12
+       kernel/ceiling brain 0.96 ventr 0.87 burde 0.93 thick 0.86 tempo 0.77 lr 0.99 sulca 0.87
+       linear R2      brain 0.76 ventr 0.50 burde 0.76 thick 0.42 tempo 0.51 lr 0.93 sulca 0.66
+       block ventricle shares ventr                              factors' R2 from it 0.96; units explained by them 0.95
+       block lesion    shares burde                              factors' R2 from it 0.96; units explained by them 0.95
+       block temporal  shares tempo/brain/thick/sulca/lr         factors' R2 from it 0.73 0.74 0.73 0.77 0.92; units explained by them 0.83
+       block cortex    shares brain/thick/sulca/lr               factors' R2 from it 0.79 0.82 0.79 0.94; units explained by them 0.88
+     final loss 2.869 2.626 2.751 2.845 2.675 2.703
+
+   crops_whole (18 units per set; blocks whole 7, ventricle 1, lesion 1, temporal 5, cortex 4; 6 seeds)
+     the code             complete 6/6, holds 0/6, last 0.22-0.32
+       kernel/ceiling brain 0.98 ventr 0.91 burde 0.98 thick 0.91 tempo 0.89 lr 0.99 sulca 0.95
+       linear R2      brain 0.89 ventr 0.67 burde 0.77 thick 0.61 tempo 0.63 lr 0.93 sulca 0.71
+     burden on ventricle  complete 6/6, holds 0/6, last 0.20-0.28
+       kernel/ceiling brain 0.97 ventr 0.91 burde 0.98 thick 0.91 tempo 0.88 lr 0.99 sulca 0.95
+       linear R2      brain 0.87 ventr 0.65 burde 0.81 thick 0.61 tempo 0.62 lr 0.93 sulca 0.71
+       block whole     shares brain/ventr/burde/thick/tempo/lr/sulca factors' R2 from it 0.68 0.70 0.67 0.64 0.74 0.84 0.73; units explained by them 0.79
+       block ventricle shares ventr                              factors' R2 from it 0.96; units explained by them 0.95
+       block lesion    shares burde                              factors' R2 from it 0.96; units explained by them 0.96
+       block temporal  shares tempo/brain/thick/sulca/lr         factors' R2 from it 0.74 0.70 0.68 0.80 0.91; units explained by them 0.84
+       block cortex    shares brain/thick/sulca/lr               factors' R2 from it 0.74 0.81 0.76 0.93; units explained by them 0.89
+     final loss 2.394 2.160 2.196 2.287 2.195 2.163
+
+   control11 (11 units per set; blocks whole 11; 6 seeds)
+     the code             complete 3/6, holds 0/6, last 0.22-0.37
+       kernel/ceiling brain 0.77 ventr 0.72 burde 0.71 thick 0.74 tempo 0.75 lr 0.71 sulca 0.73
+       linear R2      brain 0.38 ventr 0.56 burde 0.55 thick 0.55 tempo 0.58 lr 0.38 sulca 0.56
+       block whole     shares brain/ventr/burde/thick/tempo/lr/sulca factors' R2 from it 0.77 0.75 0.77 0.75 0.74 0.72 0.72; units explained by them 0.67
+     final loss 0.186 0.181 0.119 0.186 0.153 0.222
+
+   control18 (18 units per set; blocks whole 18; 6 seeds)
+     the code             complete 0/6, holds 0/6, last 0.05-0.12
+       kernel/ceiling brain 0.79 ventr 0.68 burde 0.65 thick 0.69 tempo 0.67 lr 0.77 sulca 0.67
+       linear R2      brain 0.14 ventr 0.53 burde 0.49 thick 0.45 tempo 0.48 lr 0.37 sulca 0.51
+       block whole     shares brain/ventr/burde/thick/tempo/lr/sulca factors' R2 from it 0.79 0.77 0.78 0.77 0.71 0.76 0.68; units explained by them 0.55
+     final loss 0.086 0.119 0.079 0.114 0.072 0.155
+
+S12, crops: complete 6 of 6 works; holds 0 of 6 fails
+S12, crops_whole: complete 6 of 6 works; holds 0 of 6 fails
+S12, control11: complete 3 of 6 fails; holds 0 of 6 fails
+S12, control18: complete 0 of 6 fails; holds 0 of 6 fails
+
+attribution, crops against control11, complete: arm works, control fails: the views' doing
+attribution, crops against control11, holds: arm fails, control fails: not attributable
+attribution, crops_whole against control18, complete: arm works, control fails: the views' doing
+attribution, crops_whole against control18, holds: arm fails, control fails: not attributable
+
+decision (fixed before): region crops on images are not proposed: no crop arm holds where its control does not

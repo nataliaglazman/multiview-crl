@@ -1,0 +1,111 @@
+--- warm.py (1bf7c96, sha256 69506dc9)
++++ warm_euc.py
+@@ -52,6 +52,15 @@
+                 --critic-lr sets their learning rate (default 1e-3, their own AdamW group without weight decay). The
+                 weights are logged at each eval. Needs TailCode pooling and InfoNCE, and none of --queue,
+                 --hard-negatives, --half-views or --supervise; remainder and both need --remainder-units.
++  --euclidean TAU  check S10's similarity in place of the main InfoNCE's cosine (HANDOFF stage 111; this file is the
++                cluster's tracked warm.py, sha256 69506dc9..., plus this option). Each view is standardized over the
++                batch, as for the recipe's cosine, but not put on the sphere; a pair's logit is minus its squared
++                distance averaged over the code's units, over TAU (.2 in stage 111). Rows all of length sqrt(units)
++                would give the recipe's (cosine - 1) / (TAU / 2) exactly, so the one change is that a row's length
++                counts. Cross-view negatives only, both directions summed, as the recipe's. The recipe's cosine loss
++                on the same code is logged as "cosine" and not trained. Needs TailCode pooling, InfoNCE and
++                --patch-weight 0, and none of --queue, --hard-negatives, --critic-weights, --entropy-units,
++                --projector, --tau, --half-views, --remainder-units or --supervise.
+   --supervise volume  a diagnostic, never the method: in place of the global InfoNCE, each view's code units are read
+                 by their own linear map and regressed (MSE) on the rendered lesion volume, standardized on the training
+                 subjects, so the recipe's backbone, pool and head are trained with labels along the code's own path,
+@@ -143,7 +152,8 @@
+         [--t1key t1_00] [--uniform | --code-batches K] [--queue N] [--decorrelate W] [--group-dropout P]
+         [--jitter V] [--rotate D] [--shared-jitter] [--patch-weight W] [--content-units N] [--seed S]
+         [--remainder-units K [--remainder-neighbours M] [--remainder-every N] [--remainder-weight W]
+-         [--remainder-space main|gap]] [--critic-weights main|remainder|both [--critic-lr LR]] [--supervise volume]
++         [--remainder-space main|gap]] [--critic-weights main|remainder|both [--critic-lr LR]] [--euclidean TAU]
++        [--supervise volume]
+         [--predict-weight W [--predict-momentum M] [--predict-ridge R] [--predict-hidden H]
+          [--predict-batches same|uniform]] [--harmonic-weight W [--harmonic-hidden H] [--harmonic-lr LR]]
+         [--tau T] [--projector H]
+@@ -685,6 +695,21 @@
+     return total
+ 
+ 
++def euclidean_infonce(code, units, tau):
++    """--euclidean: the recipe's global InfoNCE with check S10's similarity in place of the cosine. Each view is
++    standardized over the batch, as the recipe's is, but not put on the sphere; a pair's logit is minus its squared
++    distance averaged over the units, over ``tau``. Cross-view negatives only, both directions summed, as the recipe's.
++    Rows all of length sqrt(units) give the recipe's logits (cosine - 1) / (tau / 2), so only a row's length is new."""
++    b = code.shape[0] // 2
++    hz = T.standardize_contrastive_code(torch.stack([code[:b, :units], code[b:, :units]]))
++    target = torch.arange(b, device=code.device)
++    total = 0.0
++    for i, j in ((0, 1), (1, 0)):
++        logits = -(hz[i].unsqueeze(1) - hz[j].unsqueeze(0)).square().mean(-1) / tau
++        total = total + F.cross_entropy(logits, target)
++    return total
++
++
+ def bridge_infonce(code, units, entropy_units, tau, sim):
+     """--entropy-units, the bridge: the recipe's InfoNCE on the first ``entropy_units`` (its alignment and its entropy,
+     on the same cosine) plus alignment alone on the units after them, (1 - their cosine) / tau per direction, both
+@@ -1079,6 +1104,13 @@
+         help="A learnable weight per code unit inside the cosine of the main InfoNCE, the remainder term or both",
+     )
+     p.add_argument("--critic-lr", type=float, default=None, help="Learning rate of --critic-weights (default 1e-3)")
++    p.add_argument(
++        "--euclidean",
++        type=float,
++        default=None,
++        metavar="TAU",
++        help="Check S10's loss: minus the mean squared distance over TAU on the batch-standardized code, no sphere",
++    )
+     p.add_argument("--queue", type=int, default=0, help="Negatives from a momentum-encoder queue of this many subjects")
+     p.add_argument("--queue-momentum", type=float, default=0.99)
+     p.add_argument("--t1key", default="t1_00")
+@@ -1315,6 +1347,26 @@
+                 "--critic-weights needs TailCode pooling and InfoNCE, none of --queue, --hard-negatives, --half-views or"
+                 " --supervise, and a positive --critic-lr; remainder and both need --remainder-units"
+             )
++    if a.euclidean is not None and (
++        not (np.isfinite(a.euclidean) and a.euclidean > 0)
++        or a.pool == "gap"
++        or a.contrastive_loss_type != "infonce"
++        or a.patch_weight != 0
++        or a.queue
++        or a.hard_negatives
++        or a.critic_weights is not None
++        or a.entropy_units
++        or a.projector is not None
++        or a.tau is not None
++        or a.half_views is not None
++        or a.remainder_units is not None
++        or a.supervise
++    ):
++        raise ValueError(
++            "--euclidean needs a positive TAU, TailCode pooling, InfoNCE and --patch-weight 0, and none of --queue,"
++            " --hard-negatives, --critic-weights, --entropy-units, --projector, --tau, --half-views, --remainder-units"
++            " or --supervise"
++        )
+     if not (np.isfinite(a.predict_weight) and a.predict_weight >= 0):
+         raise ValueError("--predict-weight must be finite and non-negative")
+     if not a.predict_weight and (
+@@ -1447,6 +1499,8 @@
+     )
+     if a.code_neighbours or a.hard_negatives:
+         print("code neighbours", a.code_neighbours, "hard negatives", a.hard_negatives, flush=True)
++    if a.euclidean is not None:
++        print("global InfoNCE: check S10's Euclidean similarity, tau", a.euclidean, "(no sphere)", flush=True)
+     if a.half_views:
+         print("half views along", a.half_views, "units shared with FLAIR", a.half_units, flush=True)
+     torch.manual_seed(args.model_seed)
+@@ -1793,6 +1847,10 @@
+                 terms = {"hard": hard_negative_infonce(code, units, args.tau, a.hard_negatives, sim)}
+                 with torch.no_grad():  # the recipe's loss, for comparison with every other arm
+                     terms["global"] = T.contrastive_loss(code, model, args, sim, crit, None)
++            elif a.euclidean is not None:
++                terms = {"global": euclidean_infonce(code, units, a.euclidean)}
++                with torch.no_grad():  # the recipe's cosine loss on this code, for comparison with every other arm
++                    terms["cosine"] = T.contrastive_loss(code, model, args, sim, crit, None)
+             elif "main" in critic:
+                 terms = {"global": hard_negative_infonce(code, units, args.tau, 0.0, sim, critic["main"]())}
+                 with torch.no_grad():  # the equal-weight loss, for comparison with every other arm

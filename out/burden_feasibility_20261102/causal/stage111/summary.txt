@@ -1,0 +1,36 @@
+== Stage 111: check S10's Euclidean loss at 8 units, seeds 6-15, one detect call with four arms
+   holds by the linear hold rule; last and worst own-part R2 per view (T1 / FLAIR)
+
+-- E, the recipe with the Euclidean loss (euc8) against stage 76 B's recipe (c8)
+  s6  euc8 fails last +0.31/+0.31 worst 0.31/0.32 kernel last 0.47/0.51 loss 0.306 cosine 0.239 r 0.991 | c8 holds last +0.62/+0.63 worst 0.64/0.63
+  s7  euc8 fails last +0.30/+0.30 worst 0.31/0.31 kernel last 0.54/0.54 loss 0.326 cosine 0.251 r 0.985 | c8 fails last -0.00/-0.00 worst 0.03/0.03
+  s8  euc8 fails last +0.29/+0.32 worst 0.54/0.54 kernel last 0.54/0.59 loss 0.288 cosine 0.226 r 0.993 | c8 fails last +0.03/+0.01 worst 0.37/0.33
+  s9  euc8 fails last +0.24/+0.23 worst 0.26/0.26 kernel last 0.40/0.36 loss 0.290 cosine 0.218 r 0.992 | c8 fails last -0.02/-0.02 worst 0.16/0.17
+  s10 euc8 fails last -0.00/-0.00 worst 0.53/0.47 kernel last 0.29/0.34 loss 0.285 cosine 0.216 r 0.988 | c8 holds last +0.62/+0.58 worst 0.62/0.59
+  s11 euc8 holds last +0.55/+0.52 worst 0.57/0.54 kernel last 0.63/0.61 loss 0.301 cosine 0.230 r 0.983 | c8 holds last +0.56/+0.54 worst 0.57/0.55
+  s12 euc8 holds last +0.48/+0.51 worst 0.51/0.52 kernel last 0.64/0.62 loss 0.281 cosine 0.218 r 0.989 | c8 holds last +0.52/+0.54 worst 0.53/0.55
+  s13 euc8 fails last +0.38/+0.38 worst 0.55/0.54 kernel last 0.62/0.61 loss 0.307 cosine 0.242 r 0.993 | c8 holds last +0.46/+0.49 worst 0.49/0.51
+  s14 euc8 holds last +0.45/+0.40 worst 0.53/0.49 kernel last 0.63/0.61 loss 0.323 cosine 0.245 r 0.966 | c8 fails last -0.00/-0.01 worst 0.32/0.32
+  s15 euc8 fails last +0.07/+0.06 worst 0.16/0.16 kernel last 0.17/0.15 loss 0.272 cosine 0.209 r 0.988 | c8 fails last +0.30/+0.26 worst 0.39/0.33
+E, the recipe with the Euclidean loss: holds 3 of 10; stage 76 B's recipe 5 of 10
+rule L, euc8: the loss does not help
+  holds where the reference fails: s14; fails where the reference holds: s6, s10, s13
+  read non-linearly (kernel last >= 0.40 in both views): 7 of 10 (described)
+
+-- EP, plain batches with the Euclidean loss (peuc8) against stage 110's plain InfoNCE (plain8)
+  s6  peuc8 fails last -0.01/-0.01 worst 0.05/0.06 kernel last 0.00/-0.01 loss 0.279 cosine 0.223 r 0.934 | plain8 fails last +0.04/+0.02 worst 0.27/0.29
+  s7  peuc8 fails last +0.00/-0.02 worst 0.03/0.03 kernel last 0.05/0.02 loss 0.286 cosine 0.227 r 0.905 | plain8 fails last +0.00/+0.01 worst 0.02/0.02
+  s8  peuc8 fails last +0.00/-0.00 worst 0.17/0.19 kernel last 0.13/0.11 loss 0.284 cosine 0.222 r 0.935 | plain8 fails last -0.01/-0.01 worst 0.11/0.09
+  s9  peuc8 fails last -0.01/-0.01 worst 0.09/0.11 kernel last 0.06/0.05 loss 0.265 cosine 0.208 r 0.937 | plain8 fails last -0.01/-0.01 worst 0.08/0.07
+  s10 peuc8 fails last -0.01/-0.01 worst 0.04/0.02 kernel last 0.07/-0.01 loss 0.280 cosine 0.224 r 0.894 | plain8 fails last -0.00/+0.00 worst 0.05/0.04
+  s11 peuc8 fails last -0.01/-0.01 worst 0.02/0.02 kernel last 0.17/0.11 loss 0.263 cosine 0.208 r 0.915 | plain8 fails last -0.01/-0.01 worst 0.02/0.01
+  s12 peuc8 fails last -0.01/-0.01 worst 0.02/0.03 kernel last 0.08/0.02 loss 0.269 cosine 0.214 r 0.928 | plain8 fails last +0.00/-0.01 worst 0.14/0.15
+  s13 peuc8 fails last -0.01/-0.01 worst 0.16/0.14 kernel last 0.04/-0.02 loss 0.275 cosine 0.217 r 0.913 | plain8 fails last -0.01/-0.01 worst 0.21/0.19
+  s14 peuc8 fails last +0.00/-0.00 worst 0.04/0.04 kernel last 0.07/0.10 loss 0.265 cosine 0.212 r 0.924 | plain8 fails last -0.01/-0.01 worst 0.15/0.18
+  s15 peuc8 fails last -0.01/-0.01 worst -0.00/-0.00 kernel last 0.06/0.03 loss 0.287 cosine 0.227 r 0.937 | plain8 fails last -0.01/-0.01 worst 0.03/0.02
+EP, plain batches with the Euclidean loss: holds 0 of 10; stage 110's plain InfoNCE 0 of 10
+rule L, peuc8: the loss does not help
+  holds where the reference fails: none; fails where the reference holds: none
+  read non-linearly (kernel last >= 0.40 in both views): 0 of 10 (described)
+
+the paper's reading rests on E; losses are not comparable across batch rules
