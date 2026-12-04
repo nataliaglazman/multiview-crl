@@ -1,0 +1,53 @@
+== Stage 117b: consensus graphs (descriptive; 2 picks x 2 views x 2 tests per representation)
+   tiers: solid = all 8 graphs; majority = 3+ of 4 under each test; one test = 3+ of 4 under one, at most 1 under the other
+   marks: '-' tail, '<' '>' arrowhead, 'o' circle, '?' mixed (under 75% agreement)
+
+-- PC, all
+   code solid        age --> nfl (4+4); age --> gfap (4+4); age --> image (4+4); male --> image (4+4); education --> mmse (4+4); apoe4 --> ptau217 (4+4); apoe4 --> ab42_40 (4+4); ptau217 --> ab42_40 (4+4); ptau217 <-- nfl (4+4); ptau217 --> gfap (4+4); ptau217 --> mmse (4+4); nfl --> gfap (4+4)
+   code majority     mmse ?-? image (4+3)
+   code one test     gfap --> mmse (4+0)
+   code inconsistent education --> image (1+0); nfl <-- image (2+0)
+   twin solid        age --> nfl (4+4); male --> image (4+4); education --> mmse (4+4); apoe4 --> ptau217 (4+4); apoe4 --> ab42_40 (4+4); ptau217 --> ab42_40 (4+4); ptau217 <-- nfl (4+4); ptau217 --> gfap (4+4); ptau217 --> mmse (4+4); nfl --> gfap (4+4)
+   twin majority     mmse ?-? image (3+4)
+   twin one test     gfap --> mmse (4+0)
+   twin inconsistent age --> gfap (4+2); age --> image (2+4)
+   shared:    age --> nfl; male --> image; education --> mmse; apoe4 --> ptau217; apoe4 --> ab42_40; ptau217 --> ab42_40; ptau217 <-- nfl; ptau217 --> gfap; ptau217 --> mmse; nfl --> gfap; gfap --> mmse; mmse ?-? image
+   code only: age --> gfap; age --> image
+   twin only: -
+
+-- PC, heldout
+   code solid        age --> image (4+4); male --> image (4+4); apoe4 --> ab42_40 (4+4); ptau217 <-- ab42_40 (4+4); ptau217 --> gfap (4+4); nfl ?-? gfap (4+4)
+   code one test     ptau217 <-- nfl (0+3); gfap --> mmse (4+0)
+   code inconsistent age --> nfl (0+2); male --> gfap (0+2); nfl --> image (2+0)
+   twin solid        male --> image (4+4); apoe4 --> ab42_40 (4+4); ptau217 <-- ab42_40 (4+4); ptau217 <-- nfl (4+4); ptau217 --> gfap (4+4); nfl --> gfap (4+4)
+   twin majority     age --> nfl (4+3)
+   twin one test     gfap --> mmse (4+0)
+   twin inconsistent male --> gfap (0+1)
+   shared:    male --> image; apoe4 --> ab42_40; ptau217 <-- ab42_40; ptau217 <-- nfl; ptau217 --> gfap; nfl ?-? gfap; gfap --> mmse
+   code only: age --> image
+   twin only: age --> nfl
+
+-- FCI, all
+   code solid        age --> nfl (4+4); age --> gfap (4+4); age --> image (4+4); male --> image (4+4); education o-> mmse (4+4); apoe4 --> ptau217 (4+4); apoe4 --> ab42_40 (4+4); ptau217 --> ab42_40 (4+4); ptau217 <-- nfl (4+4); ptau217 --> gfap (4+4); ptau217 --> mmse (4+4); nfl --> gfap (4+4)
+   code majority     mmse ?-> image (4+3)
+   code one test     gfap --> mmse (4+0)
+   code inconsistent nfl ?-> image (2+0)
+   twin solid        age --> nfl (4+4); male --> image (4+4); education o-> mmse (4+4); apoe4 --> ptau217 (4+4); apoe4 --> ab42_40 (4+4); ptau217 --> ab42_40 (4+4); ptau217 <-- nfl (4+4); ptau217 --> gfap (4+4); ptau217 --> mmse (4+4); nfl --> gfap (4+4)
+   twin majority     mmse ?-> image (3+4)
+   twin one test     gfap --> mmse (4+0)
+   twin inconsistent age --> gfap (4+2); age --> image (2+4)
+   shared:    age --> nfl; male --> image; education o-> mmse; apoe4 --> ptau217; apoe4 --> ab42_40; ptau217 --> ab42_40; ptau217 <-- nfl; ptau217 --> gfap; ptau217 --> mmse; nfl --> gfap; gfap --> mmse; mmse ?-> image
+   code only: age --> gfap; age --> image
+   twin only: -
+
+-- FCI, heldout
+   code solid        age --> image (4+4); male --> image (4+4); apoe4 --> ab42_40 (4+4); ptau217 <-- ab42_40 (4+4); ptau217 --> gfap (4+4); nfl ?-? gfap (4+4)
+   code one test     ptau217 <-? nfl (0+3); gfap --> mmse (4+0)
+   code inconsistent age --> nfl (0+2); male --> gfap (0+2); nfl --> image (2+0)
+   twin solid        male --> image (4+4); apoe4 --> ab42_40 (4+4); ptau217 <-- ab42_40 (4+4); ptau217 <-- nfl (4+4); ptau217 --> gfap (4+4); nfl --> gfap (4+4)
+   twin majority     age --> nfl (4+3)
+   twin one test     gfap --> mmse (4+0)
+   twin inconsistent male --> gfap (0+1)
+   shared:    male --> image; apoe4 --> ab42_40; ptau217 <-- ab42_40; ptau217 <-? nfl; ptau217 --> gfap; nfl ?-? gfap; gfap --> mmse
+   code only: age --> image
+   twin only: age --> nfl

@@ -1,0 +1,24 @@
+== Stage 119, c64: full-sample graphs with and without mmse as a sink (labels c64s42, c64s1, c64s2; alpha 0.01)
+   subjects: main 1412, with covariates 1129, with plasma 607, with mmse 1400, with every node 570, all 570, heldout 163
+   cpu seconds: linear/spline 11, kernel/single 1998
+   replica (knowledge version against the earlier run): 94 graphs equal, 2 differ: all/c64s42/twin/FLAIR/fci/kernel/single, all/c64s2/twin/FLAIR/fci/kernel/single, 0 without a reference
+   sink version, edges out of a sink: 0
+   with the sink, per run: graphs whose edges change | whose adjacencies change (of all)
+     pc/linear/spline    4 |  0 (of 24)
+     fci/linear/spline  12 |  0 (of 24)
+     pc/kernel/single    3 |  0 (of 24)
+     fci/kernel/single  12 |  0 (of 24)
+
+-- consensus (stage 118's tiers over labels x views x the two tests), knowledge -> sink; edges drawn (solid, majority, one test)
+   PC all     code: unchanged: age --> nfl; age --> gfap; age --> image; male --> image; education --> mmse; apoe4 --> ptau217; apoe4 --> ab42_40; ptau217 --> ab42_40; ptau217 <-- nfl; ptau217 --> gfap; ptau217 --> mmse; nfl --> gfap; nfl <-- image; gfap --> mmse
+      changed: mmse ?-? image (one test) -> <-- (one test)
+   PC all     twin: unchanged: age --> nfl; age --> image; male --> image; education --> mmse; apoe4 --> ptau217; apoe4 --> ab42_40; ptau217 --> ab42_40; ptau217 <-- nfl; ptau217 --> gfap; ptau217 --> mmse; nfl --> gfap; gfap --> mmse
+      changed: mmse ?-? image (majority) -> <-- (majority)
+   PC heldout code: unchanged: age --> nfl; age --> image; male --> image; apoe4 --> ab42_40; ptau217 <-- ab42_40; ptau217 --> gfap; nfl ?-? gfap; gfap --> mmse
+   PC heldout twin: unchanged: male --> image; apoe4 --> ab42_40; ptau217 <-- ab42_40; ptau217 <-- nfl; ptau217 --> gfap; nfl --> gfap; gfap --> mmse
+   FCI all     code: unchanged: age --> nfl; age --> gfap; age --> image; male --> image; apoe4 --> ptau217; apoe4 --> ab42_40; ptau217 --> ab42_40; ptau217 <-- nfl; ptau217 --> gfap; ptau217 --> mmse; nfl --> gfap; gfap --> mmse
+      changed: education o-> mmse (solid) -> --> (solid); nfl ?-> image (one test) -> <-- (one test); mmse ?-> image (one test) -> <-- (one test)
+   FCI all     twin: unchanged: age --> nfl; age --> image; male --> image; apoe4 --> ptau217; apoe4 --> ab42_40; ptau217 --> ab42_40; ptau217 <-- nfl; ptau217 --> gfap; ptau217 --> mmse; nfl --> gfap; gfap --> mmse
+      changed: education o-> mmse (majority) -> --> (majority); mmse ?-> image (majority) -> <-- (majority)
+   FCI heldout code: unchanged: age --> nfl; age --> image; male --> image; apoe4 --> ab42_40; ptau217 <-- ab42_40; ptau217 --> gfap; nfl ?-? gfap; gfap --> mmse
+   FCI heldout twin: unchanged: male --> image; apoe4 --> ab42_40; ptau217 <-- ab42_40; ptau217 <-- nfl; ptau217 --> gfap; nfl --> gfap; gfap --> mmse

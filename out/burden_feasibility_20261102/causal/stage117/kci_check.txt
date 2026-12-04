@@ -1,0 +1,13 @@
+== Check S15: the kernel test as stages 115b, 117 and 117b run it (KCI, median widths, gamma null), 300 null draws per condition
+   rejection rate under the null at alpha .01 | .05 (rule: at most .025 | .08)
+   marginal/570       0.013 | 0.047
+   marginal/456       0.020 | 0.050
+   marginal/163       0.020 | 0.063
+   conditional/570    0.017 | 0.047
+   conditional/456    0.017 | 0.057
+   conditional/163    0.017 | 0.063
+   agreement, gamma p-value against the permutation null (456 rows): same decision at .01 in 0.98 of draws, Spearman 1.00 -> holds
+   agreement, gamma p-value against the spectral null (456 rows): same decision at .01 in 1.00 of draws, Spearman 0.94 -> holds
+   power given age (spline) and sex, 456 rows, share with p < .01: gamma 0.15: kernel 0.63, linear 0.22; gamma 0.3: kernel 1.00, linear 0.96
+
+verdict: calibrated

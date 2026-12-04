@@ -1,0 +1,69 @@
+== Stage 118: c16s2, c20s42: top 14 shared directions (views reduced to 32 components first), 50 subsamples of 80%
+   subjects: main 1412, with covariates 1129, with plasma 607, with mmse 1400, with every node 570, all 570, heldout 163
+   cpu seconds: pc/kernel/single 80317, fci/kernel/single 91595, markers/kernel 2048, markers/linear 24, pc/linear/spline 428, fci/linear/spline 466
+
+-- the directions: held-out agreement of the 14 (and how many the stage 90 keep test would keep), variance the reduction keeps
+   c16s2    code: units 16, keeps 14, kept variance -, held agreement 1.00 0.99 0.99 0.99 0.99 0.98 0.98 0.97 0.98 0.97 0.97 0.97 0.96 0.96
+   c16s2    twin: units 16, keeps  1, kept variance -, held agreement 0.77 0.36 0.49 0.09 -0.06 0.01 -0.12 0.10 0.05 0.06 -0.02 -0.13 0.11 0.05
+   c20s42   code: units 20, keeps 14, kept variance -, held agreement 1.00 0.99 0.99 0.99 0.98 0.98 0.98 0.98 0.98 0.98 0.97 0.97 0.96 0.97
+   c20s42   twin: units 20, keeps  2, kept variance -, held agreement 0.73 0.63 0.31 0.15 0.38 -0.08 0.01 0.01 -0.04 0.13 0.08 -0.04 0.03 0.16
+
+-- all: the image against each marker, kernel test; p on all rows, marginal | given age (spline) and sex
+   c16s2    code/T1    ptau217 1e-16|6e-03 ab42_40 1e-04|2e-01 nfl 0e+00|6e-04 gfap 0e+00|2e-04 mmse 2e-13|3e-05
+   c16s2    twin/T1    ptau217 3e-02|4e-01 ab42_40 3e-01|6e-01 nfl 7e-03|2e-01 gfap 2e-04|3e-01 mmse 4e-08|3e-04
+   c16s2    code/FLAIR ptau217 0e+00|1e-03 ab42_40 2e-04|2e-01 nfl 0e+00|1e-03 gfap 0e+00|2e-04 mmse 1e-14|4e-05
+   c16s2    twin/FLAIR ptau217 3e-04|4e-01 ab42_40 3e-01|9e-01 nfl 3e-12|1e-01 gfap 4e-05|8e-01 mmse 6e-11|2e-06
+   c20s42   code/T1    ptau217 2e-14|3e-02 ab42_40 6e-02|9e-01 nfl 0e+00|4e-02 gfap 0e+00|2e-02 mmse 4e-15|2e-06
+   c20s42   twin/T1    ptau217 7e-04|1e-01 ab42_40 4e-03|9e-02 nfl 8e-06|3e-01 gfap 3e-05|2e-01 mmse 4e-11|1e-06
+   c20s42   code/FLAIR ptau217 2e-14|2e-02 ab42_40 1e-01|1e+00 nfl 0e+00|1e-01 gfap 0e+00|2e-02 mmse 7e-16|8e-07
+   c20s42   twin/FLAIR ptau217 4e-08|2e-02 ab42_40 2e-02|5e-01 nfl 3e-14|1e-01 gfap 2e-07|2e-01 mmse 0e+00|5e-09
+
+-- heldout: the image against each marker, kernel test; p on all rows, marginal | given age (spline) and sex
+   c16s2    code/T1    ptau217 5e-05|3e-01 ab42_40 7e-04|4e-02 nfl 5e-11|2e-01 gfap 2e-04|1e-01 mmse 9e-03|2e-01
+   c16s2    twin/T1    ptau217 8e-01|9e-01 ab42_40 4e-01|3e-01 nfl 3e-01|1e-01 gfap 5e-01|8e-01 mmse 7e-01|7e-01
+   c16s2    code/FLAIR ptau217 4e-05|3e-01 ab42_40 3e-03|1e-01 nfl 2e-09|4e-01 gfap 1e-04|5e-02 mmse 1e-02|3e-01
+   c16s2    twin/FLAIR ptau217 2e-01|7e-01 ab42_40 7e-01|7e-01 nfl 6e-03|6e-01 gfap 1e-02|3e-01 mmse 8e-02|5e-01
+   c20s42   code/T1    ptau217 1e-04|6e-01 ab42_40 1e-01|5e-01 nfl 2e-11|1e-01 gfap 6e-05|2e-01 mmse 1e-02|3e-01
+   c20s42   twin/T1    ptau217 2e-01|8e-01 ab42_40 5e-01|5e-01 nfl 3e-03|2e-01 gfap 3e-02|3e-01 mmse 2e-03|7e-02
+   c20s42   code/FLAIR ptau217 9e-05|5e-01 ab42_40 2e-01|6e-01 nfl 5e-11|2e-01 gfap 1e-04|1e-01 mmse 7e-03|2e-01
+   c20s42   twin/FLAIR ptau217 9e-02|6e-01 ab42_40 3e-01|6e-01 nfl 6e-03|6e-01 gfap 5e-01|8e-01 mmse 9e-02|3e-01
+
+-- all subjects, pc/linear/spline: full-sample edges at the image
+   c16s2    code/T1    age --> image; male --> image; nfl <-- image; mmse <-- image
+   c16s2    twin/T1    male --> image; mmse <-- image
+   c16s2    code/FLAIR age --> image; male --> image; gfap <-- image; mmse <-- image
+   c16s2    twin/FLAIR age --> image; male --> image
+   c20s42   code/T1    age --> image; male --> image; mmse <-- image
+   c20s42   twin/T1    male --> image; mmse <-- image
+   c20s42   code/FLAIR age --> image; male --> image; mmse <-- image
+   c20s42   twin/FLAIR age --> image; male --> image; mmse --> image
+
+-- all subjects, pc/kernel/single: full-sample edges at the image
+   c16s2    code/T1    age --> image; male --> image; mmse <-- image
+   c16s2    twin/T1    age --> image; male --> image
+   c16s2    code/FLAIR age --> image; male --> image; mmse <-- image
+   c16s2    twin/FLAIR age --> image; male --> image; mmse --> image
+   c20s42   code/T1    age --> image; male --> image; mmse <-- image
+   c20s42   twin/T1    age --> image; male --> image; mmse --> image
+   c20s42   code/FLAIR age --> image; male --> image; mmse <-- image
+   c20s42   twin/FLAIR age --> image; male --> image; mmse --> image
+
+-- all subjects, fci/linear/spline: full-sample edges at the image
+   c16s2    code/T1    age --> image; male --> image; nfl o-> image; mmse <-> image
+   c16s2    twin/T1    male --> image; mmse <-> image
+   c16s2    code/FLAIR age --> image; male --> image; gfap <-> image; mmse <-> image
+   c16s2    twin/FLAIR age --> image; male --> image
+   c20s42   code/T1    age --> image; male --> image; mmse <-> image
+   c20s42   twin/T1    male --> image; mmse <-> image
+   c20s42   code/FLAIR age --> image; male --> image; mmse <-> image
+   c20s42   twin/FLAIR age --> image; male --> image; mmse --> image
+
+-- all subjects, fci/kernel/single: full-sample edges at the image
+   c16s2    code/T1    age --> image; male --> image; mmse <-> image
+   c16s2    twin/T1    age --> image; male --> image
+   c16s2    code/FLAIR age --> image; male --> image; mmse <-> image
+   c16s2    twin/FLAIR age --> image; male --> image; mmse --> image
+   c20s42   code/T1    age --> image; male --> image; mmse <-> image
+   c20s42   twin/T1    age --> image; male --> image; mmse --> image
+   c20s42   code/FLAIR age --> image; male --> image; mmse <-> image
+   c20s42   twin/FLAIR age --> image; male --> image; mmse --> image

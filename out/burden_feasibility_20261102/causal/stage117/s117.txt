@@ -1,0 +1,82 @@
+== Stage 117: ADNI, age entered non-linearly, and the image against each marker (50 subsamples of 80%)
+   subjects: main 1412, with covariates 1129, with plasma 607, with mmse 1400, with every node 570, all 570, heldout 163
+   replica (age as one column) against stage 115b's linear test, background knowledge, alpha .01: 16 keys, largest f gap 0.0, 0 keys with any gap, full-sample image edges equal in 16
+
+-- A, all: f (image adjacent; linear block test, background knowledge on), age as a spline | as one column
+                                 age      male education     apoe4   ptau217   ab42_40       nfl      gfap      mmse
+   16/code/T1    spline      1.00      1.00      0.18      0.00      0.00      0.00      0.48      0.02      0.74
+   16/code/T1    single      1.00      1.00      0.12      0.00      0.00      0.00      0.56      0.12      0.70
+   16/twin/T1    spline      0.04      1.00      0.00      0.00      0.00      0.00      0.00      0.00      0.48
+   16/twin/T1    single      0.20      1.00      0.00      0.00      0.00      0.00      0.00      0.00      0.48
+   16/code/FLAIR spline      1.00      1.00      0.28      0.00      0.00      0.00      0.46      0.02      0.88
+   16/code/FLAIR single      1.00      1.00      0.22      0.00      0.00      0.00      0.54      0.14      0.88
+   16/twin/FLAIR spline      0.70      1.00      0.00      0.00      0.00      0.00      0.00      0.00      0.24
+   16/twin/FLAIR single      0.28      1.00      0.00      0.00      0.00      0.00      0.00      0.00      0.24
+   20/code/T1    spline      1.00      1.00      0.20      0.00      0.00      0.00      0.12      0.06      0.94
+   20/code/T1    single      1.00      1.00      0.20      0.00      0.00      0.00      0.18      0.30      0.94
+   20/twin/T1    spline      0.08      1.00      0.00      0.00      0.00      0.00      0.00      0.00      0.28
+   20/twin/T1    single      0.52      1.00      0.00      0.00      0.00      0.00      0.00      0.00      0.28
+   20/code/FLAIR spline      1.00      1.00      0.06      0.00      0.00      0.00      0.02      0.20      1.00
+   20/code/FLAIR single      1.00      1.00      0.02      0.00      0.00      0.00      0.02      0.50      1.00
+   20/twin/FLAIR spline      0.26      1.00      0.00      0.00      0.00      0.00      0.00      0.00      0.94
+   20/twin/FLAIR single      0.86      1.00      0.00      0.00      0.00      0.00      0.00      0.00      0.94
+
+-- A, heldout: f (image adjacent; linear block test, background knowledge on), age as a spline | as one column
+                                 age      male education     apoe4   ptau217   ab42_40       nfl      gfap      mmse
+   16/code/T1    spline      0.92      1.00      0.00      0.00      0.00      0.00      0.64      0.00      0.00
+   16/code/T1    single      1.00      1.00      0.00      0.00      0.00      0.00      0.36      0.00      0.00
+   16/twin/T1    spline      0.00      1.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00
+   16/twin/T1    single      0.00      1.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00
+   16/code/FLAIR spline      0.98      1.00      0.00      0.00      0.02      0.00      0.18      0.00      0.00
+   16/code/FLAIR single      1.00      1.00      0.00      0.00      0.02      0.00      0.10      0.00      0.00
+   16/twin/FLAIR spline      0.00      1.00      0.00      0.00      0.00      0.00      0.00      0.00      0.02
+   16/twin/FLAIR single      0.00      1.00      0.00      0.00      0.00      0.00      0.00      0.00      0.02
+   20/code/T1    spline      0.84      1.00      0.00      0.00      0.02      0.00      0.22      0.00      0.02
+   20/code/T1    single      1.00      1.00      0.00      0.00      0.02      0.00      0.18      0.00      0.02
+   20/twin/T1    spline      0.00      0.92      0.00      0.00      0.00      0.00      0.00      0.00      0.00
+   20/twin/T1    single      0.00      0.92      0.00      0.00      0.00      0.00      0.00      0.00      0.00
+   20/code/FLAIR spline      0.68      1.00      0.00      0.00      0.16      0.00      0.12      0.00      0.18
+   20/code/FLAIR single      1.00      1.00      0.00      0.00      0.16      0.00      0.08      0.00      0.20
+   20/twin/FLAIR spline      0.00      1.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00
+   20/twin/FLAIR single      0.10      1.00      0.00      0.00      0.00      0.00      0.00      0.00      0.00
+
+-- B, all: the image against each marker; p on all rows (share of subsamples with p < .01), marginal | given age (spline) and sex
+   kernel 16/code/T1    ptau217 4e-16(1.00)|1e-03(0.52) ab42_40 5e-03(0.32)|6e-01(0.00) nfl 0e+00(1.00)|3e-04(0.86) gfap 0e+00(1.00)|3e-03(0.52) mmse 2e-14(1.00)|1e-08(1.00)
+   kernel 16/twin/T1    ptau217 8e-03(0.22)|2e-01(0.00) ab42_40 1e-01(0.02)|5e-01(0.00) nfl 2e-03(0.50)|7e-02(0.06) gfap 2e-04(0.86)|3e-01(0.00) mmse 2e-08(1.00)|2e-04(0.76)
+   kernel 16/code/FLAIR ptau217 0e+00(1.00)|4e-04(0.78) ab42_40 2e-03(0.48)|6e-01(0.00) nfl 0e+00(1.00)|6e-04(0.72) gfap 0e+00(1.00)|3e-03(0.50) mmse 0e+00(1.00)|1e-10(1.00)
+   kernel 16/twin/FLAIR ptau217 4e-05(0.82)|2e-01(0.00) ab42_40 2e-01(0.02)|8e-01(0.00) nfl 3e-12(1.00)|9e-02(0.08) gfap 7e-06(0.98)|6e-01(0.00) mmse 2e-11(1.00)|3e-07(1.00)
+   kernel 20/code/T1    ptau217 0e+00(1.00)|6e-04(0.78) ab42_40 7e-05(0.92)|6e-02(0.04) nfl 0e+00(1.00)|2e-03(0.66) gfap 0e+00(1.00)|6e-04(0.78) mmse 0e+00(1.00)|7e-13(1.00)
+   kernel 20/twin/T1    ptau217 7e-04(0.78)|1e-01(0.02) ab42_40 4e-03(0.44)|9e-02(0.00) nfl 8e-06(0.94)|3e-01(0.00) gfap 3e-05(1.00)|2e-01(0.00) mmse 4e-11(1.00)|1e-06(1.00)
+   kernel 20/code/FLAIR ptau217 0e+00(1.00)|6e-05(0.92) ab42_40 3e-05(0.96)|3e-02(0.20) nfl 0e+00(1.00)|2e-03(0.58) gfap 0e+00(1.00)|7e-04(0.74) mmse 0e+00(1.00)|6e-15(1.00)
+   kernel 20/twin/FLAIR ptau217 4e-08(1.00)|2e-02(0.18) ab42_40 2e-02(0.18)|5e-01(0.00) nfl 3e-14(1.00)|1e-01(0.02) gfap 2e-07(1.00)|2e-01(0.00) mmse 0e+00(1.00)|5e-09(1.00)
+   linear 16/code/T1    ptau217 1e-14(1.00)|2e-04(0.86) ab42_40 4e-02(0.02)|8e-01(0.00) nfl 3e-34(1.00)|1e-06(1.00) gfap 3e-21(1.00)|7e-05(0.98) mmse 2e-14(1.00)|2e-09(1.00)
+   linear 16/twin/T1    ptau217 4e-02(0.06)|5e-01(0.00) ab42_40 3e-01(0.00)|4e-01(0.00) nfl 1e-03(0.72)|3e-01(0.00) gfap 3e-04(0.86)|1e-01(0.00) mmse 2e-07(1.00)|3e-05(0.88)
+   linear 16/code/FLAIR ptau217 2e-16(1.00)|1e-05(1.00) ab42_40 2e-02(0.12)|7e-01(0.00) nfl 3e-33(1.00)|2e-06(1.00) gfap 8e-21(1.00)|2e-04(0.96) mmse 1e-16(1.00)|1e-10(1.00)
+   linear 16/twin/FLAIR ptau217 2e-04(0.80)|2e-01(0.00) ab42_40 2e-01(0.00)|8e-01(0.00) nfl 3e-09(1.00)|3e-02(0.20) gfap 6e-06(1.00)|2e-01(0.00) mmse 7e-07(1.00)|1e-05(0.98)
+   linear 20/code/T1    ptau217 2e-16(1.00)|4e-06(0.98) ab42_40 6e-03(0.32)|3e-01(0.00) nfl 3e-30(1.00)|5e-05(0.98) gfap 1e-22(1.00)|6e-06(1.00) mmse 8e-20(1.00)|4e-14(1.00)
+   linear 20/twin/T1    ptau217 7e-03(0.30)|2e-01(0.00) ab42_40 1e-01(0.02)|5e-01(0.00) nfl 1e-03(0.76)|3e-01(0.00) gfap 3e-03(0.60)|4e-01(0.00) mmse 4e-06(1.00)|2e-04(0.86)
+   linear 20/code/FLAIR ptau217 9e-18(1.00)|4e-07(1.00) ab42_40 9e-05(0.94)|1e-02(0.24) nfl 2e-28(1.00)|7e-04(0.68) gfap 2e-23(1.00)|2e-06(1.00) mmse 5e-23(1.00)|2e-16(1.00)
+   linear 20/twin/FLAIR ptau217 1e-06(1.00)|6e-03(0.44) ab42_40 1e-01(0.00)|6e-01(0.00) nfl 2e-09(1.00)|7e-02(0.04) gfap 1e-05(1.00)|3e-01(0.00) mmse 1e-11(1.00)|3e-08(1.00)
+
+-- B, heldout: the image against each marker; p on all rows (share of subsamples with p < .01), marginal | given age (spline) and sex
+   kernel 16/code/T1    ptau217 9e-05(1.00)|2e-01(0.00) ab42_40 2e-01(0.02)|5e-01(0.00) nfl 1e-10(1.00)|2e-02(0.08) gfap 2e-05(1.00)|1e-01(0.00) mmse 5e-02(0.00)|3e-01(0.00)
+   kernel 16/twin/T1    ptau217 7e-01(0.00)|8e-01(0.00) ab42_40 7e-01(0.00)|6e-01(0.00) nfl 2e-01(0.00)|7e-02(0.02) gfap 4e-01(0.00)|9e-01(0.00) mmse 5e-01(0.00)|7e-01(0.00)
+   kernel 16/code/FLAIR ptau217 4e-05(1.00)|2e-01(0.00) ab42_40 2e-01(0.02)|6e-01(0.00) nfl 8e-10(1.00)|1e-01(0.00) gfap 9e-06(1.00)|5e-02(0.02) mmse 4e-03(0.34)|1e-01(0.00)
+   kernel 16/twin/FLAIR ptau217 1e-01(0.00)|7e-01(0.00) ab42_40 6e-01(0.00)|6e-01(0.00) nfl 9e-03(0.22)|7e-01(0.00) gfap 4e-03(0.42)|3e-01(0.00) mmse 5e-02(0.00)|3e-01(0.00)
+   kernel 20/code/T1    ptau217 2e-06(1.00)|1e-01(0.00) ab42_40 3e-02(0.06)|2e-01(0.00) nfl 5e-13(1.00)|7e-02(0.02) gfap 9e-06(1.00)|1e-01(0.00) mmse 2e-04(0.76)|1e-02(0.14)
+   kernel 20/twin/T1    ptau217 2e-01(0.02)|8e-01(0.00) ab42_40 5e-01(0.00)|5e-01(0.00) nfl 3e-03(0.30)|2e-01(0.00) gfap 3e-02(0.10)|3e-01(0.00) mmse 2e-03(0.48)|7e-02(0.00)
+   kernel 20/code/FLAIR ptau217 3e-06(1.00)|1e-01(0.00) ab42_40 3e-02(0.06)|2e-01(0.00) nfl 6e-13(1.00)|7e-02(0.00) gfap 1e-05(1.00)|2e-01(0.00) mmse 5e-05(0.94)|2e-03(0.46)
+   kernel 20/twin/FLAIR ptau217 9e-02(0.02)|6e-01(0.00) ab42_40 3e-01(0.00)|6e-01(0.00) nfl 6e-03(0.28)|6e-01(0.00) gfap 5e-01(0.00)|8e-01(0.00) mmse 9e-02(0.06)|3e-01(0.00)
+   linear 16/code/T1    ptau217 1e-04(0.96)|5e-02(0.08) ab42_40 4e-01(0.02)|9e-01(0.00) nfl 1e-10(1.00)|1e-03(0.66) gfap 8e-05(1.00)|3e-01(0.00) mmse 2e-03(0.56)|1e-02(0.18)
+   linear 16/twin/T1    ptau217 4e-01(0.00)|8e-01(0.00) ab42_40 6e-01(0.00)|6e-01(0.00) nfl 4e-02(0.02)|1e-01(0.04) gfap 3e-01(0.00)|7e-01(0.00) mmse 2e-01(0.00)|3e-01(0.00)
+   linear 16/code/FLAIR ptau217 1e-05(1.00)|9e-03(0.34) ab42_40 5e-01(0.02)|9e-01(0.00) nfl 9e-09(1.00)|7e-03(0.28) gfap 9e-05(0.98)|3e-01(0.00) mmse 9e-04(0.68)|2e-02(0.08)
+   linear 16/twin/FLAIR ptau217 1e-01(0.00)|6e-01(0.00) ab42_40 4e-01(0.00)|4e-01(0.00) nfl 8e-03(0.30)|4e-01(0.00) gfap 3e-03(0.58)|2e-01(0.00) mmse 3e-02(0.14)|6e-02(0.06)
+   linear 20/code/T1    ptau217 4e-06(1.00)|8e-03(0.28) ab42_40 2e-01(0.04)|6e-01(0.00) nfl 8e-10(1.00)|5e-03(0.22) gfap 5e-05(1.00)|5e-02(0.02) mmse 6e-05(0.94)|3e-03(0.40)
+   linear 20/twin/T1    ptau217 3e-01(0.02)|8e-01(0.00) ab42_40 4e-01(0.00)|5e-01(0.00) nfl 1e-02(0.22)|7e-02(0.02) gfap 1e-01(0.02)|4e-01(0.00) mmse 1e-02(0.18)|4e-02(0.08)
+   linear 20/code/FLAIR ptau217 2e-07(1.00)|8e-04(0.68) ab42_40 1e-01(0.02)|4e-01(0.00) nfl 2e-09(1.00)|1e-02(0.18) gfap 8e-05(1.00)|2e-01(0.00) mmse 4e-06(1.00)|3e-04(0.78)
+   linear 20/twin/FLAIR ptau217 4e-01(0.00)|6e-01(0.00) ab42_40 6e-01(0.00)|7e-01(0.00) nfl 9e-03(0.22)|4e-01(0.00) gfap 6e-01(0.00)|1e+00(0.00) mmse 6e-02(0.04)|2e-01(0.00)
+
+A1 gfap: partly (delta with the spline +0.30, as one column +1.06, kept 0.28; survives at .75 or more, artefact at .25 or less)
+A1 nfl: survives (delta with the spline +1.08, as one column +1.30, kept 0.83; survives at .75 or more, artefact at .25 or less)
+B1 p-tau217, code: marginal kernel p < .01 in 4 of 4 (related); given age and sex in 4 of 4 (related beyond age and sex)
+B1 p-tau217, twin: marginal kernel p < .01 in 4 of 4 (related); given age and sex in 0 of 4 (not beyond age and sex)

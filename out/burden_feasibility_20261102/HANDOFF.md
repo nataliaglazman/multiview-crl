@@ -220,7 +220,7 @@ Repo-wide conventions are in `CLAUDE.md` at the root.
   | quarter | 6u charts (below \|C\|, control) | 0 of 4 | 0 of 4 | 96 A3 |
   | drawn | trained 13u | **0 of 10** | 0 of 10 | 116 |
   | drawn | trained 12, 14, 16u | 0 of 3 each | 0 of 3 each | 116 (stage 79's codes) |
-  | main | trained 8u, the recipe (matched width) | 6 of 10 | 5 of 10 | 116 |
+  | main | trained 8u, the recipe (matched width) | 6 of 10 | 5 of 10 | 116 (10 of the 15 codes in 96 A2; all 15: 9 of 15) |
   | main | trained 8u, AnInfoNCE; Euclidean E | 7 of 10; 7 of 10 | 1 of 10; 3 of 10 | 116 (stages 100, 111) |
   | main | trained 8u, plain batches: plain InfoNCE; Euclidean EP | 0 of 10; 0 of 10 | 0 of 10; 0 of 10 | 116 (stages 110, 111) |
   | independent | 7u charts | 10 of 10 | 6 of 10 | 102 K3 |
@@ -246,6 +246,102 @@ Repo-wide conventions are in `CLAUDE.md` at the root.
     image–p-tau217 test. A small cluster CPU job, waiting for the user's go-ahead.
   - p-tau217 and Aβ42/40 never link to the image in any block-level graph, for either test, code, twin or
     autoencoder. They link through APOE4 and MMSE.
+- **3 Dec, about 23:00: stage 117 read (section 6), the GFAP and amyloid/tau question on ADNI.** Its replica
+  reproduces 115b exactly.
+  - **NfL survives age entered non-linearly** (rule A1: the code keeps .83 of its lead over the twin; an artefact was
+    expected). So S14's age artefact does not explain the linear NfL link; why the kernel graph drops NfL is open.
+  - **GFAP mostly does not** (keeps .28, "partly", just above the .25 artefact line), and never links in held-out
+    subjects.
+  - **p-tau217 relates to the code beyond age and sex** (rule B1: kernel p ≤ 1e-3 in 4 of 4). The twin's relation
+    runs through age (marginal 4 of 4, given age and sex 0 of 4). NfL and GFAP behave the same for the code (4 of 4
+    each), MMSE for both, Aβ42/40 for neither.
+  - Held out (163): the linear test still sees p-tau217 and NfL beyond age and sex for the code (3 of 4 each; twin
+    0); the kernel test does not (p .02–.2).
+  - PC still keeps p-tau217 off the image. These are associations adjusted for age and sex only, not effects.
+- **4 Dec, about 00:10: stage 117b read (section 6), the consensus graph and FCI, at the user's request.**
+  - The consensus image node for the trained code is age, sex and MMSE; no plasma marker. The twin's is sex and
+    MMSE, with age unstable.
+  - FCI keeps PC's adjacencies and nearly all its arrows, because the background knowledge orients edges out of age,
+    sex and APOE4 and FCI's rules carry that downstream. It reads image–MMSE as a hidden common cause (↔), never as
+    image → MMSE, and education o→ MMSE.
+  - Check S15 (section 5) found the kernel test calibrated, at the user's question.
+  - Artifact version 4 has the consensus view.
+  - Next, at the user's request: the same analysis on the wide codes (stage 118: 64 and 256 units, three seeds, the
+    top 14 shared directions, twins built first).
+- **4 Dec, 17:04: stage 130 read (section 6). No gain at 2 mm.** A 2 mm ADNI bank (`adni/bank_n4_96`, the same
+  subjects) reads thickness .15–.19 and the hippocampus .45–.46 from every voxel, the same as 3 mm (differences
+  within ±.02). Training at 2 mm is not proposed; resolution is not what limits thickness.
+- **4 Dec, 16:41: stage 123 read (section 6). The contrastive code wins on every rule** (the recipe's encoder, the
+  same widths and seeds, the synthetic main bank).
+  - I: complete codes, reconstruction 0 of 10 at both widths, against 6 (8 units) and 10 (10 units).
+  - S: the median own-style excess is .84 for reconstruction against .01–.02.
+  - E: effect bias is .19–.21 for reconstruction against .07–.09, about +.10 to +.13.
+  - Discovery F1 is .59–.62 against .92–.95.
+- **4 Dec, 15:38: stage 128 read (section 6). A design failure.** Task P (treatment also driven by the T1 protocol)
+  failed its calibration: adjusting for the protocol explicitly gives 0.95 times W's bias, not ≥ 1.10. So rule P is
+  unreadable. The described differences point the predicted way (Δ +.16 / +.07) but sit within the held-out noise.
+  At this sample size the protocol's cost is not measurable.
+- **4 Dec, 15:23: stage 125 read (section 6).** Acquisition nuisance in ADNI's codes; an exact replica of stage 106's
+  audit. **N and S are unresolved by the letter.** But the reconstruction codes read the acquisition protocol (T1
+  protocol family: margin .22 / .20) where the method's chart barely does (.03 / .03), and untrained they read almost
+  none. Each scan's own intensity statistics carry anatomy on real scans, so the style measure does not isolate style.
+  The theory's nuisance difference exists on ADNI, as protocol; stage 122's treatment ignored it.
+- **4 Dec, 11:51: stage 122 read (section 6).** Stage 112b's confounding benchmark, an exact replica, with the
+  autoencoders added. **A is unresolved (G: chart .25 / .49 against the 64³ autoencoder's .47 / .44); B fails (2 of
+  10).** On all 826 subjects every trained code, contrastive or reconstruction, removes about the same (G .33–.37),
+  and the image's PCA scores as much or more. The benchmark does not separate the objectives.
+- **4 Dec, 10:44: stage 120 read (section 6).** A full-resolution (64³) autoencoder baseline, converged by early
+  stopping, in stage 115b's biomarker graph. **C holds; M unresolved; L stands.**
+  - M: MMSE under the kernel test, d = −.36 / .82. In T1 the autoencoder links MMSE more often than the chart; in
+    FLAIR less, but there the chart's untrained control matches the chart.
+  - L: the autoencoder links NfL under the linear test .64 / 1.00, the chart .18 / .02.
+  - The biomarker links remain no evidence for the method.
+- **4 Dec, 16:23: stage 129 read (section 6), the 64- and 256-unit codes charted with the method's chart at 14 and
+  17 units, at the user's request.**
+  - Nothing the autoencoder lacks: Aβ42/40 reaches at most 3 of 6 seed-views.
+  - The kernel test's NfL returns (5–6 of 6 at 64 units, 4 of 6 at 256), so stage 126's loss was power.
+  - No plasma marker links the image directly. NfL and MMSE together explain p-tau217's link everywhere.
+  - The charts are lossy (worst rebuild error .37–.74), as expected when compressing 30-odd shared directions
+    into 14–17 units.
+- **4 Dec, 15:27: stage 126 read (section 6), 32 shared directions instead of 14, at the user's request.** More
+  directions show nothing the 14-unit autoencoder lacks.
+  - p-tau217 stays at 6 of 6 seed-views at 64 and 256 units, and Aβ42/40 stays absent.
+  - The kernel test loses NfL (2 and 0 of 6, from 6 and 5): lost power with a wider block, since the linear
+    test still finds it in 6 of 6.
+  - In the graph NfL–image weakens (shares .14 and .08, from .50 and .22) while image → MMSE firms up.
+  - Stage 127 (512-unit codes, `burden-s127-c512`) was submitted 15:17 and trains for about 3 hours.
+- **4 Dec, about 14:45: stage 124 read (section 6), the 64³ autoencoder through today's analyses, at the user's
+  request.**
+  - The reconstruction autoencoder matches the contrastive codes on every plasma-marker result. It relates to
+    p-tau217 and NfL beyond age and sex in both views, and its NfL–image link survives flexible adjustment (.82 →
+    .81). Its untrained network relates to neither.
+  - p-tau217's link to the image is explained by NfL and MMSE together (.94 of 18 contrastive keys), by neither alone
+    (.61 each).
+  - So the biomarker results describe trained image codes, not contrastive training specifically (as stages 120 and
+    122 found).
+  - Slide figures for the user's supervisor meeting are in `figures_20261204/` (stages 105–124, the autoencoder
+    included). Nothing committed.
+- **4 Dec, about 10:25: stage 121 read (section 6), which test is right where they disagree, at the user's request.**
+  The linear test's image–NfL and 64-unit image–MMSE links survive with every conditioning node entered flexibly
+  (NfL shares unchanged at all four widths; MMSE 5 of 6 graphs), and the flexible test removed a planted artefact
+  completely (.70 → .00). So there the kernel test misses links rather than the linear test inventing them. Flexible
+  adjustment also turns APOE4–p-tau217 into a kernel-only edge. FCI varies slightly between runs; PC does not.
+- **4 Dec, about 10:00: stage 119 read (section 6), MMSE as a sink, at the user's request.** Making MMSE a sink
+  changes no adjacency in any of the 320 graphs (PC or FCI, every width); in each consensus the MMSE–image edge becomes
+  image → MMSE (its orientation was undetermined and flipped between widths) and FCI's education o-> MMSE becomes
+  education → MMSE; at 64 units FCI's one-test NfL–image edge turns to image → NfL. 318 of 320 earlier graphs reproduce;
+  2 untrained-twin FCI kernel graphs at 64 units do not, at APOE4–p-tau217 (cause not found). Artifact v6. Nothing
+  committed.
+- **4 Dec, about 02:45: stage 118 read (section 6), the wide codes, at the user's request.**
+  - **Rule W1 keeps at 64 and 256 units.** Beyond age and sex, the codes relate to p-tau217 in 6 of 6 seed-views at
+    both widths, and to NfL in 6 of 6 (64 units) and 5 of 6 (256). The twins almost never do (p-tau217 1 of 6 at 256).
+  - The 16- and 20-unit codes through the same construction: 2 of 4; their charts 4 of 4.
+  - **Rule W2:**
+    - the same at 256 units (age, sex, MMSE);
+    - at 64 units the image loses MMSE: the kernel test drops it, the linear test keeps it in 5 of 6.
+  - No plasma marker is adjacent to the image at any width.
+  - Wider twins link MMSE more often. The MMSE–image direction flips between widths, so only the adjacency is read.
+  - Artifact version 5 adds the widths to the consensus view.
 - **3 Dec, about 15:50: Codex's code audit triaged** (`CODE_AUDIT_20261203.md`, response section at its end).
   Nothing is committed.
   - **Tools fixed; no recorded result changes:**
@@ -368,7 +464,9 @@ Repo-wide conventions are in `CLAUDE.md` at the root.
   copied stage 90's exports to its scratchpad for about 20 minutes before the other session pointed to the rule; the
   copies were deleted.)
 - **Another Claude session may be working in the same tree** (it writes under `causal/stage78`–`83`). Do not touch
-  its files; agree stage numbers before using one (the next free number is 117). 116 is multiview-crl-e0's non-linear re-read of the harder banks' existing codes
+  its files; agree stage numbers before using one (the next free number is 131). 130 is multiview-crl-62's 2 mm ADNI bank (`adni/bank_n4_96`) and its check: does the 2 mm image carry FreeSurfer anatomy that the 3 mm image does not? Training the recipe at 2 mm (step 2) follows only if the check says so (claimed 4 Dec about 16:10; the user asked for it). 129 is multiview-crl-e0's method charts (stage 90's chart tool, unchanged) of the 64- and 256-unit codes after a 32-component reduction, at 14 and 17 units, through stage 126's analyses (claimed 4 Dec about 15:55; the user asked for it). 128 is multiview-crl-62's protocol-path confounding benchmark: stage 112b's tasks plus one whose treatment also depends on the T1 protocol family, with the codes, charts and autoencoders as adjustment sets (claimed 4 Dec about 15:30; the user asked for it; rules in section 6). 127 is multiview-crl-e0's 512-unit ADNI contrastive codes (stage 114's recipe, three seeds) and their TwoNN width (claimed 4 Dec about 15:10; the user asked for it). 126 is multiview-crl-e0's stages 118–124's biomarker analyses on the 64- and 256-unit codes with 32 shared directions instead of 14, against the 14-unit autoencoder (claimed 4 Dec about 15:10; the user asked for it). 125 is multiview-crl-62's acquisition-nuisance audit of ADNI's codes: stage 106's scanner audit plus each scan's own noise and contrast, read from the contrastive codes and charts and from both autoencoders (claimed 4 Dec about 15:05; the user asked for it; rules in section 6). 124 is multiview-crl-e0's stage 120 64³ autoencoder (and its untrained version) through stages 117–121's analyses (marker tests, flexible linear test, consensus graphs with MMSE as a sink), plus what separates p-tau217 from the image in every group (claimed 4 Dec about 12:00; the user asked for it). 123 is multiview-crl-62's reconstruction baseline on the synthetic main bank: autoencoder codes against the contrastive codes in completeness, style and stage 95's causal benchmark (claimed 4 Dec about 11:30; the user asked for it; rules in section 6, written about 11:35). 122 is multiview-crl-62's stage 112b confounding benchmark with stage 120's and the stage 115b follow-up's autoencoder codes added (claimed 4 Dec about 11:30; the user asked for it). 121 is multiview-crl-e0's check of the linear test's one-test links with every conditioning node entered flexibly (claimed 4 Dec about 10:10; the user asked for it). 120 is multiview-crl-62's full-resolution (64³) rerun of the stage 115b follow-up's 14-unit autoencoder baseline and its comparison (claimed 4 Dec about 09:55, agreed with multiview-crl-e0; the user asked for it; scripts in `causal/stage120/`). 119 is multiview-crl-e0's re-run of stages 117b's and 118's full-sample graphs with MMSE as a sink (claimed 4 Dec about 09:15; the user asked for it). 118 is multiview-crl-e0's biomarker graphs on the wide ADNI codes (64 and 256 units, three seeds, their top 14 shared directions against untrained twins built for it; claimed 4 Dec about 00:15; the user asked for it). 117 is multiview-crl-e0's ADNI age and marker check (GFAP with age entered
+  non-linearly; marginal image–marker tests; claimed 3 Dec about 22:45; the user asked for it; read 3 Dec about 23:00).
+  116 is multiview-crl-e0's non-linear re-read of the harder banks' existing codes
   (claimed 3 Dec about 15:45; the user asked for it, step 2 of the recommendations). The autoencoder baseline once
   planned as 116 became the other session's stage 115b follow-up. 115 and its
   extension 115b (the image as one block node) are multiview-crl-e0's causal discovery on ADNI's codes with
@@ -1390,6 +1488,54 @@ Repo-wide conventions are in `CLAUDE.md` at the root.
       agrees: an untrained encoder links NfL linearly (.42–.48).
     - **The NfL link is not claimed.** Linear-test biomarker links on ADNI need the kernel test, or age entered
       non-linearly, before they mean anything.
+- **Check S15: is the kernel test calibrated as stages 115b, 117 and 117b run it?** (rules written 3 Dec about 23:55,
+  before its code ran; the user asked "are you sure the kernel independence test is run correctly? usually it took
+  me a very long time to run it in the past"). Session multiview-crl-e0.
+  - Code: `causal/stage117/kci_check.py`; outputs `kci_check.json` and `kci_check.txt`. CPU only, synthetic, no
+    ADNI data.
+  - **Why it is fast:** stage 117's part B is about 8,000 single tests, not a search. One test at 570 rows takes
+    0.02 s marginally and 0.19 s given age (spline) and sex, on one thread (measured 3 Dec, 23:54). causal-learn's KCI
+    defaults to a gamma approximation of the null, with no permutations or kernel-width fitting. Searches are slow:
+    115b's kernel PC took about 16 CPU-hours.
+  - **The test as run:** `block_graph.kernel_p`, i.e. KCI_UInd / KCI_CInd with median-heuristic widths and causal-learn's
+    other defaults (gamma approximation, no GP), on normal scores.
+  - **Null draws** (X ⫫ Y, or X ⫫ Y given Z), 300 per condition, at 570, 456 and 163 rows:
+    - marginal: X has 14 columns (four latents mixed, plus noise); Y is one independent column;
+    - conditional: age and sex; X's 14 columns depend on age non-linearly (squares, exponentials, sines) and on sex;
+      Y = exp(age) + noise; Z = the spline of age and sex, as in stage 117.
+  - **Agreement:**
+    - marginal, 456 rows, 100 null and 100 dependent draws: the gamma p-value against KCI's own statistic with 1,000
+      permutations;
+    - conditional, 456 rows, 60 null and 60 dependent draws: the gamma p-value against causal-learn's slower spectral
+      null (`approx=False`, 5,000 draws).
+  - **Rules:**
+    - **calibrated** if the rejection rate is at most .025 at α .01 and at most .08 at α .05 in every condition
+      (95% upper bounds for 300 draws at the nominal rates);
+    - otherwise **liberal**, naming the conditions;
+    - **agreement holds** if the two p-values give the same decision at .01 in at least 95% of draws and their
+      Spearman correlation is at least .9, for each comparison.
+  - Described: the rejection rates at α .05; power of the conditional test against Y = exp(age) + γ·(an X latent) +
+    noise, at γ .15 and .3, beside the safe linear test with the same Z.
+  - **Expectation** (confidence low): the marginal test is calibrated; the conditional one is near nominal, possibly a
+    little liberal at 570 rows with a non-linear Z.
+  - **Read 3 Dec about 23:59** (`causal/stage117/kci_check.txt`; 2,320 tests in 93 s on 8 processes). **Verdict:
+    calibrated.**
+
+    | null condition | rows | rejects at α .01 | at α .05 |
+    |---|---|---|---|
+    | marginal | 570 / 456 / 163 | .013 / .020 / .020 | .047 / .050 / .063 |
+    | given age (spline) and sex | 570 / 456 / 163 | .017 / .017 / .017 | .047 / .057 / .063 |
+
+    - Within the rule everywhere, but a little above nominal at α .01 (1.3–2.0% against 1%). A p-value just under .01
+      is weak evidence; stage 117's B1 p-values (1e-3 to 6e-5, code) are far below that.
+    - **Agreement holds:** the gamma p-value gives the same decision at .01 as 1,000 permutations of KCI's own
+      statistic in 98% of draws (Spearman 1.00), and as causal-learn's slow spectral null in 100% (Spearman .94).
+    - **Power** given age and sex at 456 rows (p < .01): γ .15, kernel .63 and linear .22; γ .3, kernel 1.00 and
+      linear .96.
+    - Expectation: right (near nominal; the slight excess is at every size, not only 570).
+    - **So stage 117's kernel tests ran as intended, and fast for a reason:** single tests at 570 rows or fewer with
+      the gamma null, about 0.02 s marginal and 0.2 s conditional. The slow parts are searches (115b's kernel PC,
+      about 16 CPU-hours; 117b's kernel FCI).
 
 ## 6. Running now (rules fixed before the runs; full text in the archive's section 9)
 
@@ -5083,6 +5229,29 @@ Repo-wide conventions are in `CLAUDE.md` at the root.
   - **Held-out subjects, kernel test:** none of the four links any disease marker beyond .04.
   - **Reading.** A linear-test NfL link is not specific to contrastive training: reconstruction codes and even an
     untrained encoder show it. With stage 115b, the biomarker links are not evidence for the method.
+- **Images of the autoencoders' reconstructions** (described only; prepared by multiview-crl-62, 4 Dec about 09:40).
+  The user asked to see them and chose per-subject images, allowing them back to the PC ("2").
+  - **What it renders:** three held-out subjects, at the 10th, 50th and 90th percentile of reconstruction error. For
+    each, the T1 and FLAIR scan's middle slice in three planes (64³), the 16³ input and the rebuilt slice.
+  - **What comes back:** `images.npz` and `summary.json` only, with no subject IDs or row numbers.
+  - **Code:** `causal/stage115b_autoencoder_images/` (`render.py` imports this follow-up's `train.py` read-only).
+    `job.sh` is one CPU-only job, `burden-ae14-images`. `submit.sh` makes read-only checks, copies the code and
+    submits; it also starts `fetch.sh`, which copies the two files back and draws `out/ae14_{axial,coronal,sagittal}.png`.
+  - **Tests:** `test_render.py` passes on stand-in volumes, and `job.sh` ran to DONE in a mock cluster layout.
+  - `DRY=1 submit.sh` passed every check at 09:38 (`train.py` 61569939020a on both machines). The permission
+    classifier blocked this session's submission, so the user ran `submit.sh` at about 09:41.
+  - **Read 4 Dec 09:46** (`causal/stage115b_autoencoder_images/out/`). The job ran 09:41:58–09:42:04, and `fetch.sh`
+    copied the two files back and drew the figures. 156 held-out subjects.
+    - On the 16³ grid, inside the brain, the reconstruction's median R² is .86 in T1 (10th–90th percentile .79–.89)
+      and .82 in FLAIR (.74–.86).
+    - The three rows read .87 / .87 (good fit), .87 / .79 (typical) and .75 / .65 (poor fit), T1 / FLAIR.
+    - **What it keeps:** the brain's outline and size, the rough place of the ventricles, and the darker brainstem
+      and cerebellum in FLAIR. The 16³ input itself has no sulci or cortex (each cell averages 4 × 4 × 4 bank
+      voxels).
+    - **The poor fit is a brain with large ventricles.** Its rebuilt ventricles are paler and more spread out than
+      in its input: the 14 values pull an unusual brain towards the average.
+    - The best checkpoints were epochs 93 (T1) and 98 (FLAIR) of 100, so the validation loss was still falling. The
+      baseline may be undertrained, and stage 115b's comparison should say so.
 
 ### Stage 116: are the harder banks' codes complete when read non-linearly? (no training; rules written 3 Dec about 15:40, before any of its results; the user asked for it: "yes let's do 1 and 2", step 2 being "re-score the evidence by your completeness criterion")
 
@@ -5161,6 +5330,1250 @@ Repo-wide conventions are in `CLAUDE.md` at the root.
     - At matched width, completeness depends on the seed even read non-linearly (6–7 of 10 with code batches).
     - Plain batches never give it (0 of 20).
     - The drawn bank fails at every width tried (0 of 19).
+- **Checked by a second session at the user's request (recount 3 Dec about 16:08, noted 23:20).** Every group
+  recounted from the stored values: same counts and verdicts as `summary.txt`. The fifty 8-unit codes reproduce
+  stages 100, 110 and 111's `a.json` to within 1e-12, with no verdict changed. In no group did the ventricle–burden
+  direction change a count.
+  - **The recipe's ten codes (seeds 6–15) are ten of stage 96 A2's fifteen,** the same files with the same
+    verdicts, so they are not evidence beside A2's. All fifteen together are 9 of 15, inconsistent by rule C.
+
+### Stage 117: on ADNI, does the code's GFAP link survive age entered non-linearly, and does p-tau217 relate to the image at all? (rules written 3 Dec about 22:50, before its code ran; the user said yes to "rerun the linear block test with age adjusted non-linearly … and test whether p-tau217 relates to the image at all")
+
+- **Why.** Check S14 showed that the linear block test reports spurious image–marker links when the marker and the
+  image depend on age non-linearly. Stage 115b's linear test linked GFAP for the code (.12–.50 against the twin's
+  .00) and NfL (.02–.56). p-tau217 and Aβ42/40 never linked, and whether they relate to the image at all is unknown,
+  since PC conditions them away. Session multiview-crl-e0.
+- **Data:** stage 115b's, unchanged: 570 subjects (163 held-out), the nine tabular nodes, the charts (11 and 14
+  units) and twins (top shared directions at the same width), normal scores, and 50 subsamples of 80%. Code copies are
+  taken from commit f0dd7bb, not from the working tree that another session is editing.
+- **Part A, age entered non-linearly:**
+  - Stage 115b's graph with the linear block test, where **age is a block node: a restricted cubic spline of its
+    normal score** (knots at the 5, 27.5, 50, 72.5 and 95% quantiles; 4 columns). Any test that conditions on age
+    conditions on the whole spline.
+  - The same PC, background knowledge on, α .01.
+  - **Replica:** the same run with age as one column, which must reproduce stage 115b's linear numbers.
+  - The test guards against a rank-deficient residual (the code audit's finding): a residual direction whose singular
+    value is below 1e-10 of its block's own norm is dropped, and an empty side gives p = 1. (Amended about 22:50,
+    before any run: the first wording measured against the largest residual singular value, which would keep the
+    rounding noise of an all-zero residual.)
+- **Part B, the image and each marker** (p-tau217, Aβ42/40, NfL, GFAP, MMSE), per pick, view, code and twin:
+  - the marginal test (image ⟂ marker) and the test given age (spline) and sex;
+  - both by the kernel test (KCI with median widths, as 115b) and the safe linear test;
+  - on all subjects (p) and over the 50 subsamples (the share with p < .01).
+- **Rule A1, per marker,** for GFAP and NfL:
+  - Δ_m = the sum over the 4 code–twin pairs of f(code) − f(twin), the share of subsamples with the image adjacent
+    to the marker.
+  - **Survives** if Δ_m with the spline is at least 75% of Δ_m in the replica.
+  - **Age artefact** if it is 25% or less.
+  - Otherwise partly.
+- **Rule B1, p-tau217:**
+  - **related to the image** if the marginal kernel test gives p < .01 on all subjects for the code in at least 3 of
+    the 4 pick-views;
+  - **related beyond age and sex** if the test given age and sex does.
+  - The twin's results are read beside them.
+- **Described:** f for every node in A; part B for every marker, kernel and linear; the replica against 115b's numbers.
+- **Expectation** (confidence low):
+  - NfL an age artefact;
+  - GFAP partly;
+  - p-tau217 related marginally, for code and twin alike, through age, but not beyond age and sex.
+- **Route:** one CPU-only Run:ai job, as stages 115 and 115b, with the user's go-ahead ("yes", about 22:45). Only
+  aggregates come back.
+- **Submitted 3 Dec as `burden-s117`.** It started at 22:55:35. `wait_s117.sh` watches it and copies back
+  `age_check.json`, `s117.txt` and the job log after the subject-ID check.
+- **Read 3 Dec about 23:00** (ran 22:55:35–22:56:37; 570 subjects, 163 held out; no subject IDs in the copied
+  files):
+  - **Replica:** it reproduces 115b's linear test exactly: 16 keys, largest f gap 0.0, full-sample image edges equal
+    in 16.
+  - **A1 GFAP: partly** (kept .28, just above the .25 artefact line; Δ +0.30 with the spline, +1.06 as one column).
+    - Code f, spline | one column (twins .00 throughout): 16/T1 .02 | .12, 16/FLAIR .02 | .14, 20/T1 .06 | .30,
+      20/FLAIR .20 | .50.
+    - Held out: .00 everywhere, either way.
+  - **A1 NfL: survives** (kept .83; Δ +1.08 against +1.30).
+    - Code f: 16/T1 .48 | .56, 16/FLAIR .46 | .54, 20/T1 .12 | .18, 20/FLAIR .02 | .02; twins .00.
+    - Held out: .64 | .36, .18 | .10, .22 | .18, .12 | .08; twins .00.
+    - The 16-unit code's full-sample graph keeps image → NfL in both views with the spline.
+  - MMSE and sex do not move. Age stays adjacent to the code (1.00); for the twins it moves (.04–.70 with the
+    spline, .20–.86 as one column).
+  - **B1 p-tau217:**
+    - code: related (marginal kernel p ≤ 4e-16, 4 of 4) and beyond age and sex (1e-3, 4e-4, 6e-4, 6e-5; 4 of 4);
+    - twin: related (8e-3 to 4e-8, 4 of 4), not beyond age and sex (.2, .2, .1, .02; 0 of 4).
+  - **Other markers, all subjects, given age and sex** (kernel; the linear test agrees):
+    - code: NfL 3e-4 to 2e-3 (4 of 4), GFAP 6e-4 to 3e-3 (4 of 4), MMSE ≤ 1e-8 (4 of 4), Aβ42/40 .03–.6 (0 of 4);
+    - twin: only MMSE (≤ 2e-4, 4 of 4); NfL .07–.3, GFAP .2–.6.
+  - **Held out (163), given age and sex:**
+    - kernel: nothing below .01 for p-tau217 (.1–.2), NfL (.02–.1) or GFAP (.05–.2), although the code's marginal
+      links are there (p-tau217 ≤ 9e-5, NfL ≤ 1e-10, GFAP ≤ 2e-5; the twin's p-tau217 .09–.7);
+    - linear: the code's p-tau217 is below .01 in 3 of 4 (.05, 9e-3, 8e-3, 8e-4) and NfL in 3 of 4 (1e-3, 7e-3,
+      5e-3; the fourth 1.0e-2), GFAP in none (.05–.3); the twin's in none.
+  - **Against the expectation:** wrong on NfL (expected an artefact) and on the code's p-tau217 (expected only
+    through age); right on GFAP (partly) and on the twin's p-tau217.
+  - **What it means:**
+    - The linear test's NfL link is not S14's age artefact. Why 115b's kernel graph never links NfL is open: the
+      kernel test relates the code to NfL given age and sex, so the kernel PC separates them through another node. A
+      candidate, not tested: MMSE's ceiling, which a linear adjustment cannot remove.
+    - The code's GFAP edge was mostly age.
+    - Training puts information about p-tau217, NfL and GFAP into the code, beyond age and sex, that the untrained
+      twin lacks. In held-out subjects the linear test replicates p-tau217 and NfL; the kernel test has no power at
+      163.
+    - PC still never keeps p-tau217 adjacent to the image: given the other nodes the association is separated, so
+      p-tau217 relates to the code indirectly, not as a direct edge.
+    - These are associations adjusted for age and sex only (not education, APOE4 or the other markers), not
+      effects.
+- **Files** (`causal/stage117/`):
+  - `age_check.py`;
+  - `test_age_check.py`, 10 synthetic tests:
+    - the replica's graph equals 115b's code;
+    - on check S14's generator, the spline removes the age artefact (NfL at κ 1.5: .4 with age as one column, .0
+      with the spline);
+    - it keeps a real link (P3: .9 → 1.0);
+    - an end-to-end score on synthetic state;
+  - `job_s117.sh`, `submit_s117.sh` (read-only checks, copies with checksums, the submission), `wait_s117.sh`;
+  - commit f0dd7bb's `biomarker_graph.py` and `block_graph.py`, byte-identical copies. They differ from the copies
+    115b ran on the cluster only by a refactor (`prepare_state`, `score_prepared`).
+- **Inputs on the cluster:** checked read-only at about 22:50, all unchanged since 115b:
+  - scan table, plasma, MMSE;
+  - 115b's `blocks.json`, c00b823d49e8, the same as the PC's;
+  - stage 112b's `adni_anchors.py` and `adni_confounding.py`, stage 90's `adni_width.py` and `chart_check.py`, at
+    their committed versions;
+  - the charts, twins and exports, dated 30 Nov to 2 Dec.
+
+### Stage 117b: the complete graphs with age as a spline, a consensus, and FCI (rules written 3 Dec about 23:30, before its code ran; the user said "ok let's do that" to rerunning 117's graph part with every edge saved plus a consensus view, then asked "also what if we run fci instead of PC?")
+
+- **Why.** Stage 117 saved only the image node's edges, so the consensus graph lacks the rest. FCI drops PC's
+  assumption that there is no hidden common cause; a disease process behind MMSE, the markers and the image is
+  likely. FCI's adjacencies are a subset of PC's (it removes edges, never adds them). Its news is in the marks: ↔
+  for a hidden common cause, a circle where an end is undetermined. FCI is folded into the same job.
+- **Data:** stage 117's (= 115b's), unchanged, with the same 50 subsamples of 80%, α .01 and background knowledge on.
+  causal-learn's FCI applies the knowledge by orienting every edge at age, sex and APOE4 out of them before its
+  rules; a synthetic test checks it.
+- **Runs** (per subset, pick, view, code and twin; all rows and 50 subsamples):
+  - PC, linear block test, age as a spline;
+  - PC, linear, age as one column (the replica: it must reproduce 115b's linear graphs, tabular edges included);
+  - FCI, linear, age as a spline;
+  - FCI, kernel test (KCI, median widths), age as one column (the kernel handles non-linear age itself).
+  - PC with the kernel test is 115b's, unchanged.
+- **Saved:** every pair's edge-type counts over the subsamples and every full-sample edge (aggregates only).
+- **Consensus** (descriptive, no verdict), per algorithm and per representation (code or twin), over the 8
+  full-sample graphs on all subjects (2 picks × 2 views × the linear-spline and kernel tests):
+  - **solid:** adjacent in all 8;
+  - **majority:** in at least 3 of 4 pick-views under each test;
+  - **one test:** at least 3 of 4 under one test and at most 1 under the other;
+  - otherwise not drawn (listed as inconsistent).
+  - An end's mark (tail, arrowhead or circle) is shown when at least 75% of the graphs with the edge agree on it;
+    otherwise it is "mixed".
+  - The held-out subset gets the same summary, described only.
+- **Expectation** (confidence low):
+  - PC's backbone is the one with age as one column;
+  - under FCI most marker-to-marker arrows become circles or ↔, image–MMSE becomes ↔ or o–o, and the code's
+    image–NfL edge (linear) is dropped or ↔;
+  - no new adjacencies (by construction).
+- **Route:** one CPU-only Run:ai job, `burden-s117b` (the user's "ok let's do that"). Kernel FCI is the slow part,
+  an estimated 15–30 minutes with 30 workers.
+- **Files** (`causal/stage117/`): `full_graph.py` and its tests, `consensus.py` (local, from the aggregates),
+  `job_s117b.sh`, `submit_s117b.sh`, `wait_s117b.sh`.
+  - `test_full_graph.py`, 9 synthetic tests:
+    - FCI keeps arrowheads and circles off age, sex and APOE4 (and puts one on age without the knowledge);
+    - its adjacencies are a subset of PC's;
+    - a planted hidden cause of MMSE and the image reads as MMSE ↔ image in at least 4 of 5 draws;
+    - kernel FCI runs;
+    - an end-to-end score whose replica equals 115b's code on 16 keys;
+    - the consensus tiers and marks.
+  - Running both test files in one process hangs: a fork after BLAS threads start. Each runs alone in seconds with
+    the BLAS thread counts at 1, which the job sets.
+- **Submitted 3 Dec at 23:41 as `burden-s117b`**, after the read-only input checks passed again. `wait_s117b.sh`
+  copies back `graphs_117b.json`, `s117b.txt` and the job log after the subject-ID check.
+- **Read 4 Dec about 00:10** (ran 23:41:19–23:59:48; kernel FCI 31,996 CPU-seconds, the rest about 500; no subject
+  IDs in the copied files; `consensus.py` → `consensus.json`, `consensus.txt`):
+  - **Replica:** it reproduces 115b's linear graphs exactly, every edge: 16 keys, largest adjacency gap 0.0,
+    full-sample graphs equal in 16.
+  - **FCI's adjacencies lie within PC's** in all 32 full-sample graphs (checked on the aggregates).
+  - **PC consensus, all subjects, trained code:**
+    - solid: age → NfL, age → GFAP, age → image, sex → image, education → MMSE, APOE4 → p-tau217, APOE4 → Aβ42/40,
+      p-tau217 → Aβ42/40, NfL → p-tau217, p-tau217 → GFAP, p-tau217 → MMSE, NfL → GFAP;
+    - majority: MMSE–image, directions split (image → MMSE in the 4 linear graphs, MMSE → image in 3 kernel ones);
+    - one test: GFAP → MMSE (linear);
+    - inconsistent: image → NfL (2 of 8, the 16-unit code's linear graphs), education → image (1 of 8).
+  - **Twin:** the same backbone and MMSE–image; age → image (2 + 4) and age → GFAP (4 + 2) are inconsistent. Code
+    only: age → GFAP and age → image. Twin only: none.
+  - **FCI consensus:** the same adjacencies and almost the same marks.
+    - education o→ MMSE: a hidden common cause of education and MMSE is not excluded.
+    - MMSE–image: an arrowhead at the image in all 7 graphs; the MMSE end is ↔ in the 4 linear graphs and a tail in
+      3 kernel ones. In subsamples ↔ is the commonest reading (code: linear 117 of 200, kernel 97 of 200). **FCI
+      never says the image causes MMSE.**
+    - image–NfL: 2 of 8 (o→, ↔), not in the consensus.
+  - **Held out (163):** sparser. Code solid: age → image, sex → image, APOE4 → Aβ42/40, Aβ42/40 → p-tau217,
+    p-tau217 → GFAP, NfL–GFAP (marks split). Twin: sex → image and the same markers. MMSE–image is absent in both.
+    Aβ42/40 → p-tau217 reverses the all-subject direction.
+  - **Against the expectation:**
+    - right: PC's backbone is the one-column backbone; image–NfL drops out; no new adjacencies;
+    - wrong: the marker arrows do not turn into circles under FCI. The knowledge orients every edge out of age, sex
+      and APOE4, and FCI's rules carry those directions downstream (rule R1), so only education–MMSE keeps a circle;
+    - partly right: MMSE–image is ↔ in the linear graphs and most subsamples, but MMSE → image in 3 kernel graphs.
+  - **What it means:**
+    - The trained code's image node, in the consensus, touches age, sex and MMSE and no plasma marker. The twin's
+      touches sex and MMSE, with age unstable. Training's difference here is a stable age edge.
+    - FCI reads the image–MMSE link as a hidden common cause (disease severity is the obvious candidate), not as
+      the image causing MMSE.
+    - Stage 117's marker associations beyond age and sex reach the image through MMSE, age and the other markers,
+      not as direct edges.
+    - The marker-to-marker directions are stable on all subjects but flip in held-out ones, so they are not read
+      biologically.
+  - **Artifact:** the consensus view is version 4 of https://claude.ai/artifact/S1B386nspfi7RF1YsHVrcj (PC or FCI,
+    code or twin, all or held-out subjects, tiers, and an edge table).
+
+### Stage 118: do the wide ADNI codes (64 and 256 units) carry what the 16- and 20-unit codes carry about the plasma markers, and is their consensus graph the same? (rules written 4 Dec about 00:30, before its code ran; the user asked "can we run it on the wider unit models also to compare" and chose the top 14 shared directions, 64 and 256 units with three seeds, and every analysis)
+
+- **Why.** The biomarker graphs so far use the 16- and 20-unit codes' charts (11 and 14 units). ADNI's calibrated
+  width levels off at about 14–17 by 64–256 units (stages 109–114). Does training wider change what the code holds
+  about the plasma markers and MMSE, against an untrained twin of the same architecture? Session multiview-crl-e0.
+- **Codes:**
+  - 64 units (stage 109) and 256 units (stage 114), seeds 42, 1 and 2;
+  - **references:** the 16-unit (seed 2) and 20-unit (seed 42) picks through the same construction, not their charts,
+    so that construction and width are not confounded.
+- **Twins:** each wide run's architecture at its own initialization, built with stage 112's `adni_anchors.py floor`
+  (da8b2c4ebbc8, the copy that built stage 112's twins), on one A100. The references reuse stage 112's twins.
+- **The image node:** per code and twin, the top 14 shared T1–FLAIR directions.
+  - Each view standardized on the fitting subjects (as stage 115's twins), reduced to 32 principal components fitted
+    on those subjects, then CCA and the top 14 variates.
+  - **Why the reduction** (decided before any code): CCA on 256 units per view with 897 fitting subjects fits noise.
+    Pure noise reaches canonical correlations near .9 there; after the reduction, about .37; at 20 units, about .29.
+    Codes of 32 units or fewer are unchanged, so the references' twins equal stage 115's.
+  - Described per direction: the training correlation, the held-out agreement and its permutation null (the stage 90
+    keep test's statistics, not applied), and the variance the reduction keeps.
+- **Data and tests:** stages 117 and 117b's, unchanged.
+  - 570 subjects (163 held out), α .01, background knowledge on, 50 subsamples of 80%.
+  - Part B: the marker tests, kernel and linear, marginal and given age (spline) and sex.
+  - PC and FCI with the linear test (age as a spline) and the kernel test (age as one column); every edge saved.
+- **Consensus:** stage 117b's rule in shares, per width (64, 256, references) and representation.
+  - Graphs: 3 seeds (or the 2 reference picks) × 2 views × 2 tests.
+  - Tiers: solid in every graph; majority at least 75% under each test; one test at least 75% under one and at most
+    25% under the other.
+  - An end's mark is shown at 75% agreement.
+- **Rule W1, markers beyond age and sex** (all subjects, kernel test given age as a spline and sex):
+  - per width and marker (p-tau217, NfL, GFAP), the code relates if p < .01 in at least two thirds of its
+    seed-views (4 of 6; the references 3 of 4); the twin likewise;
+  - a width **keeps the narrow codes' marker information** if, for p-tau217 and NfL, its code relates and its twin
+    does not.
+- **Rule W2, the consensus image node:** per algorithm, the nodes adjacent to the code's image (solid or majority) at
+  each width, against the references' set under the same construction: **the same**, **adds markers** (a plasma
+  marker joins), or **loses nodes**.
+- **Described:**
+  - part B for every marker;
+  - held-out subjects;
+  - FCI's marks at the image;
+  - the image's adjacency frequencies over subsamples;
+  - the references under this construction against their charts (stages 117 and 117b).
+- **Expectation** (confidence low):
+  - W1 keeps at both widths;
+  - W2 is the same set (age, sex, MMSE);
+  - the 256-unit twins relate to more than the narrow twins, since a wider random network keeps more of the image.
+- **Route:**
+  - one A100 job for the six twins (`burden-s118-twins`);
+  - then three CPU-only jobs (`burden-s118-c64`, `-c256`, `-refs`), about an hour each in parallel.
+  - The user's choices (about 00:05) named this cost ("about 1 h of A100 for the twins, then about 1–1.5 h of
+    cluster CPU"). Only aggregates come back.
+- **Files** (`causal/stage118/`): `wide_graph.py`, `compare.py`, their tests, `job_s118_twins.sh`, `job_s118.sh`,
+  `submit_s118.sh`, `wait_s118.sh`.
+  - `test_wide_graph.py`, 6 synthetic tests:
+    - a 16-unit code's directions equal stage 115's twin construction exactly;
+    - on pure noise at 256 units the top canonical correlation is above .8 without the reduction, below .5 with it,
+      and the keep test keeps at most 1;
+    - a planted 8-dimensional shared signal survives the reduction (7 or more kept);
+    - an end-to-end score and comparison;
+    - rules W1 and W2 on fixed inputs.
+  - `submit_s118_twins.sh` pins the cluster's `warm.py` at 69506dc92387 (commit 1bf7c96, there since 25 Nov). It
+    trained every ADNI code and built stage 112's twins. The PC's 27 Nov update never went to the cluster.
+- **Twins built 4 Dec 00:12–00:15** (`burden-s118-twins`, one A100, 3.5 minutes):
+  - six twins, each with 1,121 training and 431 held-out subjects;
+  - Run:ai labelled the finished job Failed;
+  - the 256-unit twins built with stage 112's `adni_anchors.py` (da8b2c4ebbc8). That supports the other session's
+    candidate cause for its crashing chart jobs (stage 105's older copy).
+- **Submitted 4 Dec 00:16** as `burden-s118-refs`, `-c64` and `-c256` (CPU only), after the read-only checks.
+  `wait_s118.sh` copies back each `graphs.json`, `s118.txt` and job log after the subject-ID check.
+- **Ran 4 Dec 00:16–02:31:** references 1 h 38 min, 64 units 2 h 10 min, 256 units 2 h 14 min. The kernel graphs
+  took about 230,000 CPU-seconds per wide group, not the hour expected.
+  - The first watcher on the 256-unit job stopped at 01:18 on its 60-minute quiet limit, because the job's logs stay
+    silent between progress lines. Restarted with 150 minutes, it copied the reports at 02:33.
+  - Every report passed the subject-ID check (`refs/`, `c64/`, `c256/`).
+- **`compare.py`'s described tables were added after the references' and 64-unit reports had been read:**
+  - part B per marker, test and condition;
+  - how often each node links to the image across subsamples, also for the charts (from 117b's and 115b's
+    aggregates);
+  - the charts' part B (stage 117's `age_check.json`).
+  - Rules W1 and W2 are unchanged. 8 tests pass. Outputs: `compare.json`, `compare.txt`.
+- **The directions:**
+  - Every trained code keeps all 14 directions under the keep test (held-out agreement .95–1.00); every twin keeps 1–3.
+  - The reduction keeps 91–92% of each view's variance at 64 units (twins 90–93%) and 74–76% at 256 (twins 77–81%).
+- **Rule W1: keeps at both widths.** Kernel test given age (spline) and sex, all subjects, code-views with p < .01:
+  - 64 units: p-tau217 6 of 6 and NfL 6 of 6 (twins 0 of 6 each); GFAP 1 of 6.
+  - 256 units: p-tau217 6 of 6 (twins 1 of 6) and NfL 5 of 6 (twins 0 of 6); GFAP 4 of 6; Aβ42/40 3 of 6.
+  - The references through the same construction: 2 of 4 for each marker (the 16-unit pick only; the 20-unit pick's
+    p .02–.1), so by the letter they do not keep.
+  - Their charts (stage 117): 4 of 4 for p-tau217, NfL and GFAP. At 16–20 units the chart shows the marker
+    information more clearly than the top 14 CCA directions do.
+  - MMSE relates for every code and twin at every width.
+- **Rule W2:** at 256 units **the same** (age, sex, MMSE) under PC and FCI; at 64 units it **loses MMSE** under both
+  (age and sex only).
+  - **MMSE–image at 64 units:** kept under the linear test (5 of 6 graphs), dropped under the kernel test (0 of 6).
+  - Subsample shares for MMSE–image (linear | kernel): 64 units .48 | .20; references .73 | .41; charts .89 | .58;
+    256 units .94 | .60.
+  - **No plasma marker joins the consensus at any width.** NfL–image appears under the linear test only:
+    - 64 units: in .50 of subsamples (references .17, charts .27, 256 units .22);
+    - under the kernel test: .03 or less at every width.
+- **The twins:** wider twins link MMSE to the image more often.
+  - Subsample shares for MMSE–image: .84 | .80 at 64 units, .83 | .67 at 256, against .41 | .54 for the references'
+    twins.
+  - Beyond age and sex they relate to no plasma marker, except p-tau217 in 1 of 6 at 256 units.
+- **FCI's marks:** the image's edges keep an arrowhead at the image.
+  - MMSE–image's direction is not stable across widths:
+    - references: image → MMSE under PC (8 of 8), ↔ under FCI (8 of 8);
+    - 256 units: mostly MMSE → image (PC 8 of 11, FCI 7 of 11).
+  - So only the adjacency is read.
+- **Held out (163):**
+  - Kernel test given age and sex: no plasma marker at any width, except p-tau217 in 1 of 6 at 256 units.
+  - Linear test: p-tau217 1 of 6 (64 units) and 3 of 6 (256); NfL 4 of 6 (64) and 0 of 6 (256). The charts had
+    3 of 4 each (stage 117).
+- **Expectation:**
+  - W1 keeps at both widths: right.
+  - W2 the same at both: right at 256 units, wrong at 64.
+  - Wider twins relate to more: for MMSE only.
+- **Read:**
+  - Training wider keeps the code's information about p-tau217 and NfL beyond age and sex, in every seed and view.
+    The same construction at 16–20 units does not show it consistently; their charts do.
+  - Width does not change the graph. No plasma marker is adjacent to the image at any width, and the image's
+    neighbours stay age, sex and MMSE (at 64 units MMSE only under the linear test).
+  - The marker associations are adjusted for age and sex only. In the graphs, PC and FCI find sets of other nodes that
+    separate each plasma marker from the image.
+
+### Stage 119: the consensus graphs with MMSE as a sink (rules written 4 Dec about 09:15, before its code ran; the user asked "can we also run the graph with MMSE being a sink node? ie it can't have outgoing edges", then "but can we do it as quickly as possible")
+
+- **Design.** Stages 117b's and 118's graphs, re-run with one change to the background knowledge: stage 115's (no
+  edge into age, sex or APOE4) plus no edge out of MMSE (`causal/stage119/sink_graph.py`, `--sinks mmse`; generic, any
+  node can be a sink). Four groups, one CPU-only Run:ai job each (`submit_s119.sh`, `job_s119.sh`): charts (117b's
+  state: the 16- and 20-unit picks' method charts, 11 and 14 units, against their twins) and refs, c64, c256 (118's
+  state: the top 14 shared directions). Same subjects (570 all, 163 held out), nodes, tests (linear with age as a
+  spline; kernel with age as one column), alpha .01, PC and FCI.
+- **Full-sample graphs only**, for speed (the user asked for it as quickly as possible): the consensus tiers read only
+  the full-sample graphs, so the subsample shares (the image-share table) are not re-run. Each graph is computed in two
+  versions on one shared group test, so the second reuses the first's p-values: `knowledge` (as before) and `sink`.
+- **Checks (stop if either fails):** the knowledge version must reproduce the earlier full-sample edges exactly
+  (117b's `graphs_117b.json`, 115b's `blocks.json` for the charts' PC with the kernel test, 118's `graphs.json`);
+  and no sink-version edge may have anything but an arrowhead at MMSE.
+- **What can change.** causal-learn removes an edge without a test only when both directions are forbidden; the sink
+  forbids one, so PC's skeleton cannot change: only its orientations can (every edge at MMSE becomes `x --> mmse`;
+  colliders that need an edge out of MMSE are skipped, and Meek's rules propagate). FCI's adjacencies can change,
+  because its Possible-D-SEP step reads the orientations.
+- **Read (descriptive, no rule):** per group, algorithm, subset and representation, the consensus under 118's tiers
+  in both versions: which edges keep, change mark or tier, appear or drop; and per run, how many graphs change at all.
+- **Expectation (written before the runs):** PC's adjacencies identical by construction; image–MMSE reads
+  `image --> mmse` wherever drawn, which removes the orientation flip between widths seen in stage 118; FCI's
+  `MMSE --> image` via education's R1 propagation (117b) disappears; FCI's adjacencies change in at most a few graphs,
+  and no consensus adjacency at the image changes.
+- **Ran** 4 Dec, submitted about 09:16 (the user's OK: "All four jobs"; auto mode had blocked the first attempt), four
+  CPU jobs, each done in 3–6 minutes (kernel CPU seconds: charts 1392, refs 730, c64 1998, c256 2122). Reports in
+  `causal/stage119/{charts,refs,c64,c256}/` (`s119.json`, `s119.txt`, `consensus.json`). Tests: `test_sink_graph.py`,
+  5 pass.
+- **Checks.** No sink-version graph has an edge out of MMSE (0 of 320). The knowledge version reproduces 318 of 320
+  earlier full-sample graphs exactly; the 2 that do not are 64-unit twins, FLAIR, FCI with the kernel test (seeds 42
+  and 2), and both differ only at APOE4–p-tau217 (stage 118: `ptau217 <-- ab42_40`; now `apoe4 --> ptau217`,
+  `ptau217 --> ab42_40`). Cause not found: the kernel test is deterministic as written, and FCI's output did not change
+  with Python's hash seed on 24 synthetic graphs (6 seeds). Effect: one consensus edge, c64 FCI twin (all), APOE4 →
+  p-tau217 inconsistent (118) → solid (re-run). The sink comparison is paired within stage 119 (both versions in one
+  process from the same p-values), so it is unaffected; the page compares the sink against the re-run.
+- **Read.** The sink changes no adjacency in any graph, PC or FCI (0 of 320; FCI could have, through Possible-D-SEP,
+  and did not). Graphs whose marks change: PC 1–7 per run of 16–24, FCI 8–14. In every consensus (all subjects) the
+  MMSE–image edge, where drawn, becomes `image --> mmse` (it was `?-?` under PC, `?->` or `<->` under FCI, and its
+  orientation flipped between widths in stage 118); FCI's `education o-> mmse` becomes `education --> mmse`. Every
+  other edge at MMSE already pointed into it (p-tau217, GFAP, education under PC). One knock-on: 64 units, FCI, trained
+  code, NfL–image (one test, linear only) turns from `nfl ?-> image` to `nfl <-- image`: the arrowhead at the image
+  came from the collider `nfl --> image <-- mmse`, which the sink forbids. Held-out consensus: nothing changes.
+- **Against the expectation:** all four parts right (PC adjacencies identical; image → MMSE wherever drawn; FCI's
+  MMSE → image gone; no consensus adjacency at the image changes), and FCI's adjacencies changed in no graph rather
+  than a few; the NfL–image re-orientation at 64 units was not anticipated.
+- **Artifact** v6 (`https://claude.ai/artifact/S1B386nspfi7RF1YsHVrcj`): a Knowledge switch under the consensus
+  view; with the sink on, the note lists what changed against the same run without it.
+
+### Stage 120: does a full-resolution reconstruction baseline link the biomarkers as the method's chart does? (rules written 4 Dec about 10:00, before its code ran and before any result; the user asked "why are the inputs so low res??", then said "yes let's that" to retraining the baseline on the full 64³ scans)
+
+- **Why.** The stage 115b follow-up compared the method's 14-unit chart with a 14-unit autoencoder in stage 115b's
+  biomarker graph.
+  - That autoencoder saw each scan averaged to 16³: cells of 4 × 4 × 4 bank voxels, about 12 mm. The chart comes from
+    an encoder that sees the full 64³ scan.
+  - Its validation loss was still falling when training stopped (best epochs 93 and 98 of 100).
+  - So the comparison is unfair to the autoencoder in resolution, and perhaps in training. Under the kernel test the
+    chart's one clear edge over it is MMSE (.60 / .94 against .16 / .04, all subjects), which resolution could
+    explain. The follow-up's reading, that a linear-test NfL link is not specific to contrastive training, rests on
+    the same baseline.
+- **The baseline:** `causal/stage120/train.py`, the follow-up's design at full resolution.
+  - Input: each view's 64³ scan from `adni/bank_n4_64` as stored (one channel, z-scored inside the brain, 0 outside),
+    with no pooling. The same train, validation and test splits.
+  - Network: four stride-2 3D convolutions (1 → 16 → 32 → 64 → 64 channels, 64³ → 4³) with GELU, then a linear map to
+    14 values. The decoder mirrors it.
+  - The follow-up's loss (squared error weighted 1.1 inside the brain and .1 outside, averaged within each subject),
+    AdamW at 1e-3, batches of 32, seed 42, one network per view.
+  - Trained until the validation loss stops falling: at most 1,000 epochs, stopping once 50 epochs bring no new low.
+    The checkpoint with the lowest validation loss is kept.
+  - The untrained control is the same network at its starting weights, as before.
+  - The codes are exported in the follow-up's format, so its `compare.py` runs on them unchanged.
+- **The comparison:** the follow-up's `compare.py`, read-only and unchanged. It is stage 115b's block graph on the same
+  cohort (`compare.py` checks the counts against 115b's), 50 subsamples, the kernel and linear tests, plain and with
+  background knowledge, against the same 14-unit chart (the 20-unit seed-42 pick) and its untrained control.
+- **Link frequency f:** the share of the 50 subsamples in which the image block is adjacent to the variable (stage
+  115b's measure).
+- **Precondition C, training converged:** in each view training stops on the 50-epoch rule before the 1,000-epoch cap.
+  If a view reaches the cap, rules M and L are still read but flagged "not converged".
+- **Rule M, MMSE under the kernel test** (all subjects, background knowledge on). Per view, d = f(chart) − f(the 64³
+  autoencoder).
+  - **d ≥ .30 in both views: the chart's MMSE link survives a full-resolution baseline.**
+  - **d ≤ .10 in both views: the edge was resolution:** a full-resolution reconstruction links MMSE as often.
+  - Otherwise unresolved. Against the 16³ baseline d was .44 / .90.
+- **Rule L, NfL under the linear test** (all subjects, background knowledge on). The follow-up's reading that a linear
+  NfL link is not specific to contrastive training:
+  - **stands** if the 64³ autoencoder or its untrained control links NfL at f ≥ .40 in either view;
+  - **loses this baseline's support** if both stay at f ≤ .20 in both views;
+  - otherwise unresolved. With the 16³ baseline: trained .06 / 1.00, untrained .48 / .42.
+- **Described only:**
+  - every link frequency (both tests, both versions, all and held-out subjects), beside the 16³ baseline's;
+  - each view's training curve, best epoch and validation loss;
+  - reconstruction R² inside the brain on held-out subjects, at 64³ and with the output averaged to 16³ (comparable
+    with the 16³ baseline's medians, .86 / .82);
+  - the follow-up's figure for the new autoencoder: three held-out subjects' middle slices, scan and reconstruction.
+    These are per-subject slices with no IDs, of the kind the user allowed back for the autoencoder on 4 Dec. They are
+    dropped if the user says so before submitting.
+- **Expectation** (confidence low):
+  - C holds, with best epochs between about 100 and 400.
+  - M is unresolved, leaning to "the edge was resolution". A full-resolution reconstruction keeps ventricle and
+    hippocampal size, which track MMSE, so its MMSE link should rise to .4–.8 in at least one view.
+  - L stands: the 16³ untrained encoder already linked NfL at .48 / .42.
+  - Reconstruction R² at 64³ about .7–.85; averaged to 16³, above the 16³ baseline's .86 / .82.
+- **Run:** one Run:ai A100 job, `burden-s120-ae64`, with 32 CPU cores for the graph tests: training, then `compare.py`,
+  then the figure. Expected 1–2 hours. Only aggregates come back (`graphs.csv`, `training.json`, `summary.json`), each
+  checked for subject IDs, plus the figure's slices (`images.npz`).
+- **Files** (`causal/stage120/`): `train.py`, `job.sh`, `submit.sh`, `fetch.sh`, `summary.py` and their tests. The
+  figure uses `causal/stage115b_autoencoder_images/render.py` and `plot.py`, generalized to either grid.
+- **Ready, 4 Dec about 10:20** (first written as "about 10:45", a wrong clock reading; corrected at 10:24).
+  - `test_stage120.py` passes (7 tests) on stand-in volumes:
+    - the export matches the follow-up's `train.py` key for key and shape for shape;
+    - the untrained codes are the seeded starting network's;
+    - early stopping stops 50 epochs (in the test, 3) after the last new low, and otherwise at the cap;
+    - `summary.py` applies C, M and L as written.
+  - `test_render.py` passes for both grids (16³ and 64³).
+  - A 30-epoch stand-in run of the 64³ network drew its figure.
+  - Files: `train.py` aca825732bfd, `job.sh` 301f5a648aa6, `render.py` b53d13a05813. The 16³ baseline's table is
+    copied in as `reference/ae16_graphs.csv` (5344792ad5c2; no subject IDs).
+  - The permission classifier blocked this session's read-only cluster checks (`DRY=1 submit.sh`). `submit.sh` makes
+    them itself and stops on any failure; the user runs it.
+- **Submitted by the user, 4 Dec about 10:23** (`submit.sh`, whose checks passed before it submits). `fetch.sh` has
+  been polling since 10:23 (`causal/stage120/fetch.log`). It writes `out/summary.txt` and the figures when the job is
+  done.
+- **Read 4 Dec 10:44** (`causal/stage120/out/summary.txt`, figures in `out/images/`). Training took about 10:24–10:31,
+  then the comparison and the figure; Run:ai showed "Failed" at 10:34 while the job ran, as before. **C holds; rule M
+  is unresolved; rule L stands.**
+  - **C:** both views stopped on the 50-epoch rule. Best epochs 33 (T1) and 32 (FLAIR), after 83 and 82 epochs;
+    validation loss .248 / .302.
+  - **Rule M (MMSE, kernel test, all subjects):** the 64³ autoencoder links MMSE .96 / .12, the chart .60 / .94, so
+    d = −.36 / .82: unresolved, split by view.
+    - In T1 a full-resolution reconstruction links MMSE more often than the chart.
+    - In FLAIR it links MMSE far less often, but there the chart's own untrained control links it as often (.98).
+  - **Rule L (NfL, linear test, all subjects): stands.** The 64³ autoencoder links NfL .64 / 1.00, against the
+    chart's .18 / .02. Its untrained version links it .00 / .00.
+  - Described:
+    - Kernel test, all subjects: among the disease markers the 64³ autoencoder links only NfL (.00 / .30).
+      p-tau217 and Aβ42/40 link to no representation.
+    - Held-out subjects, kernel test: no representation links any disease marker above .02, or MMSE at all. The 64³
+      autoencoder links age 1.00 / 1.00 (the chart .96 / .84).
+    - Its untrained version links education at .98 in FLAIR (kernel test); the 16³ untrained one does not.
+    - Reconstruction on held-out subjects (median R² inside the brain): .69 / .62 at 64³ and .76 / .71 averaged to
+      16³. That is below the 16³ baseline's .86 / .82 on its own grid.
+    - The figure: the rebuilt scans keep the ventricles' size and shape (the large-ventricle subject's too), the
+      midline and the grey–white contrast. The sulci are smoothed away.
+  - **Expectation:**
+    - C right, but the best epochs were 32–33, not 100–400: the larger network overfits after about 30 epochs.
+    - M right that it is unresolved, but it splits by view rather than leaning one way.
+    - L right, through the trained network rather than the untrained one.
+    - Reconstruction wrong: averaged to 16³ it is below the 16³ baseline, not above.
+  - **Reading.** With a full-resolution baseline that has converged, the biomarker graph still gives no evidence for
+    the method. A standard autoencoder links MMSE in T1 more often than the chart does, and NfL under the linear test.
+    The chart's FLAIR MMSE link is matched by its untrained control. The stage 115b follow-up's conclusion stands,
+    now without the resolution caveat.
+
+### Stage 121: do the linear test's one-test links survive when every node it conditions on enters flexibly? (rules written 4 Dec about 10:10, before its code ran; the user said "ok" to: rerun the linear test with every continuous node it conditions on entered as a spline, not just age; a synthetic check on the PC first, then one small cluster CPU job)
+
+- **Why.** The kernel and linear tests agree that the codes relate to NfL and MMSE beyond age and sex (stage 118's
+  part B), but disagree once the graph search conditions on more nodes: the linear test alone links NfL and the image
+  (.17–.50 of subsamples, kernel at most .03), keeps the 64-unit code's MMSE–image edge (5 of 6 graphs, kernel 0) and
+  GFAP–MMSE in the charts. Check S14 showed the linear test links nodes spuriously when a node it conditions on
+  acts non-linearly; age now enters as a spline, every other node still linearly. Either the kernel test misses real
+  links there (power), or the linear test's links come from linear adjustment (artefact).
+- **The test (allspline):** stage 117's linear group test, the two tested nodes as in its spline mode, but every node
+  it conditions on entered flexibly: at most 5 distinct values as indicators (sex, APOE4), otherwise a restricted
+  cubic spline at its distinct 5/27.5/50/72.5/95% quantiles (education, the markers, MMSE with its ties; age as
+  before); the image block as it is. `causal/stage121/spline_graph.py`.
+- **Part A, synthetic, on the PC (before any cluster job):** check S14's generator with GFAP, not age, as the common
+  cause through which NfL (exponentially) and an image latent (quadratically) bend; 456 rows; PC, alpha .01,
+  background knowledge on; 20 draws per scenario: N0 (no link, linear), N1 (no link, kappa 1), N2 (a real link, gamma
+  .3, linear), N3 (both). Readout: the share of draws linking NfL and the image, spline and allspline. **The
+  flexible test works** if N1 gives spline at least .3 and allspline at most .1, and N2's allspline is at most .15
+  below its spline. If it fails, stop: no cluster job.
+- **Part B, ADNI, one CPU-only Run:ai job** (`burden-s121`, the four groups in turn: charts, refs, c64, c256; stage
+  117b's and 118's states, unchanged): PC and FCI with the spline and allspline tests, full sample and 50 subsamples
+  of 80% (the same subsamples). Background knowledge as in 117b/118 (no sink). The spline runs must reproduce 117b's
+  and 118's counts and edges exactly.
+- **Rules:**
+  - **F1, image–NfL** (PC, all subjects, trained code, share of subsamples pooled over labels and views): per group,
+    survives if the allspline share is at least 2/3 of the spline share, artefact if at most 1/3, otherwise partly.
+    Verdict: survives or artefact if 3 of 4 groups say so, otherwise mixed.
+  - **F2, image–MMSE at 64 units** (PC, all subjects, trained code, full-sample graphs; spline 5 of 6): survives at
+    4 or more, artefact at 1 or fewer, otherwise mixed.
+  - Reading: survives means the kernel test misses links that flexible adjustment keeps (the linear test is right
+    there); artefact means the linear-only links came from linear adjustment (the kernel test is right).
+- **Described:** every node's image share in both modes; the consensus with the allspline test in place of the
+  linear one (kernel graphs as before), and which edges change tier.
+- **Expectation (written before any run; confidence low):** part A works. F1 mixed or partly, leaning artefact: GFAP
+  and MMSE, both non-linear in age and with MMSE's ceiling, sit on NfL's paths to the image. F2 survives: MMSE is the
+  image's strongest relation after age and sex.
+- **Part A read 4 Dec about 10:13** (`causal/stage121/s121_synthetic.json`; tests `test_spline_graph.py`, 5 pass).
+  **The flexible test works.** Share of 20 draws linking NfL and the image, spline → allspline: N0 .00 → .00; N1 (no
+  link, GFAP bends both) **.70 → .00**; N2 (real link) .95 → .95; N3 1.00 → .95. At the single-test level (NfL and
+  the image given age, sex and GFAP, 30 draws): the spline test rejects at least half of N1's draws, allspline at
+  most .1, and keeps N2's link in at least .8. Part B submitted about 10:15 as `burden-s121` (the user's "ok"). (The scripts' docstrings say "about 10:45";
+  that was a slip: the rules were written about 10:10, after the code was written and before any of it ran.)
+- **Part B read 4 Dec about 10:25** (`causal/stage121/{charts,refs,c64,c256}/s121.{json,txt}`, `rules.json`,
+  `rules.txt`; the job ran 10:16–10:19). **F1 survives** in all four groups: image–NfL share, spline → allspline,
+  charts .27 → .28, refs .17 → .15, c64 .50 → .50, c256 .22 → .22 (twins 0 throughout). **F2 survives:** the 64-unit
+  code's image–MMSE edge in 5 → 5 of 6 full-sample graphs.
+  - Replica: every PC graph and every full-sample FCI graph reproduces 117b and 118 exactly; in 7 FCI graph sets
+    (charts 3, c64 4) one or two of the 50 subsamples differ, all at GFAP–MMSE (`<->` against absent). So causal-learn's
+    FCI varies slightly from run to run (as in stage 119's two kernel graphs); PC does not. F1 and F2 read PC.
+  - Described: image–MMSE shares fall somewhat with flexible adjustment (code .89 → .77, .73 → .57, .48 → .38,
+    .94 → .81; twins .48 → .28, .41 → .23, .84 → .80, .83 → .75) but the code's full-sample edges do not (4, 4, 5, 6
+    unchanged). GFAP–MMSE (one test, all subjects) unchanged; in held-out subjects it drops out. p-tau217–image 0 in
+    both modes.
+  - Consensus with the allspline test: APOE4–p-tau217 falls from solid to one test (kernel only) in most panels: some
+    node the test conditions on, entered flexibly, explains it away (a candidate, not tested: Aβ42/40, with which
+    p-tau217 rises steeply); the twins' MMSE–image falls from majority to one test in charts and refs.
+  - **Against the expectation:** part A right; F1 wrong (expected mixed or artefact); F2 right.
+  - **What it means:** the linear test's image–NfL and 64-unit image–MMSE links are not artefacts of linear
+    adjustment of the other nodes; where the tests disagree on them, the kernel test is the one that misses them,
+    most likely from power lost in the graph search's larger conditioning sets (check S14's synthetic setting did not
+    show this). Flexible adjustment is still additive, and the kernel test keeps APOE4–p-tau217 where it does not, so
+    neither test is right everywhere. The consensus rule (claim what both tests find) stands.
+
+### Stage 122: on real scans, is the method's chart a better adjustment set than a reconstruction code of the same width? (no training; rules written 4 Dec about 11:30, before its code ran and before any result; the user asked "how can we compare the contrastive vs autoencoder codes in a causal sense for the paper?", then "let's start with 2")
+
+- **Why.** Stage 112b showed that adjusting for ADNI's contrastive codes removes simulated confounding through
+  anatomy, against their untrained twins. The paper needs the comparison with a standard alternative: a reconstruction
+  code of the same width. Stage 120's 64³ autoencoder (14 units, converged) is that code. The stage 115b follow-up's
+  16³ autoencoder is described beside it.
+- **Design:** stage 112b's benchmark, unchanged.
+  - `adni_confounding.py` and `adni_anchors.py` are the PC's copies, pinned by checksum. `confounding_ae.py` only adds
+    the autoencoders' adjustment sets.
+  - The same subjects, covariates, anatomy and tasks (G and the five O tasks), 20 seeds, AIPW with 5 folds and the rbf
+    learner (linear described).
+  - The share of confounding removed: 1 − bias / bias of W alone.
+  - The adjustment sets are stage 112b's: W alone, the anchors, each pick's code, twin and chart, and the image's 64
+    PCA scores. Added, per view: the 64³ autoencoder's 14-unit code and its untrained version; the 16³ autoencoder's
+    and its untrained version.
+- **Main subset:** the held-out subjects, as in 112b. All subjects are described.
+- **The comparison:** the method's 14-unit chart (from the 20-unit pick, s42; stage 112b's `20/chart`) against the
+  64³ autoencoder's 14-unit code.
+- **Calibration,** as in 112b: a task where the anchors remove less than .80 is reported and left out of the rules.
+- **Rule A, general anatomy (task G).** Per view, d = share(chart) − share(64³ autoencoder).
+  - **d ≥ .10 in both views: the chart is the better adjustment set for general anatomy.**
+  - **d ≤ 0 in both views: no advantage; the reconstruction code adjusts as well or better.**
+  - Otherwise unresolved.
+- **Rule B, single structures (the calibrated O tasks).** Count the cells (structure and view; up to 10) where
+  d ≥ .10.
+  - 75% or more: works; the chart is the better adjustment set for single structures.
+  - 50% or fewer: fails.
+  - Otherwise unresolved.
+- **Described only:**
+  - every set's share in every task (held-out and all subjects; rbf and linear);
+  - the 16³ autoencoder beside the 64³;
+  - each autoencoder against its untrained version;
+  - the 20-unit code and the image's PCA scores;
+  - whether stage 112b's sets reproduce its shares (same code, subjects and seeds).
+- **Expectation** (confidence moderate):
+  - Rule A fails or is unresolved. A full-resolution reconstruction keeps the brain's and ventricles' size, which
+    carry much of G's confounding. The image's 64 PCA scores already removed as much as the codes or more (stage
+    112b: .78 / .89 against .38–.63).
+  - Rule B fails. Single structures are noisy at this size (112b's twins swung from −.94 to 1.83), and the chart's
+    edge where it had one, the ventricles, should be shared by the autoencoder.
+- **Run:** one CPU-only Run:ai job, `burden-s122-adjust` (32 cores). No training. Only `score.json` (aggregates)
+  comes back, checked for subject IDs.
+- **Files** (`causal/stage122/`): `confounding_ae.py`, `summary.py`, `job.sh`, `submit.sh`, `fetch.sh` and tests.
+- **Ready, 4 Dec about 11:31; not submitted.**
+  - `adni_anchors.py` (committed in 0965ed0, da8b2c4ebbc8) and `adni_confounding.py` (committed in 9f8a919,
+    d63605f56b51) are the versions stage 112b ran; provenance corrected at multiview-crl-e0's note, about 11:35. The working tree's `adni_anchors.py` carries another session's uncommitted
+    addition (`chart_matches_parent`, 3 Dec), which changes no score but is not what 112b ran (multiview-crl-e0's
+    note).
+  - `confounding_ae.py` 3f94cfd0fb43 (its docstring's provenance line corrected), `summary.py` b33024b5a506,
+    `job.sh` f4db9142cfb7.
+  - `test_stage122.py` passes (3 tests) on toy subjects in ADNI's layout:
+    - the 22 adjustment sets include both autoencoders' codes and untrained versions per view;
+    - a name clash is refused;
+    - the rules' thresholds behave as written.
+  - The user runs `submit.sh`. It makes the read-only checks itself and stops on any failure.
+- **Submitted by the user, 4 Dec about 11:45; read 11:51** (`causal/stage122/out/summary.txt`, `score.json`). The job
+  ran 11:46:58–11:48:07. **Rule A is unresolved; rule B fails.**
+  - **It is an exact replica:** stage 112b's sets reproduce its 396 shares to 0.0000. Every task is calibrated (the
+    anchors remove .83–1.36).
+  - **Rule A (task G, held-out, rbf):** the chart removes .25 / .49, the 64³ autoencoder .47 / .44, so d = −.22 /
+    +.05. In T1 the autoencoder removes more; in FLAIR the chart does, by less than .10.
+  - **Rule B:** 2 of 10 cells reach d ≥ .10 (thickness and wmh in FLAIR), so it fails. Ventricle in FLAIR is .0999.
+  - Described:
+    - Every trained code beats its untrained version on G, reconstruction as well as contrastive. Held-out:
+      autoencoders .47 / .44 (64³) and .51 / .30 (16³), their untrained versions .23 / −.01 and .13 / .04; the
+      20-unit code .38 / .63 and its twin −.12 / −.06.
+    - On all 826 subjects (less noise) every trained code removes about the same: G .33–.37, ventricle .50–.56, in both
+      views, the contrastive codes, the charts and both autoencoders alike. The image's 64 PCA scores remove as much
+      or more (G .35 / .43; held-out .78 / .89).
+    - The held-out differences between codes are within this sample's noise (the 20-unit twin swings from −.47 to
+      1.83 across tasks).
+  - **Expectation** (A fails or unresolved; B fails): right.
+  - **Reading.** On real scans this benchmark does not separate contrastive from reconstruction codes. Any trained
+    image code of this width adjusts for the coarse anatomy that drives the simulated confounding (brain and
+    ventricle size), and the image's own principal components do as well. The case for the contrastive code has to
+    rest on what the synthetic bank can measure: identification and style (stage 123).
+
+### Stage 123: on the synthetic main bank, is a reconstruction code of the same width as complete, as free of style, and as good an adjustment set as the contrastive code? (rules written 4 Dec about 11:35, before its code ran and before any result; the user asked "how can we compare the contrastive vs autoencoder codes in a causal sense for the paper?", then "let's do 1 as well")
+
+- **Why.** The theory says two views identify the content they share, and a contrastive code keeps that content while
+  dropping each view's style. A reconstruction code must keep whatever rebuilds the image, style included. On the bank
+  the causal model is known, so the two can be compared on identification and on the causal estimates.
+- **The autoencoder:** `causal/stage123/ae_bank.py`.
+  - **Encoder:** the recipe's, unchanged: the two conv backbones with the residual channel, TailCode pooling and the
+    shared head; the code is its first N units.
+  - **Decoders:** one per view. A linear map from the N units to 64 × 4³, then four stride-2 transposed convolutions
+    to 64³, rebuilding that view's scan from its own code.
+  - **Loss:** squared error weighted 1.1 where the scan is non-zero and .1 elsewhere, averaged within each subject (the
+    ADNI baselines' loss). No contrastive term, code batches, prediction term or jitter.
+  - **Training:** AdamW at the recipe's 1e-4, batches of 32 subjects drawn uniformly, 20,000 steps, with an eval of
+    the validation reconstruction loss every 2,000.
+  - **Seeding:** the encoder's starting weights are the ones `causal_bundle.py --untrained` rebuilds for the run, so
+    the floors match.
+  - **Format:** saved in warm.py's run format, so every scoring tool reads it unchanged.
+- **Arms:** AE8, 8 units at seeds 6–15 (stage 76 B's seeds); AE10, 10 units at seeds 66–75 (stage 97's). On A100s,
+  five runs per job (four jobs), as the references ran.
+- **References:** stage 76 B's recipe at 8 units (seeds 6–15) and stage 97's 10-unit codes (seeds 66–75): the same
+  bank, seeds and GPU type.
+- **Measures** (existing tools, unchanged):
+  - completeness: stage 96's kernel readout (the last value and the ventricle–burden pair at least .40 in both
+    views); the linear hold rule is described;
+  - style: `style_audit.py`, each view's gain, bias and noise read from the code (ridge R²), against the other view's
+    (the null) and the untrained floor;
+  - the causal benchmark, stage 95's (`eval.causal.tabular_benchmark --view each`): the effect's bias with the rbf
+    learner (AIPW), and the image–tabular F1 of discovery with the rbf decoder.
+- **Rule I, identification.** Per width, count the complete codes of 10.
+  - **contrastive − autoencoder ≥ 3 at both widths: the contrastive code identifies the causes more often.**
+  - **|contrastive − autoencoder| ≤ 1 at both widths: no difference.**
+  - Otherwise unresolved. The references read 6 of 10 at 8 units (stage 110's summary) and 10 of 10 at 10 (stage 97).
+- **Rule S, style.** Per code, the largest of its six own-style R² (gain, bias and noise, both views) minus the other
+  view's at the same latent. Take the median over each arm's 10 codes.
+  - **At least .30 in both arms: reconstruction keeps each view's style.**
+  - **At most .10 in both arms: it drops style too.**
+  - Otherwise unresolved. Contrastive codes read style at .05 or less (finding 2).
+- **Rule E, adjustment.** Per width and view, the mean effect bias over the 10 codes (rbf learner): autoencoder minus
+  contrastive.
+  - **At least .02 in both views at both widths: the contrastive code is the better adjustment set.**
+  - **Within ±.01 in both views at both widths: no difference.**
+  - Otherwise unresolved. For scale: 8-unit codes that hold .067 / .057, that fail .115 / .113 (stage 95);
+    10-unit codes .080 / .073 (stage 99).
+- **Described only:**
+  - discovery F1 with the rbf decoder;
+  - the linear hold rule and each factor's own-part R² (which factors the autoencoder drops);
+  - the untrained floors in the benchmark;
+  - the training curves.
+- **Expectation** (confidence moderate):
+  - I: the contrastive code identifies more. Reconstruction spends units on the style it must redraw (gain and bias
+    move every voxel), and burden's few lesion voxels add little to the reconstruction error, so burden's own part is
+    the likely loss at both widths.
+  - S: reconstruction keeps style (confidence high).
+  - E: the contrastive code is the better adjustment set at 8 units. At 10 units it is unresolved, since the
+    autoencoder may keep enough of the causes.
+- **Run:** four Run:ai A100 jobs (`burden-s123-ae8-a`, `-ae8-b`, `-ae10-a`, `-ae10-b`), five runs each, about 3–4
+  hours. The runs are copied back and scored on the PC: bundles, detect, the kernel readout, the style audit and the
+  causal benchmark, a few hours.
+- **Files** (`causal/stage123/`): `ae_bank.py`, `job.sh`, `submit.sh`, `wait.sh`, `score.sh`, `summary.py` and tests.
+- **Ready, 4 Dec about 11:41; not submitted.**
+  - `test_ae_bank.py` passes (3 tests):
+    - the run's start is exactly the floor that `code_audit.load_run(trained=False)` rebuilds (encoder and TailCode);
+    - the code is the head's first N units, and each decoder rebuilds 64³;
+    - the loss is right.
+  - `test_summary.py` passes (3 tests): rules I, S and E on stand-in score files.
+  - A 6-step smoke run on the PC's main bank trained, and the unchanged `causal_bundle.py` exported it as trained
+    (step 6) and as its floor (step 0).
+  - The cluster's tracked `warm.py` (69506dc92387, in the scratchpad copy) has every piece `ae_bank.py` uses.
+  - Files: `ae_bank.py` 755cbae2615f, `job.sh` c19dc28cd4b5, `summary.py` 3c97498252ad.
+  - The user runs `submit.sh` (read-only checks, then four A100 jobs, then `wait.sh` in the background).
+- **Submitted by the user, 4 Dec about 11:59** (`wait.sh`'s first line). The runs started about 12:20; Run:ai showed
+  "Failed" at 12:09 before they ran, as before. At 15:03, 10 of 20 had logged DONE, with no tracebacks and the
+  validation loss still falling (AE8 s6 at step 16,000: .0057 / .0058). `wait.sh` copies the runs back and starts
+  `score.sh`, which writes `causal/stage123/summary.txt`.
+- **Read 4 Dec 16:41** (`causal/stage123/summary.txt`; scoring ran about 15:45–16:41). **Rules I, S and E all favour
+  the contrastive code.**
+  - **I, identification:** complete codes (stage 96's kernel readout) number 0 of 10 for reconstruction against 6 of 10
+    for contrastive at 8 units, and 0 against 10 at 10 units. Every autoencoder code's kernel last value is −.09 to
+    −.02: one own-part direction is wholly missing in all 20. The linear hold rule agrees (0 and 5; 0 and 10).
+  - **S, style:** the median largest own-style excess is .84 for reconstruction at both widths (range .79–.86),
+    against .01–.02 for contrastive. Every autoencoder code reads its own view's gain, bias or noise.
+  - **E, adjustment (rbf learner, mean effect bias):** reconstruction .191 / .213 against .090 / .084 at 8 units
+    (+.102 / +.130), and .185 / .201 against .080 / .073 at 10 (+.105 / +.128). Tabular covariates alone give .599,
+    the true factors −.005.
+  - Described: image–tabular discovery F1 (rbf decoder) is .62 / .59–.60 for reconstruction against .92–.95 for
+    contrastive.
+  - **Expectation** (I and S for contrastive; E clear at 8 units, unresolved at 10): right for I and S. E is clear at
+    both widths, so wrong at 10 units.
+  - **Reading.** With the same encoder, width and seeds on the bank with ground truth, a reconstruction objective
+    spends its units on each view's style (R² .84) and never keeps every own part. Its effect estimates are about
+    twice as biased (.19–.21 against .07–.09), and its discovery F1 is about .3 lower. Even the 8-unit contrastive
+    recipe, which is complete in only 6 of 10, beats it on every measure. This is the paper's causal comparison of the
+    two objectives.
+
+### Stage 124: does stage 120's full-resolution autoencoder look like the contrastive codes in stages 117–121's analyses, and what separates p-tau217 from the image? (no training; rules written 4 Dec about 12:05, before its code ran and before any result; the user asked "why is ptau not related to the image? also can we compare the autoencoder codes with this graph", then said "yeah" to this plan, Run:ai job included)
+
+- **Why.**
+  - Stage 120 compared the 64³ autoencoder with the method's chart only in stage 115b's older graph (age as one
+    column, PC, link frequencies). Stage 117's marker tests, stage 121's flexible linear test and stage 119's
+    consensus with MMSE as a sink have run only on the contrastive codes.
+  - p-tau217 relates to every trained contrastive code beyond age and sex (stages 117 and 118: charts 4/4, 64 units
+    6/6, 256 units 6/6; refs 2/4), yet PC never puts it next to the image. The separating sets were not saved, so
+    which node accounts for that is unknown.
+- **Representations.**
+  - Part A: stage 120's 64³ autoencoder (seed 42, one network per view, 14 units) and its untrained starting
+    network, loaded as stage 120's `compare.py` loads them (`adni_anchors.representations`, with the 20-unit seed-42
+    export fixing the shared subject order). Each view's 14 values are the image block. Label `ae64`; kind code is
+    the trained network, kind twin the untrained one. The cohort counts must equal stage 121's.
+  - Part S: those, plus the contrastive groups exactly as stages 119 and 121 prepare them (charts, refs, c64, c256).
+- **Part A, the autoencoder through today's analyses** (all and held-out subjects):
+  - stage 117's `marker_tests`, unchanged: the image against p-tau217, Aβ42/40, NfL, GFAP and MMSE, marginal and
+    given age (spline) and sex, kernel and linear test, full sample and 50 subsamples;
+  - stage 121's graphs: PC and FCI, the linear test with age as a spline and with every conditioning node flexible,
+    full sample and 50 subsamples;
+  - stage 119's full-sample graphs: PC and FCI, linear (age as a spline) and kernel test, with and without MMSE as a
+    sink; their consensus over the two views;
+  - replica: PC with the linear test and age as one column, 50 subsamples, must reproduce stage 120's link
+    frequencies (`graphs.csv`, linear test, knowledge version) for every node, kind, view and subset. If it does
+    not, part A is not read.
+- **Part S** (all subjects, full sample, every key of every group): the p-value of p-tau217 against the image given
+  age (spline) and sex; then given age, sex and each of education, APOE4, Aβ42/40, NfL, GFAP and MMSE in turn; NfL
+  and MMSE together; and all six. Kernel and linear test, the added nodes as single columns, as in stage 117's
+  marker tests. For the contrastive groups, the age-and-sex value must equal stages 117's and 118's part B.
+- **Rule P, does the autoencoder carry p-tau217 beyond age and sex?** Kernel test, all subjects, full sample,
+  trained autoencoder.
+  - p < .01 in both views: **the autoencoder carries it too.** The contrastive codes' p-tau217 result is then not
+    specific to contrastive training.
+  - In neither view: **contrastive-specific.** In one: mixed.
+  - NfL, GFAP, Aβ42/40 and MMSE, and the untrained autoencoder, are described.
+- **Rule F, the autoencoder's NfL–image link under the flexible test.** PC, all subjects, trained autoencoder, the
+  share of subsamples averaged over the two views. Allspline at least 2/3 of spline: **survives**; at most 1/3:
+  **artefact**; otherwise partly (stage 121's F1 thresholds). A spline share under .10: no link to test.
+- **Rule S, what separates p-tau217 from the image.** Over every trained contrastive key (all subjects) where
+  p-tau217 relates to the image given age and sex (kernel p < .01): for each added node, the share of those keys in
+  which adding it alone brings p to .01 or above.
+  - **A node explains the link** if its share is .75 or more.
+  - If no single node does: **jointly** if adding all six does in .75 or more of the keys, otherwise **not
+    explained.**
+  - The linear test and the autoencoder are described.
+- **Described:** the autoencoder's consensus graphs beside the charts' and the 64-unit codes' (PC and FCI, with and
+  without the sink); its NfL and MMSE link shares under both linear tests; every separation p-value per group.
+- **Expectation** (confidence low):
+  - P: the autoencoder carries it too. It links NfL and MMSE (stage 120) and adjusts for simulated anatomical
+    confounding about as well as the contrastive codes (stage 122), and p-tau217's link beyond age and sex likely
+    runs through the same atrophy.
+  - F: survives (stage 120's linear shares, age as one column: .64 / 1.00).
+  - S: MMSE explains it; NfL alone in under half of the keys; all six jointly in nearly all. The replica is exact.
+- **Run:** one CPU-only Run:ai job, `burden-s124`, about 10 minutes. Only aggregates come back (JSON and text
+  reports), each checked for subject IDs. Code in `causal/stage124/`.
+- **Submitted 4 Dec 12:07** as `burden-s124` (the user's "yeah").
+  - `test_ae_graph.py` passed (4 tests): part S's age-and-sex value is stage 117's marker test; a mediator separates;
+    the loader's state and checks; end to end with the rules on stand-in data.
+  - `DRY=1 submit_s124.sh` passed every check: the stage 117–121 module copies, stage 120's `graphs.csv` and stage
+    121's charts report match the PC's.
+  - Checksums: stage 120's `trained.npz` e59e432d09e3 and `untrained.npz` 0e72236944d3; `ae_graph.py`
+    fa134bc8f8e4; `job_s124.sh` 987e2f03750a.
+  - `wait_s124.sh` copies the reports back into `causal/stage124/`.
+- **Read 4 Dec about 14:45** (`causal/stage124/rules.txt`, `s124.txt`; the job ran 12:07–12:12 and every report came
+  back; the rules were evaluated later). **P: the autoencoder carries it too. F survives. S: jointly.**
+  - **Checks:** the replica reproduces stage 120's linear-test link frequencies exactly (72 of 72). Part S's
+    age-and-sex p equals stages 117's and 118's in all 80 contrastive keys (gap 0).
+  - **Rule P:** given age and sex (kernel test, all subjects), the trained autoencoder relates to p-tau217 at p = 6.7e-4
+    (T1) and 4.5e-5 (FLAIR). Also NfL (2.0e-3 and 1.4e-5), MMSE (1.0e-7 and 1.1e-7) and GFAP in T1 (5.4e-3); not
+    Aβ42/40 (.09 and .015). Its untrained network relates only to MMSE, in T1 (3.8e-4).
+  - **Rule F:** the autoencoder's NfL–image share is .82 with age as a spline and .81 with every conditioning node
+    flexible.
+  - **Rule S** (18 trained contrastive keys where p-tau217 relates to the image given age and sex): adding NfL alone
+    removes the link in .61 of them, MMSE alone .61, NfL and MMSE together .94, all six .78. No single node reaches
+    .75, so the verdict is jointly.
+    - By group (NfL / MMSE / both): charts .75 / 1.00 / 1.00; refs 1.00 / 1.00 / 1.00 (2 keys); 64 units .83 / .50 /
+      1.00; 256 units .17 / .33 / .83.
+    - For the autoencoder, NfL and MMSE together bring p to .019 (T1) and .22 (FLAIR).
+  - **Consensus** (PC, all subjects, MMSE as a sink; 2 views x 2 tests):
+    - Trained autoencoder: age and sex → image under both tests. NfL–image and image → MMSE are in 3 of 4 graphs:
+      both linear, plus the kernel test's FLAIR graph for NfL and its T1 graph for MMSE. With two views the tier rule
+      calls both "inconsistent".
+    - Untrained network: sex → image only.
+    - The marker cascade matches the contrastive codes' graphs.
+  - **Expectation:** P right, F right, the replica right. S wrong: neither MMSE nor NfL explains the link alone, and
+    NfL does in .61 of keys, not under half.
+  - **Reading.**
+    - On every plasma-marker result, stage 120's reconstruction autoencoder matches the contrastive codes.
+      - It carries p-tau217 and NfL beyond age and sex.
+      - Its NfL link survives flexible adjustment.
+      - Unlike the contrastive codes, the kernel test also finds its NfL link, in FLAIR.
+      - So these results show what a trained image code carries, not what contrastive training adds (stages 120 and
+        122 read the same).
+    - p-tau217's link to the image runs through NfL and MMSE together, which fits tau pathology reaching the scan
+      through neurodegeneration.
+  - Figures with the autoencoder added: `figures_20261204/` (figs 1, 2, 4c; made at the user's request for a
+    supervisor meeting).
+
+### Stage 125: on ADNI, does a reconstruction code carry more acquisition nuisance than the method's chart? (no training; rules written 4 Dec about 15:05, before its code ran and before any result; the user asked "why is this happening with the adni images? what can we do about it?", then said "sure" to this audit)
+
+- **Why.** Stage 122 found that contrastive and reconstruction codes adjust for ADNI's anatomy equally well. The theory
+  says they differ in nuisance: a contrastive code drops what is specific to one view, and a reconstruction code keeps
+  whatever rebuilds its scan. The ADNI bank z-scores each scan inside its brain after N4, which removes each view's
+  gain, offset and intensity field. The scanner and protocol are shared by a session's two views, so the contrastive
+  objective may keep them as content. This audit measures both kinds of nuisance in both kinds of code. It tells
+  whether ADNI has the condition under which the objectives should differ.
+- **Representations,** per view:
+  - the method's 14-unit chart (20-unit pick s42) and 11-unit chart (16-unit pick s2);
+  - those picks' codes (20 and 16 units) and their untrained twins (stage 112's);
+  - stage 120's 64³ autoencoder (14 units) and its untrained version;
+  - the stage 115b follow-up's 16³ autoencoder and its untrained version.
+  - The charts carry no subject IDs; their rows are their parents' (training, then validation and test), as stage
+    112b read them.
+- **Subjects:** stage 106's: the same-visit subjects (both views within 30 days, the table naming the same two scans),
+  all splits.
+- **Part N, the scanner** (stage 106's audit B, `adni_audit.py` as committed in 0965ed0, unchanged). Per code and
+  view: the balanced accuracy of 5-fold logistic regression for site, the T1 and FLAIR protocol families, the ADNI4
+  protocol, phase, field strength and diagnosis. The margin is that accuracy minus the 95th percentile of 100 label
+  shuffles.
+- **Part S, each view's own style.** Per scan, three statistics over its brain voxels:
+  - noise: the SD of the scan minus its 3 × 3 × 3 local mean, inside the brain eroded by one voxel;
+  - spread: the 95th minus the 5th percentile;
+  - skewness.
+  
+  Per code and view, the 5-fold ridge R² of its own view's three statistics and of the other view's (stage 123's
+  style test on real scans). The excess is own minus other, at the same statistic.
+- **Rule N, scanner.** Per view, for site, the T1 protocol and the ADNI4 protocol (stage 106's B1 labels): margin(64³
+  autoencoder) − margin(14-unit chart).
+  - **At least .10 for at least 2 of the 3 labels in both views: the reconstruction code reads the scanner more.**
+  - **Under .05 in absolute value for all 3 labels in both views: no difference.**
+  - Otherwise unresolved. Stage 106's contrastive codes read margins of about .02–.09.
+- **Rule S, a view's own style.** Per view, the largest excess over the three statistics: 64³ autoencoder − 14-unit
+  chart.
+  - **At least .10 in both views: the reconstruction code keeps more of each view's own style.**
+  - **At most .03 in absolute value in both views: no difference.**
+  - Otherwise unresolved.
+- **Described only:** every representation in both parts; diagnosis; the 16³ autoencoder; the untrained versions (an
+  untrained network reads intensity statistics directly); the own and other R² separately.
+- **Expectation** (confidence low):
+  - N: no difference. The scanner is shared by the views, and the z-scoring removed the global intensity that would
+    carry it.
+  - S: the reconstruction code keeps more of each view's own style, because its loss pays for the scan's texture and
+    intensity distribution; at most a modest excess (.10–.30).
+- **Run:** one CPU-only Run:ai job, `burden-s125-nuisance`, about 30 minutes. Only aggregates come back (`audit.json`,
+  `summary.txt`), checked for subject IDs.
+- **Files** (`causal/stage125/`): `nuisance.py` (imports a pinned copy of stage 106's `adni_audit.py`), `summary.py`,
+  `job.sh`, `submit.sh`, `fetch.sh` and tests.
+- **Ready, 4 Dec about 15:10; not submitted.** The header first said the rules were written "about 15:10"; they were
+  written about 15:05, before any code ran (corrected 15:09).
+  - `adni_audit.py` is stage 106's as committed in 0965ed0, unchanged (c9dd99300fd3).
+  - `nuisance.py` a40e0127a372, `summary.py` 61cbe092ce14, `job.sh` d40bb50720f4.
+  - `test_stage125.py` passes (4 tests) on toy subjects, through the real `audit_code` with fewer shuffles:
+    - a chart's export carries its parent's IDs row for row;
+    - the scan statistics behave;
+    - no subject ID reaches the report;
+    - the rules' thresholds behave as written.
+  - In the toy, the noise level is shared by both views (it follows the site). The toy autoencoder reads its own
+    view's noise at R² above .5 but no better than the other view's. So a session-shared nuisance shows as no excess,
+    as rule S intends.
+  - The user runs `submit.sh`.
+- **Submitted by the user, 4 Dec about 15:18** (`fetch.sh`'s first line). `fetch.sh` writes `out/summary.txt` when
+  the job is done.
+- **Read 4 Dec 15:23** (`causal/stage125/out/summary.txt`, `audit.json`; the job ran 15:18–15:20). **Rule N is
+  unresolved; rule S is unresolved.**
+  - **It is an exact replica:** the two contrastive codes reproduce stage 106's 24 accuracies to 0.0000, on 1,412
+    same-visit subjects.
+  - **Rule N (margin over shuffles, 64³ autoencoder − 14-unit chart):** site +.06 / +.02, T1 protocol +.19 / +.17,
+    ADNI4 protocol +.10 / +.06. Only one label reaches .10 in both views, so it is unresolved by the letter.
+  - **Rule S (largest own-minus-other excess):** autoencoder .26 / .63, chart .19 / .52: difference +.07 / +.11,
+    unresolved.
+  - Described:
+    - **The reconstruction codes read the acquisition protocol; the contrastive codes barely do.**
+      - T1 protocol family: autoencoder .22 / .20 against the chart's .03 / .03.
+      - ADNI phase: .20 / .16 against .09 / .09.
+      - FLAIR protocol: .13 / .06 against .03 / .03.
+      - The 16³ autoencoder is alike (T1 protocol .24 / .26). Untrained, the 64³ autoencoder reads almost none
+        (≤ .03); the 16³ one reads some (.09 / .08). So reconstruction training puts the protocol in.
+      - Site is small for every code (≤ .10).
+    - **Each scan's own statistics are not pure style on real scans.** The contrastive codes read them strongly too:
+      the chart reads FLAIR's spread at .65 (T1's .13), and its T1 code reads FLAIR's spread better than T1's own (.59
+      against .12). FLAIR's intensity spread and skewness carry anatomy, such as lesion load and CSF, that the two
+      modalities show differently. So this measure does not isolate style here.
+    - Diagnosis: chart .08 / .10, autoencoder .05 / .05.
+  - **Expectation** (N no difference; S a modest excess): N wrong; the autoencoder reads the protocol clearly more,
+    though only one ruled label passes in both views. S right that the excess is modest (.07 / .11), but the measure
+    turned out to carry anatomy.
+  - **Reading.** On ADNI the nuisance difference the theory predicts exists, as acquisition protocol. A reconstruction
+    code encodes which protocol made the scan, and the contrastive code largely does not. Stage 122 could not see this:
+    its simulated treatment ignores the protocol, so the protocol cost nothing. A benchmark where treatment
+    assignment depends on the protocol would test whether it matters for the causal estimates.
+    - If the protocol is an instrument (it moves treatment but not outcome), adjusting for it inflates variance and
+      amplifies residual bias, so the theory predicts the autoencoder pays.
+    - If site also moves the outcome, it is a confounder, and should be adjusted for explicitly rather than through
+      either code.
+  - **Correction, 4 Dec about 17:15** (the user asked whether the summary of this read was right). The reading above
+    goes further than the data:
+    - The protocol is not per-view style. The two views share a session, so they share a scanner, and the autoencoder
+      reads the T1 protocol from FLAIR as well (.20). Contrastive training predicts that the code keeps shared
+      nuisance like this, not drops it. That the contrastive code does not read the protocol is a result about these
+      preprocessed scans, not the theory's per-view style prediction.
+    - "Drops" is the wrong verb. The untrained 64³ autoencoder and the contrastive twins also read about none of it
+      (≤ .03). Reconstruction training puts the protocol in; contrastive training adds little (.03–.05).
+    - Rule N is unresolved by the letter: only the T1 protocol reaches .10 in both views.
+    - Whether the protocol matters causally is untested. Stage 128's protocol path could not be read (calibration .95).
+    - Per-view style on ADNI is unmeasured. The one measure (rule S) carries anatomy, and both codes score high on it
+      (.26 / .63 against .19 / .52). So "preprocessing strips most per-view style" is a hypothesis. By construction,
+      N4 and z-scoring remove the bias field and each scan's global scale and offset. How much per-view style remains
+      after that has not been measured.
+
+### Stage 126: with 32 shared directions instead of 14, do the 64- and 256-unit contrastive codes carry plasma-marker information or image links that the 14-unit autoencoder does not? (no training; rules written 4 Dec about 15:10, before its code ran and before any result; the user asked "can we run the contrastive model at more units", then chose "first use more directions, and then also train wider than 256")
+
+- **Why.** Stages 118–124 cut the wide codes to their top 14 shared directions, the autoencoder's width. Stage 124
+  found the 14-unit autoencoder matches them on every marker result. The wide codes share more than 14 directions
+  (stage 114: a calibrated width of about 16–17 at 256 units), so the cut may hide what a 14-unit code cannot hold.
+- **Representations.** Stage 118's construction with one change, the width: each 64- and 256-unit code (seeds 42, 1
+  and 2) and its untrained twin, each view reduced to 32 components, and all 32 canonical directions kept instead
+  of the top 14. The autoencoder stays at its 14 units (stage 124's results).
+- **Analyses** (all and held-out subjects; stage 124's, which reuse stages 117–121's code):
+  - stage 117's marker tests, full sample and 50 subsamples;
+  - stage 121's graphs: PC and FCI, the linear test with age as a spline and with every conditioning node flexible,
+    50 subsamples;
+  - stage 119's full-sample graphs: PC and FCI, linear and kernel test, with and without MMSE as a sink, and their
+    consensus;
+  - part S: p-tau217 against the image given age, sex and each other node.
+- **Replica:** the first 14 directions' training canonical correlations must equal stage 118's for every code and
+  twin (to 4 decimals). If they do not, nothing is read.
+- **Rule M, more marker information.** Per width (64, 256) and marker (p-tau217, Aβ42/40, NfL, GFAP): the trained
+  seed-views (of 6) with kernel p < .01 given age and sex.
+  - A marker is **added** at a width if it reaches 5 or more of 6 at 32 directions, had 3 or fewer at 14 (stage
+    118), and its twins stay at 1 or fewer.
+  - An added marker is **one the autoencoder lacks** if stage 124's autoencoder has kernel p ≥ .01 in both views. Of
+    the four, only Aβ42/40 qualifies (.093 / .015).
+  - Verdict per width: the added markers, or nothing new.
+- **Rule D, a new direct link.** In the trained code's consensus (PC, all subjects, MMSE as a sink): a plasma marker
+  adjacent to the image under both tests (solid or majority) and not adjacent in its twin's. At 14 directions none
+  is (NfL is one test at 64 units, inconsistent at 256). Verdict per width: the marker, or none.
+- **Described:**
+  - every marker's p and subsample share at 32 directions, beside 14;
+  - the NfL–image and MMSE–image shares (both linear versions) and full-sample counts;
+  - the consensus graphs, beside 14 directions' and the autoencoder's;
+  - part S's shares (NfL, MMSE, both, all six);
+  - the held-out agreement of directions 15–32.
+- **Expectation** (confidence low):
+  - M: nothing new at 64 units; at 256, Aβ42/40 reaches at most 4 of 6, so nothing new there either.
+  - D: none.
+  - The linear test loses power with 32-column blocks, so the NfL–image shares fall.
+  - Part S reads as at 14 directions: NfL and MMSE together.
+- **Run:** one CPU-only Run:ai job, `burden-s126`, about 20–30 minutes. Only aggregates come back.
+- **Submitted 4 Dec 15:13** as `burden-s126` (`test_wide32.py` passed, 2 tests; `DRY=1 submit_s126.sh` passed every
+  check). Files `wide32.py` aa838f288188, `job_s126.sh` 25a54f776a72; `wait_s126.sh` copies the reports back.
+- **Read 4 Dec 15:27** (`causal/stage126/rules.txt`, `s126.txt`; the job ran 15:13–15:24). **M: nothing new at
+  either width. D: none.**
+  - **Replica:** the first 14 directions' training correlations equal stage 118's for all 12 codes and twins.
+  - **Rule M** (trained seed-views with kernel p < .01 given age and sex, 32 directions against 14; twins at 32):
+    - 64 units: p-tau217 6 (6), Aβ42/40 0 (0), NfL 2 (6), GFAP 1 (1); twins 0 for all four.
+    - 256 units: p-tau217 6 (6), Aβ42/40 1 (3), NfL 0 (5), GFAP 1 (4); twins 0 for all four (linear test: p-tau217
+      1).
+    - The linear test still finds NfL and GFAP in 6 of 6 at both widths, and p-tau217 in 6 of 6.
+    - Adding directions cannot remove information, so the kernel test's lost NfL and GFAP are lost power. Its
+      median-width kernel on a 32-column block is less sensitive to the few directions that carry them.
+  - **Rule D:** no plasma marker is adjacent to the image under both tests.
+    - NfL–image at 64 units falls from one test to inconsistent (1 of 6 linear graphs, 0 kernel), and at 256 units
+      disappears.
+    - Shares of subsamples (PC, linear, age as a spline), 32 against 14 directions: NfL .14 against .50 (64 units),
+      .08 against .22 (256).
+    - MMSE rises: .95 against .48 (64 units), .99 against .94 (256). At 256 units image → MMSE is majority.
+  - **Directions 15–32:** the trained codes' held-out agreement stays high (64 units .68–.97, would keep 32 of 32;
+    256 units .18–.96, 30–32 of 32). The twins keep 2–3 of 32. As stage 106 found, this count follows the code's
+    width and is no width estimate.
+  - **Part S** (trained keys where p-tau217 is linked given age and sex): 64 units NfL .50, MMSE .50, both 1.00;
+    256 units NfL .00, MMSE .50, both .67, all six .17.
+  - **Expectation:** M right, D right, the NfL shares' fall right. Part S only partly (both together explain 1.00 at
+    64 units, .67 at 256).
+  - **Reading.** More directions do not show anything the 14-unit autoencoder lacks.
+    - p-tau217 is carried as before.
+    - Aβ42/40 stays absent.
+    - NfL weakens under the kernel test and in the graph, while MMSE becomes the image's firm neighbour.
+    - On the plasma markers the wide contrastive codes and the reconstruction code remain indistinguishable.
+
+### Stage 127: does ADNI's calibrated width stop growing between 256 and 512 units? (rules written 4 Dec about 15:20, before its calibration, run or results; the user asked "can we run the contrastive model at more units", then chose "first use more directions, and then also train wider than 256")
+
+- **Why.** Stage 114 read "levels off" by rule X (T_256 = 16.78 against T_128 = 15.65, +1.13), but the calibrated
+  width still gains about 1.1 per doubling, the same in all three seeds from 64 to 256 units. One more doubling shows
+  whether the gain shrinks.
+- **Part C, the calibration** (PC, numpy only, no ADNI data; it runs before the job is submitted):
+  `calibration_512.py`, stage 114's `calibration_256.py` with the width moved up. Stage 114's `calibration.json` is
+  copied unchanged (W = 32–256). W = 512 is drawn with stage 108's codes and protocol in the same seven bank-like
+  conditions, at D = 7 … 32, ten draws each.
+- **Part R, the run:** stage 114's job one width up (`job_s127.sh`, stage 114's with only its names and width
+  changed). Stage 90's recipe at 512 units, seeds 42, 1 and 2 side by side on one A100, then each code exported with
+  `stage90/adni_width.py` and TwoNN scored with stage 109's `adni_twonn.py`, unchanged. Exports stay on the cluster.
+- **Rule Y** (rule X's thresholds), on the calibrated widths, against T_256 = 16.78:
+  - **readable** only if TwoNN still sees growth at 512 units: every condition's W = 512 curve rises by at least 1.5
+    from D = 16 to D = 20. Otherwise rule Y is described only;
+  - **levels off** if |T_512 − T_256| ≤ 1.5; **keeps growing** if T_512 − T_256 ≥ 3.0; otherwise unresolved;
+  - the width counts only if at least 2 of its 3 codes train and score.
+- **Described:**
+  - every code's TwoNN, Levina–Bickel, noise ratio and subset readings;
+  - the raw and calibrated series from 32 to 512 units;
+  - each seed's calibrated width at 64, 256 and 512 units, and its rises;
+  - the raw median against 256's 18.07 (stage 109's thresholds);
+  - training quality at step 20,000 (the recalibrated cross-view top-1).
+- **Expectation** (confidence low): the gain per doubling keeps shrinking slowly. T_512 about 17.5–18.2 (+0.7 to
+  +1.4), so levels off by the rule, still not flat. Raw median about 19–19.5.
+- **Run:** one A100 job, `burden-s127-c512`, three seeds side by side, about 3 hours (stage 114: 2 h 20 at 256 units).
+  It may queue behind stage 123's A100 jobs until about 15:40. Only aggregates come back.
+- **Part C read 4 Dec 15:16, before the run** (`causal/stage127/calibration.json`, `calibration_before_run.txt`; about
+  a minute on the PC).
+  - **Readable:** every W = 512 curve rises 3.09–5.35 from D = 16 to 20.
+  - The width alone, 256 → 512 units, moves TwoNN by −0.37 to +0.51 at D = 14–18.
+  - The 32–256 widths reproduce stage 114 (T_256 = 16.78). `test_calibration_512.py` passed (6 tests).
+- **Submitted 4 Dec 15:17** as `burden-s127-c512` (`job_s127.sh` ad5bd07a57fb).
+  - `DRY=1 submit_s127.sh` passed every check.
+  - Its first try stopped on `adni_width.py`: the PC's working copy has uncommitted edits by another tool. The check
+    now pins the cluster's copy to the committed version, 04369a9e05ec, which stage 114 used.
+  - `wait_s127.sh` polls every 10 minutes, then reads rule Y into `causal/stage127/summary.txt`.
+
+### Stage 128: when treatment assignment also depends on the acquisition protocol, does adjusting for a reconstruction code cost more than adjusting for the method's chart? (no training; rules written 4 Dec about 15:30, before its code ran and before any result; the user said "sure let's do that" to a benchmark where treatment depends on the protocol)
+
+- **Why.** Stage 125 found that the reconstruction codes encode the acquisition protocol (T1 protocol family: margin
+  .22 / .20) and the method's chart barely does (.03 / .03). In stage 122 that cost nothing, because its simulated
+  treatment ignored the protocol. If the protocol moves treatment but not the outcome, it is an instrument. Adjusting
+  for an instrument inflates variance, and it amplifies whatever confounding the adjustment set leaves (Z-bias). The
+  theory predicts that the code carrying the protocol pays.
+- **Design:** stage 112b's benchmark, unchanged, plus one task. The code is stage 122's: `adni_confounding.py`
+  (9f8a919) and `adni_anchors.py` (0965ed0), with `confounding_ae.py` adding the autoencoders' sets. The protocol
+  labels come from stage 106's `adni_audit.subjects` (0965ed0), all pinned.
+  - **Task P:** G's image score S (general anatomy) and covariate score C, with the same signs and the same random
+    draws as G at each seed. Treatment's propensity adds the protocol score Q: .1 + .8 × logistic(S + C + Q). The
+    outcome is G's, S + C + treatment + noise, so Q does not enter it.
+  - **Q** is a seeded-sign, equal-weight sum of the standardized one-hot T1 protocol family (stage 106's six
+    commonest; the rest, and subjects without a label, pooled), restandardized.
+  - **Added adjustment sets:** W + the protocol one-hot (W+P), which calibrates the instrument's effect, and the
+    anchors + protocol (described). Each set is read in every task.
+- **The comparison:** the method's 14-unit chart (`20/chart`) against stage 120's 64³ autoencoder (`ae64/code`).
+  Held-out subjects, rbf learner. The share removed is 1 − bias / bias of W alone, within each task.
+- **Calibration** (a precondition, not a rule): in task P, W+P's bias must be at least 1.10 times W's (the instrument
+  amplifies here), and the anchors must remove at least .80 of P's confounding. If either fails, the rule is
+  unreadable: a design failure.
+- **Rule P.** Per view, the difference in differences:
+  Δ = [share_P(chart) − share_P(autoencoder)] − [share_G(chart) − share_G(autoencoder)].
+  It is paired: P and G share every draw but Q.
+  - **Δ ≥ .10 in both views: the protocol path costs the reconstruction code.**
+  - **|Δ| ≤ .05 in both views: no cost.**
+  - Otherwise unresolved.
+- **Described only:**
+  - every set's share, bias, spread over seeds and coverage, in every task (held-out and all subjects; rbf and
+    linear);
+  - W+P and anchors+P against W and the anchors;
+  - the 16³ autoencoder, the contrastive codes, the twins and the image's PCA scores in task P against G;
+  - each set's spread over seeds in P against G (the variance cost).
+- **Expectation** (confidence low):
+  - Calibration holds: W+P's bias is about 1.2–1.4 times W's.
+  - Rule P is unresolved, leaning towards a cost (Δ about .05–.15). The autoencoder reads the protocol only partly
+    (balanced accuracy .2 above the shuffles), so it carries only part of W+P's amplification. Its spread over seeds
+    rises more from G to P than the chart's.
+- **Run:** one CPU-only Run:ai job, `burden-s128-protocol`, minutes. Only `score.json` comes back, checked for
+  subject IDs.
+- **Files** (`causal/stage128/`): `protocol_path.py`, `summary.py`, `job.sh`, `submit.sh`, `fetch.sh`, tests and the
+  pinned copies.
+- **Ready, 4 Dec about 15:32; not submitted.**
+  - Pinned: `adni_confounding.py` d63605f56b51 (9f8a919), `adni_anchors.py` da8b2c4ebbc8 (0965ed0), `adni_audit.py`
+    c9dd99300fd3 (0965ed0), `confounding_ae.py` 3f94cfd0fb43 (stage 122's).
+  - New: `protocol_path.py` 565c538207b0, `summary.py` f5e74d8ec51b, `job.sh` e45631d8b812, `submit.sh`
+    4a24e8186b72, `fetch.sh` f174f4a42005.
+  - `test_stage128.py` passes (4 tests) on stage 122's toy with protocol labels:
+    - the 24 sets, including W+P and anchors+P, are read in G and P;
+    - with Q at zero, task P's treatment and outcome are G's, draw for draw, and Q moves treatment only;
+    - Q is a standardized score, and unlabelled subjects are pooled;
+    - the rule's thresholds behave as written.
+  - The submit script was derived from stage 122's. One copy line still pointed at the cluster's `stage122/`; it was
+    fixed before anything ran.
+  - The user runs `submit.sh`.
+- **Submitted by the user about 15:33; read 15:38** (`causal/stage128/out/summary.txt`; the job ran 15:33–15:35).
+  **The calibration fails, so rule P is unreadable: a design failure.**
+  - **Calibration:** in task P, W+P's bias is 0.95 times W's (.443 against .466), not the 1.10 needed. Adjusting for
+    the protocol explicitly does not amplify the bias in this design at this size. The anchors remove 1.30 (that part
+    holds).
+  - **The protocol classes** are unbalanced. Two hold most subjects (479 and 512), with 380 pooled and four small
+    classes (42–50).
+  - Described, and not a verdict:
+    - Δ would have been +.16 / +.07. The autoencoder's share falls from G to P (.47 → .40, .44 → .41) and the chart's
+      rises (.25 → .34, .49 → .52), the predicted direction.
+    - The noise is of the same size: the 20-unit twin swings from −.12 in G to 1.05 in P. Over 20 seeds the held-out
+      biases' standard errors are about .04–.09, and up to .3 for the image's PCA scores.
+    - W+P removes .04 of G's confounding and .05 of P's, so the protocol is not a clean instrument: it tracks a
+      little anatomy. Its amplification and its partial adjustment may cancel.
+    - The image's PCA scores fall most from G to P (.78 / .89 → .37 / .31), but their spread over seeds is the
+      largest (sd 1.1–1.5).
+  - **Expectation** (calibration 1.2–1.4; P unresolved, leaning towards a cost): the calibration was wrong.
+  - **Reading.** At 226 held-out subjects, protocol-driven treatment produces no instrument bias that this benchmark
+    can measure, even when the protocol itself is adjusted for. The protocol's cost to the reconstruction code (stage
+    125's nuisance) is too small to see here. A stronger instrument or all 826 subjects might show it, but that would
+    be a new stage with its own rules.
+
+### Stage 129: charted with the method's chart instead of cut to shared directions, do the 64- and 256-unit codes show plasma-marker information or image links that the autoencoder does not? (no training; rules written 4 Dec about 15:58, before its code ran and before any result; the user said "let's do this" to: chart the 64- and 256-unit codes after the 32-component reduction, to 14 units and 17, then rerun the same analyses)
+
+- **Why.** Stages 118 and 126 cut the wide codes to their top 14 or 32 shared directions. The method compresses them
+  with its chart instead, and at 16 and 20 units the construction mattered: the charts found p-tau217 and NfL beyond
+  age and sex in 4 of 4 seed-views, the top 14 shared directions of the same codes in 2 of 4. A chart can hold no
+  more than the directions it compresses (stage 126: nothing the autoencoder lacks), but it may test differently.
+- **Charts.** Per 64- and 256-unit code (seeds 42, 1 and 2):
+  - each view standardized and reduced to 32 principal components on the fitting subjects, exactly as stage 118's
+    `shared_directions` does (the reduction stage 118 needed because CCA on 256 units per view fits noise);
+  - then stage 90's `adni_width.py chart`, unchanged (committed copy 04369a9e05ec): its unseen-agreement keep test,
+    the shared MLP chart with 5 restarts, at 14 units (the autoencoder's width) and 17 (about ADNI's calibrated
+    width at 256 units).
+- **Twins:** as for stage 117b's charts, each untrained twin's top 14 or 17 shared directions (stage 118's
+  construction at that width).
+- **Analyses** (per width group and chart width; stage 126's, unchanged): marker tests, part S, stage 121's graphs
+  and stage 119's full-sample graphs and consensus.
+- **Rule M, a marker the autoencoder lacks:** Aβ42/40 (the only plasma marker stage 124's autoencoder lacks in both
+  views) in 5 or more of 6 trained seed-views (kernel, p < .01 given age and sex), twins 1 or fewer: the chart **shows
+  what the autoencoder lacks** at that width; otherwise not.
+- **Rule K, NfL restored:** NfL in 5 or more of 6 trained seed-views under the kernel test (32 directions: 2 and 0 of
+  6; 14 directions: 6 and 5): restored; 1 or fewer: not restored; otherwise partly.
+- **Rule D:** a plasma marker adjacent to the image under both tests (solid or majority) in the trained consensus and
+  not in the twins': a new direct link.
+- **Described:** each chart's rebuild certificate and kept directions; every marker count against 14 and 32
+  directions and the autoencoder; NfL and MMSE shares; the consensus graphs; part S.
+- **Expectation** (confidence low): M not shown at any width. K partly at 64 units (3–4 of 6), not restored at 256.
+  D none. p-tau217 6 of 6 throughout.
+- **Run:** one CPU-only Run:ai job, `burden-s129`: charting (six codes in parallel) then the analyses, under an hour.
+  Reduced exports and charts stay on the cluster; only aggregates come back.
+- **Submitted 4 Dec 15:58** as `burden-s129`.
+  - `test_chart_graph.py` passed (2 tests). The reduction keeps stage 118's subspace: its strong canonical
+    correlations agree within .002. CCA's ridge acts on standardized components here and on raw ones in stage 118,
+    so the weak ones differ by up to .006.
+  - The chart steps ran end to end with the committed `adni_width.py`, loaded from git.
+  - `DRY=1 submit_s129.sh` passed every check (`adni_width.py` 04369a9e05ec, `chart_check.py` 978d7496f9c3).
+  - Files: `chart_graph.py` 9c153a58e256, `job_s129.sh` 68abcb4b5cbe.
+- **Read 4 Dec 16:23** (`causal/stage129/rules.txt`, `s129.txt`; the job ran 15:58–16:20, with charting about 3
+  minutes). **M: not shown at any width. K: restored at 64 units, partly at 256. D: none.**
+  - **The charts are lossy.** The unseen keep test keeps 30–32 shared directions per code. The worst direction's
+    rebuild error is .42–.62 at 14 units and .37–.44 at 17 (64-unit parents), and .66–.74 and .52–.67 (256-unit
+    parents). Usable charts on the synthetic banks stay under .10.
+  - **Trained seed-views with kernel p < .01 given age and sex** (chart; 14 and 32 directions in brackets; twins):
+    - 64 units, chart 14: p-tau217 5 (6, 6), Aβ42/40 0, NfL 5 (6, 2), GFAP 3 (1, 1); twins 0.
+    - 64 units, chart 17: p-tau217 6, Aβ42/40 0, NfL 6, GFAP 4; twins 0.
+    - 256 units, chart 14: p-tau217 6 (twins 1), Aβ42/40 1 (3, 1), NfL 4 (5, 0), GFAP 4 (4, 1).
+    - 256 units, chart 17: p-tau217 4 (twins 1), Aβ42/40 3, NfL 4, GFAP 3.
+    - MMSE: 6 of 6 for codes and twins throughout.
+  - **Rule D:** no plasma marker is adjacent to the image under both tests.
+    - NfL–image shares are .02–.09.
+    - MMSE–image shares are .36–.81 (spline test). They are lower than at 32 directions (.95, .99).
+  - **Part S:** NfL and MMSE together remove p-tau217's link in every linked key at every chart width (1.00); alone,
+    NfL .00–1.00 and MMSE .25–1.00.
+  - **Expectation:** M right, D right. K wrong both ways: NfL is fully restored at 64 units and partly at 256, where
+    I expected partly and not.
+  - **Reading.**
+    - The method's chart of the wide codes shows nothing the autoencoder lacks. Aβ42/40 reaches at most 3 of 6.
+    - The kernel test's NfL comes back once the block is compact again, which confirms that stage 126's loss was
+      test power, not information.
+    - In the graph the image's marker information still runs through MMSE, never through a direct plasma-marker
+      edge.
+    - Charting 30-odd shared directions into 14–17 units is far too lossy to call these the method's charts in the
+      sense of the synthetic results.
+
+### Stage 130: does a 2 mm ADNI image carry FreeSurfer anatomy that the 3 mm image does not? (step 1: a 2 mm bank and a check; no training; rules written 4 Dec about 16:12, before its code ran and before any result; the user asked "can we also try to train the contrastive model at a higher resolution?", then chose to check first: "ok sure let's do that")
+
+- **Why.** Every ADNI code so far reads a 3 mm bank (64³ block means of the 1 mm MNI grid). Cortical thickness
+  (about 2.5 mm) is below that voxel size, and stage 105 found thickness read weakly and asymmetry not at all. Before
+  training the recipe at 2 mm (step 2; about 20 A100 hours), this checks whether the 2 mm image itself carries more of
+  that anatomy.
+- **The bank:** `adni/bank_n4_96`, from the cluster's `adni_bank.py` (the one that built `bank_n4_64`).
+  - The same data, labels, split check, N4 and exclusion rule as stage 68, with `--spacing 2 --res 96`: 2 mm block
+    means in a 96³ box, the same 192 mm field.
+  - Then `residual_bank.py` (t1, flair), which stores each view's 64-direction PCA basis and the normative residuals.
+  - **Identity check:** every split must hold the 3 mm bank's subjects in the same order, or the job stops.
+- **The check** (`resolution_check.py`): stage 105's targets and subjects, from `adni_anchors.groups_of`. The targets
+  are icv and the six anchors adjusted for it, on the same-visit subjects. Fitted on training subjects, read on the
+  held-out ones (validation and test).
+  - **Whole image, linear (the rule's readout):** ridge on every voxel of the bank's population brain mask (voxels in
+    the brain in at least half of 200 training subjects, as `adni_anchors.image_scores`). Solved in the dual, with the
+    penalty per target chosen by 5-fold cross-validation on the training subjects.
+  - **The 64 PCA scores (described):** stage 105's image summary with its own readouts (`adni_anchors.predict`:
+    ridge and kernel).
+  - **The paired difference,** 2 mm − 3 mm held-out R², with a 95% interval from 1,000 bootstrap draws of the
+    held-out subjects (`adni_anchors.boot_indices`; the same subjects in both banks).
+- **Rule R, the gate for step 2** (whole image, linear; held-out same-visit subjects):
+  - **Gain:** for thickness or the hippocampus (adjusted), the difference is at least .05 with its interval above 0,
+    in both views. **Step 2 is proposed.**
+  - **No gain:** for both thickness and the hippocampus, the difference is under .02 in both views. **Step 2 is not
+    proposed.**
+  - Otherwise unresolved, and step 2 is the user's call.
+- **Described only:** every target, including icv, brain and the ventricles (no change expected); the raw anchors;
+  the 64 PCA scores' readouts; the bank's counts and timing.
+- **Expectation** (confidence low):
+  - Gain for thickness (.05–.15) in both views: at 3 mm a voxel holds more than the cortex's thickness, so partial
+    volume blurs what 2 mm can separate.
+  - Little change for the hippocampus (about .02–.05), icv, brain and the ventricles: coarse structures 3 mm already
+    resolves.
+  - The 64 PCA scores change little, because the largest directions are coarse anatomy at either resolution.
+- **Run:** one CPU-only Run:ai job, `burden-s130-bank2mm` (32 cores): the bank (N4 dominates; `BANK_WORKERS=30`),
+  then the residuals, the identity check and the check. Expected 1–3 hours. The bank (about 12 GB) stays on the
+  cluster. Only `check.json` comes back, checked for subject IDs.
+- **Step 2,** if proposed: stage 90 C's recipe on `bank_n4_96` (20 units, seeds 42, 1 and 2), with its own rules
+  written before it is submitted.
+- **Files** (`causal/stage130/`): `resolution_check.py`, `summary.py`, `job.sh`, `submit.sh`, `fetch.sh` and tests.
+- **Ready, 4 Dec about 16:16; not submitted.**
+  - Files: `resolution_check.py` 8aedc24114d1, `summary.py` c5068b157926, `job.sh` d3fff102e8c7, and
+    `adni_anchors.py` pinned as committed (0965ed0, da8b2c4ebbc8).
+  - `test_stage130.py` passes (4 tests) on toy banks.
+    - The toy cortex carries a fine stripe mix whose angle is "thickness": two period-3 patterns of equal variance,
+      each zero over every 3-voxel block. Block means of 3 ("3 mm") cancel it; block means of 2 ("2 mm") keep it.
+    - The check reads that thickness at .96 at 2 mm and −.14 at 3 mm, reads an anchor with no image signal at about 0
+      at both, and rule R says gain.
+    - It refuses banks whose subjects differ.
+    - The dual ridge equals scikit-learn's primal ridge at the same penalty.
+  - **Two code details settled on the toy, before any ADNI data was read:**
+    - The penalty grid (multiples of the training kernel's mean diagonal) runs from .01 to 10⁴. A wider low end let
+      5-fold cross-validation pick a near-interpolating fit on the toy's 3 mm images (cross-validated R² .31, held-out
+      −5.9). That would have faked a gain.
+    - The toy's first version leaked "thickness" into the 3 mm images through each scan's SD; the stripes were made
+      variance-neutral.
+  - The bank's own log names excluded subjects, so it stays on the cluster. The job prints only its counts.
+  - The user runs `submit.sh`.
+- **Amended 4 Dec about 16:19, before submission (nothing ran):** the user's first `submit.sh` stopped at its
+  read-only checks, because `panel_check.py` is not on the cluster (stage 105 ran on the PC).
+  - Only the 64 PCA scores' kernel readout, described only, needs it.
+  - `resolution_check.py` (now 6908971236db) falls back to `adni_anchors.predict`'s ridge half there.
+  - `submit.sh` (54a551f829fc) no longer requires the file.
+  - A fifth test checks that the fallback equals the ridge half exactly.
+  - Rule R's readout is unchanged.
+- **Submitted by the user, 4 Dec about 16:24** (`fetch.sh`'s first line). `fetch.sh` writes `out/summary.txt` when
+  the job is done (it polls every 10 minutes, for up to 8 hours).
+- **Read 4 Dec 17:04** (`causal/stage130/out/summary.txt`, `check.json`). The job ran 16:24–17:01: the bank took 34
+  minutes, the residuals 1 and the check 1.5. **Rule R: no gain. Step 2 (training at 2 mm) is not proposed.**
+  - **The bank:** `adni/bank_n4_96`, 96³ at 2 mm, 187,091 brain voxels against 55,019 at 3 mm. It holds the same
+    1,121 / 275 / 156 subjects in the same order. The box cuts at most 1.8 mL of brain.
+  - **Rule R (whole image, linear; held-out same-visit subjects; adjusted for icv):**
+    - thickness: .15 → .16 (T1, +.004, interval −.006 to +.015) and .19 → .19 (FLAIR, −.000);
+    - hippocampus: .45 → .45 (−.005) and .46 → .46 (−.000).
+    - Every difference is under .02.
+  - Described:
+    - No anchor reads better at 2 mm in either readout. icv, brain and the ventricles are unchanged (raw ventricle
+      .96 / .93 at both). wmh reads slightly worse at 2 mm (−.011 / −.017), and asymmetry is within noise.
+    - The 64 PCA scores tell the same story (thickness .13–.15 at both).
+    - The kernel half was not run, because the cluster has no `panel_check.py`.
+  - **Expectation** (a thickness gain of .05–.15; little change elsewhere): wrong for thickness, right elsewhere.
+  - **Reading.** Even a linear readout of every voxel reads cortical thickness only weakly (R² .15–.19), and 2 mm adds
+    nothing: thickness is not resolved at either voxel size in these registered, block-averaged scans. Resolution is
+    not what limits ADNI's codes on thickness, so a 2 mm model would not hold it better. The 2 mm bank stays on the
+    cluster in case it is wanted later.
 
 ### Not scored: stage 79 (scored in stage 89 C, 27 Nov; the section below is the earlier note)
 
@@ -5217,7 +6630,22 @@ Repo-wide conventions are in `CLAUDE.md` at the root.
 | 116 | are the harder banks' codes complete when read non-linearly (stage 96's kernel readout, existing codes)? | references 15 of 15; quarter 10u 8 of 10 (linear 4) and 11u 7 of 10 (linear 5); drawn 0 of 19 at 12–16u; no code batches 0 of 5; quarter 8u 0 of 5; main 8u recipe 6 of 10, AnInfoNCE and Euclidean E 7 of 10, plain batches 0 of 20. The quarter bank's linear failures were mostly non-linear encoding; the drawn bank's and matched width's are real | – |
 | S14 | do 115b's kernel and linear block tests disagree on NfL from power or from a spurious link? | spurious only: the kernel test finds real links as often as the linear one; with non-linear age effects and no link, the linear test links in 30% of draws and the kernel test in none; ADNI's NfL link is not claimed | – |
 | 115b | the same graph with the image as one block node (kernel and linear block tests, 50 subsamples of 80%) | kernel (primary): B2 fails (Δ −0.06 to +0.22): the image links age, sex and MMSE for codes and twins alike, never NfL; linear: unresolved (Δ +0.58 to +1.32), stage 115's NfL and GFAP pattern | – |
+| 117 | does the code's GFAP link survive age entered non-linearly, and does p-tau217 relate to the image at all? | replica = 115b; A1: GFAP partly (keeps .28), NfL survives (.83); B1: p-tau217 relates to the code beyond age and sex (4 of 4, kernel p ≤ 1e-3), to the twin only through age (0 of 4); held out, the linear test still sees p-tau217 and NfL (3 of 4), the kernel test nothing | – |
+| 117b | complete graphs with age as a spline; PC and FCI consensus over picks, views and tests | replica = 115b on every edge; FCI's adjacencies within PC's (32 of 32). Consensus image node: code age, sex, MMSE (majority), no plasma marker; twin sex and MMSE, age unstable. FCI reads MMSE–image as a hidden common cause (↔ in most subsamples), education o→ MMSE; marker arrows stay directed (knowledge plus FCI's propagation) and flip in held-out subjects | – |
+| 121 | where the linear and kernel tests disagree (image–NfL, 64-unit image–MMSE), do the linear links survive with every conditioning node entered flexibly? | yes: synthetic check works (planted artefact .70 → .00, real link .95 → .95); ADNI NfL–image shares unchanged at all four widths (F1 survives), 64-unit MMSE–image 5 → 5 of 6 (F2 survives): the kernel test misses them. APOE4–p-tau217 becomes kernel-only | – |
+| 124 | does stage 120's 64³ autoencoder look like the contrastive codes in stages 117–121's analyses, and what separates p-tau217 from the image? | P: the autoencoder carries p-tau217 too (p 6.7e-4 / 4.5e-5 beyond age and sex; NfL too); F survives (.82 → .81); S jointly (NfL alone .61, MMSE alone .61, both .94 of 18 keys). The marker results are not specific to contrastive training | – |
+| 126 | with 32 shared directions instead of 14, do the 64- and 256-unit codes carry marker information or image links the 14-unit autoencoder does not? | No. M: nothing new at either width (p-tau217 6/6 as before; Aβ42/40 0 and 1 of 6; the kernel test loses NfL, 2 and 0 of 6, while the linear test keeps it 6/6). D: no marker adjacent to the image under both tests; NfL–image shares fall (.50 → .14, .22 → .08), MMSE–image rise | – |
+| 129 | charted with the method's chart (after the 32-component reduction) at 14 and 17 units, do the 64- and 256-unit codes show marker information or image links the autoencoder does not? | No. M not shown (Aβ42/40 at most 3 of 6); K: the kernel test's NfL restored at 64 units (5, 6 of 6), partly at 256 (4 of 6), so stage 126's loss was power; D none. Charts lossy (worst rebuild .37–.74) | – |
+| 119 | does making MMSE a sink (no outgoing edges) change the consensus graphs (charts, 16 + 20 top 14, 64, 256)? | No adjacency changes in any of 320 graphs (PC or FCI); MMSE–image becomes image → MMSE in every consensus, FCI's education o-> MMSE becomes education → MMSE, and at 64 units FCI's one-test NfL–image turns to image → NfL. 318 of 320 earlier graphs reproduce (2 untrained-twin FCI kernel graphs at 64 units differ at APOE4–p-tau217) | – |
+| 118 | do the wide ADNI codes (64 and 256 units, three seeds, top 14 shared directions) carry the narrow codes' plasma-marker information, and is the consensus graph the same? | W1 keeps at both: p-tau217 and NfL beyond age and sex in 6/6 and 6/6 (64 units), 6/6 and 5/6 (256); twins at most 1/6. The narrow codes through the same construction 2/4, their charts 4/4. W2: the same at 256 (age, sex, MMSE); loses MMSE at 64 (kernel test only). No plasma marker is adjacent to the image at any width; wider twins link MMSE more often | – |
+| S15 | is the kernel test calibrated as stages 115b–117b run it (KCI, median widths, gamma null)? | calibrated: under the null it rejects 1.3–2.0% at α .01 (4.7–6.3% at .05) at 570, 456 and 163 rows, marginal and given age and sex; its p-values match 1,000 permutations (98% same decision) and causal-learn's slow spectral null (100%) | – |
 | 114 | does ADNI's calibrated width stop growing between 128 and 256 units? | rule X levels off (16.78 against 15.65, +1.13); per doubling 3.10, 1.41, 1.13; all three seeds rise about 2.5 from 64 to 256, so slow growth, not a stop | – |
+| 130 | does a 2 mm ADNI image carry FreeSurfer anatomy that the 3 mm image does not (whole-image linear readout; the gate for training at 2 mm)? | no gain: thickness .15 → .16 / .19 → .19, hippocampus .45 → .45 / .46 → .46, every difference under .02; step 2 not proposed; bank_n4_96 built (same 1,121 / 275 / 156 subjects) | – |
+| 123 | on the synthetic main bank, is a reconstruction code (the recipe's encoder, one decoder per view) as complete, as free of style and as good an adjustment set as the contrastive code at 8 and 10 units? | I: contrastive identifies more (complete 0 vs 6 at 8 units, 0 vs 10 at 10); S: reconstruction keeps style (median excess .84 vs .01–.02); E: contrastive the better adjustment set (bias .19–.21 vs .07–.09); discovery F1 .59–.62 vs .92–.95 | – |
+| 128 | when treatment also depends on the T1 protocol (an instrument), does adjusting for the 64³ autoencoder cost more than adjusting for the chart? | design failure: the calibration fails (W+P's bias 0.95 × W's, needs ≥ 1.10), so rule P is unreadable; described Δ +.16 / +.07, in the predicted direction but within the noise (the twin swings −.12 → 1.05) | – |
+| 125 | on ADNI, does a reconstruction code carry more acquisition nuisance than the method's chart (stage 106's scanner audit; each scan's own statistics)? | exact replica of 106 (24 accuracies); N unresolved (T1 protocol +.19 / +.17, ADNI4 +.10 / +.06, site +.06 / +.02); S unresolved (+.07 / +.11); described: autoencoder reads protocol family .22 / .20 and phase .20 / .16, chart .03 / .03 and .09 / .09; scan statistics carry anatomy (the chart reads FLAIR spread .65) | – |
+| 122 | on ADNI, is the method's 14-unit chart a better adjustment set than a 14-unit reconstruction code (stage 112b's confounding benchmark, both autoencoders added)? | exact replica of 112b (396 shares, difference 0.0000); A unresolved (G held-out: chart .25 / .49, 64³ autoencoder .47 / .44, d −.22 / +.05); B fails (2 of 10); all subjects: every trained code removes G .33–.37, PCA as much or more; the benchmark does not separate the objectives | – |
+| 120 | does a full-resolution (64³) 14-unit autoencoder, trained until its validation loss stops falling, link the biomarkers in stage 115b's graph as the method's chart does? | C holds (best epochs 33 and 32); M unresolved (MMSE, kernel: d = −.36 / .82, split by view; in FLAIR the chart's untrained control matches it); L stands (NfL, linear: .64 / 1.00 against the chart's .18 / .02); R² .69 / .62 at 64³, .76 / .71 averaged to 16³, below the 16³ baseline's .86 / .82 | – |
 | 115 | in a PC graph with age, sex, education, APOE4, plasma p-tau217, Aβ42/40, NfL, GFAP and MMSE, do the method's ADNI charts (11, 14 units) link to them where their untrained twins (same width) do not? plain and with background knowledge | B1 unresolved in both (Δ +0.60, +0.17, +1.08, +0.69; 570 subjects): charts link NfL (.50–.74 vs .10–.32) and GFAP (.15–.48 vs .06–.14) far more often, MMSE slightly more; neither links p-tau217 or Aβ42/40 directly; background knowledge only fixes the direction at age and sex | – |
 | 113 | does ADNI's shared width level off at 96 or 128 units (three seeds each, with a TwoNN calibration at those widths)? | rule V levels off, at the edge: calibrated widths 14.24 / 15.11 / 15.65 at 64 / 96 / 128 units (+1.41 against the limit of 1.5); by seed (post hoc) +0.54, +1.60, +1.81; raw medians 15.82 and 16.63; growth slows from about 3 to 0.5–1 per 32 units (expectation, leaning levels off, held) | – |
 | 112 | does adjusting for ADNI's codes remove simulated anatomical confounding (plan item E8d; no training)? | 112b (after a design failure): E1 works (codes remove .38–.63 of general confounding, twins −.12 to .11); E2 unresolved (11 of 20; ventricles .77–1.05, little for brain, hippocampus and thickness); E3 fails by the letter on 226 held-out subjects (worst −.36; within .05 on all 826); the image's 64 PCA components do as well | – |

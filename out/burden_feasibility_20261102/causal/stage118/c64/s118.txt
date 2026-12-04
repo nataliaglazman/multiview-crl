@@ -1,0 +1,95 @@
+== Stage 118: c64s42, c64s1, c64s2: top 14 shared directions (views reduced to 32 components first), 50 subsamples of 80%
+   subjects: main 1412, with covariates 1129, with plasma 607, with mmse 1400, with every node 570, all 570, heldout 163
+   cpu seconds: pc/kernel/single 111770, fci/kernel/single 117691, markers/kernel 1915, markers/linear 17, pc/linear/spline 348, fci/linear/spline 405
+
+-- the directions: held-out agreement of the 14 (and how many the stage 90 keep test would keep), variance the reduction keeps
+   c64s42   code: units 64, keeps 14, kept variance [0.911, 0.9087], held agreement 0.99 0.99 0.99 0.98 0.98 0.98 0.98 0.97 0.97 0.97 0.98 0.96 0.97 0.96
+   c64s42   twin: units 64, keeps  2, kept variance [0.9195, 0.9256], held agreement 0.74 0.68 0.36 0.04 0.42 0.15 0.14 -0.17 0.35 0.20 0.03 0.05 0.17 -0.01
+   c64s1    code: units 64, keeps 14, kept variance [0.9211, 0.9233], held agreement 1.00 0.99 0.99 0.98 0.98 0.97 0.97 0.97 0.97 0.96 0.97 0.96 0.96 0.96
+   c64s1    twin: units 64, keeps  2, kept variance [0.9069, 0.9109], held agreement 0.76 0.65 0.26 0.07 -0.09 0.16 0.09 0.03 0.24 -0.11 0.08 0.05 0.22 -0.13
+   c64s2    code: units 64, keeps 14, kept variance [0.9228, 0.9243], held agreement 0.99 0.99 0.98 0.98 0.98 0.98 0.96 0.97 0.96 0.96 0.96 0.96 0.95 0.95
+   c64s2    twin: units 64, keeps  3, kept variance [0.9049, 0.9184], held agreement 0.81 0.55 0.59 0.13 0.23 -0.02 0.15 0.03 0.11 0.08 -0.15 0.01 -0.01 0.12
+
+-- all: the image against each marker, kernel test; p on all rows, marginal | given age (spline) and sex
+   c64s42   code/T1    ptau217 0e+00|7e-04 ab42_40 6e-05|2e-01 nfl 0e+00|2e-04 gfap 0e+00|6e-02 mmse 2e-14|6e-06
+   c64s42   twin/T1    ptau217 4e-03|7e-01 ab42_40 6e-03|1e-01 nfl 8e-10|2e-01 gfap 4e-07|2e-01 mmse 5e-15|9e-08
+   c64s42   code/FLAIR ptau217 0e+00|1e-04 ab42_40 2e-05|8e-02 nfl 0e+00|1e-04 gfap 0e+00|1e-01 mmse 3e-16|8e-07
+   c64s42   twin/FLAIR ptau217 2e-05|1e-01 ab42_40 4e-04|3e-02 nfl 4e-14|2e-01 gfap 9e-05|2e-01 mmse 0e+00|3e-10
+   c64s1    code/T1    ptau217 6e-16|1e-03 ab42_40 7e-02|8e-01 nfl 0e+00|4e-04 gfap 0e+00|5e-03 mmse 5e-12|3e-05
+   c64s1    twin/T1    ptau217 5e-05|2e-01 ab42_40 8e-03|4e-01 nfl 2e-09|3e-01 gfap 9e-06|6e-02 mmse 1e-07|2e-05
+   c64s1    code/FLAIR ptau217 0e+00|5e-04 ab42_40 6e-03|6e-01 nfl 0e+00|2e-03 gfap 0e+00|1e-02 mmse 2e-14|3e-06
+   c64s1    twin/FLAIR ptau217 1e-04|4e-01 ab42_40 5e-03|3e-01 nfl 5e-15|1e-01 gfap 1e-07|5e-01 mmse 0e+00|2e-09
+   c64s2    code/T1    ptau217 0e+00|8e-04 ab42_40 5e-04|3e-01 nfl 0e+00|2e-03 gfap 0e+00|9e-02 mmse 2e-15|9e-06
+   c64s2    twin/T1    ptau217 2e-04|4e-01 ab42_40 2e-03|1e-01 nfl 2e-09|1e-01 gfap 3e-08|1e-01 mmse 9e-16|3e-08
+   c64s2    code/FLAIR ptau217 0e+00|7e-06 ab42_40 1e-04|8e-02 nfl 0e+00|1e-03 gfap 0e+00|4e-02 mmse 4e-15|2e-05
+   c64s2    twin/FLAIR ptau217 2e-07|1e-01 ab42_40 6e-04|1e-01 nfl 0e+00|8e-02 gfap 4e-06|7e-01 mmse 1e-14|7e-07
+
+-- heldout: the image against each marker, kernel test; p on all rows, marginal | given age (spline) and sex
+   c64s42   code/T1    ptau217 4e-04|4e-01 ab42_40 3e-01|6e-01 nfl 3e-11|1e-01 gfap 1e-04|9e-02 mmse 2e-02|1e-01
+   c64s42   twin/T1    ptau217 4e-01|7e-01 ab42_40 4e-01|3e-01 nfl 3e-03|2e-01 gfap 6e-02|6e-01 mmse 2e-03|3e-02
+   c64s42   code/FLAIR ptau217 7e-04|6e-01 ab42_40 2e-01|4e-01 nfl 4e-09|2e-01 gfap 5e-04|2e-01 mmse 3e-03|7e-02
+   c64s42   twin/FLAIR ptau217 7e-02|3e-01 ab42_40 5e-01|5e-01 nfl 8e-05|2e-01 gfap 3e-01|5e-01 mmse 2e-03|2e-02
+   c64s1    code/T1    ptau217 2e-04|5e-01 ab42_40 3e-01|6e-01 nfl 8e-12|7e-02 gfap 6e-05|2e-01 mmse 2e-02|1e-01
+   c64s1    twin/T1    ptau217 5e-01|8e-01 ab42_40 3e-01|3e-01 nfl 2e-02|2e-01 gfap 4e-01|3e-01 mmse 4e-02|4e-02
+   c64s1    code/FLAIR ptau217 3e-06|2e-01 ab42_40 7e-02|5e-01 nfl 1e-09|4e-01 gfap 2e-04|2e-01 mmse 5e-03|2e-01
+   c64s1    twin/FLAIR ptau217 2e-02|5e-02 ab42_40 3e-01|3e-01 nfl 3e-03|2e-01 gfap 2e-02|4e-01 mmse 2e-03|7e-02
+   c64s2    code/T1    ptau217 2e-04|5e-01 ab42_40 2e-01|5e-01 nfl 7e-12|3e-01 gfap 4e-05|2e-01 mmse 3e-02|4e-01
+   c64s2    twin/T1    ptau217 2e-01|6e-01 ab42_40 2e-01|2e-01 nfl 1e-02|2e-01 gfap 3e-02|2e-01 mmse 2e-01|2e-01
+   c64s2    code/FLAIR ptau217 2e-06|1e-01 ab42_40 2e-02|1e-01 nfl 6e-11|1e-01 gfap 5e-05|5e-02 mmse 1e-02|3e-01
+   c64s2    twin/FLAIR ptau217 6e-02|5e-01 ab42_40 6e-01|5e-01 nfl 8e-05|5e-01 gfap 9e-02|4e-01 mmse 6e-02|5e-01
+
+-- all subjects, pc/linear/spline: full-sample edges at the image
+   c64s42   code/T1    age --> image; male --> image; nfl <-- image
+   c64s42   twin/T1    age --> image; male --> image; mmse --> image
+   c64s42   code/FLAIR age --> image; male --> image; nfl <-- image; mmse <-- image
+   c64s42   twin/FLAIR age --> image; male --> image; mmse <-- image
+   c64s1    code/T1    age --> image; male --> image; nfl <-- image; mmse <-- image
+   c64s1    twin/T1    age --> image; male --> image
+   c64s1    code/FLAIR age --> image; male --> image; nfl <-- image; mmse --> image
+   c64s1    twin/FLAIR age --> image; male --> image; mmse <-- image
+   c64s2    code/T1    age --> image; male --> image; mmse <-- image
+   c64s2    twin/T1    male --> image; mmse --> image
+   c64s2    code/FLAIR age --> image; male --> image; nfl <-- image; mmse --> image
+   c64s2    twin/FLAIR age --> image; male --> image; mmse <-- image
+
+-- all subjects, pc/kernel/single: full-sample edges at the image
+   c64s42   code/T1    age --> image; male --> image
+   c64s42   twin/T1    age --> image; male --> image; mmse <-- image
+   c64s42   code/FLAIR age --> image; male --> image
+   c64s42   twin/FLAIR age --> image; male --> image; mmse <-- image
+   c64s1    code/T1    age --> image; male --> image
+   c64s1    twin/T1    age --> image; male --> image
+   c64s1    code/FLAIR age --> image; male --> image
+   c64s1    twin/FLAIR age --> image; male --> image; mmse --> image
+   c64s2    code/T1    age --> image; male --> image
+   c64s2    twin/T1    age --> image; male --> image; mmse --> image
+   c64s2    code/FLAIR age --> image; male --> image
+   c64s2    twin/FLAIR age --> image; male --> image; mmse <-- image
+
+-- all subjects, fci/linear/spline: full-sample edges at the image
+   c64s42   code/T1    age --> image; male --> image; nfl <-- image
+   c64s42   twin/T1    age --> image; male --> image; mmse --> image
+   c64s42   code/FLAIR age --> image; male --> image; nfl o-> image; mmse <-> image
+   c64s42   twin/FLAIR age --> image; male --> image; mmse <-> image
+   c64s1    code/T1    age --> image; male --> image; nfl o-> image; mmse <-> image
+   c64s1    twin/T1    age --> image; male --> image
+   c64s1    code/FLAIR age --> image; male --> image; nfl <-> image; mmse --> image
+   c64s1    twin/FLAIR age --> image; male --> image; mmse <-> image
+   c64s2    code/T1    age --> image; male --> image; mmse <-> image
+   c64s2    twin/T1    male --> image; mmse --> image
+   c64s2    code/FLAIR age --> image; male --> image; nfl <-> image; mmse --> image
+   c64s2    twin/FLAIR age --> image; male --> image; mmse <-> image
+
+-- all subjects, fci/kernel/single: full-sample edges at the image
+   c64s42   code/T1    age --> image; male --> image
+   c64s42   twin/T1    age --> image; male --> image; mmse <-> image
+   c64s42   code/FLAIR age --> image; male --> image
+   c64s42   twin/FLAIR age --> image; male --> image; mmse <-> image
+   c64s1    code/T1    age --> image; male --> image
+   c64s1    twin/T1    age --> image; male --> image
+   c64s1    code/FLAIR age --> image; male --> image
+   c64s1    twin/FLAIR age --> image; male --> image; mmse --> image
+   c64s2    code/T1    age --> image; male --> image
+   c64s2    twin/T1    age --> image; male --> image; mmse --> image
+   c64s2    code/FLAIR age --> image; male --> image
+   c64s2    twin/FLAIR age --> image; male --> image; mmse <-> image

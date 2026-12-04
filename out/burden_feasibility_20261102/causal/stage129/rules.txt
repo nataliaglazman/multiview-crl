@@ -1,0 +1,21 @@
+== Stage 129 rules (the autoencoder lacks: ab42_40)
+-- c64_u14
+   trained seed-views with kernel p < .01 given age and sex, chart (14 directions, 32 directions), twins: ptau217 5 (6, 6), twins 0; ab42_40 0 (0, 0), twins 0; nfl 5 (6, 2), twins 0; gfap 3 (1, 1), twins 0 of 6
+   M: not shown; K: NfL 5 of 6, restored; D: none (trained -, twins -)
+   shares at the image: nfl spline 0.04; nfl allspline 0.03; mmse spline 0.65; mmse allspline 0.62
+   part S over 5 keys: nfl 1.00; mmse 1.00; nfl, mmse 1.00; all six 1.00
+-- c64_u17
+   trained seed-views with kernel p < .01 given age and sex, chart (14 directions, 32 directions), twins: ptau217 6 (6, 6), twins 0; ab42_40 0 (0, 0), twins 0; nfl 6 (6, 2), twins 0; gfap 4 (1, 1), twins 0 of 6
+   M: not shown; K: NfL 6 of 6, restored; D: none (trained -, twins -)
+   shares at the image: nfl spline 0.04; nfl allspline 0.04; mmse spline 0.81; mmse allspline 0.73
+   part S over 6 keys: nfl 0.67; mmse 1.00; nfl, mmse 1.00; all six 1.00
+-- c256_u14
+   trained seed-views with kernel p < .01 given age and sex, chart (14 directions, 32 directions), twins: ptau217 6 (6, 6), twins 1; ab42_40 1 (3, 1), twins 0; nfl 4 (5, 0), twins 0; gfap 4 (4, 1), twins 0 of 6
+   M: not shown; K: NfL 4 of 6, partly; D: none (trained -, twins -)
+   shares at the image: nfl spline 0.02; nfl allspline 0.02; mmse spline 0.74; mmse allspline 0.59
+   part S over 6 keys: nfl 0.33; mmse 0.67; nfl, mmse 1.00; all six 0.33
+-- c256_u17
+   trained seed-views with kernel p < .01 given age and sex, chart (14 directions, 32 directions), twins: ptau217 4 (6, 6), twins 1; ab42_40 3 (3, 1), twins 0; nfl 4 (5, 0), twins 0; gfap 3 (4, 1), twins 0 of 6
+   M: not shown; K: NfL 4 of 6, partly; D: none (trained {'nfl': 'inconsistent'}, twins -)
+   shares at the image: nfl spline 0.09; nfl allspline 0.09; mmse spline 0.36; mmse allspline 0.29
+   part S over 4 keys: nfl 0.00; mmse 0.25; nfl, mmse 1.00; all six 1.00

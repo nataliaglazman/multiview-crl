@@ -1,0 +1,82 @@
+Captions and numbers for the 4 Dec figures (ADNI, 570 subjects with every node; 163 held out not shown unless said)
+
+fig1_markers_given_age_sex
+  Kernel CI test (KCI) of each marker against the image code, given age (spline) and sex. One point per run and
+  view (T1, FLAIR). Dashed line p = 0.01. Last panel: stage 120's reconstruction autoencoder (14 units, full 64^3
+  scans, one network per view) and its untrained starting network (stage 124).
+  - p-tau217 and NfL beyond age and sex: charts 4/4 and 4/4; 64 units 6/6 and 6/6; 256 units 6/6 and 5/6;
+    autoencoder 2/2 and 2/2. Untrained networks at most 1/6. 16/20-unit codes through the top-14 construction: 2/4.
+  - MMSE relates to trained and untrained codes alike; Abeta42/40 not beyond age and sex (except weakly at 256).
+  - So carrying p-tau217 and NfL is a property of trained image codes, contrastive or reconstruction.
+  Sources: stage 117 age_check.json, stage 118 graphs.json, stage 124 s124_ae.json.
+
+fig2_nfl_image_edge_by_test
+  Fraction of 50 subsamples (80%) in which PC draws an NfL-image edge. Bars: mean over runs and views; dots:
+  individual runs and views.
+  - The two linear tests agree at every width: .27/.28, .17/.15, .50/.50, .22/.22 (age as spline / all covariates
+    flexible), so the link is not an artefact of linear adjustment. Autoencoder .82/.81.
+  - The kernel test rarely finds it: at most .03 on average for the contrastive codes; .15 for the autoencoder
+    (.30 in FLAIR). Untrained networks never (at most .02).
+  Sources: stage 121 s121.json and stage 124 s124_ae_spline.json (linear); stage 118 graphs.json, stage 115
+  blocks.json and stage 120 graphs.csv (kernel).
+
+fig3_synthetic_check
+  Synthetic data at ADNI's size (456 rows, 20 datasets per scenario): GFAP drives both NfL and the image code,
+  linearly or non-linearly, with or without a real NfL-image link. Fraction of datasets where PC draws an
+  NfL-image edge, with 95% Wilson intervals.
+  - Non-linear confounder, no link: .70 with age as the only spline, .00 with all covariates flexible.
+  - Real link: .95 and .95 (linear confounder), 1.00 and .95 (non-linear).
+  Source: stage 121 s121_synthetic.json.
+
+fig4a_graph_64units, fig4b_graph_charts, fig4c_graph_autoencoder
+  Consensus PC graphs on all subjects, background knowledge: nothing causes age, sex or APOE4, and MMSE has no
+  children (stage 119). Solid: in at least 75% of graphs (runs x views) under both tests. Dashed: under one test
+  only (here always the linear test). Dotted: the tests disagree, but at least half of all graphs have the edge.
+  Arrowheads are the graphs' orientations and are not reliable (see below).
+  - The marker cascade (APOE4 -> p-tau217 -> Abeta42/40, NfL -> p-tau217 -> GFAP) is the same for every
+    representation, trained or not. The image code's neighbours are age, sex and MMSE.
+  - 64 units: the trained code adds image - NfL (linear test only; fig2 shows it holds under flexible adjustment).
+    Here the twin links MMSE under both tests and the trained code under the linear test only (stage 118: wider
+    twins link MMSE more often).
+  - Autoencoder: NfL and MMSE are in 3 of its 4 graphs (both linear, one kernel each), so dotted.
+  - The NfL-image direction is not identified: PC orients it image -> NfL in 71% of subsamples with age as a
+    spline but 60% with flexible adjustment (7 of 10 full-sample graphs flip), and FCI without the sink mostly
+    puts an arrowhead at the image (a shared cause, or NfL -> image).
+  - p-tau217 never links the image directly: its link beyond age and sex is explained by NfL and MMSE together
+    (.94 of 18 trained-code keys), by neither alone (.61 each) (stage 124).
+  Sources: stage 119 consensus.json; stage 124 s124_ae_consensus.json.
+
+fig5_shared_width
+  TwoNN estimate of the shared content's width against the code's width (stages 107, 109, 113, 114). Left: synthetic
+  banks with known width (main bank 7, drawn bank 10), one point per seed, line = median. Right: ADNI, three seeds per
+  width (black), and the same medians calibrated against synthetic codes of the same width (blue; bars = range over
+  the 7 calibration conditions).
+  - On synthetic data TwoNN stays near the true width whatever the code's width (6.6-7.4 for 7; about 9.2 for 10).
+  - On ADNI it keeps rising: calibrated 11.1 / 14.2 / 15.1 / 15.7 / 16.8 at 32 / 64 / 96 / 128 / 256 units, about
+    +1.1 per doubling at the wide end. ADNI's shared content is about 15-17 dimensions, with no clean plateau.
+
+fig6_anatomy_in_code
+  Held-out kernel-ridge R2 of FreeSurfer measures (volumes adjusted for head size; stage 105) from the trained code,
+  the method's chart of it, its untrained twin, and the image's first 64 PCA components. Dots: three codes (16, 20
+  and 32 units; charts at 11, 14 and 24) x two views. Asymmetry is not shown: the codes read nothing of it (R2 at
+  or below 0) and the image's components .12 / .05.
+  - Training puts the anatomy in: ventricles .77 against .08 for the twin, hippocampus .38 against .13.
+  - The chart keeps it (largest drop .055).
+  - The code reads as much as the raw image's 64 components, except white matter lesions in FLAIR.
+
+fig7_shared_directions
+  Held-out agreement between the T1 and FLAIR projections of each of the 14 shared directions (stage 118), trained
+  codes (one line per seed) against untrained twins. Grey band: 95% chance level.
+  - Trained codes: all 14 directions agree at .95 or more, at every width.
+  - Untrained twins: only the first 2-3 directions agree beyond chance (likely head size and atrophy, see fig6).
+
+fig8_confounding_removed
+  Stage 112b's benchmark as stage 122 (the other session) ran it: simulated confounding through general anatomy
+  (task G); share of the confounding bias removed by adjusting for each representation (rbf learner, AIPW, 20
+  seeds). Dots: codes x views. Dashed line: all of it.
+  - All subjects: every trained code removes about the same, .33-.40, contrastive or autoencoder; untrained ones
+    .07-.21; the image's 64 PCA components .35 / .43.
+  - Held-out subjects: noisier (untrained twins from -.32 to 1.41); the 64^3 autoencoder .47 / .44 against the
+    14-unit chart's .25 / .49 (the image's components .78 / .89). The benchmark does not separate contrastive from
+    reconstruction codes.
+  Source: stage 122 out/score.json.

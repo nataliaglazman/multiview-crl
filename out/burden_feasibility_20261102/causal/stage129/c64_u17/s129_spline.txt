@@ -1,0 +1,19 @@
+== Stage 121, c64_u17: the linear test with age as a spline (spline) and with every conditioning node flexible (allspline); 50 subsamples of 80%, alpha 0.01
+   subjects: main 1412, with covariates 1129, with plasma 607, with mmse 1400, with every node 570, all 570, heldout 163
+   cpu seconds: pc/linear/allspline 254, pc/linear/spline 249, fci/linear/spline 284, fci/linear/allspline 271
+
+-- share of subsamples linking each node to the image, spline -> allspline
+   PC all     code: age 1.00->1.00  male 1.00->1.00  education 0.45->0.44  apoe4 0.00->0.00  ptau217 0.00->0.00  ab42_40 0.00->0.00  nfl 0.04->0.04  gfap 0.05->0.04  mmse 0.81->0.73
+   PC all     twin: age 0.65->0.63  male 1.00->1.00  education 0.05->0.05  apoe4 0.00->0.00  ptau217 0.00->0.00  ab42_40 0.00->0.00  nfl 0.00->0.00  gfap 0.00->0.00  mmse 0.83->0.76
+   PC heldout code: age 0.27->0.10  male 1.00->1.00  education 0.00->0.00  apoe4 0.00->0.00  ptau217 0.00->0.00  ab42_40 0.00->0.00  nfl 0.09->0.09  gfap 0.00->0.00  mmse 0.14->0.09
+   PC heldout twin: age 0.02->0.01  male 1.00->0.99  education 0.00->0.00  apoe4 0.00->0.01  ptau217 0.00->0.00  ab42_40 0.00->0.00  nfl 0.00->0.00  gfap 0.00->0.00  mmse 0.09->0.05
+   FCI all     code: age 1.00->1.00  male 1.00->1.00  education 0.42->0.42  apoe4 0.00->0.00  ptau217 0.00->0.00  ab42_40 0.00->0.00  nfl 0.03->0.03  gfap 0.05->0.04  mmse 0.81->0.72
+   FCI all     twin: age 0.64->0.63  male 1.00->1.00  education 0.05->0.05  apoe4 0.00->0.00  ptau217 0.00->0.00  ab42_40 0.00->0.00  nfl 0.00->0.00  gfap 0.00->0.00  mmse 0.83->0.73
+   FCI heldout code: age 0.27->0.10  male 1.00->1.00  education 0.00->0.00  apoe4 0.00->0.00  ptau217 0.00->0.00  ab42_40 0.00->0.00  nfl 0.08->0.09  gfap 0.00->0.00  mmse 0.14->0.09
+   FCI heldout twin: age 0.02->0.01  male 1.00->0.99  education 0.00->0.00  apoe4 0.00->0.01  ptau217 0.00->0.00  ab42_40 0.00->0.00  nfl 0.00->0.00  gfap 0.00->0.00  mmse 0.09->0.05
+
+-- full-sample graphs with the edge (of labels x views), spline -> allspline, all subjects
+   PC code: nfl-image 0->0  mmse-image 6->4  gfap-mmse 6->6  ptau217-image 0->0  gfap-image 0->0
+   PC twin: nfl-image 0->0  mmse-image 5->5  gfap-mmse 6->6  ptau217-image 0->0  gfap-image 0->0
+   FCI code: nfl-image 0->0  mmse-image 6->4  gfap-mmse 6->6  ptau217-image 0->0  gfap-image 0->0
+   FCI twin: nfl-image 0->0  mmse-image 5->5  gfap-mmse 6->6  ptau217-image 0->0  gfap-image 0->0

@@ -1,0 +1,84 @@
+== Stage 117b: complete graphs, PC and FCI (50 subsamples of 80%, alpha 0.01, background knowledge on)
+   subjects: main 1412, with covariates 1129, with plasma 607, with mmse 1400, with every node 570, all 570, heldout 163
+   cpu seconds: fci/kernel/single 31996, pc/linear/spline 156, pc/linear/single 157, fci/linear/spline 176
+   replica (PC, linear, age as one column) against stage 115b: 16 keys, largest adjacency gap 0.0, 0 keys with any gap, full-sample graphs equal in 16
+
+-- all, pc/linear/spline: full-sample edges
+   16/code/T1    age --> nfl; age --> gfap; age --> image; male --> image; education --> mmse; apoe4 --> ptau217; apoe4 --> ab42_40; ptau217 --> ab42_40; ptau217 <-- nfl; ptau217 --> gfap; ptau217 --> mmse; nfl --> gfap; nfl <-- image; gfap --> mmse; mmse <-- image
+   16/twin/T1    age --> nfl; age --> gfap; male --> image; education --> mmse; apoe4 --> ptau217; apoe4 --> ab42_40; ptau217 --> ab42_40; ptau217 <-- nfl; ptau217 --> gfap; ptau217 --> mmse; nfl --> gfap; gfap --> mmse; mmse <-- image
+   16/code/FLAIR age --> nfl; age --> gfap; age --> image; male --> image; education --> mmse; education --> image; apoe4 --> ptau217; apoe4 --> ab42_40; ptau217 --> ab42_40; ptau217 <-- nfl; ptau217 <-- gfap; ptau217 --> mmse; nfl <-- gfap; nfl <-- image; gfap --> mmse; mmse <-- image
+   16/twin/FLAIR age --> nfl; age --> gfap; age --> image; male --> image; education --> mmse; apoe4 --> ptau217; apoe4 --> ab42_40; ptau217 --> ab42_40; ptau217 <-- nfl; ptau217 --> gfap; ptau217 --> mmse; nfl --> gfap; gfap --> mmse
+   20/code/T1    age --> nfl; age --> gfap; age --> image; male --> image; education --> mmse; apoe4 --> ptau217; apoe4 --> ab42_40; ptau217 --> ab42_40; ptau217 <-- nfl; ptau217 --> gfap; ptau217 --> mmse; nfl --> gfap; gfap --> mmse; mmse --> image
+   20/twin/T1    age --> nfl; age --> gfap; male --> image; education --> mmse; apoe4 --> ptau217; apoe4 --> ab42_40; ptau217 --> ab42_40; ptau217 <-- nfl; ptau217 --> gfap; ptau217 --> mmse; nfl --> gfap; gfap --> mmse; mmse <-- image
+   20/code/FLAIR age --> nfl; age --> gfap; age --> image; male --> image; education --> mmse; apoe4 --> ptau217; apoe4 --> ab42_40; ptau217 --> ab42_40; ptau217 <-- nfl; ptau217 --> gfap; ptau217 --> mmse; nfl --> gfap; gfap --> mmse; mmse --> image
+   20/twin/FLAIR age --> nfl; age --> gfap; age --> image; male --> image; education --> mmse; apoe4 --> ptau217; apoe4 --> ab42_40; ptau217 --> ab42_40; ptau217 <-- nfl; ptau217 --> gfap; ptau217 --> mmse; nfl --> gfap; gfap --> mmse; mmse --> image
+
+-- all, pc/linear/single: full-sample edges
+   16/code/T1    age --> nfl; age --> gfap; age --> image; male --> image; education --> mmse; apoe4 --> ptau217; apoe4 --> ab42_40; ptau217 --> ab42_40; ptau217 <-- nfl; ptau217 --> gfap; ptau217 --> mmse; nfl --> gfap; nfl <-- image; gfap --> mmse; mmse <-- image
+   16/twin/T1    age --> nfl; age --> gfap; age --> image; male --> image; education --> mmse; apoe4 --> ptau217; apoe4 --> ab42_40; ptau217 --> ab42_40; ptau217 <-- nfl; ptau217 --> gfap; ptau217 --> mmse; nfl --> gfap; gfap --> mmse; mmse <-- image
+   16/code/FLAIR age --> nfl; age --> gfap; age --> image; male --> image; education --> mmse; apoe4 --> ptau217; apoe4 --> ab42_40; ptau217 --> ab42_40; ptau217 <-- nfl; ptau217 <-- gfap; ptau217 --> mmse; nfl <-- gfap; nfl <-- image; gfap --> mmse; mmse <-- image
+   16/twin/FLAIR age --> nfl; age --> gfap; male --> image; education --> mmse; apoe4 --> ptau217; apoe4 --> ab42_40; ptau217 --> ab42_40; ptau217 <-- nfl; ptau217 --> gfap; ptau217 --> mmse; nfl --> gfap; gfap --> mmse
+   20/code/T1    age --> nfl; age --> gfap; age --> image; male --> image; education --> mmse; apoe4 --> ptau217; apoe4 --> ab42_40; ptau217 --> ab42_40; ptau217 <-- nfl; ptau217 --> gfap; ptau217 --> mmse; nfl --> gfap; gfap --> mmse; mmse --> image
+   20/twin/T1    age --> nfl; age --> gfap; age --> image; male --> image; education --> mmse; apoe4 --> ptau217; apoe4 --> ab42_40; ptau217 --> ab42_40; ptau217 <-- nfl; ptau217 --> gfap; ptau217 --> mmse; nfl --> gfap; gfap --> mmse; mmse <-- image
+   20/code/FLAIR age --> nfl; age --> gfap; age --> image; male --> image; education --> mmse; apoe4 --> ptau217; apoe4 --> ab42_40; ptau217 --> ab42_40; ptau217 <-- nfl; ptau217 --> gfap; ptau217 --> mmse; nfl --> gfap; gfap --> mmse; gfap <-- image; mmse --> image
+   20/twin/FLAIR age --> nfl; age --> gfap; age --> image; male --> image; education --> mmse; apoe4 --> ptau217; apoe4 --> ab42_40; ptau217 --> ab42_40; ptau217 <-- nfl; ptau217 --> gfap; ptau217 --> mmse; nfl --> gfap; gfap --> mmse; mmse --> image
+
+-- all, fci/linear/spline: full-sample edges
+   16/code/T1    age --> nfl; age --> gfap; age --> image; male --> image; education o-> mmse; apoe4 --> ptau217; apoe4 --> ab42_40; ptau217 --> ab42_40; ptau217 <-- nfl; ptau217 --> gfap; ptau217 --> mmse; nfl --> gfap; nfl o-> image; gfap --> mmse; mmse <-> image
+   16/twin/T1    age --> nfl; age --> gfap; male --> image; education o-> mmse; apoe4 --> ptau217; apoe4 --> ab42_40; ptau217 --> ab42_40; ptau217 <-- nfl; ptau217 --> gfap; ptau217 --> mmse; nfl --> gfap; gfap --> mmse; mmse <-> image
+   16/code/FLAIR age --> nfl; age --> gfap; age --> image; male --> image; education o-> mmse; apoe4 --> ptau217; apoe4 --> ab42_40; ptau217 --> ab42_40; ptau217 <-- nfl; ptau217 --> gfap; ptau217 --> mmse; nfl <-> gfap; nfl <-> image; gfap --> mmse; mmse <-> image
+   16/twin/FLAIR age --> nfl; age --> gfap; age --> image; male --> image; education o-> mmse; apoe4 --> ptau217; apoe4 --> ab42_40; ptau217 --> ab42_40; ptau217 <-- nfl; ptau217 --> gfap; ptau217 --> mmse; nfl --> gfap; gfap --> mmse
+   20/code/T1    age --> nfl; age --> gfap; age --> image; male --> image; education o-> mmse; apoe4 --> ptau217; apoe4 --> ab42_40; ptau217 --> ab42_40; ptau217 <-- nfl; ptau217 --> gfap; ptau217 --> mmse; nfl --> gfap; gfap --> mmse; mmse --> image
+   20/twin/T1    age --> nfl; age --> gfap; male --> image; education o-> mmse; apoe4 --> ptau217; apoe4 --> ab42_40; ptau217 --> ab42_40; ptau217 <-- nfl; ptau217 --> gfap; ptau217 --> mmse; nfl --> gfap; gfap --> mmse; mmse <-> image
+   20/code/FLAIR age --> nfl; age --> gfap; age --> image; male --> image; education o-> mmse; apoe4 --> ptau217; apoe4 --> ab42_40; ptau217 --> ab42_40; ptau217 <-- nfl; ptau217 --> gfap; ptau217 --> mmse; nfl --> gfap; gfap --> mmse; mmse --> image
+   20/twin/FLAIR age --> nfl; age --> gfap; age --> image; male --> image; education o-> mmse; apoe4 --> ptau217; apoe4 --> ab42_40; ptau217 --> ab42_40; ptau217 <-- nfl; ptau217 --> gfap; ptau217 --> mmse; nfl --> gfap; gfap --> mmse; mmse --> image
+
+-- all, fci/kernel/single: full-sample edges
+   16/code/T1    age --> nfl; age --> gfap; age --> image; male --> image; education o-> mmse; apoe4 --> ptau217; apoe4 --> ab42_40; ptau217 --> ab42_40; ptau217 <-- nfl; ptau217 --> gfap; ptau217 --> mmse; nfl --> gfap
+   16/twin/T1    age --> nfl; age --> image; male --> image; education o-> mmse; apoe4 --> ptau217; apoe4 --> ab42_40; ptau217 --> ab42_40; ptau217 <-- nfl; ptau217 --> gfap; ptau217 --> mmse; nfl --> gfap; mmse <-> image
+   16/code/FLAIR age --> nfl; age --> gfap; age --> image; male --> image; education o-> mmse; apoe4 --> ptau217; apoe4 --> ab42_40; ptau217 --> ab42_40; ptau217 <-- nfl; ptau217 --> gfap; ptau217 --> mmse; nfl --> gfap; mmse <-> image
+   16/twin/FLAIR age --> nfl; age --> gfap; age --> image; male --> image; education o-> mmse; apoe4 --> ptau217; apoe4 --> ab42_40; ptau217 --> ab42_40; ptau217 <-- nfl; ptau217 --> gfap; ptau217 --> mmse; nfl --> gfap; mmse --> image
+   20/code/T1    age --> nfl; age --> gfap; age --> image; male --> image; education o-> mmse; apoe4 --> ptau217; apoe4 --> ab42_40; ptau217 --> ab42_40; ptau217 <-- nfl; ptau217 --> gfap; ptau217 --> mmse; nfl --> gfap; mmse <-> image
+   20/twin/T1    age --> nfl; age --> image; male --> image; education o-> mmse; apoe4 --> ptau217; apoe4 --> ab42_40; ptau217 --> ab42_40; ptau217 <-- nfl; ptau217 --> gfap; ptau217 --> mmse; nfl --> gfap; mmse --> image
+   20/code/FLAIR age --> nfl; age --> gfap; age --> image; male --> image; education o-> mmse; apoe4 --> ptau217; apoe4 --> ab42_40; ptau217 --> ab42_40; ptau217 <-- nfl; ptau217 --> gfap; ptau217 --> mmse; nfl --> gfap; mmse --> image
+   20/twin/FLAIR age --> nfl; age --> gfap; age --> image; male --> image; education o-> mmse; apoe4 --> ptau217; apoe4 --> ab42_40; ptau217 --> ab42_40; ptau217 <-- nfl; ptau217 --> gfap; ptau217 --> mmse; nfl --> gfap; mmse --> image
+
+-- heldout, pc/linear/spline: full-sample edges
+   16/code/T1    age --> image; male --> image; apoe4 --> ab42_40; ptau217 <-- ab42_40; ptau217 --> gfap; nfl <-- gfap; nfl --> image; gfap --> mmse
+   16/twin/T1    age --> nfl; male --> image; apoe4 --> ab42_40; ptau217 <-- ab42_40; ptau217 <-- nfl; ptau217 --> gfap; nfl --> gfap; gfap --> mmse
+   16/code/FLAIR age --> image; male --> image; apoe4 --> ab42_40; ptau217 <-- ab42_40; ptau217 --> gfap; nfl <-- gfap; gfap --> mmse
+   16/twin/FLAIR age --> nfl; male --> image; apoe4 --> ab42_40; ptau217 <-- ab42_40; ptau217 <-- nfl; ptau217 --> gfap; nfl --> gfap; gfap --> mmse
+   20/code/T1    age --> image; male --> image; apoe4 --> ab42_40; ptau217 <-- ab42_40; ptau217 --> gfap; nfl <-- gfap; nfl --> image; gfap --> mmse
+   20/twin/T1    age --> nfl; male --> image; apoe4 --> ab42_40; ptau217 <-- ab42_40; ptau217 <-- nfl; ptau217 --> gfap; nfl --> gfap; gfap --> mmse
+   20/code/FLAIR age --> image; male --> image; apoe4 --> ab42_40; ptau217 <-- ab42_40; ptau217 --> gfap; nfl <-- gfap; gfap --> mmse
+   20/twin/FLAIR age --> nfl; male --> image; apoe4 --> ab42_40; ptau217 <-- ab42_40; ptau217 <-- nfl; ptau217 --> gfap; nfl --> gfap; gfap --> mmse
+
+-- heldout, pc/linear/single: full-sample edges
+   16/code/T1    age --> image; male --> image; apoe4 --> ab42_40; ptau217 <-- ab42_40; ptau217 --> gfap; nfl <-- gfap; gfap --> mmse
+   16/twin/T1    age --> nfl; male --> image; apoe4 --> ab42_40; ptau217 <-- ab42_40; ptau217 <-- nfl; ptau217 --> gfap; nfl --> gfap; gfap --> mmse
+   16/code/FLAIR age --> image; male --> image; apoe4 --> ab42_40; ptau217 <-- ab42_40; ptau217 --> gfap; nfl <-- gfap; gfap --> mmse
+   16/twin/FLAIR age --> nfl; male --> image; apoe4 --> ab42_40; ptau217 <-- ab42_40; ptau217 <-- nfl; ptau217 --> gfap; nfl --> gfap; gfap --> mmse
+   20/code/T1    age --> image; male --> image; apoe4 --> ab42_40; ptau217 <-- ab42_40; ptau217 --> gfap; nfl <-- gfap; gfap --> mmse
+   20/twin/T1    age --> nfl; male --> image; apoe4 --> ab42_40; ptau217 <-- ab42_40; ptau217 <-- nfl; ptau217 --> gfap; nfl --> gfap; gfap --> mmse
+   20/code/FLAIR age --> image; male --> image; apoe4 --> ab42_40; ptau217 <-- ab42_40; ptau217 --> gfap; nfl <-- gfap; gfap --> mmse
+   20/twin/FLAIR age --> nfl; male --> image; apoe4 --> ab42_40; ptau217 <-- ab42_40; ptau217 <-- nfl; ptau217 --> gfap; nfl --> gfap; gfap --> mmse
+
+-- heldout, fci/linear/spline: full-sample edges
+   16/code/T1    age --> image; male --> image; apoe4 --> ab42_40; ptau217 <-- ab42_40; ptau217 --> gfap; nfl <-- gfap; nfl --> image; gfap --> mmse
+   16/twin/T1    age --> nfl; male --> image; apoe4 --> ab42_40; ptau217 <-- ab42_40; ptau217 <-- nfl; ptau217 --> gfap; nfl --> gfap; gfap --> mmse
+   16/code/FLAIR age --> image; male --> image; apoe4 --> ab42_40; ptau217 <-- ab42_40; ptau217 --> gfap; nfl <-- gfap; gfap --> mmse
+   16/twin/FLAIR age --> nfl; male --> image; apoe4 --> ab42_40; ptau217 <-- ab42_40; ptau217 <-- nfl; ptau217 --> gfap; nfl --> gfap; gfap --> mmse
+   20/code/T1    age --> image; male --> image; apoe4 --> ab42_40; ptau217 <-- ab42_40; ptau217 --> gfap; nfl <-- gfap; nfl --> image; gfap --> mmse
+   20/twin/T1    age --> nfl; male --> image; apoe4 --> ab42_40; ptau217 <-- ab42_40; ptau217 <-- nfl; ptau217 --> gfap; nfl --> gfap; gfap --> mmse
+   20/code/FLAIR age --> image; male --> image; apoe4 --> ab42_40; ptau217 <-- ab42_40; ptau217 --> gfap; nfl <-- gfap; gfap --> mmse
+   20/twin/FLAIR age --> nfl; male --> image; apoe4 --> ab42_40; ptau217 <-- ab42_40; ptau217 <-- nfl; ptau217 --> gfap; nfl --> gfap; gfap --> mmse
+
+-- heldout, fci/kernel/single: full-sample edges
+   16/code/T1    age --> nfl; age --> image; male --> image; apoe4 --> ab42_40; ptau217 <-- ab42_40; ptau217 --> gfap; nfl --> gfap
+   16/twin/T1    age --> nfl; male --> image; apoe4 --> ab42_40; ptau217 <-- ab42_40; ptau217 <-- nfl; ptau217 --> gfap; nfl --> gfap
+   16/code/FLAIR age --> image; male --> gfap; male --> image; apoe4 --> ab42_40; ptau217 <-- ab42_40; ptau217 <-o nfl; ptau217 --> gfap; nfl --> gfap
+   16/twin/FLAIR age --> nfl; male --> image; apoe4 --> ab42_40; ptau217 <-- ab42_40; ptau217 <-- nfl; ptau217 --> gfap; nfl --> gfap
+   20/code/T1    age --> nfl; age --> image; male --> image; apoe4 --> ab42_40; ptau217 <-- ab42_40; ptau217 <-- nfl; ptau217 --> gfap; nfl --> gfap
+   20/twin/T1    age --> nfl; male --> gfap; male --> image; apoe4 --> ab42_40; ptau217 <-- ab42_40; ptau217 <-- nfl; ptau217 --> gfap; nfl --> gfap
+   20/code/FLAIR age --> image; male --> gfap; male --> image; apoe4 --> ab42_40; ptau217 <-- ab42_40; ptau217 <-o nfl; ptau217 --> gfap; nfl --> gfap
+   20/twin/FLAIR male --> image; apoe4 --> ab42_40; ptau217 <-- ab42_40; ptau217 <-o nfl; ptau217 --> gfap; nfl --> gfap

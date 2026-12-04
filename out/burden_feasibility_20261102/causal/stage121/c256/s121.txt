@@ -1,0 +1,20 @@
+== Stage 121, c256: the linear test with age as a spline (spline) and with every conditioning node flexible (allspline); 50 subsamples of 80%, alpha 0.01
+   subjects: main 1412, with covariates 1129, with plasma 607, with mmse 1400, with every node 570, all 570, heldout 163
+   cpu seconds: pc/linear/spline 242, pc/linear/allspline 250, fci/linear/spline 276, fci/linear/allspline 265
+   replica (spline runs against the earlier run): 48 equal, 0 differ
+
+-- share of subsamples linking each node to the image, spline -> allspline
+   PC all     code: age 1.00->1.00  male 1.00->1.00  education 0.02->0.01  apoe4 0.00->0.00  ptau217 0.00->0.00  ab42_40 0.00->0.00  nfl 0.22->0.22  gfap 0.01->0.01  mmse 0.94->0.81
+   PC all     twin: age 0.62->0.62  male 1.00->1.00  education 0.04->0.04  apoe4 0.00->0.00  ptau217 0.00->0.00  ab42_40 0.00->0.00  nfl 0.00->0.00  gfap 0.00->0.00  mmse 0.83->0.75
+   PC heldout code: age 0.46->0.43  male 1.00->1.00  education 0.00->0.00  apoe4 0.00->0.00  ptau217 0.04->0.00  ab42_40 0.00->0.00  nfl 0.02->0.01  gfap 0.00->0.00  mmse 0.12->0.05
+   PC heldout twin: age 0.03->0.01  male 1.00->1.00  education 0.00->0.00  apoe4 0.00->0.00  ptau217 0.00->0.00  ab42_40 0.00->0.00  nfl 0.03->0.03  gfap 0.02->0.02  mmse 0.04->0.03
+   FCI all     code: age 1.00->1.00  male 1.00->1.00  education 0.02->0.01  apoe4 0.00->0.00  ptau217 0.00->0.00  ab42_40 0.00->0.00  nfl 0.19->0.20  gfap 0.01->0.01  mmse 0.94->0.80
+   FCI all     twin: age 0.61->0.61  male 1.00->1.00  education 0.03->0.03  apoe4 0.00->0.00  ptau217 0.00->0.00  ab42_40 0.00->0.00  nfl 0.00->0.00  gfap 0.00->0.00  mmse 0.82->0.74
+   FCI heldout code: age 0.46->0.43  male 1.00->1.00  education 0.00->0.00  apoe4 0.00->0.00  ptau217 0.04->0.00  ab42_40 0.00->0.00  nfl 0.02->0.01  gfap 0.00->0.00  mmse 0.12->0.05
+   FCI heldout twin: age 0.03->0.01  male 1.00->1.00  education 0.00->0.00  apoe4 0.00->0.00  ptau217 0.00->0.00  ab42_40 0.00->0.00  nfl 0.03->0.03  gfap 0.02->0.02  mmse 0.04->0.03
+
+-- full-sample graphs with the edge (of labels x views), spline -> allspline, all subjects
+   PC code: nfl-image 2->2  mmse-image 6->6  gfap-mmse 6->6  ptau217-image 0->0  gfap-image 0->0
+   PC twin: nfl-image 0->0  mmse-image 6->5  gfap-mmse 6->6  ptau217-image 0->0  gfap-image 0->0
+   FCI code: nfl-image 2->2  mmse-image 6->6  gfap-mmse 6->6  ptau217-image 0->0  gfap-image 0->0
+   FCI twin: nfl-image 0->0  mmse-image 6->5  gfap-mmse 6->6  ptau217-image 0->0  gfap-image 0->0

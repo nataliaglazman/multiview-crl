@@ -1,0 +1,20 @@
+== Stage 121, charts: the linear test with age as a spline (spline) and with every conditioning node flexible (allspline); 50 subsamples of 80%, alpha 0.01
+   subjects: main 1412, with covariates 1129, with plasma 607, with mmse 1400, with every node 570, all 570, heldout 163
+   cpu seconds: pc/linear/allspline 159, pc/linear/spline 156, fci/linear/spline 171, fci/linear/allspline 166
+   replica (spline runs against the earlier run): 29 equal, 3 differ: all/16/code/T1/fci/linear/spline, all/16/code/FLAIR/fci/linear/spline, all/20/code/T1/fci/linear/spline
+
+-- share of subsamples linking each node to the image, spline -> allspline
+   PC all     code: age 1.00->1.00  male 1.00->1.00  education 0.18->0.17  apoe4 0.00->0.01  ptau217 0.00->0.00  ab42_40 0.00->0.00  nfl 0.27->0.28  gfap 0.07->0.04  mmse 0.89->0.77
+   PC all     twin: age 0.27->0.23  male 1.00->1.00  education 0.00->0.01  apoe4 0.00->0.00  ptau217 0.00->0.00  ab42_40 0.00->0.00  nfl 0.00->0.00  gfap 0.00->0.00  mmse 0.48->0.28
+   PC heldout code: age 0.85->0.73  male 1.00->1.00  education 0.00->0.00  apoe4 0.00->0.00  ptau217 0.05->0.01  ab42_40 0.00->0.00  nfl 0.29->0.32  gfap 0.00->0.00  mmse 0.05->0.03
+   PC heldout twin: age 0.00->0.01  male 0.98->0.97  education 0.00->0.00  apoe4 0.00->0.00  ptau217 0.00->0.00  ab42_40 0.00->0.00  nfl 0.00->0.01  gfap 0.00->0.00  mmse 0.01->0.01
+   FCI all     code: age 1.00->1.00  male 1.00->1.00  education 0.15->0.15  apoe4 0.00->0.00  ptau217 0.00->0.00  ab42_40 0.00->0.00  nfl 0.24->0.24  gfap 0.07->0.04  mmse 0.89->0.76
+   FCI all     twin: age 0.26->0.23  male 1.00->1.00  education 0.00->0.01  apoe4 0.00->0.00  ptau217 0.00->0.00  ab42_40 0.00->0.00  nfl 0.00->0.00  gfap 0.00->0.00  mmse 0.47->0.27
+   FCI heldout code: age 0.85->0.73  male 1.00->1.00  education 0.00->0.00  apoe4 0.00->0.00  ptau217 0.05->0.01  ab42_40 0.00->0.00  nfl 0.29->0.32  gfap 0.00->0.00  mmse 0.04->0.03
+   FCI heldout twin: age 0.00->0.01  male 0.98->0.97  education 0.00->0.00  apoe4 0.00->0.00  ptau217 0.00->0.00  ab42_40 0.00->0.00  nfl 0.00->0.01  gfap 0.00->0.00  mmse 0.01->0.01
+
+-- full-sample graphs with the edge (of labels x views), spline -> allspline, all subjects
+   PC code: nfl-image 2->2  mmse-image 4->4  gfap-mmse 4->4  ptau217-image 0->0  gfap-image 0->0
+   PC twin: nfl-image 0->0  mmse-image 3->1  gfap-mmse 4->4  ptau217-image 0->0  gfap-image 0->0
+   FCI code: nfl-image 2->2  mmse-image 4->4  gfap-mmse 4->3  ptau217-image 0->0  gfap-image 0->0
+   FCI twin: nfl-image 0->0  mmse-image 3->1  gfap-mmse 4->4  ptau217-image 0->0  gfap-image 0->0

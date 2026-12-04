@@ -1,0 +1,11 @@
+== Stage 124 rules
+   replica against stage 120 (PC, linear, age as one column): 72 equal, 0 differ
+   part S's age-and-sex p against stages 117 and 118: 80 keys, largest relative gap 0.0e+00
+   P, p-tau217 beyond age and sex (kernel, all subjects, trained autoencoder): T1 p = 6.7e-04, FLAIR p = 4.5e-05  => the autoencoder carries it too
+   F, NfL-image share, PC, trained autoencoder, spline -> allspline: 0.82 -> 0.81  => survives
+   S, over 18 trained contrastive keys with p-tau217 linked given age and sex (kernel): the share where adding the node brings p to .01 or above:
+      education 0.00; apoe4 0.28; ab42_40 0.06; nfl 0.61; gfap 0.28; mmse 0.61; nfl, mmse 0.94; all six 0.78  => jointly
+      charts (4 keys): education 0.00; apoe4 0.00; ab42_40 0.00; nfl 0.75; gfap 0.75; mmse 1.00; nfl, mmse 1.00; all six 1.00
+      refs   (2 keys): education 0.00; apoe4 1.00; ab42_40 0.50; nfl 1.00; gfap 0.50; mmse 1.00; nfl, mmse 1.00; all six 1.00
+      c64    (6 keys): education 0.00; apoe4 0.50; ab42_40 0.00; nfl 0.83; gfap 0.17; mmse 0.50; nfl, mmse 1.00; all six 0.67
+      c256   (6 keys): education 0.00; apoe4 0.00; ab42_40 0.00; nfl 0.17; gfap 0.00; mmse 0.33; nfl, mmse 0.83; all six 0.67

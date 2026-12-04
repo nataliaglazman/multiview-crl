@@ -1,0 +1,37 @@
+== Stage 121 rules
+   F1, image–NfL, PC, all subjects, trained code, share of subsamples spline -> allspline: charts 0.27 -> 0.28 (survives); refs 0.17 -> 0.15 (survives); c64 0.50 -> 0.50 (survives); c256 0.22 -> 0.22 (survives)  => survives
+   F2, image–MMSE at 64 units, PC, full-sample graphs of the trained code: 5 -> 5 of 6 => survives
+
+-- consensus with the kernel test as before, linear test spline -> allspline (drawn: solid, majority, one test)
+   charts PC all     code: apoe4–ptau217 solid -> one test
+   charts PC all     twin: age–image - -> one test; apoe4–ptau217 solid -> one test; mmse–image majority -> one test
+   charts PC heldout code: gfap–mmse one test -> -
+   charts PC heldout twin: gfap–mmse one test -> -
+   charts FCI all     code: apoe4–ptau217 solid -> one test
+   charts FCI all     twin: age–image - -> one test; apoe4–ptau217 solid -> one test; mmse–image majority -> one test
+   charts FCI heldout code: gfap–mmse one test -> -
+   charts FCI heldout twin: gfap–mmse one test -> -
+   refs   PC all     code: apoe4–ptau217 solid -> one test
+   refs   PC all     twin: age–image - -> one test; apoe4–ptau217 solid -> one test; mmse–image majority -> one test
+   refs   PC heldout code: gfap–mmse one test -> -
+   refs   PC heldout twin: gfap–mmse one test -> -
+   refs   FCI all     code: apoe4–ptau217 solid -> one test
+   refs   FCI all     twin: age–image - -> one test; apoe4–ptau217 solid -> one test; mmse–image majority -> one test
+   refs   FCI heldout code: gfap–mmse one test -> -
+   refs   FCI heldout twin: gfap–mmse one test -> -
+   c64    PC all     code: apoe4–ptau217 solid -> one test
+   c64    PC all     twin: age–image majority -> -; apoe4–ptau217 solid -> one test
+   c64    PC heldout code: age–image majority -> -; gfap–mmse one test -> -
+   c64    PC heldout twin: gfap–mmse one test -> -
+   c64    FCI all     code: apoe4–ptau217 solid -> one test; mmse–image one test -> -
+   c64    FCI all     twin: age–image majority -> -
+   c64    FCI heldout code: age–image majority -> -; gfap–mmse one test -> -
+   c64    FCI heldout twin: gfap–mmse one test -> -
+   c256   PC all     code: no tier changes
+   c256   PC all     twin: apoe4–ptau217 solid -> one test
+   c256   PC heldout code: ptau217–nfl - -> majority; gfap–mmse one test -> -
+   c256   PC heldout twin: gfap–mmse one test -> -
+   c256   FCI all     code: no tier changes
+   c256   FCI all     twin: apoe4–ptau217 solid -> one test
+   c256   FCI heldout code: ptau217–nfl - -> majority; gfap–mmse one test -> -
+   c256   FCI heldout twin: gfap–mmse one test -> -
