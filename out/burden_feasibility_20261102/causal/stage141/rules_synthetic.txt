@@ -1,0 +1,12 @@
+== Stage 141: what each code predicts of the other, against another seed of its recipe (kernel readout)
+   A, synthetic (five folds over 1,000 subjects; views averaged): P(contrastive | partner seeds), P(contrastive | autoencoders), median gap; own parts' closing
+      8 units: partner 0.988, autoencoder 0.925, gap +0.058 (every seed above 0: True); with own parts +0.011 (closes 0.81); burden's alone +0.053; ridge gap +0.129
+        reverse (autoencoder from contrastive): partner 0.970, contrastive 0.738, gap +0.224
+        gaps per seed: 6 +0.036, 7 +0.047, 8 +0.048, 9 +0.139, 10 +0.050, 11 +0.092, 12 +0.066, 13 +0.082, 14 +0.071, 15 +0.049
+     10 units: partner 0.986, autoencoder 0.920, gap +0.066 (every seed above 0: True); with own parts +0.018 (closes 0.73); burden's alone +0.061; ridge gap +0.124
+        reverse (autoencoder from contrastive): partner 0.969, contrastive 0.750, gap +0.220
+        gaps per seed: 66 +0.083, 67 +0.040, 68 +0.069, 69 +0.091, 70 +0.060, 71 +0.112, 72 +0.062, 73 +0.042, 74 +0.092, 75 +0.058
+     16 units: partner 0.968, autoencoder 0.817, gap +0.150 (every seed above 0: True); with own parts +0.034 (closes 0.77); burden's alone +0.133; ridge gap +0.191
+        reverse (autoencoder from contrastive): partner 0.962, contrastive 0.735, gap +0.228
+        gaps per seed: 76 +0.156, 77 +0.151, 78 +0.129, 79 +0.150, 80 +0.149
+   P: sees it

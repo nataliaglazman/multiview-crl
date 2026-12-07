@@ -1,0 +1,29 @@
+== Stage 136: does a 16-unit reconstruction code close stage 123's gap? (AE16 against stage 99's C16, seeds 76-80)
+-- Rule W, mean effect bias (rbf learner), AE16 − C16: T1 0.173 against 0.083 (+0.090); FLAIR 0.180 against 0.069 (+0.111)
+   rule W: width does not close it (stage 123: +.10 to +.13 at 8 and 10 units)
+-- Rule K, own-part directions below .40 per AE16 code and view: [2, 3, 3, 3, 3, 3, 3, 3, 2, 3] (median 3); C16 [0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+   rule K: it still loses three (stage 135: three in every 8- and 10-unit autoencoder code)
+   reading: the objective, not the width
+   replicas: decomposition against the CLI run passes; per-factor readout against stage 96's measure passes
+-- Described: own parts per factor, kernel readout (mean over codes)
+                    brain ventricle    burden thickness  temporal        lr    sulcal   below .40
+     ae8 T1          0.96      0.78     -0.04      0.33      0.64      0.91      0.15   3.0
+     ae8 FLAIR       0.95      0.13     -0.02      0.36      0.57      0.90      0.45   3.0
+     ae10 T1         0.96      0.79     -0.05      0.35      0.64      0.91      0.14   3.0
+     ae10 FLAIR      0.95      0.15     -0.02      0.35      0.60      0.91      0.50   3.0
+     ae16 T1         0.96      0.79     -0.08      0.46      0.70      0.91      0.19   2.6
+     ae16 FLAIR      0.95      0.19     -0.03      0.39      0.65      0.90      0.54   3.0
+     p10 T1          0.98      0.87      0.65      0.83      0.91      0.91      0.78   0.0
+     p10 FLAIR       0.98      0.82      0.65      0.84      0.90      0.92      0.83   0.0
+     c16 T1          0.98      0.89      0.67      0.84      0.91      0.91      0.79   0.0
+     c16 FLAIR       0.98      0.82      0.67      0.85      0.90      0.92      0.83   0.0
+-- Described: complete codes (stage 96's kernel rule): AE16 0 of 5, C16 5 of 5
+-- Described: style, largest own-style excess per code: AE16 median 0.86 (0.85-0.87); C16 median 0.01 (stage 123: autoencoders .84, contrastive .01-.02)
+-- Described: discovery image–tabular F1 (rbf decoder): AE16 0.67 / 0.61, C16 0.95 / 0.96 (stage 123: autoencoders .59–.62, contrastive .92–.95)
+-- Described: decomposition, T1: AE16 code 0.173, AE16 +noise1 0.176, AE16 +noise6 0.193, AE16 +noise7 0.194, AE16 +burden 0.120, AE16 +burden_own 0.131, AE16 +others 0.043, AE16 +all 0.002
+     C16 code 0.083, C16 +noise1 0.084, C16 +noise6 0.091, C16 +noise7 0.092, C16 +burden 0.064, C16 +burden_own 0.072, C16 +others 0.015, C16 +all 0.003; B 0.61, own part 0.48, others 1.63
+-- Described: decomposition, FLAIR: AE16 code 0.180, AE16 +noise1 0.182, AE16 +noise6 0.193, AE16 +noise7 0.194, AE16 +burden 0.111, AE16 +burden_own 0.139, AE16 +others 0.042, AE16 +all 0.002
+     C16 code 0.069, C16 +noise1 0.070, C16 +noise6 0.079, C16 +noise7 0.078, C16 +burden 0.053, C16 +burden_own 0.061, C16 +others 0.007, C16 +all -0.002; B 0.64, own part 0.38, others 1.35
+-- Described: AE16 against stage 97's 10-unit contrastive codes: 0.173 / 0.180 against 0.080 / 0.073
+-- Described: covariance effective rank: AE16 median 4.08, C16 median 4.12 (stage 135: 8-10-unit autoencoders 3.2-4.2)
+-- Described: last logged step per AE16 run: s76: step 20000 train 0.0087 validation T1 0.0045 FLAIR 0.0050 (6955 s) | s77: step 20000 train 0.0088 validation T1 0.0045 FLAIR 0.0055 (6298 s) | s78: step 20000 train 0.0088 validation T1 0.0047 FLAIR 0.0050 (6934 s) | s79: step 20000 train 0.0087 validation T1 0.0047 FLAIR 0.0059 (6926 s) | s80: step 20000 train 0.0087 validation T1 0.0049 FLAIR 0.0054 (6859 s)

@@ -1,0 +1,25 @@
+== Stage 141: what each code predicts of the other, against another seed of its recipe (kernel readout)
+   A, synthetic (five folds over 1,000 subjects; views averaged): P(contrastive | partner seeds), P(contrastive | autoencoders), median gap; own parts' closing
+      8 units: partner 0.988, autoencoder 0.925, gap +0.058 (every seed above 0: True); with own parts +0.011 (closes 0.81); burden's alone +0.053; ridge gap +0.129
+        reverse (autoencoder from contrastive): partner 0.970, contrastive 0.738, gap +0.224
+        gaps per seed: 6 +0.036, 7 +0.047, 8 +0.048, 9 +0.139, 10 +0.050, 11 +0.092, 12 +0.066, 13 +0.082, 14 +0.071, 15 +0.049
+     10 units: partner 0.986, autoencoder 0.920, gap +0.066 (every seed above 0: True); with own parts +0.018 (closes 0.73); burden's alone +0.061; ridge gap +0.124
+        reverse (autoencoder from contrastive): partner 0.969, contrastive 0.750, gap +0.220
+        gaps per seed: 66 +0.083, 67 +0.040, 68 +0.069, 69 +0.091, 70 +0.060, 71 +0.112, 72 +0.062, 73 +0.042, 74 +0.092, 75 +0.058
+     16 units: partner 0.968, autoencoder 0.817, gap +0.150 (every seed above 0: True); with own parts +0.034 (closes 0.77); burden's alone +0.133; ridge gap +0.191
+        reverse (autoencoder from contrastive): partner 0.962, contrastive 0.735, gap +0.228
+        gaps per seed: 76 +0.156, 77 +0.151, 78 +0.129, 79 +0.150, 80 +0.149
+   P: sees it
+   B, ADNI (1121 training and 431 held-out subjects): the 20-unit seeds from each autoencoder, against the other seeds cut to 14 components
+     ae64: G +0.140 [+0.125, +0.154]; per seed c20_20k_s42 ceiling 0.763, P 0.650, gap +0.113; c20_20k_s1 ceiling 0.760, P 0.620, gap +0.140; c20_20k_s2 ceiling 0.820, P 0.667, gap +0.153; ridge G +0.273
+     ae16: G +0.103 [+0.092, +0.114]; per seed c20_20k_s42 ceiling 0.763, P 0.669, gap +0.093; c20_20k_s1 ceiling 0.760, P 0.657, gap +0.103; c20_20k_s2 ceiling 0.820, P 0.699, gap +0.121; ridge G +0.277
+   M: misses some
+   described, G against the full 20-unit partners: ae64 +0.201 [+0.187, +0.215]; ae16 +0.169 [+0.157, +0.179]
+   described, G for other predictors: ae64@0 +0.624 [+0.608, +0.643]; ae16@0 +0.500 [+0.483, +0.519]; c20_20k_s42@0 +0.632 [+0.611, +0.660]; image +0.080 [+0.068, +0.093]
+   described, the reverse, ae64 from the other autoencoder (ae16) 0.846; from the contrastive codes c20_20k_s42 0.526, c20_20k_s1 0.534, c20_20k_s2 0.504, c20_20k_s42_u14 0.532
+   described, the reverse, ae16 from the other autoencoder (ae64) 0.916; from the contrastive codes c20_20k_s42 0.665, c20_20k_s1 0.664, c20_20k_s2 0.640, c20_20k_s42_u14 0.667
+   described, c16_20k_s2 as the target: ae64 gap +0.106 [+0.093, +0.117] (yardstick 0.798, ae64 0.693); ae16 gap +0.088 [+0.078, +0.099] (yardstick 0.798, ae16 0.710)
+   described, c32_20k_s1 as the target: ae64 gap +0.098 [+0.086, +0.110] (yardstick 0.693, ae64 0.595); ae16 gap +0.090 [+0.077, +0.101] (yardstick 0.693, ae16 0.603)
+   described, c16_20k_s2_u11 as the target: ae64 gap +0.082 [+0.068, +0.095] (yardstick 0.786, ae64 0.705); ae16 gap +0.076 [+0.062, +0.090] (yardstick 0.786, ae16 0.710)
+   described, c20_20k_s42_u14 as the target: ae64 gap +0.080 [+0.065, +0.094] (yardstick 0.735, ae64 0.655); ae16 gap +0.055 [+0.044, +0.067] (yardstick 0.735, ae16 0.680)
+   described, c32_20k_s1_u24 as the target: ae64 gap +0.070 [+0.056, +0.084] (yardstick 0.577, ae64 0.507); ae16 gap +0.057 [+0.043, +0.069] (yardstick 0.577, ae16 0.520)

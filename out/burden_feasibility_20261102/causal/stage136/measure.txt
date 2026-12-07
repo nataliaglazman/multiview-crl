@@ -1,0 +1,2 @@
+decomposition: 163 arms in 28 s; replica {'largest_ate_gap': 0.0, 'largest_truth_gap': 0.0, 'missing': [], 'passes': True}
+readout: 10 codes in 15 s; against stage 96's measure {'largest_gap': 6.864508961257343e-13, 'passes': True}

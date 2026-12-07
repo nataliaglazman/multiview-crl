@@ -1,0 +1,24 @@
+== Stage 143: what is the contrastive content the autoencoders lack? (seed 42's 20-unit code; all 1552 subjects, five folds)
+   replica of stage 141: 4 of 4 within 0.005 (largest 0.0000)
+   family subjects: anatomy 982, clinical 1120, acquisition 1552, scan statistics 1552, geometry 1552, plasma 607, all families 788
+   E = ae64+ae16: T1 P(y | E) 0.737, the other seeds add 0.062, top 3 directions 0.39 (0.17, 0.11, 0.11); FLAIR P(y | E) 0.758, the other seeds add 0.057, top 3 directions 0.42 (0.18, 0.13, 0.10)
+   E = ae64: T1 P(y | E) 0.633, the other seeds add 0.164, top 3 directions 0.40 (0.17, 0.14, 0.09); FLAIR P(y | E) 0.652, the other seeds add 0.159, top 3 directions 0.46 (0.21, 0.15, 0.10)
+   D: partly
+   N, the first direction: unnamed (reads as neither)
+   each direction's numbers (N's: anatomy, clinical, acquisition, scan statistics and geometry over anatomy; raw scan statistics and geometry; all together; plasma):
+     T1 d1 (0.17 of the content): anatomy +0.18, clinical +0.01, acquisition +0.01, scan statistics +0.02, geometry +0.00; raw stats +0.03, raw geometry +0.01; together +0.14; plasma +0.00 -> unnamed
+     T1 d2 (0.11 of the content): anatomy +0.18, clinical -0.00, acquisition +0.08, scan statistics +0.03, geometry +0.00; raw stats +0.05, raw geometry -0.00; together +0.18; plasma -0.00 -> unnamed
+     T1 d3 (0.11 of the content): anatomy +0.06, clinical +0.01, acquisition -0.00, scan statistics +0.01, geometry +0.01; raw stats +0.03, raw geometry +0.00; together +0.10; plasma -0.00 -> unnamed
+     FLAIR d1 (0.18 of the content): anatomy +0.14, clinical +0.01, acquisition +0.03, scan statistics +0.01, geometry +0.00; raw stats +0.03, raw geometry +0.02; together +0.13; plasma -0.01 -> unnamed
+     FLAIR d2 (0.13 of the content): anatomy +0.23, clinical +0.01, acquisition +0.05, scan statistics +0.01, geometry -0.00; raw stats +0.03, raw geometry -0.00; together +0.23; plasma -0.00 -> weakly named (anatomy)
+     FLAIR d3 (0.10 of the content): anatomy +0.17, clinical -0.00, acquisition +0.01, scan statistics +0.02, geometry -0.02; raw stats +0.02, raw geometry -0.00; together +0.15; plasma -0.00 -> unnamed
+   E = ae64 alone, first direction: T1 unnamed; FLAIR unnamed
+   where in the image (correlation with the scans' voxels; threshold from 20 shuffles):
+     T1_d1_on_T1: peak r -0.20 at (32, 27, 44), threshold 0.12, 1.7% of 55766 brain voxels beyond it
+     T1_d2_on_T1: peak r -0.24 at (31, 20, 10), threshold 0.11, 2.4% of 55766 brain voxels beyond it
+     T1_d3_on_T1: peak r +0.21 at (37, 43, 28), threshold 0.12, 1.4% of 55766 brain voxels beyond it
+     T1_d1_on_FLAIR: peak r -0.22 at (30, 26, 41), threshold 0.12, 1.0% of 55766 brain voxels beyond it
+     FLAIR_d1_on_T1: peak r -0.21 at (32, 48, 39), threshold 0.12, 1.7% of 55766 brain voxels beyond it
+     FLAIR_d1_on_FLAIR: peak r -0.19 at (27, 47, 22), threshold 0.12, 1.8% of 55766 brain voxels beyond it
+     FLAIR_d2_on_FLAIR: peak r +0.24 at (31, 41, 19), threshold 0.12, 1.7% of 55766 brain voxels beyond it
+     FLAIR_d3_on_FLAIR: peak r -0.22 at (33, 29, 32), threshold 0.11, 1.7% of 55766 brain voxels beyond it

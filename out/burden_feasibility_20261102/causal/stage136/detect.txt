@@ -1,0 +1,25 @@
+EXPORT ssl_ae_recon_restail_t104_causal_nofield_fixedpos_c16_20k_a100_s76.npz {'code_train': (2, 2000, 16), 'gap_train': (2, 2000, 64), 'code_test': (2, 1000, 16), 'gap_test': (2, 1000, 64), 'zc_test': (1000, 9)} step 20000
+  ae16_s76         fails  last -0.03/-0.02  worst -0.03/-0.02  rho1 0.20 rho2 0.08
+  c16_s76          holds  last 0.58/0.60  worst 0.59/0.60  rho1 0.31 rho2 0.17
+EXPORT ssl_ae_recon_restail_t104_causal_nofield_fixedpos_c16_20k_a100_s77.npz {'code_train': (2, 2000, 16), 'gap_train': (2, 2000, 64), 'code_test': (2, 1000, 16), 'gap_test': (2, 1000, 64), 'zc_test': (1000, 9)} step 20000
+  ae16_s77         fails  last -0.03/-0.01  worst -0.02/-0.01  rho1 0.07 rho2 0.16
+  c16_s77          holds  last 0.62/0.64  worst 0.64/0.65  rho1 0.31 rho2 0.09
+EXPORT ssl_ae_recon_restail_t104_causal_nofield_fixedpos_c16_20k_a100_s78.npz {'code_train': (2, 2000, 16), 'gap_train': (2, 2000, 64), 'code_test': (2, 1000, 16), 'gap_test': (2, 1000, 64), 'zc_test': (1000, 9)} step 20000
+  ae16_s78         fails  last -0.03/-0.02  worst -0.02/-0.02  rho1 0.17 rho2 0.11
+  c16_s78          holds  last 0.60/0.61  worst 0.60/0.62  rho1 0.37 rho2 0.19
+EXPORT ssl_ae_recon_restail_t104_causal_nofield_fixedpos_c16_20k_a100_s79.npz {'code_train': (2, 2000, 16), 'gap_train': (2, 2000, 64), 'code_test': (2, 1000, 16), 'gap_test': (2, 1000, 64), 'zc_test': (1000, 9)} step 20000
+  ae16_s79         fails  last -0.02/-0.04  worst -0.02/-0.03  rho1 0.13 rho2 0.13
+  c16_s79          holds  last 0.62/0.64  worst 0.63/0.65  rho1 0.16 rho2 0.11
+EXPORT ssl_ae_recon_restail_t104_causal_nofield_fixedpos_c16_20k_a100_s80.npz {'code_train': (2, 2000, 16), 'gap_train': (2, 2000, 64), 'code_test': (2, 1000, 16), 'gap_test': (2, 1000, 64), 'zc_test': (1000, 9)} step 20000
+  ae16_s80         fails  last -0.03/-0.02  worst -0.02/-0.01  rho1 0.20 rho2 0.04
+  c16_s80          holds  last 0.61/0.61  worst 0.62/0.62  rho1 0.31 rho2 0.17
+
+  ae16         rho1 by rank (h holds, f fails): 0.07f < 0.13f < 0.17f < 0.20f < 0.20f; pairs right 0/0
+               K = 3: 0 of 10 subsets have a holder; the lowest rho1 holds in 0 of them, a random pick in 0.0
+  c16          rho1 by rank (h holds, f fails): 0.16h < 0.31h < 0.31h < 0.31h < 0.37h; pairs right 0/0
+               K = 3: 10 of 10 subsets have a holder; the lowest rho1 holds in 10 of them, a random pick in 10.0
+
+  DETECTOR: AUC 0.12 over 5 failures and 5 holders; within-cell pairs right 0/0 (needed 80%): fails
+  stage 75's ranges as a cut: holders at or under .56 5/5, failures at or over .45 0/5; a cut at .50 classifies 5/10
+
+Saved out/burden_feasibility_20261102/causal/stage136/detect.json

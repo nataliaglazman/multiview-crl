@@ -1,0 +1,5 @@
+== Stage 133 rules
+   Z, R2 of gain / bias / noise from the images, raw -> z-scored: t1 1.00->0.11 / 0.99->0.78 / 0.98->0.80; flair 0.99->0.07 / 0.98->0.57 / 0.76->0.66  => does not
+   V, cross-view R2 (kernel | linear), medians: synthetic autoencoder 0.70 | 0.67; synthetic contrastive 0.98 | 0.98; ADNI autoencoder 0.64 | 0.64; ADNI untrained autoencoder 0.21 | 0.24; ADNI contrastive codes 0.81 | 0.82; ADNI charts 0.80 | 0.81; ADNI twins 0.05 | 0.17; synthetic image (raw) 0.59 | 0.50; synthetic image (z-scored) 0.94 | 0.79; ADNI image (64 PCA) 0.42 | 0.40  => the same
+   P, task G (all subjects, rbf): 20-unit code 0.351 / 0.375; minus its ventricle direction 0.245 / 0.264; minus all six anchors' 0.088 / 0.094; drop +0.108  => sees a missing factor
+   leave one anchor out: anchors 1.01; anchors-icv 0.87; anchors-brain 0.88; anchors-ventricle 0.88; anchors-hippocampus 0.90; anchors-thickness 0.77; anchors-wmh 0.85

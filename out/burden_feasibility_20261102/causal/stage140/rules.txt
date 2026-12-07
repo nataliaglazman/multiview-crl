@@ -1,0 +1,35 @@
+== Stage 140: stage 139's own parts from stage 131's 2 mm codes against the same seeds at 3 mm (kernel readout, held-out subjects)
+   replica of stage 131's seven anchors: 156 within 0.005, 0 differ (largest 0.0000)
+   replica of stage 139 (3 mm image and c20_20k_s42): 12184 within 0.005, 0 differ (largest 0.0000)
+   replica of stage 112b's own shares: 5 of 5 within 0.005 (largest 0.0000)
+   table: 253 measures on 710 training and 272 held-out subjects; anchors' own parts on 600 and 226
+   by k: share of variance the components take; median own share; readable own parts by the 3 mm image, the 2 mm image, either
+     k  0: 0.000; 1.000; 189, 190, 192
+     k  1: 0.208; 0.819; 63, 63, 70
+     k  3: 0.349; 0.671; 52, 57, 61
+     k  5: 0.411; 0.597; 38, 38, 45
+     k 10: 0.511; 0.473; 19, 19, 20
+     k 20: 0.627; 0.366; 16, 12, 16
+   W, wmh's own part from the T1 code: t2 +0.048, t3 -0.002; delta +0.050 [-0.009, +0.107]; seeds 2 mm +0.080, +0.009, +0.048; 3 mm -0.002, -0.013, +0.006; apart: above
+   W: unresolved
+   R (k = 5), over 45 readable own parts: D2 +0.024 [+0.011, +0.037]; seeds 2 mm +0.084, +0.067, +0.078; 3 mm +0.048, +0.062, +0.054; apart: above
+   R: unresolved
+   gate: propose neither step 2 nor 1 mm
+   described, wmh's own part from the FLAIR code: +0.043 [-0.004, +0.093]; seeds 2 mm +0.124, +0.063, +0.086; 3 mm +0.043, +0.055, +0.036
+   described, the anchors' own parts, kernel R2 (T1 / FLAIR): images 3 mm, 2 mm; codes' medians 3 mm, 2 mm; delta [interval] T1 | FLAIR
+     brain        images +0.17/+0.15 +0.17/+0.15; codes +0.11/+0.11 +0.11/+0.14; delta +0.007 [-0.045, +0.078] | +0.030 [-0.018, +0.104]
+     ventricle    images +0.41/+0.40 +0.41/+0.39; codes +0.38/+0.36 +0.38/+0.33; delta +0.006 [-0.033, +0.040] | -0.027 [-0.062, +0.029]
+     hippocampus  images -0.00/+0.05 -0.01/+0.05; codes -0.05/-0.04 -0.01/-0.03; delta +0.042 [-0.030, +0.071] | +0.011 [-0.055, +0.057]
+     thickness    images -0.08/-0.13 -0.07/-0.13; codes +0.01/-0.04 -0.05/-0.04; delta -0.052 [-0.106, +0.006] | +0.004 [-0.051, +0.037]
+     wmh          images +0.01/+0.29 -0.04/+0.27; codes -0.00/+0.04 +0.05/+0.09; delta +0.050 [-0.009, +0.107] | +0.043 [-0.004, +0.093]
+   described, D2 at every k (kernel [interval]; ridge), apart; the images' difference (2 mm - 3 mm)
+     k  0: +0.008 [-0.006, +0.026]; +0.004; no; images -0.001 [-0.005, +0.004]
+     k  1: +0.022 [+0.011, +0.033]; +0.023; above; images -0.001 [-0.004, +0.004]
+     k  3: +0.024 [+0.014, +0.034]; +0.022; above; images +0.003 [-0.002, +0.008]
+     k  5: +0.024 [+0.011, +0.037]; +0.018; above; images -0.003 [-0.007, +0.002]
+     k 10: +0.022 [-0.001, +0.039]; +0.023; no; images -0.001 [-0.007, +0.006]
+     k 20: -0.009 [-0.021, +0.015]; -0.006; no; images -0.006 [-0.012, -0.001]
+   described, D2 per family at k = 5: SV (32) +0.026 [+0.009, +0.042]; CV (6) +0.028 [+0.002, +0.047]; TA (3) +0.006 [-0.019, +0.037]; SA (4) +0.023 [+0.001, +0.045]
+   described, the codes' median as a share of their own image at k = 5: 2 mm 0.53, 3 mm 0.36 (images 0.147 and 0.150)
+   described, 2 mm - 3 mm at k = 5 (medians over seeds, mean of views), largest losses: FourthVentricle -0.05; LeftLateralVentricle -0.03; RightLateralVentricle -0.02; RightChoroidPlexus -0.01; RightInsula vol -0.01; RightInferiorParietal area -0.01; CorticalWM -0.01; LeftInferiorParietal vol -0.01
+     largest gains: RightCerebellumWM +0.08; LeftCerebellumWM +0.07; LeftLateralOrbitofrontal area +0.06; LeftVentralDC +0.05; RightVentralDC +0.04; TotalGM +0.04; RightLateralOrbitofrontal area +0.04; LeftCerebellumCortex +0.04

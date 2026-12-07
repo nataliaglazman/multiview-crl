@@ -1,0 +1,9 @@
+== Stage 142: does one code predict what the other's prediction leaves? (kernel readout; dR2)
+   A, synthetic (five folds over 1,000 subjects; views averaged): median over seeds of each factor's dR2
+     10 units, contrastive added to the autoencoder: brain +0.011 (base 0.96); ventricle +0.088 (base 0.84); burden +0.253 (base 0.62); thickness +0.073 (base 0.85); temporal +0.025 (base 0.84); lr +0.003 (base 0.92); sulcal +0.177 (base 0.57)
+     10 units, autoencoder added to contrastive: brain +0.001 (base 0.98); ventricle +0.003 (base 0.95); burden +0.002 (base 0.90); thickness +0.002 (base 0.97); temporal +0.002 (base 0.95); lr +0.003 (base 0.94); sulcal +0.010 (base 0.87)
+        burden, contrastive added, per seed: +0.246, +0.251, +0.257, +0.254, +0.221, +0.260, +0.259, +0.246, +0.256, +0.252
+     16 units, contrastive added to the autoencoder: brain +0.008 (base 0.96); ventricle +0.072 (base 0.85); burden +0.243 (base 0.63); thickness +0.051 (base 0.87); temporal +0.016 (base 0.86); lr +0.003 (base 0.92); sulcal +0.164 (base 0.57)
+     16 units, autoencoder added to contrastive: brain +0.001 (base 0.98); ventricle +0.003 (base 0.96); burden +0.001 (base 0.91); thickness +0.001 (base 0.97); temporal +0.003 (base 0.94); lr +0.001 (base 0.93); sulcal +0.004 (base 0.87)
+        burden, contrastive added, per seed: +0.251, +0.251, +0.242, +0.239, +0.243
+   Q: sees it

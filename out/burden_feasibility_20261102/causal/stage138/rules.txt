@@ -1,0 +1,64 @@
+== Stage 138: FreeSurfer's whole table from ADNI's codes (kernel readout, held-out subjects)
+   replica of stage 134's seven anchors: 364 within 0.005, 0 differ (largest 0.0000)
+   subjects per group: ST10CV 990+385 (1 measures); ST101SV/+47 890+354 (48 measures); ST102CV/+204 740+279 (205 measures)
+   measures entered (readable): ICV 1 (1), SV 48 (45), CV 68 (60), TA 68 (24), SA 69 (62); left out 2
+   S: the images' view gaps spread 0.055 against bootstrap noise 0.038 (needs 2x): unreadable
+   slope b of each code's view gap on the image's (95% interval):
+     c16_20k_s2                   -0.03 [-0.14, +0.08]
+     c20_20k_s42                  +0.03 [-0.05, +0.13]
+     c32_20k_s1                   +0.05 [-0.05, +0.17]
+     ae64                         +0.21 [+0.09, +0.43]
+     ae16                         +0.36 [+0.26, +0.49]
+     c16_20k_s2@0                 +0.13 [-0.18, +0.35]
+     c20_20k_s42@0                +0.01 [-0.27, +0.25]
+     c32_20k_s1@0                 +0.25 [-0.10, +0.53]
+     ae64@0                       -0.02 [-0.16, +0.17]
+     ae16@0                       +0.21 [+0.03, +0.39]
+     c16_20k_s2_u11               +0.00 [-0.12, +0.10]
+     c20_20k_s42_u14              +0.03 [-0.05, +0.14]
+     c32_20k_s1_u24               +0.07 [-0.05, +0.20]
+   S1: unreadable (the scans differ too little across structures)
+     ae64 - chart u14: +0.18 [+0.04, +0.41]
+     ae16 - chart u14: +0.32 [+0.19, +0.47]
+   S2: unreadable (the scans differ too little across structures)
+   G, over 105 readable volumes: d = R2(autoencoder) - R2(chart u14), mean of views
+     ae64: Spearman with log size +0.24 [-0.02, +0.34]; mean d smallest third -0.004, the rest +0.002
+     ae16: Spearman with log size +0.13 [-0.10, +0.25]; mean d smallest third -0.004, the rest -0.007
+   G: partly
+   described, G against the other contrastive codes (rho; mean d smallest third):
+     ae64: c16_20k_s2 +0.35/-0.001; c20_20k_s42 +0.23/-0.005; c32_20k_s1 +0.12/-0.016; c16_20k_s2_u11 +0.34/+0.006; c32_20k_s1_u24 -0.00/-0.021
+     ae16: c16_20k_s2 +0.22/-0.001; c20_20k_s42 +0.09/-0.005; c32_20k_s1 -0.02/-0.015; c16_20k_s2_u11 +0.22/+0.006; c32_20k_s1_u24 -0.14/-0.021
+   described, median kernel R2 over readable measures (T1 / FLAIR):
+                                           ICV           SV           CV           TA           SA
+     c16_20k_s2                    +0.74/+0.72  +0.28/+0.31  +0.13/+0.15  +0.12/+0.12  +0.12/+0.13
+     c20_20k_s42                   +0.75/+0.72  +0.30/+0.31  +0.14/+0.16  +0.12/+0.13  +0.12/+0.14
+     c32_20k_s1                    +0.73/+0.72  +0.32/+0.32  +0.15/+0.15  +0.14/+0.13  +0.13/+0.14
+     ae64                          +0.75/+0.71  +0.28/+0.31  +0.14/+0.18  +0.13/+0.12  +0.14/+0.15
+     ae16                          +0.75/+0.70  +0.28/+0.30  +0.14/+0.16  +0.13/+0.13  +0.14/+0.13
+     c16_20k_s2@0                  +0.31/+0.39  +0.03/+0.09  +0.00/+0.04  -0.05/-0.00  +0.00/+0.02
+     c20_20k_s42@0                 +0.44/+0.49  +0.02/+0.02  +0.01/+0.04  -0.07/-0.03  -0.01/+0.03
+     c32_20k_s1@0                  +0.35/+0.45  -0.00/+0.07  -0.05/+0.05  -0.16/-0.01  -0.02/+0.06
+     ae64@0                        +0.44/+0.38  +0.07/+0.04  +0.03/+0.01  +0.02/-0.02  +0.02/+0.02
+     ae16@0                        +0.55/+0.45  +0.14/+0.15  +0.07/+0.06  -0.01/+0.02  +0.08/+0.08
+     c16_20k_s2_u11                +0.74/+0.71  +0.27/+0.29  +0.12/+0.13  +0.12/+0.13  +0.12/+0.13
+     c20_20k_s42_u14               +0.74/+0.70  +0.30/+0.31  +0.14/+0.16  +0.11/+0.11  +0.13/+0.14
+     c32_20k_s1_u24                +0.75/+0.73  +0.33/+0.33  +0.16/+0.17  +0.12/+0.11  +0.15/+0.16
+     image                         +0.75/+0.71  +0.33/+0.35  +0.19/+0.17  +0.13/+0.14  +0.18/+0.14
+   described, the ceiling: share of readable measures read more than 0.05 above the weaker view's image (T1 / FLAIR):
+     c16_20k_s2 0.05/0.05; c20_20k_s42 0.05/0.08; c32_20k_s1 0.07/0.12; ae64 0.07/0.10; ae16 0.07/0.06; c16_20k_s2@0 0.00/0.00; c20_20k_s42@0 0.00/0.00; c32_20k_s1@0 0.00/0.01; ae64@0 0.00/0.00; ae16@0 0.01/0.00; c16_20k_s2_u11 0.05/0.04; c20_20k_s42_u14 0.07/0.08; c32_20k_s1_u24 0.16/0.18
+   described, transfer: median ratio of transferred to within-view R2 (a: own standardization; b: ridge map first)
+     c16_20k_s2                   T1->FLAIR a 1.07 b 1.06; FLAIR->T1 a 0.90 b 0.92
+     c20_20k_s42                  T1->FLAIR a 1.03 b 1.03; FLAIR->T1 a 0.95 b 0.95
+     c32_20k_s1                   T1->FLAIR a 0.99 b 1.00; FLAIR->T1 a 0.97 b 0.98
+     ae64                         T1->FLAIR a -0.32 b 0.93; FLAIR->T1 a -0.16 b 0.78
+     ae16                         T1->FLAIR a -0.60 b 0.91; FLAIR->T1 a -0.32 b 0.84
+     c16_20k_s2@0                 T1->FLAIR a 0.98 b 1.05; FLAIR->T1 a 0.22 b 0.50
+     c20_20k_s42@0                T1->FLAIR a 0.93 b 0.90; FLAIR->T1 a 0.49 b 0.78
+     c32_20k_s1@0                 T1->FLAIR a 1.02 b 1.07; FLAIR->T1 a -0.36 b 0.52
+     ae64@0                       T1->FLAIR a 0.21 b 0.51; FLAIR->T1 a 1.15 b 0.99
+     ae16@0                       T1->FLAIR a 0.44 b 0.81; FLAIR->T1 a 0.32 b 0.80
+     c16_20k_s2_u11               T1->FLAIR a 1.04 b 1.04; FLAIR->T1 a 0.92 b 0.92
+     c20_20k_s42_u14              T1->FLAIR a 1.01 b 1.00; FLAIR->T1 a 0.95 b 0.96
+     c32_20k_s1_u24               T1->FLAIR a 1.01 b 1.03; FLAIR->T1 a 0.95 b 0.95
+   described, ae64 - chart u14 on readable volumes, largest deficits: RightPosteriorCingulate vol -0.09; FourthVentricle -0.08; LeftHippocampus -0.07; CorpusCallosumMidPosterior -0.06; SubcorticalGM -0.06; RightInferiorParietal vol -0.06; CorpusCallosumCentral -0.05; RightHippocampus -0.05
+     largest gains: ThirdVentricle +0.05; Csf +0.06; RightCerebellumWM +0.08; LeftCerebellumCortex +0.08; RightCerebellumCortex +0.10

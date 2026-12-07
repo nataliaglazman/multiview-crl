@@ -1,0 +1,40 @@
+== Stage 127 part C: TwoNN calibration at 512 units (32-256: stages 113's and 114's, unchanged); 7 bank-like conditions; mean TwoNN at D = 7 / 10 / 12 / 14 / 16 / 18 / 20 / 24 / 28 / 32
+  uniform sigma 0.75 noise 0.005 W 256   7.08 / 9.40 / 11.12 / 12.79 / 14.18 / 15.48 / 17.28 / 20.43 / 22.87 / 25.76
+  uniform sigma 0.75 noise 0.005 W 512   7.03 / 9.39 / 11.15 / 12.68 / 14.22 / 15.95 / 17.34 / 20.22 / 23.85 / 26.26
+  uniform sigma 1.5 noise 0.005 W 256    7.06 / 10.12 / 12.14 / 14.86 / 17.10 / 19.59 / 21.90 / 26.82 / 32.07 / 36.13
+  uniform sigma 1.5 noise 0.005 W 512    7.12 / 10.48 / 12.37 / 14.79 / 17.39 / 19.64 / 22.20 / 27.38 / 31.72 / 36.75
+  uniform sigma 1.5 noise 0.025 W 256    8.00 / 10.95 / 13.42 / 15.51 / 18.00 / 20.44 / 23.07 / 27.70 / 32.63 / 37.14
+  uniform sigma 1.5 noise 0.025 W 512    8.01 / 11.00 / 13.19 / 15.74 / 17.86 / 20.07 / 23.21 / 27.82 / 32.73 / 38.19
+  gaussian sigma 0.75 noise 0.0 W 256    7.13 / 10.19 / 11.81 / 13.72 / 15.51 / 17.14 / 18.55 / 21.61 / 24.45 / 26.98
+  gaussian sigma 0.75 noise 0.0 W 512    7.21 / 10.05 / 12.08 / 14.10 / 15.75 / 17.40 / 18.84 / 22.07 / 24.71 / 26.84
+  gaussian sigma 0.75 noise 0.005 W 256  7.93 / 10.62 / 12.50 / 14.17 / 16.08 / 17.21 / 18.88 / 21.85 / 24.33 / 26.48
+  gaussian sigma 0.75 noise 0.005 W 512  8.07 / 10.73 / 12.60 / 14.30 / 15.85 / 17.63 / 19.18 / 22.23 / 25.19 / 27.98
+  gaussian sigma 1.5 noise 0.0 W 256     7.68 / 11.34 / 13.76 / 16.50 / 18.75 / 21.32 / 23.54 / 28.60 / 33.16 / 36.65
+  gaussian sigma 1.5 noise 0.0 W 512     7.73 / 11.34 / 14.08 / 16.62 / 19.16 / 21.66 / 24.09 / 28.77 / 33.86 / 38.01
+  gaussian sigma 1.5 noise 0.005 W 256   8.03 / 11.55 / 14.06 / 16.54 / 18.92 / 21.48 / 23.86 / 28.78 / 32.79 / 37.77
+  gaussian sigma 1.5 noise 0.005 W 512   7.81 / 11.67 / 14.25 / 16.65 / 19.13 / 21.98 / 23.97 / 29.17 / 34.09 / 39.05
+
+readable (every condition's W = 512 curve rises by >= 1.5 from D = 16 to 20): yes (rises 3.09-5.35)
+width alone, 64 -> 256 units, at D = 14-18: +0.44 to +1.61
+width alone, 256 -> 512 units, at D = 14-18: -0.37 to +0.51
+width alone, 64 -> 512 units, at D = 14-18: +0.42 to +2.12
+ADNI 64 units: TwoNN s42 14.65, s1 14.43, s2 15.18 (median 14.65)
+ADNI 96 units: TwoNN s42 14.90, s1 15.82, s2 17.92 (median 15.82)
+ADNI 128 units: TwoNN s42 15.50, s1 16.63, s2 17.67 (median 16.63)
+ADNI 256 units: TwoNN s42 18.07, s1 17.75, s2 18.62 (median 18.07)
+ADNI 512 units: TwoNN s42 18.36, s1 18.53, s2 19.48 (median 18.53)
+calibrated width at 32 units (raw median 11.08): T = 11.14 (conditions 13.2, 11.1, 10.6, 11.8, 11.4, 10.2, 9.9)
+calibrated width at 64 units (raw median 14.65): T = 14.24 (conditions 17.5, 14.2, 13.8, 15.9, 16.1, 13.1, 12.8)
+calibrated width at 96 units (raw median 15.82): T = 15.11 (conditions 18.5, 15.1, 14.4, 17.3, 16.6, 13.8, 13.4)
+calibrated width at 128 units (raw median 16.63): T = 15.65 (conditions 19.4, 15.7, 15.1, 17.8, 17.6, 14.2, 14.1)
+calibrated width at 256 units (raw median 18.07): T = 16.78 (conditions 21.0, 16.8, 16.1, 19.3, 19.0, 15.4, 15.3)
+calibrated width at 512 units (raw median 18.53): T = 17.01 (conditions 21.6, 17.0, 16.6, 19.6, 19.2, 15.5, 15.5)
+
+RULE Y: levels off (T_512 - T_256 = +0.24; levels off: within 1.5; keeps growing: at least 3.0 above)
+described, raw median against 256 units' 18.07 (stage 109's thresholds): levels off (+0.46)
+by seed (calibrated width at 64 / 256 / 512 units; rises 256 -> 512 and 64 -> 512):
+  seed 42: 14.24 / 16.78 / 16.87; +0.09, +2.62
+  seed 1: 14.05 / 16.52 / 17.01; +0.49, +2.96
+  seed 2: 14.71 / 17.22 / 17.86; +0.65, +3.16
+series of raw medians: 16: 8.27 / 20: 9.99 / 24: 9.83 / 32: 11.08 / 48: 13.75 / 64: 14.65 / 96: 15.82 / 128: 16.63 / 256: 18.07 / 512: 18.53
+series of calibrated widths: 32: 11.14 / 64: 14.24 / 96: 15.11 / 128: 15.65 / 256: 16.78 / 512: 17.01

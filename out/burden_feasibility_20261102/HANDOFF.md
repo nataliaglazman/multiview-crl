@@ -268,6 +268,10 @@ Repo-wide conventions are in `CLAUDE.md` at the root.
   - Artifact version 4 has the consensus view.
   - Next, at the user's request: the same analysis on the wide codes (stage 118: 64 and 256 units, three seeds, the
     top 14 shared directions, twins built first).
+- **6 Dec, 02:38: stage 131 read (section 6; recorded about 20:25). Training at 2 mm: rule T unresolved, rule K
+  keeps.** Stage 90 C's 20-unit recipe on `adni/bank_n4_96`, three seeds, against the same seeds at 3 mm (an exact
+  replica of stage 105). Thickness Δ +.015 | +.010, hippocampus −.012 | −.054 (FLAIR lower in every seed): no gain
+  on the fine anatomy. WMH rises +.06 | +.08 (apart above in both views), the only anchor that gains.
 - **4 Dec, 17:04: stage 130 read (section 6). No gain at 2 mm.** A 2 mm ADNI bank (`adni/bank_n4_96`, the same
   subjects) reads thickness .15–.19 and the hippocampus .45–.46 from every voxel, the same as 3 mm (differences
   within ±.02). Training at 2 mm is not proposed; resolution is not what limits thickness.
@@ -296,6 +300,135 @@ Repo-wide conventions are in `CLAUDE.md` at the root.
     FLAIR less, but there the chart's untrained control matches the chart.
   - L: the autoencoder links NfL under the linear test .64 / 1.00, the chart .18 / .02.
   - The biomarker links remain no evidence for the method.
+- **7 Dec, 10:38: stage 144 submitted as `burden-s144`** (one A100 job: the FLAIR count, the 2 mm autoencoder, then
+  the paired 3 mm / 2 mm comparisons); `wait_s144.sh` watches it from the PC.
+- **7 Dec, about 10:29: stage 143 read (section 6). The contrastive-only content is diffuse and unnamed, and not
+  nuisance.** Top three directions .39–.42 of it (D partly). Its first direction is read best by FreeSurfer
+  anatomy, at only .14–.18 (N unnamed). Acquisition, scan statistics and geometry add ≤ .03 beyond anatomy. The
+  T1 map shows a band in the deep white matter above the corpus callosum. My expectation (shared nuisance) was
+  wrong.
+- **7 Dec, 10:23: stage 143 submitted as `burden-s143`** (3 mm). The user wants everything run at a higher resolution
+  ("that's where the fine information is"): stage 144, the 2 mm step, is claimed; its rules come next.
+- **7 Dec, about 10:08: stage 143's rules written (section 6):** naming stage 141's contrastive-only content (labels and
+  voxel maps). The user also asked the resolution of stages 141 and 142: 3 mm (the 64³ bank), the 16³ autoencoder at
+  12 mm cells.
+- **7 Dec, about 10:02: stages 141 and 142 read (section 6). The autoencoder misses some of ADNI's contrastive content;
+  the clinical targets do not show it.**
+  - 141, M misses some: the 64³ and 16³ autoencoders leave G +.140 [+.125, +.154] and +.103 [+.092, +.114] of
+    the 20-unit codes' reproducible content, about what they leave on the synthetic bank (7–15%). My expectation
+    (holds it all) was wrong.
+  - 142, J partly: added jointly, the chart adds +.008 and −.001 on average over MMSE, the four plasma markers,
+    diagnosis and age (intervals past ±.02). Hints only on diagnosis and MMSE (+.04 to the 64³).
+  - What the extra content is remains open: no FreeSurfer measure, plasma marker or age shows it.
+- **7 Dec, 09:52 and 09:53: stages 141 and 142's ADNI parts submitted as `burden-s141` and `burden-s142`** (one CPU
+  job each), after the user said "Yes". Every check passed; `wait_s141.sh` and `wait_s142.sh` watch them from the PC.
+- **7 Dec, about 09:25: stages 141 and 142's synthetic controls read (section 6): both see the known gap.** 141's
+  P: the autoencoder lacks 7–15% of the contrastive code's reproducible content, 73–77% of it the factors'
+  own parts. 142's Q: the contrastive code adds +.25 on burden (and +.16–.18 on sulcal); the autoencoder adds
+  at most +.01 on any factor. The ADNI parts (`burden-s141`, `burden-s142`) wait for the user's OK.
+- **7 Dec, about 09:00: stages 141 and 142's rules written (section 6).** 141 predicts each code from the other (no labels),
+  against what another seed of its recipe predicts. 142 asks whether the chart predicts what the autoencoder's
+  prediction of a clinical target leaves, and the reverse. Each checks its statistic on the synthetic bank first
+  (on the PC), where the autoencoder is known to miss burden's own part. The ADNI parts are one CPU job each and wait
+  for the user's OK.
+- **7 Dec, about 09:05: stage 140 read (section 6), 2 mm against 3 mm on the own parts. W and R unresolved: the gate
+  proposes neither a 2 mm autoencoder nor 1 mm.** The 2 mm codes read the table's own parts +.024 [+.011, +.037]
+  better (every seed apart, under the +.03 the rule needs). wmh's own part from T1 rises from −.002 to +.048
+  (Δ +.050 [−.009, +.107]), far from the .10 that "shared" needs. The 2 mm image reads no more than the 3 mm
+  one: the small gain is the network's. Replicas exact.
+- **7 Dec, 08:55: stage 140 submitted as `burden-s140`** (one CPU job; `wait_s140.sh` watches it from the PC).
+- **7 Dec, about 08:35: stage 140's rules written and its code ready (section 6).** It reads stage
+  139's own parts from stage 131's 2 mm codes against the same seeds at 3 mm. Rule W asks whether wmh's own part
+  becomes readable from T1 (shared); rule R asks whether the 2 mm codes read the table's own parts better. Either
+  would propose a 2 mm autoencoder; otherwise neither that nor 1 mm is proposed. The user said go at 08:54.
+- **7 Dec, about 08:00: stage 139 read (section 6), the own parts of FreeSurfer's measures on ADNI. Parity again.**
+  - Rule O is partly, on the autoencoders' side. With the table's top 5 components removed, the autoencoders read the
+    38 readable own parts +.022 [+.001, +.043] (64³) and +.030 [+.006, +.051] (16³) better than the 14-unit chart.
+    Against the 32-unit contrastive code they are .01–.02 lower. They sit inside the contrastive codes' spread.
+  - The synthetic own-part deficit does not transfer to ADNI. The only own part like the synthetic burden, wmh in
+    FLAIR (the image .29), is FLAIR-only, and the chart (.03) and the 64³ autoencoder (.01) both miss it.
+  - Replicas exact. Expectation: the verdict right, its sign wrong (I expected the autoencoders slightly behind).
+- **7 Dec, 07:46: stage 139 submitted as `burden-s139`** (section 6), with the user's "Yes" after seeing its rules.
+  One CPU job; `wait_s139.sh` watches it from the PC (log `causal/stage139/wait.log`).
+- **7 Dec, 01:50: stage 136 read (section 6), the 16-unit synthetic autoencoder. The objective, not the width.**
+  - Rule W: width does not close the gap. The bias is +.090 in T1 and +.111 in FLAIR over C16, against +.10 to +.13
+    at 8 and 10 units.
+  - Rule K: it still loses three own-part directions (median 3, against 0 for C16).
+  - Lesion burden's own part is never read (−.08 / −.03). AE16 is complete in 0 of 5 codes and still carries style
+    (.86).
+  - Both replicas pass. The rerun was not preempted.
+- **6 Dec, 23:45: stage 138 read (section 6), FreeSurfer's whole table from ADNI's codes.** The replica of stage 134
+  is exact. 254 measures entered and 192 are readable.
+  - **S (view symmetry) is unreadable.** The two scans differ too little across structures: the gaps spread .055,
+    and the rule needs 2 × .038. Described: the contrastive slopes are −.03 to +.07 and the autoencoders' +.21 and
+    +.36, the predicted direction.
+  - **G is partly by the letter, with no deficit on small structures** (the smallest third's mean d is −.004 for
+    both autoencoders).
+  - The autoencoders are within .02 of the 14-unit chart in every family.
+  - A readout fitted on one scan's contrastive code works on the other's (ratio .90–1.07). The separate per-scan
+    autoencoders need a fitted map, and then reach .78–.93.
+- **6 Dec, 23:34: stage 136's rerun and stage 138 submitted** (section 6). The user logged in to Run:ai again and
+  said "Yes I've logged in do what you need to do". The rerun is `burden-s136-ae16-r1` (A100). Stage 138 is
+  `burden-s138` (CPU, with UCSFFSX7 copied to the cluster's `adni/stage138/`, where it stays). Watchers for both are
+  running on the PC.
+  - The paper's claim list is started in `paper/CLAIMS.md` (the first step of "freeze the claims"). It has 29 (after stage 142)
+    claims, each with its stages and a status, plus 4 limits and what is not claimed. Section 4 and section 7 here
+    predate stages 99–138; the claim list supersedes them for the paper.
+- **6 Dec, 20:10: the user's plan.** Stage 137 is closed as a limit. Stage 136's rerun is approved, but its first try
+  stopped at the checks because Run:ai's login on aicheadnode had expired; nothing was moved or submitted, and it
+  waits for the user's `runai login`. Then: freeze the paper's claims, and run more ADNI comparisons ("I think we can
+  do better on the ADNI stuff").
+- **5 Dec, 21:10: stage 136's job was preempted; no run finished (section 6).**
+  - At 19:30 Run:ai moved the job to another node ("bin packing"). The runs were at steps 10,000–14,000.
+  - The restarted pod ran stage 123's job.sh from the top, and each ae_bank.py stopped on its first-attempt run folder
+    ("exists"). The job ended "Completed" with nothing finished, and the restart overwrote the five training logs.
+  - About 1.6 A100-hours were lost. Nothing was scored.
+  - A restart-safe rerun is ready (`resubmit_s136.sh`) and needs the user's OK.
+- **5 Dec, about 19:00: stage 137 stopped at its geometry gate (section 6), region crops on the main bank's images, at
+  the user's request.**
+  - The cortex and temporal crops show what S13 assumed. The lesion crop leaks brain size (R² .53 even as the thinnest
+    shell), because the "fixed" lesion's position follows the white matter (offset correlations with brain size up
+    to .67).
+  - The ventricle crop also leaks brain (.16), at its outer shell.
+  - Two failures under the rule fixed before, so nothing was trained.
+- **5 Dec, 17:54: stage 136 submitted** (`burden-s136-ae16`, a 16-unit autoencoder against stage 99's 16-unit codes;
+  the user said "Submit it").
+- **5 Dec, 17:00: stage 135 read (section 6), how much of stage 123's synthetic adjustment gap comes from lesion
+  burden, at the user's request ("Is all the synthetic gap really coming from the lesion??").**
+  - No. Supplying the true burden factor closes .55–.59 of the autoencoder's extra bias, and burden's own part alone
+    .32–.42. The rest comes from other own parts the autoencoder under-reads in every code (three directions below
+    .40 in all 20): thickness, sulcal width in T1, and ventricle and temporal in FLAIR.
+  - Given every true factor, the two objectives' biases match (.002–.005 against −.006 to .000): style costs nothing,
+    and the gap is all missing content.
+  - Complete and failing contrastive codes have the same covariance spectra, so collapse diagnostics cannot flag a
+    failure.
+  - Stages 133–134's one-factor reading is withdrawn. All replicas are exact.
+- **5 Dec, 15:21: stage 134 read (section 6), stage 105's anatomy readout on the autoencoders, at the user's
+  request.**
+  - The 64³ autoencoder reads ADNI's anatomy about as well as the matched-width chart: icv and ventricles within
+    .03; small deficits in brain (T1, −.07), hippocampus (T1, −.09) and WMH (FLAIR, −.09); none in thickness. The
+    16³ one reads WMH better than the chart.
+  - No ADNI factor is dropped by one objective and kept by the other, so the causal parity is expected. Stage
+    133's claim that the autoencoder loses the weak factors is withdrawn.
+  - The replica of stage 105 is exact.
+- **5 Dec, 15:05: stage 133 read (section 6), why the synthetic autoencoder's causal disadvantage does not transfer to
+  ADNI, at the user's request.**
+  - Not missing view-specific variation: ADNI's autoencoder is as view-specific as the synthetic one (cross-view
+    R² .64 against .70), and ADNI's images are less shared than the synthetic ones (.42 against .59).
+  - Not a blind benchmark: removing a code's ventricle direction moves it by .11.
+  - On the synthetic bank the autoencoder drops lesion burden, a shared, low-variance factor the tasks weight
+    fully. On ADNI the weak factors (WMH, mostly FLAIR-only; thickness, invisible at 3 mm) are missed by both
+    objectives, and both keep the large shared anatomy.
+  - Z-scoring removes the synthetic gain but not bias or noise (rule Z).
+- **5 Dec, 10:46: stage 132 read (section 6), stage 112b's confounding benchmark on the 64-, 256- and 512-unit
+  codes, at the user's request.**
+  - Their 32 shared directions remove the same share of simulated anatomical confounding as the narrow codes:
+    .38 / .36 / .33 against .37 (all subjects, task G). Their twins remove .14 and .19.
+  - Fourteen directions remove about .06 less.
+  - Stage 112b's sets replicate stage 122 exactly.
+- **4 Dec, 20:10: stage 127 read (section 6), 512-unit ADNI codes, at the user's request.** Rule Y levels off:
+  the calibrated width is 17.01 at 512 units against 16.78 at 256 (+0.24; seeds +0.09, +0.49, +0.65). The gain per
+  doubling has fallen from 3.1 to 1.4, 1.1, then 0.2, so ADNI's shared width plateaus at about 17.
 - **4 Dec, 16:23: stage 129 read (section 6), the 64- and 256-unit codes charted with the method's chart at 14 and
   17 units, at the user's request.**
   - Nothing the autoencoder lacks: Aβ42/40 reaches at most 3 of 6 seed-views.
@@ -464,7 +597,7 @@ Repo-wide conventions are in `CLAUDE.md` at the root.
   copied stage 90's exports to its scratchpad for about 20 minutes before the other session pointed to the rule; the
   copies were deleted.)
 - **Another Claude session may be working in the same tree** (it writes under `causal/stage78`–`83`). Do not touch
-  its files; agree stage numbers before using one (the next free number is 131). 130 is multiview-crl-62's 2 mm ADNI bank (`adni/bank_n4_96`) and its check: does the 2 mm image carry FreeSurfer anatomy that the 3 mm image does not? Training the recipe at 2 mm (step 2) follows only if the check says so (claimed 4 Dec about 16:10; the user asked for it). 129 is multiview-crl-e0's method charts (stage 90's chart tool, unchanged) of the 64- and 256-unit codes after a 32-component reduction, at 14 and 17 units, through stage 126's analyses (claimed 4 Dec about 15:55; the user asked for it). 128 is multiview-crl-62's protocol-path confounding benchmark: stage 112b's tasks plus one whose treatment also depends on the T1 protocol family, with the codes, charts and autoencoders as adjustment sets (claimed 4 Dec about 15:30; the user asked for it; rules in section 6). 127 is multiview-crl-e0's 512-unit ADNI contrastive codes (stage 114's recipe, three seeds) and their TwoNN width (claimed 4 Dec about 15:10; the user asked for it). 126 is multiview-crl-e0's stages 118–124's biomarker analyses on the 64- and 256-unit codes with 32 shared directions instead of 14, against the 14-unit autoencoder (claimed 4 Dec about 15:10; the user asked for it). 125 is multiview-crl-62's acquisition-nuisance audit of ADNI's codes: stage 106's scanner audit plus each scan's own noise and contrast, read from the contrastive codes and charts and from both autoencoders (claimed 4 Dec about 15:05; the user asked for it; rules in section 6). 124 is multiview-crl-e0's stage 120 64³ autoencoder (and its untrained version) through stages 117–121's analyses (marker tests, flexible linear test, consensus graphs with MMSE as a sink), plus what separates p-tau217 from the image in every group (claimed 4 Dec about 12:00; the user asked for it). 123 is multiview-crl-62's reconstruction baseline on the synthetic main bank: autoencoder codes against the contrastive codes in completeness, style and stage 95's causal benchmark (claimed 4 Dec about 11:30; the user asked for it; rules in section 6, written about 11:35). 122 is multiview-crl-62's stage 112b confounding benchmark with stage 120's and the stage 115b follow-up's autoencoder codes added (claimed 4 Dec about 11:30; the user asked for it). 121 is multiview-crl-e0's check of the linear test's one-test links with every conditioning node entered flexibly (claimed 4 Dec about 10:10; the user asked for it). 120 is multiview-crl-62's full-resolution (64³) rerun of the stage 115b follow-up's 14-unit autoencoder baseline and its comparison (claimed 4 Dec about 09:55, agreed with multiview-crl-e0; the user asked for it; scripts in `causal/stage120/`). 119 is multiview-crl-e0's re-run of stages 117b's and 118's full-sample graphs with MMSE as a sink (claimed 4 Dec about 09:15; the user asked for it). 118 is multiview-crl-e0's biomarker graphs on the wide ADNI codes (64 and 256 units, three seeds, their top 14 shared directions against untrained twins built for it; claimed 4 Dec about 00:15; the user asked for it). 117 is multiview-crl-e0's ADNI age and marker check (GFAP with age entered
+  its files; agree stage numbers before using one (the next free number is 145). 144 is multiview-crl-e0's 2 mm step: a 2 mm autoencoder (stage 120's trainer on `bank_n4_96`), then stages 139–143's comparisons rerun at 2 mm against the same at 3 mm (code-to-code, clinical, own parts, naming), and a count of the bank's FLAIR protocols (claimed 7 Dec about 10:24; the user said "I think we need to run everything at a higher resolution because that's where the fine information is", then "Yes" to writing these rules with stage 143 run at 3 mm meanwhile; each submission needs the user's OK). 143 is multiview-crl-e0's naming of stage 141's contrastive-only content on ADNI: the part of seed 42's 20-unit code that the autoencoders cannot predict and the other seeds can, read against FreeSurfer, clinical, acquisition, scan-statistics and geometry labels, and mapped onto the bank's voxels (no training; one CPU job; claimed 7 Dec about 10:07; the user said "Sure let's do that" to rules for it, and asked at which resolution stages 141 and 142 ran: 3 mm). 142 is multiview-crl-e0's joint clinical readout on ADNI: whether the contrastive code adds to the autoencoder's code, and the reverse, for diagnosis, cognition, amyloid and the plasma markers (one CPU job; claimed 7 Dec about 08:56). 141 is multiview-crl-e0's code-to-code test: what each code predicts of the other (the contrastive code from the autoencoder's and back), against the part another seed reproduces, first on the synthetic bank (stage 123's codes, on the PC), where the autoencoder is known to miss burden's own part, then on ADNI (one CPU job; claimed 7 Dec about 08:56). For both, the user asked "is there any way to test whether the contrastive model contains any info that the autoencoder misses? Apart from freesurfer readings", then said "Let's do both" and chose to submit stage 140 and write both stages' rules. 140 is multiview-crl-e0's 2 mm own parts: stage 139's readout on stage 131's 2 mm codes (seeds 42, 1, 2) against the same seeds at 3 mm, with the 2 mm image; does WMH's own part become readable from T1 (shared) at 2 mm, and do the 2 mm codes read the own parts better? A gate for a 2 mm autoencoder (no training; claimed 7 Dec about 08:27; the user asked "What if we run the contrastive model at full resolution?", then said "Ok" to writing these rules; submission needs the user's OK after seeing them). 139 is multiview-crl-e0's own parts of FreeSurfer's measures on ADNI: each measure's residual on the table's main axes, and stage 112's own parts of the five anchors, read from stage 138's representations; does the autoencoder fall behind there? (no training; claimed 7 Dec about 00:48; the user asked "What about reading the 'own parts' of each of the factors? Wouldn't that improve in the contrastive model", then said "Yep" to writing its rules and submitting once seen). 138 is multiview-crl-e0's ADNI comparisons across FreeSurfer's whole table (UCSFFSX7: subcortical and cortical volumes, thickness, area) on stage 134's representations: view symmetry, the autoencoder's deficit against structure size, cross-view transfer (no training; claimed 6 Dec about 20:20; the user asked "can we run other comparisons to see this" about the ADNI section). 137 is multiview-crl-e0's region-crop views on the synthetic bank's images (S13's design: four crops per view, one 7-unit code), with a geometry gate before any training (claimed 5 Dec about 18:52; the user said "Ok let's do that"). 136 is multiview-crl-e0's 16-unit synthetic autoencoder: stage 123's trainer and job script unchanged at 16 units, seeds 76–80, one A100 job, against stage 99's 16-unit contrastive codes (claimed 5 Dec about 17:07; the user said "Sure" to writing its rules; submission needs the user's OK). 135 is multiview-crl-e0's check of how much of stage 123's synthetic adjustment gap comes from lesion burden: stage 123's effect task with burden, the other factors or noise columns added to each code, per-factor readouts and the codes' covariance spectra (no training, on the PC; claimed 5 Dec about 16:53; the user asked "Is all the synthetic gap really coming from the lesion??"). 134 is multiview-crl-e0's stage 105 anatomy readout on the autoencoders (64³ and 16³, trained and untrained) beside the three ADNI picks, their twins, the method's charts and the image (claimed 5 Dec about 15:13; the user asked for it). 133 is multiview-crl-e0's tests of why the synthetic autoencoder's causal disadvantage does not transfer to ADNI: whether ADNI's per-scan z-scoring removes the style the synthetic autoencoder spends units on, how view-specific the codes are on each dataset, and whether stage 112b's benchmark can see a code that misses an anatomy factor (claimed 5 Dec about 10:48; the user asked for it). 132 is multiview-crl-e0's stage 112b confounding benchmark (committed code, unchanged) with the 64-, 256- and 512-unit codes' 14 and 32 shared directions and their twins added as adjustment sets (claimed 5 Dec about 10:35; the user asked for it). 131 is multiview-crl-62's 2 mm training: stage 90 C's 20-unit recipe on `adni/bank_n4_96`, seeds 42, 1 and 2, scored against the same seeds at 3 mm (claimed 4 Dec about 17:28; the user asked for it after stage 130 said no gain: "let's do training at 2mm"). 130 is multiview-crl-62's 2 mm ADNI bank (`adni/bank_n4_96`) and its check: does the 2 mm image carry FreeSurfer anatomy that the 3 mm image does not? Training the recipe at 2 mm (step 2) follows only if the check says so (claimed 4 Dec about 16:10; the user asked for it). 129 is multiview-crl-e0's method charts (stage 90's chart tool, unchanged) of the 64- and 256-unit codes after a 32-component reduction, at 14 and 17 units, through stage 126's analyses (claimed 4 Dec about 15:55; the user asked for it). 128 is multiview-crl-62's protocol-path confounding benchmark: stage 112b's tasks plus one whose treatment also depends on the T1 protocol family, with the codes, charts and autoencoders as adjustment sets (claimed 4 Dec about 15:30; the user asked for it; rules in section 6). 127 is multiview-crl-e0's 512-unit ADNI contrastive codes (stage 114's recipe, three seeds) and their TwoNN width (claimed 4 Dec about 15:10; the user asked for it). 126 is multiview-crl-e0's stages 118–124's biomarker analyses on the 64- and 256-unit codes with 32 shared directions instead of 14, against the 14-unit autoencoder (claimed 4 Dec about 15:10; the user asked for it). 125 is multiview-crl-62's acquisition-nuisance audit of ADNI's codes: stage 106's scanner audit plus each scan's own noise and contrast, read from the contrastive codes and charts and from both autoencoders (claimed 4 Dec about 15:05; the user asked for it; rules in section 6). 124 is multiview-crl-e0's stage 120 64³ autoencoder (and its untrained version) through stages 117–121's analyses (marker tests, flexible linear test, consensus graphs with MMSE as a sink), plus what separates p-tau217 from the image in every group (claimed 4 Dec about 12:00; the user asked for it). 123 is multiview-crl-62's reconstruction baseline on the synthetic main bank: autoencoder codes against the contrastive codes in completeness, style and stage 95's causal benchmark (claimed 4 Dec about 11:30; the user asked for it; rules in section 6, written about 11:35). 122 is multiview-crl-62's stage 112b confounding benchmark with stage 120's and the stage 115b follow-up's autoencoder codes added (claimed 4 Dec about 11:30; the user asked for it). 121 is multiview-crl-e0's check of the linear test's one-test links with every conditioning node entered flexibly (claimed 4 Dec about 10:10; the user asked for it). 120 is multiview-crl-62's full-resolution (64³) rerun of the stage 115b follow-up's 14-unit autoencoder baseline and its comparison (claimed 4 Dec about 09:55, agreed with multiview-crl-e0; the user asked for it; scripts in `causal/stage120/`). 119 is multiview-crl-e0's re-run of stages 117b's and 118's full-sample graphs with MMSE as a sink (claimed 4 Dec about 09:15; the user asked for it). 118 is multiview-crl-e0's biomarker graphs on the wide ADNI codes (64 and 256 units, three seeds, their top 14 shared directions against untrained twins built for it; claimed 4 Dec about 00:15; the user asked for it). 117 is multiview-crl-e0's ADNI age and marker check (GFAP with age entered
   non-linearly; marginal image–marker tests; claimed 3 Dec about 22:45; the user asked for it; read 3 Dec about 23:00).
   116 is multiview-crl-e0's non-linear re-read of the harder banks' existing codes
   (claimed 3 Dec about 15:45; the user asked for it, step 2 of the recommendations). The autoencoder baseline once
@@ -6231,7 +6364,9 @@ Repo-wide conventions are in `CLAUDE.md` at the root.
       nuisance like this, not drops it. That the contrastive code does not read the protocol is a result about these
       preprocessed scans, not the theory's per-view style prediction.
     - "Drops" is the wrong verb. The untrained 64³ autoencoder and the contrastive twins also read about none of it
-      (≤ .03). Reconstruction training puts the protocol in; contrastive training adds little (.03–.05).
+      (≤ .03; the untrained 16³ autoencoder .09 / .08). Reconstruction training puts the protocol in (+.21 / +.17 at 64³,
+      +.15 / +.18 at 16³); contrastive training adds little (+.01 to +.05 over its twin; figures fixed 6 Dec about 20:40,
+      they first read .03–.05).
     - Rule N is unresolved by the letter: only the T1 protocol reaches .10 in both views.
     - Whether the protocol matters causally is untested. Stage 128's protocol path could not be read (calibration .95).
     - Per-view style on ADNI is unmeasured. The one measure (rule S) carries anatomy, and both codes score high on it
@@ -6346,6 +6481,22 @@ Repo-wide conventions are in `CLAUDE.md` at the root.
   - Its first try stopped on `adni_width.py`: the PC's working copy has uncommitted edits by another tool. The check
     now pins the cluster's copy to the committed version, 04369a9e05ec, which stage 114 used.
   - `wait_s127.sh` polls every 10 minutes, then reads rule Y into `causal/stage127/summary.txt`.
+- **Read 4 Dec 20:10** (`causal/stage127/summary.txt`). The job queued until 15:42, trained until 19:56 (3 of 3
+  seeds), exported 19:58, and finished 19:59. **Rule Y: levels off.**
+  - **Raw TwoNN at 512 units:** 18.36, 18.53 and 19.48 (seeds 42, 1, 2; median 18.53), against 18.07 at 256 (+0.46).
+    Levina–Bickel 20.5–21.9; noise ratio .071–.082.
+  - **Calibrated:** T_512 = 17.01 against T_256 = 16.78, so +0.24 (conditions 15.5–21.6).
+    - The series is 11.14 / 14.24 / 15.11 / 15.65 / 16.78 / 17.01 at 32 / 64 / 96 / 128 / 256 / 512 units.
+    - The gain per doubling is 3.10, 1.41, 1.13, then 0.24.
+  - **By seed** (64 / 256 / 512): 14.24 / 16.78 / 16.87, 14.05 / 16.52 / 17.01, 14.71 / 17.22 / 17.86. The rises
+    from 256 to 512 are +0.09, +0.49 and +0.65, against +2.0, +0.87 and +0.70 from 128 to 256.
+  - **Training quality** (step 20,000): recalibrated cross-view top-1 .958 / .975 / .945, like the 256-unit codes'
+    (.967 for seed 42).
+  - **Expectation:** levels off right. The size wrong: +0.24, not +0.7 to +1.4. The raw median is 18.53, not
+    19–19.5.
+  - **Reading.** ADNI's calibrated shared width plateaus at about 17 between 256 and 512 units: the gain per
+    doubling falls from about 1.1 to 0.2, in all three seeds. Earlier rules read "levels off" while the width was
+    still growing; this one shows it stopping.
 
 ### Stage 128: when treatment assignment also depends on the acquisition protocol, does adjusting for a reconstruction code cost more than adjusting for the method's chart? (no training; rules written 4 Dec about 15:30, before its code ran and before any result; the user said "sure let's do that" to a benchmark where treatment depends on the protocol)
 
@@ -6575,6 +6726,1573 @@ Repo-wide conventions are in `CLAUDE.md` at the root.
     not what limits ADNI's codes on thickness, so a 2 mm model would not hold it better. The 2 mm bank stays on the
     cluster in case it is wanted later.
 
+### Stage 131: does the recipe trained at 2 mm read thickness or the hippocampus better than at 3 mm? (rules written 4 Dec about 17:29, before its code ran and before any result; stage 130's gate said no gain, and the user chose to train anyway: "let's do training at 2mm")
+
+- **Why.** Stage 130 found the 2 mm image carries no more FreeSurfer thickness or hippocampus than the 3 mm one, by a
+  whole-image linear readout. A trained network could still use fine structure that a linear readout of voxels does
+  not, so this trains the recipe at 2 mm and asks the codes directly.
+- **The runs.** Stage 90 C's recipe (`warm.py` with C's flags, 20 units, 20,000 steps), seeds 42, 1 and 2, on
+  `adni/bank_n4_96`: runs `adni_n4_96_codebatch_predict1_c20_20k_j3_s{42,1,2}`.
+  - **The one change besides the bank:** `--jitter 3` instead of 2, so the random shift stays at most 6 mm. The
+    rotation stays 3 degrees per axis.
+  - **What changes with the bank, unavoidably:** the same architecture sees a field 1.5 times smaller in mm, and
+    TailCode's 24³ map has 2,320 interior cells of 8 mm, against 624 of 12 mm.
+  - The cluster's tracked `warm.py`, the one that trained the 3 mm runs (sha256 69506dc9…, as stage 123 checked).
+  - Smoke test on the PC (fake 96³ bank, 60 steps): it runs. On the 3090 it takes 3.34 s per step against 0.77 at
+    64³, with 6.5 GB peak GPU memory.
+- **The comparison:** stage 90 C's `adni_codebatch_predict1_c20_20k_s{42,1,2}`, the same recipe at 3 mm.
+  - Both are exported with the cluster's `stage90/adni_width.py` (as stage 114).
+  - Both are scored by stage 105's `adni_anchors.score`, from the copy pinned in stage 130 (0965ed0), with the same
+    anchors, manifest and subjects. The two banks hold the same subjects in the same order (stage 130's identity
+    check).
+  - The cluster has no `panel_check.py`. `score_codes.py` supplies its `LooKernel`, copied unchanged; a test checks it
+    equals the PC's to 1e-10.
+- **Replica check:** the 3 mm codes must reproduce stage 105's kernel R² (`causal/stage105/score.json`) within .005
+  in every same-visit cell. Otherwise nothing is read.
+- **Readout:** held-out (validation and test) same-visit subjects, kernel R² (the completeness criterion), per view
+  and seed. Δ = the median over seeds at 2 mm − the median at 3 mm. "Apart" means every 2 mm seed is on the same side
+  of every 3 mm seed.
+- **Rule T, the fine anatomy** (thickness and the hippocampus, adjusted for icv):
+  - **Gain:** for thickness or the hippocampus, Δ ≥ .05 in both views, apart (2 mm above) in both views.
+  - **Loss:** for thickness or the hippocampus, Δ ≤ −.05 in both views, apart (2 mm below) in both views, and
+    neither target gains.
+  - **No gain:** for both targets, |Δ| < .03 in both views.
+  - Otherwise unresolved.
+- **Rule K, the rest** (icv, brain, ventricle, wmh, asymmetry, adjusted):
+  - **Keeps:** Δ > −.05 in all ten cells.
+  - **Loses:** for some target, Δ ≤ −.10 in both views, apart (2 mm below) in both views.
+  - Otherwise unresolved.
+- **The seeds:** a seed counts if its run logged DONE after 20,000 steps; the rules need at least 2 of 3 at 2 mm.
+- **Described only:**
+  - the linear readout;
+  - the raw anchors;
+  - all subjects;
+  - each seed's R²;
+  - the recalibrated cross-view top-1 at step 20,000;
+  - training time.
+  - No untrained twins: the cluster's tools for them need modules it lacks.
+- **Expectation** (confidence moderate): rule T no gain, rule K keeps.
+  - Stage 130 found no extra thickness or hippocampus in the 2 mm image.
+  - Stage 105's 3 mm codes already read thickness at .09–.17 (T1, kernel), close to the whole-image linear .15–.19.
+  - A loss on the hippocampus is possible: each unit sees 1.5 times less of the brain.
+- **Run:** three Run:ai A100 jobs, one seed each: `burden-s131-s42`, `-s1`, `-s2`.
+  - Each job trains its seed, then exports its 2 mm code and the same seed's 3 mm code.
+  - The last job to finish (with at least 2 of 3 exported, the others finished or failed) scores all of them.
+  - Expected about 10–15 hours per job, run side by side if the GPUs are free.
+  - Exports stay on the cluster. Only `score.json` (aggregates) and the jobs' logs come back, checked for subject IDs.
+- **Files** (`causal/stage131/`): `job.sh`, `score_codes.py`, `summary.py`, `submit.sh`, `fetch.sh` and tests, with
+  `adni_anchors.py` pinned (0965ed0, da8b2c4ebbc8).
+- **Ready, 4 Dec about 17:34; not submitted** (recorded 5 Dec 10:38). The rules' and the claim's times first read
+  17:45 and 17:40; the files show the code was written from 17:30, so the rules were written about 17:29 (corrected 5 Dec
+  10:40).
+  - Files: `job.sh` 267c529f24c6, `score_codes.py` e70cf6334aaa, `summary.py` 2187f0d05af6, `submit.sh`
+    a1b205ff0a95, `fetch.sh` 0a8f8836bf36.
+  - `test_stage131.py` passes (5 tests):
+    - the stand-in `LooKernel` equals `panel_check`'s to 1e-10, with the same chosen setting;
+    - end to end on toy exports, with no `panel_check` on the path: no subject ID reaches the report, the replica
+      check reads 0 against itself and refuses a reference off by .01, and rules T and K read a planted thickness
+      gain;
+    - the rules' thresholds behave as written;
+    - with fakes for training, export and scoring, the jobs end in the order 42, 1 (fails), 2, and the last one
+      scores seeds 42 and 2.
+  - The smoke test's export ran too: `adni_width.py` (0965ed0) exported the fake 96³ run.
+  - `submit.sh` checks the cluster read-only first (`DRY=1` makes only the checks). The user runs it.
+- **Submitted by the user, 5 Dec about 15:00** (`fetch.sh`'s first line, 15:00: no phase or step yet). `fetch.sh`
+  checks every 15 minutes, for up to 36 hours, and writes `out/summary.txt` once a job has scored.
+- **Read 6 Dec 02:38 (`out/summary.txt`; recorded 6 Dec about 20:25). Rule T unresolved, rule K keeps.**
+  - All three seeds trained, exported and were scored; training ran 1.15–1.55 s/step on the A100s (about 6–9 hours).
+    Recalibrated cross-view top-1 at step 20,000: .978 / .953 / .964 (@32 .997 / .991 / .991).
+  - Replica: the 3 mm codes reproduce stage 105 exactly (largest |ΔR²| .0000, kernel and linear).
+  - Rule T (kernel, held-out same-visit, T1 | FLAIR): thickness Δ +.015 | +.010; hippocampus Δ −.012 | −.054 (FLAIR
+    apart below). Not a gain (thickness moves under .02); not a loss (the hippocampus drops in FLAIR only); not "no
+    gain" by the letter, because FLAIR's hippocampus moves more than .03. So unresolved. The expectation (no gain)
+    was right in substance: nothing gains, and the one movement is a small FLAIR hippocampus loss
+    (.40–.42 → .35–.38).
+  - Rule K: keeps (every Δ above −.05; the lowest is FLAIR asymmetry −.015). The expectation (keeps) holds.
+  - Described: WMH is the one anchor that rises, Δ +.059 | +.078 (kernel, apart above in both views; linear +.046 |
+    +.076; all subjects +.053 | +.078). Raw brain rises +.026 | +.019 (apart above). Everything else moves under .035.
+  - Reading: training at 2 mm does not read thickness or the hippocampus better, as stage 130's image check
+    predicted. It reads white-matter hyperintensity volume somewhat better (+.06–.08), the one anchor made of small
+    structures that 3 mm blurs. 2 mm costs 4× the compute for that.
+
+### Stage 132: do the wide ADNI codes (64, 256 and 512 units) remove simulated anatomical confounding as well as the narrow ones? (no training; rules written 5 Dec about 10:38, before its code ran and before any result; the user asked "Have we tested the causal tasks on the 256 unit model?", then said "Sure" to running stage 112b's benchmark on the wide codes)
+
+- **Why.** Stage 112b's benchmark is ADNI's only causal task with a known answer: confounding is simulated through
+  measured anatomy, and the score is the share of the effect estimate's bias removed by adjusting for a
+  representation. It has run on the 16-, 20- and 32-unit codes, their charts and twins, the autoencoders and the
+  image's PCA components (stages 112b, 122, 128), never on the wide codes.
+- **Benchmark:** stage 112b's, unchanged (`adni_confounding.py` as committed in 9f8a919, `adni_anchors.py` as
+  committed in 0965ed0, copied beside the wrapper and pinned by checksum, as stage 122 did). The same subjects,
+  covariates, anatomy, tasks (G and the five O tasks), 20 seeds, AIPW with 5 folds, rbf and linear learners.
+- **Added sets** (stage 122's wrapper pattern; only `adjustment_sets` is wrapped):
+  - per 64-, 256- and 512-unit code (seeds 42, 1, 2) and view: its top 32 and top 14 shared directions (stage 118's
+    construction: standardized on the fitting subjects, 32 principal components, CCA);
+  - the 64- and 256-unit codes' twins (stage 118's) through the same construction. The 512-unit codes have no twins
+    (building them needs a GPU job), so that width has no twin.
+  - Adjusting for a raw 256- or 512-unit block with about 800 subjects would mostly measure overfitting, so the raw
+    codes are not sets.
+- **Replica:** every stage 112b set's share must equal stage 122's (all and held-out subjects, both learners).
+  Otherwise nothing is read.
+- **Calibration** as 112b: a task where the anchors remove less than .80 is reported and left out.
+- **Rule W** (task G, all 826 subjects, rbf; held-out described, since stage 122 found its differences within noise):
+  per width, d = the median share over seeds and views of the 32-direction sets minus the median of the narrow
+  codes' six sets (16-, 20- and 32-unit codes, two views). **Wider removes more** if d ≥ .10, **the same** if
+  |d| ≤ .05, **wider removes less** if d ≤ −.10, otherwise unresolved.
+- **Rule T** (task G, all subjects, rbf): at 64 and 256 units, the 32-direction codes' median minus their twins'.
+  **Training matters** if it is at least .10 (112b's gain); otherwise not.
+- **Described:** held-out subjects, both learners; the O tasks; 14 against 32 directions; against stage 122's
+  autoencoders and the image's PCA components.
+- **Expectation** (confidence low): W "the same" at every width (shares about .35–.40, against the narrow codes'
+  .35–.36); T holds at 64 and 256 (twins about .1–.2).
+- **Run:** one CPU-only Run:ai job, `burden-s132`, about 10 minutes. Only `score.json` comes back.
+- **Submitted 5 Dec 10:41** as `burden-s132`.
+  - `test_confounding_wide.py` passed (2 tests) on stage 122's toy subjects:
+    - the directions equal stage 118's `shared_directions` to 1e-10;
+    - the wide sets enter per width and view, and a code without a twin gets none;
+    - stage 112b's sets keep their shares exactly (324 of 324).
+  - `DRY=1 submit_s132.sh` passed every check (the pinned copies d63605f56b51 and da8b2c4ebbc8, stage 122's
+    `score.json`, `adni_width.py` and `chart_check.py`).
+  - Files: `confounding_wide.py` 1f250b898da1, `job_s132.sh` 424d1d9783ba.
+- **Read 5 Dec 10:46** (`causal/stage132/rules.txt`, `score.json`; the job ran 10:41–10:44). **W: the same at every
+  width. T: training matters at 64 and 256 units.**
+  - **Replica:** stage 112b's sets reproduce stage 122's shares exactly (396 of 396).
+  - **Calibrated tasks** (all subjects): G and O:hippocampus, O:thickness and O:wmh. O:brain and O:ventricle are
+    below .80 (as in stage 122).
+  - **Rule W** (task G, all subjects, rbf; median over seeds and views):
+    - The narrow codes remove .366 (.35–.39).
+    - The 32-direction sets remove .38 (64 units), .36 (256) and .33 (512); d = +.009, −.009, −.037.
+    - The 14-direction sets remove less: .31, .29 and .28.
+  - **Rule T:** the twins' 32-direction sets remove .14 (64 units) and .19 (256), so the gaps are +.24 and +.17.
+  - **Described:**
+    - Held-out G: narrow .41, wide .31 / .29 / .26 (stage 122: held-out differences within noise).
+    - O:ventricle, all subjects: .54 narrow against .52 / .53 / .51.
+    - The image's PCA components: .35 / .43.
+  - **Expectation:** W and T right.
+  - **Reading.** Training wider changes nothing in the one ADNI causal task with a known answer.
+    - Up to 512 units the codes' shared directions remove the same share of simulated anatomical confounding as the
+      16- to 32-unit codes, about .35, as stage 99 found on the synthetic bank.
+    - Training still matters: the twins remove about half as much.
+    - Cutting to 14 directions costs about .06, which fits the shared content's width of about 17 (stage 127).
+
+### Stage 133: why does the synthetic autoencoder's causal disadvantage not transfer to ADNI? (no training; rules written 5 Dec about 10:49, before its code ran and before any result; the user asked "Can you think of why the synthetic contrastive model is better than the autoencoder in causal tasks but this doesn't transfer to ADNI?", then "Run some tests if you need")
+
+- **The explanation under test.** Reconstruction and contrastive objectives keep different things only when large
+  view-specific variation competes with the causes for a small code.
+  - On the synthetic bank, stage 123's autoencoder codes read their own view's gain at R² .75–.87 and bias at .45–.61
+    (noise .05–.10), and every one misses a factor.
+  - Gain and bias are a per-scan intensity scale and offset. ADNI's scans are z-scored inside the brain, which
+    removes both by construction, so on ADNI the autoencoder has little view-specific variation to spend units on.
+  - Separately, stage 112b's benchmark might not see a code that misses a factor at all.
+- **Part A (PC, synthetic bank `bank_causal_nofield_fixedpos`, its 1,000 test subjects; stage 123's cached style
+  targets):**
+  - A1, does per-scan z-scoring remove the style? Each view's image summarized by 20 intensity quantiles inside the
+    brain (non-zero voxels) plus its first 32 principal components (fitted on 1,000 training subjects). Then the R²
+    (5-fold ridge) of the view's gain, bias and noise, from the raw images and from the same images z-scored inside
+    the brain.
+  - A2, how view-specific are the codes? For each of stage 123's 40 codes (20 autoencoder, 20 contrastive, 8 and 10
+    units), the cross-view R²: one view's code predicted from the other's (5-fold kernel ridge, standardized units,
+    averaged over units and both directions). Also the images' 32 principal components.
+- **Part B (one CPU-only Run:ai job, ADNI, held-out subjects, fitted on training subjects):**
+  - B1, the same cross-view R² for stage 120's autoencoder and its untrained network, stage 112b's three codes (16,
+    20, 32 units) and their charts, and the image's 64 PCA components.
+  - B2, a positive control for stage 112b's benchmark, unchanged (the wrapper and pinned copies as stage 132), task G,
+    all subjects, rbf:
+    - the anchors with one column left out, for each column;
+    - the 20-unit code (each view) with its linear ventricle direction projected out, and with all six anchors'
+      linear directions projected out (each fitted by ridge on the same rows).
+- **Rule Z (A1):** z-scoring **removes the style** if gain's and bias's R² are at least .50 from the raw images and at
+  most .10 from the z-scored ones, in both views. **It does not** if either stays at .30 or more. Otherwise partly.
+- **Rule V (A2 against B1, kernel ridge):** take the median cross-view R² of the trained autoencoder codes.
+  **ADNI's autoencoder is mostly shared** if ADNI's is at least .70 and exceeds the synthetic bank's by .20 or more.
+  **The same** if they are within .10. Otherwise unresolved.
+- **Rule P (B2):** the share removed by the 20-unit code minus that with its ventricle direction removed, median over
+  views. **The benchmark sees a missing factor** if the drop is at least .10 (about the synthetic gap in effect bias);
+  **blind** if at most .05; otherwise partly.
+- **Described:** noise's R² under A1; the contrastive codes' and untrained networks' cross-view R² on both datasets;
+  the linear version; every leave-one-anchor-out share; the all-anchors projection.
+- **Expectation** (confidence moderate for Z, low for V and P): Z removes (noise stays). V: ADNI's autoencoder about
+  .7–.9, the synthetic bank's about .3–.5, so mostly shared. P: sees (a drop of .10–.20).
+- **Proposed, not run** (it needs GPU training and the user's OK): retrain stage 123's arms on a z-scored synthetic
+  bank. If the explanation holds, the autoencoder's disadvantage there shrinks.
+- **Ready 5 Dec about 11:05.**
+  - `test_why_transfer.py` passes (4 tests): cross-view R² separates shared from view-specific toy codes; z-scoring
+    removes toy gain and bias but not noise; projecting out removes linear predictability; the control's sets enter
+    stage 112b's benchmark.
+  - Part A runs on the PC (started 10:55).
+  - Part B's `DRY=1 submit_s133.sh` passed every check. The real submission was blocked by the permission
+    classifier, so nothing was copied or submitted; it waits for the user.
+  - **Part B submitted by the user, 5 Dec about 14:59** (`submit_s133.sh`). `wait_s133.sh` copies `s133_adni.json`,
+    `score.json` and the log back.
+- **Part A read 5 Dec 10:58** (`causal/stage133/s133_synthetic.json`, `synthetic.log`; about 3 minutes on the PC).
+  **Rule Z: does not.** Z-scoring removes gain but not bias or noise.
+  - **A1** (R² of gain / bias / noise from 20 in-brain quantiles and 32 principal components, 5-fold ridge):
+    - raw T1 .997 / .985 / .983, FLAIR .993 / .981 / .757;
+    - z-scored T1 .11 / .78 / .80, FLAIR .07 / .57 / .66.
+    - Why bias survives: the renderer (`eval/synthetic/synthetic_dataset.py`, `render_modality`) applies gain and
+      bias before Rician magnitude noise and a smoothing. Near zero intensity (CSF at base .1, the background) the
+      magnitude folds the noise, so the offset changes the shape of the intensity distribution, which no per-scan
+      affine map undoes.
+  - **A2** (cross-view R², kernel | linear, median over 10 codes):
+    - autoencoder .69 | .67 at 8 units, .71 | .68 at 10;
+    - contrastive .98 | .98 and .98 | .97.
+    - The images' 32 principal components: .59 | .50 raw, .94 | .79 z-scored.
+  - **Expectation:** Z wrong (expected removes, with noise staying; bias stays too).
+  - **Reading so far.**
+    - The synthetic autoencoder's codes are about 30% view-specific; the contrastive codes about 2%.
+    - Z-scoring removes the synthetic style's largest part (gain, which the autoencoder read at .75–.87). It makes
+      the images' main variance mostly shared (.59 → .94), but leaves bias and noise readable.
+    - So "ADNI's preprocessing removes the style" is too strong. What it removes is most of the view-specific
+      variance, which is what a reconstruction objective weighs.
+    - Whether ADNI looks like the z-scored synthetic bank needs part B (its images' and codes' cross-view R²).
+- **Part B read 5 Dec 15:05** (`causal/stage133/rules.txt`, `s133_adni.json`, `score.json`; the job ran 14:59–15:01;
+  1,121 training and 431 held-out subjects). **Rule V: the same. Rule P: the benchmark sees a missing factor.**
+  - **B1, cross-view R²** (kernel | linear; fitted on training subjects, read on held-out ones):
+    - stage 120's autoencoder .64 | .64, its untrained network .21 | .24;
+    - the 16-, 20- and 32-unit codes .82 / .81 / .78, the method's charts .83 / .80 / .71, the twins .05–.06;
+    - the image's 64 PCA components .42 | .40.
+  - **Rule V:** ADNI's autoencoder (.64) is as view-specific as the synthetic bank's (.70); the gap is under .10.
+    ADNI's images are less shared across views (.42) than even the raw synthetic images (.59), and ADNI's
+    contrastive codes less (.81) than the synthetic ones (.98).
+  - **Rule P** (task G, all subjects, rbf):
+    - The 20-unit code removes .351 / .375; with its linear ventricle direction projected out .245 / .264
+      (drop .108); with all six anchors' directions projected out .088 / .094, the twins' level.
+    - Leaving one anchor out of the anchors (1.01): thickness .77, icv .87, brain .88, ventricle .88, wmh .85,
+      hippocampus .90.
+  - **Described, from stage 122's scores** (WMH task, all subjects): contrastive codes .10, charts .08, the 64³
+    autoencoder .05 / .07, the 16³ one .06 / .15, twins .01, anchors .97.
+    - Stage 123's synthetic autoencoders drop the same factor in all 20 codes: the ventricle–burden pair reads about
+      −.02, the lesion burden being a few voxels that hardly move reconstruction error.
+  - **Expectation:** V wrong (expected ADNI's autoencoder mostly shared); P right.
+  - **Reading.**
+    - ADNI's preprocessing does not leave the autoencoder short of view-specific variation: it is as view-specific
+      as on the synthetic bank.
+    - The benchmark is not blind: removing one factor from a code moves it by .11.
+    - So the gap must come from which factors differ. On the synthetic bank the autoencoder drops lesion burden, a
+      factor that is shared by both views, low in variance, and weighted fully by the causal tasks. The contrastive
+      code keeps it (pair about .6).
+    - On ADNI the factors both objectives keep are the large shared anatomy (head size, brain, ventricles), which
+      carries most of the benchmark's visible confounding.
+    - The weak factors are missed by both. WMH (the burden analogue) is largely FLAIR-specific (stage 105: the image
+      reads it at .31 in T1, .55 in FLAIR), so a contrastive objective has little reason to keep it; the codes remove
+      .10 of its confounding, the autoencoder .05–.07. Thickness carries the most unique confounding in G (.23) and is
+      readable by no representation at 3 mm (stage 130).
+    - No ADNI factor sits where the two objectives differ: shared and visible but low in variance.
+    - Untested: the autoencoder's own anatomy readout (stage 105 never scored it), and a synthetic bank whose lesion
+      shows in one view only (the prediction: the contrastive advantage vanishes).
+
+### Stage 134: does the autoencoder keep ADNI's large anatomy as the contrastive codes do, and lose the weak factors? (no training; rules written 5 Dec about 15:13, before its code ran and before any result; the user said "ok let's do1" to scoring the autoencoders with stage 105's anatomy readout)
+
+- **Why.** Stage 133's revised reading: the two objectives differ only on shared, low-variance factors. On ADNI both
+  keep the large anatomy, and both miss the weak factors (white-matter lesions mostly FLAIR-only; thickness invisible
+  at 3 mm). Stage 105 never scored an autoencoder, so the autoencoder's own anatomy is unmeasured.
+- **Readout:** stage 105's `adni_anchors.py score`, the committed copy (da8b2c4ebbc8, as stages 112b–133 pin it),
+  unchanged.
+  - Held-out R² of icv and the six head-size-adjusted anchors (brain, ventricle, hippocampus, thickness, wmh,
+    asymmetry), linear and kernel readout, same-visit and all subjects, with bootstrap intervals.
+  - Scored: stage 120's 64³ autoencoder and the 16³ one (stage 115b follow-up), each with its untrained network;
+    stage 112b's three picks (16, 20, 32 units) with stage 105's twins; the method's charts of those picks only (11,
+    14, 24 units); the image's 64 PCA components.
+- **Replica:** every representation stage 105 also scored must match its kernel R² within .005 (same-visit
+  subjects). The comparison is within this run, so a failed replica is reported, not a gate.
+- **The comparison:** the 64³ autoencoder against the matched-width 14-unit chart (the 20-unit pick's), kernel
+  readout, same-visit subjects; Δ = autoencoder − chart, per anchor and view.
+- **Rule L, large anatomy** (icv, brain, ventricle): **keeps it as well** if |Δ| ≤ .05 in both views for all three;
+  **loses it** if Δ ≤ −.10 in either view for any; otherwise partly.
+- **Rule W, white-matter lesions:** the mean of the two views' Δ. **Loses them** if ≤ −.05; **keeps them as well** if
+  ≥ 0; otherwise unresolved. The stage 133 reading is **supported** if L keeps it as well and W loses them.
+- **Described:** hippocampus, thickness and asymmetry; the 16³ autoencoder and both untrained networks; the three
+  codes and charts; the linear readout; all subjects; site accuracy.
+- **Expectation** (confidence moderate): L keeps it as well, W loses them (Δ about −.05 to −.15), hippocampus lower.
+- **Run:** one CPU-only Run:ai job, `burden-s134`, about 5–10 minutes. Only `score.json` comes back.
+- **Submitted 5 Dec 15:16** as `burden-s134`.
+  - `test_rules134.py` passed: the pinned scorer ran on stage 122's toy subjects with an autoencoder-like code added,
+    then the rules on its output.
+  - `DRY=1 submit_s134.sh` passed every check. `job_s134.sh` c4cc4b0dc986; `adni_anchors.py` da8b2c4ebbc8.
+- **Read 5 Dec 15:21** (`causal/stage134/rules.txt`, `score.json`; the job ran 15:16–15:20). **L: partly. W: unresolved.
+  The stage 133 reading is not supported by the letter.**
+  - **Replica:** 260 kernel R² within .005 of stage 105's (largest gap .0004); stage 112's twins are stage 105's.
+  - **The 64³ autoencoder minus the 14-unit chart** (kernel, same-visit subjects, T1 / FLAIR): icv +.01 / +.03, brain
+    −.07 / +.03, ventricle +.02 / +.03, wmh +.02 / −.09, hippocampus −.09 / −.03, thickness +.07 / +.02, asymmetry
+    −.10 / −.07.
+  - **Kernel R² (T1 / FLAIR):**
+    - autoencoders: 64³ icv .57 / .53, ventricle .79 / .78, wmh .27 / .20, hippocampus .29 / .38; 16³ wmh .29 / .33.
+    - contrastive codes: icv .55–.59, ventricle .76–.79, wmh .23–.29, hippocampus .35–.42.
+    - the image's PCA components: wmh .31 / .55, hippocampus .35 / .44.
+    - untrained networks: the autoencoder's ventricle .27 / .18, against the contrastive twins' .04 / .08 to −.02 / .21.
+  - **Expectation** (L keeps it as well, W loses them): both wrong. L is partly, through brain in T1. W is unresolved:
+    a deficit in FLAIR only, while the 16³ autoencoder reads WMH better than the chart.
+  - **Reading.**
+    - On ADNI the autoencoder holds the anatomy the contrastive codes hold, large and small: no factor is dropped by
+      one and kept by the other. That makes stage 122's and 132's causal parity expected.
+    - The synthetic gap comes from one factor, lesion burden: shared by both views, a few voxels, fully weighted by
+      the tasks. The autoencoder drops it completely; the contrastive code keeps it (about .6). **Corrected by stage
+      135:** the lesion is about a third to three-fifths of the bias gap. Every autoencoder code also under-reads
+      thickness, and sulcal width (T1) or ventricle (FLAIR).
+    - ADNI has no factor of that kind that either objective keeps. Lesion load is mostly FLAIR-only: every code reads
+      .20–.33 against the FLAIR image's .55.
+    - Stage 133's claim that the autoencoder loses ADNI's weak factors is withdrawn.
+    - Whether view-sharing is the missing condition is untested: a synthetic bank with a FLAIR-only lesion would show
+      it (GPU training; proposed, not run).
+
+### Stage 135: how much of stage 123's synthetic adjustment gap comes from lesion burden? (no training; rules written 5 Dec about 16:55, before its code ran and before any of its results; the user asked "can you also check the results above? I am not sure that everything is correct. Is all the synthetic gap really coming from the lesion??")
+
+- **Why.**
+  - Stages 133 and 134 read stage 123's gap (the autoencoder's effect bias .19–.21 against the contrastive code's
+    .07–.09) as coming from one factor, lesion burden.
+  - That rested on the kernel readout's two summary values: the worst own-part direction and the worst direction in
+    the ventricle–burden plane. They show only the single worst direction.
+  - Stage 123's discovery run also saved each whole factor's rbf-decoder R² (seen 5 Dec about 16:45, before these
+    rules). The autoencoder reads burden at .49–.61 against .88, but also reads worse:
+    - sulcal width in T1 (.40 against .78–.83);
+    - ventricle in FLAIR (.70 against .92–.93);
+    - thickness (.83 against .96);
+    - temporal volume (.83 against .94).
+- **Data:** stage 123's 40 codes (`ae8` and `c8` at seeds 6–15; `ae10` and `p10` at 66–75), loaded as its
+  `score.sh` loads them (`tabular_benchmark.load_arms`, both views), on the 1,000 test subjects.
+- **Effect task:** stage 123's, unchanged: `eval.causal.tabular_benchmark.benchmark` with the settings saved in
+  `causal/stage123/tabular_rbf.json` (rbf learner, effects only, task seeds 0–9). Only the adjustment set changes.
+  Per code and view, X is the code, and the sets are:
+  - `code`: X, the replica;
+  - `+noise1`, `+noise6`, `+noise7`: X plus 1, 6 or 7 columns of seeded Gaussian noise. These are placebos: any
+    added column changes the learner's kernel width (1/d) and dimension;
+  - `+burden`: X plus the true burden factor;
+  - `+burden_own`: X plus burden's own part;
+  - `+others`: X plus the six other true factors;
+  - `+all`: X plus all seven.
+  - Each added column is standardized, then scaled to the root-mean-square standard deviation of the code's units, so
+    the learner's common image scale treats it as one more unit.
+  - Price list: the true factors with one factor left out, for each of the seven. This is the cost of losing each
+    factor when the rest are perfect.
+- **Replica (gate):** every `code` arm's estimate in every task seed equals stage 123's within 1e-9. If not, stop and
+  report.
+- **The gap:** per width (8, 10) and view, G is the mean bias of the 10 autoencoder codes `+noise1` minus the mean bias
+  of the 10 contrastive codes `+noise1`.
+- **Rule B, the lesion's share:** per width and view, B = (mean bias of the autoencoder codes `+noise1` − mean bias of
+  the autoencoder codes `+burden`) / G.
+  - B ≥ .80 in all four: **the lesion accounts for the gap**; the reading of stages 133–134 stands.
+  - B ≤ .50 in all four: **the lesion accounts for half or less**; that reading is withdrawn.
+  - Otherwise: **partly**.
+- **Described:**
+  - B with burden's own part instead of the whole factor;
+  - the other factors' share, R = (`+noise6` − `+others`) / G;
+  - `+all` for both objectives, against the true factors: does the autoencoder still cost more once every factor is
+    supplied?
+  - the contrastive codes `+burden`;
+  - the price list;
+  - G and B without the placebo.
+- **Discovery (described):** stage 123's discovery run (settings from `tabular_rbfdecoder.json`: rbf decoder) with
+  `code`, `+noise1`, `+burden`, `+others` and `+all`. Replica: `code`'s image–tabular F1 equals stage 123's.
+- **Per-factor readout (described):** each factor's own part read by stage 96's kernel readout (the same grid and
+  folds), per factor rather than only the worst direction, plus the full own-parts spectrum. Replica: the last value
+  and the ventricle–burden pair are within .005 of stage 123's `a.json`.
+- **Collapse (described):** the 8-unit codes' covariance spectra (effective rank, the smallest eigenvalue's share),
+  complete against incomplete contrastive codes. On 5 Dec this session said a failing code "still uses all its
+  dimensions"; nothing had measured that.
+- **Expectation** (written after seeing the whole-factor readouts above, before any of this stage's results;
+  confidence moderate):
+  - The lesion accounts for half or less: B about .25–.50 in each width and view.
+  - In T1, R is above B (sulcal width).
+  - `+all` closes most of the autoencoder's excess, to within .02 of the contrastive codes `+all`.
+- **Run:** on the PC, about 15–30 minutes, 8 processes with one thread each. Outputs in `causal/stage135/`:
+  `effects.json`, `discovery.json`, `readout.json`, `spectra.json`, `rules.txt` and `rules.json`.
+- **Ran 5 Dec 16:54–16:58** (`lesion_share.py run`; `test_lesion_share.py` passed first).
+- **Read 5 Dec 17:00** (`causal/stage135/rules.txt`). **Rule B: partly. The lesion is the largest single loss, but it
+  does not account for the gap.**
+  - **Replicas exact:** every plain code's estimate in every task seed (largest gap 0.0), the discovery F1, and stage
+    96's last value and pair (gap 1e-12).
+  - **B (whole burden factor):** .58 / .59 at 8 units, .55 / .59 at 10 (T1 / FLAIR).
+    - With burden's own part only: .42 / .32 and .41 / .33.
+    - Burden's one parent is ventricle, so in FLAIR, where the autoencoder also loses ventricle's own part, the whole
+      factor partly fills in ventricle as well. The lesion's own share is therefore about a third to two-fifths.
+  - **The rest:** given the six other true factors, the autoencoder's bias falls to .043–.046, below the contrastive
+    codes' .073–.090 (R 1.36–1.62).
+  - **Everything given** (`+all`): autoencoder .002–.005, contrastive −.006 to .000. The style the autoencoder carries
+    costs nothing once the factors are supplied; the whole gap is missing content.
+  - **Per-factor own parts (kernel readout).** Every autoencoder code, at both widths and in both views, has exactly
+    three own-part directions below .40; the contrastive codes have 0 or 1. The autoencoder against the contrastive
+    codes:
+    - burden −.08 to −.01 against .34–.69;
+    - thickness .21–.47 against .75–.86;
+    - sulcal width in T1 .11–.24 against .52–.81;
+    - ventricle in FLAIR .07–.28 against .54–.85;
+    - temporal .50–.71 against .88–.93;
+    - brain and left–right asymmetry the same.
+  - **Price list** (bias added by leaving one true factor out): asymmetry .137, sulcal .100, temporal .067, burden .041,
+    brain .028, thickness .026, ventricle .019. Burden's own part is 29% of its variance (ventricle explains the
+    rest), so losing it costs less than losing sulcal width's (66%) or temporal's (64%).
+  - **Discovery** (image–tabular F1, rbf decoder): autoencoder .59–.62.
+    - Adding burden raises it to .74–.80, adding the others to .77–.79, adding all seven to .97.
+    - The contrastive codes read .92–.95. The lesion is about half of the discovery gap.
+  - **Collapse:** complete and incomplete 8-unit contrastive codes have the same covariance spectra.
+    - Effective rank 1.87–2.89 (complete) against 1.69–2.56 (incomplete); smallest eigenvalue share .006–.011
+      against .004–.012.
+    - No unit collapses in either, so covariance diagnostics cannot flag a failing code. The claim that a failing
+      code "still uses all its dimensions" holds in this linear sense and is now measured.
+    - The autoencoders' effective rank is higher (3.2–4.2): style takes variance.
+  - **Expectation** (B .25–.50; R above B in T1; `+all` within .02): B wrong (.55–.59 whole, .32–.42 own part);
+    R right; `+all` right.
+  - **Reading.**
+    - The reconstruction code under-reads several fine-grained shared factors' own parts: burden, thickness, sulcal
+      width in T1, and ventricle and temporal in FLAIR. Only the lesion is lost outright.
+    - The line in stages 133–134's readings that the synthetic gap "comes from one factor, lesion burden" is
+      withdrawn. The lesion is about a third to three-fifths of the bias gap and half of the discovery gap.
+    - The proposed FLAIR-only lesion bank would therefore test only part of the gap.
+    - The autoencoder spends units on style (R² .84). Whether a wider synthetic autoencoder closes the gap, so that
+      the difference is one of width at |C|, is untested (GPU training; not proposed to the user yet).
+
+### Stage 136: does a wider reconstruction code close stage 123's gap? (16 units; rules written 5 Dec about 17:08, before its code ran and before any result; the user said "Sure" to writing the rules for a 16-unit synthetic autoencoder; submission needs the user's OK)
+
+- **Why.**
+  - Stage 135 found that the gap between stage 123's autoencoder and contrastive codes (effect bias .19–.21 against
+    .07–.09) is missing content.
+  - Every 8- and 10-unit autoencoder code has three weak own parts: burden, thickness, and sulcal width in T1 or
+    ventricle in FLAIR. The autoencoder also carries each view's style (R² .84).
+  - If the deficit is a matter of width (style taking the units), a 16-unit autoencoder holds the content. The paper
+    would then claim "contrastive needs fewer units", not "reconstruction misses content".
+  - Against this: from 8 to 10 units none of the three moved.
+- **Arm, AE16:** stage 123's `ae_bank.py` and `job.sh`, unchanged, with `--content-units 16`.
+  - The cluster's copies in `stage123/` are checked against 755cbae2615f and c19dc28cd4b5.
+  - The recipe's encoder, one decoder per view, 20,000 steps.
+  - Seeds 76–80, in one Run:ai A100 job of five runs (`burden-s136-ae16`), as stage 123's jobs ran.
+- **Reference, C16:** stage 99's contrastive 16-unit codes: seeds 76–80, A100, the same bank, all five complete.
+  Stage 123's 8- and 10-unit codes, with stage 135's readouts of them, give the trend.
+- **Measures** (existing tools unchanged, as stages 123 and 135):
+  - bundles, and stage 96's kernel readout;
+  - stage 135's per-factor own parts, and the count of own-part directions below .40;
+  - `style_audit.py`;
+  - the effect task with stage 123's settings (rbf learner), AE16 and C16 in one call;
+  - discovery with the rbf decoder;
+  - stage 135's decomposition (noise placebos, burden, the other six, all seven) on both arms.
+- **Rule W, the gap at 16 units:** per view, the mean bias of the five AE16 codes minus that of the five C16 codes.
+  - At most .02 in both views: **width closes the gap.**
+  - At least .08 in both views: **width does not close it** (stage 123's gap was .10–.13).
+  - Otherwise: **partly.**
+- **Rule K, weak own parts:** the median, over the five AE16 codes and both views, of the number of own-part
+  directions below .40. In stage 135 this was three for every 8- and 10-unit autoencoder code, and 0–1 for the
+  contrastive codes.
+  - At most 1: **the autoencoder holds the content at 16 units.**
+  - At least 3: **it still loses three.**
+  - Otherwise: **partly.**
+- **Reading, fixed now:**
+  - W closes and K holds: stage 123's gap was width. At |C| + 1 to + 3, reconstruction lacks room because it keeps
+    style.
+  - W does not close and K still loses three: the objective, not the width.
+  - Anything else is reported as mixed.
+- **Described:**
+  - per-factor own parts at 8, 10 and 16 units;
+  - style at 16 (do the added units carry style or content?);
+  - stage 96's completeness count;
+  - discovery F1;
+  - the decomposition;
+  - AE16 against stage 97's 10-unit contrastive codes;
+  - covariance spectra;
+  - the training curves.
+- **Expectation** (confidence moderate): width does not close the gap, and K still loses three. From 8 to 10 units
+  none of the weak own parts moved, so the added units go to what dominates the image (style, large anatomy), not to
+  the faint factors.
+- **Run:**
+  - One A100 job, about 3–4 hours as stage 123's took.
+  - Then `score_s136.sh` scores on the PC (about 30–60 minutes). `wait_s136.sh` starts it when the five runs are back.
+  - Files in `causal/stage136/`. **Submission needs the user's OK.**
+- **Ready, 5 Dec about 17:12; not submitted.**
+  - `test_width_gap.py` passes (3 tests): rules W and K and the reading on stand-in score files; stage 99's five C16
+    bundles have stage 123's rows exactly (z_content and z_own) and 16-unit codes.
+  - Smoke test on real codes, with stage 123's AE10 s66–70 against stage 97's p10 standing in for AE16 and C16 (in
+    the scratchpad): the CLI effect run, stage 96's measure, then `width_gap.py measure` and `rules`, about 2 minutes.
+    - The decomposition's plain sets equal the CLI run exactly, and the per-factor readout equals stage 96's measure
+      exactly.
+    - Its numbers reproduce stage 135's.
+  - `bash -n` passes on all three scripts. The submit script makes read-only checks first and copies nothing to the
+    cluster: it runs the cluster's `stage123/` files only if they match the PC's.
+  - Stage 123's AE runs took 8,200–12,800 s each, so expect about 3.5 hours of training once the job starts.
+  - Files: `width_gap.py` f351dc88e3c7, `submit_s136.sh` bc7033bff194, `wait_s136.sh` 46881a6b294c, `score_s136.sh`
+    bcd63483f2ee.
+- **Submitted 5 Dec 17:54** as `burden-s136-ae16`, after the user said "Submit it". Every read-only check passed:
+  tracked `warm.py` 69506dc92387, and `stage123/ae_bank.py` 755cbae2615f and `job.sh` c19dc28cd4b5 on both machines.
+  - `wait_s136.sh` is watching from the PC (log `causal/stage136/wait.log`). It copies the five runs back and starts
+    `score_s136.sh`, which writes `causal/stage136/rules.txt`.
+- **Preempted 5 Dec 19:30; no run finished** (found 21:10, when the watcher stopped).
+  - **What happened.** Run:ai's events: at 19:30:24, the pod on dgxa100-a "was preempted and rescheduled due to bin
+    packing (resource consolidation)". At 19:30:37 it restarted on dgxa100-c.
+  - The runs were then at steps 14,000 (s76, s77, s79), 12,000 (s80) and 10,000 (s78). The validation losses were
+    falling normally, with no traceback.
+  - The restart ran stage 123's `job.sh` from the top. Each `ae_bank.py` stopped on its own first-attempt run folder
+    ("... exists"), by design, and `job.sh`'s `>` overwrote the five training logs with that line.
+  - The job ended "Completed" at 19:30:42. The watcher stopped at 21:06 ("no run log changed for 90 minutes") and
+    did not score: the rules read all five seeds.
+  - The first attempt's checkpoints (steps 10,000–14,000) are on the cluster. They are not used: `ae_bank.py` saves
+    no optimizer state, so a resume would not be the recipe.
+- **Rerun, ready 5 Dec about 21:30; needs the user's OK** (the one rerun `wait_s136.sh` allows):
+  - The same five runs as `burden-s136-ae16-r1`, with stage 123's `ae_bank.py` and `job.sh` unchanged.
+  - They are called through `job_s136.sh` (5ff2c282e905), which makes another restart safe. Each time the pod starts,
+    a seed whose log ends in DONE is kept. Any other seed's run folder and log go to `runs/stage136_preempted/`
+    (stamped, not deleted), and `job.sh` trains those seeds again from step 0. The job log is appended to, not
+    overwritten.
+  - A preemption during the rerun costs time, not the stage. If the rerun fails any other way, stage 136 is reported
+    unread.
+  - `resubmit_s136.sh` (7fad480e5ff2) does the following:
+    1. Repeats `submit_s136.sh`'s read-only checks. It also checks that the old job is Completed, that no stage 136
+       log ends in DONE on either machine, and that the cluster has no different `stage136/job_s136.sh`.
+    2. Moves the first attempt's five run folders and logs into `runs/stage136_preempted/` on the cluster
+       (`*.attempt1`).
+    3. Copies `job_s136.sh` to the cluster's `stage136/` and checks its checksum.
+    4. Moves the PC's copies of the first attempt's logs to `causal/stage136/logs/attempt1/`.
+    5. Submits the job, and starts `wait_s136.sh` with `JOB=burden-s136-ae16-r1` (log `wait_r1.log`), which starts
+       the unchanged `score_s136.sh`.
+  - `wait_s136.sh` now takes the job's name from `JOB` (fd59ca07e901); before, it was fixed. Nothing else changed.
+  - Tested on the PC:
+    - `job_s136.sh` on a stand-in tree with a stand-in `job.sh`. A fresh start trains all five seeds. A start after
+      all five finished trains nothing. A start with s76–77 finished, s78–79 unfinished and s80's log missing keeps
+      s76–77, moves s78–80 aside and trains those three.
+    - A dry run of `resubmit_s136.sh` against a stand-in cluster tree, with stub ssh and runai, passes its checks and
+      prints the planned commands.
+    - The printed move-aside command, run on that stand-in tree, moves all ten items. Run a second time, it moves
+      nothing.
+  - Expect about 2.7–3.5 hours of training once the job starts (stage 123's runs took 8,200–12,800 s; the slowest
+    first-attempt run was at step 10,000 after about 4,900 s), then 30–60 minutes of scoring.
+- **Rerun submitted 6 Dec about 23:33** (the user logged in: "Yes I've logged in do what you need to do").
+  - `resubmit_s136.sh` passed every check: the old job Completed, the tracked `warm.py` 69506dc92387, and
+    `stage123/ae_bank.py` 755cbae2615f and `job.sh` c19dc28cd4b5 on both machines.
+  - The first attempt's five run folders and logs are now in the cluster's `runs/stage136_preempted/` (`*.attempt1`).
+    The PC's copies of its logs are in `causal/stage136/logs/attempt1/`.
+  - The job is `burden-s136-ae16-r1`. `wait_s136.sh` is watching (log `causal/stage136/wait_r1.log`) and starts
+    `score_s136.sh` when all five runs are back.
+- **Read 7 Dec about 01:50** (`causal/stage136/rules.txt`). The rerun was not preempted. All five runs reached step
+  20,000 (6,300–6,960 s; last validation loss .0045–.0049 in T1 and .0050–.0059 in FLAIR), came back and were scored
+  at 01:48. Both replicas pass: the decomposition against the command-line run, and the per-factor readout against
+  stage 96's measure.
+  - **Rule W: width does not close the gap.** The mean effect bias (rbf learner) is .173 for AE16 against .083 for
+    C16 in T1 (+.090), and .180 against .069 in FLAIR (+.111). At 8 and 10 units the gap was +.10 to +.13.
+  - **Rule K: it still loses three.** The median number of own-part directions below .40 is 3 per AE16 code and view
+    (2–3), against 0 in every C16 code.
+  - **Reading, as fixed before: the objective, not the width.**
+  - **Described:**
+    - Own parts per factor (kernel, mean over codes), AE16 T1 / FLAIR:
+      - burden −.08 / −.03: never read, at 8, 10 or 16 units;
+      - sulcal width .19 / .54;
+      - thickness .46 / .39;
+      - ventricle in FLAIR .19;
+      - temporal .70 / .65;
+      - brain and left–right at least .90.
+      - C16 reads every own part at .67 or more.
+      - From 8 to 16 units the autoencoder gains in thickness (T1 .33 → .46) and temporal (.64 → .70 in T1,
+        .57 → .65 in FLAIR). Burden does not move.
+    - Complete (stage 96's kernel rule): AE16 0 of 5, C16 5 of 5.
+    - Style stays: the largest own-style excess is .86 for AE16 (.85–.87), as at 8 and 10 units (.84), against .01
+      for C16.
+    - Discovery F1 (image–tabular, rbf decoder): AE16 .67 / .61, against C16's .95 / .96.
+    - Decomposition, T1: the true burden factor added to AE16 brings its bias from .173 to .120, and every true
+      factor brings it to .002. The gap is missing content, as in stage 135.
+    - Covariance effective rank: AE16 4.08, C16 4.12. The spectra still cannot tell them apart.
+  - **Against the expectation:** both right.
+  - **For the paper (`paper/CLAIMS.md` B3):** the synthetic baseline holds at 8, 10 and 16 units. A reconstruction
+    code twice the factor count still never reads lesion burden, still carries style, and keeps the causal gap.
+
+### Stage 137: do region-crop views make an image code complete at |C|? (S13's design on the synthetic bank's images; rules written 5 Dec about 18:55, before its code ran and before any result; the user said "Ok let's do that" to S13's design on images, after hearing that S12–S13 pass under completeness)
+
+- **Why.**
+  - In the simulator, region-crop views gave a code complete at exactly |C|: S13's dense crops were complete in 6 of
+    6, against 0 of 6 for two whole views at 7 units. The ventricle and lesion units were clean (.96).
+  - Both checks were dropped under the linear hold rule. Under completeness, the user's criterion since 3 Dec, they
+    work.
+  - Nothing has been built on images.
+- **Bank:** the main bank (`bank_causal_nofield_fixedpos`, 64³), with the residual channel as in the recipe.
+- **Crops**, fixed now from the renderer's geometry (coordinates `linspace(−1, 1, 64)` per axis, x y z = array axes):
+  - **Lesion centre:** bank.py's FIXED_CENTRE, voxel (27, 22, 37), coordinates (−.14, −.30, .17), at distance .37
+    from the centre. 56% of subjects get exactly this voxel; the SD is 2.7 voxels.
+  - **Ventricle crop V:** distance < .30 from the centre, minus a ball of radius .17 around the lesion centre. The
+    ventricles reach .28 at most, and the white matter's edge is at .34 or more.
+  - **Lesion crop L:** a ball of radius .17 (5.4 voxels) around the lesion centre, restricted to distances .29–.40,
+    which leaves out the ventricles and the cortex.
+  - **Temporal crop T:** two balls of radius .25 at (±.30, .05, −.35), the renderer's bump centres, read as one view.
+  - **Cortex crop C:** the superior slab z > .35 inside distance .80, where the temporal bump is under 1e-4.
+  - **What S12 assumed each crop shows:**
+    - V: the ventricle alone;
+    - L: burden (on this bank also a little ventricle);
+    - T: temporal and the four global factors (brain, thickness, sulcal, lr);
+    - C: the four global factors.
+- **Step A, the geometry gate** (CPU, no training):
+  - **Readout:** per crop and view, the crop's raw voxels are reduced to 64 principal components (fitted on training
+    subjects), then read by kernel ridge (stage 96's grid, 5-fold, on the 1,000 test subjects).
+  - **Shows f:** the crop's factor f reads at R² ≥ .50.
+  - **Leaks f** (a factor outside the crop's set): f's part not explained by the crop's own factors (kernel ridge on
+    the true factors, cross-fitted) reads at R² ≥ .10.
+  - **Passes** if, in both views:
+    - V shows ventricle and leaks nothing;
+    - L shows burden and leaks nothing except ventricle;
+    - T shows temporal;
+    - C shows at least three of the four global factors and leaks neither ventricle, burden nor temporal.
+  - **If it fails:** the boundaries may be revised once, judged on the validation subjects. The gate then reruns on
+    the test subjects, and a second failure stops the stage.
+- **Step B, training** (GPU; only after the gate passes; submission needs the user's OK):
+  - **Crops arm `crop7`:**
+    - **Encoder:** one backbone per modality (the recipe's conv backbone, two channels with the residual), applied
+      to each crop's sub-volume. Tail pooling within the crop, then one head per crop, shared by the two modalities.
+    - **Code:** one 7-unit code laid out as S13's: ventricle 1, lesion 1, global 4, temporal 1. Each head writes
+      only its crop's blocks: V the ventricle unit, L the lesion unit, C the global block, T the global block and the
+      temporal unit.
+    - **Loss:** stage 111's Euclidean InfoNCE (τ .2) on the units each positive pair shares, averaged over pairs.
+    - **Positives across modalities only** (a T1 crop with a FLAIR crop), because a scan's crops share its style:
+      V–V, L–L, C–C, T–T, C–T and T–C (six pairs).
+    - **Training:** code batches every 500 steps on the exported code of both modalities, 31 neighbours; per-view
+      jitter of 2 voxels and 3°; AdamW 1e-4, batches of 32, 20,000 steps.
+    - **No prediction term**, since S13 had none.
+    - **Exported code per view:** V, L, C's global block and T's temporal unit.
+  - **Control `whole7`:** stage 111's `warm_euc.py` at 7 units with the same flags, without the prediction term (two
+    whole views).
+  - **Seeds and jobs:** 76–80 in each arm, in two A100 jobs of five.
+- **Step C, scoring** (PC):
+  - crop bundles, from a new exporter in `causal_bundle.py`'s format, on the test subjects, with the untrained floor;
+  - stage 96's kernel readout, and stage 135's per-factor readout;
+  - block purity, and the effect benchmark with stage 123's settings.
+- **Rule K, completeness at |C|:**
+  - crops complete in at least 4 of 5 and the control in at most 2 of 5: **crop views give completeness at |C| on
+    images**;
+  - crops in at most 2 of 5: **they do not**;
+  - otherwise unresolved.
+  - For context: the cosine recipe at 8 units is complete in 6 of 10, and the chart at 7 units in 28 of 28.
+- **Rule P, clean local blocks:** per code, the share of the ventricle unit's variance that the ventricle factor
+  explains, and the share of the lesion unit's that burden explains (kernel), each as the median over five codes and
+  both views.
+  - Both at least .80: **clean** (S13: .95).
+  - Either at most .50: **not clean**.
+  - Otherwise: **partly**.
+- **Described:**
+  - the per-factor own parts, what the global block holds, and the temporal unit (S13: .39);
+  - linear readability, and style read from the code;
+  - the effect benchmark against the recipe;
+  - the training curves.
+- **Expectation** (confidence low):
+  - The gate passes for V, T and C; L leaks some ventricle, which is allowed.
+  - K: crops complete in 3–5 of 5 (S13's 6 of 6 was a best case without the images' style or the lesion's weak
+    contrast), and the control in 0–2.
+  - P: clean.
+- **Run:** step A on the PC (minutes). Step B needs a new trainer (`causal/stage137/crop_warm.py`, built on
+  `warm_euc.py`), with tests and a smoke run first, then two A100 jobs of about 3–5 hours.
+- **Step A read 5 Dec about 19:00** (`causal/stage137/crop_gate.py`; `gate_test.txt`, then `gate_test_r1.txt`). **The
+  gate fails twice, so the stage stops before any training. On this bank the two local crops cannot be made local.**
+  - **First gate** (test subjects; R² of each crop's own factor, then the leaks):
+    - V: ventricle .96 / .94; leaks brain .25 / .30.
+    - L: burden .86 / .88; leaks brain .64 / .63, thickness .14, lr .16–.19 (ventricle .31, allowed).
+    - T: temporal .91 / .89. It also leaked ventricle .53 / .48, because its balls reach to .21 from the centre, into
+      the ventricles; the rule did not check T's leaks.
+    - C passes: brain, thickness, lr and sulcal read at .73–.96, and it leaks nothing (≤ .00).
+  - **Why L leaks:** the lesion's "fixed" centre moves with the anatomy. On the validation subjects, its offset from
+    voxel (27, 22, 37) correlates with brain size at −.43, −.67 and +.58 on the three axes. It also correlates with
+    ventricle, thickness and lr, because set_position's rule follows the white matter.
+  - **So any crop that sees the lesion sees where it sits.** The crop edge also cuts the lesion by an amount that
+    depends on its position, so the encoder's pooling would not remove the leak either.
+  - **The one revision** was chosen on the validation subjects (5 candidates; `masks(revision=1)`):
+    - V keeps only the right ventricle (x > .08): leak .08 / .04 on validation.
+    - T leaves out everything within .32 of the centre: ventricle leak −.09 / −.06.
+    - L: no candidate passed. The thin shell .29–.34 leaked brain .44 / .51; a larger ball .58 / .62.
+    - C is unchanged.
+  - **Second gate** (test subjects, revision 1):
+    - V: ventricle .95 / .93; still leaks brain .16 / .17. The voxel map puts the leak in the crop's outer shell, where
+      the white matter's edge reaches for small brains.
+    - L: burden .82 / .85; leaks brain .53 / .54 and thickness .11 / .12.
+    - T: temporal .90 / .89; no leak (−.03).
+    - C passes as before.
+  - **Expectation** (V, T and C pass; L leaks only ventricle): wrong for V and L.
+  - **Reading.**
+    - S13 assumed one-factor crops for the ventricle and the lesion. This bank's images do not give them. The lesion's
+      position follows the white matter, and the white matter's edge reaches the ventricle crop.
+    - The cortex and temporal crops behave as assumed.
+    - This is S11's warning on real anatomy: brain size shows in every region.
+    - Making L local needs a bank whose lesion position is truly fixed, plus a smaller ventricle crop: a new bank and
+      new references, for the user to decide. No GPU job was prepared or submitted.
+- **Closed 6 Dec about 20:10, recorded as a limit.** The user said "Yes let's do that" to closing it rather than
+  building a new bank: it is off the paper's main line and would cost days.
+  - For the paper's limitations, one sentence: region-crop views give one-factor views only if local structures do
+    not follow global anatomy. In this renderer the lesion's position follows the white matter and so brain size,
+    and S11 found brain size in every region of real anatomy too.
+
+### Stage 138: across FreeSurfer's whole table, does each ADNI code read anatomy equally from either scan, and does the autoencoder fall behind on small structures? (no training; rules written 6 Dec about 20:20, before its code ran and before any result; the user said "Yes let's do that" to writing the ceiling check's rules, then "I think we can do better on the ADNI stuff - can we run other comparisons to see this")
+
+- **Why.**
+  - Stages 105 and 134 read seven FreeSurfer anchors. Seven targets cannot show a pattern across structures, and
+    the paper's ADNI section rests on two predictions that need one.
+  - **The theorem's first step.** A contrastive code that carries only what both scans share is a function of either
+    scan. So it should read each structure about equally well from its T1 code and its FLAIR code, whatever the two
+    images show. A reconstruction code keeps what its own scan shows, so its view gap should follow the images'.
+  - **The synthetic finding.** Reconstruction under-reads content that is shared but low in pixel variance (the
+    lesion, thickness, sulcal width; stage 135). On real anatomy the counterpart is small structures. Stage 134
+    hinted at it (hippocampus −.09 in T1), but seven anchors cannot test it.
+  - UCSF's FreeSurfer 7 table (UCSFFSX7) has about 250 usable measures.
+- **Targets.** The FreeSurfer 7 row that stage 105's table matched to each subject's T1 (`fs_imageuid` in
+  `adni/stage105/anchors.csv`), read from UCSFFSX7 as stage 105 read it (FSVER 7, the latest run per image).
+  - Families: subcortical volumes (`ST..SV`, aseg); cortical volumes (`ST..CV`, aparc, without ICV); cortical
+    thickness (`ST..TA`) and area (`ST..SA`), 68 regions each. ICV (ST10CV) is its own target.
+  - A measure enters if it is present and positive in at least 95% of the main training subjects whose family passed
+    QC. This drops zero-inflated ones such as the vessels or the fifth ventricle. (Clarified about 20:35, while
+    writing the code and before any result: counting QC failures as absent would have dropped every cortical
+    measure, since about a quarter of the subjects fail a lobe's QC.)
+  - QC: OVERALLQC Fail removes the subject. Any lobe's QC Fail (TEMPQC, FRONTQC, PARQC, INSULAQC, OCCQC) removes
+    its cortical families; any of HIPPOQC, VENTQC, BGQC or CWMQC removes its subcortical family.
+  - Volumes and areas enter as log(1 + x), thickness as measured, ICV as its log. Every other measure is
+    residualized on log ICV by a line fitted on its training subjects: anatomy beyond head size, as in stage 105.
+  - Subjects: stage 105's main subjects (the bank's kept subjects whose table row names the same two scans, with
+    both views within 30 days) that have every measure of the family. Fitted on training subjects, scored on
+    held-out ones (validation plus test).
+- **Representations:** stage 134's set, unchanged.
+  - Stage 112b's three picks (16 units s2, 20 units s42, 32 units s1), their method charts (11, 14 and 24 units)
+    and their untrained twins.
+  - The 64³ and 16³ autoencoders (14 units) and their untrained networks.
+  - Each view's image as 64 PCA scores.
+- **Readout:** stage 105's, unchanged (`adni_anchors.predict`, the pinned copy): kernel (`LooKernel`, which the
+  rules read) and ridge (described). R² is read on the held-out subjects, with 1,000 paired-bootstrap resamples of
+  them, shared by every representation.
+- **Replica:** stage 105's seven anchors, through the same representations and readout, must match stage 134's
+  kernel R² within .005.
+- **Readable measures:** those the image reads at kernel R² ≥ .10 in at least one view.
+- **Rule S, view symmetry.** For each representation r and readable measure m, the view gap is
+  g_r(m) = R²(FLAIR) − R²(T1); the image's is g_img(m). b_r is the least-squares slope of g_r on g_img over
+  readable measures, with an intercept.
+  - **S can be read only if** the images' gaps spread beyond noise: the SD of g_img over readable measures must be
+    at least twice the median bootstrap SD of one measure's g_img. Otherwise S is unreadable: the two scans differ
+    too little across structures.
+  - **S1, the contrastive codes** (the three picks and their three charts):
+    - all six b ≤ .20: **the contrastive codes read anatomy equally from either scan**;
+    - any b ≥ .50: **they do not**;
+    - otherwise partly.
+  - **S2, against reconstruction:** Δb = b(autoencoder) − b(the 14-unit chart, the autoencoders' width), with a
+    95% bootstrap interval.
+    - Both autoencoders Δb ≥ .20 with the interval above 0: **the autoencoders follow their scan and the
+      contrastive chart does not.**
+    - Both |Δb| ≤ .05: **no difference.**
+    - Otherwise partly.
+- **Rule G, small structures.** Over readable volumes (subcortical and cortical), d(m) = R²(autoencoder) −
+  R²(14-unit chart), the mean of the two views. ρ is the Spearman correlation of d with the log of the volume's
+  median over training subjects.
+  - Both autoencoders ρ ≥ .30, and d's mean over the smallest third of the volumes ≤ −.05: **reconstruction falls
+    behind on small structures**, the synthetic finding on real anatomy.
+  - Both |ρ| ≤ .10: **no size effect.**
+  - Otherwise partly.
+- **Described:**
+  - per representation and family, the median R² over readable measures (kernel and linear, each view);
+  - the ceiling: the share of readable measures a code reads more than .05 above the weaker view's image;
+  - cross-view transfer: a readout fitted on one view's training codes, applied to the other view's held-out codes.
+    In (a) each view is standardized on its own training subjects; in (b) a ridge map from that view's code to the
+    other's, fitted on training subjects, comes first. The median ratio of transferred to within-view R² over
+    readable measures, both directions;
+  - S and G for the other contrastive widths (11 and 24 units, and the picks); the measures with the largest
+    deficits and gains; ρ's bootstrap interval.
+- **Expectation** (written before any result; confidence low throughout):
+  - About 230–260 measures enter, and 120–200 are readable at 3 mm (thickness and area regions often are not).
+  - S can be read, narrowly. Most gaps are near 0; WMH, the choroid plexus and the ventricles favour FLAIR, cortical
+    thickness T1.
+  - S1 holds (b .0–.2). S2 partly: the autoencoders' b .2–.4.
+  - G: partly, or no size effect. Stage 134 found parity on large anatomy and small deficits on the hippocampus.
+  - Transfer: contrastive ratios .8–1.0 under (a). The autoencoders under .3 under (a), .6–.8 under (b).
+- **Run:** one CPU-only Run:ai job (`burden-s138`, about 30–60 minutes), on stage 134's inputs plus UCSFFSX7.
+  - **It needs the user's OK twice:** to copy UCSFFSX7 (`~/projects/siemens/data_adni/freesurfer.csv`, per-subject
+    ADNI data) to the cluster's `adni/stage138/`, where it stays, and to submit.
+  - Only `score.json` (R² per measure and representation, slopes, correlations, counts; no subject) and the log come
+    back. The rules are read on the PC.
+- **Ready 6 Dec about 20:26; not submitted.** Files in `causal/stage138/`:
+  - `shared_measures.py` (bc51d9a6b49d): `score` on the cluster, `rules` on the PC. It uses the pinned
+    `adni_anchors.py` (stage 134's copy, da8b2c4ebbc8) for the FreeSurfer reading, subjects, representations and
+    readout.
+  - `test_shared_measures.py` (b4a835930dd2): 6 tests pass on stand-in data.
+    - QC, presence and adjustment.
+    - Rules S and G on constructed cases: follows and falls behind, no difference, unreadable.
+    - Transfer: shared codes transfer, and a ridge map rescues a rotated view.
+    - An end-to-end run whose output holds nothing shaped like a subject ID, read by `rules`.
+  - `job_s138.sh` (c7f04a67511c), `submit_s138.sh` (47865a18656a), `wait_s138.sh` (3095a7fb7724) and
+    `measure_names.json` (f77dc4947c20; names from ADNI's data dictionary, nothing per subject).
+  - `DRY=1 submit_s138.sh` passed every check up to runai, whose login on aicheadnode had expired:
+    - every input is on the cluster;
+    - `anchors.csv` is 9b483b2b54c1, `adni_width.py` 04369a9e05ec and `chart_check.py` 978d7496f9c3;
+    - stage90's `panel_check.py` and `pool_check.py` are the PC's (92e7c6423f08, 2f8b736fe7ea);
+    - no `adni/stage138` or `stage138/` exists yet.
+  - Waiting for the user: a `runai login`, then the OK to copy UCSFFSX7 to the cluster and submit.
+- **Submitted 6 Dec about 23:34, with the user's OK for both the copy and the job** ("Yes I've logged in do what you
+  need to do", answering whether to copy the table and submit).
+  - `submit_s138.sh` passed every check again, now including runai.
+  - UCSFFSX7 is now at `adni/stage138/freesurfer.csv` on the cluster (c121d1fd11f4, the same checksum on both
+    machines) and stays there.
+  - `adni_anchors.py`, `shared_measures.py` and `job_s138.sh` were copied to the cluster's `stage138/`, each with
+    its checksum checked.
+  - The job is `burden-s138`. `wait_s138.sh` is watching (log `causal/stage138/wait.log`) and reads the rules into
+    `causal/stage138/rules.txt` when the job is done.
+- **Read 6 Dec about 23:45** (`causal/stage138/rules.txt`). The job ran 23:38–23:42. `score.json`, the job log and
+  `score.log` came back, each checked for subject IDs (none).
+  - **The replica is exact.** Stage 134's seven anchors match on 364 of 364 values within .005 (the largest
+    difference is .0000).
+  - **Measures:** 254 entered and 192 are readable: ICV 1 of 1, SV 45 of 48, CV 60 of 68, TA 24 of 68, SA 62 of 69.
+    - The presence rule left out NonWMHypoIntensities and FifthVentricle.
+    - Subjects (training + held out): 990 + 385 for ICV, 890 + 354 for SV, 740 + 279 for the cortical families.
+  - **S: unreadable.** The images' view gaps spread .055 across readable measures, against a median bootstrap SD of
+    .038, and the rule needs twice that (.077). The two scans differ too little across structures: apart from WM
+    hypointensities (+.21 towards FLAIR), no gap exceeds .13.
+    - Described: the slopes go the predicted way.
+      - Contrastive picks −.03 to +.05 and charts .00 to +.07, every interval containing 0.
+      - Autoencoders +.21 [.09, .43] (64³) and +.36 [.26, .49] (16³). Against the 14-unit chart: +.18 [.04, .41] and
+        +.32 [.19, .47].
+      - Had S been readable, S1 would hold and S2 would be partly (64³'s Δb is below .20).
+    - Post hoc: noise in the images' gaps (reliability about .5) pulls every slope towards 0, so the autoencoders'
+      slopes are if anything understated.
+    - Post hoc, one measure: FLAIR's image reads WM hypointensities at .54, T1's at .33.
+      - The contrastive codes read them at .24–.31 from either scan, near the T1 image: they keep what both scans
+        show.
+      - Neither autoencoder keeps FLAIR's extra either (64³ .28 / .20, 16³ .30 / .34).
+  - **G: partly by the letter, but no deficit on small structures.**
+    - ρ is +.24 [−.02, .34] (64³) and +.13 [−.10, .25] (16³), both below .30.
+    - The smallest third's mean d is −.004 for both (the rule needed ≤ −.05). The rest is +.002 and −.007.
+    - Against the other contrastive codes, ρ runs −.14 to +.35 and the smallest third's d −.021 to +.006.
+    - The 64³ autoencoder against the chart:
+      - largest deficits: right posterior cingulate −.09, fourth ventricle −.08, left hippocampus −.07;
+      - largest gains: right cerebellum cortex +.10, left cerebellum cortex and right cerebellum WM +.08, CSF +.06.
+    - Stage 134's hippocampus deficit is real but belongs to no size pattern.
+  - **Described, family medians** (kernel R², T1 / FLAIR). Both autoencoders are within .02 of the 14-unit chart in
+    every family and view. The 24-unit chart reads up to .03 more.
+    - ICV: the codes .73–.75 / .70–.73, the image .75 / .71.
+    - Subcortical: .27–.33 / .29–.33, the image .33 / .35.
+    - Cortical volume: .12–.16 / .13–.18, the image .19 / .17.
+    - Thickness: .11–.14 / .11–.13, the image .13 / .14.
+    - Area: .12–.15 / .13–.16, the image .18 / .14.
+    - Untrained networks read ICV (.31–.55) and little else (≤ .15).
+  - **Described, transfer.** A readout fitted on one scan's contrastive code works on the other scan's held-out code
+    with no adaptation.
+    - The median ratio to within-view R² is .99–1.07 (T1 → FLAIR) and .90–.97 (FLAIR → T1). The charts give
+      1.01–1.04 and .92–.95.
+    - The autoencoders are separate networks per scan, so without a map they fail by construction (−.60 to −.16).
+    - With a ridge map fitted on paired training subjects, the autoencoders reach .91–.93 and .78–.84. The
+      contrastive codes reach 1.00–1.06 and .92–.98.
+  - **Described, the ceiling.** The codes read more than .05 above the weaker view's image on .04–.12 of readable
+    measures, contrastive and autoencoder alike. The 24-unit chart does so on .16 / .18, untrained networks on
+    ≤ .01.
+  - **Against the expectation:**
+    - The counts are as expected.
+    - S was expected to be readable, narrowly; it is not. The slopes are as expected: contrastive .0–.2, autoencoders
+      .2–.4.
+    - G came out partly, as expected, and in substance there is no size effect.
+    - Transfer: the contrastive codes are a little higher than the expected .8–1.0. The autoencoders under (a) are
+      below .3, as expected, and under (b) reach .78–.93 against the expected .6–.8.
+  - **For the paper (`paper/CLAIMS.md` A3a–c).**
+    - Across about 190 FreeSurfer measures, ADNI's trained codes read anatomy alike whatever the objective. Stage
+      134's parity on seven anchors holds for the whole table, with no small-structure deficit.
+    - View symmetry cannot be tested on ADNI with this design, because the scans differ too little across
+      structures; its slopes are described only.
+    - Alignment's practical consequence holds: one readout serves either scan.
+
+### Stage 139: do ADNI's codes read the own parts of FreeSurfer's measures, and does the autoencoder fall behind there? (no training; rules written 7 Dec about 00:52, before its code ran and before any result; the user asked "What about reading the 'own parts' of each of the factors? Wouldn't that improve in the contrastive model", then said "Yep" to writing these rules and to submitting once they had seen them)
+
+- **Why.**
+  - Stage 138 read whole measures, adjusted only for head size. A few global directions dominate them: overall
+    atrophy and ventricle size. Any trained 14-number code keeps those. In stage 138 the autoencoders are within .02
+    of the 14-unit chart in every family, and their reconstructions keep size and ventricles.
+  - On the synthetic bank the two objectives differ only in the own parts. The autoencoder under-reads each factor's
+    specific part, and given every true factor the two match (stage 135).
+  - On ADNI, own parts were tested only indirectly, as simulated confounding. Stage 122's rule B found 2 of 10, but
+    226 subjects is noisy. This stage reads them directly, as the synthetic completeness rule does.
+- **Subjects.** Stage 138's main subjects with every family passing QC and every entered measure present (the
+  intersection of its family groups). Training is stage 105's training split; held-out is validation plus test.
+- **Targets.**
+  - **The table's own parts (rule O).**
+    - The measures are stage 138's 253 entered measures other than ICV, transformed and residualized on log ICV
+      exactly as stage 138 did, then each standardized on the training subjects.
+    - The table's top k principal components are fitted on the training subjects. A measure's own part is its
+      residual on them, Z(I − V_k V_kᵀ). Held-out subjects are projected with the training loadings.
+    - **The rule reads k = 5.** k = 0 (whole measures), 1, 3, 10 and 20 are described.
+  - **The anchors' own parts (described).** These are stage 112's own parts of the five adjusted anchors: brain,
+    ventricle, hippocampus, thickness and wmh.
+    - Each is the residual on icv, the other four and the covariates (age, sex, education, APOE4), by RBF kernel
+      ridge cross-fitted in 5 folds over all of stage 112b's subjects (826).
+    - They are computed with stage 112's `own_parts` (pinned copy, d63605f56b51) on stage 112b's covariate tables.
+    - The readout is fitted on the training subjects' own parts and read on the held-out subjects'.
+- **Representations:** stage 138's.
+  - The three picks and their charts at 11, 14 and 24 units.
+  - The picks' twins.
+  - The 64³ and 16³ autoencoders and their untrained networks.
+  - Each view's image as 64 PCA scores.
+- **Readout:** stage 105's, unchanged (`adni_anchors.predict`, the pinned copy): kernel (read by the rules) and
+  ridge (described). R² is read on the held-out subjects, with 1,000 paired-bootstrap resamples shared by every
+  representation.
+- **Readable own parts:** those the image reads at kernel R² ≥ .10 in at least one view.
+- **Rule O, own parts against reconstruction (k = 5).** For each autoencoder and each readable own part m,
+  d(m) = R²(autoencoder) − R²(14-unit chart), averaged over the two views. D is the mean of d over the readable own
+  parts, with its 95% paired-bootstrap interval.
+  - **O can be read only if** at least 20 own parts are readable. Otherwise it is unreadable: at 3 mm the image does
+    not read the own parts.
+  - Both D ≤ −.03, each interval below 0: **reconstruction falls behind on own parts** (the synthetic finding on real
+    anatomy).
+  - Both D ≥ +.03, each interval above 0: **reconstruction reads own parts better.**
+  - Both |D| ≤ .01, each interval within ±.03: **no difference, even on own parts.**
+  - Otherwise partly.
+- **Replica.**
+  - Stage 134's seven anchors within .005, as in stage 138.
+  - Stage 112b's own share of each anchor on all subjects, within .005 of stage 122's `score.json`. (Stage 122
+    reproduced stage 112b exactly; its values are brain .2988, ventricle .4849, hippocampus .5138, thickness .7456,
+    wmh .6377.)
+  - The FreeSurfer table is stage 138's cluster copy, checked by its checksum (c121d1fd11f4).
+- **Described:**
+  - D at every k, against every contrastive reference (the picks and the 11-, 14- and 24-unit charts), by kernel
+    and by ridge;
+  - D per family at k = 5;
+  - the share of the table's variance the top k components take, and the median measure's own share;
+  - training's gain on own parts: each pick's and chart's mean R² over readable own parts, against its twin's;
+  - each code's mean own-part R² as a share of the image's;
+  - the own parts with the largest deficits and gains;
+  - the anchors' own parts per anchor and view, for every representation, with the autoencoders' d against the
+    14-unit chart and its interval.
+    - **Not blind for the hippocampus:** stage 134 already showed the 64³ autoencoder .09 below the chart on the
+      whole measure in T1.
+- **Expectation** (written before any result; confidence low):
+  - 650–750 training and 240–280 held-out subjects. Stage 138's cortical group (740 + 279) bounds them.
+  - The top 5 components take 35–50% of the table's variance.
+  - At k = 5, 30–90 own parts are readable: mostly subcortical volumes, a few cortical volumes and areas, almost no
+    thickness. So O is readable.
+  - O is partly: D between −.03 and 0 for both autoencoders, the 16³ lower. Deficits in the hippocampus and
+    amygdala, and gains in the cerebellum, as in stage 138.
+  - The anchors' own parts: the hippocampus lower for the autoencoders in T1, wmh higher for the autoencoder in
+    FLAIR, the ventricle level.
+- **Run:** one CPU-only Run:ai job (`burden-s139`, about 15–30 minutes).
+  - It reads stage 138's inputs (UCSFFSX7 stays in `adni/stage138/`) and stage 112b's `demographics.csv` and
+    `apoe.csv`. Only code is copied to the cluster.
+  - Only `score.json` (aggregates) and the logs come back, each checked for subject IDs.
+  - The user said "Yep" to submitting once they had seen these rules.
+- **Ready 7 Dec about 00:57. Submitted 7 Dec at 07:46 as `burden-s139`**, after the user said "Yes" to submitting.
+  Every check passed, and the five copies match the PC's. Files in `causal/stage139/`:
+  - `own_parts.py` (11daf0021267): `score` on the cluster, `rules` on the PC. It imports the pinned
+    `adni_anchors.py` (da8b2c4ebbc8), stage 138's `shared_measures.py` (bc51d9a6b49d) for the measures, and stage
+    112's `adni_confounding.py` (d63605f56b51) for the anchors' own parts, all copied in unchanged.
+  - `test_own_parts.py` (2b1c64d247eb): 6 tests pass on stand-in data.
+    - The residuals are orthogonal to the training components, and held-out subjects use the training loadings.
+    - The table is built on the subjects every family shares, with stage 138's values.
+    - Rule O's verdicts on constructed cases.
+    - The anchors' own parts equal stage 112's `own_parts`, split back in order, and their replica reads.
+    - End to end: an autoencoder holding only the global axes falls behind (D −.93), one holding what the chart
+      holds shows no difference, and the output holds nothing shaped like a subject ID.
+  - `job_s139.sh` (932ab254e99f), `submit_s139.sh` (03535f180e94) and `wait_s139.sh` (9d6b506271f2), all from stage
+    138's.
+  - `DRY=1 submit_s139.sh` passed every check, runai included.
+    - Every input is on the cluster.
+    - `freesurfer.csv` is stage 138's copy (c121d1fd11f4).
+    - `anchors.csv`, `adni_width.py`, `chart_check.py` and stage90's `panel_check.py` and `pool_check.py` are as stage
+      138 found them.
+- **Read 7 Dec about 08:00.** The job ran 07:46–07:54 and was not preempted. `score.json` (ffd365e32646), `rules.txt`
+  (e56f73430b3d) and `rules.json` (9cff1f5a98dd) are in `causal/stage139/`, with nothing shaped like a subject ID.
+  - **Replicas pass.** Stage 134's seven anchors: 364 within .005, 0 differ. Stage 112b's own shares: 5 of 5 within
+    .005.
+  - **The table:** 253 measures on 710 training and 272 held-out subjects (ST68SV and ST8SV left out, present in 6%
+    and 1%, as in stage 138). The top 5 components take .411 of the variance; the median measure's own share is .597.
+  - **Readable own parts by k:** 189 (k = 0), 63 (1), 52 (3), 38 (5), 19 (10), 16 (20). At k = 5: 26 subcortical
+    volumes, 5 cortical volumes, 3 thicknesses and 4 areas.
+  - **Rule O: partly, on the autoencoders' side of zero.** D = R²(autoencoder) − R²(chart u14) over the 38 readable
+    own parts at k = 5: ae64 +.022 [+.001, +.043], ae16 +.030 [+.006, +.051]. Both intervals are above 0, but ae64's
+    point is below +.03, so it is not "better". Reconstruction does not fall behind on ADNI's own parts; against the
+    14-unit chart it reads them slightly better.
+  - **Described:**
+    - Against every contrastive reference at k = 5 (kernel): ae64 −.001 (c16), +.012 (c20), −.015 (c32), +.005
+      (u11), +.022 (u14), −.018 (u24); ae16 +.007, +.020, −.007, +.013, +.030, −.010. The autoencoders sit inside the
+      contrastive codes' spread: below the 32-unit pick and its chart, above the 20-unit pick and its chart. Every k
+      gives the same picture (all within −.03 and +.05). Ridge puts the autoencoders .00–.02 lower.
+    - Per family at k = 5, against chart u14: ae64 SV +.040 [+.013, +.068], CV +.002, TA −.074 [−.116, −.027] (3 own
+      parts), SA −.002; ae16 SV +.043 [+.011, +.071], CV +.001, TA −.023 [−.072, +.025], SA +.025.
+    - Mean own-part R² as a share of the image's (.164): picks .42, .34, .50; charts .38, .28, .53; ae64 .41; ae16
+      .46. Twins −.31, −.38, −.66; untrained autoencoders −.04 and .10.
+    - Training's gain over the untrained network: picks +.119, +.118, +.190; ae64 +.074; ae16 +.060. The contrastive
+      twins start lower, so this does not say contrastive training adds more.
+    - Largest d at k = 5 (ae64 − chart u14): deficits FourthVentricle −.10, both superior parietal thicknesses −.08
+      and −.07, LeftHemisphereWM area −.07, LeftSuperiorFrontal thickness −.07; gains the cerebellum +.17 (three
+      measures), TotalGM +.16, ThirdVentricle +.11, cortical WM +.10 to +.11, Brainstem +.10. ae16 is alike
+      (FourthVentricle −.10; cerebellum, TotalGM and brainstem +.11 to +.17).
+    - The anchors' own parts (600 + 226 subjects), kernel R², T1 / FLAIR:
+      - ventricle: image .41 / .40, chart .37 / .35, ae64 .35 / .38, ae16 .39 / .39;
+      - brain: image .17 / .15, chart .07 / .07, ae64 .05 / .11, ae16 .10 / .11;
+      - wmh: image .01 / .29, chart .00 / .03, ae64 −.01 / .01, ae16 −.03 / .15;
+      - hippocampus and thickness: at most .05 everywhere, the image included.
+      - Every autoencoder − chart interval contains 0. The largest difference is ae16's FLAIR wmh, +.112
+        [−.001, +.217].
+  - **Expectation:** subjects, the components' share, and the readable count and make-up right. O's verdict right
+    but its sign wrong: I expected D between −.03 and 0 with the 16³ lower; both are above 0 and the 16³ is higher.
+    Cerebellum gains right; hippocampus and amygdala deficits wrong (not among the largest). Anchors: the ventricle
+    level, right; the hippocampus lower in T1, wrong (nothing is readable); wmh higher for the autoencoder in FLAIR,
+    right for the 16³ (its interval just touches 0), wrong for the 64³.
+  - **Reading.**
+    - The synthetic finding does not transfer to FreeSurfer's measures. With the table's main axes removed, every
+      14–32-unit code reads 28–53% of what the image reads of the own parts, and the autoencoders sit inside the
+      contrastive codes' spread. Reconstruction does not lose ADNI's own parts, and the contrastive code does not
+      gain them.
+    - The one own part that behaves like the synthetic burden is wmh in FLAIR (the FLAIR image .29, the T1 image
+      .01). The chart misses it (.03), and so does the 64³ autoencoder (.01). Only FLAIR sees it, so it is not shared
+      content, and a code trained to agree across views is not expected to keep it. This matches stage 105's finding
+      for the whole measure: the shared code keeps only the part of the lesion load that T1 also sees.
+    - For the paper: parity on ADNI now holds for own parts as well as for whole measures (CLAIMS A3d).
+
+### Stage 140: does 2 mm training make wmh's own part shared, and do the 2 mm codes read the own parts better? (no training; rules written 7 Dec about 08:30, before its code ran and before any result; the user asked "What if we run the contrastive model at full resolution?", then said "Ok" to writing these rules; submission needs the user's OK after seeing them)
+
+- **Why.**
+  - Full resolution (1 mm) would cost about 8× stage 131's 2 mm training and a redesigned encoder, and a fair
+    comparison would need a 1 mm autoencoder. This stage first asks whether the step already taken, 3 mm to 2 mm,
+    changes the own parts.
+  - Stage 139: at 3 mm the two objectives read the table's own parts alike. The one own part like the synthetic
+    burden, wmh's, is FLAIR-only (FLAIR image .29, T1 image .01), so a code that agrees across views is not expected
+    to keep it.
+  - Stage 131: at 2 mm the codes read whole wmh better from both scans (T1 .30–.37 against .24–.25, FLAIR .29–.34
+    against .23–.29, every 2 mm seed above every 3 mm seed). If that gain is in wmh's own part, 2 mm makes it shared.
+    That is the synthetic setting: a small shared factor whose own part reconstruction missed.
+- **The gate.** Step 2, a 2 mm autoencoder (stage 120's trainer on `bank_n4_96`) read the same way, is proposed only if
+  W says shared or R says gain. Otherwise neither step 2 nor 1 mm is proposed: going from 3 mm to 2 mm creates no
+  own-part content for the objectives to differ on.
+- **Representations** (each view's code):
+  - 2 mm: stage 131's `adni_n4_96_codebatch_predict1_c20_20k_j3_s{42,1,2}` (labelled `2mm_s{seed}`, as stage 131);
+  - 3 mm: `adni_codebatch_predict1_c20_20k_s{42,1,2}`, the same recipe and seeds (stage 90 C's runs), exported by
+    stage 131. Both from `adni/stage131/exports/`.
+  - The 3 mm image (`bank_n4_64`) and the 2 mm image (`bank_n4_96`): each view's 64 PCA scores on its bank's stored
+    basis (`adni_anchors.image_scores`, as stages 105 and 130).
+  - Every representation must hold the same subjects in the same order, by its subject ID arrays, or the job stops.
+- **Targets, subjects and readout:** stage 139's, unchanged, through its `own_parts.py` (pinned copy, 11daf0021267)
+  and the three modules it pins.
+  - The table's own parts at k = 0, 1, 3, 5, 10 and 20 on 253 measures. The rules read k = 5.
+  - Stage 112's own parts of the five anchors.
+  - Stage 105's kernel readout (ridge described): held-out R², with stage 139's 1,000 paired-bootstrap resamples,
+    shared by every representation.
+- **Readable own parts:** read at kernel R² ≥ .10 by either image (3 mm or 2 mm) in at least one view.
+- **Seeds.** A resolution's value is the median over its three seeds. "Apart" means every 2 mm seed is on the same
+  side of every 3 mm seed (stage 131's convention). Intervals are the 95% paired-bootstrap interval of the difference
+  of the medians.
+- **Rule W, wmh's own part read from T1.** t2 and t3 are the median kernel R² of wmh's own part from the T1 code at
+  2 mm and at 3 mm; Δ = t2 − t3.
+  - **Shared at 2 mm:** t2 ≥ .10, and Δ ≥ +.05 with its interval above 0, and apart.
+  - **Not shared at 2 mm:** t2 < .05 and Δ < +.03.
+  - Otherwise unresolved.
+- **Rule R, the table's own parts at k = 5.** For each code, m is the mean over readable own parts of its R²,
+  averaged over the two views. D2 = the median m at 2 mm − the median m at 3 mm.
+  - **R can be read only if** at least 20 own parts are readable.
+  - **Gain:** D2 ≥ +.03, its interval above 0, and apart.
+  - **Loss:** D2 ≤ −.03, its interval below 0, and apart.
+  - **Level:** |D2| ≤ .01, its interval within ±.03.
+  - Otherwise unresolved.
+- **Replicas** (otherwise nothing is read):
+  - stage 131's seven anchors (`causal/stage131/out/score.json`, same visit, kernel): all six codes within .005;
+  - stage 139's own-part R² for the 3 mm image and `adni_codebatch_predict1_c20_20k_s42` (the same run as stage
+    139's pick): every k, measure and view, and the anchors' own parts, within .005;
+  - stage 112b's own shares, 5 of 5 within .005, as in stage 139.
+- **Described:**
+  - wmh's own part from FLAIR, and every anchor's own part per view and seed, for the codes and both images;
+  - D2 at every k (kernel; ridge as points), and per family at k = 5;
+  - the 2 mm image against the 3 mm image: the own parts each reads, those only one reads, and the mean R²
+    difference;
+  - each resolution's codes as a share of its own image;
+  - the own parts with the largest 2 mm − 3 mm gains and losses.
+- **Expectation** (written before any result; confidence low):
+  - Replicas exact. 710 training and 272 held-out subjects on 253 measures; 600 and 226 for the anchors.
+  - 38–50 readable own parts at k = 5 (stage 139's image read 38). The 2 mm image within ±.01 of the 3 mm image on
+    average, as stage 130 found for whole measures.
+  - W not shared: t3 −.03 to +.03, t2 under .05. The other anatomy and the covariates explain 36% of wmh's
+    variance, and stage 131's 2 mm gain (T1 .24–.25 to .30–.37) fits within that part.
+  - R level or unresolved, with |D2| ≤ .02, as stage 131 found for thickness and the hippocampus.
+  - So step 2 is probably not proposed.
+- **Run:** one CPU-only Run:ai job (`burden-s140`, about 15–30 minutes).
+  - It reads stage 131's exports, both banks and stage 139's inputs. Only code is copied to the cluster.
+  - Only `score.json` (aggregates) and the logs come back, each checked for subject IDs.
+- **Ready 7 Dec about 08:35. Submitted 7 Dec at 08:55 as `burden-s140`**, after the user chose "All of it" (submit stage 140
+  and write stages 141 and 142). Every check passed, and the six copies match the PC's. Files in `causal/stage140/`:
+  - `resolution_own.py` (d4b32e7b6c30): `score` on the cluster, `rules` on the PC. It imports stage 139's
+    `own_parts.py` (11daf0021267) and the three modules that pins, all copied in unchanged.
+  - `test_resolution_own.py` (269224ce1315): 7 tests pass on stand-in data.
+    - The difference of the medians, "apart" and its interval.
+    - Rules W's and R's verdicts on constructed cases.
+    - The six exports' paths and both images; a 2 mm bank whose subjects differ stops the job.
+    - W calls a 2 mm code holding wmh's own part shared, and codes holding noise not shared.
+    - End to end: 2 mm codes holding more own parts gain, and the gate proposes step 2. The same codes at both
+      resolutions are level. One cell off in stage 139's replica, and nothing is read. Nothing shaped like a subject ID.
+  - `job_s140.sh` (c47341663364), `submit_s140.sh` (437a252ca64b) and `wait_s140.sh` (60a47c74f245), from stage 139's.
+  - The replicas cover 156 cells of stage 131 (six codes, two views, 13 targets) and 12,184 of stage 139 (two
+    representations, six k, two views, two readouts and 253 measures, plus the anchors' 40).
+
+- **Read 7 Dec about 09:05.** The job ran 08:55–09:00 and was not preempted. `score.json` (66a1d9764092), `rules.txt`
+  (555d133ae8c3) and `rules.json` (66eb7ff0df49) are in `causal/stage140/`, with nothing shaped like a subject ID.
+  **W unresolved, R unresolved: the gate proposes neither a 2 mm autoencoder nor 1 mm.**
+  - **Replicas exact.** Stage 131's seven anchors: 156 within .005, 0 differ. Stage 139: 12,184 within .005, 0
+    differ (largest .0000). Stage 112b's own shares: 5 of 5.
+  - **The table:** 253 measures on 710 + 272 subjects; the anchors' own parts on 600 + 226. At k = 5, 45 own parts
+    are readable: 38 by each image, 7 by one only.
+  - **Rule W, wmh's own part from the T1 code:** t2 +.048 (seeds +.080, +.009, +.048), t3 −.002 (−.002, −.013,
+    +.006). Δ +.050 [−.009, +.107], apart. Not shared (t2 is under .10), and not "not shared" (Δ is over .03), so
+    unresolved: a faint T1-readable part appears at 2 mm.
+  - **Rule R, the table's own parts at k = 5:** D2 +.024 [+.011, +.037], every 2 mm seed above every 3 mm seed (m
+    .084, .067, .078 against .048, .062, .054). Not a gain (under +.03) and not level, so unresolved: a small,
+    consistent gain.
+  - **Described:**
+    - wmh's own part from the FLAIR code: Δ +.043 [−.004, +.093] (2 mm .124, .063, .086; 3 mm .043, .055, .036).
+    - The other anchors' own parts move within noise. The T1 thickness Δ is −.052 [−.106, +.006].
+    - The 2 mm image reads the own parts no better than the 3 mm image at any k (−.006 to +.003). The gain is the
+      network's: the codes read .53 of their image at 2 mm against .36 at 3 mm. (multiview-crl-62: at 2 mm the tail
+      pool's cells are 8 mm against 12 mm, the map 24³ against 16³, and each layer's reach about two-thirds as wide
+      in mm.)
+    - D2 by k: +.008 (k = 0, whole measures, as stage 131 found), +.022 to +.024 at k = 1–5 (apart), +.022 at k = 10,
+      −.009 at k = 20.
+    - Per family at k = 5: subcortical volumes +.026 [+.009, +.042] (32), cortical volumes +.028 (6), thickness +.006
+      (3), areas +.023 (4).
+    - Largest gains: the cerebellar white matter +.07 and +.08, lateral orbitofrontal area, ventral DC, total grey
+      matter. Largest losses: the fourth ventricle −.05, the lateral ventricles −.02 to −.03.
+  - **Expectation:** replicas, subjects, the readable count (45) and the images' parity right. W's verdict wrong by
+    the letter: t2 was under .05 as expected, but Δ reached .050, so unresolved rather than not shared. R right
+    (unresolved), with D2 slightly above the ±.02 I expected. Step 2 not proposed, as expected.
+  - **Reading.**
+    - 2 mm helps the contrastive code a little on the own parts (+.02, consistent over seeds), without the image
+      itself carrying more. It does not move wmh's own part into what T1 shows: the T1 code reads .05 of it, against
+      the FLAIR image's .27–.29.
+    - So 2 mm does not create the synthetic setting (a small factor both scans share). By the rules, neither a 2 mm
+      autoencoder nor 1 mm is proposed. The user can still choose one, as with stage 131 after stage 130's gate.
+
+### Stage 141: does the contrastive code hold information the autoencoder's code lacks? A code-to-code test without labels, on the synthetic bank first, then on ADNI (no training; rules written 7 Dec about 09:00, before its code ran and before any result; the user asked "is there any way to test whether the contrastive model contains any info that the autoencoder misses? Apart from freesurfer readings", then said "Let's do both" and chose "All of it": submit stage 140 and write the rules of this stage and stage 142)
+
+- **Why.**
+  - Every ADNI comparison so far reads labels (FreeSurfer, the anchors, plasma markers, simulated confounding), and
+    each found parity. A label can only show what it measures.
+  - This test needs no labels: it predicts one code from the other. What the contrastive code holds and the
+    autoencoder's code cannot predict is information the autoencoder lacks, and the reverse.
+  - Seed noise must not count as information, so the yardstick is how much of a code another seed of the same recipe
+    predicts.
+  - It cannot see a factor both codes miss (multiview-crl-62's caution): it reads only what one code has and the
+    other lacks.
+- **The statistic.**
+  - For a target code Y (one view, its units standardized on the fitting subjects) and a predictor X (the same view),
+    P(Y | X) is the share of Y's variance, pooled over its units, that stage 105's kernel readout
+    (`adni_anchors.predict`, stage 139's pinned copy) predicts from X on subjects it was not fitted on.
+  - The ceiling c(Y) is the median of P(Y | Y′) over Y's partners Y′, other seeds of Y's recipe.
+  - **The gap** g(Y, X) = c(Y) − P(Y | X): the reproducible content of Y that X does not hold.
+  - The two views are read separately and averaged.
+- **Part A, synthetic (on the PC).** Stage 123's bundles: 1,000 subjects, with the rows' identity checked by
+  `tabular_benchmark.load_arms`.
+  - 8 units: the autoencoders `ae8` and the contrastive codes `c8`, seeds 6–15.
+  - 10 units: `ae10` and the method's `p10`, seeds 66–75.
+  - 16 units: stage 136's `ae16` and stage 99's `c16`, seeds 76–80.
+  - Five fixed folds: each subject is read once, by readouts fitted on the other four folds.
+  - Each contrastive code's partners are the next three contrastive seeds of its width (cyclic). Its predictors are
+    the autoencoders of its own seed and the next two. The reverse uses the same scheme with the roles swapped.
+  - **The known answer.** Stages 123 and 136: the autoencoder misses factors' own parts (burden's at every width) and
+    holds style (.86 against .01). With every factor's own part (the bundles' `z_own`) added to the autoencoder's
+    code as columns (stage 135's `augment`), the gap must shrink.
+- **Rule P, the positive control: does the test see the known gap?** At 10 and 16 units, where the contrastive codes
+  are complete:
+  - **Sees it** if the median gap (contrastive from autoencoder) is at least .05 at both widths, every contrastive
+    seed's gap is above 0, and adding the own parts closes at least half the median gap at both widths.
+  - **Blind** if the median gap is below .02 at both widths.
+  - Otherwise partly. 8 units is described (about half of its contrastive codes miss a factor).
+- **Part B, ADNI** (one CPU job, submitted only with the user's OK):
+  - Targets: stage 90 C's 20-unit codes, seeds 42, 1 and 2 (stage 131's 3 mm exports). Each one's partners are the
+    other two seeds, each cut to its top 14 principal components (fitted on the training subjects), to match the
+    autoencoders' width.
+  - Predictors: the 64³ and 16³ autoencoders, 14 units each.
+  - Fitted on the training split, read on validation and test (1,121 and 431 subjects). Intervals come from 1,000
+    paired bootstrap resamples of the held-out subjects, shared by every pair. G is the median gap over the three
+    seeds, for each autoencoder.
+- **Rule M, ADNI: does the autoencoder miss contrastive content?** Read only if P sees the known gap; read with a
+  caveat if P is partly; not read if P is blind.
+  - **It misses some** if G ≥ .05 for both autoencoders, each interval above 0.
+  - **It holds it all** if G ≤ .02 for both, each interval's upper end at most .05.
+  - Otherwise partly.
+- **Described:**
+  - the reverse gap (autoencoder content the contrastive code lacks): on synthetic per width; on ADNI with the other
+    autoencoder as the partner (a different network, so only an approximate yardstick);
+  - P(Y | X) for every pair, and the gap per seed;
+  - on synthetic, the gap with burden's own part alone added;
+  - on ADNI: the gaps against the full 20-unit partners; the untrained networks, seed 42's twin and the image (64 PCA
+    scores) as predictors; the picks (16 and 32 units) and the charts (11, 14 and 24 units) as targets of each
+    autoencoder, against the 20-unit seeds' 14 components;
+  - ridge beside the kernel.
+- **Expectation** (written before any result; confidence low):
+  - P sees the gap: median .05–.15 at 10 and 16 units, mostly closed by the own parts. The reverse gap is larger
+    (style).
+  - M: the autoencoder holds it all (G ≤ .02), as every labelled comparison found. The reverse gap on ADNI is
+    positive (the protocol, stage 125).
+- **Run.** Part A on the PC (`causal/stage141/`), about 15–30 minutes on 16 cores. Part B is one CPU-only Run:ai job
+  (`burden-s141`). Only aggregates come back.
+
+- **Code, 7 Dec about 09:10** (in `causal/stage141/`):
+  - `code_to_code.py` (161ddf192cb7): `synthetic` on the PC, `adni` on the cluster, `rules` on the PC. It imports
+    stage 139's pinned `adni_anchors.py` (da8b2c4ebbc8), copied in unchanged.
+  - `test_code_to_code.py` (46e4e29e240d): 9 tests pass on stand-in codes.
+    - The pooled R² and its resamples; `augment` equals stage 135's.
+    - A function of x is predicted and noise is not.
+    - The tasks never pair a code with itself.
+    - Synthetic: an autoencoder missing burden is seen (P "sees it") and closed by the own parts; one holding
+      everything is "blind".
+    - ADNI: an autoencoder missing a shared factor "misses some", and one holding every factor "holds it all".
+    - The rules read M only when P sees the gap.
+  - `job_s141.sh` (acbaac72760e), `submit_s141.sh` (cb5bc6f0f860), `wait_s141.sh` (ea809c63ed63), from stage 140's.
+- **Part B submitted 7 Dec at 09:52 as `burden-s141`**, after the user said "Yes". Every check passed, and the
+  three copies match the PC's.
+- **Part A read 7 Dec about 09:21** (`synthetic.json` 5c4280b0ab76, `rules_synthetic.txt` f7d111b34305). It ran
+  09:09–09:21 on the PC (16 workers). **P: sees it.**
+  - Contrastive codes from other contrastive seeds: .97–.99. The contrastive seeds share almost everything.
+  - Contrastive codes from autoencoders, the median gap:
+    - 10 units: +.066 (every seed above 0, .040–.112);
+    - 16 units: +.150 (.129–.156);
+    - 8 units: +.058 (.036–.139), described.
+  - Adding every factor's own part to the autoencoder closes 73% (10 units), 77% (16) and 81% (8) of the gap.
+  - Burden's own part alone closes only 7–11%: the autoencoder misses several factors' own parts, as stage 136's
+    three below .40 said.
+  - The reverse, the autoencoder from contrastive codes: gap +.22–.23 at every width (the style it keeps).
+  - Ridge gaps are larger, +.12 to +.19.
+  - **Expectation** (gap .05–.15, mostly closed by the own parts, the reverse larger): right.
+  - **Reading.** The code-to-code test sees what the labelled readouts saw on the synthetic bank: the autoencoder
+    lacks 7–15% of the contrastive code's reproducible content, most of it the factors' own parts. On ADNI, M is now
+    readable.
+
+- **Part B read 7 Dec about 10:02.** The job ran 09:56–09:58 and was not preempted. `score.json` (0f8d89b8ab7b),
+  `rules.txt` (eb891fa3f0b1) and `rules.json` (01463d5ca557) are in `causal/stage141/`, with nothing shaped like a
+  subject ID. **M: the autoencoder misses some of the contrastive content.** 1,121 training and 431 held-out
+  subjects.
+  - **Rule M** (P sees the known gap, so M is read):
+    - The ceilings: each 20-unit seed from the other seeds cut to 14 components reads .76, .76 and .82.
+    - From the 64³ autoencoder, .65, .62 and .67: G +.140 [+.125, +.154].
+    - From the 16³ autoencoder, .67, .66 and .70: G +.103 [+.092, +.114].
+    - Every seed's gap is +.09 to +.15. Ridge G is +.27 and +.28.
+  - **Described:**
+    - Against the full 20-unit partners (ceilings .81–.85), G is +.201 and +.169.
+    - Other predictors' G: the untrained autoencoders +.62 and +.50, seed 42's twin +.63, the image's 64 PCA scores
+      +.080 [+.068, +.093]. The image summary predicts .68 of seed 42's code, a little more than the autoencoders.
+    - The picks and charts as targets, each autoencoder's gap against the 20-unit seeds' 14 components:
+      - c16 s2 +.106 and +.088; c32 s1 +.098 and +.090;
+      - chart u11 +.082 and +.076; chart u14 +.080 and +.055; chart u24 +.070 and +.057;
+      - every interval above 0.
+    - The reverse: the 64³ autoencoder from the 16³ reads .85, from the contrastive codes .50–.53; the 16³ from the
+      64³ .92, from the contrastive codes .64–.67. The autoencoders share much that no contrastive code holds (the
+      protocol and intensity style, as stage 125 found).
+  - **Expectation** (M "holds it all", G ≤ .02): **wrong.** The autoencoders miss about as much of ADNI's contrastive
+    content (10–14%) as they miss on the synthetic bank (7–15%), where the missing part is the factors' own parts.
+  - **Reading.**
+    - This is the first sign on real data that the contrastive code holds reproducible content the autoencoder
+      lacks. Reproducible means another seed of the recipe predicts it.
+    - What it is remains unknown. No FreeSurfer measure shows it: the whole table and its own parts are at parity
+      (stages 138 and 139). Stage 142 finds it adds nothing on average to the clinical targets.
+    - It may be anatomy no label measures, or nuisance both scans of a session share (positioning, registration,
+      session-level contrast). A code trained to agree across views keeps shared nuisance as readily as shared
+      anatomy.
+    - Naming it needs another stage. The code-to-code test cannot see a factor both codes miss.
+
+### Stage 142: does the contrastive code add clinical information to the autoencoder's code, and the reverse? (no training; rules written 7 Dec about 09:00, before its code ran and before any result; the same request as stage 141)
+
+- **Why.** Stages 120 and 124 read the plasma markers and MMSE from each code on its own, and the autoencoder matched
+  the chart on every result (CLAIMS A6). Two codes at parity can still hold different parts of a marker. This stage
+  asks whether one code predicts what the other code's prediction leaves.
+- **The statistic, ΔR²** (target t, base code B, added code X, one view):
+  - t̂_B is B's kernel prediction of t: out of fold on the training subjects (5 folds), and from all training subjects
+    on the held-out ones. The residual is r = t − t̂_B.
+  - X's kernel readout is fitted to r on the training subjects and predicts r̂ on the held-out ones.
+  - ΔR²(X | B) = R²(t, t̂_B + r̂) − R²(t, t̂_B) on the held-out subjects: the share of t's variance X adds to B. It is
+    near 0 when X holds nothing about t that B lacks.
+  - The two views are read separately and averaged.
+- **Part A, the synthetic positive control (on the PC):** stage 141's bundles at 10 and 16 units, five fixed folds.
+  The targets are the seven true factors; B is the autoencoder and X the contrastive code of the same seed.
+  - **Rule Q.** The statistic **sees the known gap** if the contrastive code adds at least .05 to the autoencoder on
+    burden (median over seeds) at both widths, with every seed above 0. **Blind** if it adds less than .02 at both.
+    Otherwise partly.
+- **Part B, ADNI** (one CPU job, submitted only with the user's OK):
+  - **Targets**, each on the bank's main same-visit subjects that have it, through stage 117's pinned
+    `biomarker_graph.py` loaders:
+    - MMSE at the visit nearest the T1, within 180 days;
+    - plasma from the draw nearest the T1, within 180 days: log p-tau217, Aβ42/40, log NfL and log GFAP;
+    - diagnosis, coded CN 0, MCI 1, AD 2 (the manifest's group column, as stage 106; its three values);
+    - age at the T1.
+    - Described: APOE4 alleles, sex and years of education. There is no amyloid PET table, so plasma Aβ42/40 and
+      p-tau217 stand in for amyloid and tau.
+  - **Codes** (each view): the 64³ and 16³ autoencoders and the method's 14-unit chart (`c20_20k_s42_u14`).
+    Described: the 20-unit pick (s42) in the chart's place.
+  - Fitted on the training split, read on validation and test. Intervals come from 1,000 bootstrap resamples of the
+    held-out subjects, drawn once over all of them and shared by every target and code.
+- **Rule J, ADNI: does the chart add to the autoencoder?** Read only if Q sees the known gap; read with a caveat if Q
+  is partly. Ā_C is the mean over the seven targets of ΔR²(chart | autoencoder), for each autoencoder.
+  - **The chart adds** if Ā_C ≥ .02 for both autoencoders, each interval above 0.
+  - **It adds nothing** if |Ā_C| ≤ .01 for both, each interval within ±.02.
+  - Otherwise partly.
+- **Described:** ΔR² per target, view and autoencoder, with intervals; the reverse, ΔR²(autoencoder | chart); each
+  code's own R²; the pick in the chart's place; ridge beside the kernel; and on synthetic, every factor and the
+  reverse.
+- **Expectation** (written before any result; confidence low):
+  - Q sees the gap: the contrastive code adds .15–.45 on burden at 10 and 16 units, and little on the other factors.
+  - J adds nothing (|Ā_C| ≤ .01). The reverse is also near 0, perhaps slightly positive on age (stage 134: the 64³
+    autoencoder reads the brain's size well).
+- **Run.** Part A on the PC (`causal/stage142/`), about 10–20 minutes. Part B is one CPU-only Run:ai job
+  (`burden-s142`). Only aggregates come back.
+
+- **Code, 7 Dec about 09:15** (in `causal/stage142/`):
+  - `added_value.py` (87aa5e98256d): `synthetic` on the PC, `adni` on the cluster, `rules` on the PC. It imports stage
+    139's pinned `adni_anchors.py` (da8b2c4ebbc8) and `adni_confounding.py` (d63605f56b51), and stage 117's committed
+    `biomarker_graph.py` (b1cf8e46d59c, from 26143e8), all copied in unchanged.
+  - `test_added_value.py` (ea36b945e2ae): 5 tests pass on stand-in codes and tables.
+    - An added code holding the rest of a target adds, and noise adds nothing; the resampled ΔR² equals the point.
+    - Synthetic: an autoencoder missing burden is seen (Q "sees it"), and one holding it is "blind".
+    - Stand-in tables are read as stage 117 reads them (same-visit and exclusion rules, the 180-day windows, the logs,
+      diagnosis CN/MCI/AD only).
+    - ADNI: a chart holding more adds, an equal one adds nothing, and nothing shaped like a subject ID; J is read only
+      when Q sees the gap.
+  - `job_s142.sh` (e334e9db36c4), `submit_s142.sh` (5eff8405f5a8), `wait_s142.sh` (098bc53fa5d8), from stage 140's.
+- **Part B submitted 7 Dec at 09:53 as `burden-s142`**, after the user said "Yes". Every check passed, and the
+  five copies match the PC's.
+- **Part A read 7 Dec about 09:25** (`synthetic.json` e7ea0051d684, `rules_synthetic.txt` 3850b8c816d2). It ran
+  09:22–09:25 on the PC. **Q: sees it.**
+  - The contrastive code added to the autoencoder, median ΔR² over seeds (the autoencoder's own R² in brackets):
+    - 10 units: burden +.253 (every seed .221–.260; .62), sulcal +.177 (.57), ventricle +.088, thickness +.073,
+      temporal +.025, brain +.011, lr +.003;
+    - 16 units: burden +.243 (.239–.251; .63), sulcal +.164, ventricle +.072, thickness +.051, temporal +.016,
+      brain +.008, lr +.003.
+  - The reverse, the autoencoder added to the contrastive code: at most +.010 on every factor at both widths.
+  - **Expectation:** burden (.15–.45) right. "Little on the other factors" wrong: sulcal adds .16–.18, the ventricle
+    .07–.09 and thickness .05–.07.
+  - **Reading.** On the synthetic bank the statistic sees the known gap and more of it: the contrastive code holds
+    what the autoencoder misses on four of seven factors, and the autoencoder adds nothing the contrastive code lacks
+    about any factor. On ADNI, J is now readable.
+
+- **Part B read 7 Dec about 10:02.** The job ran 09:56–10:00 and was not preempted. `score.json` (4604af7a1248),
+  `rules.txt` (8bb42f3f4c93) and `rules.json` (e6773723d869) are in `causal/stage142/`, with nothing shaped like a
+  subject ID. **J: partly, by the width of its intervals; the points are near 0 both ways.**
+  - Subjects (training + held-out): MMSE 1,008 + 392; plasma 439 + 168; diagnosis 1,016 + 396; age 818 + 311.
+  - **Rule J** (Q sees the known gap, so J is read): the mean ΔR² over the seven targets of the chart added to the
+    64³ autoencoder is +.008 [−.014, +.029], and to the 16³ −.001 [−.025, +.021]. Both points are within ±.01, but
+    the intervals reach past ±.02, so J is partly rather than "adds nothing".
+  - **Described:**
+    - The reverse, each autoencoder added to the chart: −.007 [−.021, +.008] and −.002 [−.021, +.016].
+    - The 20-unit pick in the chart's place: −.006 and −.013.
+    - Per target, the chart added to the 64³ (to the 16³):
+      - diagnosis +.045 [+.008, +.080] (+.032 [−.006, +.065]);
+      - MMSE +.042 [+.003, +.083] (+.023 [−.017, +.062]);
+      - age +.011 and +.015; p-tau217 +.015 and +.003; GFAP +.008 and −.008;
+      - NfL −.033 and −.013; Aβ42/40 −.033 and −.060 (no code reads it: R² ≤ .02).
+    - Each code's own R², the chart against the 64³ and 16³:
+      - diagnosis .20 against .13 and .16; MMSE .14 against .10 and .12; p-tau217 .19 against .14 and .15;
+      - age .47 against .47 and .44; NfL .20 against .26 and .24; GFAP .15 against .12 and .12.
+    - Described targets: sex (the autoencoders .46–.47, the chart .42; the chart adds −.02); education and APOE4 near
+      0.
+  - **Expectation** (adds nothing, |Ā_C| ≤ .01; the reverse near 0): the points right, the verdict partly (the
+    intervals were wider than I allowed).
+  - **Reading.** Read jointly, the contrastive content the autoencoder lacks (stage 141) adds nothing on average to
+    MMSE, the plasma markers, diagnosis and age. The only hints are diagnosis and MMSE (+.04 against the 64³, with
+    intervals above 0). Their own readouts lean the same way (the chart .20 and .14 against .13 and .10). Those two are
+    where a follow-up would look first.
+
+### Stage 143: what is the contrastive content the autoencoders lack on ADNI? (no training; rules written 7 Dec about 10:08, before its code ran and before any result; the user said "Sure let's do that" to a stage that reads stage 141's contrastive-only content against every label and scan-quality measure and maps where in the image it lives, and asked at which resolution stages 141 and 142 ran: 3 mm)
+
+- **Why.**
+  - Stage 141: the 64³ and 16³ autoencoders cannot predict 10–14% of the 20-unit codes' reproducible content (G
+    +.140 and +.103).
+  - No FreeSurfer measure, plasma marker or age shows it (stages 138, 139 and 142). The only hints are diagnosis and
+    MMSE (+.04, stage 142).
+  - Two readings remain: anatomy no label measures, or nuisance that a session's two scans share (the head's position
+    in the box, registration, session-level contrast). A code trained to agree across views keeps either.
+  - One clue: the 16³ autoencoder sees 12 mm cells, yet it leaves less (.10) than the 64³ (.14). So the content may be
+    coarse rather than fine.
+- **The content, built without labels.** Per view, on all 1,552 subjects, with stage 141's five fixed folds:
+  - Y is seed 42's 20-unit code (the method's pick; stage 131's 3 mm export).
+  - E is the two autoencoders' codes side by side (28 units). Y′ is seeds 1 and 2 side by side (40 units).
+  - For each fold, stage 142's `base_and_added` (pinned): Y's residual on E, out of fold within the other folds; Y′'s
+    kernel readout fitted to it; the fold's prediction R̂.
+  - R̂ is the part of seed 42's code that the autoencoders cannot predict and the other seeds can: the
+    contrastive-only content. Its principal directions are fitted on all subjects, with each subject's scores on the
+    top three.
+- **Label families**, each on the subjects that have it:
+  - **anatomy:** stage 138's 253 FreeSurfer measures, icv-adjusted (stage 139's `own_parts.table`), and log icv;
+  - **clinical:** age, sex, education, APOE4 alleles, diagnosis (CN, MCI, AD) and MMSE (stage 142's loaders);
+  - **acquisition:** site, the T1 and FLAIR protocol families, the ADNI4 protocol, phase and field strength, one-hot
+    (stage 125's pinned `adni_audit.py`);
+  - **scan statistics:** each view's noise, spread and skewness (stage 125's pinned `nuisance.py`);
+  - **geometry:** each view's brain-mask volume and centroid in the bank's box.
+  - Described: plasma (p-tau217, Aβ42/40, NfL, GFAP) on its 607 subjects.
+- **Readout.** A family's R² for a direction's score: ridge (penalty by leave-one-out on the fitting folds), pooled
+  over five folds of the family's subjects.
+- **Rule D: is the content concentrated?** D is the share of R̂'s variance in its top three directions, averaged
+  over the views.
+  - **Concentrated** if D ≥ .60.
+  - **Diffuse** if D < .40.
+  - Otherwise partly.
+- **Rule N: what is the first direction?** Per view, for R̂'s first direction:
+  - **named by a family** if that family reads it at R² ≥ .30, at least .10 above every other family;
+  - **shared** if two or more families read it at ≥ .30, within .10 of the best;
+  - **unnamed** if no family reaches .20;
+  - otherwise weakly named (the best between .20 and .30).
+  - N's verdict is the views' if they agree, otherwise "views differ". A name in acquisition, scan statistics or
+    geometry reads as nuisance; one in anatomy or clinical reads as content.
+  - **Amended 7 Dec about 10:09, before any code ran,** on multiview-crl-62's caveat. Scan statistics carry anatomy
+    on these scans: stage 125's trained codes read them at .13–.80, the untrained twins at .10–.27. A brain mask's
+    volume carries the brain's size. So for scan statistics and geometry, N uses each family's gain over anatomy,
+    R²(anatomy and the family together) − R²(anatomy), on the subjects with both. Acquisition, clinical and anatomy
+    use their own R². icv moved from geometry to anatomy.
+- **Where in the image** (described): per view, the correlation over subjects between each of the top three scores
+  and each voxel of the bank's scans, inside the population brain mask.
+  - The threshold is the 95th percentile of the largest |r| over 20 permutations of the scores.
+  - The maps (`maps.npz`, aggregates over 1,552 subjects, nothing per subject) come back to the PC and are shown as
+    slices through the largest |r|.
+- **Replica:** stage 141's held-out P(seed 42 | 64³) and P(seed 42 | 16³), kernel, both views, within .005 (fitted
+  on the training split, read on validation and test). Otherwise nothing is read.
+- **Described:**
+  - the share of seed 42's variance that R̂ holds, beside stage 141's G;
+  - directions 2 and 3 by N's wording;
+  - every family's R² per direction and view, and all families together;
+  - the plasma family;
+  - the 64³ autoencoder alone as E.
+- **Expectation** (written before any result; confidence low):
+  - The replica is exact, and R̂ holds .08–.14 of seed 42's variance.
+  - D is partly or concentrated: the first direction carries most of the content.
+  - N names the first direction by geometry or acquisition (nuisance the two scans share), not by anatomy. The 16³
+    autoencoder leaving less suggests coarse content, such as the head's position in the box. Its map would then be
+    a smooth gradient across the box, not a structure.
+- **Run.** One CPU-only Run:ai job (`burden-s143`), about 30 minutes, submitted only with the user's OK.
+  - It reads the exports, both autoencoders, the bank's images and the tables on the cluster.
+  - `score.json` and `maps.npz` (aggregates) come back, each checked for subject IDs.
+- **Ready 7 Dec about 10:13. Submitted 7 Dec at 10:23 as `burden-s143`**, after the user said "Yes" to submitting it
+  at 3 mm while the 2 mm step is written. Every check passed, and the eleven copies match the PC's. Files in
+  `causal/stage143/`:
+  - `name_content.py` (fcbf9d40fcc7): `score` on the cluster, `rules` and the figures on the PC.
+  - Its nine pinned modules, copied in unchanged:
+    - from stage 139: `adni_anchors.py` da8b2c4ebbc8, `shared_measures.py` bc51d9a6b49d, `adni_confounding.py`
+      d63605f56b51, `own_parts.py` 11daf0021267;
+    - from stage 141: `code_to_code.py` 161ddf192cb7;
+    - from stage 142: `added_value.py` 87aa5e98256d, and stage 117's `biomarker_graph.py` b1cf8e46d59c;
+    - from stage 125: `adni_audit.py` c9dd99300fd3 and `nuisance.py` a40e0127a372 (unchanged since 4 Dec, per
+      multiview-crl-62).
+  - `test_name_content.py` (c18307cd17a6): 5 tests pass on stand-in data.
+    - The content is what the seeds share and the autoencoders lack: the first direction is the contrastive-only
+      factor (R² > .7), not the shared ones (< .2).
+    - A family's R²; a scan-statistics family that repeats anatomy gains nothing over it; a geometry family with
+      its own driver does.
+    - N, D and the reading on constructed numbers.
+    - The bank's rows are matched by ID in any order; stage 125's statistics run; the maps peak where the score
+      lives, above the shuffles' threshold.
+    - The replica, and nothing read when it fails.
+  - `job_s143.sh` (4796925a9838): `maps.npz` is checked in the job (64³ float16 maps; no key shaped like an ID)
+    before it may leave.
+  - `submit_s143.sh` (38f4ca615fcb) and `wait_s143.sh` (3263abbad65e), from stage 142's.
+
+- **Read 7 Dec about 10:29.** The job ran 10:23–10:27 and was not preempted. `score.json` (7914ee0252bc), `rules.txt`
+  (b9e2b156142e) and `maps.npz` (331b141c6a1c; 8 maps, 64³ float16, checked in the job) are in `causal/stage143/`,
+  with figures in `figures/`. **D partly; N unnamed: the content is diffuse, and no label family names it.**
+  - **Replica exact:** 4 of 4 within .005.
+  - Subjects per family: anatomy 982, clinical 1,120, acquisition, scan statistics and geometry 1,552, plasma 607;
+    788 with every family.
+  - **The content.**
+    - With both autoencoders as E, P(seed 42 | E) is .737 (T1) and .758 (FLAIR); the other seeds add .062 and .057.
+    - With the 64³ alone, P is .633 and .652, and the seeds add .164 and .159.
+    - So the two autoencoders together hold more than either; the 16³ holds part of what the 64³ misses.
+  - **Rule D:** the top three directions hold .39 (T1) and .42 (FLAIR), mean .405: partly, just above diffuse. The
+    first direction alone holds .17–.18.
+  - **Rule N:** the first direction is unnamed in both views.
+    - Anatomy reads it best, at .18 (T1) and .14 (FLAIR), under the .20 that "weakly named" needs.
+    - Clinical +.01; acquisition +.01 and +.03; scan statistics beyond anatomy +.02 and +.01; geometry beyond anatomy
+      .00.
+    - All families together .14 and .13.
+  - **Described.**
+    - Second directions: T1 unnamed (anatomy .18, acquisition .08); FLAIR weakly named by anatomy (.23).
+    - Third directions: unnamed (anatomy .06 and .17).
+    - Plasma reads none (≤ .00). With the 64³ alone as E, the first direction is unnamed in both views.
+  - **Maps.** Peak |r| .19–.24 against shuffle thresholds of .11–.12, with 1.0–2.4% of the 55,766 brain voxels
+    beyond them.
+    - The T1 first direction is a band of negative correlation along the deep white matter above the corpus
+      callosum and around the ventricles, with faint positive cortex and cerebellum.
+    - The FLAIR second direction is positive along the midline and ventral brain.
+    - These are coherent structures, not a gradient across the box.
+  - **Expectation:** replica right. The share was wrong: .057–.062 with both autoencoders (I expected .08–.14) and
+    .16 with the 64³ alone. D right (partly). **N wrong:** I expected geometry or acquisition (shared nuisance).
+    Geometry adds .00 beyond anatomy, and acquisition at most .08.
+  - **Reading.**
+    - The contrastive-only content is not head position, scanner, protocol or scan statistics. It is spread over many
+      directions.
+    - FreeSurfer's regional measures read it only weakly (.14–.23), and the maps put it in tissue (deep white
+      matter, midline structures).
+    - That is consistent with anatomy that volumes and thickness do not summarize, such as tissue intensity or
+      contrast in white matter. It is a reading of the maps, not a test.
+    - It also fits the user's view that fine anatomical detail is what the autoencoder misses. Stage 144 asks
+      whether 2 mm makes the gap larger.
+
+### Stage 144: at 2 mm, does the autoencoder miss more of the contrastive content, and is it then anatomy? (a 2 mm autoencoder and stages 139–143's comparisons at both resolutions; rules written 7 Dec about 10:24, before its code ran and before any result; the user said "I think we need to run everything at a higher resolution because that's where the fine information is", then "Yes" to these rules, with stage 143 run at 3 mm meanwhile)
+
+- **Why.**
+  - At 3 mm, the autoencoders cannot predict 10–14% of the contrastive codes' reproducible content (stage 141), but no
+    label shows what it is (stages 138, 139 and 142).
+  - The user's reading: the fine information is at a higher resolution.
+  - 2 mm is the step that exists: stage 131's codes, three seeds on `bank_n4_96`. Stage 140 found them reading the
+    own parts slightly better (+.024), with nothing to compare against. A 2 mm autoencoder makes the comparison like
+    for like.
+  - 1 mm would need a new bank, a redesigned encoder and about 50–70 A100 hours per seed. It is proposed only if 2 mm
+    shows a trend (the gate below).
+- **Part A, the FLAIR protocols** (aggregate counts, CPU).
+  - Each kept subject's FLAIR protocol family is its series description, as read by stage 125's pinned
+    `adni_audit.subjects`.
+  - A family is 3D if its name contains "3d", otherwise 2D.
+  - Counted overall, by split and by phase, with the T1 families beside them.
+  - The contrastive code keeps only what both scans share, so a 2D FLAIR with thick slices caps how fine the shared
+    content can be.
+- **Part B, the 2 mm autoencoder** (one A100 job).
+  - Stage 120's `train.py` (aca825732bfd), copied with one change: the edge is 96, so the bottleneck after the four
+    stride-2 convolutions is 6³ instead of 4³.
+  - Everything else is unchanged: 14 units, one network per view, the loss, the optimizer, batch 32, seed 42, at most
+    1,000 epochs, stopping after 50 without a new low.
+  - It is trained on `bank_n4_96` as stored, as stage 120 trained on `bank_n4_64`. Its untrained network is exported
+    too.
+  - Only the input changes, as stage 131 changed only the bank (multiview-crl-62 reached the same choice). Each
+    final cell spans 16 voxels: 32 mm at 2 mm against 48 mm at 3 mm. The linear map takes 13,824 values instead
+    of 4,096.
+  - The training split sits on the GPU at once: about 4 GB per view at 96³, so it needs an A100.
+  - There is no 16³-style autoencoder at 2 mm (it would need its own pooling factor of 6). The comparison is with
+    the full-resolution autoencoder only.
+  - **Precondition C:** each view stops on patience before the cap. Otherwise part C is not read.
+- **Part C, the comparisons at both resolutions** (one CPU job, after B).
+  - At each resolution:
+    - the three 20-unit seeds (42, 1 and 2): at 3 mm stage 90 C's, at 2 mm stage 131's, both from
+      `adni/stage131/exports/`;
+    - the autoencoder: the 64³ one at 3 mm (stage 120), the new one at 2 mm;
+    - the image's 64 PCA scores from each bank.
+  - Every representation must hold the same subjects in the same order, or the job stops.
+  - Each statistic is computed at both resolutions on the same held-out subjects with the same 1,000 resamples, so
+    each 2 mm − 3 mm difference has a paired interval.
+  - **C1, code to code** (stage 141's statistic): G is the median over seeds of the seed's ceiling (its partners cut
+    to 14 components) minus P(seed | autoencoder). ΔG = G(2 mm) − G(3 mm).
+    - **Rule G2:** **the gap grows** if ΔG ≥ +.03 with its interval above 0; **shrinks** if ΔG ≤ −.03 with its
+      interval below 0; **level** if |ΔG| ≤ .01 with its interval within ±.03; otherwise unresolved.
+  - **C2, clinical** (stage 142's statistic and targets): the seed-42 code added to the autoencoder. No 2 mm chart
+    exists, so the code stands in for it at both resolutions. Ā is the mean ΔR² over the seven targets.
+    - **Rule J2, at 2 mm:** **the code adds** if Ā ≥ .02 with its interval above 0; **adds nothing** if |Ā| ≤ .01
+      with its interval within ±.02; otherwise partly.
+  - **C3, own parts** (stages 139–140's targets at k = 5; readable by either image): D is the mean over readable own
+    parts of R²(autoencoder) − the seeds' median R², averaged over the views.
+    - **Rule O2, at 2 mm:** **reconstruction falls behind** if D ≤ −.03 with its interval below 0; **better** if D ≥
+      +.03 with its interval above 0; **no difference** if |D| ≤ .01 with its interval within ±.03; otherwise partly.
+  - **C4, naming** (stage 143's construction with one autoencoder): Y is seed 42, E the autoencoder, and the
+    partners seeds 1 and 2, all at 2 mm. The label families, readouts and maps (96³) follow stage 143, with its
+    amendment.
+    - **Rules D and N at 2 mm,** in stage 143's wording. The 3 mm reference is stage 143's 64³-alone variant.
+- **Replicas** (otherwise part C is not read):
+  - the 3 mm side reproduces stage 141's P(seed | 64³) for the three seeds, both views, within .005;
+  - stage 140's own-part R² for the codes and images at k = 5 within .005;
+  - stage 142's ΔR²(s42 | 64³) per target and view within .005.
+- **The gate for 1 mm.** 1 mm is proposed only if G2 says the gap grows, O2 that reconstruction falls behind, or J2
+  that the code adds. Otherwise it is not proposed: 2 mm then shows no trend for 1 mm to extend.
+- **Described:** every number at both resolutions and their differences; G, Ā and D per seed; C4's other directions
+  and families; the FLAIR counts beside C1's gap within each FLAIR group (2D and 3D).
+- **Expectation** (written before any result; confidence low):
+  - A: 2D FLAIR (ADNI's earlier axial protocol) in 30–70% of subjects.
+  - B: C holds, with best epochs 30–60 (stage 120: 32–33) and under an hour of training.
+  - G2 level or unresolved: the codes gain a little at 2 mm, and the autoencoder gains about as much.
+  - J2 adds nothing.
+  - O2 no difference or partly (D at 3 mm about +.01; at 2 mm about −.01).
+  - C4 names the same family as stage 143 at 3 mm.
+  - So 1 mm is probably not proposed.
+- **Run.** One Run:ai A100 job (`burden-s144`, 32 cores), parts A, B and C in turn, as stage 120 ran its training
+  and comparison in one job. It is submitted only with the user's OK.
+  - Only aggregates come back, each checked for subject IDs: `flair.json`, `training.json`, `score.json` and
+    `maps.npz` (96³ float16 maps, checked in the job).
+- **Ready 7 Dec about 10:30. Submitted 7 Dec at 10:38 as `burden-s144`** (A100, 32 cores), after the user said
+  "yes". Every check passed, and the thirteen copies match the PC's. Files in `causal/stage144/`:
+  - `train_ae.py` (50802dca847a): stage 120's `train.py` with the 96³ edge (the diff is the edge, the cell count and
+    the two linear maps).
+  - `high_res.py` (aee10f7206df): parts A and C, and the rules on the PC. It imports ten pinned copies, unchanged:
+    stages 139–143's modules and stage 125's two.
+  - `test_high_res.py` (9a4a74b40bde): 7 tests pass.
+    - Only the two linear maps change shape against stage 120's network, and the 96³ forward pass gives 14 values.
+    - A two-epoch training run on stand-in 96³ volumes writes stage 120's exports.
+    - G2, J2, O2 and C on constructed cases.
+    - C1 sees a gap that grows when the 2 mm autoencoder misses factors the 3 mm one holds.
+    - D over the readable own parts.
+    - FLAIR counts from stand-in tables (2D/3D by split and phase, no IDs).
+    - The rules with their three replicas, and nothing read when C fails.
+  - `job_s144.sh` (a2c7f8e43705), `submit_s144.sh` (9964e46aa031; A100, 32 cores), `wait_s144.sh` (fcb7050a6483;
+    it waits up to 120 quiet minutes, since training logs only at each view's end).
+
 ### Not scored: stage 79 (scored in stage 89 C, 27 Nov; the section below is the earlier note)
 
 - Stage 74's width sweep repeated on the drawn bank (do the label-free width rules land on 11?). Its three Run:ai jobs
@@ -6636,10 +8354,25 @@ Repo-wide conventions are in `CLAUDE.md` at the root.
 | 124 | does stage 120's 64³ autoencoder look like the contrastive codes in stages 117–121's analyses, and what separates p-tau217 from the image? | P: the autoencoder carries p-tau217 too (p 6.7e-4 / 4.5e-5 beyond age and sex; NfL too); F survives (.82 → .81); S jointly (NfL alone .61, MMSE alone .61, both .94 of 18 keys). The marker results are not specific to contrastive training | – |
 | 126 | with 32 shared directions instead of 14, do the 64- and 256-unit codes carry marker information or image links the 14-unit autoencoder does not? | No. M: nothing new at either width (p-tau217 6/6 as before; Aβ42/40 0 and 1 of 6; the kernel test loses NfL, 2 and 0 of 6, while the linear test keeps it 6/6). D: no marker adjacent to the image under both tests; NfL–image shares fall (.50 → .14, .22 → .08), MMSE–image rise | – |
 | 129 | charted with the method's chart (after the 32-component reduction) at 14 and 17 units, do the 64- and 256-unit codes show marker information or image links the autoencoder does not? | No. M not shown (Aβ42/40 at most 3 of 6); K: the kernel test's NfL restored at 64 units (5, 6 of 6), partly at 256 (4 of 6), so stage 126's loss was power; D none. Charts lossy (worst rebuild .37–.74) | – |
+| 127 | does ADNI's calibrated width stop growing between 256 and 512 units? | Rule Y levels off: T_512 17.01 against T_256 16.78 (+0.24; by seed +0.09, +0.49, +0.65); raw median 18.53 against 18.07. The gain per doubling falls from 1.1 to 0.2: a plateau at about 17 | – |
+| 132 | do the wide ADNI codes (64, 256, 512 units) remove simulated anatomical confounding as well as the narrow ones? | W: the same at every width (32 directions .38 / .36 / .33 against .37; 14 directions about .06 less); T: training matters (twins .14, .19). Replica exact (396 of 396) | – |
+| 133 | why does the synthetic autoencoder's causal disadvantage not transfer to ADNI? | Z: z-scoring removes the synthetic gain, not bias or noise. V: ADNI's autoencoder is as view-specific as the synthetic one (.64 against .70). P: the benchmark sees a missing factor (−.11). The objectives differ on shared low-variance factors; ADNI's weak factors are missed by both | – |
+| 144 | at 2 mm, does the autoencoder miss more of the contrastive content (G2), fall behind on own parts (O2), or miss clinical information (J2)? A 2 mm autoencoder first; the FLAIR protocols counted | rules written 7 Dec about 10:24; ready about 10:30 (7 tests pass); submitted 10:38 as `burden-s144` | – |
+| 143 | what is stage 141's contrastive-only content: concentrated (D)? named by anatomy, clinical, acquisition, scan statistics or geometry (N)? where in the image? | rules written 7 Dec about 10:08 (amended 10:09); submitted 10:23; read about 10:29 | D partly (top three .39/.42); N unnamed (anatomy reads the first direction at .18/.14; acquisition, scan statistics and geometry ≤ .03 beyond anatomy); maps in deep white matter (T1) and midline (FLAIR). Replica exact |
+| 142 | does the chart predict what the autoencoder's prediction of a clinical target (MMSE, plasma, diagnosis, age) leaves, and the reverse (J)? Synthetic control Q first | rules written 7 Dec about 09:00; part A read about 09:25: Q sees it (the contrastive code adds +.25 on burden at 10 and 16 units; the autoencoder adds at most +.01 anywhere); part B read about 10:02 | J partly: the chart adds +.008 and −.001 on average (intervals past ±.02); hints on diagnosis and MMSE (+.04 to the 64³) |
+| 141 | does the contrastive code hold content the autoencoder's code cannot predict, against another seed's yardstick (M)? Synthetic control P first | rules written 7 Dec about 09:00; part A read about 09:21: P sees it (gap +.066 at 10 units, +.150 at 16; own parts close 73–77%); part B read about 10:02 | M misses some: G +.140 [+.125, +.154] (64³) and +.103 [+.092, +.114] (16³); what the content is remains open |
+| 140 | does 2 mm training make wmh's own part readable from T1, i.e. shared (W), and do the 2 mm codes read the table's own parts better (R)? A gate for a 2 mm autoencoder | rules written 7 Dec about 08:30; submitted 08:55; read about 09:05 | W unresolved (wmh's own part from T1 .048, Δ +.050 [−.009, +.107]); R unresolved (D2 +.024 [+.011, +.037], seeds apart); gate: neither a 2 mm autoencoder nor 1 mm. Replicas exact |
+| 139 | do ADNI's codes read the own parts of FreeSurfer's measures (the residual on the table's top 5 components), and does the autoencoder fall behind there (O)? | rules written 7 Dec about 00:52; submitted 07:46; read about 08:00 | O partly, on the autoencoders' side: +.022 (64³) and +.030 (16³) over the 14-unit chart on 38 own parts, inside the contrastive codes' spread; FLAIR's wmh own part (image .29) is missed by the chart and the 64³ alike. Replicas exact |
+| 138 | across FreeSurfer's whole table, does each ADNI code read anatomy equally from either scan (S), and does the autoencoder fall behind on small structures (G)? | rules written 6 Dec about 20:20; ready about 20:26 (6 tests pass); UCSFFSX7 copied to the cluster and `burden-s138` submitted 6 Dec about 23:34, with the user's OK; read 23:45 | replica exact; 254 measures, 192 readable. **S unreadable** (the scans differ too little across structures; slopes described: contrastive −.03 to +.07, autoencoders +.21 / +.36). **G partly, with no small-structure deficit** (−.004). Family medians: autoencoders within .02 of the chart. Transfer: contrastive .90–1.07 with no adaptation; autoencoders need a map (.78–.93) |
+| 137 | do region-crop views (S13's design) make an image code complete at \|C\|? Step A: does each crop show only its factors? | Gate fails twice, so the stage stops before training. C and T (kept outside .32) are fine. L leaks brain .53 because the lesion's "fixed" position follows the white matter; V leaks brain .16 at its outer shell. Closed 6 Dec as a limit, at the user's OK; no new bank | – |
+| 136 | does a 16-unit autoencoder close stage 123's gap (seeds 76–80, against stage 99's c16)? | submitted 5 Dec 17:54. Preempted at 19:30 by Run:ai's bin packing, with runs at steps 10,000–14,000. The restart stopped on the first attempt's run folders, so no run finished and nothing was scored. The restart-safe rerun `burden-s136-ae16-r1` was submitted 6 Dec about 23:33 and read 7 Dec 01:50 | **W: width does not close it** (+.090 / +.111 against C16); **K: still loses three** (median 3; C16 0). The objective, not the width. Burden's own part is never read (−.08 / −.03); AE16 is complete in 0 of 5; style .86 |
+| 135 | how much of stage 123's synthetic adjustment gap comes from lesion burden (true factors or noise added to each code; per-factor readout; spectra)? | B partly: burden closes .55–.59 of the gap (own part .32–.42); the six other factors close all of it. Every autoencoder code has three weak own parts (burden, thickness, and sulcal in T1 or ventricle in FLAIR). Style costs nothing once the factors are given. Collapse diagnostics cannot see failures. Replicas exact. The one-factor reading of 133–134 is withdrawn | – |
+| 134 | does the autoencoder keep ADNI's large anatomy as the contrastive codes do, and lose the weak factors? | L partly (icv, ventricle within .03; brain −.07 in T1); W unresolved (wmh +.02 / −.09; 16³ autoencoder better). The autoencoder holds the same anatomy as the codes; no ADNI factor is dropped by one objective and kept by the other. Replica exact | – |
 | 119 | does making MMSE a sink (no outgoing edges) change the consensus graphs (charts, 16 + 20 top 14, 64, 256)? | No adjacency changes in any of 320 graphs (PC or FCI); MMSE–image becomes image → MMSE in every consensus, FCI's education o-> MMSE becomes education → MMSE, and at 64 units FCI's one-test NfL–image turns to image → NfL. 318 of 320 earlier graphs reproduce (2 untrained-twin FCI kernel graphs at 64 units differ at APOE4–p-tau217) | – |
 | 118 | do the wide ADNI codes (64 and 256 units, three seeds, top 14 shared directions) carry the narrow codes' plasma-marker information, and is the consensus graph the same? | W1 keeps at both: p-tau217 and NfL beyond age and sex in 6/6 and 6/6 (64 units), 6/6 and 5/6 (256); twins at most 1/6. The narrow codes through the same construction 2/4, their charts 4/4. W2: the same at 256 (age, sex, MMSE); loses MMSE at 64 (kernel test only). No plasma marker is adjacent to the image at any width; wider twins link MMSE more often | – |
 | S15 | is the kernel test calibrated as stages 115b–117b run it (KCI, median widths, gamma null)? | calibrated: under the null it rejects 1.3–2.0% at α .01 (4.7–6.3% at .05) at 570, 456 and 163 rows, marginal and given age and sex; its p-values match 1,000 permutations (98% same decision) and causal-learn's slow spectral null (100%) | – |
 | 114 | does ADNI's calibrated width stop growing between 128 and 256 units? | rule X levels off (16.78 against 15.65, +1.13); per doubling 3.10, 1.41, 1.13; all three seeds rise about 2.5 from 64 to 256, so slow growth, not a stop | – |
+| 131 | does training the recipe at 2 mm (`bank_n4_96`, 20 units, seeds 42, 1, 2) read FreeSurfer's fine anatomy better than at 3 mm? | T unresolved (thickness +.015 / +.010; hippocampus −.012 / −.054, FLAIR apart below; nothing gains), K keeps (every Δ > −.05); replica of 105 exact; described: WMH +.06 / +.08 (apart above) | – |
 | 130 | does a 2 mm ADNI image carry FreeSurfer anatomy that the 3 mm image does not (whole-image linear readout; the gate for training at 2 mm)? | no gain: thickness .15 → .16 / .19 → .19, hippocampus .45 → .45 / .46 → .46, every difference under .02; step 2 not proposed; bank_n4_96 built (same 1,121 / 275 / 156 subjects) | – |
 | 123 | on the synthetic main bank, is a reconstruction code (the recipe's encoder, one decoder per view) as complete, as free of style and as good an adjustment set as the contrastive code at 8 and 10 units? | I: contrastive identifies more (complete 0 vs 6 at 8 units, 0 vs 10 at 10); S: reconstruction keeps style (median excess .84 vs .01–.02); E: contrastive the better adjustment set (bias .19–.21 vs .07–.09); discovery F1 .59–.62 vs .92–.95 | – |
 | 128 | when treatment also depends on the T1 protocol (an instrument), does adjusting for the 64³ autoencoder cost more than adjusting for the chart? | design failure: the calibration fails (W+P's bias 0.95 × W's, needs ≥ 1.10), so rule P is unreadable; described Δ +.16 / +.07, in the predicted direction but within the noise (the twin swings −.12 → 1.05) | – |

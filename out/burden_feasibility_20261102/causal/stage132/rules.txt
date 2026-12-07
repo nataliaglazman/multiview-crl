@@ -1,0 +1,11 @@
+== Stage 132 rules (task G, all subjects, rbf)
+   replica (stage 112b's sets against stage 122): 396 equal, 0 differ
+   calibrated tasks (anchors remove .80 or more, all subjects): G, O:hippocampus, O:thickness, O:wmh
+   narrow codes (16, 20, 32 units x 2 views): median 0.366 (range 0.35-0.39)
+-- 64 units: d32 code 0.38 (0.34-0.40); d32 twin 0.14 (0.01-0.21); d14 code 0.31 (0.29-0.33); d14 twin 0.16 (0.04-0.23); held-out d32 code 0.31
+   W: d = +0.009 => the same; T: code - twin = +0.240 => training matters
+-- 256 units: d32 code 0.36 (0.34-0.36); d32 twin 0.19 (0.11-0.26); d14 code 0.29 (0.25-0.30); d14 twin 0.18 (0.10-0.26); held-out d32 code 0.29
+   W: d = -0.009 => the same; T: code - twin = +0.165 => training matters
+-- 512 units: d32 code 0.33 (0.31-0.34); d14 code 0.28 (0.25-0.31); held-out d32 code 0.26
+   W: d = -0.037 => the same; T: no twin
+   image PCA (64): 0.35 / 0.43

@@ -1,0 +1,1 @@
+ok: 8 maps, 64^3 float16, keys T1_d1_on_T1 T1_d2_on_T1 T1_d3_on_T1 T1_d1_on_FLAIR FLAIR_d1_on_T1 FLAIR_d1_on_FLAIR FLAIR_d2_on_FLAIR FLAIR_d3_on_FLAIR

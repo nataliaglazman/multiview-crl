@@ -1,0 +1,44 @@
+== Stage 123: a reconstruction code against the contrastive code at the same width and seeds, synthetic main bank
+   the recipe's encoder in both; reconstruction trains one decoder per view, contrastive is the recipe; T1 / FLAIR
+
+-- Rule I, identification: complete codes (stage 96's kernel readout) of 10
+  8 units: reconstruction 0, contrastive 6 (linear hold rule, described: 0 and 5)
+  10 units: reconstruction 0, contrastive 10 (linear hold rule, described: 0 and 10)
+rule I: the contrastive code identifies the causes more often
+
+-- Rule S, style: per code the largest own-style R² above the other view's; median per arm
+  8 units: reconstruction median 0.84 (range 0.79 to 0.86); contrastive median 0.01 (described)
+  10 units: reconstruction median 0.84 (range 0.82 to 0.86); contrastive median 0.02 (described)
+rule S: reconstruction keeps each view's style
+
+-- Rule E, adjustment: mean effect bias over the 10 codes (rbf learner), reconstruction − contrastive
+  8 units: T1 0.191 against 0.090 (+0.102); FLAIR 0.213 against 0.084 (+0.130)
+  10 units: T1 0.185 against 0.080 (+0.105); FLAIR 0.201 against 0.073 (+0.128)
+rule E: the contrastive code is the better adjustment set
+  for scale: tabular covariates alone 0.599, the true factors -0.005
+
+-- Described: image–tabular discovery F1 (rbf decoder), mean over the 10 codes
+  8 units: reconstruction 0.620 / 0.591, contrastive 0.918 / 0.925
+  10 units: reconstruction 0.620 / 0.598, contrastive 0.949 / 0.952
+
+-- Described: seed by seed (kernel last value T1 / FLAIR; complete?)
+  s6   ae8 -0.04 / -0.04 incomplete | c8 +0.67 / +0.67 complete
+  s7   ae8 -0.08 / -0.03 incomplete | c8 +0.11 / +0.12 incomplete
+  s8   ae8 -0.05 / -0.02 incomplete | c8 +0.28 / +0.27 incomplete
+  s9   ae8 -0.05 / -0.05 incomplete | c8 +0.07 / +0.07 incomplete
+  s10  ae8 -0.04 / -0.03 incomplete | c8 +0.66 / +0.61 complete
+  s11  ae8 -0.03 / -0.03 incomplete | c8 +0.64 / +0.60 complete
+  s12  ae8 -0.04 / -0.02 incomplete | c8 +0.63 / +0.62 complete
+  s13  ae8 -0.04 / -0.02 incomplete | c8 +0.62 / +0.63 complete
+  s14  ae8 -0.09 / -0.02 incomplete | c8 +0.19 / +0.20 incomplete
+  s15  ae8 -0.05 / -0.03 incomplete | c8 +0.59 / +0.56 complete
+  s66  ae10 -0.07 / -0.02 incomplete | p10 +0.60 / +0.58 complete
+  s67  ae10 -0.06 / -0.03 incomplete | p10 +0.66 / +0.63 complete
+  s68  ae10 -0.06 / -0.03 incomplete | p10 +0.63 / +0.62 complete
+  s69  ae10 -0.04 / -0.02 incomplete | p10 +0.65 / +0.62 complete
+  s70  ae10 -0.04 / -0.02 incomplete | p10 +0.65 / +0.65 complete
+  s71  ae10 -0.06 / -0.04 incomplete | p10 +0.66 / +0.65 complete
+  s72  ae10 -0.07 / -0.04 incomplete | p10 +0.60 / +0.60 complete
+  s73  ae10 -0.05 / -0.05 incomplete | p10 +0.61 / +0.64 complete
+  s74  ae10 -0.04 / -0.03 incomplete | p10 +0.62 / +0.61 complete
+  s75  ae10 -0.06 / -0.03 incomplete | p10 +0.66 / +0.64 complete

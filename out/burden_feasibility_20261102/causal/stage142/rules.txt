@@ -1,0 +1,31 @@
+== Stage 142: does one code predict what the other's prediction leaves? (kernel readout; dR2)
+   A, synthetic (five folds over 1,000 subjects; views averaged): median over seeds of each factor's dR2
+     10 units, contrastive added to the autoencoder: brain +0.011 (base 0.96); ventricle +0.088 (base 0.84); burden +0.253 (base 0.62); thickness +0.073 (base 0.85); temporal +0.025 (base 0.84); lr +0.003 (base 0.92); sulcal +0.177 (base 0.57)
+     10 units, autoencoder added to contrastive: brain +0.001 (base 0.98); ventricle +0.003 (base 0.95); burden +0.002 (base 0.90); thickness +0.002 (base 0.97); temporal +0.002 (base 0.95); lr +0.003 (base 0.94); sulcal +0.010 (base 0.87)
+        burden, contrastive added, per seed: +0.246, +0.251, +0.257, +0.254, +0.221, +0.260, +0.259, +0.246, +0.256, +0.252
+     16 units, contrastive added to the autoencoder: brain +0.008 (base 0.96); ventricle +0.072 (base 0.85); burden +0.243 (base 0.63); thickness +0.051 (base 0.87); temporal +0.016 (base 0.86); lr +0.003 (base 0.92); sulcal +0.164 (base 0.57)
+     16 units, autoencoder added to contrastive: brain +0.001 (base 0.98); ventricle +0.003 (base 0.96); burden +0.001 (base 0.91); thickness +0.001 (base 0.97); temporal +0.003 (base 0.94); lr +0.001 (base 0.93); sulcal +0.004 (base 0.87)
+        burden, contrastive added, per seed: +0.251, +0.251, +0.242, +0.239, +0.243
+   Q: sees it
+   B, ADNI: mean dR2 over 7 targets (views averaged), with the subjects per target
+     subjects: mmse 1008+392; ptau217 439+168; ab42_40 439+168; nfl 439+168; gfap 439+168; diagnosis 1016+396; age 818+311; apoe4 818+311; male 818+311; education 818+311
+     c20_20k_s42_u14 | ae64: +0.008 [-0.014, +0.029]
+     c20_20k_s42 | ae64: -0.006 [-0.031, +0.015]
+     c20_20k_s42_u14 | ae16: -0.001 [-0.025, +0.021]
+     c20_20k_s42 | ae16: -0.013 [-0.038, +0.009]
+     ae64 | c20_20k_s42_u14: -0.007 [-0.021, +0.007]
+     ae64 | c20_20k_s42: -0.010 [-0.025, +0.004]
+     ae16 | c20_20k_s42_u14: -0.002 [-0.021, +0.016]
+     ae16 | c20_20k_s42: -0.008 [-0.027, +0.008]
+   J: partly
+   described, per target: dR2 (chart | autoencoder) and (autoencoder | chart), each code's own R2
+     mmse: ae64 R2 0.10, chart R2 0.14, chart adds +0.042 [+0.003, +0.083], ae64 adds +0.002 [-0.032, +0.038] | ae16 R2 0.12, chart R2 0.14, chart adds +0.023 [-0.017, +0.062], ae16 adds +0.002 [-0.031, +0.034]
+     ptau217: ae64 R2 0.14, chart R2 0.19, chart adds +0.015 [-0.035, +0.060], ae64 adds -0.012 [-0.050, +0.024] | ae16 R2 0.15, chart R2 0.19, chart adds +0.003 [-0.056, +0.055], ae16 adds +0.002 [-0.041, +0.048]
+     ab42_40: ae64 R2 0.02, chart R2 0.00, chart adds -0.033 [-0.089, +0.015], ae64 adds -0.037 [-0.074, -0.000] | ae16 R2 0.01, chart R2 0.00, chart adds -0.060 [-0.136, +0.004], ae16 adds -0.026 [-0.079, +0.026]
+     nfl: ae64 R2 0.26, chart R2 0.20, chart adds -0.033 [-0.075, +0.006], ae64 adds +0.003 [-0.036, +0.042] | ae16 R2 0.24, chart R2 0.20, chart adds -0.013 [-0.051, +0.023], ae16 adds +0.010 [-0.030, +0.050]
+     gfap: ae64 R2 0.12, chart R2 0.15, chart adds +0.008 [-0.048, +0.053], ae64 adds -0.002 [-0.038, +0.029] | ae16 R2 0.12, chart R2 0.15, chart adds -0.008 [-0.075, +0.045], ae16 adds +0.015 [-0.023, +0.048]
+     diagnosis: ae64 R2 0.13, chart R2 0.20, chart adds +0.045 [+0.008, +0.080], ae64 adds -0.016 [-0.044, +0.011] | ae16 R2 0.16, chart R2 0.20, chart adds +0.032 [-0.006, +0.065], ae16 adds -0.009 [-0.036, +0.015]
+     age: ae64 R2 0.47, chart R2 0.47, chart adds +0.011 [-0.017, +0.039], ae64 adds +0.016 [-0.009, +0.039] | ae16 R2 0.44, chart R2 0.47, chart adds +0.015 [-0.018, +0.045], ae16 adds -0.006 [-0.042, +0.024]
+     apoe4: ae64 R2 -0.03, chart R2 -0.01, chart adds -0.014 [-0.048, +0.017], ae64 adds -0.031 [-0.055, -0.004] | ae16 R2 -0.03, chart R2 -0.01, chart adds -0.022 [-0.056, +0.007], ae16 adds -0.022 [-0.047, +0.003]
+     male: ae64 R2 0.46, chart R2 0.42, chart adds -0.019 [-0.044, +0.007], ae64 adds +0.019 [-0.010, +0.050] | ae16 R2 0.47, chart R2 0.42, chart adds -0.017 [-0.038, +0.005], ae16 adds +0.017 [-0.013, +0.045]
+     education: ae64 R2 0.03, chart R2 -0.02, chart adds -0.048 [-0.085, -0.012], ae64 adds +0.033 [-0.012, +0.077] | ae16 R2 0.06, chart R2 -0.02, chart adds -0.043 [-0.076, -0.013], ae16 adds +0.031 [-0.004, +0.066]

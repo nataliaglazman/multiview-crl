@@ -1,0 +1,46 @@
+== Stage 139: own parts of FreeSurfer's measures from ADNI's codes (kernel readout, held-out subjects)
+   replica of stage 134's seven anchors: 364 within 0.005, 0 differ (largest 0.0000)
+   replica of stage 112b's own shares: 5 of 5 within 0.005 (largest 0.0000)
+   table: 253 measures on 710 training and 272 held-out subjects (every family passing QC)
+   by k (top components removed): share of variance they take; median own share; readable own parts
+     k  0: 0.000; 1.000; 189
+     k  1: 0.208; 0.819; 63
+     k  3: 0.349; 0.671; 52
+     k  5: 0.411; 0.597; 38
+     k 10: 0.511; 0.473; 19
+     k 20: 0.627; 0.366; 16
+   O (k = 5), over 38 readable own parts: D = R2(autoencoder) - R2(chart u14), mean of views
+     ae64: +0.022 [+0.001, +0.043]
+     ae16: +0.030 [+0.006, +0.051]
+   O: partly
+   described, D at every k against every contrastive reference (kernel; ridge in brackets):
+     k  0 ae64: c16_20k_s2 +0.014 (+0.007); c20_20k_s42 +0.007 (-0.006); c32_20k_s1 -0.007 (-0.023); c16_20k_s2_u11 +0.015 (+0.013); c20_20k_s42_u14 +0.007 (+0.003); c32_20k_s1_u24 -0.017 (-0.020)
+     k  0 ae16: c16_20k_s2 +0.007 (+0.001); c20_20k_s42 +0.000 (-0.012); c32_20k_s1 -0.014 (-0.029); c16_20k_s2_u11 +0.008 (+0.007); c20_20k_s42_u14 -0.000 (-0.003); c32_20k_s1_u24 -0.024 (-0.026)
+     k  1 ae64: c16_20k_s2 -0.005 (-0.010); c20_20k_s42 +0.011 (-0.005); c32_20k_s1 -0.016 (-0.031); c16_20k_s2_u11 -0.001 (-0.010); c20_20k_s42_u14 +0.024 (+0.011); c32_20k_s1_u24 -0.017 (-0.023)
+     k  1 ae16: c16_20k_s2 +0.001 (-0.007); c20_20k_s42 +0.017 (-0.002); c32_20k_s1 -0.010 (-0.028); c16_20k_s2_u11 +0.005 (-0.007); c20_20k_s42_u14 +0.030 (+0.014); c32_20k_s1_u24 -0.011 (-0.021)
+     k  3 ae64: c16_20k_s2 -0.004 (-0.006); c20_20k_s42 +0.013 (+0.001); c32_20k_s1 -0.022 (-0.033); c16_20k_s2_u11 -0.001 (-0.003); c20_20k_s42_u14 +0.018 (+0.015); c32_20k_s1_u24 -0.027 (-0.029)
+     k  3 ae16: c16_20k_s2 +0.007 (+0.007); c20_20k_s42 +0.024 (+0.015); c32_20k_s1 -0.011 (-0.020); c16_20k_s2_u11 +0.010 (+0.010); c20_20k_s42_u14 +0.029 (+0.028); c32_20k_s1_u24 -0.016 (-0.016)
+     k  5 ae64: c16_20k_s2 -0.001 (-0.006); c20_20k_s42 +0.012 (-0.002); c32_20k_s1 -0.015 (-0.028); c16_20k_s2_u11 +0.005 (-0.002); c20_20k_s42_u14 +0.022 (+0.012); c32_20k_s1_u24 -0.018 (-0.026)
+     k  5 ae16: c16_20k_s2 +0.007 (+0.007); c20_20k_s42 +0.020 (+0.010); c32_20k_s1 -0.007 (-0.016); c16_20k_s2_u11 +0.013 (+0.011); c20_20k_s42_u14 +0.030 (+0.024); c32_20k_s1_u24 -0.010 (-0.013)
+     k 10 ae64: c16_20k_s2 +0.002 (+0.000); c20_20k_s42 +0.008 (-0.001); c32_20k_s1 -0.019 (-0.031); c16_20k_s2_u11 +0.005 (-0.000); c20_20k_s42_u14 +0.022 (+0.009); c32_20k_s1_u24 -0.022 (-0.026)
+     k 10 ae16: c16_20k_s2 +0.031 (+0.029); c20_20k_s42 +0.037 (+0.028); c32_20k_s1 +0.010 (-0.002); c16_20k_s2_u11 +0.034 (+0.028); c20_20k_s42_u14 +0.050 (+0.038); c32_20k_s1_u24 +0.007 (+0.002)
+     k 20 ae64: c16_20k_s2 -0.006 (-0.011); c20_20k_s42 -0.014 (-0.023); c32_20k_s1 -0.023 (-0.035); c16_20k_s2_u11 -0.007 (-0.010); c20_20k_s42_u14 -0.009 (-0.021); c32_20k_s1_u24 -0.021 (-0.029)
+     k 20 ae16: c16_20k_s2 +0.016 (+0.007); c20_20k_s42 +0.008 (-0.004); c32_20k_s1 -0.001 (-0.017); c16_20k_s2_u11 +0.015 (+0.008); c20_20k_s42_u14 +0.013 (-0.002); c32_20k_s1_u24 +0.001 (-0.010)
+   described, D per family at k = 5 (against chart u14):
+     ae64: SV +0.040 [+0.013, +0.068]; CV +0.002 [-0.025, +0.031]; TA -0.074 [-0.116, -0.027]; SA -0.002 [-0.044, +0.036]
+     ae16: SV +0.043 [+0.011, +0.071]; CV +0.001 [-0.027, +0.029]; TA -0.023 [-0.072, +0.025]; SA +0.025 [-0.016, +0.061]
+   described, training's gain over the untrained network on readable own parts (k = 5):
+     c16_20k_s2 +0.119 [+0.088, +0.157]; c20_20k_s42 +0.118 [+0.082, +0.157]; c32_20k_s1 +0.190 [+0.141, +0.259]; ae64 +0.074 [+0.052, +0.097]; ae16 +0.060 [+0.035, +0.083]
+   described, mean own-part R2 as a share of the image's (0.164):
+     c16_20k_s2 0.42; c20_20k_s42 0.34; c32_20k_s1 0.50; ae64 0.41; ae16 0.46; c16_20k_s2@0 -0.31; c20_20k_s42@0 -0.38; c32_20k_s1@0 -0.66; ae64@0 -0.04; ae16@0 0.10; c16_20k_s2_u11 0.38; c20_20k_s42_u14 0.28; c32_20k_s1_u24 0.53
+   described, ae64 - chart u14 at k = 5, largest deficits: FourthVentricle -0.10; RightSuperiorParietal thick -0.08; LeftSuperiorParietal thick -0.07; LeftHemisphereWM area -0.07; LeftSuperiorFrontal thick -0.07; LeftLateralVentricle -0.05; RightCaudate -0.04; LeftInferiorLateralVentricle -0.04
+     largest gains: RightCerebellumWM +0.17; LeftCerebellumCortex +0.17; RightCerebellumCortex +0.17; TotalGM +0.16; RightCorticalWM +0.11; ThirdVentricle +0.11; Brainstem +0.10; CorticalWM +0.10
+   described, ae16 - chart u14 at k = 5, largest deficits: FourthVentricle -0.10; LeftInferiorLateralVentricle -0.05; LeftSuperiorParietal thick -0.04; RightChoroidPlexus -0.04; RightInferiorParietal area -0.04; LeftLateralVentricle -0.03; RightInsula vol -0.03; RightLateralVentricle -0.02
+     largest gains: LeftCerebellumCortex +0.17; TotalGM +0.14; RightCerebellumCortex +0.12; Brainstem +0.12; RightCorticalWM +0.11; RightCerebellumWM +0.11; CorticalWM +0.11; SupraTentorial +0.08
+   described, the anchors' own parts (stage 112's; 600 training and 226 held-out subjects); own shares brain 0.30 ventricle 0.48 hippocampus 0.51 thickness 0.75 wmh 0.64
+     T1: brain: image +0.17, c20_20k_s42_u14 +0.07, ae64 +0.05, ae16 +0.10 | ventricle: image +0.41, c20_20k_s42_u14 +0.37, ae64 +0.35, ae16 +0.39 | hippocampus: image -0.00, c20_20k_s42_u14 -0.02, ae64 -0.02, ae16 -0.04 | thickness: image -0.08, c20_20k_s42_u14 -0.11, ae64 -0.06, ae16 -0.08 | wmh: image +0.01, c20_20k_s42_u14 +0.00, ae64 -0.01, ae16 -0.03
+     FLAIR: brain: image +0.15, c20_20k_s42_u14 +0.07, ae64 +0.11, ae16 +0.11 | ventricle: image +0.40, c20_20k_s42_u14 +0.35, ae64 +0.38, ae16 +0.39 | hippocampus: image +0.05, c20_20k_s42_u14 -0.02, ae64 -0.02, ae16 -0.02 | thickness: image -0.13, c20_20k_s42_u14 -0.06, ae64 -0.08, ae16 -0.08 | wmh: image +0.29, c20_20k_s42_u14 +0.03, ae64 +0.01, ae16 +0.15
+     ae64 - chart u14, T1: brain -0.019 [-0.084, +0.100]; ventricle -0.012 [-0.078, +0.061]; hippocampus -0.001 [-0.075, +0.094]; thickness +0.054 [-0.074, +0.184]; wmh -0.017 [-0.091, +0.062]
+     ae64 - chart u14, FLAIR: brain +0.036 [-0.018, +0.108]; ventricle +0.033 [-0.042, +0.103]; hippocampus -0.002 [-0.075, +0.077]; thickness -0.013 [-0.101, +0.069]; wmh -0.022 [-0.114, +0.065]
+     ae16 - chart u14, T1: brain +0.032 [-0.037, +0.137]; ventricle +0.019 [-0.045, +0.080]; hippocampus -0.020 [-0.108, +0.071]; thickness +0.028 [-0.082, +0.132]; wmh -0.028 [-0.110, +0.056]
+     ae16 - chart u14, FLAIR: brain +0.044 [-0.024, +0.116]; ventricle +0.040 [-0.041, +0.126]; hippocampus -0.008 [-0.122, +0.110]; thickness -0.012 [-0.095, +0.065]; wmh +0.112 [-0.001, +0.217]
