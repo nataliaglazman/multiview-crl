@@ -300,6 +300,178 @@ Repo-wide conventions are in `CLAUDE.md` at the root.
     FLAIR less, but there the chart's untrained control matches the chart.
   - L: the autoencoder links NfL under the linear test .64 / 1.00, the chart .18 / .02.
   - The biomarker links remain no evidence for the method.
+- **7 Dec, about 22:40: stage 155's rules written (section 6): stage 149's read map on the method's charts.** A
+  desktop session explained the region stages to the user and traced stage 149's misses in M10 (brain, burden) to
+  the 10-unit codes' spare directions, which crops also read; the ceiling's noise-filled spare units never tested
+  this. Its pre-rule check: M10's directions are partly functions of each other (unique share median .31–.61),
+  stage 97's 7-unit charts' are not (.83–.86). The user said "Yes, draft rules". Rules H7 and H8 ask whether the 7-
+  and 8-unit charts of the same codes carry the four pieces (8 of 10 each). No training; on the PC after S16.
+  **Built 7 Dec about 22:53** (the user said "Yes, build it"): `causal/stage155/chart_map.py`, its toy test (14 of
+  14 pass) and `run.sh`, started 22:53 (PID 3434987, log `causal/stage155/run.log`). It waits until S16's grid and
+  every other heavy report have ended and the load is under 8, then runs the test, parity, the 20 charts with the
+  curve ceiling, the unique shares and `summary.txt` (about an hour). No result yet.
+- **7 Dec, about 23:00: stage 154's ADNI job approved ("Yes, after 148") and queued behind stage 148.**
+  `causal/stage154/after_148.sh` (PID 3439857) reads stage 148's cluster log every five minutes. When the log ends
+  with DONE and Run:ai works, it runs `submit_s154.sh`. **The Run:ai token on aicheadnode had expired at 22:59**:
+  nothing can be submitted until the user runs `runai login` there. Running jobs and the watchers do not need it.
+  The user logged in again at about 23:02 ("Done, logged in"); the job listing works (`burden-s148` Running).
+  Stage 148 at 22:59 had finished Cx's B10, with three of Cx's bases left (about two hours at its pace so far).
+- **7 Dec, about 22:57: stage 154 built (section 6); part A0 queued on the PC behind S16's grid.** The user said
+  "Yes, build it". `causal/stage154/both_views.py` with stage 148's pinned modules; 19 stand-in tests pass.
+  `run_a0.sh` (PID 3437769) waits for S16's grid and never runs beside stage 155's `run.sh` (each waits for the
+  other), then runs A0 (about 30 minutes) and rule P2. The ADNI job's scripts are ready, not submitted: they need the
+  user's OK and stage 148's end.
+- **7 Dec, about 22:45: stage 154's rules written (section 6): the both-scan gap and the autoencoders' own left-over.**
+  A desktop session read stage 148's log while the job runs and found that stage 141's gap gives each autoencoder
+  only its own scan. The user asked why the swapped arm finds associations ("i would have guessed if there was no
+  contrastive learning a decent amount of the autoencoder code would be spent on style"), then said "Yes, draft
+  rules". Part A0 (the synthetic control) runs on the PC; parts A and B are one CPU Run:ai job after stage 148,
+  with the user's OK. Not built.
+- **7 Dec, about 18:15: check S16's rules written (section 5), not started.** The user said "Write the rules" to the
+  batch-size simulation proposed in this session. It asks whether the batch's resolution decides which own parts
+  InfoNCE keeps (T2's mechanism; S6b's batch-256 test was confounded by epochs).
+  - Part A uses fresh samples, which remove finite data, and splits a batch of 2,048 into batches of 32, which
+    separates the negatives from the samples per step. Part B runs code batches at ten times the data, part C the
+    tightest coupling at less reading noise, and part D reads label-free signals on every code.
+  - 168 new CPU runs. The code (`spectral/resolution_sim.py`) and the run need the user's OK.
+  - About 18:25: **revised before any code or result** ("Yes, amend S16"), after the user's point that a batch of
+    2,000 cannot be trained on 3D MR images. The batch of 2,048 stays only as a probe. Added what a 3D trainer can
+    run at batch 32: a momentum queue (2,047 negatives, fresh samples) and a memory bank of every other subject
+    (fixed sets). Part B now runs at N = 400 (about ADNI's training set), 2,000 and 20,000, at s = .3 and .4. 246
+    new runs.
+  - About 18:35: **cut to its core** ("Yes, cut it down"), after the user asked "is this really a good plan? what
+    are we even trying to do? seems slightly overcomplicated". One question: do the negatives decide? Fresh samples
+    at s = .4 with batch 32, batch 2,048 (a probe) and batch 32 plus a queue of 2,047 negatives (what a 3D trainer
+    can run); the last two also at s = .8. 30 runs. The other parts wait until this result says they are worth
+    asking.
+  - About 18:40: **corrected: ADNI's encoders train on 1,121 subjects** (1,121 / 275 / 156 training / validation /
+    test); 826 is stage 112b's subset with covariates. The 18:25 revision's "about 395 subjects" and "N = 400 (about
+    ADNI's training set)" were wrong; the core's follow-up now names ADNI's size.
+  - About 22:15: **built and started, with the user's OK** ("okay let's try s16"; a desktop session). Run order:
+    1. the replica of S6's `ordinary_w10_s0`;
+    2. one batch-2,048 run alone;
+    3. the 30 runs and 12 untrained floors;
+    4. `spectral/s16_report.txt`.
+
+    Section 5 has the implementation notes. It also has a described check added before any run, because
+    completeness alone cannot tell a trained code from an untrained one.
+- **7 Dec, about 11:10: stage 145's rules written (section 6), sub-blocks from regions.** The user said "i dont need
+  the blocks to completely isolate each factor … we need to start trying to identify sub-blocks or how different parts
+  of the image relate to the code", then "Include crop training". Step A (which pieces stage 137's four crops can
+  separate) and step B (the pieces found in existing codes from each crop regressed on the code, labels only scoring)
+  run on the PC. Step C (one 8-unit block per crop) is built only if A finds at least 5 pieces, and its A100 job
+  needs the user's OK.
+  - About 13:10: **step A read: rule A works, 5 pieces as expected** (section 6). The octant grid separates none of
+    the brain-wide factors.
+  - Step B is scoring on the PC: M10, AE10 and the floors, then C8 (bundles built for this stage), then C32's map.
+  - Step C is built: `crop_warm.py`, 8 tests, a 200-step smoke run, and `submit.sh`, whose `DRY=1` checks all pass.
+    Implementation notes are in section 6, written before any run.
+  - 13:03: **step C submitted as `burden-s145-crops`** (one A100, seeds 81–85 side by side) after the user said "Yes,
+    submit". `submit.sh` passed every check and copied `crop_warm.py`, `crop_masks.npz` and `job.sh` into the cluster's
+    `stage145/`. All five runs started with the PC's boxes and cells. `wait.sh` is watching (`causal/stage145/wait.log`)
+    and starts `score.sh` once the runs are copied back.
+  - About 13:15: **step B read as written: rule B 0 of 5, "it does not", but the rule's 1% component cut is the
+    cause.** M10 codes keep only 3–8 of their 10 components after it, and lose own parts they hold (s67 T1: ventricle,
+    burden and temporal .86/.67/.91 whole, .06/.11/.17 after the cut). A revision keeping every component is the
+    user's call; C2 would use it too.
+  - About 14:00: **step B rescored under revision 1 (every component kept; the user said "Yes, rescore"). Rule B is
+    still 0 of 5, but the map fails its ceiling: with the seven true factors as the code it also recovers 0 of 5.**
+    - So rule B says nothing about the codes. The M10 codes hold every piece's targets (medians .65–.98) and are
+      close to linear (linear R² .79–.94).
+    - The map's linear, variance-weighted fit of each crop's image does not span that crop's factors. V and L never
+      share a direction at cos .9, T's subspace sits inside C's, and each crop's rank is a factor short.
+    - C2 uses the same map, so only C1 can show what crop training gives. Step B had no ceiling; any successor map
+      needs one.
+  - About 17:45: **step C read, rule C1: 0 of 5 runs pass, "it does not".** The T and C blocks learn; the V and L
+    blocks barely train (L has 8 visible cells, V 44). Sulcal, thickness and brain are missed and burden sits at
+    the line. The whole 32-unit crop code is incomplete in all 5.
+  - About 18:05: **rule C2: 0 of 5, both as written and under revision 1, "it does not"**. The map fails its ceiling,
+    so this says nothing about crop training; stage 149's C3 is the reading that counts.
+- **7 Dec, about 20:30: stage 153's rules written (section 6), the reversed read map.** After stage 152 failed its
+  ceiling, the user said "Yes, draft rules".
+  - Each crop's subspace is now the code directions its image depends on once the whole code is known. Candidates
+    come from a decoder's averaged gradients (code → the other view's crop features). A candidate is kept when the
+    crop reads its unique part (what the rest of the code does not explain) at .10 or more: step A's rule, with
+    the code's directions in place of the factors.
+  - Stage 149's intersections, peeling and scores are unchanged. The same ceiling gate (rule E1) comes first, then
+    M10 (rule E2, 8 of 10), then part B on stage 151's parcels (rule E2p) if the gate passes.
+  - Not built yet; about 9–10 hours to run, the ceiling within the first hour.
+  - The user asked whether the whole image could be added as a crop to catch brain + lr in stage 151. It is not
+    added: it shows every factor, so no piece changes and the intersection only gets one more subspace.
+- **7 Dec, about 18:20: stage 152's rules written (section 6), a conditional read map.** The user asked "is there a
+  further way to improve this", then said "Yes, draft rules". Stage 149's map counts raw readability, so crops
+  read directions of factors they do not show (in its ceiling, ventricle's direction tilts toward thickness, burden
+  and temporal: coverage .57 where the best single direction gives .83). Each piece is now what every crop in its
+  signature reads beyond the crops outside it, and narrower pieces are peeled out of wider ones. Same ceiling gate
+  (rule D1: 5 of 5 = conditioning fixes the map), then M10 (rule D2, 8 of 10). Part B repeats it on stage 151's
+  parcels if part A's gate passes.
+  - **Built about 18:30; `causal/stage152/run.sh` started 18:31**, queued behind stage 151. The toy test passes:
+    stage 149's map loses the leaked factor there and the conditional map recovers every piece.
+  - About 19:00: **read. Rule D1: the conditional map fails its ceiling**, 3 of 5 in (a) and (b), against stage
+    149's 4. Ventricle is fixed (coverage .81–.83), but brain comes out empty and thickness + lr + sulcal falls
+    short. "Beyond the crops outside" also counts factors a crop shows more clearly than those crops (T and C read
+    brain at .88–.90, V and L at .57–.68). The narrower pieces then fill the 7-unit code and peeling empties brain.
+    No code is read; part B does not run. Proposed next (not agreed): reverse the map, code → crop dependence.
+- **7 Dec, about 17:50: stage 151 taken (this session): crops chosen without the factors.** The user
+  asked "can you create crops that are more agnostic to the underlying latent features?". `causal/stage151/parcels.py`
+  built two label-free parcellations of the 84,295 voxels that vary across training subjects (no factor read):
+  `geometric` (k-means on coordinates: 16 compact wedges and a core, 5,018–5,889 voxels) and `covary` (k-means on
+  voxel intensity profiles, each image z-scored: 16 parcels, 3,462–13,021 voxels, which come out as concentric
+  shells split by hemisphere). Figure `causal/stage151/render/parcels.png`.
+  - **Rules written about 17:55 (section 6), the user's "Yes, draft rules".** Step A on the 16 geometric parcels
+    (rule A151: as many pieces as the hand-drawn crops?), then stage 149's read map on them, gated on the same
+    ceiling (rule B151: does M10 carry them?).
+  - **Built about 18:00; `causal/stage151/run.sh` started 18:02**, queued behind stage 145's `score.sh`. Parity
+    check first; results in `causal/stage151/summary.txt`.
+  - About 18:50: **read. Rule A151: 5 pieces, as many as the hand-drawn crops** (brain + lr | thickness + sulcal |
+    temporal | burden | ventricle; 32 parcels separate all 7 factors). **The gate fails**: 2 of 5 from the true
+    factors, 0 from the perfect code. No direction is common to all 16 parcels for brain + lr. No code is read.
+- **7 Dec, about 14:20: stage 149's rules written (section 6), a replacement for stage 145's step B map.** The user
+  said "Yes, draft rules". Each crop reads the whitened code (kernel ridge from the crop's features, the directions
+  it reads at held-out R² .10 or more), then step B's intersections and scores, unchanged. It must first recover at
+  least 4 of 5 pieces from the true factors (and from a perfect 10-unit code), or no code is read. Rules B2 (M10)
+  and C3 (the crop codes).
+  - About 14:35: **gate passes,** 4 of 5 from the true factors and a perfect 10-unit code (ventricle missed;
+    step B's map gets 0).
+  - About 15:10: **rule B2: 2 of 4 carried, "it does not".** M10 recovers thickness + lr + sulcal 10 of 10, temporal
+    9, burden 7 (one short), brain 1. The trained codes have more crop-readable directions than factors, which
+    lowers purity. The region-to-code table shows step A's pattern for thickness + lr + sulcal, burden and temporal.
+    C3 (crop codes) runs in stage 145's `score.sh`.
+  - About 18:05: **rule C3: 2 of 4 carried, "it does not".** The crop codes recover thickness + lr + sulcal and
+    temporal in 5 of 5, brain and burden in none: the same two pieces as M10. Their crops read far more directions
+    than step A has factors (T 16 against 5).
+- **7 Dec, 13:42: stage 148 submitted as `burden-s148`** (two 64³ autoencoder seeds, then the strong-base, swapped and
+  acquisition arms).
+- **7 Dec, about 13:26: stage 147 read (section 6). Tested directly, the content is associated with cognition,
+  diagnosis, CSF and tau PET, and conversion** (19 of 29 at q < .05, partial R² .01–.06; my expectation of none
+  was wrong). The caveat: the base is only the autoencoders' top 10 components, and stage 146's flexible base
+  found nothing. Next: a strong-base check.
+- **7 Dec, 13:18: stage 147 submitted as `burden-s147`** (the direct, power-calibrated tests of the content).
+- **7 Dec, about 13:03: stage 146 read (section 6). No family adds:** prognosis, tau PET and CSF, neuropsychology
+  and traits are all partly, with means ≤ 0. The contrastive-only content carries none of them.
+- **7 Dec, about 13:00: the 2 mm autoencoder's images drawn** (`causal/stage144/render/out/ae96_*.png`, per-subject
+  slices of three held-out subjects, on the PC with the user's OK). Median R² inside the brain is .66 (T1) and .58
+  (FLAIR), against the 64³'s .69 and .62; at 16³ it is .78 / .71 against .76 / .71. The rebuilds are smooth: the
+  ventricles and the brain's outline survive, while sulci, cortex and white-matter detail do not, as at 3 mm.
+- **7 Dec, 12:56: stage 146 submitted as `burden-s146`, and the 2 mm image job as `burden-s144-images`,** after the
+  user said "yes" to both. The ten tables went to `adni/stage146/tables/`, checksummed.
+- **7 Dec, about 12:53: stage 146's rules written and its code ready (section 6), not submitted.** It asks whether
+  the contrastive-only content adds prognosis, tau PET and CSF, finer cognition or person traits to both
+  autoencoders. It needs the user's OK to copy ten of their ADNI tables to the cluster.
+  - Also ready, not submitted: the 2 mm autoencoder's images (`causal/stage144/render/`), stage 115b's render.py
+    at 96³. The user asked "can i see a 2mm image from the autoencoder?"; three held-out subjects' slices would
+    come back to the PC, which needs their OK as on 4 Dec.
+- **7 Dec, about 11:01: stage 144 read (section 6). At 2 mm the autoencoder misses no more of the contrastive
+  content; the gate proposes no 1 mm.**
+  - G2, the gap shrinks: +.140 at 3 mm, +.069 at 2 mm. The 2 mm seeds agree less, and the 2 mm autoencoder
+    predicts as much as the 64³. What the other seeds add beyond the autoencoder is .16 at both resolutions.
+  - O2, no difference on own parts (D −.008). J2 partly, with points near 0.
+  - Every subject's FLAIR is 3D. Replicas exact.
+- **7 Dec, about 10:45: committed f72270a and pushed** (`fork/temporal009-attention-full-width`), at the user's request.
+  It holds stages 120–144's code and text summaries, HANDOFF and `paper/CLAIMS.md`: 194 files, outputs ignored as
+  before. Left out: the per-subject reconstruction images (stages 120 and 115b's follow-up); codex's in-progress
+  edits; `paper/theory-matched-width-draft.tex`, whose edits are not this session's; LaTeX build files;
+  `bank_causal_nofield_sections4`; stage 88's `.err`.
 - **7 Dec, 10:38: stage 144 submitted as `burden-s144`** (one A100 job: the FLAIR count, the 2 mm autoencoder, then
   the paired 3 mm / 2 mm comparisons); `wait_s144.sh` watches it from the PC.
 - **7 Dec, about 10:29: stage 143 read (section 6). The contrastive-only content is diffuse and unnamed, and not
@@ -597,7 +769,7 @@ Repo-wide conventions are in `CLAUDE.md` at the root.
   copied stage 90's exports to its scratchpad for about 20 minutes before the other session pointed to the rule; the
   copies were deleted.)
 - **Another Claude session may be working in the same tree** (it writes under `causal/stage78`–`83`). Do not touch
-  its files; agree stage numbers before using one (the next free number is 145). 144 is multiview-crl-e0's 2 mm step: a 2 mm autoencoder (stage 120's trainer on `bank_n4_96`), then stages 139–143's comparisons rerun at 2 mm against the same at 3 mm (code-to-code, clinical, own parts, naming), and a count of the bank's FLAIR protocols (claimed 7 Dec about 10:24; the user said "I think we need to run everything at a higher resolution because that's where the fine information is", then "Yes" to writing these rules with stage 143 run at 3 mm meanwhile; each submission needs the user's OK). 143 is multiview-crl-e0's naming of stage 141's contrastive-only content on ADNI: the part of seed 42's 20-unit code that the autoencoders cannot predict and the other seeds can, read against FreeSurfer, clinical, acquisition, scan-statistics and geometry labels, and mapped onto the bank's voxels (no training; one CPU job; claimed 7 Dec about 10:07; the user said "Sure let's do that" to rules for it, and asked at which resolution stages 141 and 142 ran: 3 mm). 142 is multiview-crl-e0's joint clinical readout on ADNI: whether the contrastive code adds to the autoencoder's code, and the reverse, for diagnosis, cognition, amyloid and the plasma markers (one CPU job; claimed 7 Dec about 08:56). 141 is multiview-crl-e0's code-to-code test: what each code predicts of the other (the contrastive code from the autoencoder's and back), against the part another seed reproduces, first on the synthetic bank (stage 123's codes, on the PC), where the autoencoder is known to miss burden's own part, then on ADNI (one CPU job; claimed 7 Dec about 08:56). For both, the user asked "is there any way to test whether the contrastive model contains any info that the autoencoder misses? Apart from freesurfer readings", then said "Let's do both" and chose to submit stage 140 and write both stages' rules. 140 is multiview-crl-e0's 2 mm own parts: stage 139's readout on stage 131's 2 mm codes (seeds 42, 1, 2) against the same seeds at 3 mm, with the 2 mm image; does WMH's own part become readable from T1 (shared) at 2 mm, and do the 2 mm codes read the own parts better? A gate for a 2 mm autoencoder (no training; claimed 7 Dec about 08:27; the user asked "What if we run the contrastive model at full resolution?", then said "Ok" to writing these rules; submission needs the user's OK after seeing them). 139 is multiview-crl-e0's own parts of FreeSurfer's measures on ADNI: each measure's residual on the table's main axes, and stage 112's own parts of the five anchors, read from stage 138's representations; does the autoencoder fall behind there? (no training; claimed 7 Dec about 00:48; the user asked "What about reading the 'own parts' of each of the factors? Wouldn't that improve in the contrastive model", then said "Yep" to writing its rules and submitting once seen). 138 is multiview-crl-e0's ADNI comparisons across FreeSurfer's whole table (UCSFFSX7: subcortical and cortical volumes, thickness, area) on stage 134's representations: view symmetry, the autoencoder's deficit against structure size, cross-view transfer (no training; claimed 6 Dec about 20:20; the user asked "can we run other comparisons to see this" about the ADNI section). 137 is multiview-crl-e0's region-crop views on the synthetic bank's images (S13's design: four crops per view, one 7-unit code), with a geometry gate before any training (claimed 5 Dec about 18:52; the user said "Ok let's do that"). 136 is multiview-crl-e0's 16-unit synthetic autoencoder: stage 123's trainer and job script unchanged at 16 units, seeds 76–80, one A100 job, against stage 99's 16-unit contrastive codes (claimed 5 Dec about 17:07; the user said "Sure" to writing its rules; submission needs the user's OK). 135 is multiview-crl-e0's check of how much of stage 123's synthetic adjustment gap comes from lesion burden: stage 123's effect task with burden, the other factors or noise columns added to each code, per-factor readouts and the codes' covariance spectra (no training, on the PC; claimed 5 Dec about 16:53; the user asked "Is all the synthetic gap really coming from the lesion??"). 134 is multiview-crl-e0's stage 105 anatomy readout on the autoencoders (64³ and 16³, trained and untrained) beside the three ADNI picks, their twins, the method's charts and the image (claimed 5 Dec about 15:13; the user asked for it). 133 is multiview-crl-e0's tests of why the synthetic autoencoder's causal disadvantage does not transfer to ADNI: whether ADNI's per-scan z-scoring removes the style the synthetic autoencoder spends units on, how view-specific the codes are on each dataset, and whether stage 112b's benchmark can see a code that misses an anatomy factor (claimed 5 Dec about 10:48; the user asked for it). 132 is multiview-crl-e0's stage 112b confounding benchmark (committed code, unchanged) with the 64-, 256- and 512-unit codes' 14 and 32 shared directions and their twins added as adjustment sets (claimed 5 Dec about 10:35; the user asked for it). 131 is multiview-crl-62's 2 mm training: stage 90 C's 20-unit recipe on `adni/bank_n4_96`, seeds 42, 1 and 2, scored against the same seeds at 3 mm (claimed 4 Dec about 17:28; the user asked for it after stage 130 said no gain: "let's do training at 2mm"). 130 is multiview-crl-62's 2 mm ADNI bank (`adni/bank_n4_96`) and its check: does the 2 mm image carry FreeSurfer anatomy that the 3 mm image does not? Training the recipe at 2 mm (step 2) follows only if the check says so (claimed 4 Dec about 16:10; the user asked for it). 129 is multiview-crl-e0's method charts (stage 90's chart tool, unchanged) of the 64- and 256-unit codes after a 32-component reduction, at 14 and 17 units, through stage 126's analyses (claimed 4 Dec about 15:55; the user asked for it). 128 is multiview-crl-62's protocol-path confounding benchmark: stage 112b's tasks plus one whose treatment also depends on the T1 protocol family, with the codes, charts and autoencoders as adjustment sets (claimed 4 Dec about 15:30; the user asked for it; rules in section 6). 127 is multiview-crl-e0's 512-unit ADNI contrastive codes (stage 114's recipe, three seeds) and their TwoNN width (claimed 4 Dec about 15:10; the user asked for it). 126 is multiview-crl-e0's stages 118–124's biomarker analyses on the 64- and 256-unit codes with 32 shared directions instead of 14, against the 14-unit autoencoder (claimed 4 Dec about 15:10; the user asked for it). 125 is multiview-crl-62's acquisition-nuisance audit of ADNI's codes: stage 106's scanner audit plus each scan's own noise and contrast, read from the contrastive codes and charts and from both autoencoders (claimed 4 Dec about 15:05; the user asked for it; rules in section 6). 124 is multiview-crl-e0's stage 120 64³ autoencoder (and its untrained version) through stages 117–121's analyses (marker tests, flexible linear test, consensus graphs with MMSE as a sink), plus what separates p-tau217 from the image in every group (claimed 4 Dec about 12:00; the user asked for it). 123 is multiview-crl-62's reconstruction baseline on the synthetic main bank: autoencoder codes against the contrastive codes in completeness, style and stage 95's causal benchmark (claimed 4 Dec about 11:30; the user asked for it; rules in section 6, written about 11:35). 122 is multiview-crl-62's stage 112b confounding benchmark with stage 120's and the stage 115b follow-up's autoencoder codes added (claimed 4 Dec about 11:30; the user asked for it). 121 is multiview-crl-e0's check of the linear test's one-test links with every conditioning node entered flexibly (claimed 4 Dec about 10:10; the user asked for it). 120 is multiview-crl-62's full-resolution (64³) rerun of the stage 115b follow-up's 14-unit autoencoder baseline and its comparison (claimed 4 Dec about 09:55, agreed with multiview-crl-e0; the user asked for it; scripts in `causal/stage120/`). 119 is multiview-crl-e0's re-run of stages 117b's and 118's full-sample graphs with MMSE as a sink (claimed 4 Dec about 09:15; the user asked for it). 118 is multiview-crl-e0's biomarker graphs on the wide ADNI codes (64 and 256 units, three seeds, their top 14 shared directions against untrained twins built for it; claimed 4 Dec about 00:15; the user asked for it). 117 is multiview-crl-e0's ADNI age and marker check (GFAP with age entered
+  its files; agree stage numbers before using one (the next free number is 156). 155 is a desktop session's region map on the method's charts: stage 149's read map, unchanged, on stage 97's 7- and 8-unit charts of the M10 codes, with a curve ceiling described (no training; claimed 7 Dec about 22:40; the user said "Yes, draft rules"). 154 is a desktop session's both-scan gap and the autoencoders' own left-over (no training; claimed 7 Dec about 22:45; the user said "Yes, draft rules"). 153 is the region-map session's reversed read map: each crop's subspace from what its image depends on given the whole code, then stage 149's pieces (no training; claimed 7 Dec about 20:30; the user said "Yes, draft rules"). 152 is the region-map session's conditional read map (claimed 7 Dec about 18:20). 151 is the region-map session's label-free parcels (claimed 7 Dec about 17:50). 150 is another session's TwoNN at 2 mm (rules written 7 Dec about 16:06). 149 is the region-map session's read map (claimed 7 Dec about 14:20). 148 is multiview-crl-e0's controls for stage 147: the contrastive content against a strong base, the roles swapped (the autoencoder's content against the contrastive codes, with two new 64³ autoencoder seeds as its partners), both with acquisition in the base, and how much of the content the autoencoders predict (one A100 job for the two seeds, then the CPU analysis; claimed 7 Dec about 13:35; multiview-crl-62 proposed the swap and the partner fix; the user said "ok" to rules with the clean fix). 147 is multiview-crl-e0's direct, power-calibrated tests of the contrastive-only content against every clinical label: the content's own directions, linear partial R² with permutations, FDR across targets, a spike-in power check on the real data, and Cox and weighted-slope models for prognosis (no training; one CPU job; claimed 7 Dec about 13:13; the user asked "are you sure this is the best way to test this association?", then said "yes" to rules for this design). 146 is multiview-crl-e0's further labels for the contrastive-only content on ADNI: whether seed 42's code adds to both autoencoders for prognosis (decline and conversion within 3 years), tau PET and CSF, the neuropsychological battery, and handedness and ancestry, from tables already in the user's ADNI folder (no training; one CPU job; claimed 7 Dec about 12:49; the user asked "is there anything else in the adni datasets that we could use to test for association/causal links with the 'leftover' parts?", then said "yes let's do this" to rules for the four on-hand tests; copying the tables to the cluster and submitting need the user's OK). 145 is the region-map session's sub-blocks from regions: the factor map of stage 137's four crops (each factor's unique visibility, its signature and the pieces they predict), the code's region map (each crop regressed on the whole code, pieces found without labels) on the bank's existing codes, and crop training with one 8-unit block per crop if the crops separate at least 5 pieces (claimed 7 Dec about 11:10; the user said "Include crop training" to these rules; the A100 job needs the user's OK; writes under `causal/stage145/`). 144 is multiview-crl-e0's 2 mm step: a 2 mm autoencoder (stage 120's trainer on `bank_n4_96`), then stages 139–143's comparisons rerun at 2 mm against the same at 3 mm (code-to-code, clinical, own parts, naming), and a count of the bank's FLAIR protocols (claimed 7 Dec about 10:24; the user said "I think we need to run everything at a higher resolution because that's where the fine information is", then "Yes" to writing these rules with stage 143 run at 3 mm meanwhile; each submission needs the user's OK). 143 is multiview-crl-e0's naming of stage 141's contrastive-only content on ADNI: the part of seed 42's 20-unit code that the autoencoders cannot predict and the other seeds can, read against FreeSurfer, clinical, acquisition, scan-statistics and geometry labels, and mapped onto the bank's voxels (no training; one CPU job; claimed 7 Dec about 10:07; the user said "Sure let's do that" to rules for it, and asked at which resolution stages 141 and 142 ran: 3 mm). 142 is multiview-crl-e0's joint clinical readout on ADNI: whether the contrastive code adds to the autoencoder's code, and the reverse, for diagnosis, cognition, amyloid and the plasma markers (one CPU job; claimed 7 Dec about 08:56). 141 is multiview-crl-e0's code-to-code test: what each code predicts of the other (the contrastive code from the autoencoder's and back), against the part another seed reproduces, first on the synthetic bank (stage 123's codes, on the PC), where the autoencoder is known to miss burden's own part, then on ADNI (one CPU job; claimed 7 Dec about 08:56). For both, the user asked "is there any way to test whether the contrastive model contains any info that the autoencoder misses? Apart from freesurfer readings", then said "Let's do both" and chose to submit stage 140 and write both stages' rules. 140 is multiview-crl-e0's 2 mm own parts: stage 139's readout on stage 131's 2 mm codes (seeds 42, 1, 2) against the same seeds at 3 mm, with the 2 mm image; does WMH's own part become readable from T1 (shared) at 2 mm, and do the 2 mm codes read the own parts better? A gate for a 2 mm autoencoder (no training; claimed 7 Dec about 08:27; the user asked "What if we run the contrastive model at full resolution?", then said "Ok" to writing these rules; submission needs the user's OK after seeing them). 139 is multiview-crl-e0's own parts of FreeSurfer's measures on ADNI: each measure's residual on the table's main axes, and stage 112's own parts of the five anchors, read from stage 138's representations; does the autoencoder fall behind there? (no training; claimed 7 Dec about 00:48; the user asked "What about reading the 'own parts' of each of the factors? Wouldn't that improve in the contrastive model", then said "Yep" to writing its rules and submitting once seen). 138 is multiview-crl-e0's ADNI comparisons across FreeSurfer's whole table (UCSFFSX7: subcortical and cortical volumes, thickness, area) on stage 134's representations: view symmetry, the autoencoder's deficit against structure size, cross-view transfer (no training; claimed 6 Dec about 20:20; the user asked "can we run other comparisons to see this" about the ADNI section). 137 is multiview-crl-e0's region-crop views on the synthetic bank's images (S13's design: four crops per view, one 7-unit code), with a geometry gate before any training (claimed 5 Dec about 18:52; the user said "Ok let's do that"). 136 is multiview-crl-e0's 16-unit synthetic autoencoder: stage 123's trainer and job script unchanged at 16 units, seeds 76–80, one A100 job, against stage 99's 16-unit contrastive codes (claimed 5 Dec about 17:07; the user said "Sure" to writing its rules; submission needs the user's OK). 135 is multiview-crl-e0's check of how much of stage 123's synthetic adjustment gap comes from lesion burden: stage 123's effect task with burden, the other factors or noise columns added to each code, per-factor readouts and the codes' covariance spectra (no training, on the PC; claimed 5 Dec about 16:53; the user asked "Is all the synthetic gap really coming from the lesion??"). 134 is multiview-crl-e0's stage 105 anatomy readout on the autoencoders (64³ and 16³, trained and untrained) beside the three ADNI picks, their twins, the method's charts and the image (claimed 5 Dec about 15:13; the user asked for it). 133 is multiview-crl-e0's tests of why the synthetic autoencoder's causal disadvantage does not transfer to ADNI: whether ADNI's per-scan z-scoring removes the style the synthetic autoencoder spends units on, how view-specific the codes are on each dataset, and whether stage 112b's benchmark can see a code that misses an anatomy factor (claimed 5 Dec about 10:48; the user asked for it). 132 is multiview-crl-e0's stage 112b confounding benchmark (committed code, unchanged) with the 64-, 256- and 512-unit codes' 14 and 32 shared directions and their twins added as adjustment sets (claimed 5 Dec about 10:35; the user asked for it). 131 is multiview-crl-62's 2 mm training: stage 90 C's 20-unit recipe on `adni/bank_n4_96`, seeds 42, 1 and 2, scored against the same seeds at 3 mm (claimed 4 Dec about 17:28; the user asked for it after stage 130 said no gain: "let's do training at 2mm"). 130 is multiview-crl-62's 2 mm ADNI bank (`adni/bank_n4_96`) and its check: does the 2 mm image carry FreeSurfer anatomy that the 3 mm image does not? Training the recipe at 2 mm (step 2) follows only if the check says so (claimed 4 Dec about 16:10; the user asked for it). 129 is multiview-crl-e0's method charts (stage 90's chart tool, unchanged) of the 64- and 256-unit codes after a 32-component reduction, at 14 and 17 units, through stage 126's analyses (claimed 4 Dec about 15:55; the user asked for it). 128 is multiview-crl-62's protocol-path confounding benchmark: stage 112b's tasks plus one whose treatment also depends on the T1 protocol family, with the codes, charts and autoencoders as adjustment sets (claimed 4 Dec about 15:30; the user asked for it; rules in section 6). 127 is multiview-crl-e0's 512-unit ADNI contrastive codes (stage 114's recipe, three seeds) and their TwoNN width (claimed 4 Dec about 15:10; the user asked for it). 126 is multiview-crl-e0's stages 118–124's biomarker analyses on the 64- and 256-unit codes with 32 shared directions instead of 14, against the 14-unit autoencoder (claimed 4 Dec about 15:10; the user asked for it). 125 is multiview-crl-62's acquisition-nuisance audit of ADNI's codes: stage 106's scanner audit plus each scan's own noise and contrast, read from the contrastive codes and charts and from both autoencoders (claimed 4 Dec about 15:05; the user asked for it; rules in section 6). 124 is multiview-crl-e0's stage 120 64³ autoencoder (and its untrained version) through stages 117–121's analyses (marker tests, flexible linear test, consensus graphs with MMSE as a sink), plus what separates p-tau217 from the image in every group (claimed 4 Dec about 12:00; the user asked for it). 123 is multiview-crl-62's reconstruction baseline on the synthetic main bank: autoencoder codes against the contrastive codes in completeness, style and stage 95's causal benchmark (claimed 4 Dec about 11:30; the user asked for it; rules in section 6, written about 11:35). 122 is multiview-crl-62's stage 112b confounding benchmark with stage 120's and the stage 115b follow-up's autoencoder codes added (claimed 4 Dec about 11:30; the user asked for it). 121 is multiview-crl-e0's check of the linear test's one-test links with every conditioning node entered flexibly (claimed 4 Dec about 10:10; the user asked for it). 120 is multiview-crl-62's full-resolution (64³) rerun of the stage 115b follow-up's 14-unit autoencoder baseline and its comparison (claimed 4 Dec about 09:55, agreed with multiview-crl-e0; the user asked for it; scripts in `causal/stage120/`). 119 is multiview-crl-e0's re-run of stages 117b's and 118's full-sample graphs with MMSE as a sink (claimed 4 Dec about 09:15; the user asked for it). 118 is multiview-crl-e0's biomarker graphs on the wide ADNI codes (64 and 256 units, three seeds, their top 14 shared directions against untrained twins built for it; claimed 4 Dec about 00:15; the user asked for it). 117 is multiview-crl-e0's ADNI age and marker check (GFAP with age entered
   non-linearly; marginal image–marker tests; claimed 3 Dec about 22:45; the user asked for it; read 3 Dec about 23:00).
   116 is multiview-crl-e0's non-linear re-read of the harder banks' existing codes
   (claimed 3 Dec about 15:45; the user asked for it, step 2 of the recommendations). The autoencoder baseline once
@@ -1669,6 +1841,116 @@ Repo-wide conventions are in `CLAUDE.md` at the root.
     - **So stage 117's kernel tests ran as intended, and fast for a reason:** single tests at 570 rows or fewer with
       the gamma null, about 0.02 s marginal and 0.2 s conditional. The slow parts are searches (115b's kernel PC,
       about 16 CPU-hours; 117b's kernel FCI).
+- **Check S16: do the batch's negatives decide which own parts InfoNCE keeps?** (rules written 7 Dec about 18:15,
+  revised about 18:25 and cut to this core about 18:35, all before its code ran and before any result. The user said
+  "Write the rules"; then, after "the problem is that in real life we can't train witha. batch size of 2000 if we
+  are working with 3D MR images", "Yes, amend S16"; then, after "is this really a good plan? what are we even trying
+  to do? seems slightly overcomplicated", "Yes, cut it down".) CPU only, synthetic, no ADNI data. Code, not written
+  yet: `spectral/resolution_sim.py`, which imports `bank_like_sim.py` and `spectral_sim.py` unchanged. Outputs:
+  `spectral/s16/` and `spectral/s16_report.txt`.
+  - **The question.** S6 showed that tight coupling loses the children's own parts (width 10: s = .8 complete in 6
+    of 6, s = .4 in 1, s = .2 in 0). Is that because the batch's negatives never need them? With the roots alone, an
+    anchor has under one negative within the cross-view noise at batch 32 and tens at 2,048 (rough). S6b's batch 256
+    could not say: it was confounded by epochs (2,560 against 320 over 2,000 subjects) and lost every part.
+  - **Why it matters.** If the negatives decide, T2's mechanism is measured rather than argued, a general claim
+    follows (what InfoNCE keeps is set by how near its negatives are), and a 3D trainer, who cannot use large
+    batches, knows the lever: more or nearer negatives at a small batch. If not, the resolution story is dropped.
+    The paper does not need this check; T2 stays frozen as an argument either way.
+  - **Setting, S6's unless stated:** the bank's SCM; reading noise .15 for every factor in both views (burden in T1
+    included); 3 style inputs; mixing seeds 300 and 301; MLP (256, 256); Adam 1e-3; τ .1 on the sphere; 20,000
+    steps; width 10; seeds 0–5; the same 3,000 test subjects (seed 20,005). Every step draws new subjects from the
+    run's own generator (seed 40,000 + seed), so no subject is seen twice and nothing can be memorised.
+  - **Arms:**
+    - **batch 32:** InfoNCE over 32 subjects (31 negatives).
+    - **batch 2,048:** InfoNCE over 2,048 subjects (2,047 negatives). A probe only: a 3D trainer cannot run it.
+    - **queue:** batches of 32. Each view's keys come from a momentum copy of its encoder (m .99, no gradient), and
+      the negatives are the batch's other 31 keys plus the 2,016 keys before them (one queue per view), 2,047 in
+      all. It has batch 32's samples per step and batch 2,048's negatives, and a 3D trainer can run it.
+    - Every code is standardized over the batch it was computed in, as now; queued keys keep that standardization.
+  - **Cells:** all three arms at s = .4; batch 2,048 and the queue also at s = .8, to check that they do not break
+    training. 30 runs.
+  - **Readout,** S6's unchanged: an own part is kept when the code's kernel R² is at least .7 of the readings'
+    ceiling in both views, and a code is complete when it keeps all 7.
+  - **Before any run:** with S6's fixed training set in place of fresh draws, batch 32 must reproduce S6's
+    `ordinary_w10_s0` (s = .4): every kernel R² and the complete flag within 1e-6, on 2 threads as it ran. Tests:
+    fresh draws differ between steps and repeat under one seed; the queue with m = 0 and an empty queue gives batch
+    32's loss value; no queue holds the current batch's keys.
+  - **Rules** (complete codes out of 6):
+    - **S16-0, nothing breaks.** At s = .8, batch 2,048 and the queue are each complete in at least 5 of 6. An arm
+      that fails this is not read at s = .4.
+    - **S16a, memorisation?** Batch 32 at s = .4 complete in at least 4 of 6: S6's failure was memorisation, not
+      the negatives, and S16b is not read. Complete in at most 2 of 6: go on to S16b. 3 of 6: unresolved, and S16b
+      is read with that caveat.
+    - **S16b, do the negatives decide?** At s = .4:
+      - **negatives decide** (works): batch 2,048 and the queue each complete in at least 4 of 6, and each in at
+        least 3 more than batch 32;
+      - **they do not** (fails): batch 2,048 complete in at most 1 more than batch 32;
+      - **samples or stale keys:** batch 2,048 as in "works" but the queue in at most 1 more than batch 32. One
+        split arm (batch 2,048 cut into sub-batches of 32; 6 runs, rules written before it runs) then says which;
+      - otherwise unresolved.
+  - **Described only:** each own part's ratio to its ceiling; the linear hold rule; the training loss; time per run.
+  - **Expectation** (confidence low): S16-0 holds. Batch 32 stays incomplete (S2: finite data alone lost nothing).
+    S16b "negatives decide": batch 2,048 and the queue 4–6 of 6 against batch 32's 0–2. The risks are τ .1 against
+    2,047 negatives, and stale keys.
+  - **What follows** (each needs its own rules and the user's OK):
+    - Negatives decide: does the queue, or a memory bank, keep the own parts on a fixed set of ADNI's size (1,121
+      training subjects), where the image bank's queue memorised? Does the cut-off follow a rule in batch size and
+      coupling?
+    - Memorisation: the 3D lever is augmentation (per-view jitter removed memorisation on the image bank).
+    - They do not: the resolution story is dropped; reading noise or learning order is what is left.
+    - Set aside until then, from the earlier drafts: code batches at 400 to 20,000 subjects, less reading noise,
+      label-free signals, width 8, the curve over batch sizes.
+  - **Run:** not started; the code and the run need the user's OK. CPU on the PC, `nice -n 10`, 6 jobs × 2 threads
+    (OpenMP, OpenBLAS and MKL capped at 2), never beside a report audit; check `ps` and section 6's tail first. One
+    batch-2,048 run is timed alone first. Probably 1–2 hours in all.
+  - **7 Dec about 22:15: the user's OK ("okay let's try s16"); built and started by a desktop session.** Written
+    before any result:
+    - Code `spectral/resolution_sim.py` (md5 a9b866ef6e97…), launcher `spectral/run_s16.sh` (cc4bb2d46a60…). They
+      import `bank_like_sim.py` and `spectral_sim.py` unchanged (git shows no edit).
+    - Tests `spectral/test_resolution_sim.py` (3f0cb1b28554…): 7 pass, the rules' three among them.
+      - Fresh draws differ between steps and repeat under one seed.
+      - With m = 0 and an empty queue, the queue gives batch 32's loss (13.281633 both).
+      - No queue holds the current keys, and the queue reaches 2,047 negatives at step 63.
+    - **Choices the rules left open:**
+      - The queue fills from empty over the first 63 steps (no random starting keys).
+      - Keys come from the momentum copies, updated before each step's keys (MoCo's order). The current keys join
+        the queue after the step. The online encoders are read.
+      - If the queue fails S16-0 while batch 2,048 holds, S16b reads batch 2,048 alone: "they do not" if it is at
+        most 1 more than batch 32, otherwise unresolved.
+    - **Added, described only (no rule changes): did each code train?** A 300-step smoke run of the queue was
+      already complete, but the untrained networks are not. A little training completes the code; long training at
+      tight coupling then loses own parts (S6). So completeness alone cannot tell a trained code from one that
+      barely trained, and an arm that learns slowly (the queue) could pass S16b for that reason.
+      - So every code also reports its views' agreement on the 3,000 test subjects: top-1 retrieval of each
+        subject's other view among all 3,000, and InfoNCE on test batches of 32.
+      - Each seed's untrained network (the floor every arm starts from) is read the same way: 12 floors, at s = .4
+        and .8.
+      - S16b's "works" is to be read beside these numbers.
+    - **Smoke timing** (2 threads, alone): batch 2,048 about 52 ms a step (about 17 minutes a run); batch 32 and the
+      queue about 1 minute; the readout about 5 s.
+    - **The report check.** The report was checked on 42 tiny runs (5–30 steps) in the scratchpad.
+      - Their arms' values mean nothing at that length and are not read.
+      - The 12 floors there are the run's own, since they do not depend on training, so they have been seen: 0 of 6
+        complete at s = .4 and at s = .8, top-1 .000, test loss 12.5.
+    - `run_s16.sh` runs, in order:
+      1. the replica (no run if it fails);
+      2. one batch-2,048 run alone;
+      3. the grid (30 runs and 12 floors, 6 jobs × 2 threads);
+      4. `spectral/s16_report.txt`.
+
+      Its log is `spectral/s16_run.log`.
+    - **22:17: the replica passes, exactly.** All 28 kernel R² values match S6's `ordinary_w10_s0` (largest
+      difference 0), the complete flag matches (False, as in S6), and the loss trace is identical (44 s on 2
+      threads). The timed batch-2,048 run follows.
+    - **22:34: the timed run took 1,022 s alone; the grid started.**
+    - **23:02: the grid's six workers had been pinned to two physical cores; their affinity was widened.**
+      - Every worker's two threads were allowed only CPUs 0/8 and 1/9, so 12 threads shared two of the eight
+        cores. Each worker ran at about .67 of a CPU while the PC sat 74% idle.
+      - `taskset -a -p -c 0-15` on each worker fixed it mid-run: each now uses about 2 CPUs. Where a thread runs
+        changes no result.
+      - A fresh probe (pool children and standalone; default, `KMP_AFFINITY=disabled` and `OMP_PROC_BIND=false`)
+        showed no pinning, so the cause is unknown.
+      - Expected: the first six runs end about 23:30, the rest about 00:00.
 
 ## 6. Running now (rules fixed before the runs; full text in the archive's section 9)
 
@@ -8293,6 +8575,841 @@ Repo-wide conventions are in `CLAUDE.md` at the root.
   - `job_s144.sh` (a2c7f8e43705), `submit_s144.sh` (9964e46aa031; A100, 32 cores), `wait_s144.sh` (fcb7050a6483;
     it waits up to 120 quiet minutes, since training logs only at each view's end).
 
+- **Read 7 Dec about 11:01.** The job ran 10:38–10:59 (training 10:39–10:45, comparisons 10:45–10:59) and was not
+  preempted. `score.json` (122f48c2d2cb), `rules.txt` (94fd88017378), `flair.json` (5726a3543646), `training.json`
+  (2f5ddc8e86b2) and `maps.npz` (a8e974acd2e4; 8 maps, 96³ float16, checked in the job) are in `causal/stage144/`,
+  with figures in `figures/`. **G2: the gap shrinks; O2: no difference; J2: partly; the gate proposes no 1 mm.**
+  - **A, the FLAIR protocols.** All 1,552 subjects have a 3D sagittal FLAIR (21 family names, `sagittal_3d_flair` 730
+    and `sagittal_3d_flair_msv22` 599 the largest). There is no 2D FLAIR, so slice thickness caps nothing here.
+  - **B, precondition C holds.** T1 stopped on patience at best epoch 28 of 78, FLAIR at 31 of 81.
+  - **Replicas exact:** stage 141 6 of 6, stage 140 8,096 of 8,096, stage 142 20 of 20 (largest .0000).
+  - **C1, G2: the gap shrinks.**
+    - G is +.140 [+.126, +.155] at 3 mm and +.069 [+.059, +.078] at 2 mm, so ΔG = −.071 [−.086, −.058].
+    - The ceiling falls rather than the autoencoder rising: each 2 mm seed's other seeds, cut to 14 components,
+      predict .71–.72 of it, against .76–.82 at 3 mm. The 2 mm autoencoder predicts .64–.67, about the 64³'s .62–.67.
+    - C4's share measures the same thing without the cut, as what the other seeds add beyond the autoencoder. It
+      is .156 and .164 at 2 mm, against .164 and .159 at 3 mm (stage 143, the 64³ alone): unchanged.
+    - So at 2 mm the autoencoder misses no more of the contrastive content than at 3 mm.
+  - **C2, J2: partly.** Ā is −.006 [−.031, +.017] at 3 mm and −.002 [−.031, +.023] at 2 mm; the points are near 0,
+    the intervals wider than ±.02. Per target at 2 mm, nothing has an interval above 0. NfL is −.097 [−.150, −.044]
+    (adding the code hurts it).
+  - **C3, O2: no difference.** D is +.004 [−.010, +.021] at 3 mm and −.008 [−.024, +.005] at 2 mm, over 45 readable
+    own parts. The difference is −.012 [−.028, −.002].
+  - **Post hoc C3 follow-up (not part of O2): region pattern and whole measures.**
+    - On 45 readable k=5 own parts, the objective-specific excess at 2 mm is +.08 (below the +.15 prediction
+      threshold), and the autoencoder's size correlation is +.27 (below .30): both predictions held. The prediction
+      that the 2 mm and 3 mm profiles would differ failed: their Spearman correlation is +.77.
+    - On those own parts, 2 mm autoencoder-minus-contrastive-median R² is −.063 for CorpusCallosumAnterior,
+      −.082 for CorpusCallosumCentral, and +.013 for CorpusCallosumPosterior. The two middle subdivisions are not
+      readable at k=5.
+    - Width checks do not suggest width alone explains the regional profile: the 2 mm profile correlates +.60 and
+      +.47 with matched-width 3 mm comparisons; width-only 3 mm contrasts correlate −.06, −.04 and +.10. This
+      does not fully eliminate the 14-vs-20-unit mismatch at 2 mm.
+    - A separate CPU job (`burden-s144-c3`) scored k=0 whole measures on the same 710 training and 272 held-out
+      subjects; 192 of 253 measures were readable. It finished 7 Dec 21:14–21:16, wrote `c3_whole.json` and its log,
+      and left the original `score.json` untouched. D is −.002 [−.018, +.016] at 3 mm and −.006 [−.017, +.005]
+      at 2 mm; the paired difference is −.004 [−.020, +.010].
+    - All five whole-measure corpus-callosum differences at 2 mm favor the contrastive seed median (point estimates,
+      averaged across views): anterior −.097, central −.107, mid-anterior −.079, mid-posterior −.050, posterior
+      −.041. At 3 mm they are −.049, −.072, −.044, −.062 and −.002, respectively. These per-measure values have no
+      individual bootstrap intervals; the intervals above apply to the mean over readable measures. The k=0 result
+      does not replace O2, which was defined on k=5 own parts. Neither target definition supports a corpus-callosum
+      lead for the autoencoder.
+  - **C4, D partly; N: views differ.**
+    - The top three directions hold .43 in each view.
+    - The first direction is weakly named by anatomy in T1 (.21) and unnamed in FLAIR (anatomy .17).
+    - Scan statistics add .09 beyond anatomy to T1's first and FLAIR's second direction; acquisition and geometry
+      add ≤ .02.
+    - Maps: peak |r| .21–.30 against thresholds of .12–.13, with 0.3–3.7% of 189,646 voxels beyond them.
+  - **Expectation:**
+    - A wrong: I expected 30–70% 2D FLAIR; there is none.
+    - B right (best epochs 28–31, six minutes).
+    - G2 wrong: I expected level or unresolved; the gap shrinks.
+    - J2 near what I expected (points near 0; partly by the intervals).
+    - O2 right (no difference; D +.004 and −.008, against my +.01 and −.01).
+    - C4 about the same as stage 143 (weakly anatomical at best).
+    - No 1 mm, as expected.
+  - **Reading.**
+    - At 2 mm the autoencoder misses no more of the contrastive content than at 3 mm: less by G, the same by C4's
+      share.
+    - It does not fall behind on own parts, and neither code adds clinical information to the other. The content it
+      misses stays diffuse and at most weakly anatomical.
+    - So the step from 3 to 2 mm shows no trend for 1 mm to extend, and the rules propose none. The user can still
+      choose it, as with stage 131.
+
+### Stage 145: which groups of factors can region crops separate, does a trained whole-view code already carry them, and does crop training give them? (sub-blocks from regions; rules written 7 Dec about 11:10, before its code ran and before any result; the user said "but the thing is i dont need the blocks to completely isolate each factor. would that make the crops still useful to find sub-combinations of factors? i think in general we need to start trying to identify sub-blocks or how different parts of the image relate to the code", then "Include crop training" to these rules)
+
+- **Why.**
+  - Stage 137 asked each local crop to show one factor and stopped at its gate. Under partial observability (Yao et
+    al. 2024) that is not needed. A crop seen in both views identifies the block of factors it shows, whatever is in
+    it, and a T1 crop paired with a FLAIR crop of another region identifies what the two show in common.
+  - So what decides the split is each factor's **signature**, the set of crops it shows in. Factors with different
+    signatures can be separated; factors with one signature stay one **piece**. Brain in every crop is the piece
+    every crop shares.
+  - The simulator already behaves this way. S11's regions arm identified three-factor blocks as blocks, with every
+    own part complete, and S12's two cortex-bearing crops gave the four brain-wide factors as one block.
+  - Read this way, stage 137's gate table predicts five or six pieces from its four crops. But the gate measured each
+    leak against the crop's assumed factors only, not each factor's part given all the others.
+  - Stage 54 (footprints) looked for one direction per factor from where the encoder reads. It found temporal and the
+    lesion site, not the brain-wide factors. Here the targets are pieces, and the map is where the image depends on
+    the code (each crop regressed on the whole code), which does not depend on where an encoder chooses to read.
+  - For a complete code the region map depends only on what the code holds, not on how it was trained. So step B
+    (existing codes) and C2 (the crop code) should agree, and crop training's own test is C1: whether each block is
+    one crop's sub-combination.
+- **Bank, crops, subjects.**
+  - The main bank (`bank_causal_nofield_fixedpos`, 64³).
+  - Stage 137's crops at revision 1 (`crop_gate.masks(revision=1)`): V, the right ventricle (964 voxels); L, a thin
+    shell at the lesion site (91); T, the temporal balls outside .32 of the centre (3,808); C, the superior slab
+    (12,996).
+  - Each crop's scan voxels (T1 `t1_04`, FLAIR) are reduced to 64 principal components fitted on the 2,000 training
+    subjects (`crop_gate.crop_features`).
+  - Everything is read on the 1,000 test subjects: 5 folds, kernel ridge on stage 96's grid, as `crop_gate.py`.
+- **Step A, the factor map** (PC; no codes, no training).
+  - **Unique visibility** u(f, r): per view, the kernel R² from crop r's 64 components of f's unique part (f minus its
+    cross-fitted kernel-ridge prediction from the other six true factors). The raw R² is kept beside it.
+  - f **shows** in r if u ≥ .10 in both views (the gate's leak threshold). Its **signature** is the set of crops it
+    shows in.
+  - **Pieces:** the factors grouped by identical signature. A factor that shows in no crop is unseen.
+  - **Lattice targets** (for scoring B and C only): a piece's targets are its factors' parts not explained by the
+    factors of every piece whose signature strictly contains its own (cross-fitted kernel ridge on the true factors).
+    A piece with no such piece has its factors as targets. This is what the crops' overlaps, peeled in that order,
+    should give. Where the order runs against a causal arrow (on this bank possibly temporal → sulcal), a target is
+    not the factor's own part; B and C are scored against the targets.
+  - **Described:**
+    - the same on a 4 × 4 × 4 grid of 16³-voxel boxes, those with at least 500 voxels in the population mask (mean
+      training T1 above 5% of its maximum), as maps per factor;
+    - which factors no box set separates (one signature over every box);
+    - the raw R² beside u.
+  - **Rule A (is crop training worth building):**
+    - the four crops give at least 5 pieces: **crops separate sub-combinations**; step C is built, and submitted with
+      the user's OK;
+    - 3 or fewer: **they do not**; step C is not built;
+    - 4: unresolved; step C is the user's call.
+  - **Expectation** (confidence moderate): 5 pieces, brain | ventricle | burden | temporal | thickness + lr + sulcal.
+    - Brain separates through L, where the lesion's position follows brain size (gate .53).
+    - Ventricle, burden and temporal each alone.
+    - L's thickness (.11–.12 in the gate) was measured against burden alone. Given all six it likely falls under .10,
+      and thickness joins lr and sulcal. 6 pieces if it does not; 4 if brain's unique part shows in neither V nor L.
+- **Step B, the code's region map** (PC; no training; labels only score).
+  - **Codes** (bundles in `causal/`, both views):
+    - M10, the method's 10-unit codes, seeds 66–75 (stage 97; all complete);
+    - C8, the recipe at 8 units, seeds 6–15 (stage 76 B; s6 and s10–s13 hold linearly);
+    - AE10, the 10-unit autoencoders, seeds 66–75 (stage 123; complete 0 of 10);
+    - the floor: M10 seeds 66–68 untrained (`causal_bundle.py --untrained`, built on the PC);
+    - after step C, the crop codes.
+  - **The map.** Each code is reduced to its principal components above 1% of its variance and whitened. For each
+    crop r, a reduced-rank regression from the T1 code to the FLAIR crop's 64 components, and from the FLAIR code to
+    the T1 crop's, so only what the two views share can be predicted.
+    - The rank is the smallest whose held-out R² (5 folds, variance-weighted over the 64 components) is within .005
+      of the best rank's.
+    - U_r, the crop's subspace, is that fit's row space in the code.
+  - **Pieces, without labels.** For each of step A's pieces, in order of decreasing signature size:
+    - the directions common to U_r of every crop in its signature (principal angles, cos ≥ .9);
+    - minus their projection onto the pieces whose signatures strictly contain its own; directions keeping at least
+      half their length stay;
+    - the piece's code is the code projected onto them. A piece left with no direction is not recovered.
+  - **Scores** (labels only here), per piece and view:
+    - coverage: the kernel R² of the piece's targets from the piece's code, over the same from the whole code; at
+      least .70;
+    - purity: the kernel R² of the piece's code (variance-weighted) from its own factors and those of the pieces above
+      it (signatures strictly containing its own), over the same from all seven; at least .80;
+    - recovered: both, in both views.
+    - *Implementation notes (7 Dec about 12:40, after step A and before any step B result):* coverage averages the
+      R² over a piece's targets and purity over the piece's code directions (whitened, so the plain mean is the
+      variance-weighted one). A piece whose targets the whole code reads below .10 counts as not recovered, since its
+      coverage ratio is not defined. C8 had no bundles; they are built for this stage (`causal_bundle.py`, unchanged)
+      from the runs stage 111's c8 column reads (`..._abl_codebatch_predict1_c8_20k_a100_s{6..15}`) into
+      `causal/stage145/`.
+  - **Rule B (does a trained whole-view code carry the pieces):** a piece is carried if recovered in at least 8 of the
+    10 M10 codes.
+    - every piece carried: **the whole-view code carries the pieces, found from the image without labels**;
+    - half the pieces or fewer: **it does not**;
+    - otherwise unresolved.
+  - **Described:**
+    - the same for C8, AE10 and the floor;
+    - each crop's rank against its number of factors, and the U_r overlaps' dimensions against step A's;
+    - **the regional deficit:** per crop and view, 1 minus a code's held-out R² over the best of the five 32-unit
+      codes' (stage 99), and whether a failing code's largest deficit falls in the crop where its weakest own part
+      shows most. This is the region map as a label-free pointer to what a code drops.
+  - **Expectation** (confidence low): unresolved. Every piece but brain carried: brain's piece needs V's weak brain
+    signal (.16) inside U_V. AE10 loses burden's piece; C8's failures show their largest deficit at L or V; the floor
+    carries none.
+- **Step C, crop training** (GPU; built only if rule A works; submission needs the user's OK).
+  - **Trainer:** `causal/stage145/crop_warm.py`, built on stage 111's `warm_euc.py` with the recipe's flags (`--pool
+    tail --t1key t1_04 --residual --jitter 2 --rotate 3 --patch-weight 0`, code batches every 500 steps with 31
+    neighbours, the recipe's InfoNCE and optimizer), batches of 32, 20,000 steps. No prediction term (S13 and stage
+    137 had none).
+  - **Views:** each subject's T1 and FLAIR, jittered and rotated as the recipe, then each of the four crops cut out
+    (voxels outside the crop set to zero, within the crop's bounding box). The recipe's backbone reads each crop.
+  - **Code:** one TailCode per crop, pooling over the crop's own cells only (the `visible` path that `--half-views`
+    uses), with its own per-view statistics and gauges and one head shared by the two views. One 8-unit block per
+    crop, 32 units per view. 8 is wide for every crop (step A's largest crop set is about 5), as the method trains
+    wide.
+  - **Loss:** per crop, the recipe's InfoNCE between the T1 crop's block and the FLAIR crop's block; the mean over the
+    four crops. No positives across crops: the overlaps are read after training, by step B's map.
+  - **Batches:** code batches on the 32-unit code of both views.
+  - **Seeds** 81–85 in one A100 job; tests and a 200-step smoke run on the PC first.
+  - **Export:** the four blocks per view on the test subjects, in `causal_bundle.py`'s format with the block
+    boundaries.
+  - **Rule C1 (does each crop's block hold its sub-combination):** per block and view:
+    - coverage: each factor with u ≥ .30 in that crop (step A) is read from the block (kernel R² of its unique part)
+      at least .70 of the crop's own u;
+    - purity: the factors that show in the crop explain at least .80 of the block (kernel R², variance-weighted, over
+      the same from all seven);
+    - a run passes when all four blocks pass in both views;
+    - at least 4 of 5 runs: **crop training gives each crop's sub-combination as a block**; 2 or fewer: **it does
+      not**; 3: unresolved.
+  - **Rule C2 (the pieces):** step B's map and pieces on the crop code (all 32 units); a piece is carried if recovered
+    in at least 4 of 5 runs, with rule B's verdicts. Compared piece by piece with M10 (described).
+  - **Described:** each block's TwoNN width against its factor count; overlaps between blocks (canonical correlations
+    across views) against step A; the crop code's completeness (stage 96's kernel hold, both views); style read from
+    each block; training curves.
+  - **Expectation** (confidence low): C1 works (4–5 of 5), as S12's local blocks were clean (.95–.96). C2 the same as
+    B's M10.
+  - *Implementation notes (7 Dec about 13:05, before any step C run and before any step B result was read; the PC's
+    200-step smoke run tested the code and is not read):*
+    - **Code.** `crop_warm.py` imports the recipe's `warm.py` (sha256 69506dc9…, the cluster's tracked copy) and
+      changes nothing in it. On the PC it loads `warm_1bf7c96.py`, the same file taken from commit 1bf7c96. Stage
+      111's `warm_euc.py` is that file plus `--euclidean`, which is not used here. Every tracked `.py` under
+      `models/`, `training/`, `data/` and `utils/` is the same at the cluster's 3b83c41 and on the PC; `submit.sh`
+      checks this on both machines before copying anything.
+    - **Cut before the jitter.** Each crop is cut in the bank's space and its mask rides along through the jitter (the
+      order `--half-views` uses). One transform per subject and view is shared by its four crops. The rule's wording
+      (jitter, then cut) would show the two views different tissue in L, a shell thinner than the jitter.
+    - **Boxes.** The backbone reads each crop's bounding box, padded by 8 voxels and rounded to the stride. The largest
+      jitter moves a crop about 5.6 voxels per axis, and a test checks all 64 extreme transforms. The boxes are
+      V 28×40×40, L 28×24×24, T 56×36×36 and C 64×64×32, about one 64³ volume per view together. A step then costs
+      about the recipe's: 0.7–0.8 s on the PC's 3090 under load, and 3.8 GB of GPU memory per run.
+    - **Cells.** Each pool reads the cells holding any of its crop's voxels: V 44, L 8, T 132, C 384. Its tails read
+      the cells among those that are also interior: 44, 8, 67, 48. `--half-views`' rule (cells at least half inside)
+      would leave L no cell.
+    - **Head.** Each crop's head is the recipe's TailCode head with 8 + 4 outputs, as `--content-units 8` builds it.
+      Its block is the first 8 outputs.
+    - **Names.** The runs are `ssl_crop4_restail_t104_causal_nofield_fixedpos_codebatch_c8x4_20k_a100_s81`–`s85`, in
+      job `burden-s145-crops` (`submit.sh`, `job.sh`, `wait.sh`, `score.sh`). Each run's untrained twin (`crop_warm.py
+      export --untrained`, statistics calibrated as `causal_bundle.py` does) is C's floor, described only.
+    - **Purity, in B and C,** is defined only where the seven factors read the code at .10 or more, the floor coverage
+      already has. A piece or block under it is not recovered (B) or fails (C1). `region_map.py rules` applies this
+      to every JSON it reads.
+    - **What C1's .30 line asks, given step A** (a consequence, not a change):
+      - V's block has no coverage requirement: ventricle's u is .299 and .291, under .30. V passes or fails on purity
+        alone.
+      - L needs brain in T1 only (.314 against .298), and T needs thickness in FLAIR only (.291 against .336).
+- **Not in this stage:** ADNI. If B works on the bank, the same map runs on ADNI as a cluster CPU job (grid or atlas
+  regions, pieces named afterwards by FreeSurfer), with its own rules.
+- **Run:** step A on the PC at `nice -n 10` with threads capped at 2 (minutes for the crops, about an hour with the
+  grid). Step B after it: the floors on the PC's GPU, then the maps (about an hour). Step C's trainer, tests and smoke
+  run on the PC, then one A100 job with the user's OK.
+- **Step A read 7 Dec about 11:16** (`causal/stage145/factor_map.py`; `factor_map.txt`, `factor_map.json`,
+  `targets.npz`, `grid.json`, `grid.png`). **Rule A works: the four crops separate 5 pieces, as expected.**
+  - Unique R² (T1/FLAIR; a factor shows at .10 or more in both views):
+    - V: brain .10/.11, ventricle .30/.29;
+    - L: brain .31/.30, ventricle .16/.16, burden .50/.52;
+    - T: brain .43/.37, thickness .29/.34, temporal .72/.68, lr .92/.92, sulcal .56/.74;
+    - C: brain .42/.37, thickness .18/.17, lr .95/.94, sulcal .36/.53.
+    - lr reads .05–.07 in V and L, under the line. Every other cell is .03 or less.
+  - Signatures: brain V L T C; ventricle V L; burden L; thickness, lr and sulcal T C; temporal T.
+  - Pieces, widest first, each given the factors above it:
+    - brain;
+    - ventricle (given brain);
+    - thickness + lr + sulcal (given brain);
+    - burden (given brain, ventricle);
+    - temporal (given brain, thickness, lr, sulcal).
+  - L's thickness, .11–.12 in stage 137's gate, is .00 given all six, so thickness joins lr and sulcal as expected.
+  - Brain's piece is fragile: V's .10/.11 is at the line. L carries brain well (.31/.30), but brain's piece needs a
+    direction common to all four crops.
+  - Raw R² is high everywhere for the brain-wide factors (brain .66–.96). Unique R² is what separates them.
+  - **The grid (described).** The brain fills only the central 8 of the 64 boxes (population mask 21,063 voxels, from
+    13 to 50 voxels on each axis), so the grid is the brain's octants:
+    - every octant shows brain, ventricle, lr and sulcal, so no box set separates them;
+    - burden shows in one octant (112, .61), temporal in 4, thickness in none (best .07).
+    - At this size, boxes do not split the brain-wide factors; the hand-drawn crops do.
+- **Step C submitted 7 Dec 13:03** as `burden-s145-crops` (one A100, seeds 81–85), after the user said "Yes, submit".
+  All five runs started with the PC's boxes and cells. `wait.sh` copies them back and starts `score.sh`.
+- **Step B read 7 Dec about 13:10, as written** (`region_map.py`; `region_map_codes.json`; M10, AE10 and the three
+  floors). **Rule B: 0 of 5 pieces carried, "it does not". But the verdict comes from the rule's first step, not from
+  the region map.**
+  - Recovered, of 10 M10 codes:
+    - brain 1, ventricle 0, thickness + lr + sulcal 1, burden 0, temporal 0.
+    - AE10 recovers thickness + lr + sulcal in 2 codes and nothing else. The floors recover nothing.
+  - M10 medians (code and view):
+    - thickness + lr + sulcal is found with 3 directions, coverage .58, purity .95;
+    - burden is found with 1 direction, coverage .55, purity .73;
+    - brain, ventricle and temporal get no direction (median 0).
+  - Ranks against the factors that show in each crop: M10 V 2 (2), L 2 (3), T 4 (5), C 4 (4). Overlaps: V–L 1 (2),
+    T–C 4 (4), and 1 (1) for every pair that shares only brain. AE10 has the same ranks. The floors have V 1, L 1,
+    T 2, C 2.
+  - **Diagnosis: the 1% cut removes content the codes hold.**
+    - The rule keeps only components above 1% of a code's variance.
+    - M10 codes put 80–94% of their variance into two directions (brain and lr). The cut then keeps only 3–8 of their
+      10 components.
+    - From what is kept, the weakest own part falls under .40 in 16 of the 20 code-views, though every M10 code is
+      complete when read whole.
+    - s67 T1 keeps 3 components. Its ventricle, burden and temporal own parts read .86, .67 and .91 from the whole
+      code (kernel, standardized units), but .06, .11 and .17 after the cut.
+    - The 1% was meant to drop numerically empty directions, as in the toy test, not real ones.
+  - The expectation (unresolved, every piece but brain carried) was wrong in the verdict. The cause is the cut, so the
+    expectation is not tested.
+  - C8 and C32's map are being scored as written. A revision (every component above numerical zero kept, all else
+    unchanged; it would apply to C2 too) is the user's call.
+- **Revision 1 of step B (7 Dec about 13:15, written after the as-written result above and before running it; the user
+  said "Yes, rescore"):**
+  - Each code is whitened on every component above numerical zero (an eigenvalue of at least 1e-9 of the total), in
+    place of the 1% cut. Everything else is as written: ranks, principal angles, peeling, coverage, purity and
+    rule B's counts.
+  - It applies to rule B, to rule C2 (step B's map on the crop codes) and to C's described block overlaps.
+  - `region_map.py score --revision 1` writes `region_map_r1_*.json`. The as-written files and verdict stay in the
+    record, and C2 is scored both ways.
+  - What it can and cannot fix: the cut alone is repaired. The rank rule is unchanged. It weighs each crop's 64
+    components by their variance, so a factor with little image variance in a crop can still miss that crop's
+    subspace.
+- **Step B's C8 and C32, as written (read 7 Dec about 13:20, after revision 1 was written; described only;
+  `region_map_c8.json`, `region_map_c32.json`, `region_map.txt`):**
+  - C8 recovers thickness + lr + sulcal in 1 of 10 codes and nothing else; ranks V 2, L 2, T 3, C 3. C32 (map only)
+    has M10's ranks.
+  - The regional deficit: L's is the largest in 9 of 10 M10 codes (all complete) and in every C8 and AE10 code, so
+    where the largest deficit falls does not by itself mark a failing code. Its size leans the expected way, with wide
+    overlap: L's median is .36 in M10 (.19–.60), .44 in C8's five linear holders, .53 in its five failures
+    (.25–.69), .51 in AE10 and .89 in the floor.
+  - All of it reads the cut code: the reference C32 codes keep 13–14 of their 32 components, and M10 s75's sulcal
+    own part reads −.01. The pointer counts (largest deficit where the weakest own part shows: C8 4 of 5 failing
+    codes, AE10 10 of 10) are read again under revision 1.
+  - Correction to the 12:40 note: C8 bundles were already in `causal/` (built 26 Nov). The ones built in
+    `causal/stage145/` are byte-identical, from the same source runs; step B read those.
+- **Step B read 7 Dec about 14:00, revision 1.** Inputs and outputs:
+  - `step_b_r1.sh` ran 13:17–13:48 on the same 38 bundles the as-written score read, taken from its JSONs;
+  - results in `region_map_r1_codes.json`, `region_map_r1_c8.json`, `region_map_r1_c32.json` and `region_map_r1.txt`;
+  - `r1_check.py` / `r1_check.txt` locate where the pieces are lost. It also runs a ceiling and a linearity check.
+    All of it was written after the result and is described only.
+  - `score.sh` now scores C2 both ways and waits for `step_b_r1.sh`.
+  - **Rule B: 0 of 5 pieces carried, "it does not". But the map fails its own ceiling, so the verdict says nothing
+    about the codes.**
+  - Every code keeps all its components: M10, AE10 and the floors 10, C8 8, C32 32. The whole code reads every
+    piece's targets (M10 medians: brain .98, ventricle .83, thickness + lr + sulcal .87, burden .65, temporal .86).
+  - No code of any family recovers any piece. As written, M10 recovered brain 1 and thickness + lr + sulcal 1, and
+    AE10 recovered 2.
+  - Where M10's pieces are lost (20 code-views):
+    - Brain and ventricle get no direction anywhere. V and L never share one at cos ≥ .9 (first principal cosine
+      .70–.82, median .76), and both pieces' intersections start there.
+    - Thickness + lr + sulcal gets 3–4 directions. Purity is .90–1.01 (all 20 pass); coverage is .37–.62 (none pass).
+    - Burden gets L's 2 directions: coverage .40–.82 (5 of 20 pass), purity .74–.91 (12 of 20 pass).
+    - Temporal gets nothing in 19 of 20. All of T's directions lie in C's subspace, so peeling leaves no length.
+    - Ranks stay a factor short of step A: L 2 of 3, T 3–4 of 5. The next rank adds a median .0008 (L) and .0002 (T)
+      of held-out R², far under the .005 tolerance.
+  - **The ceiling: the seven true factors as the code.** It is linear by construction; same map, revision 1.
+    - It recovers 0 of 5. Brain, ventricle and temporal get no direction, and V–L's first cosine is .72 (FLAIR crops)
+      and .87 (T1 crops).
+    - Thickness + lr + sulcal gets 3 directions, with coverage .45/.40. Burden passes in one view only (coverage
+      .84/.62, purity .92/.81).
+    - Ranks are V 2, L 2, T 3, C 3–4, lower than M10's.
+    - So the map cannot find step A's pieces even from the factors themselves.
+    - Two crops showing two common factors must share a direction when each crop's subspace is spanned by the
+      factors showing in it. The cosines say they are not. Each crop's image depends on its factors non-linearly
+      (step A's "shows" is a kernel measure), and the map's fit is linear and weighted by image variance. That fit
+      spreads a crop's subspace beyond its factors and keeps fewer directions than it has factors.
+  - **The codes are close to linear,** so their non-linearity is not the cause. Per factor, linear and kernel R² from
+    the whole M10 code (medians over 20 code-views): brain .94/.98, ventricle .90/.95, burden .85/.90,
+    thickness .91/.97, temporal .90/.95, lr .88/.94, sulcal .79/.87.
+  - **A gap in the rules.** Step B had a floor but no ceiling. Any successor map has to recover the pieces from the
+    true factors before it is read on codes. The expectation (every piece but brain carried) is untested: this map
+    cannot test it.
+  - Described:
+    - The 10-unit codes' ranks barely move (M10 V 2, L 2, T 4, C 4).
+    - The wider codes' ranks exceed step A's counts: C32 T 6 of 5 and C 8 of 4; AE10 T 5 and C 5. Rank counts linear
+      directions, not factors.
+    - C8: no piece recovered. Burden's piece comes closest (median 2 directions, coverage .67, purity .86).
+    - The regional deficit:
+      - L's is still the largest in 9 of 10 M10 codes and every C8 and AE10 code.
+      - Burden is every code's weakest own part: M10 .61–.67, C8 linear holders .63–.69, C8 failures .37–.62, AE10
+        −.02 to −.01.
+      - So the pointer counts (C8 5 of 5, AE10 10 of 10) say burden and L are the hardest for every code. They do
+        not show the deficit singling out failures.
+      - L's deficit: M10 median .27 (−.07 to .45), AE10 .54 (.29–.59), C8 linear holders .40, C8 failures .38, the
+        floor .92. Only AE10's missing burden shows as a larger deficit, and the ranges overlap.
+  - **For step C** (written before its results):
+    - C2 applies this map to the crop codes. Since the map fails its ceiling, C2 cannot show what crop training
+      gives; it is still scored as written.
+    - C1 (kernel readouts per block) is the stage's test of crop training.
+- **Step C read 7 Dec about 17:45, rule C1** (all five runs finished 17:05 and were copied back; `score.sh` started
+  17:05; `crop_rules.json`, `crop_rules.txt`). **Rule C1: 0 of 5 runs pass, "it does not".**
+  - Large crops learn, small ones barely do:
+    - T and C losses fall from about 7.5 to 2.6–3.5, and their blocks read the factors' mean R² at .44–.61;
+    - V and L losses fall only from about 7.8 to 6.3–6.8, and their blocks read .07–.22.
+  - Per block, the factor's unique R² read from the block against step A's u in that crop (a factor needs .70 of u):
+    - **passing everywhere:** T's temporal (.68–.75 of .68–.72) and lr (.71–.79 of .92, ratio about .8); C's lr
+      (.94–.95);
+    - **burden in L at the line:** .34–.43 of .50/.52, failing in T1 in 3 runs;
+    - **failing in most runs:**
+      - sulcal in T (.17–.36 of .56/.74) and in C (−.05 to .39 of .36/.53);
+      - thickness in T's FLAIR block (.06–.27 of .34);
+      - brain in L (.11–.22 of .31), and in T and C in some runs.
+    - Purity mostly passes; L's falls under .80 in 3 code-views.
+    - V has no coverage requirement and passes on purity, but its block reads little (ventricle about .44/.20 in
+      s81's log).
+  - Described:
+    - The whole 32-unit crop code fails the kernel completeness hold in all 5 (last own direction +.20 to +.36),
+      unlike M10 (complete in all 10).
+    - Block TwoNN widths: V 3.5–4.4, L 3.9–4.5, T 4.2–4.9, C 2.7–3.5 (step A: 2, 3, 5, 4). The floors' are 7–8.
+    - Cross-view canonical overlaps ≥ .9: T–T 4 and C–C 4–5 of 5 and 4, L–L 0–1 of 3, V–V 0 of 2, T–C 1 of 4.
+    - Style leaks into the T1 blocks (gain R² .03–.55); none of the other view's style.
+    - The floors fail everywhere.
+  - Expectation check: C1 had no stated expectation beyond the step's. Crop training with this recipe does not give
+    complete per-crop blocks. The small crops (L has 8 visible cells, V 44) give the contrastive loss too little to
+    learn from, and the large ones keep their strongest factors.
+- **C2 read 7 Dec about 18:05** (`region_map_crops.json`, `region_map_with_crops.txt`; revision 1:
+  `region_map_r1_crops.json`, `region_map_r1_with_crops.txt`). **Rule C2: 0 of 5 pieces carried, both as written
+  and under revision 1, "it does not".**
+  - Of the 5 crop codes: as written, thickness + lr + sulcal is recovered in 3; under revision 1, burden in 3.
+    Nothing else in either. The crop floors recover none.
+  - As written before the result, the map fails its ceiling, so C2 says nothing about crop training. Stage 149's
+    C3 reads the same codes with a map that passes its ceiling: 2 of 4 carried, "it does not" (section 6, stage
+    149).
+
+### Stage 146: does the contrastive-only content carry prognosis, tau PET and CSF, finer cognition, or person traits? (no training; rules written 7 Dec about 12:49, before its code ran and before any result; the user asked "is there anything else in the adni datasets that we could use to test for association/causal links with the 'leftover' parts?", then said "yes let's do this" to rules for the four tests on tables already in their ADNI folder)
+
+- **Why.**
+  - Stage 141: the autoencoders cannot predict 10–14% of the 20-unit codes' reproducible content.
+  - Stage 143: that content is diffuse, not nuisance, and FreeSurfer reads it only weakly.
+  - Stage 142: it adds nothing on average to MMSE, the plasma markers, diagnosis or age, with hints on diagnosis and
+    MMSE.
+  - The user's folder (`~/projects/siemens/data_adni/`) holds tables no stage has used: longitudinal diagnosis, CDR,
+    ADAS-Cog, FAQ, CSF, tau PET, the neuropsychological battery, MoCA, GDS, and demographic fields beyond those
+    stage 112b read.
+- **The statistic:** stage 142's ΔR², through its pinned `base_and_added`.
+  - The base is both autoencoders' codes side by side (64³ and 16³, 28 units): the base stage 143 built the content
+    against.
+  - The added code is seed 42's 20-unit code (stage 131's 3 mm export, the method's pick).
+  - Fitted on the training split, read on validation and test, the views averaged.
+  - 1,000 resamples of the held-out subjects, drawn once over all of them and shared by every target.
+  - A target is readable with at least 50 training and 20 held-out subjects.
+- **The four families and their targets** (each subject's T1 date from stage 105's scan table, the bank's main
+  same-visit subjects; negative codes are missing):
+  - **Prognosis**, for subjects whose diagnosis nearest the T1 (within 180 days) is CN or MCI:
+    - the CDR-SB slope per year: least squares over the visits from 90 days before the T1 to 3 years after, at
+      least two of them at least a year apart;
+    - the ADAS-Cog 13 slope per year, by the same rule;
+    - conversion within 3 years: 1 if a later diagnosis in that time is worse than the baseline one; 0 if none is and
+      the last diagnosis is at least 2 years after the T1; otherwise left out.
+  - **Tau PET and CSF**, the value nearest the T1 within 365 days:
+    - tau PET, flortaucipir with qc_flag 2 only (the other tracers' SUVRs differ in scale): log meta-temporal SUVR,
+      log entorhinal SUVR;
+    - CSF: log Aβ42, log p-tau, log t-tau, and log p-tau/Aβ42. Aβ40 is missing in most rows, so Aβ42/40 is described
+      only.
+  - **Neuropsychology**, the value nearest the T1 within 180 days: ADAS-Cog 13, CDR-SB, FAQ, MoCA, RAVLT immediate
+    (trials 1–5 summed), RAVLT delayed, logical memory delayed, animal fluency, log Trails B time, GDS.
+  - **Traits**, each subject's last valid row: left-handed (PTHAND 2 against 1), Hispanic (PTETHCAT 1 against 2),
+    and not White (PTRACCAT 1–4 or 6 against 5; 7 is missing).
+- **Rule A, per family.** F̄ is the family's mean ΔR² over its readable targets.
+  - Four families are read, so the rule uses 98.75% intervals (.05 / 4).
+  - **Adds** if F̄ ≥ +.02 with its interval above 0.
+  - **Adds nothing** if |F̄| ≤ .01 with its interval within ±.02.
+  - Otherwise partly. A family with fewer than two readable targets is unreadable.
+  - **The reading:** the content carries a family's information only if that family "adds".
+- **Replica:** stage 142's ΔR²(seed 42 | 64³) for MMSE and diagnosis, both views, within .005, from the same run
+  with the 64³ autoencoder alone as the base. Otherwise nothing is read.
+- **Described:**
+  - each target's ΔR² with its 95% interval, the reverse (the autoencoders added to the code), each code's own R²
+    and the subjects per target;
+  - Aβ42/40 on its subjects;
+  - stage 143's three directions of the content per view, read from each family's targets together (ridge over five
+    folds, as stage 143).
+- **Expectation** (written before any result; confidence low):
+  - Every family adds nothing or is partly, with F̄ within ±.01, as stage 142 found for MMSE, plasma and diagnosis.
+  - Neuropsychology may lean positive (+.01 to +.02), following stage 142's MMSE and diagnosis hints.
+  - Prognosis and the traits are near 0.
+  - The replica is exact.
+- **Run.**
+  - The tables are per subject and sit on the PC. Copying them to the cluster's `adni/stage146/tables/` needs the
+    user's OK, as UCSFFSX7 needed it in stage 138; they stay there.
+  - Then one CPU-only Run:ai job (`burden-s146`). Only `score.json` (aggregates) comes back, checked for subject IDs.
+- **Ready 7 Dec about 12:53. The tables were copied and the job submitted 7 Dec at 12:56 as `burden-s146`**, after
+  the user said "yes". Every check passed. The thirteen code copies and the ten tables match the PC's, the tables
+  now in `adni/stage146/tables/`, where they stay. Files in `causal/stage146/`:
+  - `more_labels.py` (d340517cffae): the targets from the user's tables, the statistic (stage 142's
+    `base_and_added` with both autoencoders as the base), rule A with 98.75% intervals, the replica and the
+    association with stage 143's directions. It imports pinned copies of stages 139–143's modules.
+  - `test_more_labels.py` (e0233783f961): 5 tests pass.
+    - Values, missing codes, slopes (the 3-year window and the 1-year span) and conversion (censoring, baseline
+      dementia, no diagnosis near the scan).
+    - Each row rule: RAVLT immediate, tau tracer and QC, ratios.
+    - Every target from stand-in tables in the user's column layout.
+    - A code holding more adds and an equal one does not; families with one target are unreadable.
+    - The rules and the replica, and nothing read when the replica fails.
+  - `job_s146.sh` (3138f58c704e), `submit_s146.sh` (56c577d1b611; it copies the ten tables, checksummed, into
+    `adni/stage146/tables/`), `wait_s146.sh` (93c3e56f7a4b).
+- **Value codes fixed before any result** (counts only, read on the PC):
+  - tau PET qc_flag is 2 in 1,958 rows, with −1, 1, −2 and 0 in the rest; the tracer is FTP in 2,171, MK6240 in
+    103 and PI2620 in 53;
+  - CSF Aβ40 is blank in 2,240 of 3,173 rows;
+  - DIAGNOSIS is 1, 2 or 3; PTHAND 1 or 2 (−4 missing); PTETHCAT 1 or 2 (3 and −4 missing); PTRACCAT 5 White,
+    4, 2, 6 and 1 other (7 and −4 missing).
+
+- **Read 7 Dec about 13:03.** The job ran 12:56–13:00. `score.json`, `rules.txt` and `rules.json` are in
+  `causal/stage146/`. **Rule A: no family adds. All four are partly, every mean at or below 0.** The replica is exact
+  (4 of 4).
+  - Family means with their 98.75% intervals:
+    - prognosis −.097 [−.322, +.016] (CDR-SB and ADAS13 slopes and conversion; only 238–369 subjects, noisy);
+    - tau PET and CSF −.060 [−.167, +.032];
+    - neuropsychology −.015 [−.042, +.007];
+    - traits −.031 [−.052, −.011].
+  - No target has the code adding with an interval above 0. The largest points are CSF Aβ42 +.059 [−.079, +.197]
+    and ADAS13 +.013.
+  - The reverse is mostly near 0, with one exception: the autoencoders add +.117 [+.068, +.164] to the code for
+    "not White". They read it at R² .33 against the code's .20.
+  - Stage 143's directions are read by no family (R² ≤ .07).
+  - **Expectation** (adds nothing or partly, within ±.01): the verdict right, but the means were more negative than I
+    expected. Neuropsychology did not lean positive.
+  - **Reading.** The contrastive-only content carries no prognosis, tau, CSF, cognition or person traits beyond the
+    autoencoders. With stages 138–143, no available ADNI label sees it. The autoencoders' extra reading of ancestry
+    may be head shape or site.
+
+### Stage 147: tested directly and with known power, does the contrastive-only content carry any clinical label? (no training; rules written 7 Dec about 13:13, before its code ran and before any result; the user asked "are you sure this is the best way to test this association?", then said "yes" to this design)
+
+- **Why.** Stages 142 and 146 asked whether seed 42's whole code adds to the autoencoders under a flexible held-out
+  readout. That test has three weaknesses:
+  - The content is about 6% of the code, so testing the whole code dilutes it.
+  - A 20-input kernel fitted to residuals pays an overfitting cost on 200–400 subjects. Hence the negative gains on
+    CSF and prognosis.
+  - Its power on the real data is unknown, so a null result has no stated size.
+  This stage tests the content itself, with few degrees of freedom and a measured power.
+- **The content:** stage 143's construction, unchanged, through its pinned `name_content.py`.
+  - Per view, it is the part of seed 42's code that both autoencoders cannot predict and seeds 1 and 2 can.
+  - It is cross-fitted over all 1,552 subjects in stage 141's five folds, so no subject's content saw that subject.
+  - The two views' contents are put side by side and reduced to their top **K = 5** principal directions, L.
+- **The base:** the top 10 principal components of both autoencoders' codes (both views side by side), with an
+  intercept.
+- **Targets:** stage 142's (MMSE, p-tau217, Aβ42/40, NfL and GFAP from plasma, diagnosis, age) and stage 146's
+  cross-sectional ones (tau PET 2, CSF 4, neuropsychology 10, traits 3), built by the same pinned code from the same
+  tables. That makes 26 targets.
+  - Each is read on every main subject that has it, with no split: the content is already cross-fitted, and the test
+    is linear.
+- **The statistic and test** (continuous and 0/1 targets alike):
+  - The partial R² of L given the base: (RSS_base − RSS_full) / RSS_base.
+  - Its p comes from 2,000 permutations of L's rows after both are residualized on the base (Freedman–Lane).
+  - Benjamini–Hochberg at q = .05 across the 26 targets and the prognosis tests together.
+- **Prognosis**, for subjects CN or MCI at the scan (diagnosis nearest the T1 within 180 days):
+  - **Conversion:** a Cox model of the time to the first worse diagnosis within 5 years, censored at the last
+    diagnosis. Its covariates are the base and MCI at the scan, plus L. Implemented in numpy (Breslow ties), with the
+    likelihood-ratio statistic for L and 2,000 permutations of L's rows.
+  - **Decline:** each subject's least-squares slope of CDR-SB, and of ADAS13, over visits from 90 days before the T1
+    to 5 years after (two or more, at least a year apart).
+    - It is regressed on the base, the baseline score and L, weighted by each slope's precision (visits × span²).
+    - The partial R² for L is tested by permutations, as above. There is no mixed-model library in the container, so
+      this two-stage weighting stands in for one.
+- **Power, measured on the real data (the spike-in).**
+  - For each linear target, at its own subjects and base, a known signal is added: a random unit combination of
+    L's base-residualized directions, scaled so its true partial R² is .01, .02, .03 or .05. The same test is then
+    run, with 100 draws and 500 permutations each.
+  - **The minimum detectable effect** is the smallest of these levels detected (p < .05) in at least 80% of draws.
+  - Prognosis's Cox test is not spiked; its power is described from its subjects and events.
+- **Rule L, per target:** **associated** if its BH-adjusted q < .05.
+- **Rule Z, overall:**
+  - **The content carries label information** if any target is associated.
+  - **None, to within the measured power** if no target is associated and the median minimum detectable effect over
+    the linear targets is at most .03.
+  - Otherwise **none found, underpowered**, listing the targets whose minimum detectable effect exceeds .05.
+- **Replicas** (otherwise nothing is read):
+  - stage 143's content shares, .062 (T1) and .057 (FLAIR), within .005;
+  - stage 146's subject count for every shared target, exactly.
+- **Described:**
+  - every target's partial R², p, q and minimum detectable effect;
+  - L's share of the content;
+  - the same tests with K = 3 and K = 10, and with age and sex added to the base;
+  - each prognosis model's coefficients' signs.
+- **Expectation** (written before any result; confidence low):
+  - No target associated after FDR.
+  - Minimum detectable effects of about .01–.02 for the targets with about 1,000 or more subjects, and .03–.05 for
+    tau, CSF and plasma (200–600 subjects).
+  - So Z: "none, to within the measured power".
+  - Age and diagnosis are the likeliest to show something uncorrected (stage 142's diagnosis hint).
+- **Run.** One CPU-only Run:ai job (`burden-s147`), submitted only with the user's OK. It reads stage 146's tables
+  (already in `adni/stage146/tables/`), stage 142's tables, the exports and both autoencoders. Only `score.json`
+  (aggregates) comes back.
+- **Ready 7 Dec about 13:16. Submitted 7 Dec at 13:18 as `burden-s147`**, after the user said "yes". Every check
+  passed. Files in `causal/stage147/`:
+  - `leftover_tests.py` (51b4f2e4ca55): the content (stage 143's), L, the base, the linear test, the spike-in, BH,
+    a numpy Cox model (Breslow) and the weighted slopes, and the rules. Pinned copies of stages 139–146's
+    modules.
+  - `test_leftover_tests.py` (24b5ea096611): 8 tests pass.
+    - A signal is found and noise is not (p roughly uniform under the null).
+    - The partial R² equals two regressions' to 1e-10.
+    - Power rises with the spiked effect, and BH matches a hand computation.
+    - The Cox fit equals statsmodels' PHReg (Breslow, with ties) to 1e-5, and the Cox test finds a planted
+      effect.
+    - The weighted test.
+    - Prognosis times, censoring and slopes from stand-in tables.
+    - End to end, a planted target is the one associated; nothing is read when a replica fails.
+  - With 2,000 permutations the smallest p is about .0005, so BH over 29 tests can reach q ≈ .015.
+  - `job_s147.sh` (362a357ba67f), `submit_s147.sh` (ff986a955d7f; no copy: stage 146's tables are on the
+    cluster), `wait_s147.sh` (69be9779965c).
+
+- **Read 7 Dec about 13:26.** The job ran 13:18–13:24. `score.json` (edaaff4976cd) and `rules.txt` (e1a5bb26933d) are
+  in `causal/stage147/`. **Z: the content carries label information.** 19 of 29 tests are associated at q < .05.
+  - **Replicas exact:** stage 143's shares 2 of 2; stage 146's subject counts equal. L (K = 5) holds .49 of the
+    content.
+  - **Associated (partial R², q):**
+    - cognition and function: ADAS13 .048 (.002), MMSE .045, CDR-SB .042, logical memory delayed .034, FAQ .033,
+      MoCA .031, RAVLT immediate .024, animal fluency .024, RAVLT delayed .015, GDS .010;
+    - diagnosis .033 (.002); age .019 (.006);
+    - CSF t-tau .057 (.010), p-tau .052 (.027), Aβ42 .043 (.050); tau PET entorhinal .025 (.022) and meta-temporal
+      .020 (.048);
+    - not White .014 (.007);
+    - conversion (Cox, 67 events in 1,069 subjects): LR 13.6, q .043.
+  - **Not associated:**
+    - plasma (p-tau217 .014, Aβ42/40 .020 with q .061, NfL, GFAP);
+    - CSF p-tau/Aβ42;
+    - Trails B; left-handed; Hispanic;
+    - CDR-SB decline .029 (q .061) and ADAS13 decline.
+  - **Power:** the median detectable effect is .02 (.01 at about 1,400 subjects, .05 for CSF).
+  - **Robustness:** the associations hold with K = 3 and K = 10 and with age and sex added to the base (p ≤ .03 for
+    all the cognitive ones).
+  - **Expectation** (no association after FDR): **wrong.**
+  - **Reading, and its caveat.**
+    - Tested directly, the content carries modest information (partial R² .01–.06) on cognition, diagnosis, CSF and
+      tau PET, and conversion.
+    - But this test's base is only the autoencoders' top 10 linear components. Stage 146, with a flexible readout of
+      the full autoencoder codes as the base, found nothing.
+    - One mechanism could make the content repeat autoencoder information: kernel ridge shrinks its predictions, so
+      the residual on E keeps part of what E predicts, and the partner seeds, which share it, can rebuild it in R̂.
+    - So these associations may partly be autoencoder information the 10-component base misses. A check with a
+      strong base (the autoencoders' own cross-fitted prediction of each target, beside the components) decides it.
+      Until then this is not claimed as information the autoencoder lacks.
+
+### Stage 148: is stage 147's association information the autoencoders lack, and is it specific to the contrastive objective? (a strong base, the roles swapped, acquisition, and a leak check; two new 64³ autoencoder seeds; rules written 7 Dec about 13:35, before its code ran and before any result; multiview-crl-62 proposed the swap and the partner fix; the user said "ok" to these rules with the clean fix)
+
+- **Why.** Stage 147 found the contrastive content associated with 19 of 29 labels (partial R² .01–.06), but given
+  only the autoencoders' top 10 linear components. Stage 146's flexible base found nothing. Three things could make
+  stage 147's associations something other than contrastive information the autoencoders lack:
+  - a weak base;
+  - a leak: kernel shrinkage leaves autoencoder-predictable signal in the residual, and the partner seeds rebuild it;
+  - leftover variance that any code's residual carries.
+- **Part A, two more 64³ autoencoder seeds** (one A100 job).
+  - Stage 120's `train.py` (aca825732bfd), unchanged, on `bank_n4_64`, with seeds 1 and 2 (stage 120's is 42).
+  - **Precondition C:** each view of each seed stops on patience before the cap; otherwise the swapped arm is not
+    read.
+- **Part B, the arms** (CPU, after A). Each arm's content uses stage 143's construction and stage 141's five folds,
+  over all subjects, with L its top five directions (both views side by side).
+  - **C147**, stage 147's arm, unchanged: Y the contrastive seed 42; E the 64³ (seed 42) and 16³ autoencoders; the
+    partners contrastive seeds 1 and 2.
+  - **C1**, contrastive with one autoencoder: Y the contrastive seed 42; E the 64³ autoencoder seed 42; the partners
+    contrastive seeds 1 and 2.
+  - **A1**, the roles swapped: Y the 64³ autoencoder seed 42; E the contrastive seed 42 cut to its top 14 components
+    (the autoencoder's width); the partners 64³ autoencoder seeds 1 and 2.
+  - **Cx**, mismatched partners (described): C1 with stage 131's 2 mm contrastive seeds 1 and 2 as the partners.
+- **The bases,** each with an intercept. The "other codes" are E's codes: both views, side by side.
+  - **B10:** the other codes' top 10 principal components (stage 147's base).
+  - **Strong:** B10 plus the target's cross-fitted kernel prediction from the other codes in full (stage 105's
+    readout, five folds over the target's subjects).
+  - **Acquisition:** either base plus the one-hot site, T1 and FLAIR protocol families, ADNI4 protocol, phase and
+    field strength (stage 125's pinned `adni_audit.py`).
+- **Targets and tests:** stage 147's 26 linear targets and three prognosis tests, with its partial R², 2,000
+  Freedman–Lane permutations and Cox and weighted-slope models (its pinned `leftover_tests.py`). Benjamini–Hochberg
+  runs at q = .05 within each arm and base.
+  - For prognosis, the strong base adds the cross-fitted kernel prediction of the outcome (the event indicator, or
+    the slope) from the other codes.
+- **Rule S: does stage 147's association survive a strong base?**
+  - Read on C147 with the strong base and acquisition.
+  - **Survives** if at least 10 of stage 147's 19 associated tests stay associated, and their median partial R² is
+    at least half of stage 147's.
+  - **Vanishes** if 2 or fewer stay associated.
+  - Otherwise partly.
+- **Rule W: is it specific to the contrastive objective?** C1 against A1, both with the strong base and acquisition.
+  n is the number of the 29 tests associated, and m the **mean** partial R² over the 26 linear targets.
+  - **Specific** if n_C1 ≥ max(5, 2 n_A1) and m_C1 ≥ 2 m_A1.
+  - **Not specific** if n_A1 ≥ .75 n_C1 **and** m_A1 ≥ .75 m_C1, with n_C1 ≥ 1.
+  - Otherwise partly. If neither arm has an association, W is "neither".
+  - **Amended 7 Dec about 13:38, before any code ran on data.** The stand-in tests showed the flaw. W first used
+    the median and an "or". Whenever fewer than half the targets are associated, both medians sit at the noise
+    floor (about K/n), so any pair would have been called not specific, even 10 associations against none. The
+    mean carries sparse associations, and the floor is the same in both arms (same K and subjects).
+- **Leak check (described):** how much of each arm's L the other codes predict (cross-fitted kernel, pooled R² over
+  the five directions). Read as clean under .03 and leaking over .10.
+- **Replicas** (otherwise part B is not read):
+  - C147 with B10 reproduces stage 147's partial R² for all 26 linear targets within .005, and its three prognosis
+    statistics (partial R² within .005, Cox LR within .05);
+  - C147's content shares match stage 143's within .005.
+- **Described:** every arm × base × target cell (partial R², p, q), Cx, each arm's content share and L's share, and
+  the new seeds' training.
+- **Expectation** (written before any result; confidence low):
+  - S partly: the cognitive associations shrink by about half under the strong base, and CSF and tau lose
+    significance.
+  - W partly: A1 carries associations too, partly through acquisition, but fewer once acquisition is in the base.
+  - The leak check is between .03 and .10 for C147.
+  - The new seeds stop on patience near epochs 30–40, as stage 120's did.
+- **Run.** One Run:ai A100 job (`burden-s148`): part A, then part B, as stage 144. It is submitted only with the
+  user's OK. It reads stage 146's tables on the cluster; only `score.json` and the training records come back.
+- **Ready 7 Dec about 13:39. Submitted 7 Dec at 13:42 as `burden-s148`** (A100), after the user said "yes". Every
+  check passed. Files in `causal/stage148/`:
+  - `swap_tests.py` (e37c6a4771c6), with pinned copies of stages 139–147's modules.
+  - `test_swap_tests.py` (48d2535657b1): 5 tests pass.
+    - A strong base cuts a leak's partial R² by more than half and keeps a signal of L's own (at least 80%).
+    - Arms sharing E share the cached prediction.
+    - The leak check reads a function of the other codes and not noise.
+    - Rules S and W on constructed cases, including the amendment's case (as many associations, but smaller:
+      partly).
+    - The replicas, and C failing.
+  - **A limit, found by the tests before any data:** a strong base cannot erase a leak whose autoencoder signal
+    is estimated rather than known; it shrinks it. Rule S's survival is therefore an upper bound on
+    information the autoencoders lack. The swap, A1, shares the limit, which is what makes W a fair comparison.
+  - `job_s148.sh` (dc67311ed390), `submit_s148.sh` (82bc8824effc; A100; it checks stage 120's `train.py` is
+    aca825732bfd), `wait_s148.sh` (d96fca5bdcc0).
+- **Amendment, 7 Dec at 17:45: the conversion Cox test under acquisition bases.** The job's log shows divide-by-zero
+  and invalid-value warnings from `cox_fit` (stage 147's pinned code, lines 154–157) during C147's B10+acq cell.
+  - **Likely cause:** with the site and protocol dummies in the Cox base, a level with no conversions sends a
+    coefficient to infinity, the risk-set sum underflows to 0, and the log partial likelihood becomes NaN. Nothing
+    catches it, and `null >= obs` is False for a NaN, so the permutation p-value is biased small. If the
+    observed fit is NaN, p is at its minimum.
+  - **What this changes:** `conversion_cox` in the B10+acq and strong+acq cells of every arm is unreliable. Rule S is
+    read twice:
+    - as written;
+    - with conversion left out of those cells (counts out of 28; stage 147's 19 becomes 18 associations, since
+      conversion was among them).
+    Both readings are reported. If they differ, S is reported as "not settled by conversion" with both values. The
+    B10 and strong cells (no acquisition) are unaffected, and so is stage 147.
+  - **Timing:** this amendment was written after C147's strong+acq count was in the log (12 of 29), but before it
+    was known which labels those are. C1's and A1's ruled cells had not run.
+  - **Not a fix.** A rerun would stratify the Cox model by site rather than enter site as dummies, and treat a
+    non-finite fit as a failed permutation. It needs the user's OK.
+  - **The pace.** Part B is slower than the "about an hour" estimate: five cells took 13:46–16:58. The site dummies
+    make each Cox fit about 15× slower (0.28 s against 0.02 s on stand-in data). If one cell writes nothing for 120
+    minutes, `wait_s148.sh` stops early; it is then restarted, and the job is not touched.
+
+### Stage 149: read the other way (each crop reading the code), does a region map find step A's pieces, first from the true factors and then from trained codes? (no training; rules written 7 Dec about 14:20, before its code ran and before any result; the user said "Yes, draft rules" to a replacement for stage 145's step B map that must pass a ceiling first)
+
+- **Why.** Stage 145's step B map recovers 0 of 5 pieces from the seven true factors (revision 1's ceiling), so it
+  cannot judge a code.
+  - It fits each crop's image linearly from the code. The images are non-linear in factors that the bank's causal model
+    correlates, so the fit leans on factors outside the crop.
+  - Its variance-weighted rank also drops a crop's weaker factors.
+- **The map, read the other way.** Per code and view, the code is whitened on every component above numerical zero
+  (stage 145's revision 1).
+  - **Each crop reads the code.** A kernel ridge regression goes from the other view's crop features to the whitened
+    code:
+    - the features are those steps A and B read (`causal/stage145/crop_pcs.npz`, 64 training-fitted components,
+      standardized);
+    - the hyperparameters come from `crop_gate`'s GRID, one setting shared by every code direction, so the result
+      does not depend on the code's basis. Inner 3-fold CV picks it on the mean held-out R²;
+    - predictions are cross-fitted over 5 folds.
+  - U_r is the span of the code directions the crop reads at held-out R² of .10 or more (step A's line, measured on
+    code directions): the eigenvectors of the cross-fitted residual covariance with eigenvalue .90 or less.
+  - **Why it should work:** what a crop shows of the code depends only on the factors the crop shows. A direction of
+    a factor outside the crop enters only through non-linear dependence on the crop's factors, which the .10 line is
+    meant to remove.
+  - **Pieces and scores as stage 145's step B, unchanged:**
+    - step A's signatures, widest first;
+    - common directions at cos ≥ .9;
+    - peeling, keeping directions with at least .5 of their length;
+    - coverage ≥ .70 and purity ≥ .80, each ratio defined only where its denominator reads at .10 or more;
+    - recovered means both, in both views.
+- **Code:** `causal/stage149/read_map.py`, reusing `region_map.py`'s intersection, peeling and scoring.
+  - Its test (`test_read_map.py`, before the ceiling runs) is a toy with a non-linear causal model and crops that are
+    non-linear in their factors.
+  - The test must show step B's map losing a shared direction there and this map recovering every piece.
+- **Gate: the ceiling, run first and alone.**
+  - (a) the seven true factors (test subjects);
+  - (b) a perfect 10-unit code: the seven factors plus three independent standard normal columns, rotated by a fixed
+    random orthogonal matrix (seed 149).
+  - **The map passes** if it recovers at least 4 of the 5 pieces in both views, in both (a) and (b). A piece missed
+    in either is dropped from the rules below, and this is said wherever they are quoted.
+  - **3 or fewer in either: the map fails its ceiling.** No code is read and the stage ends with a diagnosis. There
+    is no tuning and no second version in this stage.
+  - Described: step B's map on (b), and (c), (b) passed through an elementwise tanh and whitened again (a mildly
+    non-linear perfect code).
+- **Codes** (only if the gate passes):
+  - stage 145's step B bundles: M10 s66–75, C8 s6–15, AE10 s66–75, the M10 floor s66–68;
+  - after step C, its five crop codes and their untrained floors.
+- **Rule B2 (does a trained whole-view code carry the pieces):** a piece the ceiling recovers is carried if it is
+  recovered in at least 8 of the 10 M10 codes.
+  - every such piece carried: **the whole-view code carries the pieces, found from the images without labels**;
+  - half of them or fewer: **it does not**;
+  - otherwise unresolved.
+- **Rule C3 (does crop training give the pieces; written before step C's results):** a piece the ceiling recovers is
+  carried if it is recovered in at least 4 of the 5 crop codes. Same three outcomes, with the verdict **crop training
+  gives the pieces** or **it does not**. It sits beside stage 145's C2, which uses the failed map.
+- **Described:**
+  - C8, AE10 and the floors, as stage 145;
+  - each crop's rank (the number of directions it reads) against step A's counts, and the overlaps;
+  - **the region-to-code table**, the answer to "how different parts of the image relate to the code": per family,
+    for each piece's directions, the held-out R² each crop reads them at (median over codes and views), beside the
+    same table for the ceiling.
+- **Expectation** (written before any result):
+  - The ceiling passes, 5 of 5 in (a) and (b) (confidence moderate). Brain's piece is the most fragile: V shows
+    brain at .10/.11. Here, though, a direction is measured given only the crop's own factors, which should put it
+    above the line.
+  - M10 is unresolved, 3–4 of 5 carried (confidence low). The likely miss is burden's piece: burden is every code's
+    weakest own part, .61–.67.
+  - AE10 loses burden's piece. The floor carries none. C3 is unresolved (confidence low).
+- **Run:** on the PC at `nice -n 10`, threads capped at 2, one report at a time. The ceiling takes minutes; the codes
+  take about 40 minutes. The codes are not run while stage 145's `score.sh` runs. Not ADNI: if B2 works, ADNI needs
+  its own rules.
+- **Built 7 Dec about 14:25:** `causal/stage149/read_map.py`, `test_read_map.py` (5 tests pass), `score_codes.sh`.
+  - The toy has factors a, b (linear in a), c, and e. Part of e is a's square, but e shows in no crop that both R1
+    and R2 see.
+  - On it, step B's map gives R1 and R2 rank 3 and a 2-dimensional overlap, pulling in e. The read map gets every rank
+    and overlap right and recovers all four pieces, each at correlation > .95 with its factor's linear residual.
+  - Stage 145's `score.sh` now also waits for `read_map.py` and `score_codes.sh`.
+- **Gate read 7 Dec about 14:35** (`ceiling.json`, `ceiling.txt`): **it passes, 4 of 5 in both (a) and (b).
+  Ventricle's piece is missed in both, so rules B2 and C3 count 4 pieces: brain, thickness + lr + sulcal, burden,
+  temporal.**
+  - Coverage and purity, (a) reading FLAIR / T1 crops:
+    - brain .95/.89 and .95/.90;
+    - thickness + lr + sulcal .88/.84 and .99/.98;
+    - burden .84/.83 and .96/.94;
+    - temporal .88/.88 and .99/1.00.
+  - Ventricle's piece gets 1 direction with purity .88/.82, but coverage only .57/.50.
+  - The read map's ranks: V 3 (step A 2), L 3, T 5, C 4. Overlaps match step A in (a): V–L 2, T–C 4, and 1 for the
+    brain-only pairs. In (b), V–T is 2.
+  - The region-to-code table hints at why ventricle fails: its direction is also read by T and C at about .28, where
+    ventricle does not show. V's third direction (V reads 3 where step A has 2) likely mixes into the piece. Not
+    checked further.
+  - Described:
+    - (c), the tanh code, also gets 4 of 5. There ventricle's coverage passes (.70/.71) but its purity fails in one
+      view (.80/.76).
+    - Step B's map on (b) recovers 0 of 5 (V–L 0), as on (a) in stage 145.
+- **Codes read 7 Dec about 15:10** (`score_codes.sh` 14:31–15:07; `read_map_codes.json`, `read_map_c8.json`,
+  `read_map.txt`). **Rule B2: 2 of the 4 pieces the ceiling recovers are carried, "it does not".**
+  - Recovered, of 10 M10 codes: thickness + lr + sulcal 10, temporal 9, burden 7 (one short of the line), brain 1.
+    Ventricle 0 (not counted).
+  - The others:
+    - C8: brain 6, thickness + lr + sulcal 10, burden 6, temporal 10;
+    - AE10: brain 1, thickness + lr + sulcal 10, burden 0, temporal 0 (it loses burden and its child temporal);
+    - the floor: brain 2 of 3, nothing else. Brain's piece is in an untrained code, so it is no evidence of
+      training.
+  - **Why brain and burden miss (described, read after the result):**
+    - The trained codes have more crop-readable directions than step A has factors. M10 ranks are V 3, L 4, T 8,
+      C 6 against 2, 3, 5, 4; overlaps are V–T, V–C, L–T and L–C 2 against 1, and T–C 6 against 4. The ceiling's
+      spare directions were noise, so the gate did not test this.
+    - Brain trades coverage against purity. With 2 directions coverage is .85–.93 but purity .72–.79. With 1,
+      purity passes in most but coverage is .38–.79.
+    - Burden fails in exactly the three codes (s68, s70, s72) where L reads a second direction there: purity
+      .76–.79 in one view. In the other seven it has coverage .83–.95 and purity .86–.97.
+  - **The region-to-code table, M10** (held-out R² at which each crop reads the piece's directions, median):
+    - brain: V .55, L .66, T .87, C .87;
+    - thickness + lr + sulcal: V .05, L .08, T .74, C .70;
+    - burden: V .02, L .52, T .11, C .11;
+    - temporal: V −.01, L −.02, T .69, C −.08;
+    - ventricle's direction is read everywhere (V .51, L .49, T .64, C .62), so it is not a ventricle direction.
+    - For thickness + lr + sulcal, burden and temporal, the trained code has a sub-block that the crops pick out in
+      step A's pattern, found without labels. Brain and ventricle do not separate cleanly.
+  - The expectation (unresolved, 3–4 of 5, burden the likely miss) was wrong: brain is the main miss, and burden is
+    one code short.
+  - **Step C:** stage 145's `score.sh` now also runs this map on the crop codes for rule C3
+    (`read_map_crops.json`, `read_map_with_crops.txt`).
+- **C3 read 7 Dec about 18:05** (scored 17:50–18:03; `read_map_crops.json`, `read_map_with_crops.txt`). **Rule C3:
+  2 of the 4 pieces the ceiling recovers are carried, "it does not".**
+  - Recovered, of 5 crop codes: thickness + lr + sulcal 5, temporal 5, brain 0, burden 0 (ventricle 0, not
+    counted). The crop floors recover none.
+  - These are the same two pieces M10 carries under B2. Crop training adds neither brain nor burden.
+  - **Why (described, read after the result):** the crop codes have far more crop-readable directions than
+    factors.
+    - Ranks are V 8, L 9, T 16, C 12, against step A's 2, 3, 5, 4 (M10: 3, 4, 8, 6). The T–C overlap is 10 against 4.
+    - Burden's piece gets 6 directions, with coverage .69 and purity .79. Brain's coverage is .67.
+    - The untrained crop floors read no direction at .10 in any crop.
+  - Region-to-code table, crop codes: burden's directions are read by L at .40 (M10 .52) and by T and C at .11;
+    temporal's by T at .41 (M10 .69).
+  - The expectation (C3 unresolved, confidence low) was wrong: it does not. This agrees with C1 (0 of 5 runs):
+    the small crops' blocks barely train.
+
 ### Stage 150: what dimensionality does TwoNN estimate from 2 mm ADNI codes at matched code widths? (rules written 7 Dec about 16:06, before any new runs; widths and seeds chosen by the user)
 
 - **Question.** Does the 2 mm code's TwoNN estimate differ from the 3 mm estimate at the same code width, and how does
@@ -8323,6 +9440,620 @@ Repo-wide conventions are in `CLAUDE.md` at the root.
   The 18 jobs were submitted on 7 Dec; all 18 were confirmed individually with Run:ai `describe` after the list
   command omitted some entries. `wait_s150.sh` retrieves aggregate reports only and makes `out/summary.txt`.
 
+### Stage 151: do crops placed without the factors separate pieces, and does a trained code carry them? (no training; rules written 7 Dec about 17:55, before its code ran and before any result; the user asked "can you create crops that are more agnostic to the underlying latent features?", then said "Yes, draft rules")
+
+- **Why.** Stage 137's four crops were drawn around the bank's known factors: V at the ventricles, L at the lesion
+  site (`crop_gate.LESION_VOXEL`), T at the temporal centres. So step A's 5 pieces partly reflect what we knew about
+  the generator. On ADNI there is no generator to draw from. This stage asks whether crops that no factor placed still
+  separate sub-combinations, and whether the codes carry them.
+- **Already known (stated so the rules are not blind to it).** Step A described a label-free grid: 8 boxes of 16³
+  with at least 500 voxels in the population mask, all touching the centre. It gave 3 pieces: brain + ventricle + lr
+  + sulcal in every box, burden in 1 box, temporal in 4. Thickness showed in none (best box .07).
+- **The crops, fixed before any scoring.** `causal/stage151/parcels.npz`, built 7 Dec 17:50 by `parcels.py`
+  from the first 1,000 training subjects' images only. No factor, label or test subject was read.
+  - sha256: parcels.npz `51c60fb3…2738e`, parcels.py `29be6608…ca6c6`.
+  - **Primary: `geometric`, 16 parcels.** k-means (seed 151) on the coordinates of the 84,295 voxels whose sd across
+    training subjects is above 2% of the maximum in either view. 5,018–5,889 voxels each.
+  - **Described only:** `covary` (16 parcels from voxel intensity profiles; they come out as shells, so they follow
+    the factors indirectly) and `geometric` at 32 parcels (built the same way, written to a separate file). Neither
+    replaces the primary set, whatever they show.
+- **Step A on the parcels, unchanged from stage 145.** Per parcel and view: 64 principal components of the parcel's
+  voxels, fitted on training subjects; kernel ridge (`crop_gate`'s readout) on the test subjects.
+  - A factor shows in a parcel when its unique R² (the part the other six factors do not explain) is at least .10
+    in both views.
+  - Signature = the parcels it shows in; pieces = factors with one signature; lattice targets = residuals on the
+    factors of every piece whose signature strictly contains its own.
+  - The factors only score and name the pieces. They never place a crop.
+- **Rule A151 (do label-free crops separate as many pieces as the hand-drawn ones?)**, step A's thresholds:
+  - 5 pieces or more: **label-free crops separate as many pieces as the hand-drawn crops**;
+  - 3 or fewer: **they separate fewer**;
+  - 4: unresolved.
+  - The read map below runs if there are at least 3 pieces, whatever the verdict. With 2 or fewer the stage ends at
+    step A.
+- **The read map, stage 149's, unchanged except for the crops.** Each parcel reads the code: kernel ridge from the
+  other view's parcel features to the code whitened at revision 1. U_r = the directions read at held-out R² ≥ .10;
+  intersections at cos ≥ .9; peeling at .5; coverage ≥ .70 and purity ≥ .80; recovered = both, in both views.
+- **Parity check, before any parcel is scored.** The generalized code, given stage 137's four crops, must reproduce
+  step A's `factor_map.json` and stage 149's `ceiling.json` to 1e-6. If it does not, nothing is scored until it does.
+- **Gate: the ceiling, run first and alone.** Stage 149's (a) the seven true factors and (b) the perfect 10-unit
+  code (seed 149).
+  - **Passes** if it recovers at least 80% of the pieces (rounded up: 3 of 3, 4 of 4, 4 of 5, 5 of 6, 6 of 7) in both
+    views, in both (a) and (b). A piece missed in either is dropped from rule B151, and this is said wherever it is
+    quoted.
+  - Otherwise **the map fails its ceiling on these parcels**: no code is read, and the stage ends with a diagnosis.
+    No tuning, no second version.
+- **Codes** (only if the gate passes): stage 145's step B bundles (M10 s66–75, C8 s6–15, AE10 s66–75, the M10 floor
+  s66–68) and step C's five crop codes with their floors.
+- **Rule B151 (does the trained whole-view code carry the label-free pieces?):** a piece the ceiling recovers is
+  carried if it is recovered in at least 8 of the 10 M10 codes.
+  - every such piece carried: **the whole-view code carries the pieces of crops placed without labels**;
+  - half or fewer: **it does not**;
+  - otherwise unresolved.
+  - A carried piece that the floor also recovers (2 or more of 3) is marked: it is no evidence of training, and the
+    verdict is quoted with the mark.
+- **Described:**
+  - C8, AE10, the floors and the crop codes, as stage 149;
+  - each parcel's rank and the overlaps against step A's counts;
+  - **the region-to-code table and its map**: for each piece's directions, the held-out R² each parcel reads them at
+    (median over M10 codes and views), painted onto the parcels over one test subject. This is the picture of how
+    image parts relate to the code;
+  - which pieces have the same factors as step A's hand-drawn pieces;
+  - stability of the signatures: every factor–parcel entry within .03 of the .10 line, and the pieces at lines .08
+    and .12;
+  - step A (only) on `covary` and on 32 geometric parcels.
+- **Expectation** (written before any result):
+  - Step A on the 16 geometric parcels gives 4–5 pieces (confidence low). Ventricle and burden show in the central
+    parcels only, so they leave the wide piece; temporal shows in the lower lateral parcels; brain and lr show in most
+    parcels. Thickness shows in few or none, as in step A's grid.
+  - Risk: burden may show nowhere, if the lesion site is a small share of its parcel's variation.
+  - The ceiling passes (confidence moderate). M10 is unresolved (confidence low), with brain's piece the likely miss
+    again.
+- **Run:** on the PC at `nice -n 10`, threads capped at 2, one report at a time, after stage 145's `score.sh` (stage
+  149's C3) finishes. Step A takes about an hour across the three parcel sets; the ceiling minutes; the codes about
+  3 hours (16 parcels against stage 149's 4). Not ADNI: if it works, ADNI needs its own rules and the user's OK for
+  per-subject work.
+- **Built 7 Dec about 18:00** (the user's "Yes, build it"): `causal/stage151/parcel_map.py` and `run.sh`.
+  - `parcel_map.py` calls stage 145's step A functions and stage 149's read map with the crops as an argument (only
+    the per-crop loops are new). It checks parcels.npz's hash before use. `parcels_k32.npz`: 32 geometric parcels,
+    2,354–2,902 voxels.
+  - The parity check compares step A's regions, signatures, pieces, features and targets, and stage 149's ceiling
+    records (a), (b), (c), at 1e-6. Its records of step B's map on (b) are not compared: that is not the read map.
+  - A smoke test on fake records exercised the rules text and the figure (`render/region_code.png`: per piece, step
+    A's unique R², the ceiling's and M10's read R², painted on the parcels, the signature outlined).
+  - `run.sh` started 18:02 (`run.log`). It waits for stage 145's `score.sh`, then: parity (stops if it fails), step
+    A on geometric, the ceiling (stops at fewer than 3 pieces or a failed gate), M10/AE10/floors/C8, the crop codes,
+    step A on covary and geometric32, then `summary.txt`.
+- **Parity passed 18:09** (`causal/stage151/hand/parity.txt`): step A's regions, signatures, pieces, features and
+  targets, and stage 149's ceiling records (a), (b), (c), all match (largest difference 0).
+- **Read 7 Dec about 18:50** (`run.sh` 18:04–18:45; `summary.txt`, `render/region_code.png`). **Rule A151: 5
+  pieces, "label-free crops separate as many pieces as the hand-drawn crops". The gate fails: the read map recovers
+  2 of 5 pieces from the true factors (a), 0 from the perfect code (b), so no code is read and B151 has no verdict.**
+  - **Step A's pieces:**
+    - brain + lr shows in all 16 parcels;
+    - thickness + sulcal in 15 (all but the core parcel g09);
+    - temporal in 8, the lower lateral parcels;
+    - burden in g09 (unique R² .56) and g10 (.36);
+    - ventricle in g09 only (.59).
+    Temporal, burden and ventricle match hand-drawn pieces. lr joins brain because it shows in every parcel (.24–.93).
+  - Stable: one factor–parcel entry is within .03 of the line (temporal in g09, .101), and the pieces are the same at
+    lines .08 and .12. The expectation (4–5 pieces) held. The risk that burden shows nowhere did not happen.
+  - **The ceiling** ((a) / (b), per view):
+    - brain + lr gets no direction: none is common to all 16 parcels' reads at cos .9;
+    - thickness + sulcal gets 2 directions, coverage .66–.71;
+    - temporal gets 1, coverage .55–.71;
+    - burden is recovered in (a) but has purity .74 in one view of (b);
+    - ventricle is recovered in (a), and has no direction in one view of (b).
+    The expectation (the ceiling passes) was wrong.
+  - Described, read after the result: brain + lr's piece is empty, so nothing is peeled from the pieces below it.
+    Burden's 3–4 directions then carry brain, and in the figure most parcels read them at about .5–.7.
+  - Described: the co-varying parcels give 6 pieces (lr | sulcal | brain | temporal | burden | ventricle; thickness
+    shows nowhere). **32 geometric parcels give 7 pieces, every factor alone**: lr in 32, brain 31, sulcal 31,
+    thickness 25, temporal 15, ventricle 4, burden 1.
+  - So the images' partial observability is there without hand-drawn crops. What fails is the map's "common to
+    every crop in the signature" step when a signature holds many parcels. Stage 152's part B finds brain + lr the
+    same way (no parcel lies outside its signature), so it is likely to fail its gate for the same reason.
+
+### Stage 152: does a read map conditioned on the crops outside each piece's signature pass its ceiling, and do the trained codes then carry step A's pieces? (no training; rules written 7 Dec about 18:20, before its code ran and before any of its results; the user asked "is there a further way to improve this", then said "Yes, draft rules" to a conditional read map)
+
+- **Why.** Stage 149's map counts a code direction as read by a crop when the crop predicts it at held-out R² of .10
+  or more. That is raw readability. Step A used unique readability for the factors, and the two differ a lot:
+  - T reads ventricle at .63 raw and −.02 unique; V reads burden at .64 and .00; V and L read thickness at .50–.53
+    and .00.
+  - The bank's causal model is non-linear (leaky ReLU edges), so these leaks add directions to a crop's read subspace.
+    M10's crops read V 3, L 4, T 8, C 6 directions, against step A's 2, 3, 5, 4.
+  - **Checked 7 Dec about 18:15, after stage 149's results and before these rules:** in stage 149's ceiling (a),
+    ventricle's found direction weights the standardized factors brain −1.27, ventricle +1.19, thickness +.40,
+    burden +.34, temporal +.30. The best single direction for ventricle's target weights thickness −.45, burden −.08,
+    temporal −.09, and would reach coverage .83, against the found direction's .57. V and L read thickness, burden
+    and temporal through their correlations with brain and ventricle, so U_V ∩ U_L tilts toward them.
+  - Stage 149 peels wider pieces out of narrower ones but never narrower ones out of wider. A direction leaked into
+    every crop therefore lands in brain's piece (M10's brain: 2 directions, purity .72–.79), and one leaked into V
+    and L lands in ventricle's.
+- **The conditional read map** (per code and view; the code whitened at revision 1, as stage 149):
+  - **A read from a set of crops:** kernel ridge from the other view's features of those crops side by side
+    (`causal/stage145/crop_pcs.npz`, each standardized) to the whitened code. It uses `crop_gate`'s GRID with gamma
+    divided by the number of crops (the same kernel width per feature as one crop), one setting for every code
+    direction picked by inner 3-fold CV, cross-fitted over 5 folds. For one crop this is stage 149's read,
+    unchanged. A read from no crop leaves the code's whole covariance.
+  - **What crop r reads beyond a set B:** the code directions whose held-out R² rises by .10 or more when r's
+    features join B's (generalized eigenvectors of the residual covariance from B minus that from B plus r, relative
+    to the code's covariance). This is step A's line, applied to unique readability.
+  - **Each piece, narrowest signature first:** the directions common (cos ≥ .9) to what every crop in its signature
+    reads beyond the crops outside it. Brain's signature has no crop outside it, so its read is stage 149's plain read.
+  - **Peeling runs the other way from stage 149:** each piece loses the directions of every piece whose signature
+    its own strictly contains, keeping directions with at least .5 of their length. The crops outside a signature
+    show every wider piece, so conditioning on them already removes the wider pieces from a narrower one.
+  - **Scores as stages 145 and 149, unchanged:** coverage ≥ .70 and purity ≥ .80, each ratio defined only where its
+    denominator reads at .10 or more; recovered means both, in both views.
+  - 11 reads per code and view (each crop alone; V+L, T+C, V+T+C, L+T+C, V+L+T, V+L+C; all four), against stage
+    149's 4.
+- **Code and checks, before the ceiling runs.** `causal/stage152/cond_map.py` reuses stage 149's read, intersection,
+  peeling and scoring.
+  - **Parity:** on the ceiling codes, its single-crop reads reproduce stage 149's (every direction's R², to 1e-6).
+    With conditioning off and peeling in stage 149's direction, it reproduces stage 149's ceiling records.
+  - **A toy test** (`test_cond_map.py`): factor a shows in every crop; b, c and e each show in one crop; e depends on
+    a² strongly enough that the crops not showing e read its direction at R² of about .36. Stage 149's map must lose
+    e or contaminate a's piece there, and this map must recover every piece.
+  - If parity or the test fails, nothing is scored until they pass.
+- **Gate: the ceiling, run first and alone.** Stage 149's (a) the seven true factors and (b) the perfect 10-unit code
+  (seed 149).
+  - **Rule D1 (does conditioning fix the map?):**
+    - 5 of 5 in both views, in both (a) and (b): **conditioning fixes the map**;
+    - at least 4 of 5 in both, but not 5 of 5 in both: **it passes the gate as stage 149's map did, but does not
+      fix it**. The codes are then read on the pieces both (a) and (b) recover;
+    - 3 or fewer in either: **the conditional map fails its ceiling**. No code is read, and there is no tuning and no
+      second version in this stage.
+  - Described: (c), the tanh code; stage 149's map beside it.
+- **Codes** (only if the gate passes): stage 145's step B bundles (M10 s66–75, AE10 s66–75, the M10 floor s66–68, C8
+  s6–15) and step C's five crop codes with their floors.
+- **Rule D2 (with this map, does the trained whole-view code carry step A's pieces?):** a piece the ceiling recovers
+  in both (a) and (b) is carried if it is recovered in at least 8 of the 10 M10 codes.
+  - every such piece carried: **the whole-view code carries the pieces, found from the images without labels**;
+  - half of them or fewer: **it does not**;
+  - otherwise unresolved.
+  - A carried piece that the floor also recovers (2 or more of 3) is marked: it is no evidence of training, and the
+    verdict is quoted with the mark.
+- **Described:**
+  - C8, AE10, the floors and the crop codes (C3's count, at least 4 of 5, under this map);
+  - per family and piece, the recovered counts, dims, coverage and purity beside stage 149's, and which codes change;
+  - the conditional region-to-code table: per piece, the R² each crop of its signature adds beyond the crops outside
+    it (median over codes and views);
+  - **the mechanism check** for what I told the user: in M10, the kernel R² of ventricle's target from stage 149's
+    brain piece (in the codes where it has 2 directions) against that from this map's brain piece.
+- **Part B, the label-free parcels.** Rules written now, after stage 151's step A (5 pieces: brain + lr | thickness +
+  sulcal | temporal | burden | ventricle) and before its ceiling or codes. It runs only if part A's gate passes.
+  - The same map on stage 151's 16 geometric parcels (its step A pieces, targets and features), with its own ceiling
+    and stage 151's gate: at least 80% of the pieces, rounded up, in both views, in both (a) and (b).
+  - **Rule D2p:** as D2, on M10 and the M10 floor only, to keep the cost down.
+  - Described: stage 151's region-to-code figure redrawn from this map.
+- **Expectation** (written before any result):
+  - D1: conditioning fixes the map, 5 of 5 in (a) and (b) (confidence moderate). Ventricle's piece comes out near the
+    best single direction (coverage about .8).
+  - D2: M10 carries 4 of 5, unresolved (confidence low). Burden passes in the three codes stage 149 missed, and
+    brain's purity rises. Brain or ventricle is the likely miss: if M10 holds them in shared directions, no linear map
+    splits them.
+  - The floor still recovers brain (marked). AE10 still loses burden and temporal. The crop codes stay at 2 or 3 of 4
+    (confidence low).
+  - Part B: harder than part A (intersections over many parcels); no further expectation.
+- **Run:** on the PC at `nice -n 10`, threads capped at 2, one report at a time, after stage 151's `run.sh`.
+  - Part A: the ceiling takes minutes; the codes about 2–2.5 hours (11 reads against stage 149's 4).
+  - Part B: about 3 hours.
+  - Not ADNI.
+- **Built 7 Dec about 18:30** (the user's "Yes, build it"): `causal/stage152/cond_map.py`, `test_cond_map.py`,
+  `run.sh`.
+  - `cond_map.py` reuses stage 149's read (unchanged for one crop), intersection, peeling and scoring. It adds
+    reads from several crops, "what r reads beyond B", the narrow-first pieces and the reversed peeling.
+  - **The toy test passes (8 tests).** With e at k = .6, R1 and R2 read e's direction, so stage 149's map gives
+    a's piece 2 directions and loses e. The conditional map recovers all four pieces, each at correlation > .95 with
+    its factor's linear residual. A one-crop read matches `read_map.read_subspace` to 1e-10.
+  - A smoke test on stage 149's records, dressed with random fields, exercised the summary and part B's figure.
+    Its numbers are fake and stay in the scratchpad.
+  - `run.sh` started 18:31 (`causal/stage152/run.log`). It waits for stage 151's `run.sh`, then runs: the test;
+    parity (it stops if that fails); the ceiling (it stops if the gate fails); M10, AE10, the floors and C8; the
+    crop codes; part B's ceiling, then M10 and the floor if part B's gate passes; `summary.txt`.
+  - Stage 151's ceiling on the parcels failed at 18:22, just after these rules were written: its map recovers
+    brain + lr in no code-view (no direction is common to all 16 parcels). Part B tests the conditional map there.
+- **Read 7 Dec about 19:00** (`run.sh` finished 18:55; `causal/stage152/summary.txt`, `hand/ceiling.json`). The toy
+  test passes; parity passes (single-crop reads and stage 149's records, all three ceilings, both views).
+  - **Rule D1: the conditional map fails its ceiling.** (a) 3 of 5 and (b) 3 of 5: brain no, ventricle yes,
+    thickness + lr + sulcal no, burden yes, temporal yes. (c) 2 of 5 (ventricle also lost). Stage 149's map: 4 of 5
+    in each (ventricle the miss). No code is read and part B does not run. As the rules say, there is no tuning and
+    no second version in this stage.
+  - Ventricle is fixed, as expected: coverage .81–.83, purity .88–.93. Brain has no direction in (a) or (b).
+    Thickness + lr + sulcal: coverage .68 (T1 code, (a)) or purity .69–.75 (the other three code-views). The
+    expectation (5 of 5, confidence moderate) was wrong.
+  - Described, read after the result (ceiling (a), mostly the T1 code read from FLAIR crops; scratchpad scripts,
+    not kept):
+    - Brain's plain candidate is one clean direction (standardized weights brain −.95, every other ≤ .16). But the
+      narrower pieces hold 7 directions in the 7-unit code (8 in the FLAIR code), against the expected 6
+      (1 + 3 + 1 + 1). They span the whole code, so the reversed peeling leaves brain's direction 0.00 of its length.
+    - The extra directions come from wider pieces' factors that a crop shows **more clearly** than the crops outside
+      its signature, not from factors only it shows. V and L read brain's direction at .57 and .68, T and C at .88
+      and .90. So "beyond V + L", both T and C add brain (thickness + lr + sulcal's directions load brain −.74/+.75,
+      ventricle +.55/−.40). C, which does not show ventricle, raises ventricle's direction from .45 (V + L) to .71
+      (V + L + C) by supplying brain.
+    - A factor shown in two crops is read better from both. Temporal's second direction (thickness +.86) is read at
+      .38 from C alone, .47 from V + L + C and .57 with T added: a gain of .10, at the line.
+    - Reading crops side by side reads some directions slightly worse than one crop alone (C .88 → V + L + C .84 on
+      one thickness + lr + sulcal direction). This is minor.
+    - So "what a crop reads beyond the crops outside" counts "shows it more clearly" as well as "shows it alone".
+      Peeling narrower pieces out of wider ones then empties brain.
+  - Not run: rule D2, the mechanism check, the crop codes, part B.
+  - The fix suggested after stage 151 (the widest piece as everything read minus the narrower pieces) would not
+    work: here the narrower pieces already fill the code.
+  - **Proposed next, not yet agreed with the user:** reverse the map. Ask which code directions each crop's image
+    depends on once the whole code is known (code → crop), rather than which directions the crop predicts.
+    - This is partial observability's own definition, and the one step A uses for the factors (unique readability
+      given the other factors). Leaks through correlated or non-linearly related factors drop out, and crops are
+      never compared with each other.
+    - Stage 149's intersections and peeling then apply unchanged.
+
+### Stage 153: does a map built from which code directions each crop's image depends on pass its ceiling, and do the trained codes then carry step A's pieces? (no training; rules written 7 Dec about 20:30, before its code ran and before any of its results; after stage 152 failed its ceiling, the user said "Yes, draft rules" to reversing the map)
+
+- **Why.**
+  - Stage 149's map counts the code directions a crop predicts. The bank's edges are non-linear (leaky ReLU), so a
+    crop that shows brain also predicts part of ventricle's direction. Ventricle's piece tilts (coverage .57,
+    against .83 for the best single direction).
+  - Stage 152 counted what a crop predicts beyond the crops outside the signature. That also counts factors a crop
+    shows more clearly than those crops: V and L read brain's direction at .57–.68, T and C at .88–.90. The narrower
+    pieces filled the code and brain's piece came out empty (3 of 5).
+  - Step A decides "shows" from the image's side. A factor shows in a crop when the crop reads the factor's unique
+    part (what the other six factors do not explain, by kernel ridge) at R² .10 or more. The same rule works with
+    the code's directions in place of the factors, and then needs no labels: the code stands in for the factors.
+  - If a code is an invertible linear map of the factors, a crop's image depends on exactly the span of the
+    directions of the factors it shows. A leak (a crop predicting a factor through one it shows) is not in that
+    span, and no crop is compared with another.
+- **The reversed map** (per code and view; the code whitened at revision 1, as stages 149 and 152):
+  - **Candidate directions (a decoder).**
+    - Kernel ridge from the whitened code to the other view's crop features (`causal/stage145/crop_pcs.npz`, 64
+      PCs, standardized), cross-fitted over crop_gate's 5 folds.
+    - It uses crop_gate's GRID, with one setting for all 64 outputs picked by inner 3-fold CV.
+    - On each held-out subject, the Jacobian of the fitted map (analytic for the RBF kernel). The crop's gradient
+      matrix is the mean of JᵀJ over subjects.
+    - Its eigenvectors, largest first, are the crop's candidates (outer product of gradients). Directions the image
+      does not depend on have eigenvalues near zero.
+  - **Which candidates the crop shows (step A's rule).**
+    - A candidate u's unique part is u·z minus its cross-fitted kernel-ridge prediction from the code's other
+      directions (the other candidates, as coordinates; `crop_gate.residual`, unchanged).
+    - The crop shows u when `crop_gate.kernel_r2` reads u's unique part from the crop's features at .10 or more
+      (step A's readout and line, unchanged).
+    - Every candidate is tested. The crop's subspace is the span of the candidates it shows.
+  - **Pieces, peeling and scores: stage 149's, unchanged.** Only the crops' subspaces change.
+    - `region_map.find_pieces`: widest signature first, the directions common (cos ≥ .9) to the signature crops'
+      subspaces, minus wider pieces' directions, keeping those with ≥ .5 of their length.
+    - `read_map.score_pieces`: coverage ≥ .70 and purity ≥ .80, each ratio defined only where its denominator reads
+      at .10 or more. Recovered means both, in both views.
+- **Code and checks, before the ceiling runs** (`causal/stage153/rev_map.py`, `test_rev_map.py`, `run.sh`).
+  - **Step A parity:** take the seven true factors as the code (standardized, not whitened), the unit vectors as
+    candidates and each view's own crop features. The unique R² must then reproduce step A's table
+    (`causal/stage145/factor_map.json`, every crop, factor and view) to 1e-6.
+  - **Stage 149 parity:** with each crop's subspace taken from stage 149's read instead, it reproduces stage 149's
+    ceiling records (dims, coverage, purity, recovered) to 1e-6.
+  - **Unit tests:**
+    - The analytic Jacobian matches finite differences of the fitted map (relative error under 1e-4).
+    - A toy in which (i) a factor e shown in one crop is a strong non-linear function (a²) of a factor a that every
+      crop shows, and (ii) a shows weakly in one crop and clearly in the others.
+    - On the toy, stage 149's map must contaminate or lose a piece, and stage 152's must lose a's piece.
+    - This map must recover every piece: one direction each, at correlation > .95 with its factor's linear residual
+      on the wider pieces' factors, with each crop's subspace at its true rank.
+  - If a parity check or a test fails, nothing is scored until it passes.
+- **Gate: the ceiling, run first and alone.** Stage 149's (a) the seven true factors and (b) the perfect 10-unit code
+  (seed 149).
+  - **Rule E1 (does reading from the code's side give a map that passes its ceiling?):**
+    - 5 of 5 in both views, in both (a) and (b): **the reversed map passes its ceiling in full**;
+    - at least 4 of 5 in both, but not 5 of 5 in both: **it passes the gate as stage 149's map did**. The codes are
+      then read on the pieces both (a) and (b) recover;
+    - 3 or fewer in either: **the reversed map fails its ceiling**. No code is read, and there is no tuning and no
+      second version in this stage.
+  - Described:
+    - (c), the tanh code;
+    - each crop's rank against step A's count (V 2, L 3, T 5, C 4) and stage 149's (V 3, L 3, T 5, C 4 in (a));
+    - in (a), the smallest principal-angle cosine between each crop's subspace and the true one (the span of the
+      directions of the factors step A says it shows);
+    - **the same map with each crop's rank set to step A's count** (its top candidates, no unique-part test), from
+      the same decoders. It takes step A's labels through the counts, so it is not a rule.
+- **Codes** (only if the gate passes): stage 145's step B bundles (M10 s66–75, AE10 s66–75, the M10 floor s66–68,
+  C8 s6–15), then step C's five crop codes with their floors (last: at 32 units they are the slowest).
+- **Rule E2 (with this map, does the trained whole-view code carry step A's pieces?):** a piece the ceiling
+  recovers in both (a) and (b) is carried if it is recovered in at least 8 of the 10 M10 codes.
+  - every such piece carried: **the whole-view code carries the pieces, found from the images without labels**;
+  - half of them or fewer: **it does not**;
+  - otherwise unresolved.
+  - A carried piece that the floor also recovers (2 or more of 3) is marked: it is no evidence of training, and the
+    verdict is quoted with the mark.
+- **Described:**
+  - C8, AE10, the floors and the crop codes (C3's count under this map, at least 4 of 5);
+  - per family and piece, the recovered counts, dims, coverage and purity beside stage 149's;
+  - M10's crop ranks against step A's counts and stage 149's (V 3, L 4, T 8, C 6 against 2, 3, 5, 4);
+  - the region-to-code table: per piece and crop, the share of the crop's dependence (its gradient matrix's
+    trace) along the piece's directions, median over codes and views.
+- **Part B, stage 151's 16 geometric parcels.** It runs only if part A's gate passes.
+  - The same map on stage 151's step A (brain + lr | thickness + sulcal | temporal | burden | ventricle), features
+    and targets, with its own ceiling and stage 151's gate: at least 4 of 5 in both views, in both (a) and (b).
+  - **Rule E2p:** as E2, on M10 and the M10 floor only.
+  - Described: stage 151's region-to-code figure redrawn from this map (the dependence shares, M10's median).
+  - **Not added: the whole image as a 17th crop.** The user asked about this, to catch brain + lr. The whole image
+    shows every factor, so every signature would gain it and no piece would change. Brain + lr's intersection
+    would only get one more subspace. Brain + lr already shows in all 16 parcels; what failed in stage 151 was
+    lining up one code direction across 16 reads that leaks had tilted differently. This map has no leaks, so part
+    B tests the 16-parcel intersection again.
+- **Expectation** (written before any result):
+  - E1: the reversed map passes its ceiling in full, 5 of 5 (confidence low to moderate).
+    - The likely miss is brain in V: step A reads brain's unique part in V at .10 and .11, on the line. If V's
+      subspace loses brain's direction, brain's and ventricle's pieces both fail, and so does E1 (3 of 5).
+    - Each crop's rank in (a) equals step A's count in at least 3 of the 4 crops.
+  - The described variant with step A's counts: 5 of 5 in (a) and (b) (confidence moderate).
+  - E2: unresolved, 4 of 5 (confidence low). Brain's purity rises above stage 149's (.72–.79 in M10).
+  - Part B: its gate fails (confidence low to moderate). Brain's unique R² is .14–.15 in g12 and g15, so the
+    16-parcel intersection stays fragile.
+- **Run:** on the PC at `nice -n 10`, threads capped at 2, 6 jobs split by code, view and crop, one report at a time.
+  - Each crop costs one decoder and two kernel fits per code unit: about 3 minutes at 10 units and 9 at 32.
+  - The ceiling with both parity checks takes about 40 minutes. Then part A's codes take about 2.5 hours, part B
+    about 4.5 hours and the crop codes about 2 hours, last. About 9–10 hours in all, overnight.
+  - Not ADNI.
+
+### Stage 154: does stage 141's gap survive when each autoencoder sees both scans, and what is the autoencoders' own left-over? (no training; rules written 7 Dec about 22:45, before its code ran and before any of its results; the user asked "can you explain why this is happening? or at least theorize? i would have guessed if there was no contrastive learning a decent amount of the autoencoder code would be spent on style", then said "Yes, draft rules" to a stage that redoes stage 141's gap with both views and names the autoencoder's left-over)
+
+- **Why.**
+  - Stage 141's P(Y | X) gives the predictor only the target's own scan (`code_to_code.read_pair`): the T1
+    autoencoder predicts the T1 contrastive code, the FLAIR autoencoder the FLAIR one. A contrastive code is trained
+    to agree with the other scan, so it can hold what the other scan shows and its own scan's autoencoder had no
+    reason to keep. G counts that even when the other scan's autoencoder holds it.
+  - Stage 148's leak check gives the autoencoders both scans. In its cluster log (the job still running), they
+    predict .42 (C147) and .20 (C1) of the contrastive left-over's top five directions; its rules read over .10 as
+    leaking.
+  - The other direction: stage 148's swapped arm A1 (the 64³ autoencoder's left-over that the contrastive code
+    cannot predict) is associated with 7 of 29 labels on B10 and with 13 once acquisition is in the base (log
+    counts, not ruled). Stage 141 (described): the contrastive codes predict .50–.67 of each autoencoder's code, the
+    other autoencoder .85–.92. Stage 125: the autoencoders read the T1 protocol at .20–.26, the contrastive codes at
+    .03–.05.
+  - This session's reading, untested: the autoencoders' own left-over is mostly acquisition style plus biology that
+    only one scan shows (T1 grey/white contrast, FLAIR hyperintensities, each scan's quality). Both left-overs then
+    correlate with cognition because ageing and disease touch the whole image. The theorem's "style" means "not
+    shared by the two scans", not "irrelevant". This stage tests the parts that need no training.
+- **Seen when these rules were written:** stage 148's log counts for C147 and C1 (all four bases) and for A1 on
+  B10, B10 + acquisition and strong; C147's and C1's shares and leaks; stage 147's per-label table. Not seen: A1's
+  strong + acquisition count, its share and leak, any naming of A1's left-over, any both-scan gap.
+- **Part A0, the synthetic control (on the PC).** Stage 141's part A unchanged (stage 123's bundles, 1,000
+  subjects, five fixed folds, the same partners and predictors per seed), except that every predictor and every
+  partner gets both views side by side. The target is still one view; the views are read separately and averaged.
+  - The known answer: the autoencoder misses burden's own part in both views (stages 123 and 136), so a both-view
+    gap must stay open, and the own parts must close it.
+  - **Rule P2: does the both-view gap still see a gap that is there in both views?** At 10 and 16 units:
+    - **Sees it** if the median both-view gap is at least .02 at both widths, every contrastive seed's gap is above
+      0, and adding every factor's own part (`z_own`, stage 135's `augment`) closes at least half of the median at
+      both widths.
+    - **Blind** if the median is below .01 at both widths.
+    - Otherwise partly. 8 units is described.
+  - Described: the both-view gap with burden's own part alone added, and the same-view gap beside it.
+- **Part A, ADNI: rule V.** Stage 141's part B with both views:
+  - Targets: seeds 42, 1 and 2's 20-unit codes (stage 131's 3 mm exports), each view read separately.
+  - Partners: the other two seeds, each view cut to its top 14 components (fitted on the training subjects), both
+    views side by side (28 columns).
+  - Predictors: the 64³ and the 16³ autoencoder, each with both views side by side (28 columns).
+  - Fitted on the training split, read on validation and test (1,121 and 431 subjects), with stage 141's 1,000
+    paired bootstrap resamples. G_both is the median gap over the three seeds, per autoencoder.
+  - **Rule V: does the gap survive when the autoencoder sees both scans?** Read only if P2 sees it (with a caveat if
+    partly; not read if blind).
+    - **Survives** if, for both autoencoders, G_both ≥ .05 with its interval above 0, and G_both is at least half
+      of stage 141's G (.070 for the 64³, .052 for the 16³).
+    - **Per scan only** if G_both ≤ .02 for both, each interval's upper end at most .05.
+    - Otherwise partly.
+  - Described: both autoencoders and both views as one predictor (56 columns, against the 28-column partners); each
+    target view separately; the other scan's autoencoder alone (the T1 code from the FLAIR autoencoder, and the
+    reverse); the image's 64 components with both views; ridge beside the kernel.
+- **Part B, the autoencoder's own left-over: rules D, N and X.**
+  - The content: stage 143's `content` with stage 148's A1 roles. Y is the 64³ autoencoder (seed 42), E the
+    contrastive seed 42 cut to its top 14 components, and the partners the 64³ autoencoder's seeds 1 and 2 (stage
+    148's part A). Per view, on all 1,552 subjects, in stage 141's five folds. R̂_A1 is the part of the
+    autoencoder's code that the contrastive code cannot predict and the other autoencoder seeds can.
+  - Stage 143's label families, readout, **rule D** (concentrated ≥ .60, diffuse < .40), **rule N** (named, shared,
+    weakly named, unnamed; scan statistics and geometry by their gain over anatomy) and maps (described), unchanged,
+    on R̂_A1.
+  - **Rule X: is each left-over specific to its own scan?** For each view and each left-over (R̂_A1, and stage
+    143's contrastive R̂ as the reference):
+    - Its top three scores are residualized on acquisition (stage 143's one-hot family; ridge, out of fold).
+    - Each scan's image (its 64 components, stage 141's `image`) reads the residuals: stage 105's kernel readout,
+      pooled R² over five folds.
+    - Specificity S = R²(own scan) − R²(other scan), averaged over the views.
+    - **Unreadable** if the own scan reads R̂_A1's residuals below .10 in both views.
+    - **Scan-specific** if S ≥ .10 for R̂_A1 and S ≤ .05 for the contrastive R̂.
+    - **Not scan-specific** if S ≤ .05 for R̂_A1.
+    - Otherwise partly.
+  - Described: rule N's wording for directions 2 and 3; every family's R² per direction and view; plasma; X without
+    the acquisition step; X's S for each whole code (both autoencoders, seed 42's contrastive code) as references;
+    R̂_A1's share beside stage 148's.
+- **Replicas** (otherwise that part is not read):
+  - A0: stage 141's same-view synthetic gaps, every seed and width, within .005.
+  - A: stage 141's same-view G (+.140, +.103) and each seed's gap within .005.
+  - B: stage 143's contrastive shares (.062 / .057 with both autoencoders, .164 / .159 with the 64³) within .005.
+    R̂_A1's shares are checked against stage 148's A1 shares (within .005) once its `score.json` is back.
+- **Expectation** (written before any result; confidence low):
+  - P2 sees it, with the synthetic both-view gap about half the same-view one (the other view's autoencoder reads
+    the factors this view's under-reads), closed by the own parts.
+  - V partly or survives: G_both a quarter to a half below stage 141's G (about .07–.10 for the 64³, .05–.08 for
+    the 16³), going by stage 148's C1 leak (.20). With both autoencoders and both views together, about .03.
+  - D partly or concentrated. N names R̂_A1's first direction by acquisition, or shares it between acquisition and
+    scan statistics, at least in T1; the views may differ.
+  - X scan-specific: the own scan reads R̂_A1 .10–.20 better than the other; the contrastive R̂ within .05, or
+    lower from its own scan.
+  - Maps: T1 along the cortical ribbon and grey–white boundary, FLAIR in periventricular white matter; the brain's
+    edge instead if acquisition dominates.
+  - The reading is wrong if N names R̂_A1 by anatomy or leaves it unnamed with acquisition under .10, or if X is
+    not scan-specific.
+- **Run.**
+  - A0 on the PC: CPU, `nice -n 10`, two threads per process, after S16 and stage 153's runs and never beside a
+    report audit (check `ps` and this section's tail first). About 15–30 minutes.
+  - A and B: one CPU-only Run:ai job (`burden-s154`), submitted only with the user's OK and after stage 148's job
+    ends (it uses 148's two new autoencoder seeds, and their A1 share is B's replica). It reads the 3 mm exports, the
+    three 64³ autoencoder seeds, the 16³ autoencoder, the bank's images and the tables on the cluster. Only
+    `score.json` and `maps.npz` (aggregates, checked for subject IDs in the job) come back.
+  - The code is built after these rules: `causal/stage154/both_views.py`, with pinned copies of stage 141's
+    `code_to_code.py`, stage 143's `name_content.py`, stage 148's `swap_tests.py` and their modules. Tests on
+    stand-in data come first: V must read "per scan only" when the other view's predictor holds the target's content
+    and "survives" when it does not; X must separate a scan-specific signal from a shared one.
+- **Built 7 Dec about 22:57, before any result** (`causal/stage154/`; the user said "Yes, build it").
+  - `both_views.py`, with pinned copies of stage 148's thirteen modules (same sha256 as stage 148's). Parts A0 and A
+    call stage 141's functions unchanged (`one_task`, `width_statistics`, `read_pair`, `gap_block`); "both" gives the
+    predictor and the partners both views side by side, and the target stays one view. Part B builds R̂_A1 from
+    `swap_tests.ARMS["A1"]` with stage 143's `content`, and stage 143's contrastive R̂ with its `build`; A1's top
+    three directions go through stage 143's families, readout and rules D and N unchanged.
+  - Choices fixed before any result:
+    - X residualizes on acquisition with ridge (stage 143's penalty grid, one penalty per direction, five folds seeded
+      154). It reads on the subjects with acquisition labels. The readout's pooled R² standardizes each direction, so
+      the three weigh equally.
+    - V's halves are half of stage 141's G as its `score.json` holds it.
+    - The described "other scan's autoencoder alone" is read against the target view's partners (stage 141's
+      ceiling).
+    - Part B is read only once R̂_A1's shares match stage 148's A1 shares. Until stage 148's `score.json` is back,
+      the rules print B's numbers and say "pending".
+  - Tests (`test_both_views.py`, 19, on stand-ins; about 2 minutes on 2 threads) pass:
+    - V reads "per scan only" when each view's autoencoder lacks a factor the other view's holds (both-view G under
+      .02 against own-view G over .05), and "survives" when both views lack it.
+    - X separates a scan-specific left-over (S over .4) from a shared one (|S| under .05), and calls a left-over
+      that is pure acquisition unreadable (raw own-scan R² over .5, residual under .1).
+    - The same-view mode reproduces stage 141's synthetic and ADNI numbers exactly, and R̂_A1's shares equal stage
+      148's `arm_content`.
+    - In a stand-in where each view's autoencoder lacks a different factor, the both-view synthetic gap fell to .007
+      from the same-view .15, so P2 does not call that "sees it".
+  - Run: `run_a0.sh` uses stage 155's busy check (no heavy report on the PC, load under 8). It then runs the tests,
+    A0 (6 jobs × 2 threads, nice 10, into `synthetic.json`) and P2 (into `rules_synthetic.txt`).
+    - About 23:10, after the S16 session's warning (pool workers pinned to two cores, section 5's 23:02 note), a
+      guard (PID 3448354; log `causal/stage154/affinity_guard.log`) checks every process under `run_a0.sh` once a
+      minute. It runs `taskset -a -p -c 0-15` on any whose threads are restricted, and nothing else. A0's workers
+      import no torch, and the runner's mask was 0-15.
+  - The ADNI job: `job_s154.sh`, `submit_s154.sh` and `wait_s154.sh`.
+    - `submit_s154.sh` checks the pinned modules, the replicas' sources (stage 141's `synthetic.json` and
+      `score.json`, stage 143's `score.json`), the tests, every input on the cluster (the bank's PCA bases among
+      them) and Run:ai. It refuses until stage 148's log ends with DONE. `DRY=1` makes the checks only.
+    - Not submitted: it needs the user's OK.
+  - 7 Dec about 23:00: **submission approved** ("Yes, after 148"), and queued with `after_148.sh`.
+    - Inputs checked read-only on the cluster at 22:59: all 25 there, the four table checksums as expected, no
+      `adni/stage154` yet.
+    - The Run:ai token had expired, so the script waits for stage 148's DONE and then for a working `runai login`.
+      It stops without submitting if stage 148's logs show an error, or after 36 hours. The user logged in again at
+      about 23:02, and the job listing works.
+    - Seen after the build, while reading stage 148's log for the job's timing: A1's strong + acquisition count (13
+      of 29), its content shares (T1 .463, FLAIR .414; replica B's target) and its leak (.048). Nothing in this stage
+      changed after that.
+
+### Stage 155: do the method's charts carry step A's pieces where their 10-unit parents miss brain and burden? (no training; rules written 7 Dec about 22:40, before its code ran and before any of its results; the user asked "can you further explain the region sub block stages conclusions", then said "Yes, draft rules" to running stage 149's read map on stage 97's 7- and 8-unit charts)
+
+- **Why.**
+  - Stage 149's read map passes its ceiling (4 of 5, ventricle missed) but finds only 2 of 4 pieces in M10: brain in 1
+    of 10 codes, burden in 7. Read after that result (described there): the trained codes have more crop-readable
+    directions than step A has factors (M10's ranks V 3, L 4, T 8, C 6 against 2, 3, 5, 4). Brain trades coverage
+    against purity, and burden fails in exactly the three codes where L reads a second direction (s68, s70, s72).
+  - The reading behind this stage, formed after stage 149's results: the extra directions are M10's three spare
+    units. By claim C3, a code wider than |C| puts every extra unit into curves, non-linear functions of factors it
+    already holds. A crop reads a curve of a factor it shows, so the curve enters that crop's subspace and spoils the
+    intersections. Consistent with it (described, post hoc): the recipe trained at 8 units (C8, one spare unit) reads
+    V 3, L 3, T 6, C 5 and recovers brain in 6 of 10; the untrained floor reads V 2, L 1, T 2, C 2 and recovers brain
+    in 2 of 3.
+  - The ceiling could not see this: its perfect 10-unit code (b) fills the spare units with independent noise,
+    which no crop reads.
+  - **Pre-rule check** (7 Dec about 22:30, before these rules; `causal/stage155/unique_share_pre.py` and `.txt`): the
+    share of each whitened direction that the rest of the code does not predict (cross-fitted kernel ridge,
+    crop_gate's GRID and folds). Stage 153 keeps a candidate only where a crop reads this part.
+    - Ceiling (a) median .94 (.83–1.01); (b) .99 (.93–1.02); a curve ceiling (the factors plus three smooth
+      functions of them, rotated as (b)) .08 (.01–.55).
+    - M10 s66 .31 in both views (smallest .02–.03); s67 .61 (T1; smallest .18).
+    - s66's 7-unit chart .83 / .86 (smallest .73); its 8-unit chart .59 / .68 (smallest .23–.28).
+    - So M10's directions are partly functions of each other, while the 7-unit chart's are nearly as independent as
+      the factors.
+  - The method's charts at |C| have no spare units. If the spare directions are why M10 misses brain and burden,
+    stage 149's map should find every piece in the 7-unit charts of the same codes. The 8-unit charts (one spare
+    unit) sit between.
+  - The risk the other way: a chart at |C| is a non-linear map of its parent. Stage 97's 7-unit charts are complete
+    read non-linearly in 10 of 10 (F4) but pass the linear rule in only 6 (s67, s68, s72 and s73 fail). A factor
+    folded across two chart directions may be split by a map built from linear subspaces.
+- **Seen when these rules were written:** stage 149's records (its ceilings, M10, C8, AE10 and the floor, the
+  region-to-code table); stage 97's chart records (F4, the linear rule and the own parts per seed); the pre-rule
+  check. **Not seen:** any region map on a chart, any chart's crop ranks, the curve ceiling's region map.
+- **Codes** (no training): stage 97's bundles `causal/stage97/bundles/c7_s66`–`s75` (7 units) and `c8_s66`–`s75`
+  (8 units). Each is the chart of the M10 code that stage 149 read at the same seed (`causal/stage97/bundles.txt`:
+  built from `causal/stage82/charts/s97_c10_f97_s{seed}_u{7,8}.npz` and that parent), on the bank's 1,000 test
+  subjects; `z_content` is checked against them, as stage 149 checks.
+- **The map: stage 149's, unchanged** (`read_map.score_code`). The code is whitened at revision 1; each crop reads it
+  (kernel ridge from the other view's crop features, crop_gate's GRID, inner 3-fold CV, cross-fitted over 5 folds);
+  U_r is the span of the directions read at held-out R² ≥ .10; step A's signatures, widest first; common directions
+  at cos ≥ .9; peeling at .5; coverage ≥ .70 and purity ≥ .80, each defined only where its denominator reads at .10
+  or more; recovered means both, in both views.
+- **Pieces counted:** the four that stage 149's ceiling recovers (brain, thickness + lr + sulcal, burden, temporal),
+  as rule B2 counts them. Ventricle is described only. Stage 149's gate stands; parity reruns it.
+- **Rule H7 (does the method's chart at |C| carry step A's pieces?):** a piece is carried if it is recovered in at
+  least 8 of the 10 7-unit charts.
+  - all four carried: **the chart at |C| carries step A's pieces, found from the images without labels**;
+  - two or fewer: **it does not**;
+  - three: unresolved.
+  - A carried piece that stage 149's M10 floor also recovers (2 or more of 3: brain) is marked: it is no evidence
+    of training, and the verdict is quoted with the mark.
+- **Rule H8:** the same on the ten 8-unit charts.
+- **Reading, fixed now:**
+  - If H7 carries all four where rule B2 carried two, the spare directions are the likely cause of B2's misses, and
+    the chart at |C| is where the method reads regional sub-blocks. ADNI would need its own rules.
+  - If H7 says it does not, the spare-direction reading is not enough: the charts' non-linearity or the map itself
+    is the limit, and the region line waits until after 22 Jan (the user's call).
+- **Parity, before any chart is scored** (nothing is scored until both pass):
+  - stage 149's ceiling records (a), (b) and (c), reproduced through this stage's code to 1e-6;
+  - stage 149's record for M10 s66 (both views: ranks, dims, coverage, purity, recovered), to 1e-6.
+- **Described:**
+  - per seed, the pieces each chart recovers beside its parent's (stage 149), with the chart's linear rule (stage
+    97): does burden's recovery follow the linear rule?
+  - each crop's rank against step A's counts (2, 3, 5, 4), the ceiling's (3, 3, 5, 4) and M10's (3, 4, 8, 6), and
+    the overlaps;
+  - per piece, dims, coverage and purity beside stage 149's M10 and C8;
+  - the region-to-code table at both chart widths;
+  - **the curve ceiling (d):** the seven factors plus brain², brain × lr and tanh(ventricle + thickness), each
+    standardized, rotated by stage 149's fixed matrix (seed 149). Do noise-free curves reproduce M10's misses?
+  - the unique-share table for every code read here (M10's ten, both chart widths, both views) and the ceilings.
+- **Expectation** (written before any result; confidence low):
+  - H7: all four carried, brain marked. The likely miss is burden in the charts that fail the linear rule (s67, s68,
+    s72, s73).
+  - H8: three carried, brain the likely miss (near C8's 6 of 10).
+  - The 7-unit charts' ranks equal the ceiling's (3, 3, 5, 4) in at least three of the four crops in most codes.
+  - The curve ceiling loses brain's piece (two directions, purity under .80), as M10 does.
+- **Run:** on the PC at `nice -n 10`, threads capped at 2, one report at a time: after S16's grid, never beside
+  stage 153's or 154's PC runs (check `ps` and this section's tail first). Parity about 10 minutes, the 20 charts
+  about 25, the curve ceiling and the unique shares about 10. Not ADNI.
+- **Code** (built only with the user's OK): `causal/stage155/chart_map.py`, calling stage 149's `read_map` unchanged
+  with chart family labels, plus the curve ceiling and the unique-share table; `run.sh` runs parity, the charts,
+  the described parts, then `summary.txt`. Stage 153 (the region-map session's, not built) could add the same
+  charts; it would then read a different map on the same codes.
+- **Built 7 Dec about 22:53** (the user said "Yes, build it"; nothing scored yet):
+  - `causal/stage155/chart_map.py`:
+    - `parity`: reruns stage 149's ceiling records (a), (b) and (c), compared in full, and M10 s66, compared on the
+      rules' fields; also reruns stage 149's gate. It writes `parity.txt`, and `score` refuses unless that file's
+      last line is "parity: passes".
+    - `score`: the 20 charts (families CHART7 and CHART8) and the curve ceiling (d) (CEILING_D), all through
+      `read_map.score_code`, into `charts.json`. Every chart's `z_content` is checked against the bank's test
+      subjects.
+    - `unique` writes `unique.json`; `rules` writes `summary.txt`.
+  - `test_chart_map.py`: 14 tests, all pass.
+    - The H verdicts and the floor mark on constructed counts.
+    - The curve ceiling uses stage 149's rotation, and its code is the pre-rule check's.
+    - A chart with permuted rows or the wrong width is refused.
+    - The unique share is near 1 for independent directions and near 0 for a curve of another direction.
+    - The summary's tables build on stage 149's M10 records relabelled as charts. H7 then reads 2 of 4, B2's count.
+  - Described only, added in the code before any result:
+    - M10 s66's full record (every field) against stage 149's;
+    - burden's recovery against the chart's linear rule, per width;
+    - the code-views whose crop ranks equal ceiling (a)'s in at least 3 of 4 crops.
+  - `run.sh` started 22:53 (PID 3434987, under `setsid`; log `run.log`; lock `run.lock`).
+    - It waits while any of these runs: S16's grid, stage 153's `rev_map.py`, stage 154's `both_views.py` and its
+      pinned copies, the region-map stages' scripts or `run_pc.sh`. It also waits while the load is over 8, and
+      rechecks once after a random 1–3 minutes.
+    - Then, in order: the toy test; parity (`--jobs 4`, stops on failure); charts and curve (`--jobs 6`); unique
+      shares (`--jobs 6`); the summary. All at `nice -n 10`, 2 threads per process.
+    - About an hour once it starts.
+  - 23:12: `affinity_guard.sh` (PID 3449365), after the S16 session's 23:02 note that parallel CPU jobs on this PC
+    can have their threads pinned to two cores.
+    - Every minute while `run.sh` runs, it checks every Python process under `run.sh`. Any with a thread allowed
+      fewer than CPUs 0–15 is widened with `taskset -a -p -c 0-15` (placement does not change results).
+    - It logs each process's CPU masks after its first minute, and every fix, to `affinity.log`.
+    - It never touches S16's or any other stage's processes. It was tested on a dummy pinned to CPUs 0 and 8, which
+      it widened.
+
 ### Not scored: stage 79 (scored in stage 89 C, 27 Nov; the section below is the earlier note)
 
 - Stage 74's width sweep repeated on the drawn bank (do the label-free width rules land on 11?). Its three Run:ai jobs
@@ -8350,6 +10081,11 @@ Repo-wide conventions are in `CLAUDE.md` at the root.
 
 | stage | question | verdict | item |
 |---|---|---|---|
+| 155 | do the method's 7- and 8-unit charts carry step A's four pieces (H7, H8), where their 10-unit parents carried two (stage 149's B2)? | rules written 7 Dec about 22:40; built 22:53, `run.sh` (PID 3434987) waits for S16's grid, then about an hour | – |
+| 154 | does stage 141's gap survive when each autoencoder sees both scans (P2 synthetic, V), and what is the autoencoders' own left-over: named (D, N), specific to its scan (X)? | rules written 7 Dec about 22:45; built 22:57 (19 tests pass); `run_a0.sh` (PID 3437769) waits for S16's grid, then A0 (about 30 minutes); the ADNI job approved 23:00, `after_148.sh` (PID 3439857) submits it after stage 148's DONE (Run:ai login renewed 23:02) | – |
+| 153 | does a map built from which code directions each crop's image depends on (given the whole code) pass its ceiling (E1), and do the trained codes then carry step A's pieces (E2; E2p on stage 151's parcels)? | rules written 7 Dec about 20:30; not built | – |
+| 152 | does a read map conditioned on the crops outside each signature pass its ceiling (D1), and do the trained codes then carry step A's pieces (D2; D2p on stage 151's parcels)? | rules written 7 Dec about 18:20; read about 19:00: D1 fails, 3 of 5 in (a) and (b) against stage 149's 4 (ventricle fixed, coverage .81–.83; brain empty, thickness + lr + sulcal short): "beyond the crops outside" also counts factors a crop shows more clearly, so the narrower pieces fill the code and peeling empties brain; no code read, part B not run | – |
+| 151 | do crops placed without the factors (16 geometric parcels) separate pieces (A151), and does a trained code carry them (B151)? | rules written 7 Dec about 17:55; read about 18:50: A151 5 pieces, "as many as the hand-drawn crops" (32 parcels: all 7 factors apart); the gate fails (2 of 5 in (a), 0 in (b)): no direction common to all 16 parcels for brain + lr; no code read | – |
 | 150 | what dimensionality does TwoNN estimate from 2 mm ADNI codes at matched widths? | 18 jobs submitted 7 Dec at 16–17 UTC; 3 mm references reused through 512; 1024 is 2 mm only; scores pending | – |
 | 64 | 8, 9, 10 units at five seeds | about half hold at 8 and 9 units | 51 |
 | 65 | compressed 10-unit start; 10,000 more steps | no more holds | 52 |
@@ -8388,7 +10124,12 @@ Repo-wide conventions are in `CLAUDE.md` at the root.
 | 127 | does ADNI's calibrated width stop growing between 256 and 512 units? | Rule Y levels off: T_512 17.01 against T_256 16.78 (+0.24; by seed +0.09, +0.49, +0.65); raw median 18.53 against 18.07. The gain per doubling falls from 1.1 to 0.2: a plateau at about 17 | – |
 | 132 | do the wide ADNI codes (64, 256, 512 units) remove simulated anatomical confounding as well as the narrow ones? | W: the same at every width (32 directions .38 / .36 / .33 against .37; 14 directions about .06 less); T: training matters (twins .14, .19). Replica exact (396 of 396) | – |
 | 133 | why does the synthetic autoencoder's causal disadvantage not transfer to ADNI? | Z: z-scoring removes the synthetic gain, not bias or noise. V: ADNI's autoencoder is as view-specific as the synthetic one (.64 against .70). P: the benchmark sees a missing factor (−.11). The objectives differ on shared low-variance factors; ADNI's weak factors are missed by both | – |
-| 144 | at 2 mm, does the autoencoder miss more of the contrastive content (G2), fall behind on own parts (O2), or miss clinical information (J2)? A 2 mm autoencoder first; the FLAIR protocols counted | rules written 7 Dec about 10:24; ready about 10:30 (7 tests pass); submitted 10:38 as `burden-s144` | – |
+| 149 | read the other way (each crop reading the code), does a region map find step A's pieces, first from the true factors (gate), then in trained codes (B2) and crop codes (C3)? | rules written 7 Dec about 14:20; gate passes 14:35 (4 of 5, ventricle missed); B2 read 15:10: 2 of 4 carried, "it does not" (thickness + lr + sulcal 10, temporal 9, burden 7, brain 1 of 10 M10); C3 read about 18:05: 2 of 4 carried, "it does not" (thickness + lr + sulcal and temporal 5 of 5 crop codes, brain and burden 0) | – |
+| 145 | which groups of factors can region crops separate (A), does a trained whole-view code already carry them (B), and does crop training give each crop's sub-combination as a block (C1) and the pieces (C2)? | rules written 7 Dec about 11:10; A read about 11:16: 5 pieces, rule A works; B read as written about 13:15: 0 of 5, from the rule's 1% component cut; revision 1 (every component, the user's OK) read about 14:00: still 0 of 5, and the map fails its ceiling (the true factors as the code: 0 of 5), so B says nothing about the codes; C submitted 13:03 as burden-s145-crops; C1 read about 17:45: 0 of 5 runs, "it does not" (V and L blocks barely train); C2 read about 18:05: 0 of 5 both ways (the failed map) | – |
+| 148 | does stage 147's association survive a strong base (S), and is it specific to the contrastive objective, against the swapped autoencoder arm with seed partners (W)? Two new 64³ autoencoder seeds | rules written 7 Dec about 13:35 (W amended 13:38); ready about 13:39 (5 tests pass); submitted 13:42 as `burden-s148` | – |
+| 147 | tested directly (the content's own directions, linear partial R², permutations, FDR) and with power measured by spike-in, does the contrastive-only content carry any clinical label (L, Z)? Cox and weighted slopes for prognosis | rules written 7 Dec about 13:13; submitted 13:18; read about 13:26 | Z: carries label information (19 of 29 at q < .05: cognition, diagnosis, CSF tau/p-tau/Aβ42, tau PET, conversion; partial R² .01–.06); caveat: the base is 10 linear components, and stage 146's flexible base found nothing. A strong-base check is needed. Replicas exact |
+| 146 | does the contrastive-only content add prognosis, tau PET and CSF, finer cognition or person traits to both autoencoders (rule A per family, 98.75% intervals)? | rules written 7 Dec about 12:49; submitted 12:56; read about 13:03 | A: no family adds (all partly; means −.097, −.060, −.015, −.031); the autoencoders add +.117 on "not White". Replica exact |
+| 144 | at 2 mm, does the autoencoder miss more of the contrastive content (G2), fall behind on own parts (O2), or miss clinical information (J2)? A 2 mm autoencoder first; the FLAIR protocols counted | rules written 7 Dec about 10:24; submitted 10:38; read about 11:01 | G2 the gap shrinks (+.140 → +.069; the ceiling falls, the autoencoder holds as much; C4's share .16 at both); O2 no difference; J2 partly (points near 0); all FLAIR 3D; gate: no 1 mm. Replicas exact |
 | 143 | what is stage 141's contrastive-only content: concentrated (D)? named by anatomy, clinical, acquisition, scan statistics or geometry (N)? where in the image? | rules written 7 Dec about 10:08 (amended 10:09); submitted 10:23; read about 10:29 | D partly (top three .39/.42); N unnamed (anatomy reads the first direction at .18/.14; acquisition, scan statistics and geometry ≤ .03 beyond anatomy); maps in deep white matter (T1) and midline (FLAIR). Replica exact |
 | 142 | does the chart predict what the autoencoder's prediction of a clinical target (MMSE, plasma, diagnosis, age) leaves, and the reverse (J)? Synthetic control Q first | rules written 7 Dec about 09:00; part A read about 09:25: Q sees it (the contrastive code adds +.25 on burden at 10 and 16 units; the autoencoder adds at most +.01 anywhere); part B read about 10:02 | J partly: the chart adds +.008 and −.001 on average (intervals past ±.02); hints on diagnosis and MMSE (+.04 to the 64³) |
 | 141 | does the contrastive code hold content the autoencoder's code cannot predict, against another seed's yardstick (M)? Synthetic control P first | rules written 7 Dec about 09:00; part A read about 09:21: P sees it (gap +.066 at 10 units, +.150 at 16; own parts close 73–77%); part B read about 10:02 | M misses some: G +.140 [+.125, +.154] (64³) and +.103 [+.092, +.114] (16³); what the content is remains open |

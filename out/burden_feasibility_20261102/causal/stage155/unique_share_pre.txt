@@ -1,0 +1,14 @@
+Stage 155 pre-rule check, run 7 Dec about 22:30 (before its rules), from the PC with 4 single-thread processes:
+  OMP_NUM_THREADS=1 python -I unique_share_pre.py 4
+
+unique share = 1 - R2 of a whitened direction from the code's other directions (kernel ridge, 5-fold)
+ceiling (a) 7 factors              dims  7  median 0.94  min 0.83  below .10: 0  all: 0.83 0.85 0.91 0.94 0.96 0.97 1.01
+ceiling (b) +3 noise, rotated      dims 10  median 0.99  min 0.93  below .10: 0  all: 0.93 0.93 0.93 0.95 0.99 1.00 1.01 1.02 1.02 1.02
+ceiling (d) +3 curves, rotated     dims 10  median 0.08  min 0.01  below .10: 6  all: 0.01 0.01 0.02 0.02 0.07 0.09 0.16 0.26 0.27 0.55
+M10 s66 emb_view1                  dims 10  median 0.31  min 0.03  below .10: 1  all: 0.03 0.13 0.16 0.30 0.31 0.31 0.34 0.43 0.56 0.75
+M10 s66 emb_view2                  dims 10  median 0.31  min 0.02  below .10: 1  all: 0.02 0.16 0.26 0.29 0.29 0.32 0.34 0.48 0.55 0.56
+M10 s67 emb_view1                  dims 10  median 0.61  min 0.18  below .10: 0  all: 0.18 0.21 0.57 0.60 0.60 0.61 0.75 0.76 0.77 0.80
+chart 7u s66 emb_view1             dims  7  median 0.83  min 0.73  below .10: 0  all: 0.73 0.77 0.79 0.83 0.84 0.87 0.88
+chart 7u s66 emb_view2             dims  7  median 0.86  min 0.75  below .10: 0  all: 0.75 0.75 0.83 0.86 0.87 0.88 0.92
+chart 8u s66 emb_view1             dims  8  median 0.59  min 0.28  below .10: 0  all: 0.28 0.42 0.49 0.56 0.62 0.74 0.84 0.90
+chart 8u s66 emb_view2             dims  8  median 0.68  min 0.23  below .10: 0  all: 0.23 0.56 0.61 0.65 0.71 0.87 0.91 0.93
