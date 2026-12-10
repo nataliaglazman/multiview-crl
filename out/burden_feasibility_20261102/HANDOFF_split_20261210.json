@@ -1,0 +1,3269 @@
+{
+ "made": "10 Dec 2026",
+ "source": "HANDOFF.md",
+ "source_sha256": "29f0cb6701acd0038da987b541e7c7015281f3e35f154460d2cad5b693cfd9ae",
+ "source_lines": 12947,
+ "archive": "HANDOFF_archive_20261210.md",
+ "segments": [
+  {
+   "old_lines": [
+    1,
+    8
+   ],
+   "what": "header",
+   "dest": "HANDOFF.md",
+   "dest_lines": [
+    1,
+    8
+   ],
+   "sha256": "ca4e29f110050b42"
+  },
+  {
+   "old_lines": [
+    9,
+    21
+   ],
+   "what": "section 1 opening",
+   "dest": "HANDOFF.md",
+   "dest_lines": [
+    25,
+    37
+   ],
+   "sha256": "f96dbf196966052b"
+  },
+  {
+   "old_lines": [
+    22,
+    24
+   ],
+   "what": "section 1 entry",
+   "dest": "HANDOFF_log.md",
+   "dest_lines": [
+    7,
+    9
+   ],
+   "sha256": "b80ecf3b0d44e20e"
+  },
+  {
+   "old_lines": [
+    25,
+    26
+   ],
+   "what": "section 1 entry",
+   "dest": "HANDOFF_log.md",
+   "dest_lines": [
+    10,
+    11
+   ],
+   "sha256": "d004538a4a7a6905"
+  },
+  {
+   "old_lines": [
+    27,
+    28
+   ],
+   "what": "section 1 entry",
+   "dest": "HANDOFF_log.md",
+   "dest_lines": [
+    12,
+    13
+   ],
+   "sha256": "c6eacc03af57680c"
+  },
+  {
+   "old_lines": [
+    29,
+    29
+   ],
+   "what": "section 1 entry",
+   "dest": "HANDOFF_log.md",
+   "dest_lines": [
+    14,
+    14
+   ],
+   "sha256": "cd5df899e5ea621e"
+  },
+  {
+   "old_lines": [
+    30,
+    31
+   ],
+   "what": "section 1 entry",
+   "dest": "HANDOFF_log.md",
+   "dest_lines": [
+    15,
+    16
+   ],
+   "sha256": "e99c902914d90ad9"
+  },
+  {
+   "old_lines": [
+    32,
+    34
+   ],
+   "what": "section 1 entry",
+   "dest": "HANDOFF_log.md",
+   "dest_lines": [
+    17,
+    19
+   ],
+   "sha256": "d6e10dbc7bd9becf"
+  },
+  {
+   "old_lines": [
+    35,
+    36
+   ],
+   "what": "section 1 entry",
+   "dest": "HANDOFF_log.md",
+   "dest_lines": [
+    20,
+    21
+   ],
+   "sha256": "72db940be82a6120"
+  },
+  {
+   "old_lines": [
+    37,
+    39
+   ],
+   "what": "section 1 entry",
+   "dest": "HANDOFF_log.md",
+   "dest_lines": [
+    22,
+    24
+   ],
+   "sha256": "a3adb65f8ac80c57"
+  },
+  {
+   "old_lines": [
+    40,
+    41
+   ],
+   "what": "section 1 entry",
+   "dest": "HANDOFF_log.md",
+   "dest_lines": [
+    25,
+    26
+   ],
+   "sha256": "401c7137a45e9222"
+  },
+  {
+   "old_lines": [
+    42,
+    44
+   ],
+   "what": "section 1 entry",
+   "dest": "HANDOFF_log.md",
+   "dest_lines": [
+    27,
+    29
+   ],
+   "sha256": "011f73f1bf5729d4"
+  },
+  {
+   "old_lines": [
+    45,
+    47
+   ],
+   "what": "section 1 entry",
+   "dest": "HANDOFF_log.md",
+   "dest_lines": [
+    30,
+    32
+   ],
+   "sha256": "41716f9de31c292c"
+  },
+  {
+   "old_lines": [
+    48,
+    50
+   ],
+   "what": "section 1 entry",
+   "dest": "HANDOFF_log.md",
+   "dest_lines": [
+    33,
+    35
+   ],
+   "sha256": "763bb423fc7006b2"
+  },
+  {
+   "old_lines": [
+    51,
+    56
+   ],
+   "what": "section 1 entry",
+   "dest": "HANDOFF_log.md",
+   "dest_lines": [
+    36,
+    41
+   ],
+   "sha256": "14dd8d6c91aa422c"
+  },
+  {
+   "old_lines": [
+    57,
+    61
+   ],
+   "what": "section 1 entry",
+   "dest": "HANDOFF_log.md",
+   "dest_lines": [
+    42,
+    46
+   ],
+   "sha256": "72858e1afc27cbc2"
+  },
+  {
+   "old_lines": [
+    62,
+    66
+   ],
+   "what": "section 1 entry",
+   "dest": "HANDOFF_log.md",
+   "dest_lines": [
+    47,
+    51
+   ],
+   "sha256": "3748e3d99b77855b"
+  },
+  {
+   "old_lines": [
+    67,
+    69
+   ],
+   "what": "section 1 entry",
+   "dest": "HANDOFF_log.md",
+   "dest_lines": [
+    52,
+    54
+   ],
+   "sha256": "0156926f1b8c9a6d"
+  },
+  {
+   "old_lines": [
+    70,
+    73
+   ],
+   "what": "section 1 entry",
+   "dest": "HANDOFF_log.md",
+   "dest_lines": [
+    55,
+    58
+   ],
+   "sha256": "552c1e2e814046fb"
+  },
+  {
+   "old_lines": [
+    74,
+    76
+   ],
+   "what": "section 1 entry",
+   "dest": "HANDOFF_log.md",
+   "dest_lines": [
+    59,
+    61
+   ],
+   "sha256": "5fb6e8add1237434"
+  },
+  {
+   "old_lines": [
+    77,
+    82
+   ],
+   "what": "section 1 entry",
+   "dest": "HANDOFF_log.md",
+   "dest_lines": [
+    62,
+    67
+   ],
+   "sha256": "4dc1270de8396923"
+  },
+  {
+   "old_lines": [
+    83,
+    87
+   ],
+   "what": "section 1 entry",
+   "dest": "HANDOFF_log.md",
+   "dest_lines": [
+    68,
+    72
+   ],
+   "sha256": "dc10c0c79f846689"
+  },
+  {
+   "old_lines": [
+    88,
+    90
+   ],
+   "what": "section 1 entry",
+   "dest": "HANDOFF_log.md",
+   "dest_lines": [
+    73,
+    75
+   ],
+   "sha256": "7dd77477cdbc93ca"
+  },
+  {
+   "old_lines": [
+    91,
+    93
+   ],
+   "what": "section 1 entry",
+   "dest": "HANDOFF_log.md",
+   "dest_lines": [
+    76,
+    78
+   ],
+   "sha256": "cc4eeee92544d624"
+  },
+  {
+   "old_lines": [
+    94,
+    98
+   ],
+   "what": "section 1 entry",
+   "dest": "HANDOFF_log.md",
+   "dest_lines": [
+    79,
+    83
+   ],
+   "sha256": "4c07a7e2e1cc6a19"
+  },
+  {
+   "old_lines": [
+    99,
+    107
+   ],
+   "what": "section 1 entry",
+   "dest": "HANDOFF_log.md",
+   "dest_lines": [
+    84,
+    92
+   ],
+   "sha256": "28b33c4c3ad216ba"
+  },
+  {
+   "old_lines": [
+    108,
+    114
+   ],
+   "what": "section 1 entry",
+   "dest": "HANDOFF_log.md",
+   "dest_lines": [
+    93,
+    99
+   ],
+   "sha256": "0f50cb70394927d8"
+  },
+  {
+   "old_lines": [
+    115,
+    127
+   ],
+   "what": "section 1 entry",
+   "dest": "HANDOFF_log.md",
+   "dest_lines": [
+    100,
+    112
+   ],
+   "sha256": "202afad714306f58"
+  },
+  {
+   "old_lines": [
+    128,
+    137
+   ],
+   "what": "section 1 entry",
+   "dest": "HANDOFF_log.md",
+   "dest_lines": [
+    113,
+    122
+   ],
+   "sha256": "26e8bebf06bd462d"
+  },
+  {
+   "old_lines": [
+    138,
+    141
+   ],
+   "what": "section 1 entry",
+   "dest": "HANDOFF_log.md",
+   "dest_lines": [
+    123,
+    126
+   ],
+   "sha256": "2efe3f2d9afdb50c"
+  },
+  {
+   "old_lines": [
+    142,
+    145
+   ],
+   "what": "section 1 entry",
+   "dest": "HANDOFF_log.md",
+   "dest_lines": [
+    127,
+    130
+   ],
+   "sha256": "7b3eed7129ea374f"
+  },
+  {
+   "old_lines": [
+    146,
+    152
+   ],
+   "what": "section 1 entry",
+   "dest": "HANDOFF_log.md",
+   "dest_lines": [
+    131,
+    137
+   ],
+   "sha256": "0b28b0ec44f7ccf8"
+  },
+  {
+   "old_lines": [
+    153,
+    164
+   ],
+   "what": "section 1 entry",
+   "dest": "HANDOFF_log.md",
+   "dest_lines": [
+    138,
+    149
+   ],
+   "sha256": "cba609d349b8748a"
+  },
+  {
+   "old_lines": [
+    165,
+    181
+   ],
+   "what": "section 1 decision",
+   "dest": "HANDOFF.md",
+   "dest_lines": [
+    38,
+    54
+   ],
+   "sha256": "74681cc130f23735"
+  },
+  {
+   "old_lines": [
+    182,
+    188
+   ],
+   "what": "section 1 entry",
+   "dest": "HANDOFF_log.md",
+   "dest_lines": [
+    150,
+    156
+   ],
+   "sha256": "ec5af8254983eb05"
+  },
+  {
+   "old_lines": [
+    189,
+    193
+   ],
+   "what": "section 1 entry",
+   "dest": "HANDOFF_log.md",
+   "dest_lines": [
+    157,
+    161
+   ],
+   "sha256": "c045aa9fec58c397"
+  },
+  {
+   "old_lines": [
+    194,
+    201
+   ],
+   "what": "section 1 entry",
+   "dest": "HANDOFF_log.md",
+   "dest_lines": [
+    162,
+    169
+   ],
+   "sha256": "70b9273411786ae8"
+  },
+  {
+   "old_lines": [
+    202,
+    203
+   ],
+   "what": "section 1 entry",
+   "dest": "HANDOFF_log.md",
+   "dest_lines": [
+    170,
+    171
+   ],
+   "sha256": "e1dede272ed804ed"
+  },
+  {
+   "old_lines": [
+    204,
+    239
+   ],
+   "what": "section 1 entry",
+   "dest": "HANDOFF_log.md",
+   "dest_lines": [
+    172,
+    207
+   ],
+   "sha256": "a1436a6590a7555a"
+  },
+  {
+   "old_lines": [
+    240,
+    248
+   ],
+   "what": "section 1 entry",
+   "dest": "HANDOFF_log.md",
+   "dest_lines": [
+    208,
+    216
+   ],
+   "sha256": "a75930f6bf391852"
+  },
+  {
+   "old_lines": [
+    249,
+    260
+   ],
+   "what": "section 1 entry",
+   "dest": "HANDOFF_log.md",
+   "dest_lines": [
+    217,
+    228
+   ],
+   "sha256": "81f0252090c4856a"
+  },
+  {
+   "old_lines": [
+    261,
+    270
+   ],
+   "what": "section 1 entry",
+   "dest": "HANDOFF_log.md",
+   "dest_lines": [
+    229,
+    238
+   ],
+   "sha256": "c118fda06ecfeacc"
+  },
+  {
+   "old_lines": [
+    271,
+    274
+   ],
+   "what": "section 1 entry",
+   "dest": "HANDOFF_log.md",
+   "dest_lines": [
+    239,
+    242
+   ],
+   "sha256": "bb5c71189994dc74"
+  },
+  {
+   "old_lines": [
+    275,
+    277
+   ],
+   "what": "section 1 entry",
+   "dest": "HANDOFF_log.md",
+   "dest_lines": [
+    243,
+    245
+   ],
+   "sha256": "ae38ea7ec5803874"
+  },
+  {
+   "old_lines": [
+    278,
+    283
+   ],
+   "what": "section 1 entry",
+   "dest": "HANDOFF_log.md",
+   "dest_lines": [
+    246,
+    251
+   ],
+   "sha256": "9e8ce739d4acddac"
+  },
+  {
+   "old_lines": [
+    284,
+    287
+   ],
+   "what": "section 1 entry",
+   "dest": "HANDOFF_log.md",
+   "dest_lines": [
+    252,
+    255
+   ],
+   "sha256": "b21c394e25423b73"
+  },
+  {
+   "old_lines": [
+    288,
+    292
+   ],
+   "what": "section 1 entry",
+   "dest": "HANDOFF_log.md",
+   "dest_lines": [
+    256,
+    260
+   ],
+   "sha256": "c278a5e49eff8427"
+  },
+  {
+   "old_lines": [
+    293,
+    296
+   ],
+   "what": "section 1 entry",
+   "dest": "HANDOFF_log.md",
+   "dest_lines": [
+    261,
+    264
+   ],
+   "sha256": "bafe3ef0b0b62452"
+  },
+  {
+   "old_lines": [
+    297,
+    302
+   ],
+   "what": "section 1 entry",
+   "dest": "HANDOFF_log.md",
+   "dest_lines": [
+    265,
+    270
+   ],
+   "sha256": "5e3bffd535213a7f"
+  },
+  {
+   "old_lines": [
+    303,
+    317
+   ],
+   "what": "section 1 entry",
+   "dest": "HANDOFF_log.md",
+   "dest_lines": [
+    271,
+    285
+   ],
+   "sha256": "c9eee24a85a23818"
+  },
+  {
+   "old_lines": [
+    318,
+    324
+   ],
+   "what": "section 1 entry",
+   "dest": "HANDOFF_log.md",
+   "dest_lines": [
+    286,
+    292
+   ],
+   "sha256": "a25f7d0b462b5a42"
+  },
+  {
+   "old_lines": [
+    325,
+    328
+   ],
+   "what": "section 1 entry",
+   "dest": "HANDOFF_log.md",
+   "dest_lines": [
+    293,
+    296
+   ],
+   "sha256": "40aa9c315b5cb425"
+  },
+  {
+   "old_lines": [
+    329,
+    333
+   ],
+   "what": "section 1 entry",
+   "dest": "HANDOFF_log.md",
+   "dest_lines": [
+    297,
+    301
+   ],
+   "sha256": "6c80acb3a79dc49d"
+  },
+  {
+   "old_lines": [
+    334,
+    339
+   ],
+   "what": "section 1 entry",
+   "dest": "HANDOFF_log.md",
+   "dest_lines": [
+    302,
+    307
+   ],
+   "sha256": "e357c4886d4b51b5"
+  },
+  {
+   "old_lines": [
+    340,
+    343
+   ],
+   "what": "section 1 entry",
+   "dest": "HANDOFF_log.md",
+   "dest_lines": [
+    308,
+    311
+   ],
+   "sha256": "3ffc75491edaa53a"
+  },
+  {
+   "old_lines": [
+    344,
+    351
+   ],
+   "what": "section 1 entry",
+   "dest": "HANDOFF_log.md",
+   "dest_lines": [
+    312,
+    319
+   ],
+   "sha256": "be71526e2212edd5"
+  },
+  {
+   "old_lines": [
+    352,
+    357
+   ],
+   "what": "section 1 entry",
+   "dest": "HANDOFF_log.md",
+   "dest_lines": [
+    320,
+    325
+   ],
+   "sha256": "efe631a4bf8902b1"
+  },
+  {
+   "old_lines": [
+    358,
+    363
+   ],
+   "what": "section 1 entry",
+   "dest": "HANDOFF_log.md",
+   "dest_lines": [
+    326,
+    331
+   ],
+   "sha256": "07c7660d85a842ae"
+  },
+  {
+   "old_lines": [
+    364,
+    368
+   ],
+   "what": "section 1 entry",
+   "dest": "HANDOFF_log.md",
+   "dest_lines": [
+    332,
+    336
+   ],
+   "sha256": "618f7a3f469be6b2"
+  },
+  {
+   "old_lines": [
+    369,
+    376
+   ],
+   "what": "section 1 entry",
+   "dest": "HANDOFF_log.md",
+   "dest_lines": [
+    337,
+    344
+   ],
+   "sha256": "2e98bbaba104076a"
+  },
+  {
+   "old_lines": [
+    377,
+    380
+   ],
+   "what": "section 1 entry",
+   "dest": "HANDOFF_log.md",
+   "dest_lines": [
+    345,
+    348
+   ],
+   "sha256": "90bf35cffe1f5b63"
+  },
+  {
+   "old_lines": [
+    381,
+    386
+   ],
+   "what": "section 1 entry",
+   "dest": "HANDOFF_log.md",
+   "dest_lines": [
+    349,
+    354
+   ],
+   "sha256": "454585482e2ac798"
+  },
+  {
+   "old_lines": [
+    387,
+    397
+   ],
+   "what": "section 1 entry",
+   "dest": "HANDOFF_log.md",
+   "dest_lines": [
+    355,
+    365
+   ],
+   "sha256": "e38722da8a3d8d5d"
+  },
+  {
+   "old_lines": [
+    398,
+    405
+   ],
+   "what": "section 1 entry",
+   "dest": "HANDOFF_log.md",
+   "dest_lines": [
+    366,
+    373
+   ],
+   "sha256": "5f565fdae4dad193"
+  },
+  {
+   "old_lines": [
+    406,
+    406
+   ],
+   "what": "section 1 entry",
+   "dest": "HANDOFF_log.md",
+   "dest_lines": [
+    374,
+    374
+   ],
+   "sha256": "3d642bac043b58a7"
+  },
+  {
+   "old_lines": [
+    407,
+    407
+   ],
+   "what": "section 1 entry",
+   "dest": "HANDOFF_log.md",
+   "dest_lines": [
+    375,
+    375
+   ],
+   "sha256": "dd9986f2e96486dc"
+  },
+  {
+   "old_lines": [
+    408,
+    413
+   ],
+   "what": "section 1 entry",
+   "dest": "HANDOFF_log.md",
+   "dest_lines": [
+    376,
+    381
+   ],
+   "sha256": "1cd8091b78c19c18"
+  },
+  {
+   "old_lines": [
+    414,
+    418
+   ],
+   "what": "section 1 entry",
+   "dest": "HANDOFF_log.md",
+   "dest_lines": [
+    382,
+    386
+   ],
+   "sha256": "6e3921adb82c699a"
+  },
+  {
+   "old_lines": [
+    419,
+    419
+   ],
+   "what": "section 1 entry",
+   "dest": "HANDOFF_log.md",
+   "dest_lines": [
+    387,
+    387
+   ],
+   "sha256": "ef90d967148ded91"
+  },
+  {
+   "old_lines": [
+    420,
+    420
+   ],
+   "what": "section 1 entry",
+   "dest": "HANDOFF_log.md",
+   "dest_lines": [
+    388,
+    388
+   ],
+   "sha256": "9c7a40c5fff9e7d4"
+  },
+  {
+   "old_lines": [
+    421,
+    426
+   ],
+   "what": "section 1 entry",
+   "dest": "HANDOFF_log.md",
+   "dest_lines": [
+    389,
+    394
+   ],
+   "sha256": "16454fc02689392b"
+  },
+  {
+   "old_lines": [
+    427,
+    429
+   ],
+   "what": "section 1 entry",
+   "dest": "HANDOFF_log.md",
+   "dest_lines": [
+    395,
+    397
+   ],
+   "sha256": "7a8da2219f947806"
+  },
+  {
+   "old_lines": [
+    430,
+    432
+   ],
+   "what": "section 1 entry",
+   "dest": "HANDOFF_log.md",
+   "dest_lines": [
+    398,
+    400
+   ],
+   "sha256": "c13b015187238916"
+  },
+  {
+   "old_lines": [
+    433,
+    435
+   ],
+   "what": "section 1 entry",
+   "dest": "HANDOFF_log.md",
+   "dest_lines": [
+    401,
+    403
+   ],
+   "sha256": "de5bdfe5d039f32a"
+  },
+  {
+   "old_lines": [
+    436,
+    438
+   ],
+   "what": "section 1 entry",
+   "dest": "HANDOFF_log.md",
+   "dest_lines": [
+    404,
+    406
+   ],
+   "sha256": "2c80f7c07440dbfc"
+  },
+  {
+   "old_lines": [
+    439,
+    441
+   ],
+   "what": "section 1 entry",
+   "dest": "HANDOFF_log.md",
+   "dest_lines": [
+    407,
+    409
+   ],
+   "sha256": "fcf434bca3994099"
+  },
+  {
+   "old_lines": [
+    442,
+    446
+   ],
+   "what": "section 1 entry",
+   "dest": "HANDOFF_log.md",
+   "dest_lines": [
+    410,
+    414
+   ],
+   "sha256": "e1ac586f3a6631ae"
+  },
+  {
+   "old_lines": [
+    447,
+    452
+   ],
+   "what": "section 1 entry",
+   "dest": "HANDOFF_log.md",
+   "dest_lines": [
+    415,
+    420
+   ],
+   "sha256": "0bdb25d3e1055aec"
+  },
+  {
+   "old_lines": [
+    453,
+    456
+   ],
+   "what": "section 1 entry",
+   "dest": "HANDOFF_log.md",
+   "dest_lines": [
+    421,
+    424
+   ],
+   "sha256": "10d110f23f3918ec"
+  },
+  {
+   "old_lines": [
+    457,
+    462
+   ],
+   "what": "section 1 entry",
+   "dest": "HANDOFF_log.md",
+   "dest_lines": [
+    425,
+    430
+   ],
+   "sha256": "584302f4a07d4d00"
+  },
+  {
+   "old_lines": [
+    463,
+    467
+   ],
+   "what": "section 1 entry",
+   "dest": "HANDOFF_log.md",
+   "dest_lines": [
+    431,
+    435
+   ],
+   "sha256": "8cb9fd3af2c7798e"
+  },
+  {
+   "old_lines": [
+    468,
+    470
+   ],
+   "what": "section 1 entry",
+   "dest": "HANDOFF_log.md",
+   "dest_lines": [
+    436,
+    438
+   ],
+   "sha256": "88410eb36a7bb53e"
+  },
+  {
+   "old_lines": [
+    471,
+    476
+   ],
+   "what": "section 1 entry",
+   "dest": "HANDOFF_log.md",
+   "dest_lines": [
+    439,
+    444
+   ],
+   "sha256": "fe5b30bb418b83fc"
+  },
+  {
+   "old_lines": [
+    477,
+    481
+   ],
+   "what": "section 1 entry",
+   "dest": "HANDOFF_log.md",
+   "dest_lines": [
+    445,
+    449
+   ],
+   "sha256": "842c358a69ddc62a"
+  },
+  {
+   "old_lines": [
+    482,
+    487
+   ],
+   "what": "section 1 entry",
+   "dest": "HANDOFF_log.md",
+   "dest_lines": [
+    450,
+    455
+   ],
+   "sha256": "c13ca06273509063"
+  },
+  {
+   "old_lines": [
+    488,
+    515
+   ],
+   "what": "section 1 entry",
+   "dest": "HANDOFF_log.md",
+   "dest_lines": [
+    456,
+    483
+   ],
+   "sha256": "b3c038d553f7df23"
+  },
+  {
+   "old_lines": [
+    516,
+    547
+   ],
+   "what": "section 1 entry",
+   "dest": "HANDOFF_log.md",
+   "dest_lines": [
+    484,
+    515
+   ],
+   "sha256": "abf11f8f1039f628"
+  },
+  {
+   "old_lines": [
+    548,
+    558
+   ],
+   "what": "section 1 entry",
+   "dest": "HANDOFF_log.md",
+   "dest_lines": [
+    516,
+    526
+   ],
+   "sha256": "53dce9351fa5be63"
+  },
+  {
+   "old_lines": [
+    559,
+    572
+   ],
+   "what": "section 1 entry",
+   "dest": "HANDOFF_log.md",
+   "dest_lines": [
+    527,
+    540
+   ],
+   "sha256": "7e8ef5e5fe93325c"
+  },
+  {
+   "old_lines": [
+    573,
+    586
+   ],
+   "what": "section 1 entry",
+   "dest": "HANDOFF_log.md",
+   "dest_lines": [
+    541,
+    554
+   ],
+   "sha256": "37576c2782840b6b"
+  },
+  {
+   "old_lines": [
+    587,
+    600
+   ],
+   "what": "section 1 entry",
+   "dest": "HANDOFF_log.md",
+   "dest_lines": [
+    555,
+    568
+   ],
+   "sha256": "63d308939cfc42fe"
+  },
+  {
+   "old_lines": [
+    601,
+    605
+   ],
+   "what": "section 1 entry",
+   "dest": "HANDOFF_log.md",
+   "dest_lines": [
+    569,
+    573
+   ],
+   "sha256": "e7ad1653ce37822a"
+  },
+  {
+   "old_lines": [
+    606,
+    606
+   ],
+   "what": "section 1 entry",
+   "dest": "HANDOFF_log.md",
+   "dest_lines": [
+    574,
+    574
+   ],
+   "sha256": "02c5d9011f6fc6b6"
+  },
+  {
+   "old_lines": [
+    607,
+    608
+   ],
+   "what": "section 1 entry",
+   "dest": "HANDOFF_log.md",
+   "dest_lines": [
+    575,
+    576
+   ],
+   "sha256": "8f16aa1a4d39b802"
+  },
+  {
+   "old_lines": [
+    609,
+    612
+   ],
+   "what": "section 1 entry",
+   "dest": "HANDOFF_log.md",
+   "dest_lines": [
+    577,
+    580
+   ],
+   "sha256": "692d4092388dbfe3"
+  },
+  {
+   "old_lines": [
+    613,
+    613
+   ],
+   "what": "section 1 entry",
+   "dest": "HANDOFF_log.md",
+   "dest_lines": [
+    581,
+    581
+   ],
+   "sha256": "adb35d4e51924256"
+  },
+  {
+   "old_lines": [
+    614,
+    615
+   ],
+   "what": "section 1 entry",
+   "dest": "HANDOFF_log.md",
+   "dest_lines": [
+    582,
+    583
+   ],
+   "sha256": "136c6a2f5f102de2"
+  },
+  {
+   "old_lines": [
+    616,
+    619
+   ],
+   "what": "section 1 entry",
+   "dest": "HANDOFF_log.md",
+   "dest_lines": [
+    584,
+    587
+   ],
+   "sha256": "81800ca7a3928ef4"
+  },
+  {
+   "old_lines": [
+    620,
+    621
+   ],
+   "what": "section 1 entry",
+   "dest": "HANDOFF_log.md",
+   "dest_lines": [
+    588,
+    589
+   ],
+   "sha256": "298ffddab025f65e"
+  },
+  {
+   "old_lines": [
+    622,
+    627
+   ],
+   "what": "section 1 entry",
+   "dest": "HANDOFF_log.md",
+   "dest_lines": [
+    590,
+    595
+   ],
+   "sha256": "7f272989c0f94341"
+  },
+  {
+   "old_lines": [
+    628,
+    633
+   ],
+   "what": "section 1 entry",
+   "dest": "HANDOFF_log.md",
+   "dest_lines": [
+    596,
+    601
+   ],
+   "sha256": "9664cdcf905ddbff"
+  },
+  {
+   "old_lines": [
+    634,
+    638
+   ],
+   "what": "section 1 entry",
+   "dest": "HANDOFF_log.md",
+   "dest_lines": [
+    602,
+    606
+   ],
+   "sha256": "e787503e643c1f8b"
+  },
+  {
+   "old_lines": [
+    639,
+    640
+   ],
+   "what": "section 1 entry",
+   "dest": "HANDOFF_log.md",
+   "dest_lines": [
+    607,
+    608
+   ],
+   "sha256": "1b03099cd5da73e2"
+  },
+  {
+   "old_lines": [
+    641,
+    645
+   ],
+   "what": "section 1 entry",
+   "dest": "HANDOFF_log.md",
+   "dest_lines": [
+    609,
+    613
+   ],
+   "sha256": "f58a8616fe36e814"
+  },
+  {
+   "old_lines": [
+    646,
+    647
+   ],
+   "what": "section 1 entry",
+   "dest": "HANDOFF_log.md",
+   "dest_lines": [
+    614,
+    615
+   ],
+   "sha256": "edfc61c6c3935533"
+  },
+  {
+   "old_lines": [
+    648,
+    650
+   ],
+   "what": "section 1 entry",
+   "dest": "HANDOFF_log.md",
+   "dest_lines": [
+    616,
+    618
+   ],
+   "sha256": "3b7db4fd1debbfc1"
+  },
+  {
+   "old_lines": [
+    651,
+    658
+   ],
+   "what": "section 1 entry",
+   "dest": "HANDOFF_log.md",
+   "dest_lines": [
+    619,
+    626
+   ],
+   "sha256": "5d527928edaf9784"
+  },
+  {
+   "old_lines": [
+    659,
+    660
+   ],
+   "what": "section 1 entry",
+   "dest": "HANDOFF_log.md",
+   "dest_lines": [
+    627,
+    628
+   ],
+   "sha256": "800ba4412fd83c1b"
+  },
+  {
+   "old_lines": [
+    661,
+    664
+   ],
+   "what": "section 1 entry",
+   "dest": "HANDOFF_log.md",
+   "dest_lines": [
+    629,
+    632
+   ],
+   "sha256": "f52d8e98e3f36d73"
+  },
+  {
+   "old_lines": [
+    665,
+    669
+   ],
+   "what": "section 1 entry",
+   "dest": "HANDOFF_log.md",
+   "dest_lines": [
+    633,
+    637
+   ],
+   "sha256": "15041df822a5ef90"
+  },
+  {
+   "old_lines": [
+    670,
+    674
+   ],
+   "what": "section 1 entry",
+   "dest": "HANDOFF_log.md",
+   "dest_lines": [
+    638,
+    642
+   ],
+   "sha256": "de739a619d7f4b36"
+  },
+  {
+   "old_lines": [
+    675,
+    675
+   ],
+   "what": "section 1 entry",
+   "dest": "HANDOFF_log.md",
+   "dest_lines": [
+    643,
+    643
+   ],
+   "sha256": "75d12cba2cdec47a"
+  },
+  {
+   "old_lines": [
+    676,
+    679
+   ],
+   "what": "section 1 entry",
+   "dest": "HANDOFF_log.md",
+   "dest_lines": [
+    644,
+    647
+   ],
+   "sha256": "8d7224b64737e7f6"
+  },
+  {
+   "old_lines": [
+    680,
+    686
+   ],
+   "what": "section 1 entry",
+   "dest": "HANDOFF_log.md",
+   "dest_lines": [
+    648,
+    654
+   ],
+   "sha256": "8e44d849a0c71729"
+  },
+  {
+   "old_lines": [
+    687,
+    688
+   ],
+   "what": "section 1 entry",
+   "dest": "HANDOFF_log.md",
+   "dest_lines": [
+    655,
+    656
+   ],
+   "sha256": "602a8f43230f98d7"
+  },
+  {
+   "old_lines": [
+    689,
+    695
+   ],
+   "what": "section 1 entry",
+   "dest": "HANDOFF_log.md",
+   "dest_lines": [
+    657,
+    663
+   ],
+   "sha256": "e7717d3413ceb439"
+  },
+  {
+   "old_lines": [
+    696,
+    705
+   ],
+   "what": "section 1 entry",
+   "dest": "HANDOFF_log.md",
+   "dest_lines": [
+    664,
+    673
+   ],
+   "sha256": "6f3ea6357f1ac646"
+  },
+  {
+   "old_lines": [
+    706,
+    712
+   ],
+   "what": "section 1 entry",
+   "dest": "HANDOFF_log.md",
+   "dest_lines": [
+    674,
+    680
+   ],
+   "sha256": "247baff01e4b2492"
+  },
+  {
+   "old_lines": [
+    713,
+    716
+   ],
+   "what": "section 1 entry",
+   "dest": "HANDOFF_log.md",
+   "dest_lines": [
+    681,
+    684
+   ],
+   "sha256": "07da906f8511b3f6"
+  },
+  {
+   "old_lines": [
+    717,
+    722
+   ],
+   "what": "section 1 entry",
+   "dest": "HANDOFF_log.md",
+   "dest_lines": [
+    685,
+    690
+   ],
+   "sha256": "1c2a3b036bc621b3"
+  },
+  {
+   "old_lines": [
+    723,
+    729
+   ],
+   "what": "section 1 entry",
+   "dest": "HANDOFF_log.md",
+   "dest_lines": [
+    691,
+    697
+   ],
+   "sha256": "60dfea8c8ccce273"
+  },
+  {
+   "old_lines": [
+    730,
+    731
+   ],
+   "what": "section 1 entry",
+   "dest": "HANDOFF_log.md",
+   "dest_lines": [
+    698,
+    699
+   ],
+   "sha256": "3e75be21011392f3"
+  },
+  {
+   "old_lines": [
+    732,
+    741
+   ],
+   "what": "section 1 entry",
+   "dest": "HANDOFF_log.md",
+   "dest_lines": [
+    700,
+    709
+   ],
+   "sha256": "6025957c2dc5b35e"
+  },
+  {
+   "old_lines": [
+    742,
+    749
+   ],
+   "what": "section 1 entry",
+   "dest": "HANDOFF_log.md",
+   "dest_lines": [
+    710,
+    717
+   ],
+   "sha256": "d8ba7b9053ca9e7f"
+  },
+  {
+   "old_lines": [
+    750,
+    758
+   ],
+   "what": "section 1 entry",
+   "dest": "HANDOFF_log.md",
+   "dest_lines": [
+    718,
+    726
+   ],
+   "sha256": "a26210153f81bda1"
+  },
+  {
+   "old_lines": [
+    759,
+    764
+   ],
+   "what": "section 1 entry",
+   "dest": "HANDOFF_log.md",
+   "dest_lines": [
+    727,
+    732
+   ],
+   "sha256": "a655b37af8dfd7a3"
+  },
+  {
+   "old_lines": [
+    765,
+    767
+   ],
+   "what": "section 1 entry",
+   "dest": "HANDOFF_log.md",
+   "dest_lines": [
+    733,
+    735
+   ],
+   "sha256": "60b75803e9de3566"
+  },
+  {
+   "old_lines": [
+    768,
+    774
+   ],
+   "what": "section 1 entry",
+   "dest": "HANDOFF_log.md",
+   "dest_lines": [
+    736,
+    742
+   ],
+   "sha256": "07c62f30f678659b"
+  },
+  {
+   "old_lines": [
+    775,
+    781
+   ],
+   "what": "section 1 entry",
+   "dest": "HANDOFF_log.md",
+   "dest_lines": [
+    743,
+    749
+   ],
+   "sha256": "0865ffe526096a1e"
+  },
+  {
+   "old_lines": [
+    782,
+    792
+   ],
+   "what": "section 1 entry",
+   "dest": "HANDOFF_log.md",
+   "dest_lines": [
+    750,
+    760
+   ],
+   "sha256": "a795d5d339a60ce1"
+  },
+  {
+   "old_lines": [
+    793,
+    797
+   ],
+   "what": "section 1 entry",
+   "dest": "HANDOFF_log.md",
+   "dest_lines": [
+    761,
+    765
+   ],
+   "sha256": "36cabdc707c707c3"
+  },
+  {
+   "old_lines": [
+    798,
+    803
+   ],
+   "what": "section 1 entry",
+   "dest": "HANDOFF_log.md",
+   "dest_lines": [
+    766,
+    771
+   ],
+   "sha256": "41801fab614fe57a"
+  },
+  {
+   "old_lines": [
+    804,
+    813
+   ],
+   "what": "section 1 entry",
+   "dest": "HANDOFF_log.md",
+   "dest_lines": [
+    772,
+    781
+   ],
+   "sha256": "8b1c05531b82178e"
+  },
+  {
+   "old_lines": [
+    814,
+    825
+   ],
+   "what": "section 1 entry",
+   "dest": "HANDOFF_log.md",
+   "dest_lines": [
+    782,
+    793
+   ],
+   "sha256": "5c6d0ae6854266e1"
+  },
+  {
+   "old_lines": [
+    826,
+    846
+   ],
+   "what": "section 1 entry",
+   "dest": "HANDOFF_log.md",
+   "dest_lines": [
+    794,
+    814
+   ],
+   "sha256": "aaa7b7624e44592b"
+  },
+  {
+   "old_lines": [
+    847,
+    855
+   ],
+   "what": "section 1 entry",
+   "dest": "HANDOFF_log.md",
+   "dest_lines": [
+    815,
+    823
+   ],
+   "sha256": "b7aec4ff98986e2c"
+  },
+  {
+   "old_lines": [
+    856,
+    869
+   ],
+   "what": "section 1 entry",
+   "dest": "HANDOFF_log.md",
+   "dest_lines": [
+    824,
+    837
+   ],
+   "sha256": "2fdcb7f88178123a"
+  },
+  {
+   "old_lines": [
+    870,
+    876
+   ],
+   "what": "section 1 entry",
+   "dest": "HANDOFF_log.md",
+   "dest_lines": [
+    838,
+    844
+   ],
+   "sha256": "a27976bd1345771c"
+  },
+  {
+   "old_lines": [
+    877,
+    878
+   ],
+   "what": "section 1 entry",
+   "dest": "HANDOFF_log.md",
+   "dest_lines": [
+    845,
+    846
+   ],
+   "sha256": "248bf9736e20feaf"
+  },
+  {
+   "old_lines": [
+    879,
+    882
+   ],
+   "what": "section 1 entry",
+   "dest": "HANDOFF_log.md",
+   "dest_lines": [
+    847,
+    850
+   ],
+   "sha256": "a23bd9547ef98b7d"
+  },
+  {
+   "old_lines": [
+    883,
+    885
+   ],
+   "what": "section 1 entry",
+   "dest": "HANDOFF_log.md",
+   "dest_lines": [
+    851,
+    853
+   ],
+   "sha256": "b695f2ac8d1d48f8"
+  },
+  {
+   "old_lines": [
+    886,
+    891
+   ],
+   "what": "section 1 entry",
+   "dest": "HANDOFF_log.md",
+   "dest_lines": [
+    854,
+    859
+   ],
+   "sha256": "a587540557bcdc5a"
+  },
+  {
+   "old_lines": [
+    892,
+    900
+   ],
+   "what": "section 1 entry",
+   "dest": "HANDOFF_log.md",
+   "dest_lines": [
+    860,
+    868
+   ],
+   "sha256": "106ce7e230c1bc4d"
+  },
+  {
+   "old_lines": [
+    901,
+    906
+   ],
+   "what": "section 1 entry",
+   "dest": "HANDOFF_log.md",
+   "dest_lines": [
+    869,
+    874
+   ],
+   "sha256": "c4d7a5c39f5ba674"
+  },
+  {
+   "old_lines": [
+    907,
+    910
+   ],
+   "what": "section 1 entry",
+   "dest": "HANDOFF_log.md",
+   "dest_lines": [
+    875,
+    878
+   ],
+   "sha256": "962eab990bfd451c"
+  },
+  {
+   "old_lines": [
+    911,
+    911
+   ],
+   "what": "section 1 standing note",
+   "dest": "HANDOFF.md",
+   "dest_lines": [
+    55,
+    55
+   ],
+   "sha256": "1efc449e738d3d1f"
+  },
+  {
+   "old_lines": [
+    912,
+    916
+   ],
+   "what": "section 1 standing note",
+   "dest": "HANDOFF.md",
+   "dest_lines": [
+    56,
+    60
+   ],
+   "sha256": "60718b7ad88cf621"
+  },
+  {
+   "old_lines": [
+    917,
+    974
+   ],
+   "what": "section 2",
+   "dest": "HANDOFF.md",
+   "dest_lines": [
+    64,
+    121
+   ],
+   "sha256": "a4658d1b38dcd9fe"
+  },
+  {
+   "old_lines": [
+    975,
+    1057
+   ],
+   "what": "section 3",
+   "dest": "HANDOFF.md",
+   "dest_lines": [
+    122,
+    204
+   ],
+   "sha256": "76c53b4133643992"
+  },
+  {
+   "old_lines": [
+    1058,
+    1148
+   ],
+   "what": "section 4",
+   "dest": "HANDOFF.md",
+   "dest_lines": [
+    205,
+    295
+   ],
+   "sha256": "e30a4a6808678d86"
+  },
+  {
+   "old_lines": [
+    1149,
+    1164
+   ],
+   "what": "section 5 outline",
+   "dest": "HANDOFF.md",
+   "dest_lines": [
+    296,
+    311
+   ],
+   "sha256": "bd1ae145d931055a"
+  },
+  {
+   "old_lines": [
+    1165,
+    2141
+   ],
+   "what": "section 5 checks",
+   "dest": "HANDOFF_checks.md",
+   "dest_lines": [
+    6,
+    982
+   ],
+   "sha256": "bf771d72140f0e4d"
+  },
+  {
+   "old_lines": [
+    2142,
+    2143
+   ],
+   "what": "section 6 header",
+   "dest": null,
+   "dest_lines": null,
+   "sha256": "1cc6577876a0f6bd"
+  },
+  {
+   "old_lines": [
+    2144,
+    2204
+   ],
+   "what": "Stage 85",
+   "dest": "causal/stage85/NOTES.md",
+   "dest_lines": [
+    7,
+    67
+   ],
+   "sha256": "348c9e19f67e4099"
+  },
+  {
+   "old_lines": [
+    2205,
+    2241
+   ],
+   "what": "Stage 86",
+   "dest": "causal/stage86/NOTES.md",
+   "dest_lines": [
+    8,
+    44
+   ],
+   "sha256": "a0c21ab312d2ddbf"
+  },
+  {
+   "old_lines": [
+    2242,
+    2294
+   ],
+   "what": "Stage 86b",
+   "dest": "causal/stage86/NOTES.md",
+   "dest_lines": [
+    45,
+    97
+   ],
+   "sha256": "e6a3f95658e706af"
+  },
+  {
+   "old_lines": [
+    2295,
+    2381
+   ],
+   "what": "Stage 87",
+   "dest": "causal/stage87/NOTES.md",
+   "dest_lines": [
+    7,
+    93
+   ],
+   "sha256": "552a5557e42bfee9"
+  },
+  {
+   "old_lines": [
+    2382,
+    2463
+   ],
+   "what": "Stage 88",
+   "dest": "causal/stage88/NOTES.md",
+   "dest_lines": [
+    7,
+    88
+   ],
+   "sha256": "dc6e8983ae99a1ee"
+  },
+  {
+   "old_lines": [
+    2464,
+    2559
+   ],
+   "what": "Stage 89",
+   "dest": "causal/stage89/NOTES.md",
+   "dest_lines": [
+    7,
+    102
+   ],
+   "sha256": "a696405de0ee7635"
+  },
+  {
+   "old_lines": [
+    2560,
+    2979
+   ],
+   "what": "Stage 90",
+   "dest": "causal/stage90/NOTES.md",
+   "dest_lines": [
+    7,
+    426
+   ],
+   "sha256": "5e57842b9eae9020"
+  },
+  {
+   "old_lines": [
+    2980,
+    3102
+   ],
+   "what": "Stage 91",
+   "dest": "causal/stage91/NOTES.md",
+   "dest_lines": [
+    7,
+    129
+   ],
+   "sha256": "ecd3eede30969c6b"
+  },
+  {
+   "old_lines": [
+    3103,
+    3267
+   ],
+   "what": "Stage 92",
+   "dest": "causal/stage92/NOTES.md",
+   "dest_lines": [
+    7,
+    171
+   ],
+   "sha256": "d9a29906b3d0f9c5"
+  },
+  {
+   "old_lines": [
+    3268,
+    3355
+   ],
+   "what": "Stage 93",
+   "dest": "causal/stage93/NOTES.md",
+   "dest_lines": [
+    7,
+    94
+   ],
+   "sha256": "fdeb52523735dbea"
+  },
+  {
+   "old_lines": [
+    3356,
+    3445
+   ],
+   "what": "Stage 95",
+   "dest": "causal/stage95/NOTES.md",
+   "dest_lines": [
+    7,
+    96
+   ],
+   "sha256": "dcc84c6b126626e9"
+  },
+  {
+   "old_lines": [
+    3446,
+    3542
+   ],
+   "what": "Stage 96",
+   "dest": "causal/stage96/NOTES.md",
+   "dest_lines": [
+    7,
+    103
+   ],
+   "sha256": "440e7c610ae02230"
+  },
+  {
+   "old_lines": [
+    3543,
+    3654
+   ],
+   "what": "Stage 97",
+   "dest": "causal/stage97/NOTES.md",
+   "dest_lines": [
+    7,
+    118
+   ],
+   "sha256": "9be39c6350fb8027"
+  },
+  {
+   "old_lines": [
+    3655,
+    3693
+   ],
+   "what": "Stage 98",
+   "dest": "causal/stage98/NOTES.md",
+   "dest_lines": [
+    7,
+    45
+   ],
+   "sha256": "9a669147de67dff7"
+  },
+  {
+   "old_lines": [
+    3694,
+    3793
+   ],
+   "what": "Stage 99",
+   "dest": "causal/stage99/NOTES.md",
+   "dest_lines": [
+    7,
+    106
+   ],
+   "sha256": "03a53d5ed16b7c0a"
+  },
+  {
+   "old_lines": [
+    3794,
+    3880
+   ],
+   "what": "Stage 100",
+   "dest": "causal/stage100/NOTES.md",
+   "dest_lines": [
+    7,
+    93
+   ],
+   "sha256": "f91308f1d55846b4"
+  },
+  {
+   "old_lines": [
+    3881,
+    3955
+   ],
+   "what": "Stage 101",
+   "dest": "causal/stage101/NOTES.md",
+   "dest_lines": [
+    7,
+    81
+   ],
+   "sha256": "71d6ce60afaab52a"
+  },
+  {
+   "old_lines": [
+    3956,
+    4048
+   ],
+   "what": "Stage 102",
+   "dest": "causal/stage102/NOTES.md",
+   "dest_lines": [
+    7,
+    99
+   ],
+   "sha256": "af75ceb2faa2874a"
+  },
+  {
+   "old_lines": [
+    4049,
+    4095
+   ],
+   "what": "Stage 103",
+   "dest": "causal/stage103/NOTES.md",
+   "dest_lines": [
+    7,
+    53
+   ],
+   "sha256": "32e287a865ee963b"
+  },
+  {
+   "old_lines": [
+    4096,
+    4170
+   ],
+   "what": "Stage 104",
+   "dest": "causal/stage104/NOTES.md",
+   "dest_lines": [
+    8,
+    82
+   ],
+   "sha256": "2c4d9a59b309389e"
+  },
+  {
+   "old_lines": [
+    4171,
+    4249
+   ],
+   "what": "Stage 104 B",
+   "dest": "causal/stage104/NOTES.md",
+   "dest_lines": [
+    83,
+    161
+   ],
+   "sha256": "c65cd778fa7c6b21"
+  },
+  {
+   "old_lines": [
+    4250,
+    4438
+   ],
+   "what": "Stage 105",
+   "dest": "causal/stage105/NOTES.md",
+   "dest_lines": [
+    7,
+    195
+   ],
+   "sha256": "096ad8ddd11d02cb"
+  },
+  {
+   "old_lines": [
+    4439,
+    4592
+   ],
+   "what": "Stage 106",
+   "dest": "causal/stage106/NOTES.md",
+   "dest_lines": [
+    7,
+    160
+   ],
+   "sha256": "206137b00ec53e0b"
+  },
+  {
+   "old_lines": [
+    4593,
+    4779
+   ],
+   "what": "Stage 107",
+   "dest": "causal/stage107/NOTES.md",
+   "dest_lines": [
+    7,
+    193
+   ],
+   "sha256": "bae762aa3e7183de"
+  },
+  {
+   "old_lines": [
+    4780,
+    4900
+   ],
+   "what": "Stage 108",
+   "dest": "causal/stage108/NOTES.md",
+   "dest_lines": [
+    7,
+    127
+   ],
+   "sha256": "5881266ffef1cf4f"
+  },
+  {
+   "old_lines": [
+    4901,
+    4979
+   ],
+   "what": "Stage 109",
+   "dest": "causal/stage109/NOTES.md",
+   "dest_lines": [
+    7,
+    85
+   ],
+   "sha256": "7b4d79862f0079d8"
+  },
+  {
+   "old_lines": [
+    4980,
+    5042
+   ],
+   "what": "Stage 110",
+   "dest": "causal/stage110/NOTES.md",
+   "dest_lines": [
+    7,
+    69
+   ],
+   "sha256": "5de2a457b94d8fa6"
+  },
+  {
+   "old_lines": [
+    5043,
+    5141
+   ],
+   "what": "Stage 111",
+   "dest": "causal/stage111/NOTES.md",
+   "dest_lines": [
+    7,
+    105
+   ],
+   "sha256": "c7e26f839d1f434c"
+  },
+  {
+   "old_lines": [
+    5142,
+    5295
+   ],
+   "what": "Stage 112",
+   "dest": "causal/stage112/NOTES.md",
+   "dest_lines": [
+    7,
+    160
+   ],
+   "sha256": "bef0da8fd044c92c"
+  },
+  {
+   "old_lines": [
+    5296,
+    5380
+   ],
+   "what": "Stage 113",
+   "dest": "causal/stage113/NOTES.md",
+   "dest_lines": [
+    7,
+    91
+   ],
+   "sha256": "a25de2f956fc7509"
+  },
+  {
+   "old_lines": [
+    5381,
+    5473
+   ],
+   "what": "Stage 114",
+   "dest": "causal/stage114/NOTES.md",
+   "dest_lines": [
+    8,
+    100
+   ],
+   "sha256": "93dd4b7971302e02"
+  },
+  {
+   "old_lines": [
+    5474,
+    5505
+   ],
+   "what": "Stage 114 follow-up",
+   "dest": "causal/stage114/NOTES.md",
+   "dest_lines": [
+    101,
+    132
+   ],
+   "sha256": "82913bf25b8cd330"
+  },
+  {
+   "old_lines": [
+    5506,
+    5717
+   ],
+   "what": "Stage 115",
+   "dest": "causal/stage115/NOTES.md",
+   "dest_lines": [
+    8,
+    219
+   ],
+   "sha256": "52f13570a1a5f0ab"
+  },
+  {
+   "old_lines": [
+    5718,
+    5806
+   ],
+   "what": "Stage 115b",
+   "dest": "causal/stage115/NOTES.md",
+   "dest_lines": [
+    220,
+    308
+   ],
+   "sha256": "06af86f901741809"
+  },
+  {
+   "old_lines": [
+    5807,
+    5861
+   ],
+   "what": "Stage 115b follow-up",
+   "dest": "causal/stage115/NOTES.md",
+   "dest_lines": [
+    309,
+    363
+   ],
+   "sha256": "62c8f5ddcfb7ef5c"
+  },
+  {
+   "old_lines": [
+    5862,
+    5945
+   ],
+   "what": "Stage 116",
+   "dest": "causal/stage116/NOTES.md",
+   "dest_lines": [
+    7,
+    90
+   ],
+   "sha256": "7c22a70dcd5eed58"
+  },
+  {
+   "old_lines": [
+    5946,
+    6045
+   ],
+   "what": "Stage 117",
+   "dest": "causal/stage117/NOTES.md",
+   "dest_lines": [
+    8,
+    107
+   ],
+   "sha256": "6de232eda69ab845"
+  },
+  {
+   "old_lines": [
+    6046,
+    6129
+   ],
+   "what": "Stage 117b",
+   "dest": "causal/stage117/NOTES.md",
+   "dest_lines": [
+    108,
+    191
+   ],
+   "sha256": "6e1d89fe55943195"
+  },
+  {
+   "old_lines": [
+    6130,
+    6253
+   ],
+   "what": "Stage 118",
+   "dest": "causal/stage118/NOTES.md",
+   "dest_lines": [
+    7,
+    130
+   ],
+   "sha256": "27d60c915e350e10"
+  },
+  {
+   "old_lines": [
+    6254,
+    6301
+   ],
+   "what": "Stage 119",
+   "dest": "causal/stage119/NOTES.md",
+   "dest_lines": [
+    7,
+    54
+   ],
+   "sha256": "10f339d83d756380"
+  },
+  {
+   "old_lines": [
+    6302,
+    6405
+   ],
+   "what": "Stage 120",
+   "dest": "causal/stage120/NOTES.md",
+   "dest_lines": [
+    7,
+    110
+   ],
+   "sha256": "9ddb6b8a57517696"
+  },
+  {
+   "old_lines": [
+    6406,
+    6467
+   ],
+   "what": "Stage 121",
+   "dest": "causal/stage121/NOTES.md",
+   "dest_lines": [
+    7,
+    68
+   ],
+   "sha256": "2be6fe0dca0c92a8"
+  },
+  {
+   "old_lines": [
+    6468,
+    6544
+   ],
+   "what": "Stage 122",
+   "dest": "causal/stage122/NOTES.md",
+   "dest_lines": [
+    7,
+    83
+   ],
+   "sha256": "2bba9ff3b8396530"
+  },
+  {
+   "old_lines": [
+    6545,
+    6638
+   ],
+   "what": "Stage 123",
+   "dest": "causal/stage123/NOTES.md",
+   "dest_lines": [
+    7,
+    100
+   ],
+   "sha256": "db7020649952d890"
+  },
+  {
+   "old_lines": [
+    6639,
+    6736
+   ],
+   "what": "Stage 124",
+   "dest": "causal/stage124/NOTES.md",
+   "dest_lines": [
+    7,
+    104
+   ],
+   "sha256": "d00e94e9f3b8943a"
+  },
+  {
+   "old_lines": [
+    6737,
+    6849
+   ],
+   "what": "Stage 125",
+   "dest": "causal/stage125/NOTES.md",
+   "dest_lines": [
+    7,
+    119
+   ],
+   "sha256": "4604fd113c0de0d5"
+  },
+  {
+   "old_lines": [
+    6850,
+    6919
+   ],
+   "what": "Stage 126",
+   "dest": "causal/stage126/NOTES.md",
+   "dest_lines": [
+    7,
+    76
+   ],
+   "sha256": "e1c67eecc9ca05f5"
+  },
+  {
+   "old_lines": [
+    6920,
+    6973
+   ],
+   "what": "Stage 127",
+   "dest": "causal/stage127/NOTES.md",
+   "dest_lines": [
+    7,
+    60
+   ],
+   "sha256": "1dfa21dade407101"
+  },
+  {
+   "old_lines": [
+    6974,
+    7051
+   ],
+   "what": "Stage 128",
+   "dest": "causal/stage128/NOTES.md",
+   "dest_lines": [
+    7,
+    84
+   ],
+   "sha256": "640d24c3bf5f71e8"
+  },
+  {
+   "old_lines": [
+    7052,
+    7114
+   ],
+   "what": "Stage 129",
+   "dest": "causal/stage129/NOTES.md",
+   "dest_lines": [
+    7,
+    69
+   ],
+   "sha256": "fba34dfb7af270a8"
+  },
+  {
+   "old_lines": [
+    7115,
+    7201
+   ],
+   "what": "Stage 130",
+   "dest": "causal/stage130/NOTES.md",
+   "dest_lines": [
+    7,
+    93
+   ],
+   "sha256": "7a6ac6135b17ef3b"
+  },
+  {
+   "old_lines": [
+    7202,
+    7290
+   ],
+   "what": "Stage 131",
+   "dest": "causal/stage131/NOTES.md",
+   "dest_lines": [
+    7,
+    95
+   ],
+   "sha256": "7748a2b73e09cda4"
+  },
+  {
+   "old_lines": [
+    7291,
+    7349
+   ],
+   "what": "Stage 132",
+   "dest": "causal/stage132/NOTES.md",
+   "dest_lines": [
+    7,
+    65
+   ],
+   "sha256": "577ca83c541c5303"
+  },
+  {
+   "old_lines": [
+    7350,
+    7455
+   ],
+   "what": "Stage 133",
+   "dest": "causal/stage133/NOTES.md",
+   "dest_lines": [
+    7,
+    112
+   ],
+   "sha256": "9602c4452bbf4de7"
+  },
+  {
+   "old_lines": [
+    7456,
+    7509
+   ],
+   "what": "Stage 134",
+   "dest": "causal/stage134/NOTES.md",
+   "dest_lines": [
+    7,
+    60
+   ],
+   "sha256": "9abd307735c8d54c"
+  },
+  {
+   "old_lines": [
+    7510,
+    7615
+   ],
+   "what": "Stage 135",
+   "dest": "causal/stage135/NOTES.md",
+   "dest_lines": [
+    7,
+    112
+   ],
+   "sha256": "51e6fd00058064f8"
+  },
+  {
+   "old_lines": [
+    7616,
+    7763
+   ],
+   "what": "Stage 136",
+   "dest": "causal/stage136/NOTES.md",
+   "dest_lines": [
+    7,
+    154
+   ],
+   "sha256": "9ef71dd8ef396b04"
+  },
+  {
+   "old_lines": [
+    7764,
+    7882
+   ],
+   "what": "Stage 137",
+   "dest": "causal/stage137/NOTES.md",
+   "dest_lines": [
+    7,
+    125
+   ],
+   "sha256": "1e22310c85f34328"
+  },
+  {
+   "old_lines": [
+    7883,
+    8051
+   ],
+   "what": "Stage 138",
+   "dest": "causal/stage138/NOTES.md",
+   "dest_lines": [
+    7,
+    175
+   ],
+   "sha256": "6f7ca766d056896a"
+  },
+  {
+   "old_lines": [
+    8052,
+    8196
+   ],
+   "what": "Stage 139",
+   "dest": "causal/stage139/NOTES.md",
+   "dest_lines": [
+    7,
+    151
+   ],
+   "sha256": "44da9a3225a7830f"
+  },
+  {
+   "old_lines": [
+    8197,
+    8314
+   ],
+   "what": "Stage 140",
+   "dest": "causal/stage140/NOTES.md",
+   "dest_lines": [
+    7,
+    124
+   ],
+   "sha256": "681173778265d271"
+  },
+  {
+   "old_lines": [
+    8315,
+    8442
+   ],
+   "what": "Stage 141",
+   "dest": "causal/stage141/NOTES.md",
+   "dest_lines": [
+    7,
+    134
+   ],
+   "sha256": "5f7bbe9fa2f0dff9"
+  },
+  {
+   "old_lines": [
+    8443,
+    8542
+   ],
+   "what": "Stage 142",
+   "dest": "causal/stage142/NOTES.md",
+   "dest_lines": [
+    7,
+    106
+   ],
+   "sha256": "fc9c7fe8a950d733"
+  },
+  {
+   "old_lines": [
+    8543,
+    8674
+   ],
+   "what": "Stage 143",
+   "dest": "causal/stage143/NOTES.md",
+   "dest_lines": [
+    7,
+    138
+   ],
+   "sha256": "41f9891d755b15f1"
+  },
+  {
+   "old_lines": [
+    8675,
+    8830
+   ],
+   "what": "Stage 144",
+   "dest": "causal/stage144/NOTES.md",
+   "dest_lines": [
+    7,
+    162
+   ],
+   "sha256": "3c13f50a9110bd10"
+  },
+  {
+   "old_lines": [
+    8831,
+    9158
+   ],
+   "what": "Stage 145",
+   "dest": "causal/stage145/NOTES.md",
+   "dest_lines": [
+    7,
+    334
+   ],
+   "sha256": "c07a1d4a985476de"
+  },
+  {
+   "old_lines": [
+    9159,
+    9256
+   ],
+   "what": "Stage 146",
+   "dest": "causal/stage146/NOTES.md",
+   "dest_lines": [
+    7,
+    104
+   ],
+   "sha256": "93a2da27742682f0"
+  },
+  {
+   "old_lines": [
+    9257,
+    9368
+   ],
+   "what": "Stage 147",
+   "dest": "causal/stage147/NOTES.md",
+   "dest_lines": [
+    7,
+    118
+   ],
+   "sha256": "949cc30470b87e9d"
+  },
+  {
+   "old_lines": [
+    9369,
+    9505
+   ],
+   "what": "Stage 148",
+   "dest": "causal/stage148/NOTES.md",
+   "dest_lines": [
+    7,
+    143
+   ],
+   "sha256": "166b482f5327101a"
+  },
+  {
+   "old_lines": [
+    9506,
+    9641
+   ],
+   "what": "Stage 149",
+   "dest": "causal/stage149/NOTES.md",
+   "dest_lines": [
+    7,
+    142
+   ],
+   "sha256": "f79b0d78e3d967e8"
+  },
+  {
+   "old_lines": [
+    9642,
+    9671
+   ],
+   "what": "Stage 150",
+   "dest": "causal/stage150/NOTES.md",
+   "dest_lines": [
+    7,
+    36
+   ],
+   "sha256": "2b3c3927f1f0fa10"
+  },
+  {
+   "old_lines": [
+    9672,
+    9784
+   ],
+   "what": "Stage 151",
+   "dest": "causal/stage151/NOTES.md",
+   "dest_lines": [
+    7,
+    119
+   ],
+   "sha256": "aad833d80f47cc63"
+  },
+  {
+   "old_lines": [
+    9785,
+    9919
+   ],
+   "what": "Stage 152",
+   "dest": "causal/stage152/NOTES.md",
+   "dest_lines": [
+    7,
+    141
+   ],
+   "sha256": "6ab8bae83b8f8158"
+  },
+  {
+   "old_lines": [
+    9920,
+    10023
+   ],
+   "what": "Stage 153",
+   "dest": "causal/stage153/NOTES.md",
+   "dest_lines": [
+    7,
+    110
+   ],
+   "sha256": "067c7e6209a29f45"
+  },
+  {
+   "old_lines": [
+    10024,
+    10198
+   ],
+   "what": "Stage 154",
+   "dest": "causal/stage154/NOTES.md",
+   "dest_lines": [
+    7,
+    181
+   ],
+   "sha256": "e0e340c26da16c3e"
+  },
+  {
+   "old_lines": [
+    10199,
+    10341
+   ],
+   "what": "Stage 155",
+   "dest": "causal/stage155/NOTES.md",
+   "dest_lines": [
+    7,
+    149
+   ],
+   "sha256": "964ad1e87b7c8093"
+  },
+  {
+   "old_lines": [
+    10342,
+    10346
+   ],
+   "what": "Not scored: stage 79",
+   "dest": "causal/stage79/NOTES.md",
+   "dest_lines": [
+    7,
+    11
+   ],
+   "sha256": "aa93b353a2b45952"
+  },
+  {
+   "old_lines": [
+    10347,
+    10627
+   ],
+   "what": "Stage 156",
+   "dest": "causal/stage156/NOTES.md",
+   "dest_lines": [
+    7,
+    287
+   ],
+   "sha256": "039c53b6393410c5"
+  },
+  {
+   "old_lines": [
+    10628,
+    10933
+   ],
+   "what": "Stage 157",
+   "dest": "causal/stage157/NOTES.md",
+   "dest_lines": [
+    7,
+    312
+   ],
+   "sha256": "443411b273142464"
+  },
+  {
+   "old_lines": [
+    10934,
+    11003
+   ],
+   "what": "Stage 158",
+   "dest": "causal/stage158/NOTES.md",
+   "dest_lines": [
+    7,
+    76
+   ],
+   "sha256": "d83d4f9da13ffcc2"
+  },
+  {
+   "old_lines": [
+    11004,
+    11360
+   ],
+   "what": "Stage 159",
+   "dest": "causal/stage159/NOTES.md",
+   "dest_lines": [
+    7,
+    363
+   ],
+   "sha256": "63b5d6d50014087e"
+  },
+  {
+   "old_lines": [
+    11361,
+    11414
+   ],
+   "what": "Stage 160",
+   "dest": "causal/stage160/NOTES.md",
+   "dest_lines": [
+    7,
+    60
+   ],
+   "sha256": "3ddcf465fc9e1cc3"
+  },
+  {
+   "old_lines": [
+    11415,
+    11485
+   ],
+   "what": "Stage 161",
+   "dest": "causal/stage161/NOTES.md",
+   "dest_lines": [
+    8,
+    78
+   ],
+   "sha256": "68968da9a699471c"
+  },
+  {
+   "old_lines": [
+    11486,
+    11509
+   ],
+   "what": "Stage 161 follow-up",
+   "dest": "causal/stage161/NOTES.md",
+   "dest_lines": [
+    79,
+    102
+   ],
+   "sha256": "797a17875c54b86c"
+  },
+  {
+   "old_lines": [
+    11510,
+    11620
+   ],
+   "what": "Stage 162",
+   "dest": "causal/stage162/NOTES.md",
+   "dest_lines": [
+    7,
+    117
+   ],
+   "sha256": "9492d2dfceb3d4e7"
+  },
+  {
+   "old_lines": [
+    11621,
+    11662
+   ],
+   "what": "Stage 163",
+   "dest": "causal/stage163/NOTES.md",
+   "dest_lines": [
+    7,
+    48
+   ],
+   "sha256": "2aa505436f36b323"
+  },
+  {
+   "old_lines": [
+    11663,
+    11836
+   ],
+   "what": "Stage 164",
+   "dest": "causal/stage164/NOTES.md",
+   "dest_lines": [
+    7,
+    180
+   ],
+   "sha256": "49c02298c42b0758"
+  },
+  {
+   "old_lines": [
+    11837,
+    12011
+   ],
+   "what": "Stage 165",
+   "dest": "causal/stage165/NOTES.md",
+   "dest_lines": [
+    7,
+    181
+   ],
+   "sha256": "5e69599a95e70bb7"
+  },
+  {
+   "old_lines": [
+    12012,
+    12226
+   ],
+   "what": "Stage 166",
+   "dest": "causal/stage166/NOTES.md",
+   "dest_lines": [
+    7,
+    221
+   ],
+   "sha256": "1e32452694e86414"
+  },
+  {
+   "old_lines": [
+    12227,
+    12388
+   ],
+   "what": "Stage 167",
+   "dest": "causal/stage167/NOTES.md",
+   "dest_lines": [
+    7,
+    168
+   ],
+   "sha256": "44204736b2802378"
+  },
+  {
+   "old_lines": [
+    12389,
+    12518
+   ],
+   "what": "Stage 168",
+   "dest": "causal/stage168/NOTES.md",
+   "dest_lines": [
+    7,
+    136
+   ],
+   "sha256": "687196369b294f3b"
+  },
+  {
+   "old_lines": [
+    12519,
+    12583
+   ],
+   "what": "Stage 169",
+   "dest": "causal/stage169/NOTES.md",
+   "dest_lines": [
+    7,
+    71
+   ],
+   "sha256": "529e2de091e47783"
+  },
+  {
+   "old_lines": [
+    12584,
+    12656
+   ],
+   "what": "Stage 170",
+   "dest": "causal/stage170/NOTES.md",
+   "dest_lines": [
+    7,
+    79
+   ],
+   "sha256": "0b023096f624e0a0"
+  },
+  {
+   "old_lines": [
+    12657,
+    12712
+   ],
+   "what": "Stage 171",
+   "dest": "causal/stage171/NOTES.md",
+   "dest_lines": [
+    7,
+    62
+   ],
+   "sha256": "98fb489e55a97ec4"
+  },
+  {
+   "old_lines": [
+    12713,
+    12805
+   ],
+   "what": "Stage 172",
+   "dest": "causal/stage172/NOTES.md",
+   "dest_lines": [
+    7,
+    99
+   ],
+   "sha256": "b104b3c7b99c54c3"
+  },
+  {
+   "old_lines": [
+    12806,
+    12828
+   ],
+   "what": "section 7",
+   "dest": "HANDOFF.md",
+   "dest_lines": [
+    327,
+    349
+   ],
+   "sha256": "9c3b55787f04b956"
+  },
+  {
+   "old_lines": [
+    12829,
+    12932
+   ],
+   "what": "section 8",
+   "dest": "HANDOFF.md",
+   "dest_lines": [
+    350,
+    453
+   ],
+   "sha256": "85aa94c37c1a3f8a"
+  },
+  {
+   "old_lines": [
+    12933,
+    12947
+   ],
+   "what": "section 9",
+   "dest": "HANDOFF.md",
+   "dest_lines": [
+    454,
+    468
+   ],
+   "sha256": "03bc00a8db726f78"
+  }
+ ]
+}
