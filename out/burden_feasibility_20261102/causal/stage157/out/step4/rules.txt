@@ -1,0 +1,86 @@
+== Stage 157 step 4: 2 mm against 1 mm (20-unit autoencoders; seeds at both resolutions 1, 2; seed 1 in seed 42's role, partners 2)
+   PROVISIONAL: seed 42 is missing at 1 mm; the three-seed reading follows its export (10 Dec amendment 3)
+   replicas: stage 131's 2 mm anchors 78/78 (largest 0.0000); stage 144's 2 mm G 1/1 (0.0000), J2 20/20 (0.0000), O2 own parts 5060/5060 (0.0000)
+   T1, the fine anatomy (kernel R², held-out same-visit subjects, adjusted for icv), T1 | FLAIR:
+     thickness    Δ +0.023 (1 mm +0.16 +0.20; 2 mm +0.15 +0.16) | Δ -0.031 apart↓ (1 mm +0.13 +0.11; 2 mm +0.15 +0.16)
+     hippocampus  Δ +0.009 (1 mm +0.39 +0.36; 2 mm +0.35 +0.38) | Δ +0.029 apart↑ (1 mm +0.40 +0.41; 2 mm +0.36 +0.38)
+     -> T1: unresolved
+   K1, the other anchors, T1 | FLAIR:
+     icv          Δ -0.011 (1 mm +0.57 +0.58; 2 mm +0.57 +0.60) | Δ -0.012 (1 mm +0.54 +0.58; 2 mm +0.53 +0.61)
+     brain        Δ +0.061 apart↑ (1 mm +0.60 +0.60; 2 mm +0.53 +0.56) | Δ +0.024 (1 mm +0.62 +0.62; 2 mm +0.57 +0.62)
+     ventricle    Δ -0.043 apart↓ (1 mm +0.75 +0.74; 2 mm +0.79 +0.79) | Δ -0.043 apart↓ (1 mm +0.72 +0.72; 2 mm +0.75 +0.77)
+     wmh          Δ +0.113 apart↑ (1 mm +0.48 +0.35; 2 mm +0.30 +0.30) | Δ +0.110 apart↑ (1 mm +0.46 +0.38; 2 mm +0.32 +0.29)
+     asymmetry    Δ +0.027 (1 mm +0.02 -0.01; 2 mm -0.00 -0.03) | Δ +0.042 (1 mm +0.05 -0.02; 2 mm -0.01 -0.04)
+     -> K1: keeps
+     described, linear, same-visit, T1 | FLAIR:
+       icv              Δ -0.014 (1 mm +0.52 +0.54; 2 mm +0.54 +0.56) | Δ -0.005 (1 mm +0.51 +0.54; 2 mm +0.51 +0.55)
+       brain            Δ +0.030 apart↑ (1 mm +0.56 +0.54; 2 mm +0.51 +0.53) | Δ +0.013 (1 mm +0.59 +0.57; 2 mm +0.56 +0.58)
+       ventricle        Δ -0.052 apart↓ (1 mm +0.73 +0.73; 2 mm +0.77 +0.79) | Δ -0.049 apart↓ (1 mm +0.72 +0.70; 2 mm +0.75 +0.76)
+       hippocampus      Δ +0.007 (1 mm +0.38 +0.36; 2 mm +0.35 +0.37) | Δ +0.030 apart↑ (1 mm +0.40 +0.41; 2 mm +0.36 +0.38)
+       thickness        Δ +0.021 apart↑ (1 mm +0.18 +0.18; 2 mm +0.15 +0.16) | Δ -0.031 apart↓ (1 mm +0.14 +0.11; 2 mm +0.14 +0.16)
+       wmh              Δ +0.103 apart↑ (1 mm +0.46 +0.34; 2 mm +0.30 +0.30) | Δ +0.093 apart↑ (1 mm +0.45 +0.36; 2 mm +0.33 +0.30)
+       asymmetry        Δ +0.018 apart↑ (1 mm +0.01 +0.01; 2 mm -0.00 -0.01) | Δ +0.016 apart↑ (1 mm +0.03 +0.01; 2 mm +0.00 -0.01)
+     described, kernel, raw anchors, T1 | FLAIR:
+       raw:brain        Δ +0.006 apart↑ (1 mm +0.93 +0.93; 2 mm +0.93 +0.92) | Δ +0.006 apart↑ (1 mm +0.93 +0.94; 2 mm +0.93 +0.93)
+       raw:ventricle    Δ -0.010 (1 mm +0.94 +0.93; 2 mm +0.93 +0.95) | Δ -0.012 (1 mm +0.92 +0.91; 2 mm +0.92 +0.94)
+       raw:hippocampus  Δ -0.001 (1 mm +0.46 +0.43; 2 mm +0.44 +0.46) | Δ +0.017 apart↑ (1 mm +0.46 +0.46; 2 mm +0.45 +0.45)
+       raw:thickness    Δ +0.023 (1 mm +0.16 +0.20; 2 mm +0.15 +0.16) | Δ -0.029 apart↓ (1 mm +0.14 +0.11; 2 mm +0.15 +0.16)
+       raw:wmh          Δ +0.100 apart↑ (1 mm +0.58 +0.42; 2 mm +0.38 +0.41) | Δ +0.112 apart↑ (1 mm +0.56 +0.47; 2 mm +0.42 +0.39)
+       raw:asymmetry    Δ +0.024 (1 mm +0.03 -0.00; 2 mm -0.00 -0.02) | Δ +0.041 (1 mm +0.06 -0.01; 2 mm -0.00 -0.03)
+     described, kernel, all subjects, T1 | FLAIR:
+       icv              Δ -0.013 (1 mm +0.52 +0.52; 2 mm +0.52 +0.55) | Δ -0.008 (1 mm +0.49 +0.53; 2 mm +0.48 +0.56)
+       brain            Δ +0.049 apart↑ (1 mm +0.57 +0.57; 2 mm +0.51 +0.54) | Δ +0.033 apart↑ (1 mm +0.58 +0.58; 2 mm +0.52 +0.56)
+       ventricle        Δ -0.031 apart↓ (1 mm +0.72 +0.71; 2 mm +0.74 +0.75) | Δ -0.041 apart↓ (1 mm +0.67 +0.67; 2 mm +0.70 +0.71)
+       hippocampus      Δ +0.009 (1 mm +0.39 +0.36; 2 mm +0.36 +0.38) | Δ +0.030 apart↑ (1 mm +0.37 +0.37; 2 mm +0.34 +0.35)
+       thickness        Δ +0.012 (1 mm +0.17 +0.19; 2 mm +0.18 +0.17) | Δ -0.035 apart↓ (1 mm +0.15 +0.14; 2 mm +0.19 +0.17)
+       wmh              Δ +0.121 apart↑ (1 mm +0.46 +0.35; 2 mm +0.28 +0.29) | Δ +0.104 apart↑ (1 mm +0.44 +0.37; 2 mm +0.31 +0.28)
+       asymmetry        Δ +0.029 apart↑ (1 mm +0.02 -0.01; 2 mm -0.02 -0.03) | Δ +0.038 apart↑ (1 mm +0.04 -0.02; 2 mm -0.02 -0.04)
+   G1: G at 2 mm +0.136 [+0.126, +0.146], at 1 mm +0.122 [+0.111, +0.133]; dG -0.014 [-0.026, -0.003] -> unresolved
+     per seed: 2mm_s1 ceiling 0.811, P 0.659, gap +0.153; 2mm_s2 ceiling 0.794, P 0.675, gap +0.119; 1mm_s1 ceiling 0.740, P 0.633, gap +0.107; 1mm_s2 ceiling 0.699, P 0.563, gap +0.137
+     described: 2 mm over stage 131's three seeds (20-unit autoencoder) G +0.126 [+0.116, +0.137]; stage 144's 2 mm G again (14-unit, three seeds) +0.069
+   J1: Ā (seed 1 added to the autoencoder) at 1 mm +0.015 [-0.010, +0.040]; at 2 mm -0.007 [-0.026, +0.012]; difference +0.022 [+0.001, +0.048] -> partly
+     mmse: 2mm code adds +0.025 [-0.017, +0.060], autoencoder adds +0.009 [-0.032, +0.053]; 1mm code adds +0.018 [-0.019, +0.055], autoencoder adds +0.046 [+0.008, +0.084]
+     ptau217: 2mm code adds -0.030 [-0.073, +0.012], autoencoder adds -0.039 [-0.099, +0.019]; 1mm code adds +0.005 [-0.042, +0.056], autoencoder adds -0.054 [-0.114, +0.003]
+     ab42_40: 2mm code adds +0.014 [-0.025, +0.053], autoencoder adds -0.040 [-0.092, +0.008]; 1mm code adds +0.001 [-0.045, +0.049], autoencoder adds -0.044 [-0.096, +0.003]
+     nfl: 2mm code adds -0.046 [-0.082, -0.009], autoencoder adds +0.009 [-0.038, +0.053]; 1mm code adds -0.001 [-0.058, +0.057], autoencoder adds -0.029 [-0.067, +0.012]
+     gfap: 2mm code adds -0.037 [-0.090, +0.009], autoencoder adds -0.062 [-0.133, -0.008]; 1mm code adds +0.032 [-0.019, +0.086], autoencoder adds -0.072 [-0.145, -0.016]
+     diagnosis: 2mm code adds +0.010 [-0.029, +0.047], autoencoder adds -0.002 [-0.031, +0.025]; 1mm code adds +0.011 [-0.025, +0.045], autoencoder adds +0.014 [-0.022, +0.047]
+     age: 2mm code adds +0.014 [-0.019, +0.043], autoencoder adds +0.006 [-0.020, +0.030]; 1mm code adds +0.037 [-0.009, +0.077], autoencoder adds -0.015 [-0.036, +0.005]
+     apoe4: 2mm code adds -0.032 [-0.065, +0.005], autoencoder adds -0.036 [-0.066, -0.007]; 1mm code adds -0.039 [-0.071, -0.006], autoencoder adds -0.039 [-0.069, -0.011]
+     male: 2mm code adds +0.001 [-0.026, +0.029], autoencoder adds +0.048 [+0.016, +0.078]; 1mm code adds +0.007 [-0.016, +0.031], autoencoder adds +0.044 [+0.010, +0.077]
+     education: 2mm code adds -0.046 [-0.088, -0.006], autoencoder adds -0.002 [-0.043, +0.033]; 1mm code adds -0.010 [-0.044, +0.027], autoencoder adds -0.017 [-0.058, +0.022]
+   O1 (44 readable own parts of 253): D at 1 mm +0.003 [-0.014, +0.020], at 2 mm +0.004 [-0.014, +0.022]; difference -0.001 [-0.021, +0.019] -> no difference
+     described, whole measures (k = 0): D at 1 mm -0.027 [-0.042, -0.012], at 2 mm -0.010 [-0.026, +0.005]
+   D and N (1 mm; Y 1mm_s1, E ae192u20, partners 1mm_s2): T1 share 0.114, top 3 0.47; FLAIR share 0.137, top 3 0.50 -> D: partly; N: views differ (T1: unnamed; FLAIR: named by anatomy)
+     T1 d1 (0.19): anatomy +0.10, clinical +0.02, acquisition +0.01, scan statistics +0.03, geometry +0.01; plasma +0.01 -> unnamed
+     T1 d2 (0.15): anatomy +0.26, clinical -0.00, acquisition +0.21, scan statistics +0.06, geometry +0.01; plasma -0.00 -> weakly named (anatomy)
+     T1 d3 (0.13): anatomy +0.20, clinical +0.01, acquisition +0.03, scan statistics +0.05, geometry +0.04; plasma -0.01 -> weakly named (anatomy)
+     T1_d1_on_T1: peak r -0.19 at (97, 86, 63), threshold 0.14, 0.2% of 1506154 voxels beyond it
+     T1_d2_on_T1: peak r -0.25 at (101, 110, 82), threshold 0.14, 0.3% of 1506154 voxels beyond it
+     T1_d3_on_T1: peak r +0.22 at (93, 32, 60), threshold 0.14, 0.5% of 1506154 voxels beyond it
+     T1_d1_on_FLAIR: peak r +0.22 at (87, 78, 120), threshold 0.13, 0.3% of 1506154 voxels beyond it
+     FLAIR d1 (0.19): anatomy +0.35, clinical +0.01, acquisition +0.21, scan statistics +0.09, geometry +0.00; plasma -0.00 -> named by anatomy
+     FLAIR d2 (0.17): anatomy +0.20, clinical +0.01, acquisition -0.00, scan statistics +0.01, geometry -0.00; plasma -0.00 -> weakly named (anatomy)
+     FLAIR d3 (0.14): anatomy +0.21, clinical +0.01, acquisition +0.06, scan statistics +0.01, geometry +0.02; plasma -0.00 -> weakly named (anatomy)
+     FLAIR_d1_on_T1: peak r +0.21 at (100, 168, 81), threshold 0.12, 1.5% of 1506154 voxels beyond it
+     FLAIR_d1_on_FLAIR: peak r -0.21 at (120, 83, 111), threshold 0.14, 0.8% of 1506154 voxels beyond it
+     FLAIR_d2_on_FLAIR: peak r +0.21 at (88, 82, 121), threshold 0.14, 0.3% of 1506154 voxels beyond it
+     FLAIR_d3_on_FLAIR: peak r +0.23 at (97, 148, 114), threshold 0.14, 0.7% of 1506154 voxels beyond it
+   reference (2 mm, same construction (described); Y 2mm_s1, E ae96u20, partners 2mm_s2): T1 share 0.112, top 3 0.48; FLAIR share 0.129, top 3 0.48
+     T1 d1 (0.19): anatomy +0.01, clinical +0.02, acquisition +0.00, scan statistics +0.01, geometry +0.00; plasma +0.01 -> unnamed
+     T1 d2 (0.17): anatomy +0.14, clinical +0.03, acquisition +0.07, scan statistics +0.10, geometry +0.01; plasma +0.01 -> unnamed
+     T1 d3 (0.13): anatomy +0.18, clinical +0.01, acquisition -0.00, scan statistics +0.04, geometry -0.00; plasma -0.01 -> unnamed
+     FLAIR d1 (0.20): anatomy +0.19, clinical +0.01, acquisition +0.01, scan statistics +0.11, geometry +0.02; plasma -0.00 -> unnamed
+     FLAIR d2 (0.16): anatomy +0.14, clinical +0.03, acquisition +0.00, scan statistics +0.01, geometry +0.00; plasma -0.01 -> unnamed
+     FLAIR d3 (0.12): anatomy +0.11, clinical +0.01, acquisition +0.00, scan statistics +0.00, geometry +0.01; plasma -0.01 -> unnamed
+     stage 144's 2 mm reference (Y seed 42, E its 14-unit autoencoder, partners 1 and 2): T1 share 0.156, top 3 0.43, first weakly named (anatomy); FLAIR share 0.164, top 3 0.43, first unnamed
+   described, stage 154's both-scan gap at 2mm: G with the target's view +0.136 [+0.126, +0.146], with both views +0.045 [+0.035, +0.056]
+   described, stage 154's both-scan gap at 1mm: G with the target's view +0.122 [+0.111, +0.133], with both views -0.053 [-0.067, -0.038]
+   described, stage 148's swapped arm at 2mm (strong + acquisition, 1,000 permutations): content shares T1 0.332 / FLAIR 0.349; leak 0.049; 15 associated: mmse, ab42_40, tau_meta_temporal, tau_entorhinal, adas13, cdrsb, faq, moca, ravlt_immediate, logical_memory_delayed, animal_fluency, trails_b, gds, left_handed, not_white
+   described, stage 148's swapped arm at 1mm (strong + acquisition, 1,000 permutations): content shares T1 0.249 / FLAIR 0.272; leak 0.108; 7 associated: cdrsb, faq, moca, logical_memory_delayed, trails_b, gds, not_white
+   described, TwoNN (stage 109's estimator, no calibration): 1mm_s1 12.0; 1mm_s2 13.0; 2mm_s1 11.4; 2mm_s2 11.5; 2mm_s42 11.6
+   described, training at 1mm, seed 1: done; step 20000: top-1 0.969, @32 0.995; 6.30 s/step
+   described, training at 1mm, seed 2: done; step 20000: top-1 0.962, @32 0.992; 6.00 s/step
+   described, training at 2mm, seed 1: done; step 20000: top-1 0.953, @32 0.991; 1.23 s/step
+   described, training at 2mm, seed 2: done; step 20000: top-1 0.964, @32 0.991; 1.15 s/step
+   described, training at 2mm, seed 42: done; step 20000: top-1 0.978, @32 0.997; 1.55 s/step

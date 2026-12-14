@@ -37,16 +37,30 @@ ALPHA = 0.01
 WORKS, FAILS = G.WORKS, G.FAILS
 
 
+RANK_TOL = 1e-8  # a residual direction counts when its singular value passes this share of its block's own norm
+
+
+def residual_basis(a, zz):
+    """An orthonormal basis of a's residuals on zz and its rank (code audit, 3 Dec). QR supplies a direction even for a
+    constant or repeated column, which can pass for a perfect correlation; here such a column adds none."""
+    r = a - zz @ np.linalg.lstsq(zz, a, rcond=None)[0]
+    u, s, _ = np.linalg.svd(r, full_matrices=False)
+    k = int(np.sum(s > RANK_TOL * np.linalg.norm(a)))
+    return u[:, :k], k
+
+
 def linear_p(x, y, z):
     """X independent of Y given Z: Bartlett's chi-square on the canonical correlations of X's and Y's residuals on Z
-    (with an intercept), p*q degrees of freedom."""
+    (with an intercept), p*q degrees of freedom with p, q the residuals' ranks and r the conditioning set's. On
+    full-rank blocks these are the column counts (the test as stage 115b ran it); a block with no residual variation
+    is independent of the other (p-value 1)."""
     n = len(x)
     zz = np.ones((n, 1)) if z is None else np.column_stack([np.ones(n), z])
-    rx = x - zz @ np.linalg.lstsq(zz, x, rcond=None)[0]
-    ry = y - zz @ np.linalg.lstsq(zz, y, rcond=None)[0]
-    qx, qy = np.linalg.qr(rx)[0], np.linalg.qr(ry)[0]
+    (qx, p), (qy, q) = residual_basis(x, zz), residual_basis(y, zz)
+    if p == 0 or q == 0:
+        return 1.0
     rho = np.clip(np.linalg.svd(qx.T @ qy, compute_uv=False), 0, 1 - 1e-12)
-    p, q, r = x.shape[1], y.shape[1], zz.shape[1] - 1
+    r = np.linalg.matrix_rank(zz) - 1
     stat = -(n - 1 - r - (p + q + 1) / 2) * float(np.sum(np.log1p(-rho ** 2)))
     return float(chi2.sf(max(stat, 0.0), p * q))
 

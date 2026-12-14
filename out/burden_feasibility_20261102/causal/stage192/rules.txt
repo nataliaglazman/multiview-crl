@@ -1,0 +1,31 @@
+== Stage 192: stages 177 and 181's 1 mm readings with three contrastive seeds
+   gate seeds: passes
+   gate replica (within 0.001): passes
+     177 V2 n                       1 numbers, largest gap 0.00e+00
+     177 V2 2mm                   136 numbers, largest gap 3.86e-15
+     177 V2 1mm autoencoders       50 numbers, largest gap 1.55e-15
+     181 A subjects                 2 numbers, largest gap 0.00e+00
+     181 A 154                     89 numbers, largest gap 0.00e+00
+     181 B                        315 numbers, largest gap 0.00e+00
+   C1 (CLAIMS A4; stage 177's rule C at 1 mm): NOT CONFIRMED
+     both views: contrastive 0.307 vs autoencoder 0.285, Δ +0.022 [-0.017, +0.069] (two seeds: +0.061 [+0.019, +0.102])
+     per seed: contrastive 0.307, 0.400, 0.292 (seeds [42, 1, 2]); autoencoders 0.285, 0.301, 0.258
+     b_linear|T1            Δ +0.112 [+0.083, +0.149] (two seeds +0.161 [+0.129, +0.195])
+     b_linear|FLAIR         Δ +0.129 [+0.092, +0.166] (two seeds +0.161 [+0.131, +0.193])
+     c_fold_repeats|T1      Δ +0.125 [+0.093, +0.162] (two seeds +0.170 [+0.138, +0.205])
+     c_fold_repeats|FLAIR   Δ +0.158 [+0.119, +0.198] (two seeds +0.191 [+0.156, +0.223])
+     d_heldout|T1           Δ +0.166 [+0.109, +0.222] (two seeds +0.166 [+0.105, +0.226])
+     d_heldout|FLAIR        Δ +0.159 [+0.086, +0.229] (two seeds +0.156 [+0.094, +0.221])
+     e_same_visit|T1        Δ +0.119 [+0.079, +0.159] (two seeds +0.162 [+0.127, +0.200])
+     e_same_visit|FLAIR     Δ +0.168 [+0.124, +0.206] (two seeds +0.197 [+0.160, +0.229])
+     check S 1mm_s42        passes
+     check S 1mm_s1         passes
+     check S 1mm_s2         passes
+     check S ae192u20_s42   passes
+     check S ae192u20_s1    passes
+     check S ae192u20_s2    passes
+   G1 (CLAIMS A3e; stage 181's V' thresholds on the 1 mm gap): PARTLY
+     1mm both scans, ae192u20_s42: G +0.062 [+0.058, +0.069] (same view 0.131; held-out 0.072); two targets +0.069 [+0.063, +0.075]
+     1mm check S: passes
+     2mm both scans, ae96u20_s42: G +0.073 [+0.067, +0.080] (same view 0.125; held-out 0.082); two targets +0.082 [+0.077, +0.088] (described)
+     2mm check S: passes

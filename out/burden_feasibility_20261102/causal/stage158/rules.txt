@@ -1,0 +1,85 @@
+== Stage 158: stage 156's step A with only the shared atrophy removed (k = 1 ruled; k = 2, 3 described)
+-- synthetic control (stage 145's problem; its pieces under all-others: brain | ventricle | thickness + lr + sulcal | burden | temporal)
+   first shared score's share of the balanced variance: 0.51
+   k = 1: 4 pieces: brain | ventricle | thickness + temporal + lr + sulcal | burden
+   k = 2: 5 pieces: brain | ventricle | thickness + lr + sulcal | burden | temporal
+   k = 3: 6 pieces: brain | ventricle | thickness | lr | burden | temporal + sulcal
+control: passes (at least 4 pieces at k = 1)
+-- ADNI: first shared scores' shares of the balanced variance: 0.25 0.23 0.09
+-- ANAT (k = 1), step A: 7 crops, 4 pieces; shows nowhere: THICK, WMH
+   GLOBAL + DGM             shows in  7: MT V PV LT CX DG CB  given (nothing)
+   VENT                     shows in  4: V PV DG CB  given GLOBAL, DGM
+   MTL                      shows in  2: MT LT  given GLOBAL, DGM
+   ASYM                     shows in  2: V PV  given GLOBAL, DGM, VENT
+   unique R2 (lower view; * shows)        MT       V      PV      LT      CX      DG      CB
+   GLOBAL                             +0.29*  +0.39*  +0.42*  +0.45*  +0.65*  +0.42*  +0.44*
+   VENT                               +0.08   +0.23*  +0.20*  +0.05   +0.10   +0.17*  +0.21*
+   MTL                                +0.19*  +0.07   +0.07   +0.14*  +0.10   +0.08   +0.06 
+   THICK                              +0.00   +0.05   +0.05   +0.01   +0.05   +0.00   +0.02 
+   DGM                                +0.13*  +0.20*  +0.18*  +0.17*  +0.26*  +0.33*  +0.20*
+   WMH                                +0.04   +0.05   +0.06   -0.00   +0.01   +0.08   -0.01 
+   ASYM                               +0.10   +0.34*  +0.26*  +0.00   +0.00   +0.07   -0.00 
+   stability: 9 group-crop entries within 0.03 of the line; VENT MT +0.085; VENT CX +0.097; MTL V +0.073; MTL PV +0.073; MTL CX +0.099; MTL DG +0.083
+   at line 0.08: 5 pieces: GLOBAL + DGM | VENT | MTL | ASYM | WMH
+   at line 0.12: 4 pieces: GLOBAL + DGM | VENT | MTL | ASYM
+rule A158 (ANAT): 4 pieces: the regions separate sub-combinations of the measures
+   k = 2      3 pieces: VENT | ASYM | WMH
+   k = 3      2 pieces: VENT | WMH
+   stage 156  1 pieces: VENT
+   best crop per group at k = 1: GLOBAL CX +0.65; VENT V +0.23; MTL MT +0.19; THICK CX +0.05; DGM DG +0.33; WMH DG +0.08; ASYM V +0.34
+-- ANAT, the gate (every piece but at most one, at least 3: 3 of 4, in both views, in (a) and (b))
+   ceiling (a)  GLOBAL + DGM no, VENT no, MTL no, ASYM no
+      reading FLAIR crops: dims 0 1 1 4 | coverage - 0.15 0.02 0.02 | purity - 0.98 0.92 0.83
+      reading T1    crops: dims 1 1 1 4 | coverage 0.40 0.09 0.17 0.04 | purity 0.87 0.97 0.82 0.76
+   ceiling (b)  GLOBAL + DGM no, VENT no, MTL no, ASYM no
+      reading FLAIR crops: dims 0 1 1 4 | coverage - 0.15 -0.01 0.02 | purity - 0.98 0.93 0.84
+      reading T1    crops: dims 1 1 1 3 | coverage 0.42 0.11 0.15 0.03 | purity 0.89 0.98 0.72 0.83
+   ceiling (c)  GLOBAL + DGM no, VENT no, MTL no, ASYM no
+      reading FLAIR crops: dims 0 1 1 3 | coverage - 0.06 0.03 0.06 | purity - 0.98 0.93 0.93
+      reading T1    crops: dims 1 1 0 2 | coverage 0.27 0.12 - 0.02 | purity 0.74 0.96 - 0.93
+gate ANAT: fails: no code is read with this set; kept: none
+-- part D on ADNI (ANAT; stage 156's D1-D3): blocks GLOBAL + DGM 4 (MT V PV LT CX DG CB), VENT 2 (V PV DG CB), MTL 2 (MT LT), ASYM 2 (V PV)
+   SAME      recovery (median over seeds): GLOBAL + DGM 0.10, VENT 0.03, MTL 0.00, ASYM -0.01
+   ALL       recovery (median over seeds): GLOBAL + DGM 0.19, VENT 0.04, MTL 0.00, ASYM -0.00
+   per seed, ALL minus SAME on the shared blocks: +0.026 +0.014 +0.034
+rule D1: median +0.026: unresolved
+   agreement between crops' copies (first canonical correlation, median): GLOBAL + DGM SAME 0.42 ALL 0.70; VENT SAME 0.23 ALL 0.61; MTL SAME 0.25 ALL 0.63; ASYM SAME 0.35 ALL 0.83
+-- GEO8 (k = 1), step A: 8 crops, 2 pieces; shows nowhere: THICK, WMH, ASYM
+   GLOBAL + VENT + DGM      shows in  8: GEO8_00 GEO8_01 GEO8_02 GEO8_03 GEO8_04 GEO8_05 GEO8_06 GEO8_07  given (nothing)
+   MTL                      shows in  3: GEO8_00 GEO8_04 GEO8_05  given GLOBAL, VENT, DGM
+   unique R2 (lower view; * shows)    EO8_00  EO8_01  EO8_02  EO8_03  EO8_04  EO8_05  EO8_06  EO8_07
+   GLOBAL                             +0.63*  +0.58*  +0.58*  +0.61*  +0.66*  +0.63*  +0.56*  +0.63*
+   VENT                               +0.17*  +0.19*  +0.23*  +0.17*  +0.15*  +0.20*  +0.11*  +0.16*
+   MTL                                +0.19*  +0.08   +0.09   +0.08   +0.15*  +0.17*  +0.07   +0.10 
+   THICK                              +0.04   +0.05   +0.03   +0.06   +0.04   +0.06   +0.05   +0.04 
+   DGM                                +0.32*  +0.21*  +0.24*  +0.21*  +0.31*  +0.27*  +0.20*  +0.27*
+   WMH                                +0.05   +0.06   +0.03   +0.04   +0.06   +0.07   +0.02   +0.03 
+   ASYM                               +0.00   +0.00   -0.01   -0.01   -0.00   -0.01   +0.03   -0.00 
+   stability: 5 group-crop entries within 0.03 of the line; VENT GEO8_06 +0.110; MTL GEO8_01 +0.081; MTL GEO8_02 +0.088; MTL GEO8_03 +0.078; MTL GEO8_07 +0.098
+   at line 0.08: 2 pieces: GLOBAL + VENT + DGM | MTL
+   at line 0.12: 3 pieces: GLOBAL + DGM | VENT | MTL
+rule A158 (GEO8): 2 pieces: they do not
+   k = 2      1 pieces: VENT
+   k = 3      1 pieces: VENT
+   stage 156  2 pieces: GLOBAL | VENT
+   best crop per group at k = 1: GLOBAL GEO8_04 +0.66; VENT GEO8_02 +0.23; MTL GEO8_00 +0.19; THICK GEO8_03 +0.06; DGM GEO8_00 +0.32; WMH GEO8_05 +0.07; ASYM GEO8_06 +0.03
+-- GEO16 (k = 1), step A: 16 crops, 4 pieces; shows nowhere: THICK, WMH
+   GLOBAL + DGM             shows in 16: GEO16_00 GEO16_01 GEO16_02 GEO16_03 GEO16_04 GEO16_05 GEO16_06 GEO16_07 GEO16_08 GEO16_09 GEO16_10 GEO16_11 GEO16_12 GEO16_13 GEO16_14 GEO16_15  given (nothing)
+   VENT                     shows in 12: GEO16_00 GEO16_02 GEO16_03 GEO16_04 GEO16_05 GEO16_06 GEO16_07 GEO16_09 GEO16_10 GEO16_12 GEO16_13 GEO16_14  given GLOBAL, DGM
+   MTL                      shows in  4: GEO16_02 GEO16_03 GEO16_09 GEO16_10  given GLOBAL, DGM, VENT
+   ASYM                     shows in  1: GEO16_02  given GLOBAL, DGM, VENT, MTL
+   unique R2 (lower view; * shows)    O16_00  O16_01  O16_02  O16_03  O16_04  O16_05  O16_06  O16_07  O16_08  O16_09  O16_10  O16_11  O16_12  O16_13  O16_14  O16_15
+   GLOBAL                             +0.53*  +0.37*  +0.54*  +0.62*  +0.54*  +0.57*  +0.50*  +0.55*  +0.46*  +0.56*  +0.56*  +0.47*  +0.52*  +0.50*  +0.51*  +0.46*
+   VENT                               +0.12*  +0.08   +0.32*  +0.14*  +0.15*  +0.12*  +0.13*  +0.14*  +0.07   +0.12*  +0.12*  +0.08   +0.13*  +0.11*  +0.20*  +0.06 
+   MTL                                +0.07   +0.04   +0.12*  +0.11*  +0.09   +0.09   +0.09   +0.09   +0.05   +0.18*  +0.19*  +0.05   +0.08   +0.06   +0.08   +0.04 
+   THICK                              +0.01   +0.04   +0.07   +0.02   +0.04   +0.03   +0.04   +0.03   +0.01   +0.03   +0.02   +0.04   +0.02   +0.02   +0.01   +0.03 
+   DGM                                +0.19*  +0.13*  +0.30*  +0.26*  +0.22*  +0.23*  +0.20*  +0.22*  +0.17*  +0.24*  +0.26*  +0.15*  +0.22*  +0.17*  +0.23*  +0.15*
+   WMH                                +0.01   -0.00   +0.06   +0.02   +0.07   +0.02   +0.01   +0.03   +0.00   +0.04   +0.03   +0.03   -0.00   -0.01   -0.00   -0.01 
+   ASYM                               -0.00   -0.00   +0.34*  -0.01   -0.00   -0.00   +0.00   -0.01   +0.01   +0.00   -0.01   -0.01   -0.00   -0.01   -0.01   +0.02 
+   stability: 18 group-crop entries within 0.03 of the line; VENT GEO16_00 +0.118; VENT GEO16_01 +0.083; VENT GEO16_05 +0.121; VENT GEO16_06 +0.125; VENT GEO16_08 +0.073; VENT GEO16_09 +0.120
+   at line 0.08: 4 pieces: GLOBAL + DGM | VENT | MTL | ASYM
+   at line 0.12: 4 pieces: GLOBAL + DGM | VENT | MTL | ASYM
+   k = 2      2 pieces: VENT | ASYM
+   k = 3      2 pieces: VENT | ASYM
+   stage 156  1 pieces: VENT
+   best crop per group at k = 1: GLOBAL GEO16_03 +0.62; VENT GEO16_02 +0.32; MTL GEO16_10 +0.19; THICK GEO16_02 +0.07; DGM GEO16_02 +0.30; WMH GEO16_04 +0.07; ASYM GEO16_02 +0.34

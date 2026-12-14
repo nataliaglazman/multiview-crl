@@ -267,6 +267,17 @@ def heldout_of(d):
     return np.concatenate([d["code_val"], d["code_test"]], axis=1) if "code_val" in d.files else d["code_test"]
 
 
+def chart_provenance(d):
+    """What a chart file records of its parent export (audit of 3 Dec): the subject IDs in the chart's row order
+    (training; heldout_of's order) when the export has them, and the parent's training step when its meta has one."""
+    meta = json.loads(str(d["meta"])) if "meta" in d.files else {}
+    ids = {}
+    if "ids_train" in d.files:
+        held = np.concatenate([d["ids_val"], d["ids_test"]]) if "code_val" in d.files else d["ids_test"]
+        ids = {"ids_train": d["ids_train"].astype(str), "ids_heldout": held.astype(str)}
+    return ids, meta.get("step")
+
+
 # --- commands ------------------------------------------------------------------------------------------------------
 
 
@@ -341,6 +352,7 @@ def chart(out, export_path, units, restarts, save_units, agree_on="training"):
         train, heldout, units, restarts, device_and_threads(), label=label, agree_on=agree_on
     )
     every = np.concatenate([d["code_train"], heldout_of(d)], axis=1)
+    unavailable = [] if units is None else [u for u in units if u >= shared["kept"]]
     report = {
         label: {
             "export": str(export_path),
@@ -348,9 +360,11 @@ def chart(out, export_path, units, restarts, save_units, agree_on="training"):
             "n_heldout": heldout.shape[1],
             "shared": shared,
             "charts": {str(u): r for u, r in rows.items()},
+            "unavailable": unavailable,
             "twonn": twonn(every),
         }
     }
+    ids, step = chart_provenance(d)
     for u in save_units:
         if u in codes:
             folder = out.parent / "charts"
@@ -359,10 +373,14 @@ def chart(out, export_path, units, restarts, save_units, agree_on="training"):
                 folder / f"{label}_u{u}.npz",
                 code_train=codes[u][0],
                 code_heldout=codes[u][1],
-                meta=json.dumps({"parent": label, "units": u}),
+                **ids,
+                meta=json.dumps({"parent": label, "units": u, "parent_step": step}),
             )
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(report, indent=1))
+    if not rows:
+        print(f"{label}: s {shared['kept']}, nothing charted: widths {unavailable} need more shared directions")
+        return
     r = reading(bounds_of(report[label]["charts"]), shared["kept"])
     print(f"{label}: s {shared['kept']}, the rule reads {r['width']} (band {fmt_band(r['band'])}, knee {r['knee']})")
 
@@ -412,6 +430,8 @@ def merged(chart_paths):
             if overlap:
                 raise SystemExit(f"{label}: widths {sorted(overlap, key=int)} charted twice ({path})")
             reports[label]["charts"].update(r["charts"])
+            unavailable = set(reports[label].get("unavailable", [])) | set(r.get("unavailable", []))
+            reports[label]["unavailable"] = sorted(unavailable)
     return reports
 
 
@@ -421,6 +441,9 @@ def read(chart_paths, score_path, previous, repeat):
     readings = {}
     for label, r in sorted(reports.items()):
         bounds = bounds_of(r["charts"])
+        if not bounds:
+            print(f"{label}: s {r['shared']['kept']}, nothing charted (widths {r.get('unavailable', [])} unavailable)")
+            continue
         readings[label] = reading(bounds, r["shared"]["kept"])
         x = readings[label]
         tn = r.get("twonn", {})
@@ -476,6 +499,8 @@ def final(out, chart_paths, score_path):
     scores = json.loads(Path(score_path).read_text())
     agree_on = scores.get("agree_on", "training")
     pick = max(scores["scores"], key=scores["scores"].get)
+    if not reports[pick]["charts"]:
+        raise SystemExit(f"{pick}: nothing charted to read (s {reports[pick]['shared']['kept']})")
     k = reading(bounds_of(reports[pick]["charts"]), reports[pick]["shared"]["kept"])["width"]
     units = k + 1
     if str(units) not in reports[pick]["charts"]:

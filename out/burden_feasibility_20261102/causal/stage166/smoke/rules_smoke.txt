@@ -1,0 +1,65 @@
+stage 166, synthetic: 57 entries (parcel, factor) with step A's unique R2 >= 0.30 in both views; held = block reads >= 0.70 of u in both views
+-- per run: held of entries (floor), must entries (burden, ventricle), drop under the held-out shift
+s166: held 0/57 (floor 0); must g09|ventricle! g09|burden! g10|burden!; fails; drop +0.051
+-- per entry: u (lower view) | components unmoved/moved (lower view) | trained runs' lower-view reads
+g00|brain        u 0.43 | comp 0.43/0.21 | 0.20!
+g00|thickness    u 0.38 | comp 0.38/0.05 | -0.01!
+g00|temporal     u 0.40 | comp 0.40/-0.01 | -0.04!
+g00|lr           u 0.91 | comp 0.91/0.71 | 0.13!
+g00|sulcal       u 0.43 | comp 0.43/0.05 | -0.02!
+g01|brain        u 0.45 | comp 0.45/0.15 | 0.22!
+g01|lr           u 0.93 | comp 0.93/0.75 | 0.15!
+g01|sulcal       u 0.36 | comp 0.36/0.00 | -0.01!
+g02|lr           u 0.64 | comp 0.64/0.21 | 0.24!
+g02|sulcal       u 0.34 | comp 0.34/-0.00 | -0.01!
+g03|brain        u 0.42 | comp 0.42/0.18 | 0.19!
+g03|thickness    u 0.38 | comp 0.38/0.11 | 0.01!
+g03|temporal     u 0.68 | comp 0.68/0.09 | -0.03!
+g03|lr           u 0.89 | comp 0.89/0.66 | 0.21!
+g03|sulcal       u 0.58 | comp 0.58/0.06 | -0.04!
+g04|brain        u 0.40 | comp 0.40/0.17 | 0.12!
+g04|lr           u 0.88 | comp 0.88/0.60 | 0.17!
+g04|sulcal       u 0.38 | comp 0.38/0.06 | -0.02!
+g05|brain        u 0.47 | comp 0.47/0.18 | 0.26!
+g05|lr           u 0.93 | comp 0.93/0.73 | 0.14!
+g05|sulcal       u 0.37 | comp 0.37/0.05 | 0.03!
+g06|brain        u 0.39 | comp 0.39/0.16 | 0.16!
+g06|thickness    u 0.34 | comp 0.34/0.07 | -0.01!
+g06|temporal     u 0.70 | comp 0.70/0.23 | 0.13!
+g06|lr           u 0.88 | comp 0.88/0.65 | 0.20!
+g06|sulcal       u 0.54 | comp 0.54/0.04 | -0.01!
+g07|brain        u 0.46 | comp 0.46/0.19 | 0.18!
+g07|lr           u 0.89 | comp 0.89/0.66 | 0.23!
+g07|sulcal       u 0.41 | comp 0.41/0.04 | -0.00!
+g08|brain        u 0.45 | comp 0.45/0.17 | 0.18!
+g08|lr           u 0.90 | comp 0.90/0.68 | 0.19!
+g08|sulcal       u 0.36 | comp 0.36/0.02 | -0.01!
+g09|brain        u 0.49 | comp 0.49/0.21 | 0.13!
+g09|ventricle    u 0.59 | comp 0.59/0.36 | 0.07!
+g09|burden       u 0.56 | comp 0.56/0.07 | -0.01!
+g10|brain        u 0.51 | comp 0.51/0.24 | 0.19!
+g10|burden       u 0.36 | comp 0.36/0.06 | 0.05!
+g10|lr           u 0.89 | comp 0.89/0.65 | 0.13!
+g10|sulcal       u 0.36 | comp 0.36/0.02 | -0.02!
+g11|brain        u 0.41 | comp 0.41/0.15 | 0.19!
+g11|thickness    u 0.33 | comp 0.33/0.07 | 0.01!
+g11|temporal     u 0.68 | comp 0.68/0.26 | 0.03!
+g11|lr           u 0.90 | comp 0.90/0.67 | 0.13!
+g11|sulcal       u 0.61 | comp 0.61/0.08 | 0.00!
+g12|temporal     u 0.62 | comp 0.62/0.05 | 0.00!
+g12|lr           u 0.36 | comp 0.36/0.18 | 0.24!
+g12|sulcal       u 0.54 | comp 0.54/0.04 | -0.02!
+g13|brain        u 0.43 | comp 0.43/0.21 | 0.17!
+g13|lr           u 0.91 | comp 0.91/0.66 | 0.22!
+g13|sulcal       u 0.36 | comp 0.36/0.05 | -0.01!
+g14|brain        u 0.36 | comp 0.36/0.19 | 0.15!
+g14|temporal     u 0.65 | comp 0.65/0.25 | 0.08!
+g14|lr           u 0.84 | comp 0.84/0.56 | 0.16!
+g14|sulcal       u 0.52 | comp 0.52/0.03 | -0.00!
+g15|temporal     u 0.70 | comp 0.70/0.26 | 0.06!
+g15|lr           u 0.41 | comp 0.41/0.22 | 0.17!
+g15|sulcal       u 0.53 | comp 0.53/0.07 | 0.01!
+rule S166: 0 of 1 runs pass; floors hold a median 0% of entries: not read (the rule needs 5 runs)
+rule T166: components drop +0.289, blocks drop +0.051 (median over runs): not read: the blocks read less than half the components' unmoved level
+  (guard: unmoved level, median lower-view read over the 57 entries: components 0.49, blocks 0.12 (median over runs); T166 is read only when the blocks reach 50% of the components' level)
+described s166: purity median 1.01 (30/31 blocks >= 0.80); TwoNN width median 6.8; whole code holds (kernel) False, floor False

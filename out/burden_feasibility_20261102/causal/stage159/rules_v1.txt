@@ -1,0 +1,28 @@
+Stage 159: marker information beyond FreeSurfer's whole table at 2 mm (rules in HANDOFF section 6)
+
+== The synthetic control (stage 149's M10 codes and stage 137's crops; F = brain, ventricle, thickness, lr, sulcal) ==
+   the control FAILS
+   NO  m_burden in >= 8 of 10 M10 and in IMG
+   ok  m_brain in <= 1 of 10 and not in IMG
+   ok  m_null in <= 1 of 10
+   NO  m_burden regional with L among its regions
+   M10 counts {'m_burden': 2, 'm_brain': 0, 'm_null': 0}; IMG {'m_burden': False, 'm_brain': False, 'm_null': False}
+   partial R2 (q) per marker; * associated; MDE in brackets
+   code                     m_burden              m_brain               m_null   leak  beyond F (T1/FLAIR)
+   M10 s66              0.013(0.08)          0.009(0.15)          0.002(0.82)    -0.067  0.11/0.11
+   M10 s67              0.014(0.05)          0.007(0.34)          0.002(0.85)    -0.069  0.05/0.05
+   M10 s68              0.008(0.41)          0.004(0.75)          0.003(0.75)    -0.076  0.09/0.09
+   M10 s69              0.014(0.04)*         0.006(0.41)          0.004(0.49)    -0.079  0.12/0.13
+   M10 s70              0.012(0.13)          0.004(0.78)          0.003(0.78)    -0.077  0.09/0.09
+   M10 s71              0.013(0.08)          0.003(0.93)          0.001(0.93)    -0.087  0.13/0.13
+   M10 s72              0.010(0.23)          0.007(0.40)          0.001(0.91)    -0.072  0.09/0.09
+   M10 s73              0.007(0.49)          0.006(0.49)          0.002(0.92)    -0.074  0.07/0.07
+   M10 s74              0.015(0.03)*         0.007(0.39)          0.004(0.61)    -0.087  0.12/0.12
+   M10 s75              0.013(0.06)          0.006(0.46)          0.004(0.58)    -0.084  0.09/0.09
+   IMG                  0.008(0.55)          0.003(0.69)          0.003(0.69)    -0.099  0.84/0.81
+   part B m_burden: absent []; marginal q V 0.947, L 0.457, T 0.457, C 0.753; own q V 0.967, L 0.433, T 0.433, C 0.760
+   part B m_brain: absent []; marginal q V 0.753, L 0.947, T 0.457, C 0.947; own q V 0.760, L 0.967, T 0.433, C 0.794
+   part B m_null: absent []; marginal q V 0.753, L 0.753, T 0.457, C 0.753; own q V 0.760, L 0.760, T 0.433, C 0.798
+
+== ADNI at 2 mm ==
+   not run yet

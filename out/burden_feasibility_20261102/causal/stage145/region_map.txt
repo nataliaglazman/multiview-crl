@@ -1,0 +1,62 @@
+== Stage 145, step B: the code's region map (test subjects; each crop of the other view regressed on the whole code, whitened on components above 1% of the variance (as written))
+-- step A's pieces: brain | ventricle | thickness + lr + sulcal | burden | temporal
+-- pieces recovered (both views), per family
+   M10    (10 codes): brain 1, ventricle 0, thickness + lr + sulcal 1, burden 0, temporal 0
+   C8     (10 codes): brain 0, ventricle 0, thickness + lr + sulcal 1, burden 0, temporal 0
+   AE10   (10 codes): brain 0, ventricle 0, thickness + lr + sulcal 2, burden 0, temporal 0
+   FLOOR  ( 3 codes): brain 0, ventricle 0, thickness + lr + sulcal 0, burden 0, temporal 0
+rule B: 0 of 5 pieces carried (recovered in at least 8 of 10 M10 codes): it does not
+-- per piece, median over codes and views: dims, coverage, purity (M10)
+   brain                        dims 0  coverage 0.80  purity 0.84  whole 0.97
+   ventricle                    dims 0  coverage 0.23  purity 0.89  whole 0.41
+   thickness + lr + sulcal      dims 3  coverage 0.58  purity 0.95  whole 0.62
+   burden                       dims 1  coverage 0.55  purity 0.73  whole 0.13
+   temporal                     dims 0  coverage 0.23  purity 0.54  whole 0.52
+-- each crop's rank (median over codes and views) against the factors that show in it (step A)
+   AE10   V 2 (2)  L 2 (3)  T 4 (5)  C 4 (4)
+   C32    V 2 (2)  L 2 (3)  T 4 (5)  C 4 (4)
+   C8     V 2 (2)  L 2 (3)  T 3 (5)  C 3 (4)
+   FLOOR  V 1 (2)  L 1 (3)  T 2 (5)  C 2 (4)
+   M10    V 2 (2)  L 2 (3)  T 4 (5)  C 4 (4)
+-- overlaps of the crops' subspaces (median dims) against step A's shared factors
+   AE10   V-L 0 (2)  V-T 1 (1)  V-C 1 (1)  L-T 2 (1)  L-C 2 (1)  T-C 4 (4)
+   C32    V-L 0 (2)  V-T 0 (1)  V-C 1 (1)  L-T 1 (1)  L-C 1 (1)  T-C 3 (4)
+   C8     V-L 0 (2)  V-T 1 (1)  V-C 1 (1)  L-T 1 (1)  L-C 1 (1)  T-C 3 (4)
+   FLOOR  V-L 0 (2)  V-T 1 (1)  V-C 1 (1)  L-T 1 (1)  L-C 1 (1)  T-C 2 (4)
+   M10    V-L 1 (2)  V-T 1 (1)  V-C 1 (1)  L-T 1 (1)  L-C 1 (1)  T-C 4 (4)
+-- the regional deficit: 1 - held-out R2 over the best 32-unit code's, mean of the two views
+   M10    s66: V +0.06  L +0.25  T +0.08  C +0.08 | weakest own part sulcal 0.45 (shows most in T); largest deficit L
+   M10    s67: V +0.19  L +0.48  T +0.27  C +0.21 | weakest own part burden 0.13 (shows most in L); largest deficit L
+   M10    s68: V +0.11  L +0.27  T +0.11  C +0.04 | weakest own part burden 0.15 (shows most in L); largest deficit L
+   M10    s69: V +0.19  L +0.55  T +0.11  C +0.07 | weakest own part burden 0.09 (shows most in L); largest deficit L
+   M10    s70: V +0.22  L +0.30  T +0.04  C +0.02 | weakest own part burden 0.18 (shows most in L); largest deficit L
+   M10    s71: V +0.05  L +0.36  T +0.26  C +0.21 | weakest own part lr 0.27 (shows most in C); largest deficit L
+   M10    s72: V +0.19  L +0.36  T +0.05  C +0.03 | weakest own part burden 0.08 (shows most in L); largest deficit L
+   M10    s73: V +0.25  L +0.46  T +0.05  C +0.01 | weakest own part burden 0.08 (shows most in L); largest deficit L
+   M10    s74: V +0.05  L +0.19  T +0.21  C +0.15 | weakest own part burden 0.62 (shows most in L); largest deficit T
+   M10    s75: V +0.26  L +0.60  T +0.11  C +0.12 | weakest own part sulcal -0.01 (shows most in T); largest deficit L
+   C8     s6: V +0.13  L +0.39  T +0.19  C +0.16 | weakest own part burden 0.33 (shows most in L); largest deficit L
+   C8     s7: V +0.22  L +0.56  T +0.18  C +0.16 | weakest own part sulcal 0.01 (shows most in T); largest deficit L (failing)
+   C8     s8: V +0.16  L +0.25  T +0.22  C +0.18 | weakest own part burden 0.31 (shows most in L); largest deficit L (failing)
+   C8     s9: V +0.09  L +0.36  T +0.14  C +0.13 | weakest own part burden 0.40 (shows most in L); largest deficit L (failing)
+   C8     s10: V +0.01  L +0.49  T +0.17  C +0.13 | weakest own part burden 0.20 (shows most in L); largest deficit L
+   C8     s11: V +0.13  L +0.44  T +0.18  C +0.14 | weakest own part burden 0.38 (shows most in L); largest deficit L
+   C8     s12: V +0.12  L +0.34  T +0.18  C +0.15 | weakest own part burden 0.46 (shows most in L); largest deficit L
+   C8     s13: V +0.03  L +0.45  T +0.19  C +0.14 | weakest own part burden 0.53 (shows most in L); largest deficit L
+   C8     s14: V +0.26  L +0.69  T +0.25  C +0.22 | weakest own part burden -0.00 (shows most in L); largest deficit L (failing)
+   C8     s15: V +0.12  L +0.53  T +0.19  C +0.16 | weakest own part burden 0.10 (shows most in L); largest deficit L (failing)
+   AE10   s66: V +0.12  L +0.52  T +0.14  C +0.10 | weakest own part burden -0.01 (shows most in L); largest deficit L (failing)
+   AE10   s67: V +0.13  L +0.51  T +0.19  C +0.14 | weakest own part burden -0.01 (shows most in L); largest deficit L (failing)
+   AE10   s68: V +0.14  L +0.48  T +0.16  C +0.12 | weakest own part burden -0.01 (shows most in L); largest deficit L (failing)
+   AE10   s69: V +0.13  L +0.54  T +0.26  C +0.21 | weakest own part burden -0.01 (shows most in L); largest deficit L (failing)
+   AE10   s70: V +0.14  L +0.61  T +0.27  C +0.21 | weakest own part burden -0.01 (shows most in L); largest deficit L (failing)
+   AE10   s71: V +0.13  L +0.41  T +0.15  C +0.13 | weakest own part burden -0.01 (shows most in L); largest deficit L (failing)
+   AE10   s72: V +0.14  L +0.54  T +0.13  C +0.09 | weakest own part burden -0.01 (shows most in L); largest deficit L (failing)
+   AE10   s73: V +0.15  L +0.50  T +0.22  C +0.18 | weakest own part burden -0.01 (shows most in L); largest deficit L (failing)
+   AE10   s74: V +0.11  L +0.50  T +0.21  C +0.14 | weakest own part burden -0.01 (shows most in L); largest deficit L (failing)
+   AE10   s75: V +0.12  L +0.46  T +0.16  C +0.12 | weakest own part burden -0.01 (shows most in L); largest deficit L (failing)
+   FLOOR  s66: V +0.85  L +0.98  T +0.79  C +0.78 | weakest own part temporal -0.03 (shows most in T); largest deficit L
+   FLOOR  s67: V +0.70  L +0.88  T +0.62  C +0.64 | weakest own part sulcal -0.02 (shows most in T); largest deficit L
+   FLOOR  s68: V +0.63  L +0.82  T +0.63  C +0.63 | weakest own part temporal -0.03 (shows most in T); largest deficit L
+   C8: the largest deficit in the weakest own part's crop for 4 of 5 failing codes
+   AE10: the largest deficit in the weakest own part's crop for 10 of 10 failing codes

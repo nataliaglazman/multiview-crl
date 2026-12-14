@@ -1,0 +1,83 @@
+.....  train: 12 subjects
+  val: 3 subjects
+  test: 4 subjects
+.[Parallel(n_jobs=1)]: Done  40 tasks      | elapsed:    0.0s
+[Parallel(n_jobs=1)]: Done 161 tasks      | elapsed:    0.0s
+[Parallel(n_jobs=1)]: Done 364 tasks      | elapsed:    0.0s
+[Parallel(n_jobs=1)]: Done 647 tasks      | elapsed:    0.0s
+[Parallel(n_jobs=1)]: Done 1012 tasks      | elapsed:    0.1s
+[Parallel(n_jobs=1)]: Done 1212 out of 1212 | elapsed:    0.1s finished
+/home/ng24/miniconda3/envs/monai_env/lib/python3.12/site-packages/dateutil/tz/tz.py:37: DeprecationWarning: datetime.datetime.utcfromtimestamp() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.fromtimestamp(timestamp, datetime.UTC).
+  EPOCH = datetime.datetime.utcfromtimestamp(0)
+.ast.Num is deprecated and will be removed in Python 3.14; use ast.Constant instead
+EXPORT adni_n4_96_codebatch_predict1_c20_20k_j3_s42.npz {'code_train': (2, 6, 20), 'code_val': (2, 2, 20), 'code_test': (2, 2, 20)} step 20000
+  train: 6 subjects
+  val: 2 subjects
+  test: 2 subjects
+EXPORT adni_n4_96_codebatch_predict1_c20_20k_j3_s42_trained {'map_CB_T1': (10, 5), 'map_CX_T1': (10, 5), 'map_DG_T1': (10, 5), 'map_MT_T1': (10, 5), 'map_PV_T1': (10, 5), 'map_V_T1': (10, 5), 'gap_T1': (10, 64), 'pool_T1': (10, 5), 'code_T1': (10, 20), 'map_CB_FLAIR': (10, 5), 'map_CX_FLAIR': (10, 5), 'map_DG_FLAIR': (10, 5), 'map_MT_FLAIR': (10, 5), 'map_PV_FLAIR': (10, 5), 'map_V_FLAIR': (10, 5), 'gap_FLAIR': (10, 64), 'pool_FLAIR': (10, 5), 'code_FLAIR': (10, 20)} step 20000 code parity {'max_abs': 0.0, 'min_unit_r': 0.9999999999999998}
+  train: 6 subjects
+  val: 2 subjects
+  test: 2 subjects
+EXPORT adni_n4_96_codebatch_predict1_c20_20k_j3_s42_untrained {'map_CB_T1': (10, 5), 'map_CX_T1': (10, 5), 'map_DG_T1': (10, 5), 'map_MT_T1': (10, 5), 'map_PV_T1': (10, 5), 'map_V_T1': (10, 5), 'gap_T1': (10, 64), 'map_CB_FLAIR': (10, 5), 'map_CX_FLAIR': (10, 5), 'map_DG_FLAIR': (10, 5), 'map_MT_FLAIR': (10, 5), 'map_PV_FLAIR': (10, 5), 'map_V_FLAIR': (10, 5), 'gap_FLAIR': (10, 64)} step 0 code parity None
+..........
+----------------------------------------------------------------------
+Ran 17 tests in 9.461s
+
+OK
+Stage 183: where the 2 mm contrastive network loses the own parts of FreeSurfer's measure groups
+
+subjects 1019; parity: measures 0.0e+00, own parts 0.0, IMG vs stage 158 0.0
+code parity with stage 131 (lowest unit r, largest difference): 42 0.99990 1.0e-03, 1 0.99990 1.0e-03, 2 0.99990 1.0e-03
+margin m = 0.04; gate: IMG >= 0.1 in both views
+
+VENT in V (1 columns): gate passes (IMG lower view 0.400)
+  T1: IMG 0.400; MAP0 0.400/0.400/0.400; MAP 0.250/0.250/0.250; POOL 0.250/0.250/0.250; CODE 0.240/0.240/0.240; C64 0.240/0.240/0.240
+  FLAIR: IMG 0.400; MAP0 0.400/0.400/0.400; MAP 0.250/0.250/0.250; POOL 0.250/0.250/0.250; CODE 0.240/0.240/0.240; C64 0.240/0.240/0.240
+  B: loses (s42 -0.150/-0.150; s1 -0.150/-0.150; s2 -0.150/-0.150)
+  A: keeps (s42 -0.010/-0.010; s1 -0.010/-0.010; s2 -0.010/-0.010)
+  P: keeps (s42  0.000/ 0.000; s1  0.000/ 0.000; s2  0.000/ 0.000)
+  H: keeps (s42 -0.010/-0.010; s1 -0.010/-0.010; s2 -0.010/-0.010)
+MTL in MT (1 columns): gate passes (IMG lower view 0.200)
+  T1: IMG 0.200; MAP0 0.200/0.200/0.200; MAP 0.210/0.210/0.210; POOL 0.150/0.150/0.150; CODE 0.100/0.100/0.100; C64 0.200/0.200/0.200
+  FLAIR: IMG 0.200; MAP0 0.200/0.200/0.200; MAP 0.210/0.210/0.210; POOL 0.150/0.150/0.150; CODE 0.100/0.100/0.100; C64 0.200/0.200/0.200
+  B: keeps (s42  0.010/ 0.010; s1  0.010/ 0.010; s2  0.010/ 0.010)
+  A: loses (s42 -0.110/-0.110; s1 -0.110/-0.110; s2 -0.110/-0.110)
+  W: recovers (s42  0.100/ 0.100; s1  0.100/ 0.100; s2  0.100/ 0.100)
+  P: loses (s42 -0.060/-0.060; s1 -0.060/-0.060; s2 -0.060/-0.060)
+  H: loses (s42 -0.050/-0.050; s1 -0.050/-0.050; s2 -0.050/-0.050)
+WMH in PV (1 columns): gate fails (IMG lower view 0.050)
+  T1: IMG 0.050; MAP0 0.050/0.050/0.050; MAP 0.050/0.050/0.050; POOL 0.050/0.050/0.050; CODE 0.050/0.050/0.050; C64 0.050/0.050/0.050
+  FLAIR: IMG 0.050; MAP0 0.050/0.050/0.050; MAP 0.050/0.050/0.050; POOL 0.050/0.050/0.050; CODE 0.050/0.050/0.050; C64 0.050/0.050/0.050
+
+Rule S183: yes: training removes them from the backbone (suppression)
+Rule A183: yes: the 20-unit code drops what its own backbone holds
+Rule W183: yes: the 64-unit code recovers most of what the 20-unit code drops (width)
+
+Stage 183: where the 2 mm contrastive network loses the own parts of FreeSurfer's measure groups
+
+subjects 1019; parity: measures 0.0e+00, own parts 0.0, IMG vs stage 158 0.01
+code parity with stage 131 (lowest unit r, largest difference): 42 0.99990 1.0e-03, 1 0.99990 1.0e-03, 2 0.99990 1.0e-03
+PARITY FAILED (stage158_img_max_abs 0.01): the verdicts below are not read
+margin m = 0.04; gate: IMG >= 0.1 in both views
+
+VENT in V (1 columns): gate passes (IMG lower view 0.400)
+  T1: IMG 0.400; MAP0 0.400/0.400/0.400; MAP 0.250/0.250/0.250; POOL 0.250/0.250/0.250; CODE 0.240/0.240/0.240; C64 0.240/0.240/0.240
+  FLAIR: IMG 0.400; MAP0 0.400/0.400/0.400; MAP 0.250/0.250/0.250; POOL 0.250/0.250/0.250; CODE 0.240/0.240/0.240; C64 0.240/0.240/0.240
+  B: loses (s42 -0.150/-0.150; s1 -0.150/-0.150; s2 -0.150/-0.150)
+  A: keeps (s42 -0.010/-0.010; s1 -0.010/-0.010; s2 -0.010/-0.010)
+  P: keeps (s42  0.000/ 0.000; s1  0.000/ 0.000; s2  0.000/ 0.000)
+  H: keeps (s42 -0.010/-0.010; s1 -0.010/-0.010; s2 -0.010/-0.010)
+MTL in MT (1 columns): gate passes (IMG lower view 0.200)
+  T1: IMG 0.200; MAP0 0.200/0.200/0.200; MAP 0.210/0.210/0.210; POOL 0.150/0.150/0.150; CODE 0.100/0.100/0.100; C64 0.200/0.200/0.200
+  FLAIR: IMG 0.200; MAP0 0.200/0.200/0.200; MAP 0.210/0.210/0.210; POOL 0.150/0.150/0.150; CODE 0.100/0.100/0.100; C64 0.200/0.200/0.200
+  B: keeps (s42  0.010/ 0.010; s1  0.010/ 0.010; s2  0.010/ 0.010)
+  A: loses (s42 -0.110/-0.110; s1 -0.110/-0.110; s2 -0.110/-0.110)
+  W: recovers (s42  0.100/ 0.100; s1  0.100/ 0.100; s2  0.100/ 0.100)
+  P: loses (s42 -0.060/-0.060; s1 -0.060/-0.060; s2 -0.060/-0.060)
+  H: loses (s42 -0.050/-0.050; s1 -0.050/-0.050; s2 -0.050/-0.050)
+WMH in PV (1 columns): gate fails (IMG lower view 0.050)
+  T1: IMG 0.050; MAP0 0.050/0.050/0.050; MAP 0.050/0.050/0.050; POOL 0.050/0.050/0.050; CODE 0.050/0.050/0.050; C64 0.050/0.050/0.050
+  FLAIR: IMG 0.050; MAP0 0.050/0.050/0.050; MAP 0.050/0.050/0.050; POOL 0.050/0.050/0.050; CODE 0.050/0.050/0.050; C64 0.050/0.050/0.050
+
+Rules S183, A183 and W183: not read (parity failed)
+

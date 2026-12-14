@@ -1,0 +1,45 @@
+== Stage 145, step A: the factor map (test subjects; stage 137's crops at revision 1; kernel R2 from 64 components of each crop's voxels)
+-- raw R2 of each factor
+   region/view  voxels      brain ventricle    burden thickness  temporal        lr    sulcal
+     V T1         964      +0.66     +0.95     +0.64     +0.53     +0.08     +0.06     -0.01
+     V FLAIR      964      +0.65     +0.93     +0.64     +0.52     +0.07     +0.05     -0.00
+     L T1          91      +0.74     +0.79     +0.82     +0.50     +0.07     +0.04     -0.01
+     L FLAIR       91      +0.74     +0.79     +0.85     +0.52     +0.04     +0.06     -0.00
+     T T1        3808      +0.93     +0.63     +0.48     +0.82     +0.90     +0.93     +0.69
+     T FLAIR     3808      +0.90     +0.60     +0.48     +0.84     +0.89     +0.92     +0.86
+     C T1       12996      +0.96     +0.67     +0.49     +0.93     +0.38     +0.95     +0.73
+     C FLAIR    12996      +0.96     +0.66     +0.48     +0.91     +0.38     +0.95     +0.90
+-- unique R2: each factor's part not explained by the other six (shows at >= 0.10 in both views)
+   region/view  voxels      brain ventricle    burden thickness  temporal        lr    sulcal
+     V T1         964      +0.10     +0.30     -0.00     -0.00     -0.00     +0.06     -0.00
+     V FLAIR      964      +0.11     +0.29     -0.00     -0.01     -0.01     +0.05     -0.00
+     L T1          91      +0.31     +0.16     +0.50     -0.00     -0.01     +0.05     +0.00
+     L FLAIR       91      +0.30     +0.16     +0.52     -0.00     -0.00     +0.07     +0.00
+     T T1        3808      +0.43     -0.02     -0.01     +0.29     +0.72     +0.92     +0.56
+     T FLAIR     3808      +0.37     -0.03     -0.02     +0.34     +0.68     +0.92     +0.74
+     C T1       12996      +0.42     -0.01     -0.00     +0.18     +0.01     +0.95     +0.36
+     C FLAIR    12996      +0.37     -0.01     +0.00     +0.17     +0.00     +0.94     +0.53
+-- signatures (the crops each factor shows in)
+   brain      V L T C
+   ventricle  V L
+   burden     L
+   thickness  T C
+   temporal   T
+   lr         T C
+   sulcal     T C
+-- pieces (5), widest signature first; lattice targets on the pieces above
+   brain                        signature V L T C  given (nothing)
+   ventricle                    signature V L      given brain
+   thickness + lr + sulcal      signature T C      given brain
+   burden                       signature L        given brain, ventricle
+   temporal                     signature T        given brain, thickness, lr, sulcal
+rule A: 5 pieces: crops separate sub-combinations: step C is built, and submitted with the user's OK
+-- the grid (described): 8 boxes of 16^3 with at least 500 voxels in the population mask
+   brain      shows in  8 boxes; best box 112 (unique +0.62, the lower view)
+   ventricle  shows in  8 boxes; best box 112 (unique +0.58, the lower view)
+   burden     shows in  1 boxes; best box 112 (unique +0.61, the lower view)
+   thickness  shows in  0 boxes; best box 121 (unique +0.07, the lower view)
+   temporal   shows in  4 boxes; best box 221 (unique +0.59, the lower view)
+   lr         shows in  8 boxes; best box 112 (unique +0.85, the lower view)
+   sulcal     shows in  8 boxes; best box 221 (unique +0.36, the lower view)
+   factors no box set separates (one signature over every box): brain + ventricle + lr + sulcal

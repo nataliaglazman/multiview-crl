@@ -1,0 +1,6 @@
+arm A without --untied against stage 167: identical
+arm B without --untied against stage 167: identical
+--untied step-0 record against stage 167's: identical
+  step 50: mean loss shared 14.841, untied 14.628 (described)
+  step 100: mean loss shared 14.317, untied 13.705 (described)
+PARITY PASSES

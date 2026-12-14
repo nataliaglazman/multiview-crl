@@ -1,0 +1,16 @@
+== stage 167's tests
+/home/ng24/miniconda3/envs/monai_env/lib/python3.12/site-packages/dateutil/tz/tz.py:37: DeprecationWarning: datetime.datetime.utcfromtimestamp() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.fromtimestamp(timestamp, datetime.UTC).
+  EPOCH = datetime.datetime.utcfromtimestamp(0)
+ast.Num is deprecated and will be removed in Python 3.14; use ast.Constant instead
+.............
+----------------------------------------------------------------------
+Ran 13 tests in 4.058s
+
+OK
+== stage 166's trainer tests against stage 167's parcel_warm.py
+.....parcel_warm from /home/ng24/projects/multiview-crl/out/burden_feasibility_20261102/causal/stage167/parcel_warm.py
+........
+----------------------------------------------------------------------
+Ran 13 tests in 24.809s
+
+OK

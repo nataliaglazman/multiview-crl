@@ -1,0 +1,14 @@
+== Stage 161: label-free crop-pair sharing, image to image (across scans)
+-- synthetic (described), raw: shared dimensions at R2 >= .10 (at .30), across scans
+                V        L        T        C
+         V  10 (6)    0 (0)    0 (0)    0 (0) 
+         L   0 (0)    7 (3)    0 (0)    0 (0) 
+         T   0 (0)    0 (0)   16 (15)   10 (5) 
+         C   0 (0)    0 (0)   10 (5)   15 (15) 
+-- synthetic (described), global removed: shared dimensions at R2 >= .10 (at .30), across scans
+                V        L        T        C
+         V  10 (5)    1 (0)    0 (0)    0 (0) 
+         L   1 (0)    7 (3)    0 (0)    0 (0) 
+         T   0 (0)    0 (0)   16 (14)    9 (5) 
+         C   0 (0)    0 (0)    9 (5)   15 (14) 
+   T-C (after the global removal) reads brain +0.74, lr +0.70, thickness +0.67

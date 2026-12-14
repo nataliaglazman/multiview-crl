@@ -1,0 +1,17 @@
+== Stage 152: the conditional read map (each piece = what every crop in its signature reads beyond the crops outside it; narrower pieces peeled out of wider ones)
+-- toy test: OK
+-- parity: passes
+-- step A's pieces: brain | ventricle | thickness + lr + sulcal | burden | temporal
+-- the ceiling (gate: at least 4 of 5 in both views, in both (a) and (b)); stage 149's map in brackets
+   ceiling (a)    recovered: brain no [yes], ventricle yes [no], thickness + lr + sulcal no [yes], burden yes [yes], temporal yes [yes]
+      reading FLAIR crops: dims 0 1 3 1 2 | coverage - 0.81 0.68 0.89 0.92 | purity - 0.88 0.87 0.97 0.95
+      reading T1    crops: dims 0 1 4 1 2 | coverage - 0.82 0.77 0.90 0.92 | purity - 0.93 0.75 0.98 0.86
+   ceiling (b)    recovered: brain no [yes], ventricle yes [no], thickness + lr + sulcal no [yes], burden yes [yes], temporal yes [yes]
+      reading FLAIR crops: dims 0 1 5 1 1 | coverage - 0.81 0.94 0.89 0.91 | purity - 0.89 0.69 0.97 0.99
+      reading T1    crops: dims 0 1 4 1 2 | coverage - 0.83 0.70 0.89 0.92 | purity - 0.93 0.70 0.98 0.97
+   ceiling (c)    recovered: brain no [yes], ventricle no [no], thickness + lr + sulcal no [yes], burden yes [yes], temporal yes [yes]
+      reading FLAIR crops: dims 0 0 3 2 1 | coverage - - 0.72 0.93 0.95 | purity - - 0.88 0.83 0.98
+      reading T1    crops: dims 1 0 0 2 4 | coverage 0.44 - - 0.93 0.97 | purity 0.57 - - 0.90 0.87
+rule D1: the conditional map fails its ceiling: no code is read; pieces kept for rule D2: ventricle, burden, temporal
+== Part B: stage 151's 16 geometric parcels; step A's pieces: brain + lr | thickness + sulcal | temporal | burden | ventricle
+-- not run (part A's gate did not pass, or not yet)

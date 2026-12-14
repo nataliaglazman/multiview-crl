@@ -1,0 +1,21 @@
+adni_n4_96_codebatch_predict1_c20_20k_j3_s42: step 20000 global 0.017 predict 0.348 1.55s/step
+adni_n4_96_codebatch_predict1_c20_20k_j3_s42: step 20000 val top-1 0.645 (train 0.876) top-1@32 0.892 | GAP top-1 0.953 | held-out loss 1.104 | rank T1 5.9 FLAIR 6.1 | unit r 0.80 | modality linear 0.99 rbf 1.00 centred 0.90 | {'global': 0.017326
+adni_n4_96_codebatch_predict1_c20_20k_j3_s42: step 20000 readouts: batch_clean @32 0.997 | batch_jittered @32 0.996 | running_jittered top-1 0.751 @32 0.926 centred 0.87 | recalibrated top-1 0.978 @32 0.997 centred 0.56
+adni_n4_96_codebatch_predict1_c20_20k_j3_s1: step 20000 global 0.020 predict 0.338 1.23s/step
+adni_n4_96_codebatch_predict1_c20_20k_j3_s1: step 20000 val top-1 0.875 (train 0.998) top-1@32 0.973 | GAP top-1 0.915 | held-out loss 0.460 | rank T1 11.1 FLAIR 10.2 | unit r 0.83 | modality linear 1.00 rbf 1.00 centred 0.92 | {'global': 0.0201
+adni_n4_96_codebatch_predict1_c20_20k_j3_s1: step 20000 readouts: batch_clean @32 0.991 | batch_jittered @32 0.988 | running_jittered top-1 0.884 @32 0.971 centred 0.90 | recalibrated top-1 0.953 @32 0.991 centred 0.54
+adni_n4_96_codebatch_predict1_c20_20k_j3_s2: step 20000 global 0.019 predict 0.341 1.15s/step
+adni_n4_96_codebatch_predict1_c20_20k_j3_s2: step 20000 val top-1 0.929 (train 1.000) top-1@32 0.983 | GAP top-1 0.909 | held-out loss 0.428 | rank T1 9.5 FLAIR 9.3 | unit r 0.87 | modality linear 0.98 rbf 0.98 centred 0.87 | {'global': 0.019063
+adni_n4_96_codebatch_predict1_c20_20k_j3_s2: step 20000 readouts: batch_clean @32 0.990 | batch_jittered @32 0.993 | running_jittered top-1 0.936 @32 0.985 centred 0.85 | recalibrated top-1 0.964 @32 0.991 centred 0.53
+adni_n4_96_uniform_predict1_c20_20k_j3_s42: step 20000 global 0.036 predict 0.311 1.43s/step
+adni_n4_96_uniform_predict1_c20_20k_j3_s42: step 20000 val top-1 0.778 (train 0.949) top-1@32 0.928 | GAP top-1 0.956 | held-out loss 0.746 | rank T1 12.6 FLAIR 14.2 | unit r 0.73 | modality linear 0.98 rbf 0.99 centred 0.88 | {'global': 0.0355
+adni_n4_96_uniform_predict1_c20_20k_j3_s42: step 20000 readouts: batch_clean @32 0.982 | batch_jittered @32 0.986 | running_jittered top-1 0.776 @32 0.923 centred 0.86 | recalibrated top-1 0.929 @32 0.980 centred 0.54
+adni_n4_96_uniform_predict1_c20_20k_j3_s1: step 20000 global 0.033 predict 0.327 1.37s/step
+adni_n4_96_uniform_predict1_c20_20k_j3_s1: step 20000 val top-1 0.909 (train 0.995) top-1@32 0.977 | GAP top-1 0.964 | held-out loss 0.377 | rank T1 14.2 FLAIR 14.8 | unit r 0.80 | modality linear 0.99 rbf 0.99 centred 0.85 | {'global': 0.0333
+adni_n4_96_uniform_predict1_c20_20k_j3_s1: step 20000 readouts: batch_clean @32 0.992 | batch_jittered @32 0.990 | running_jittered top-1 0.920 @32 0.979 centred 0.83 | recalibrated top-1 0.969 @32 0.990 centred 0.54
+adni_n4_96_uniform_predict1_c20_20k_j3_s2: step 20000 global 0.028 predict 0.332 1.09s/step
+adni_n4_96_uniform_predict1_c20_20k_j3_s2: step 20000 val top-1 0.933 (train 0.991) top-1@32 0.980 | GAP top-1 0.964 | held-out loss 0.359 | rank T1 16.6 FLAIR 15.3 | unit r 0.79 | modality linear 0.98 rbf 0.99 centred 0.86 | {'global': 0.0280
+adni_n4_96_uniform_predict1_c20_20k_j3_s2: step 20000 readouts: batch_clean @32 0.986 | batch_jittered @32 0.988 | running_jittered top-1 0.913 @32 0.977 centred 0.89 | recalibrated top-1 0.964 @32 0.986 centred 0.55
+adni_n4_96_codebatch_predict1_c20_20k_j3_r189_s42: step 20000 global 0.017 predict 0.348 1.12s/step
+adni_n4_96_codebatch_predict1_c20_20k_j3_r189_s42: step 20000 val top-1 0.645 (train 0.876) top-1@32 0.892 | GAP top-1 0.953 | held-out loss 1.104 | rank T1 5.9 FLAIR 6.1 | unit r 0.80 | modality linear 0.99 rbf 1.00 centred 0.90 | {'global': 0.017326
+adni_n4_96_codebatch_predict1_c20_20k_j3_r189_s42: step 20000 readouts: batch_clean @32 0.997 | batch_jittered @32 0.996 | running_jittered top-1 0.751 @32 0.926 centred 0.87 | recalibrated top-1 0.978 @32 0.997 centred 0.56

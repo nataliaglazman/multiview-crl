@@ -1,0 +1,70 @@
+== Stage 161: label-free crop-pair sharing, image to image (across scans)
+-- synthetic (described), raw: shared dimensions at R2 >= .10 (at .30), across scans
+                V        L        T        C
+         V  10 (6)    0 (0)    0 (0)    0 (0) 
+         L   0 (0)    7 (3)    0 (0)    0 (0) 
+         T   0 (0)    0 (0)   16 (15)   10 (5) 
+         C   0 (0)    0 (0)   10 (5)   15 (15) 
+-- synthetic (described), global removed: shared dimensions at R2 >= .10 (at .30), across scans
+                V        L        T        C
+         V  10 (5)    1 (0)    0 (0)    0 (0) 
+         L   1 (0)    7 (3)    0 (0)    0 (0) 
+         T   0 (0)    0 (0)   16 (14)    9 (5) 
+         C   0 (0)    0 (0)    9 (5)   15 (14) 
+   T-C (after the global removal) reads brain +0.74, lr +0.70, thickness +0.67
+-- ADNI: 1019 subjects; features residualized on acquisition
+-- ANAT, raw: shared dimensions at R2 >= .10 (at .30), across scans
+               MT        V       PV       LT       CX       DG       CB
+        MT  12 (4)    2 (0)    2 (0)    2 (0)    2 (0)    2 (0)    2 (0) 
+         V   2 (0)   15 (10)    9 (2)    2 (0)    4 (0)    6 (1)    0 (0) 
+        PV   2 (0)    9 (2)   14 (10)    1 (0)    3 (0)    6 (0)    0 (0) 
+        LT   2 (0)    2 (0)    1 (0)   15 (8)    3 (0)    1 (0)    2 (0) 
+        CX   2 (0)    4 (0)    3 (0)    3 (0)   14 (8)    4 (0)    2 (0) 
+        DG   2 (0)    6 (1)    6 (0)    1 (0)    4 (0)   12 (6)    0 (0) 
+        CB   2 (0)    0 (0)    0 (0)    2 (0)    2 (0)    0 (0)   15 (10) 
+-- ANAT, global removed: shared dimensions at R2 >= .10 (at .30), across scans
+               MT        V       PV       LT       CX       DG       CB
+        MT  13 (5)    2 (0)    2 (0)    2 (0)    2 (0)    2 (0)    2 (0) 
+         V   2 (0)   15 (10)    9 (2)    0 (0)    4 (1)    6 (1)    0 (0) 
+        PV   2 (0)    9 (2)   14 (10)    1 (0)    3 (0)    6 (1)    0 (0) 
+        LT   2 (0)    0 (0)    1 (0)   14 (8)    4 (1)    2 (0)    2 (0) 
+        CX   2 (0)    4 (1)    3 (0)    4 (1)   14 (8)    3 (0)    3 (0) 
+        DG   2 (0)    6 (1)    6 (1)    2 (0)    3 (0)   12 (6)    0 (0) 
+        CB   2 (0)    0 (0)    0 (0)    2 (0)    3 (0)    0 (0)   16 (10) 
+rule K161 (ANAT): the crops hold subset-shared structure, found without labels
+   MT-V (after the global removal) reads VENT +0.10, WMH +0.02, MTL +0.02
+   MT-PV (after the global removal) reads VENT +0.13, WMH +0.06, MTL +0.02
+   MT-LT (after the global removal) reads GLOBAL +0.04, MTL +0.01, DGM +0.01
+   MT-CX (after the global removal) reads GLOBAL +0.02, THICK +0.00, VENT +0.00
+   MT-DG (after the global removal) reads VENT +0.14, GLOBAL +0.11, DGM +0.11
+   MT-CB (after the global removal) reads GLOBAL +0.05, VENT +0.03, DGM +0.02
+   V-PV (after the global removal) reads VENT +0.34, WMH +0.11, GLOBAL +0.05
+   V-CX (after the global removal) reads GLOBAL +0.15, DGM +0.06, VENT +0.05
+   V-DG (after the global removal) reads VENT +0.24, DGM +0.14, GLOBAL +0.13
+   PV-CX (after the global removal) reads GLOBAL +0.15, DGM +0.05, VENT +0.04
+   PV-DG (after the global removal) reads VENT +0.25, GLOBAL +0.15, DGM +0.14
+   LT-CX (after the global removal) reads GLOBAL +0.18, DGM +0.05, VENT +0.05
+   LT-DG (after the global removal) reads VENT +0.03, GLOBAL +0.01, WMH +0.00
+   LT-CB (after the global removal) reads GLOBAL +0.02, DGM -0.00, MTL -0.00
+   CX-DG (after the global removal) reads VENT +0.11, GLOBAL +0.08, DGM +0.07
+   CX-CB (after the global removal) reads GLOBAL +0.08, VENT +0.04, DGM +0.04
+-- GEO8 (described), raw: shared dimensions at R2 >= .10 (at .30), across scans
+          GEO8_00  GEO8_01  GEO8_02  GEO8_03  GEO8_04  GEO8_05  GEO8_06  GEO8_07
+   GEO8_00  16 (12)    3 (0)    5 (1)    5 (1)    7 (2)    8 (2)    2 (0)    5 (1) 
+   GEO8_01   3 (0)   16 (10)    2 (0)    8 (2)    5 (1)    4 (1)    4 (0)    6 (1) 
+   GEO8_02   5 (1)    2 (0)   16 (11)    3 (0)    2 (0)    8 (2)    5 (0)    2 (0) 
+   GEO8_03   5 (1)    8 (2)    3 (0)   16 (11)    4 (0)    5 (1)    6 (1)    5 (0) 
+   GEO8_04   7 (2)    5 (1)    2 (0)    4 (0)   14 (9)    5 (1)    2 (0)    8 (2) 
+   GEO8_05   8 (2)    4 (1)    8 (2)    5 (1)    5 (1)   16 (12)    4 (0)    4 (0) 
+   GEO8_06   2 (0)    4 (0)    5 (0)    6 (1)    2 (0)    4 (0)   15 (10)    2 (0) 
+   GEO8_07   5 (1)    6 (1)    2 (0)    5 (0)    8 (2)    4 (0)    2 (0)   14 (7) 
+-- GEO8 (described), global removed: shared dimensions at R2 >= .10 (at .30), across scans
+          GEO8_00  GEO8_01  GEO8_02  GEO8_03  GEO8_04  GEO8_05  GEO8_06  GEO8_07
+   GEO8_00  15 (12)    3 (0)    5 (1)    5 (1)    7 (2)    8 (2)    2 (0)    4 (1) 
+   GEO8_01   3 (0)   15 (10)    1 (0)    8 (2)    4 (1)    5 (1)    5 (1)    5 (2) 
+   GEO8_02   5 (1)    1 (0)   16 (11)    2 (0)    1 (0)    7 (2)    5 (0)    1 (0) 
+   GEO8_03   5 (1)    8 (2)    2 (0)   15 (11)    3 (0)    4 (0)    5 (1)    5 (1) 
+   GEO8_04   7 (2)    4 (1)    1 (0)    3 (0)   14 (9)    5 (1)    2 (0)    7 (2) 
+   GEO8_05   8 (2)    5 (1)    7 (2)    4 (0)    5 (1)   16 (12)    4 (1)    2 (0) 
+   GEO8_06   2 (0)    5 (1)    5 (0)    5 (1)    2 (0)    4 (1)   15 (9)    2 (0) 
+   GEO8_07   4 (1)    5 (2)    1 (0)    5 (1)    7 (2)    2 (0)    2 (0)   14 (7) 

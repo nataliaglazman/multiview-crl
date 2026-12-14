@@ -42,6 +42,35 @@ class Tests(unittest.TestCase):
         y = (x[:, :1] * 0.3 + rng.normal(size=(n, 1)))
         self.assertLess(B.linear_p(x, y, None), 1e-4)
 
+    def test_linear_rank_deficient_blocks(self):
+        # code audit, 3 Dec: QR gave a zero column a direction, and with it a near-perfect correlation
+        x = np.zeros((50, 1))
+        y = x.copy()
+        y[0] = 1
+        self.assertEqual(B.linear_p(x, y, None), 1.0)
+        rng = np.random.default_rng(5)
+        n = 456
+        a, b, z = rng.normal(size=(n, 3)), rng.normal(size=(n, 1)), rng.normal(size=(n, 2))
+        self.assertEqual(B.linear_p(np.full((n, 1), 5.0), b, z), 1.0)  # constant: no residual variation
+        self.assertEqual(B.linear_p(z[:, :1] * 2 + 1, b, z), 1.0)  # explained by Z entirely
+        repeated = np.column_stack([a, a[:, :1], a[:, 1] - a[:, 2]])  # two redundant columns
+        self.assertAlmostEqual(B.linear_p(repeated, b, z), B.linear_p(a, b, z), places=10)
+        z_repeated = np.column_stack([z, z[:, :1]])  # a redundant conditioning column changes nothing
+        self.assertAlmostEqual(B.linear_p(a, b, z_repeated), B.linear_p(a, b, z), places=10)
+
+    def test_linear_full_rank_matches_qr(self):
+        # on full-rank blocks the rank-aware test is the test stage 115b ran (QR bases, column counts)
+        rng = np.random.default_rng(6)
+        n = 456
+        x, z = rng.normal(size=(n, 14)), rng.normal(size=(n, 4))
+        y = 0.1 * x[:, :1] + 0.3 * z[:, :1] + rng.normal(size=(n, 1))
+        zz = np.column_stack([np.ones(n), z])
+        rx = x - zz @ np.linalg.lstsq(zz, x, rcond=None)[0]
+        ry = y - zz @ np.linalg.lstsq(zz, y, rcond=None)[0]
+        rho = np.linalg.svd(np.linalg.qr(rx)[0].T @ np.linalg.qr(ry)[0], compute_uv=False)
+        stat = -(n - 1 - 4 - (14 + 1 + 1) / 2) * float(np.sum(np.log1p(-rho**2)))
+        self.assertAlmostEqual(math.log10(B.linear_p(x, y, z)), math.log10(B.chi2.sf(stat, 14)), places=10)
+
     def test_kernel_sees_what_linear_misses(self):
         rng = np.random.default_rng(2)
         n = 400

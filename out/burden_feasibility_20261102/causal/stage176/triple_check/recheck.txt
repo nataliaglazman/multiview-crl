@@ -1,0 +1,41 @@
+== rules, recomputed
+G_C 6 of 6 above; finite True
+  V_C_sex: 6 of 6
+  V_C_mmse: 6 of 6
+  V_C_nfl: 6 of 6
+  V_C_ptau217: 6 of 6
+G_A 6 of 6 above; finite True
+  V_A_sex: 6 of 6
+  V_A_mmse: 6 of 6
+  V_A_nfl: 6 of 6
+  V_A_ptau217: 6 of 6
+D_age: t1: median diff -0.0406 (pairwise median -0.0406), C apart above False, A apart above True | flair: median diff -0.0243 (pairwise median -0.0268), C apart above False, A apart above True
+D_sex: t1: median diff -0.0486 (pairwise median -0.0486), C apart above False, A apart above True | flair: median diff -0.0644 (pairwise median -0.0644), C apart above False, A apart above True
+D_mmse: t1: median diff +0.0118 (pairwise median +0.0118), C apart above False, A apart above False | flair: median diff -0.0219 (pairwise median -0.0219), C apart above False, A apart above False
+D_nfl: t1: median diff -0.0698 (pairwise median -0.0698), C apart above False, A apart above False | flair: median diff -0.0726 (pairwise median -0.0726), C apart above False, A apart above True
+D_ptau217: t1: median diff -0.0042 (pairwise median -0.0061), C apart above False, A apart above False | flair: median diff -0.0081 (pairwise median -0.0081), C apart above False, A apart above False
+== null 95% points: age refit max 0.0712601329762597 | all refit cells min/max 0.04814851253949726 0.07519722272553432
+== r / sqrt(c) over every cell (refit and own)
+  max (0.9636186234745336,) ('sex', 'A_s42', 't1')  min 0.601 ('mmse', 'C_s42', 't1')
+  refit cells with r > c, of 6+6: {'age': 7, 'sex': 4, 'mmse': 11, 'nfl': 12, 'ptau217': 12}
+== partial R2 by arm and view (refit), and own-decoder r - refit r
+  age      t1 C 0.416-0.476 | t1 A 0.365-0.379 | flair C 0.427-0.473 | flair A 0.436-0.440 | own-refit r -0.014..-0.003
+  sex      t1 C 0.457-0.462 | t1 A 0.469-0.508 | flair C 0.458-0.463 | flair A 0.452-0.466 | own-refit r -0.007..-0.001
+  mmse     t1 C 0.047-0.115 | t1 A 0.103-0.106 | flair C 0.063-0.108 | flair A 0.072-0.082 | own-refit r -0.021..+0.015
+  nfl      t1 C 0.007-0.020 | t1 A 0.026-0.034 | flair C 0.005-0.017 | flair A 0.050-0.080 | own-refit r -0.007..+0.007
+  ptau217  t1 C 0.010-0.019 | t1 A 0.019-0.036 | flair C 0.011-0.025 | flair A 0.038-0.050 | own-refit r -0.008..+0.016
+== validation loss and epochs
+  C_s42 {'t1': (0.308, 43, 93, 'patience'), 'flair': (0.3783, 35, 85, 'patience')} Tesla V100-SXM2-32GB
+  C_s1 {'t1': (0.3107, 44, 94, 'patience'), 'flair': (0.3834, 32, 82, 'patience')} Tesla V100-SXM2-32GB
+  C_s2 {'t1': (0.3108, 34, 84, 'patience'), 'flair': (0.3797, 37, 87, 'patience')} Tesla V100-SXM2-32GB
+  A_s42 {'t1': (0.2589, 55, 105, 'patience'), 'flair': (0.3112, 49, 99, 'patience')} Tesla V100-SXM2-32GB
+  A_s1 {'t1': (0.2575, 53, 103, 'patience'), 'flair': (0.3116, 57, 107, 'patience')} Tesla V100-SXM2-32GB
+  A_s2 {'t1': (0.2601, 45, 95, 'patience'), 'flair': (0.3118, 50, 100, 'patience')} Tesla V100-SXM2-32GB
+== linearization, same-sample r (all cells)
+  linearization 0.9494 0.9982
+  same-sample ('age', 'sex') 0.868 0.954
+  same-sample ('mmse', 'nfl', 'ptau217') 0.562 0.76
+  seed agreement C 0.677 0.952 | mmse [0.817, 0.677, 0.836, 0.85, 0.755, 0.861]
+  seed agreement A 0.936 0.981 | mmse [0.954, 0.946, 0.964, 0.936, 0.946, 0.958]
+  own vs refit maps 0.962 0.984
+== counts {'main': 1412, 'with covariates': 1129, 'with mmse': 1400, 'with plasma': 607, 'main in the bank': 1412} {'age': 1129, 'sex': 1129, 'mmse': 1120, 'nfl': 572, 'ptau217': 572} {'age': 5.0, 'sex': 1.0, 'mmse': -3.0, 'nfl': 0.5129, 'ptau217': 0.8745}

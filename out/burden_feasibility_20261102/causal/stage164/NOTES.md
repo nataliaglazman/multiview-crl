@@ -177,4 +177,55 @@ marked where it stands, and the stage's row in section 8 of `HANDOFF.md` changes
       to 6 of 10).
   - **(c) A chance-calibrated "does not explain"** (for example r at or above the shuffles' median, in place of
     .75). It replaces rule E's threshold and needs new tests and a full rerun (about 2 hours). Not recommended now.
+- **11 Dec about 10:45: amendment (b), the user's choice** (a desktop session listed (a)–(c) again; the user: "Stage
+  164 option b first"). Written before the rerun and before any ADNI result.
+  - **The real case's link is .26,** the rules' written fallback for a case the pipeline finds in fewer than 8 of 10.
+    Without shuffles it gave partial R² .073 and was found in 9 of 10 (`calib_real_links.txt`).
+  - **The real case passes if no set explains it in at least 8 of 10 draws** (rule E's "explains", with the 20
+    shuffled copies), in place of "every set does not explain it in at least 8 of 10". The pipeline must still find it
+    in at least 8 of 10. The cell and age checks are unchanged.
+  - **Only the real case reruns,** with the shuffles. The cell and age draws are kept from the 8 Dec control
+    (`control.json` 094c9e34ecb0). `y_real` enters only the real case's target, and every draw's random stream is set
+    by its case and draw, so the kept draws are what a full rerun would give. The code refuses stored draws made on
+    other toy settings. The new report is `control_b.json`; `control.json` stays as the record.
+  - **On ADNI,** "scanner", "age", "both", "jointly" and "neither, as measured" read as written. **"Unresolved" is
+    declared now:** no set takes the link, but the test cannot confirm that it stands beyond all of them. A real link
+    reads so in 3 to 6 of 10 draws (calibration at .26 and the control at .20).
+  - If the control fails again, nothing is submitted, and the stage stops as option (a) describes.
+  - **Expectation** (before the rerun): passes. Without shuffles, no set came near explaining the .26 link in any of
+    10 draws, and the shuffles only make "explains" harder.
+  - **Run:** on the PC at `nice -n 5`, 10 workers with one thread each. The PC is shared (load about 35 on 16 CPUs from
+    the longitudinal masks and stage 171's scoring), so it may take longer than 40 minutes.
+  - **Started 10:39** (`nfl_check.py` fbfc5d86c5eb, tests 20 of 20). `submit_s164.sh` and `wait_s164.sh` now read
+    `control_b.json`. The submit script's read-only cluster checks pass (10:45): inputs present, no `stage164` folders,
+    no `burden-s164` job.
+  - **10:50: the user OK'd the ADNI job in advance, if the control passes** ("Yes, if it passes"). If it fails,
+    nothing is submitted.
+- **The control under option (b) (10:38–11:54; `control_b.json` bebd78e8b5ff, `control_b.log`; `rules.txt`): PASSES.**
+  - Real case at .26: found in 9 of 10 draws (partial R² .02–.14 per seed); no set explains it in 10 of 10. The one
+    draw not found (draw 5, .015–.037) reads "unresolved".
+  - Rule N on the real case: "neither, as measured" 7, "unresolved" 3. That is the declared reading of "unresolved"
+    (a real link reads so in 3 to 6 of 10). In two of the three (draws 7 and 9), ACQX and ALL took a quarter to a
+    third of the link (r .65–.73) but stayed above their shuffled minimum, so they read "partly".
+  - Described: under the check as first written, every set "does not explain" it in 6 of 10.
+  - The cell and age cases are the 8 Dec draws, unchanged: "scanner" 8 of 10, "age" 9 of 10.
+  - As expected. So the ADNI job goes in, under the user's 10:50 OK.
 
+
+- **ADNI result (`burden-s164`, 11:55–12:01; `score.json`, `rules.txt` copied back 12:01). Rule N: UNRESOLVED**
+  (declared 11 Dec: no set takes the link, but the test cannot confirm it stands beyond all of them).
+  - Replicas pass: stage 159's 792 subjects and 389 NfL values; AE20's link .057–.058, p ≤ .0045 on all 3 seeds.
+  - ACQX does not explain it (r 1.14; .065). AGE does not explain it (r 1.08; .061–.064).
+  - **QC: partly, r .54** (shuffled minimum .80), just above the .5 cut for "explains". With QC: .027–.034, p .06–.16
+    (0 seeds at p < .05). Neither part takes it alone (scan statistics r .84; position and mask r .73).
+  - ALL: partly, r .68 (shuffled minimum .46); .037–.042, p .055–.09.
+  - Described: AE20's first direction carries most of the link (.030–.041) and correlates .58–.65 with QC, ~0 with
+    ACQX and AGE. T1 and FLAIR carry it alike (.044–.051 each); with ALL neither does alone. C20 and FLOOR show no
+    link under any set; AE96 behaves like AE20 (.057; with QC .043, p .023). MDE .03–.05, so what is left after
+    QC (~.03) is at the limit this n can see. Ranks of NfL and the ADNI3 3T stratum read the same.
+  - Against the written expectation: ACQX was expected partly (it does not explain); QC partly or explains (partly);
+    N scanner-through-QC or unresolved (unresolved); view split FLAIR (both views).
+  - Reading: not scanner and not age. About half the link moves with the scan-quality columns, which also carry
+    anatomy (brain-mask volumes, scan statistics), so QC taking it does not say whether it is artefact or atrophy.
+    Neither "What follows" branch (scanner/age, or FLAIR-only) applies. The paper can quote AE20's NfL link only as
+    "beyond scanner and age; about half shared with scan-quality and mask measures".

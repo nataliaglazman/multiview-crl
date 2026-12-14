@@ -1,0 +1,33 @@
+Stage 189: do code batches make the 2 mm contrastive code memorise? (rules in causal/stage189/NOTES.md); out/burden_feasibility_20261102/causal/stage189/score.json
+subjects: {'train': 1121, 'new': 431}; missing exports: none
+d* (stage 188) 0.027; margin for D (stage 184) 0.030; m_B 0.08
+
+gate G (C's drops against stage 188's, within 0.005): passes (largest gap 0.0000)
+gate T (at least 2 uniform seeds): passes (3)
+   C seed 42: own 0.720 -> 0.230 (drop +0.489, memorised share 0.68); shared 0.974 -> 0.869; whole 0.966 -> 0.820; cross-seed T1 0.86 FLAIR 0.87
+   C seed 1: own 0.572 -> 0.127 (drop +0.445, memorised share 0.78); shared 0.957 -> 0.826; whole 0.959 -> 0.813; cross-seed T1 0.87 FLAIR 0.88
+   C seed 2: own 0.622 -> 0.162 (drop +0.460, memorised share 0.74); shared 0.952 -> 0.831; whole 0.960 -> 0.810; cross-seed T1 0.86 FLAIR 0.86
+   U seed 42: own 0.474 -> 0.112 (drop +0.363, memorised share 0.76); shared 0.930 -> 0.775; whole 0.943 -> 0.772; cross-seed T1 0.85 FLAIR 0.85
+   U seed 1: own 0.522 -> 0.124 (drop +0.398, memorised share 0.76); shared 0.912 -> 0.760; whole 0.937 -> 0.744; cross-seed T1 0.80 FLAIR 0.81
+   U seed 2: own 0.679 -> 0.264 (drop +0.415, memorised share 0.61); shared 0.945 -> 0.792; whole 0.944 -> 0.758; cross-seed T1 0.79 FLAIR 0.79
+   R seed 42: own 0.720 -> 0.230 (drop +0.489, memorised share 0.68); shared 0.974 -> 0.869; whole 0.966 -> 0.820; cross-seed T1 0.86 FLAIR 0.87
+
+RULE B: NOT THE CODE BATCHES (Δ_B = C's median own-part drop − U's = +0.062)
+   stage 188's rule M on U alone (described): memorised
+RULE S: NO DIFFERENCE BEYOND SEED NOISE (D_U = U's median a − C's = -0.002 [-0.008, +0.002])
+   a K′: U 0.721 (0.702–0.785); C 0.724 (0.699–0.788)
+   other differences (points): linear a -0.007, linear P -0.091, linear last -0.003, kernel a -0.002, kernel P -0.092, kernel last +0.064
+
+described:
+   R and stage 131's seed 42, both ways: a 1.000 (1.000–1.000, 2)
+   R predicting seeds 1, 2: 0.760 (0.733–0.788, 2); seeds 1, 2 predicting R: 0.707 (0.699–0.715, 2); C's own pairs: 0.724 (0.699–0.788)
+   64-unit autoencoders predicting C: 0.739 (0.728–0.749, 9) (ridge 0.596 (0.540–0.615, 9)); U: 0.732 (0.720–0.743, 9) (ridge 0.595 (0.536–0.613, 9))
+   R's own-part drop +0.489 against stage 188's seed 42 +0.489
+   step 20,000 (top-1 new / training subjects, held-out loss, training loss):
+      adni_n4_96_codebatch_predict1_c20_20k_j3_s42: 0.645 / 0.876, 1.104, 0.017
+      adni_n4_96_codebatch_predict1_c20_20k_j3_s1: 0.875 / 0.998, 0.460, 0.020
+      adni_n4_96_codebatch_predict1_c20_20k_j3_s2: 0.929 / 1.000, 0.428, 0.019
+      adni_n4_96_uniform_predict1_c20_20k_j3_s42: 0.778 / 0.949, 0.746, 0.036
+      adni_n4_96_uniform_predict1_c20_20k_j3_s1: 0.909 / 0.995, 0.377, 0.033
+      adni_n4_96_uniform_predict1_c20_20k_j3_s2: 0.933 / 0.991, 0.359, 0.028
+      adni_n4_96_codebatch_predict1_c20_20k_j3_r189_s42: 0.645 / 0.876, 1.104, 0.017

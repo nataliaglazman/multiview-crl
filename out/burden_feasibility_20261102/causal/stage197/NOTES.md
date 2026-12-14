@@ -1,0 +1,118 @@
+# Stage 197: rules and readings
+
+Rules are written here before results. A correction is added with its date, the sentence it withdraws is marked where
+it stands, and the stage's row in section 8 of `HANDOFF.md` changes with it.
+
+### Stage 197: on ADNI, do warp stretch maps read the medial temporal and deep grey anatomy that the scans' intensities miss? (no training; one CPU job; rules written 13 Dec 00:24, before any of its code and before stage 195's result; the user said "If this works run the ADNI run too without my okay")
+
+- **When it runs.** Only if stage 195's R195 reads "they recover ADNI-sized anatomy" or "partly". Those are the two readings whose rules send the route to ADNI. The user's advance OK covers this job's submission. If R195 reads "they do not", this stage is not run, and that is recorded here.
+- **Why.**
+  - Stage 191: a second segmenter reproduces FreeSurfer's region-specific parts of the hippocampus and amygdala (.46–.74) and of the deep grey nuclei (.41–.61). This is real anatomy in the scans.
+  - The crops' intensity components miss it (stage 156, step A, unique parts):
+    - MT reads MTL at .08 in T1 (.04 in the lower view);
+    - DG reads DGM at .14 in T1 (.06 in the lower view).
+  - 1 mm does not change that (stage 190). In the synthetic data, factors of ADNI size are invisible to intensity components (stage 194).
+  - Stage 195 asks whether the stretch maps of a nonlinear warp recover such factors in the phantom. This stage asks the same of ADNI.
+- **Images:** the 2 mm bank (`adni/bank_n4_96`, the bank stage 156 read), T1 view, every subject of every split.
+  - **Registration image:** inside the brain, the stored z-scored value minus its brain minimum, plus 1; 0 outside.
+  - **No blur.** Real scans have partial volume, and the 2 mm block means smooth them further. Stage 195's blur stood in for the partial volume the phantom lacks.
+  - **Template:** as stage 195, from the first 200 training subjects. Start from the mean of their registration images, then do two rounds of registering them and averaging the warped images.
+  - **Registration:** NiftyReg 1.5.78's `reg_f3d` with its defaults, the binaries validated on the PC. They are copied to the cluster with checksums, and the job stops if they do not run there. One thread per registration, 32 at a time.
+  - **Stretch map:** `reg_jacobian -jacL` on the template grid.
+- **Readout:** stage 156's step A, unchanged except for the features.
+  - **Subjects and targets:** stage 156's 1,019 subjects and targets, rebuilt exactly (stage 179's `subjects_156`). Unique parts as stage 156.
+  - **Crops:** stage 156's anatomical crops (`crops_anat.npz`: MT, V, PV, LT, CX, DG, CB) on the bank's grid, which is the template's.
+  - **Features:** each crop's stretch-map voxels, reduced to 64 components fitted on the training subjects' maps (stage 156's `pcs`) and applied to the 1,019 subjects.
+  - **Reads:** stage 156's `read_crop`, the kernel R² of each FreeSurfer group's raw measures and unique parts. There is one view.
+- **Checks (the job stops if any fails):**
+  - stage 156's subjects and targets rebuild exactly;
+  - the NiftyReg binaries run on the cluster and match the PC's checksums;
+  - stage 156's ANAT step A recomputes from its cached features within .02 (as stages 179 and 190 checked GEO16);
+  - every stretch map is finite inside the crops;
+  - **the warp tracks anatomy:** VENT's raw measures read at least .50 from the stretch maps in V (T1 intensities read .66).
+- **Rule R197** (unique parts). The comparison is with the T1 intensity reads, recomputed in the same job from stage 156's cached features, since the stretch maps come from T1 alone.
+  - An own pair **improves** when the stretch maps read its unique part at least .05 above the T1 intensities. That is stages 179 and 190's line for a gain.
+  - **Own pairs:** MT–MTL and DG–DGM, the two groups stage 191 found real.
+  - **The stretch maps read more of this anatomy:** both improve;
+  - **partly:** one improves (named);
+  - **they do not:** neither improves.
+- **Described:**
+  - every crop's raw and unique reads from the stretch maps, beside the T1 and lower-view intensity reads;
+  - stage 191's agreement between two segmenters, as a reference for how high an image readout could go: group medians MTL .32 and DGM .51; hippocampus .71–.74;
+  - registration quality: the median correlation with the template inside its brain, before and after the warp.
+- **What follows.**
+  - "Read more" or "partly": the stretch maps carry structure-specific anatomy that intensity patterns miss, which makes them a candidate input for training the codes. The user decides.
+  - "They do not": this registration's stretch maps do not help on ADNI beyond intensities, whatever stage 195 found in the phantom.
+- **Expectation** (before stage 195's result and before any ADNI read; confidence low): **partly, MTL.**
+  - Hippocampal atrophy is the best-known use of tensor-based morphometry.
+  - DGM's T1 intensity read is already .14, and the nuclei's volumes may not clear a further .05.
+- **Limits (before any result):**
+  - 2 mm and T1 only; one registration tool with its defaults; no affine step, as in stage 195.
+  - The template is built from these subjects' training split.
+  - The anatomical crops are population masks. The stretch maps live on the template, a population average in the same rigidly registered frame.
+  - Both segmenters read the same scans, so their agreement shows variation in the scans, not necessarily biology.
+- **Run and data.**
+  - One CPU-only Run:ai job (`burden-s197`, 32 cores, 64–128 GB).
+  - Per-subject maps stay on the cluster. Only `score.json`, `rules.txt` and the log come back, each checked for subject IDs.
+  - Files go under `causal/stage197/`.
+- **Amendment A1, 13 Dec 00:40, before any code ran on ADNI and before stage 195's result: an affine step before the nonlinear warp, as stage 195's amendment A2.**
+  - Every registration is NiftyReg's `reg_aladin` (its defaults) then `reg_f3d -aff`. The stretch map is the log of the full Jacobian determinant, with determinants below .05 set to .05 and counted.
+  - **New check:** fewer than 0.1% of brain voxels are set this way, or the job stops. It replaces "every stretch map is finite inside the crops".
+  - **Why:** in stage 195's stand-in, registrations that started from rigid alignment diverged and folded for about 15% of scans; the affine step removed that. ADNI's rigidly aligned heads also differ in size.
+  - "No affine step" leaves the limits. **Unchanged:** the rest.
+- **Built 13 Dec 00:53, before any ADNI run and before stage 195's result.** Hashes: b8b2e12921a6 stretch197.py; 0df6b35ce218 score197.py; f1499fcc4498 test_score197.py; ceef619e16d6 job_s197.sh; f472c47ec615 submit_s197.sh; 455fb40c2043 wait_s197.sh.
+  - `test_score197.py` passes (`test_score197.log`), on stand-ins with no ADNI data:
+    - a fake 2 mm bank on a 40³ grid (112 subjects; a blurred ball of tissue with a ventricle and two small structures whose sizes follow latents);
+    - seven fake anatomical crops;
+    - a fake stage 156 work folder whose cached ANAT step A is stage 156's own `step_a`.
+  - **Template and maps:** 32 scans, one round, with the affine step. Warped scans correlate with the template at .96–.97 (median), and no voxel is floored.
+  - **Scorer:** stage 156's step A recomputes within .02, every map is finite, and the rules print. The reads at n = 112 mean nothing.
+  - **Verdicts:** pass on either side of the .05 gain.
+  - The first run was stopped before it finished: the code changed for amendment A1 (affine step) and for the CPU fix (`taskset`).
+  - **The job:** checks the NiftyReg binaries' checksums and that they run in the container, then builds the template and the maps, scores, writes the rules and checks both outputs for subject IDs.
+  - **The submit script** refuses unless stage 195's R195 reads "they recover" or "partly". It copies stage 156's aggregate `score.json` (checked for IDs) for the parity check.
+- **Not run, 13 Dec 04:43.** Stage 195's R195 read "they do not": the stretch maps read the ADNI-sized synthetic factors at zero, as the intensities do. This stage runs only on "they recover" or "partly", so nothing was copied to the cluster or submitted, and nothing connected to it. The code stays built and tested (hashes above) in case the user wants it run anyway.
+- **Amendment A2, 13 Dec 08:24: this stage runs after all, with the user's OK.** No ADNI data has been touched, and stage 197 has no result.
+  - **Why.** After stage 195's negative, I found that the phantom decides each voxel's tissue at its centre and blurs only afterwards. A sub-voxel edge change therefore survives only as a few flipped voxels, while real scans average tissue over each voxel (partial volume), the information segmenters use. Stage 195's negative does not settle what warps do on real scans.
+  - I proposed running stage 197 beside a label-free counting check (stage 198), and the user said "Ok".
+  - **What changes.** The submit script no longer requires stage 195 to read "recover" or "partly". The rules, code, checks and R197 are unchanged.
+- **Amendment A3, 13 Dec 08:31: resubmitted as `burden-s197b` with CPU-only NiftyReg binaries.** No stretch map had been made and nothing had been read.
+  - **What happened.** `burden-s197` (submitted 08:25) stopped at its first affine registration with exit status 127 ("command not found"). When A1 added `reg_aladin`, I updated the job's code but never copied the binary, and the job's start-up check covered only `reg_f3d` and `reg_jacobian`. Run:ai is retrying that pod, and it fails the same way.
+  - **A second problem.** Copying `reg_aladin` would not have been enough. The PC's copy was built with GPU support and links `libcuda.so.1`, which a CPU-only node lacks. (`reg_f3d` and `reg_jacobian` do not, which is why they ran.)
+  - **The fix.**
+    - All three tools were rebuilt CPU-only from a copy of the same NiftyReg source (version 1.5.78; the same CMake options as the PC's build, without CUDA and OpenCL), in the scratchpad.
+    - They link no GPU library. On a test pair, their affine, control-point grid, warped image and Jacobian map are bit-identical to the PC binaries' outputs.
+    - Hashes: 2e49f869acf0 reg_aladin, c61c5131b10e reg_f3d, 998a27d2760a reg_jacobian.
+  - **Resubmission.** Nothing the failing job uses is touched: its `stage197/bin`, its job script and its output folder stay as they are, so its retries keep failing harmlessly.
+    - The new job `burden-s197b` uses `stage197/binb`, `job_s197b.sh` (which checks all three binaries' checksums and runs each), output folder `adni/stage197b/` and log `stage197b.log`.
+  - **Unchanged:** the rules, `stretch197.py`, `score197.py` and R197.
+
+#### Reading, 13 Dec 10:29 (burden-s197b: template and maps 08:33–09:27; scored by its first pod and again by a retry that reused the same maps, the copied result written 10:07; the rules with amendments A1–A3 are unchanged)
+
+- **Run note (written after the result; nothing in the rules, code or reading changes).**
+  - `score197.py`'s `main()` returns the rules text in its `rules` mode. `sys.exit()` treats a returned string as an error message: it prints it and exits with status 1.
+  - So the job wrote `score.json` and `rules.txt`, then stopped before its own subject-ID check and its DONE line. Run:ai retried the pod (three pods by 10:08), each reusing the template and maps and recomputing the same scores, each overwriting the log.
+  - The stand-in test called `main()` directly, so it never exited. The watcher waits for DONE, so it copied nothing.
+  - I copied `score.json` and `rules.txt` back by hand at 10:27 with the watcher's checks: no subject ID, both files unchanged on the cluster during the copy, the JSON parses. The log of the run that wrote them was overwritten by the next retry and is not kept.
+- **Checks passed:**
+  - stage 156's subjects rebuilt exactly; its ANAT step A recomputed within .02;
+  - every map finite in every crop; folded voxels 0.016% of brain voxels (limit 0.1%);
+  - **the warp tracks the anatomy:** VENT's raw measures read .71 from V's stretch maps (needs .50; T1 intensities .66).
+- **Registration:** median correlation with the template, unwarped → warped: training .727 → .927, validation .727 → .927, test .723 → .925.
+- **R197: the stretch maps read more of this anatomy.**
+  - MT–MTL: .17 against the T1 intensities' .08 (lower view .04), gain +.08.
+  - DG–DGM: .39 against .14 (lower view .06), gain +.25.
+  - For reference, two segmenters agree on these parts at .32 and .51 (stage 191).
+- **Described:**
+  - Raw reads are higher from the stretch maps in nearly every crop and group, for example MT → MTL .41 against .29, DG → DGM .71 against .40.
+  - Other unique parts: VENT from V .19 against .13 and from CB .27 against .21; GLOBAL .09–.15 against .01–.12. THICK and ASYM stay near zero.
+  - **Not in the rules, a lead only:** WMH's unique part reads .52–.53 from V and PV (intensities −.01 and .06) and .24 from DG (.05). Periventricular lesions are dark on T1, so the warp may stretch around them; or lesion load goes with ventricle shape beyond FreeSurfer's ventricle measures. This needs its own check before it is quoted.
+- **Expectation:** "partly, MTL" was not met. Both pairs improved, DGM by most.
+- **What it means.**
+  - On real scans, a label-free nonlinear warp's stretch map carries medial temporal and deep grey anatomy specific to those structures that the intensity components miss. It reads through the same 64-component readout, so the gain comes from the input, not from the readout.
+  - DGM's .39 is about three quarters of the two segmenters' agreement (.51); MTL's .17 about half of theirs (.32).
+  - The phantom (stage 195) read nothing at this size. That fits A2's reason (real scans keep partial volume, the phantom does not), but this stage does not test the reason.
+  - The method is tensor-based morphometry, long used on ADNI for hippocampal atrophy, so the direction is not new. What is new here is that it closes much of the gap on the region-specific parts.
+- **Limits:** as written. One registration tool with its defaults plus an affine step. The template and the components are fitted on the training split; the reads are cross-fitted on stage 156's 1,019 subjects, as for the intensities. This scores the stretch maps through a fixed readout, not a trained code.
+- **What follows (from the rules):** "read more": the stretch maps are a candidate input for training the codes. The user decides.
+- **Results:** `score.json` (32af669f4873), `rules.txt` (6b1c112f7b75). The maps stay on the cluster (`adni/stage197b/maps`).

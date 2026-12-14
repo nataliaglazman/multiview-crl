@@ -1,0 +1,34 @@
+== Stage 147: the contrastive-only content's own directions (K = 5) against every clinical label: partial R2 given the autoencoders' top 10 components, permutations, BH across targets, spike-in power
+   replicas: stage 143's content shares 2 of 2 within .005 (largest 0.0000); stage 146's subject counts equal
+   L (K = 5) holds 0.49 of the content (K = 3 0.35, K = 10 0.74)
+     mmse                     n 1400  partial R2 0.0446  p 0.0005  q 0.002  MDE 0.01  (K=3 p 0.000; K=10 p 0.000; +age,sex p 0.000)
+     ptau217                  n  607  partial R2 0.0135  p 0.1419  q 0.179  MDE 0.03  (K=3 p 0.070; K=10 p 0.088; +age,sex p 0.209)
+     ab42_40                  n  607  partial R2 0.0195  p 0.0445  q 0.061  MDE 0.03  (K=3 p 0.023; K=10 p 0.245; +age,sex p 0.030)
+     nfl                      n  607  partial R2 0.0118  p 0.2169  q 0.252  MDE 0.02  (K=3 p 0.834; K=10 p 0.345; +age,sex p 0.416)
+     gfap                     n  607  partial R2 0.0135  p 0.1519  q 0.184  MDE 0.02  (K=3 p 0.093; K=10 p 0.514; +age,sex p 0.151)
+     diagnosis                n 1412  partial R2 0.0326  p 0.0005  q 0.002  MDE 0.01  (K=3 p 0.000; K=10 p 0.000; +age,sex p 0.000)
+     age                      n 1129  partial R2 0.0190  p 0.0020  q 0.006  MDE 0.02  (K=3 p 0.020; K=10 p 0.000)
+     tau_meta_temporal        n  634  partial R2 0.0204  p 0.0300  q 0.048  MDE 0.03  (K=3 p 0.007; K=10 p 0.083; +age,sex p 0.028)
+     tau_entorhinal           n  634  partial R2 0.0245  p 0.0105  q 0.022  MDE 0.03  (K=3 p 0.003; K=10 p 0.071; +age,sex p 0.013)
+     csf_abeta42              n  292  partial R2 0.0431  p 0.0325  q 0.050  MDE 0.05  (K=3 p 0.021; K=10 p 0.010; +age,sex p 0.025)
+     csf_ptau                 n  288  partial R2 0.0518  p 0.0140  q 0.027  MDE 0.05  (K=3 p 0.091; K=10 p 0.024; +age,sex p 0.009)
+     csf_tau                  n  291  partial R2 0.0574  p 0.0045  q 0.010  MDE 0.05  (K=3 p 0.073; K=10 p 0.008; +age,sex p 0.005)
+     csf_ptau_abeta42         n  287  partial R2 0.0214  p 0.3068  q 0.342  MDE None  (K=3 p 0.137; K=10 p 0.095; +age,sex p 0.194)
+     adas13                   n 1172  partial R2 0.0484  p 0.0005  q 0.002  MDE 0.02  (K=3 p 0.000; K=10 p 0.000; +age,sex p 0.000)
+     cdrsb                    n 1390  partial R2 0.0416  p 0.0005  q 0.002  MDE 0.01  (K=3 p 0.000; K=10 p 0.000; +age,sex p 0.000)
+     faq                      n 1153  partial R2 0.0329  p 0.0005  q 0.002  MDE 0.02  (K=3 p 0.000; K=10 p 0.000; +age,sex p 0.000)
+     moca                     n 1170  partial R2 0.0308  p 0.0005  q 0.002  MDE 0.02  (K=3 p 0.001; K=10 p 0.000; +age,sex p 0.000)
+     ravlt_immediate          n 1191  partial R2 0.0239  p 0.0005  q 0.002  MDE 0.02  (K=3 p 0.001; K=10 p 0.000; +age,sex p 0.000)
+     ravlt_delayed            n 1188  partial R2 0.0146  p 0.0030  q 0.007  MDE 0.02  (K=3 p 0.045; K=10 p 0.007; +age,sex p 0.002)
+     logical_memory_delayed   n 1398  partial R2 0.0342  p 0.0005  q 0.002  MDE 0.01  (K=3 p 0.000; K=10 p 0.000; +age,sex p 0.000)
+     animal_fluency           n 1190  partial R2 0.0239  p 0.0005  q 0.002  MDE 0.01  (K=3 p 0.004; K=10 p 0.000; +age,sex p 0.000)
+     trails_b                 n 1171  partial R2 0.0081  p 0.0955  q 0.126  MDE 0.02  (K=3 p 0.435; K=10 p 0.001; +age,sex p 0.098)
+     gds                      n 1392  partial R2 0.0100  p 0.0185  q 0.034  MDE 0.01  (K=3 p 0.010; K=10 p 0.067; +age,sex p 0.019)
+     left_handed              n 1410  partial R2 0.0016  p 0.8126  q 0.813  MDE 0.01  (K=3 p 0.805; K=10 p 0.910; +age,sex p 0.944)
+     hispanic                 n 1409  partial R2 0.0038  p 0.3748  q 0.397  MDE 0.01  (K=3 p 0.464; K=10 p 0.283; +age,sex p 0.525)
+     not_white                n 1367  partial R2 0.0140  p 0.0025  q 0.007  MDE 0.01  (K=3 p 0.216; K=10 p 0.000; +age,sex p 0.012)
+     conversion_cox           n 1069  LR 13.62, events 67  p 0.0250  q 0.043
+     cdrsb_decline            n  422  partial R2 0.0286  p 0.0435  q 0.061
+     adas13_decline           n  372  partial R2 0.0147  p 0.3833  q 0.397
+   median MDE over the linear targets: 0.02
+   Z: the content carries label information (mmse, diagnosis, age, tau_meta_temporal, tau_entorhinal, csf_abeta42, csf_ptau, csf_tau, adas13, cdrsb, faq, moca, ravlt_immediate, ravlt_delayed, logical_memory_delayed, animal_fluency, gds, not_white, conversion_cox)

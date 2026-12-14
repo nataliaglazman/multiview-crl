@@ -1,0 +1,15 @@
+stage 190, ADNI: 1019 subjects (stage 156's), the 16 GEO16 regions' 64 voxel components at 1 mm against 2 mm; groups GLOBAL, VENT, MTL, THICK, DGM, WMH, ASYM
+-- checks: subjects rebuilt; banks hold the same subjects; 2 mm step A within .02 of stage 156; 1 mm grid offsets (-1, 0, -1) (amendment A1); alignment T1 r 1.0000 (best one-voxel shift 0.9564; old grid 0.9188); FLAIR r 1.0000 (best one-voxel shift 0.9421; old grid 0.8849)
+-- entries (unique parts, lower view; read >= .10 at either size): region group | 1 mm | 2 mm | gain
+  GEO16_02 VENT   | 0.18 | 0.18 | -0.00
+  GEO16_14 VENT   | 0.18 | 0.19 | -0.00
+rule R190 (a): pairs in MTL, THICK, DGM, WMH, ASYM reaching .10 at 1 mm: 0
+rule R190 (b): 2 entries; median gain -0.004; 0 of 2 gaining
+rule R190: 1 mm does not help
+-- described
+  best region, unique, 1 mm/2 mm: GLOBAL 0.10/0.10; VENT 0.18/0.19; MTL 0.03/0.03; THICK 0.02/0.02; DGM 0.03/0.03; WMH 0.04/0.05; ASYM -0.00/-0.00
+  best region, raw, 1 mm/2 mm: GLOBAL 0.63/0.63; VENT 0.69/0.69; MTL 0.24/0.25; THICK 0.12/0.12; DGM 0.32/0.32; WMH 0.32/0.33; ASYM 0.34/0.35
+  raw reads (pairs >= .10 at either size): 71; median gain -0.002; 16 gaining
+  acquisition read from the one mm components (lower view): median 0.05, max 0.11
+  acquisition read from the two mm components (lower view): median 0.05, max 0.11
+  voxels per region: 2 mm 16348-19844; 1 mm 130784-158752

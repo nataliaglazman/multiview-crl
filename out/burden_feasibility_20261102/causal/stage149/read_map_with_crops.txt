@@ -1,0 +1,128 @@
+== Stage 149: the region map read the other way (each crop reads the whitened code; held-out R2 >= .10)
+-- step A's pieces: brain | ventricle | thickness + lr + sulcal | burden | temporal
+-- the ceiling (gate: at least 4 of 5 in both (a) and (b))
+   ceiling (a)            recovered: brain yes, ventricle no, thickness + lr + sulcal yes, burden yes, temporal yes
+      reading FLAIR crops: ranks V3 L3 T5 C4 | dims 1 1 3 1 1 | coverage 0.95 0.57 0.88 0.84 0.88 | purity 0.95 0.88 0.99 0.96 0.99
+      reading T1    crops: ranks V3 L3 T5 C4 | dims 1 1 3 1 1 | coverage 0.89 0.50 0.84 0.83 0.88 | purity 0.90 0.82 0.98 0.94 1.00
+   ceiling (b)            recovered: brain yes, ventricle no, thickness + lr + sulcal yes, burden yes, temporal yes
+      reading FLAIR crops: ranks V3 L3 T5 C4 | dims 1 1 3 1 1 | coverage 0.94 0.58 0.85 0.85 0.86 | purity 0.95 0.88 0.97 0.96 0.99
+      reading T1    crops: ranks V3 L3 T5 C4 | dims 1 1 3 1 1 | coverage 0.88 0.51 0.82 0.83 0.87 | purity 0.90 0.83 0.96 0.94 1.00
+   ceiling (c)            recovered: brain yes, ventricle no, thickness + lr + sulcal yes, burden yes, temporal yes
+      reading FLAIR crops: ranks V2 L3 T5 C4 | dims 1 1 3 1 1 | coverage 0.93 0.70 0.90 0.90 0.95 | purity 0.95 0.80 0.97 0.91 0.98
+      reading T1    crops: ranks V2 L3 T5 C4 | dims 1 1 3 1 1 | coverage 0.90 0.71 0.87 0.92 0.94 | purity 0.92 0.76 0.96 0.94 0.98
+   step B's map on (b)    recovered: brain no, ventricle no, thickness + lr + sulcal no, burden no, temporal no
+      reading FLAIR crops: ranks V2 L2 T4 C4 | dims 0 0 4 2 0 | coverage - - 0.59 0.78 - | purity - - 0.81 0.92 -
+      reading T1    crops: ranks V2 L2 T3 C3 | dims 0 0 3 2 0 | coverage - - 0.40 0.60 - | purity - - 0.80 0.81 -
+gate: passes; pieces kept for the rules: brain, thickness + lr + sulcal, burden, temporal
+-- pieces recovered (both views), per family
+   M10        (10 codes): brain 1, ventricle 0, thickness + lr + sulcal 10, burden 7, temporal 9
+   C8         (10 codes): brain 6, ventricle 0, thickness + lr + sulcal 10, burden 6, temporal 10
+   AE10       (10 codes): brain 1, ventricle 0, thickness + lr + sulcal 10, burden 0, temporal 0
+   FLOOR      ( 3 codes): brain 2, ventricle 0, thickness + lr + sulcal 0, burden 0, temporal 0
+   CROP       ( 5 codes): brain 0, ventricle 0, thickness + lr + sulcal 5, burden 0, temporal 5
+   CROP_FLOOR ( 5 codes): brain 0, ventricle 0, thickness + lr + sulcal 0, burden 0, temporal 0
+rule B2: 2 of 4 pieces the ceiling recovers carried (recovered in at least 8 of 10 M10 codes): it does not
+rule C3: 2 of 4 pieces the ceiling recovers carried (recovered in at least 4 of 5 CROP codes): it does not
+-- per piece, median over codes and views: dims, coverage, purity, whole
+   M10
+      brain                      dims 1  coverage 0.73  purity 0.80  whole 0.98
+      ventricle                  dims 1  coverage 0.28  purity 0.78  whole 0.83
+      thickness + lr + sulcal    dims 5  coverage 0.94  purity 0.95  whole 0.87
+      burden                     dims 2  coverage 0.89  purity 0.89  whole 0.65
+      temporal                   dims 2  coverage 0.92  purity 0.98  whole 0.86
+   AE10
+      brain                      dims 2  coverage 0.88  purity 0.78  whole 0.95
+      ventricle                  dims 1  coverage 0.29  purity 0.68  whole 0.49
+      thickness + lr + sulcal    dims 5  coverage 0.84  purity 0.92  whole 0.59
+      burden                     dims 1  coverage nan  purity 0.62  whole -0.02
+      temporal                   dims 1  coverage 0.64  purity 0.97  whole 0.43
+   FLOOR
+      brain                      dims 1  coverage 0.91  purity 0.92  whole 0.60
+      ventricle                  dims 0  coverage nan  purity nan  whole -0.00
+      thickness + lr + sulcal    dims 1  coverage nan  purity 1.00  whole 0.03
+      burden                     dims 0  coverage nan  purity 0.87  whole -0.01
+      temporal                   dims 0  coverage nan  purity nan  whole -0.02
+   C8
+      brain                      dims 1  coverage 0.84  purity 0.85  whole 0.98
+      ventricle                  dims 1  coverage 0.30  purity 0.90  whole 0.83
+      thickness + lr + sulcal    dims 4  coverage 0.92  purity 0.97  whole 0.87
+      burden                     dims 1  coverage 0.85  purity 0.87  whole 0.62
+      temporal                   dims 1  coverage 0.92  purity 0.99  whole 0.86
+   CROP
+      brain                      dims 1  coverage 0.67  purity 0.82  whole 0.94
+      ventricle                  dims 2  coverage 0.22  purity 0.65  whole 0.63
+      thickness + lr + sulcal    dims 10  coverage 0.91  purity 0.91  whole 0.64
+      burden                     dims 6  coverage 0.69  purity 0.79  whole 0.44
+      temporal                   dims 5  coverage 0.92  purity 1.01  whole 0.79
+   CROP_FLOOR
+      brain                      dims 0  coverage nan  purity nan  whole 0.63
+      ventricle                  dims 0  coverage nan  purity nan  whole 0.07
+      thickness + lr + sulcal    dims 0  coverage nan  purity nan  whole 0.04
+      burden                     dims 0  coverage nan  purity nan  whole 0.05
+      temporal                   dims 0  coverage -0.07  purity 1.00  whole 0.09
+-- each crop's rank (median over codes and views) against the factors that show in it (step A)
+   ceiling (a)            V 3 (2)  L 3 (3)  T 5 (5)  C 4 (4) | V-L 2 (2)  V-T 1 (1)  V-C 1 (1)  L-T 1 (1)  L-C 1 (1)  T-C 4 (4)
+   ceiling (b)            V 3 (2)  L 3 (3)  T 5 (5)  C 4 (4) | V-L 2 (2)  V-T 2 (1)  V-C 1 (1)  L-T 1 (1)  L-C 1 (1)  T-C 4 (4)
+   ceiling (c)            V 2 (2)  L 3 (3)  T 5 (5)  C 4 (4) | V-L 2 (2)  V-T 1 (1)  V-C 1 (1)  L-T 1 (1)  L-C 1 (1)  T-C 4 (4)
+   step B's map on (b)    V 2 (2)  L 2 (3)  T 4 (5)  C 4 (4) | V-L 0 (2)  V-T 1 (1)  V-C 1 (1)  L-T 1 (1)  L-C 1 (1)  T-C 4 (4)
+   M10                    V 3 (2)  L 4 (3)  T 8 (5)  C 6 (4) | V-L 2 (2)  V-T 2 (1)  V-C 2 (1)  L-T 2 (1)  L-C 2 (1)  T-C 6 (4)
+   AE10                   V 4 (2)  L 3 (3)  T 7 (5)  C 6 (4) | V-L 2 (2)  V-T 3 (1)  V-C 3 (1)  L-T 2 (1)  L-C 2 (1)  T-C 6 (4)
+   FLOOR                  V 2 (2)  L 1 (3)  T 2 (5)  C 2 (4) | V-L 1 (2)  V-T 1 (1)  V-C 1 (1)  L-T 1 (1)  L-C 1 (1)  T-C 2 (4)
+   C8                     V 3 (2)  L 3 (3)  T 6 (5)  C 5 (4) | V-L 2 (2)  V-T 2 (1)  V-C 2 (1)  L-T 2 (1)  L-C 2 (1)  T-C 5 (4)
+   CROP                   V 8 (2)  L 9 (3)  T 16 (5)  C 12 (4) | V-L 3 (2)  V-T 2 (1)  V-C 2 (1)  L-T 2 (1)  L-C 2 (1)  T-C 10 (4)
+   CROP_FLOOR             V 0 (2)  L 0 (3)  T 0 (5)  C 0 (4) | V-L 0 (2)  V-T 0 (1)  V-C 0 (1)  L-T 0 (1)  L-C 0 (1)  T-C 0 (4)
+-- the region-to-code table: held-out R2 at which each crop reads the piece's directions (median over codes and views; - where the piece has none)
+   ceiling (a)
+      brain                      V 0.56  L 0.69  T 0.89  C 0.89
+      ventricle                  V 0.50  L 0.57  T 0.28  C 0.26
+      thickness + lr + sulcal    V 0.06  L 0.07  T 0.70  C 0.72
+      burden                     V 0.03  L 0.37  T -0.10  C -0.10
+      temporal                   V 0.02  L -0.01  T 0.75  C -0.06
+   ceiling (b)
+      brain                      V 0.56  L 0.68  T 0.84  C 0.86
+      ventricle                  V 0.51  L 0.57  T 0.31  C 0.29
+      thickness + lr + sulcal    V 0.08  L 0.09  T 0.65  C 0.68
+      burden                     V 0.02  L 0.38  T -0.03  C -0.06
+      temporal                   V 0.01  L -0.01  T 0.68  C -0.01
+   ceiling (c)
+      brain                      V 0.63  L 0.71  T 0.86  C 0.90
+      ventricle                  V 0.36  L 0.40  T 0.20  C 0.18
+      thickness + lr + sulcal    V 0.02  L 0.05  T 0.62  C 0.63
+      burden                     V 0.01  L 0.38  T -0.00  C -0.04
+      temporal                   V 0.00  L -0.01  T 0.62  C -0.03
+   M10
+      brain                      V 0.55  L 0.66  T 0.87  C 0.87
+      ventricle                  V 0.51  L 0.49  T 0.64  C 0.62
+      thickness + lr + sulcal    V 0.05  L 0.08  T 0.74  C 0.70
+      burden                     V 0.02  L 0.52  T 0.11  C 0.11
+      temporal                   V -0.01  L -0.02  T 0.69  C -0.08
+   AE10
+      brain                      V 0.50  L 0.60  T 0.79  C 0.84
+      ventricle                  V 0.56  L 0.54  T 0.55  C 0.57
+      thickness + lr + sulcal    V 0.06  L 0.04  T 0.60  C 0.57
+      burden                     V 0.22  L 0.24  T 0.59  C 0.60
+      temporal                   V -0.02  L -0.03  T 0.39  C 0.05
+   FLOOR
+      brain                      V 0.27  L 0.33  T 0.43  C 0.51
+      ventricle                  V  -    L  -    T  -    C  -  
+      thickness + lr + sulcal    V 0.06  L 0.05  T 0.25  C 0.30
+      burden                     V 0.10  L 0.13  T 0.27  C 0.30
+      temporal                   V -0.03  L -0.01  T 0.11  C -0.01
+   C8
+      brain                      V 0.49  L 0.68  T 0.92  C 0.92
+      ventricle                  V 0.58  L 0.60  T 0.64  C 0.67
+      thickness + lr + sulcal    V 0.08  L 0.08  T 0.74  C 0.73
+      burden                     V -0.01  L 0.43  T 0.01  C 0.02
+      temporal                   V -0.02  L -0.03  T 0.74  C -0.11
+   CROP
+      brain                      V 0.74  L 0.72  T 0.74  C 0.76
+      ventricle                  V 0.53  L 0.57  T 0.33  C 0.38
+      thickness + lr + sulcal    V 0.05  L 0.08  T 0.64  C 0.60
+      burden                     V 0.05  L 0.40  T 0.11  C 0.11
+      temporal                   V -0.01  L -0.01  T 0.41  C 0.04
+   CROP_FLOOR
+      brain                      V  -    L  -    T  -    C  -  
+      ventricle                  V  -    L  -    T  -    C  -  
+      thickness + lr + sulcal    V  -    L  -    T  -    C  -  
+      burden                     V  -    L  -    T  -    C  -  
+      temporal                   V 0.00  L 0.01  T 0.14  C 0.02

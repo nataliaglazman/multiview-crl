@@ -1,0 +1,7 @@
+ceiling (a), stage 149's record: matches
+ceiling (b), stage 149's record: matches
+ceiling (c), stage 149's record: matches
+M10 s66, stage 149's record (ranks, dims, coverage, purity, recovered; both views): matches
+stage 149's gate on the rerun ceilings: passes; pieces kept: brain, thickness + lr + sulcal, burden, temporal
+described: M10 s66, every field of stage 149's record: matches
+parity: passes

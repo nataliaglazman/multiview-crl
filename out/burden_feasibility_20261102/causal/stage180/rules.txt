@@ -1,0 +1,15 @@
+== Stage 180: at 1 mm, 64-unit autoencoders against the 20-unit codes (K′ at 64 columns, 20-unit codes padded)
+   gates: precondition C holds; replica of stage 177's V3 (ST128SV, stage 105's kernel, unpadded) max |Δ| 0.0000 holds; readable whole/own 190/38 holds
+   rule L, ST128SV's own part, FLAIR: G = contrastive − 64-unit autoencoders +0.017 [-0.072, +0.108] -> unresolved
+     G20 (against the 20-unit autoencoders) +0.199 [+0.111, +0.284]; share of it closed by width +0.915 [+0.544, +1.557]
+     per seed, FLAIR: c20 0.24/0.12; a20 -0.02/-0.05/-0.02; a64 0.17/0.02/0.16; the 1 mm image .30 (stage 157)
+     described: T1 G +0.086 [-0.008, +0.165], G20 +0.143 [+0.057, +0.217] (c20 0.23/0.04; a20 -0.01/-0.01/-0.01; a64 0.06/0.05/0.04); whole measure, FLAIR G +0.032 [-0.054, +0.117], G20 +0.227 [+0.150, +0.314]
+   rule W1, whole (190 readable): 64 − 20 units (padded) +0.091 [+0.082, +0.102] -> helps; described: M contrastive 20 0.171, autoencoder 20 0.140, 64 0.232; D 64-unit autoencoder − contrastive +0.060 [+0.046, +0.077] (better), at 20 -0.031 [-0.044, -0.016]
+   rule W1, own (38 readable): 64 − 20 units (padded) +0.132 [+0.113, +0.149] -> helps; described: M contrastive 20 0.042, autoencoder 20 0.042, 64 0.173; D 64-unit autoencoder − contrastive +0.132 [+0.110, +0.153] (better), at 20 +0.000 [-0.015, +0.016]
+   described, stage 105's kernel at full width: G +0.062 [-0.029, +0.169], G20 +0.219 [+0.123, +0.311]; ΔW whole +0.030 [+0.020, +0.041], own +0.070 [+0.056, +0.084]
+   described, stage 105's kernel, the 64-unit autoencoders through their top 20 components: G +0.201 [+0.110, +0.284], G20 +0.219 [+0.123, +0.311]; ΔW whole -0.006 [-0.017, +0.005], own -0.000 [-0.011, +0.010]
+   described, 2 mm on stage 175's codes, K′ at 64 columns:
+     whole: ΔW autoencoder +0.086 [+0.076, +0.098], contrastive +0.059 [+0.041, +0.079]; D at 64 +0.026 [+0.003, +0.050], at 20 -0.000 [-0.010, +0.008]
+     own: ΔW autoencoder +0.128 [+0.112, +0.144], contrastive +0.090 [+0.071, +0.105]; D at 64 +0.040 [+0.023, +0.062], at 20 +0.002 [-0.016, +0.020]
+     ST128SV own part, FLAIR: c20 − a20 +0.092 [+0.030, +0.145]; c20 − a64 -0.097 [-0.184, -0.014]; c64 − a64 +0.069 [-0.022, +0.162] (c20 0.07/0.06/0.03; a20 -0.03/-0.02/-0.04; c64 0.29/0.16/0.23; a64 0.16/0.24/0.09)
+   described, K′ − stage 105's kernel on the unpadded 1 mm 20-unit codes: c20 whole +0.000 [-0.001, +0.002]; c20 own +0.002 [+0.001, +0.003]; ae20 whole +0.001 [-0.000, +0.002]; ae20 own +0.003 [+0.002, +0.005]

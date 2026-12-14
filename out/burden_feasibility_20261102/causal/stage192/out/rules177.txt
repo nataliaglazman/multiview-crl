@@ -1,0 +1,115 @@
+== Stage 177: the triple check
+   1 mm contrastive seeds: [42, 1, 2]
+   label check (the manifest's group 0 CN / 1 MCI / 2 AD against DXSUM 1 CN / 2 MCI / 3 dementia, within 180 days): group 0 / DXSUM 1 735; group 0 / DXSUM 2 20; group 0 / DXSUM 3 5; group 0 / DXSUM none 12; group 1 / DXSUM 1 20; group 1 / DXSUM 2 462; group 1 / DXSUM 3 18; group 1 / DXSUM none 6; group 2 / DXSUM 3 133; group 2 / DXSUM none 1
+   V1, X′ (AUC by ranks within folds, 5 repeats): the contrastive code classifies better
+     cn_ad   3mm: contrastive 0.802 vs autoencoder 0.800, ΔAUC +0.002 [-0.032, +0.033] -> unresolved; seeds overlap; SVM -0.068 [-0.115, -0.021]; held-out (n 253) -0.029 [-0.080, +0.019]
+     cn_ad   2mm: contrastive 0.830 vs autoencoder 0.822, ΔAUC +0.008 [-0.020, +0.032] -> unresolved; seeds overlap; SVM -0.025 [-0.061, +0.007]; held-out (n 253) -0.003 [-0.060, +0.053]
+     cn_ad   1mm: contrastive 0.848 vs autoencoder 0.812, ΔAUC +0.036 [+0.007, +0.072] -> contrastive classifies better; seeds contrastive above; SVM +0.019 [-0.019, +0.051]; held-out (n 253) +0.044 [-0.021, +0.103]
+       FreeSurfer's anchors on their 658 subjects: AUC 0.925; code − anchors: contrastive 3mm -0.134 [-0.170, -0.094]; autoencoder 3mm -0.115 [-0.160, -0.076]; contrastive 2mm -0.092 [-0.134, -0.054]; autoencoder 2mm -0.101 [-0.143, -0.065]; contrastive 1mm -0.070 [-0.104, -0.035]; autoencoder 1mm -0.115 [-0.159, -0.081]
+       resolution: contrastive 1mm − 2mm +0.018 [-0.002, +0.042]; contrastive 2mm − 3mm_full +0.005 [-0.017, +0.028]; autoencoder 1mm − 2mm -0.011 [-0.022, -0.001]; autoencoder 2mm − 3mm_full +0.022 [+0.008, +0.037]
+     cn_mci  3mm: contrastive 0.639 vs autoencoder 0.641, ΔAUC -0.001 [-0.022, +0.022] -> level; seeds overlap; SVM -0.005 [-0.028, +0.016]; held-out (n 360) +0.000 [-0.043, +0.043]
+     cn_mci  2mm: contrastive 0.660 vs autoencoder 0.658, ΔAUC +0.003 [-0.022, +0.025] -> level; seeds overlap; SVM -0.006 [-0.027, +0.016]; held-out (n 360) -0.005 [-0.041, +0.041]
+     cn_mci  1mm: contrastive 0.666 vs autoencoder 0.646, ΔAUC +0.020 [-0.002, +0.041] -> unresolved; seeds contrastive above; SVM +0.017 [-0.004, +0.039]; held-out (n 360) +0.000 [-0.046, +0.047]
+       FreeSurfer's anchors on their 920 subjects: AUC 0.664; code − anchors: contrastive 3mm -0.034 [-0.065, -0.001]; autoencoder 3mm -0.036 [-0.067, -0.004]; contrastive 2mm -0.010 [-0.047, +0.020]; autoencoder 2mm -0.014 [-0.050, +0.021]; contrastive 1mm -0.001 [-0.040, +0.032]; autoencoder 1mm -0.023 [-0.060, +0.006]
+       resolution: contrastive 1mm − 2mm +0.005 [-0.011, +0.023]; contrastive 2mm − 3mm_full +0.008 [-0.008, +0.022]; autoencoder 1mm − 2mm -0.012 [-0.021, -0.001]; autoencoder 2mm − 3mm_full +0.017 [+0.002, +0.031]
+     mci_ad  3mm: contrastive 0.668 vs autoencoder 0.669, ΔAUC -0.001 [-0.044, +0.037] -> unresolved; seeds overlap; SVM -0.021 [-0.072, +0.033]; held-out (n 179) +0.011 [-0.074, +0.112]
+     mci_ad  2mm: contrastive 0.679 vs autoencoder 0.686, ΔAUC -0.008 [-0.039, +0.031] -> unresolved; seeds overlap; SVM +0.010 [-0.034, +0.068]; held-out (n 179) +0.007 [-0.068, +0.092]
+     mci_ad  1mm: contrastive 0.694 vs autoencoder 0.669, ΔAUC +0.025 [-0.012, +0.062] -> unresolved; seeds overlap; SVM +0.061 [+0.006, +0.113]; held-out (n 179) +0.049 [-0.042, +0.118]
+       FreeSurfer's anchors on their 460 subjects: AUC 0.817; code − anchors: contrastive 3mm -0.166 [-0.211, -0.111]; autoencoder 3mm -0.126 [-0.171, -0.079]; contrastive 2mm -0.138 [-0.186, -0.091]; autoencoder 2mm -0.105 [-0.149, -0.056]; contrastive 1mm -0.112 [-0.158, -0.067]; autoencoder 1mm -0.123 [-0.171, -0.080]
+       resolution: contrastive 1mm − 2mm +0.016 [-0.019, +0.049]; contrastive 2mm − 3mm_full -0.017 [-0.045, +0.017]; autoencoder 1mm − 2mm -0.017 [-0.029, +0.005]; autoencoder 2mm − 3mm_full +0.017 [-0.003, +0.034]
+   V2, WMH at 2mm (rule C): not confirmed
+     a_both_views           C 0.223 vs AE 0.277, Δ -0.054 [-0.090, -0.014]
+     a_both_views_old_kernel C 0.219 vs AE 0.277, Δ -0.058 [-0.096, -0.015]
+     b_linear|T1            C 0.205 vs AE 0.149, Δ +0.056 [+0.025, +0.085]
+     c_fold_repeats|T1      C 0.210 vs AE 0.148, Δ +0.062 [+0.030, +0.093]
+     d_heldout|T1           C 0.196 vs AE 0.141, Δ +0.055 [+0.005, +0.113], n 376
+     e_same_visit|T1        C 0.203 vs AE 0.139, Δ +0.064 [+0.029, +0.099], n 1265
+     b_linear|FLAIR         C 0.207 vs AE 0.170, Δ +0.037 [+0.013, +0.073]
+     c_fold_repeats|FLAIR   C 0.215 vs AE 0.170, Δ +0.045 [+0.016, +0.083]
+     d_heldout|FLAIR        C 0.225 vs AE 0.167, Δ +0.058 [+0.006, +0.126], n 376
+     e_same_visit|FLAIR     C 0.211 vs AE 0.153, Δ +0.058 [+0.025, +0.097], n 1265
+     check S 2mm_s42        both +0.254; T1 +0.256; FLAIR +0.235 -> passes
+     check S 2mm_s1         both +0.219; T1 +0.189; FLAIR +0.205 -> passes
+     check S 2mm_s2         both +0.223; T1 +0.208; FLAIR +0.211 -> passes
+     check S ae96u20_s42    both +0.277; T1 +0.151; FLAIR +0.169 -> passes
+     check S ae96u20_s1     both +0.294; T1 +0.172; FLAIR +0.175 -> passes
+     check S ae96u20_s2     both +0.267; T1 +0.144; FLAIR +0.139 -> passes
+   V2, WMH at 1mm (described, provisional): not confirmed
+     a_both_views           C 0.307 vs AE 0.285, Δ +0.022 [-0.017, +0.069]
+     a_both_views_old_kernel C 0.300 vs AE 0.284, Δ +0.016 [-0.025, +0.062]
+     b_linear|T1            C 0.256 vs AE 0.145, Δ +0.112 [+0.083, +0.149]
+     c_fold_repeats|T1      C 0.277 vs AE 0.152, Δ +0.125 [+0.093, +0.162]
+     d_heldout|T1           C 0.290 vs AE 0.124, Δ +0.166 [+0.109, +0.222], n 376
+     e_same_visit|T1        C 0.271 vs AE 0.152, Δ +0.119 [+0.079, +0.159], n 1265
+     b_linear|FLAIR         C 0.282 vs AE 0.152, Δ +0.129 [+0.092, +0.166]
+     c_fold_repeats|FLAIR   C 0.303 vs AE 0.144, Δ +0.158 [+0.119, +0.198]
+     d_heldout|FLAIR        C 0.307 vs AE 0.148, Δ +0.159 [+0.086, +0.229], n 376
+     e_same_visit|FLAIR     C 0.297 vs AE 0.129, Δ +0.168 [+0.124, +0.206], n 1265
+     check S 1mm_s42        both +0.307; T1 +0.274; FLAIR +0.298 -> passes
+     check S 1mm_s1         both +0.400; T1 +0.384; FLAIR +0.390 -> passes
+     check S 1mm_s2         both +0.292; T1 +0.261; FLAIR +0.278 -> passes
+     check S ae192u20_s42   both +0.285; T1 +0.153; FLAIR +0.167 -> passes
+     check S ae192u20_s1    both +0.301; T1 +0.159; FLAIR +0.144 -> passes
+     check S ae192u20_s2    both +0.258; T1 +0.143; FLAIR +0.137 -> passes
+     FreeSurfer's whole table (1 columns) reads WMH at -0.001 (ridge -0.000) on its 1367 subjects
+   V3, FreeSurfer's T1 hypointensity (ST128SV), T1 | FLAIR; '|both' = both views side by side:
+     whole 2mm_s42            +0.330 | +0.311
+     whole 2mm_s1             +0.262 | +0.299
+     whole 2mm_s2             +0.271 | +0.263
+     whole ae96u20_s42        +0.250 | +0.210
+     whole ae96u20_s1         +0.242 | +0.194
+     whole ae96u20_s2         +0.248 | +0.142
+     whole 1mm_s42            +0.377 | +0.389
+     whole 1mm_s1             +0.493 | +0.468
+     whole 1mm_s2             +0.329 | +0.391
+     whole ae192u20_s42       +0.235 | +0.206
+     whole ae192u20_s1        +0.247 | +0.176
+     whole ae192u20_s2        +0.242 | +0.188
+     whole 2mm_s42|both       +0.179 | +0.179
+     whole 2mm_s1|both        +0.263 | +0.263
+     whole 2mm_s2|both        +0.285 | +0.285
+     whole ae96u20_s42|both   +0.315 | +0.315
+     whole ae96u20_s1|both    +0.366 | +0.366
+     whole ae96u20_s2|both    +0.236 | +0.236
+     whole 1mm_s42|both       +0.377 | +0.377
+     whole 1mm_s1|both        +0.444 | +0.444
+     whole 1mm_s2|both        +0.001 | +0.001
+     whole ae192u20_s42|both  +0.348 | +0.348
+     whole ae192u20_s1|both   +0.322 | +0.322
+     whole ae192u20_s2|both   +0.335 | +0.335
+     check S (whole): fails: 2mm_s42, 2mm_s1, 1mm_s1, 1mm_s2
+     own   2mm_s42            +0.099 | +0.136
+     own   2mm_s1             +0.052 | +0.084
+     own   2mm_s2             +0.052 | +0.074
+     own   ae96u20_s42        +0.013 | +0.029
+     own   ae96u20_s1         +0.026 | +0.020
+     own   ae96u20_s2         +0.020 | -0.015
+     own   1mm_s42            +0.142 | +0.185
+     own   1mm_s1             +0.288 | +0.295
+     own   1mm_s2             +0.105 | +0.189
+     own   ae192u20_s42       +0.020 | +0.026
+     own   ae192u20_s1        +0.016 | -0.015
+     own   ae192u20_s2        +0.023 | +0.025
+     own   2mm_s42|both       -0.060 | -0.060
+     own   2mm_s1|both        +0.084 | +0.084
+     own   2mm_s2|both        +0.071 | +0.071
+     own   ae96u20_s42|both   +0.092 | +0.092
+     own   ae96u20_s1|both    +0.166 | +0.166
+     own   ae96u20_s2|both    -0.040 | -0.040
+     own   1mm_s42|both       +0.146 | +0.146
+     own   1mm_s1|both        +0.225 | +0.225
+     own   1mm_s2|both        -0.149 | -0.149
+     own   ae192u20_s42|both  +0.166 | +0.166
+     own   ae192u20_s1|both   +0.093 | +0.093
+     own   ae192u20_s2|both   +0.127 | +0.127
+     check S (own): fails: 2mm_s42, ae96u20_s2, 1mm_s42, 1mm_s1, 1mm_s2
+   V4, stages 154 and 157 re-read; replica with the old readout holds (largest gap 0.0000, limit 0.005)
+     154 old   same ae64 G +0.140 [+0.125, +0.154]; ae16 G +0.103 [+0.092, +0.114]
+     154 old   both ae64 G +0.062 [+0.045, +0.078]; ae16 G +0.005 [-0.008, +0.018]
+     157 old   2mm: same G +0.126 [+0.116, +0.137]; both G +0.040 [+0.030, +0.051]
+     157 old   1mm: same G +0.120 [+0.110, +0.131]; both G -0.052 [-0.065, -0.038]
+     154 prime same ae64 G +0.140 [+0.125, +0.154]; ae16 G +0.103 [+0.092, +0.114]
+     154 prime both ae64 G +0.069 [+0.053, +0.085]; ae16 G +0.014 [+0.001, +0.026]
+     157 prime 2mm: same G +0.126 [+0.116, +0.137]; both G +0.062 [+0.053, +0.073]
+     157 prime 1mm: same G +0.120 [+0.110, +0.131]; both G -0.010 [-0.022, +0.004]
+     -> stage 154's V reading stands under K'

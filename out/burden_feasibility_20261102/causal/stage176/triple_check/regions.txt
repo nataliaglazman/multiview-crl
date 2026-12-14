@@ -1,0 +1,56 @@
+== t1: brain 146969, shell (<=4 mm from edge) 24358, ventricle-like (darkest 5%, >16 mm deep) 1553
+   region means in units of the map's RMS over the brain: shell / ventricle-like / other deep
+   age      vox   rms 0.0418 (1.00 of age's image map) | shell +0.32 (neg 35%) | ventricle-like -0.48 | other deep -0.44
+   age      dec_C rms 0.0346 (0.83 of age's image map) | shell +0.11 (neg 47%) | ventricle-like -0.08 | other deep -0.32
+   age      dec_A rms 0.0377 (0.90 of age's image map) | shell +0.28 (neg 38%) | ventricle-like -0.65 | other deep -0.37
+   sex      vox   rms 0.2058 (4.92 of age's image map) | shell +1.35 (neg 7%) | ventricle-like -0.36 | other deep -0.15
+   sex      dec_C rms 0.1794 (4.29 of age's image map) | shell +1.52 (neg 6%) | ventricle-like +0.00 | other deep -0.28
+   sex      dec_A rms 0.1892 (4.52 of age's image map) | shell +1.50 (neg 5%) | ventricle-like -0.08 | other deep -0.24
+   mmse     vox   rms 0.0391 (0.93 of age's image map) | shell -0.08 (neg 54%) | ventricle-like +0.22 | other deep -0.41
+   mmse     dec_C rms 0.0220 (0.53 of age's image map) | shell -0.94 (neg 84%) | ventricle-like -0.46 | other deep -0.41
+   mmse     dec_A rms 0.0318 (0.76 of age's image map) | shell -0.45 (neg 70%) | ventricle-like -1.01 | other deep -0.43
+   nfl      vox   rms 0.0424 (1.01 of age's image map) | shell +0.35 (neg 39%) | ventricle-like -0.73 | other deep -0.21
+   nfl      dec_C rms 0.0227 (0.54 of age's image map) | shell +0.34 (neg 33%) | ventricle-like -0.77 | other deep -0.35
+   nfl      dec_A rms 0.0327 (0.78 of age's image map) | shell +0.37 (neg 34%) | ventricle-like -0.59 | other deep -0.34
+   ptau217  vox   rms 0.0384 (0.92 of age's image map) | shell +0.13 (neg 45%) | ventricle-like -0.88 | other deep -0.19
+   ptau217  dec_C rms 0.0200 (0.48 of age's image map) | shell -0.21 (neg 59%) | ventricle-like -0.92 | other deep -0.41
+   ptau217  dec_A rms 0.0262 (0.63 of age's image map) | shell +0.22 (neg 41%) | ventricle-like -1.07 | other deep -0.47
+   null SD medians over the brain: voxel vs decoded (C, A)
+   age      voxel 0.0110  C 0.0033 (0.30)  A 0.0039 (0.36)
+   sex      voxel 0.0359  C 0.0106 (0.29)  A 0.0129 (0.36)
+   mmse     voxel 0.0197  C 0.0057 (0.29)  A 0.0068 (0.35)
+   nfl      voxel 0.0292  C 0.0082 (0.28)  A 0.0100 (0.34)
+   ptau217  voxel 0.0277  C 0.0082 (0.29)  A 0.0098 (0.35)
+   before/after age     : max |shift| 8.6% of the grey range, 99th pct 5.2%
+   before/after sex     : max |shift| 32.9% of the grey range, 99th pct 21.8%
+   before/after mmse    : max |shift| 4.6% of the grey range, 99th pct 3.2%
+   before/after nfl     : max |shift| 5.9% of the grey range, 99th pct 3.9%
+   before/after ptau217 : max |shift| 4.8% of the grey range, 99th pct 3.4%
+== flair: brain 152570, shell (<=4 mm from edge) 25144, ventricle-like (darkest 5%, >16 mm deep) 2811
+   region means in units of the map's RMS over the brain: shell / ventricle-like / other deep
+   age      vox   rms 0.0441 (1.00 of age's image map) | shell +0.13 (neg 42%) | ventricle-like -1.00 | other deep -0.07
+   age      dec_C rms 0.0356 (0.81 of age's image map) | shell +0.18 (neg 43%) | ventricle-like -0.95 | other deep -0.04
+   age      dec_A rms 0.0396 (0.90 of age's image map) | shell +0.21 (neg 38%) | ventricle-like -1.31 | other deep -0.14
+   sex      vox   rms 0.1983 (4.49 of age's image map) | shell +1.56 (neg 5%) | ventricle-like -0.86 | other deep -0.14
+   sex      dec_C rms 0.1670 (3.78 of age's image map) | shell +1.62 (neg 4%) | ventricle-like -0.86 | other deep +0.09
+   sex      dec_A rms 0.1735 (3.93 of age's image map) | shell +1.53 (neg 5%) | ventricle-like -0.74 | other deep -0.26
+   mmse     vox   rms 0.0379 (0.86 of age's image map) | shell -0.13 (neg 57%) | ventricle-like -0.26 | other deep -0.24
+   mmse     dec_C rms 0.0213 (0.48 of age's image map) | shell -0.73 (neg 83%) | ventricle-like -1.11 | other deep -0.30
+   mmse     dec_A rms 0.0270 (0.61 of age's image map) | shell -0.30 (neg 67%) | ventricle-like -1.80 | other deep -0.20
+   nfl      vox   rms 0.0475 (1.08 of age's image map) | shell +0.54 (neg 32%) | ventricle-like -1.56 | other deep -0.20
+   nfl      dec_C rms 0.0223 (0.51 of age's image map) | shell +0.47 (neg 27%) | ventricle-like -1.79 | other deep -0.16
+   nfl      dec_A rms 0.0358 (0.81 of age's image map) | shell +0.74 (neg 25%) | ventricle-like -1.83 | other deep -0.30
+   ptau217  vox   rms 0.0437 (0.99 of age's image map) | shell +0.20 (neg 45%) | ventricle-like -1.18 | other deep -0.08
+   ptau217  dec_C rms 0.0199 (0.45 of age's image map) | shell +0.01 (neg 51%) | ventricle-like -1.94 | other deep -0.20
+   ptau217  dec_A rms 0.0295 (0.67 of age's image map) | shell +0.31 (neg 42%) | ventricle-like -1.63 | other deep -0.22
+   null SD medians over the brain: voxel vs decoded (C, A)
+   age      voxel 0.0107  C 0.0026 (0.24)  A 0.0029 (0.27)
+   sex      voxel 0.0349  C 0.0079 (0.23)  A 0.0089 (0.25)
+   mmse     voxel 0.0193  C 0.0044 (0.23)  A 0.0048 (0.25)
+   nfl      voxel 0.0281  C 0.0064 (0.23)  A 0.0067 (0.24)
+   ptau217  voxel 0.0268  C 0.0064 (0.24)  A 0.0068 (0.25)
+   before/after age     : max |shift| 11.9% of the grey range, 99th pct 5.9%
+   before/after sex     : max |shift| 39.7% of the grey range, 99th pct 25.9%
+   before/after mmse    : max |shift| 5.6% of the grey range, 99th pct 3.7%
+   before/after nfl     : max |shift| 8.2% of the grey range, 99th pct 4.5%
+   before/after ptau217 : max |shift| 6.5% of the grey range, 99th pct 4.0%

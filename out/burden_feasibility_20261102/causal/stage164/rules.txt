@@ -1,0 +1,74 @@
+Stage 164: is the 2 mm autoencoder's NfL link (stage 159) scanner or age left over? (rules in HANDOFF section 6)
+
+== The synthetic control S164 (10 draws per case): PASSES
+   amended 11 Dec 2026, option (b): the real case rerun at y_real 0.26 (was 0.2); the cell and age draws kept from control.json (094c9e34ecb0)
+   [x] cell: stage 159's pipeline finds the link in >= 8 of 10
+   [x] age: stage 159's pipeline finds the link in >= 8 of 10
+   [x] real: stage 159's pipeline finds the link in >= 8 of 10
+   [x] cell: ACQX explains and AGE does not in >= 8
+   [x] age: AGE explains and ACQX does not in >= 8
+   [x] real: no set explains it in >= 8
+   described (the real case's check as first written): every set 'does not explain' in 6 of 10
+   judged by rule N's verdict: fails
+     [x] cell: stage 159's pipeline finds the link in >= 8 of 10
+     [x] age: stage 159's pipeline finds the link in >= 8 of 10
+     [x] real: stage 159's pipeline finds the link in >= 8 of 10
+     [x] cell: rule N reads 'scanner' in >= 8
+     [x] age: rule N reads 'age' in >= 8
+     [ ] real: rule N reads 'neither, as measured' in >= 8
+   rule N per case: {'cell': {'scanner': 8, 'jointly': 1, 'unresolved': 1}, 'age': {'age': 9, 'unresolved': 1}, 'real': {'neither, as measured': 7, 'unresolved': 3}}; real-case draws with a false 'explains': 0
+   cell: ACQX {'does not explain': 1, 'explains': 8, 'partly': 1}; QC {'does not explain': 10}; AGE {'does not explain': 9, 'partly': 1}; ALL {'explains': 9, 'partly': 1}
+   age: ACQX {'does not explain': 10}; QC {'does not explain': 10}; AGE {'explains': 9, 'partly': 1}; ALL {'explains': 7, 'partly': 3}
+   real: ACQX {'does not explain': 7, 'partly': 3}; QC {'does not explain': 8, 'partly': 2}; AGE {'does not explain': 8, 'partly': 2}; ALL {'does not explain': 7, 'partly': 3}
+
+== ADNI at 2 mm (stage 159's subjects and pipeline)
+   replicas: pass (facts {'kept': 792, 'train': 573, 'columns': 254, 'acq_columns': 67, 'nfl': 389}; NfL cells equal to stage 159's: True)
+   ACQX 54 columns {'site x phase': {'cells': 109, 'kept': 39, 'subjects_in_kept': 540}, 'T1 x FLAIR protocol': {'cells': 47, 'kept': 13, 'subjects_in_kept': 724}, 'field x phase': {'cells': 2, 'kept': 2, 'subjects_in_kept': 792}}; QC 17, AGE 9; medians set {'scan statistics': 0, 'centroids': 0, 'manifest': 0}
+   no set: AE20 partial R2 ['0.057', '0.058', '0.058'], p ['0.0045', '0.0045', '0.0025']
+   rule E (r = AE20's mean partial R2 with the set over without; shuffled: 20 row-permuted copies):
+     ACQX: DOES NOT EXPLAIN  r 1.14 (shuffled min 0.58, median 0.99); partial R2 ['0.065', '0.066', '0.065']; p ['0.0010', '0.0015', '0.0015']
+     QC: PARTLY  r 0.54 (shuffled min 0.80, median 0.96); partial R2 ['0.034', '0.032', '0.027']; p ['0.0635', '0.0880', '0.1624']
+     AGE: DOES NOT EXPLAIN  r 1.08 (shuffled min 0.86, median 0.99); partial R2 ['0.061', '0.061', '0.064']; p ['0.0030', '0.0035', '0.0020']
+     ALL: PARTLY  r 0.68 (shuffled min 0.46, median 0.96); partial R2 ['0.042', '0.037', '0.039']; p ['0.0545', '0.0895', '0.0730']
+   rule N: UNRESOLVED (declared 11 Dec: no set takes the link, but the test cannot confirm it stands beyond all of them)
+   described:
+     view split: both (with ALL: neither alone)
+       none|AE20_s1|T1: 0.048 (p 0.0095)
+       none|AE20_s1|FLAIR: 0.044 (p 0.0205)
+       none|AE20_s2|T1: 0.046 (p 0.0110)
+       none|AE20_s2|FLAIR: 0.048 (p 0.0090)
+       none|AE20_s42|T1: 0.051 (p 0.0075)
+       none|AE20_s42|FLAIR: 0.044 (p 0.0175)
+       ALL|AE20_s1|T1: 0.044 (p 0.0465)
+       ALL|AE20_s1|FLAIR: 0.035 (p 0.1024)
+       ALL|AE20_s2|T1: 0.041 (p 0.0540)
+       ALL|AE20_s2|FLAIR: 0.029 (p 0.1839)
+       ALL|AE20_s42|T1: 0.037 (p 0.0890)
+       ALL|AE20_s42|FLAIR: 0.040 (p 0.0530)
+     QC part SCAN: r 0.84, p ['0.0125', '0.0105', '0.0130']
+     QC part POSMASK: r 0.73, p ['0.0185', '0.0250', '0.0370']
+     C20 with none: 0.021 (p 0.251), 0.006 (p 0.847), 0.004 (p 0.935)
+     C20 with ACQX: 0.027 (p 0.153), 0.007 (p 0.847), 0.005 (p 0.906)
+     C20 with QC: 0.016 (p 0.444), 0.011 (p 0.654), 0.005 (p 0.912)
+     C20 with AGE: 0.032 (p 0.077), 0.010 (p 0.682), 0.004 (p 0.933)
+     C20 with ALL: 0.009 (p 0.782), 0.015 (p 0.551), 0.012 (p 0.688)
+     FLOOR with none: 0.010 (p 0.666), 0.015 (p 0.435), 0.019 (p 0.295)
+     FLOOR with ACQX: 0.015 (p 0.479), 0.012 (p 0.611), 0.028 (p 0.137)
+     FLOOR with QC: 0.032 (p 0.088), 0.012 (p 0.582), 0.009 (p 0.734)
+     FLOOR with AGE: 0.006 (p 0.884), 0.015 (p 0.463), 0.020 (p 0.314)
+     FLOOR with ALL: 0.021 (p 0.356), 0.003 (p 0.986), 0.015 (p 0.552)
+     AE96 with none: 0.057 (p 0.003)
+     AE96 with ACQX: 0.069 (p 0.001)
+     AE96 with QC: 0.043 (p 0.023)
+     AE96 with AGE: 0.056 (p 0.004)
+     AE96 with ALL: 0.047 (p 0.033)
+     NfL as ranks: none|AE20_s1 0.053 (p 0.0075), none|AE20_s2 0.054 (p 0.0060), none|AE20_s42 0.055 (p 0.0035), ALL|AE20_s1 0.039 (p 0.0775), ALL|AE20_s2 0.034 (p 0.1119), ALL|AE20_s42 0.036 (p 0.0960)
+     largest stratum ADNI3|3T (n 297): 0.048 (p 0.0430), 0.053 (p 0.0265), 0.053 (p 0.0280)
+     K = 3 / 10: none|AE20_s1|K=3 0.044 (p 0.005); none|AE20_s1|K=10 0.067 (p 0.024); none|AE20_s2|K=3 0.043 (p 0.003); none|AE20_s2|K=10 0.069 (p 0.014); none|AE20_s42|K=3 0.054 (p 0.001); none|AE20_s42|K=10 0.060 (p 0.040); ALL|AE20_s1|K=3 0.014 (p 0.291); ALL|AE20_s1|K=10 0.051 (p 0.177); ALL|AE20_s2|K=3 0.007 (p 0.576); ALL|AE20_s2|K=10 0.057 (p 0.126); ALL|AE20_s42|K=3 0.025 (p 0.091); ALL|AE20_s42|K=10 0.050 (p 0.207)
+     leak (F and the set predict L): none -0.125, ACQX -0.182, QC -0.192, AGE -0.155, ALL -0.291
+     MDE: none|AE20_s1 0.03, none|AE20_s2 0.05, none|AE20_s42 0.05, ACQX|AE20_s1 0.05, ACQX|AE20_s2 0.03, ACQX|AE20_s42 0.03, QC|AE20_s1 0.05, QC|AE20_s2 0.05, QC|AE20_s42 0.05, AGE|AE20_s1 0.05, AGE|AE20_s2 0.05, AGE|AE20_s42 0.03, ALL|AE20_s1 0.05, ALL|AE20_s2 0.03, ALL|AE20_s42 0.05
+     AE20_s1 directions: 1: 0.030 [ACQX -0.04, QC 0.58, AGE -0.04]; 2: 0.010 [ACQX -0.03, QC 0.14, AGE -0.03]; 3: 0.000 [ACQX -0.03, QC 0.21, AGE -0.05]; 4: 0.008 [ACQX -0.02, QC 0.39, AGE -0.04]; 5: 0.005 [ACQX -0.05, QC 0.04, AGE -0.04]
+     AE20_s2 directions: 1: 0.038 [ACQX -0.04, QC 0.65, AGE -0.04]; 2: 0.000 [ACQX -0.02, QC 0.04, AGE -0.04]; 3: 0.004 [ACQX -0.14, QC 0.09, AGE -0.04]; 4: 0.009 [ACQX -0.04, QC 0.49, AGE -0.05]; 5: 0.006 [ACQX -0.05, QC 0.05, AGE -0.03]
+     AE20_s42 directions: 1: 0.041 [ACQX -0.04, QC 0.64, AGE -0.02]; 2: 0.000 [ACQX -0.01, QC 0.05, AGE -0.05]; 3: 0.009 [ACQX -0.03, QC 0.32, AGE -0.03]; 4: 0.000 [ACQX -0.05, QC 0.21, AGE -0.04]; 5: 0.006 [ACQX -0.02, QC 0.12, AGE -0.04]
+     plasma draw to T1: n 389, median 28 days (IQR 15–50, max 169); {'plasma ADNI3 / MRI ADNI3': 297, 'plasma ADNI4 / MRI ADNI4': 92}
+

@@ -1,0 +1,23 @@
+Stage 105's kernel (K, panel_check.LooKernel: unpenalized least squares, then RBF kernel ridge on the residual) and
+the same with ridge first (K', stage 177's amendment A1), on synthetic codes at stage 175's split (710 training, 272
+held-out subjects). The target depends on 3 of the code's columns (true R2 .20) or on none; every other column is pure
+noise, so any fall from 20 to 64 to 512 columns is the readout's. Run 11 Dec about 07:50 on the PC, no ADNI data:
+  python out/burden_feasibility_20261102/causal/stage180/readout_sim.py                      (from the repo root)
+  python out/burden_feasibility_20261102/causal/stage180/readout_sim2.py out/burden_feasibility_20261102/causal/stage180/readout_sim.py
+
+readout_sim.py (mean held-out R2 over 4 draws):
+       gaussian      null | p= 20: K -0.044  K' -0.041 | p= 64: K -0.142  K' -0.092 | p=512: K -2.599  K' -0.190
+       gaussian    linear | p= 20: K +0.150  K' +0.151 | p= 64: K +0.054  K' +0.079 | p=512: K -1.867  K' -0.015
+       gaussian nonlinear | p= 20: K -0.006  K' -0.010 | p= 64: K -0.091  K' -0.050 | p=512: K -2.435  K' -0.174
+ student-t 3 df      null | p= 20: K -0.051  K' -0.046 | p= 64: K -0.146  K' -0.089 | p=512: K -2.987  K' -0.153
+ student-t 3 df    linear | p= 20: K +0.163  K' +0.164 | p= 64: K +0.101  K' +0.123 | p=512: K -2.167  K' -0.004
+ student-t 3 df nonlinear | p= 20: K -0.005  K' +0.001 | p= 64: K -0.164  K' -0.087 | p=512: K -3.234  K' -0.176
+
+readout_sim2.py (K' with the kernel stage's penalty grid as run, .01-1, and widened to 1000; 3 draws, gaussian):
+   null K' kernel penalty      as run (.01-1) | p= 20 -0.049 | p= 64 -0.096 | p=512 -0.189
+   null K' kernel penalty  widened (.01-1000) | p= 20 -0.009 | p= 64 -0.038 | p=512 -0.123
+ linear K' kernel penalty      as run (.01-1) | p= 20 +0.145 | p= 64 +0.067 | p=512 -0.025
+ linear K' kernel penalty  widened (.01-1000) | p= 20 +0.165 | p= 64 +0.098 | p=512 +0.012
+
+Reading: a code read at 64 columns pays about .07-.10 of R2 against the same information read at 20, under K or K',
+whatever the kernel grid. Comparisons across widths need equal column counts (stage 180 pads 20-unit codes to 64).

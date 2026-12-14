@@ -1,0 +1,24 @@
+/home/ng24/miniconda3/envs/monai_env/lib/python3.12/site-packages/dateutil/tz/tz.py:37: DeprecationWarning: datetime.datetime.utcfromtimestamp() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.fromtimestamp(timestamp, datetime.UTC).
+  EPOCH = datetime.datetime.utcfromtimestamp(0)
+----------------------------------------------------------------------
+Ran 5 tests in 14.624s
+
+OK
+== Stage 158: stage 156's step A with only the shared atrophy removed (k = 1 ruled; k = 2, 3 described)
+-- synthetic control (stage 145's problem; its pieces under all-others: g1)
+   first shared score's share of the balanced variance: 0.30
+   k = 1: 1 pieces: g1
+control: fails: A158 on ADNI is described only (at least 4 pieces at k = 1)
+-- ADNI: first shared scores' shares of the balanced variance: 0.40 0.10 0.05
+-- ANAT (k = 1), step A: 2 crops, 1 pieces; shows nowhere: g2
+   g1                       shows in  2: A B  given (nothing)
+   unique R2 (lower view; * shows)         A       B
+   g1                                 +0.20*  +0.20*
+   g2                                 +0.05   +0.05 
+   stability: 0 group-crop entries within 0.03 of the line
+   at line 0.08: 1 pieces: g1
+   at line 0.12: 1 pieces: g1
+A158 (described) (ANAT): 1 pieces: they do not
+   k = 2      1 pieces: g1
+   stage 156  0 pieces: 
+   best crop per group at k = 1: g1 A +0.20; g2 A +0.05

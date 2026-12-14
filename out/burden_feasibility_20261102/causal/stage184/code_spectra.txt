@@ -1,0 +1,13 @@
+code spectra (synthetic main bank; medians over seeds and views; shares of the total variance)
+  8 units, raw covariance contrastive: 95% in 4, 99% in 7 directions; participation ratio 1.6; smallest 0.0073; last four 0.0432
+  8 units, raw covariance autoencoder: 95% in 4, 99% in 6 directions; participation ratio 2.5; smallest 0.0030; last four 0.0425
+  8 units, correlation    contrastive: 95% in 4, 99% in 7 directions; participation ratio 2.3; smallest 0.0059; last four 0.0452
+  8 units, correlation    autoencoder: 95% in 5, 99% in 7 directions; participation ratio 3.3; smallest 0.0030; last four 0.0644
+ 10 units, raw covariance contrastive: 95% in 5, 99% in 9 directions; participation ratio 2.1; smallest 0.0055; last four 0.0308
+ 10 units, raw covariance autoencoder: 95% in 4, 99% in 7 directions; participation ratio 2.6; smallest 0.0014; last four 0.0155
+ 10 units, correlation    contrastive: 95% in 5, 99% in 9 directions; participation ratio 2.8; smallest 0.0041; last four 0.0322
+ 10 units, correlation    autoencoder: 95% in 5, 99% in 8 directions; participation ratio 3.4; smallest 0.0014; last four 0.0195
+ 16 units, raw covariance contrastive: 95% in 10, 99% in 14 directions; participation ratio 2.3; smallest 0.0027; last four 0.0192
+ 16 units, raw covariance autoencoder: 95% in 5, 99% in 9 directions; participation ratio 2.8; smallest 0.0005; last four 0.0030
+ 16 units, correlation    contrastive: 95% in 10, 99% in 14 directions; participation ratio 4.6; smallest 0.0026; last four 0.0208
+ 16 units, correlation    autoencoder: 95% in 6, 99% in 10 directions; participation ratio 3.7; smallest 0.0004; last four 0.0031

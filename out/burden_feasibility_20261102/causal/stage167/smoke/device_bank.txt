@@ -1,0 +1,2 @@
+device bank (2000, 2, 64, 64, 64) per view; batches identical: 6 of 6
+DEVICE BANK MATCHES

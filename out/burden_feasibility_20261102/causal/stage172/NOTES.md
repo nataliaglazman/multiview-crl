@@ -105,3 +105,72 @@ marked where it stands, and the stage's row in section 8 of `HANDOFF.md` changes
   `score_b80.json` and `early_b80.txt`. `wait.sh` skips the runs and exports already here. Its full scoring of all
   ten runs is the record; where the two differ, the full scoring stands. The B80 exports at 40,000 are also stage
   171's reference.
+- **Interim look at the training records, 10 Dec 18:34, before any scoring (described only; no rule changes).** The
+  record is the trainer's ridge R² of the full factor, lower view, median over the factor's entry parcels. It is not
+  the rules' kernel read of each factor's own part against u.
+  - **B80, seeds 166–169 at 74,000 and seed 170 at 66,000:**
+    - sulcal rose from .22–.43 at 40,000 to .51–.68 at 60,000, and since then has levelled at .60–.69;
+    - lr stayed at .85–.89 throughout;
+    - g09's burden read is .59–.64;
+    - no late fall so far.
+  - **D80, seed 166 at 66,000:**
+    - its reads were already high at 20,000: lr .90, sulcal .76, temporal .89, g09 burden .77;
+    - since 40,000 they have fallen: lr .89 → .74, temporal .84 → .72, brain .94 → .88, sulcal .76 → .70. g09's
+      burden read (.75) and burden (.72) held.
+    - This is the late fall the 05:58 risk note named, here in the dense arm. The rules are read at 80,000 as written;
+      the at40000 export shows the 40,000-step state beside them.
+- **A described check of D80 seed 166, set up 10 Dec 18:56, before its run finished.** The user asked for it
+  ("can we do this") after the 18:34 look; the rules are unchanged, and D80's other seeds run as written. When seed
+  166 logs DONE, `early_d80_s166.sh` (0adb3eaf5001, log `early_d80_s166.log`) does three things:
+  - copies the run back, as `wait.sh` would;
+  - exports its four sets;
+  - reads seed 166 at 40,000 and 80,000 with `d80_s166_score.py` (f05234ae846d), into `d80_s166.json` and `d80_s166.txt`.
+
+  The reads are score.py's, unchanged: no described part, and B80 seed 166 beside it once `early_b80.sh` has
+  exported that run. It asks whether the training record's fall after 40,000 is a fall in the rules' own-part reads,
+  and whether g09 holds burden's own part at 40,000. No rule is read from one seed; the full scoring is the record.
+- **The seed-166 check, read 10 Dec 20:16 (`d80_s166.txt`; described, one seed, no rule read):**
+  - **D80 seed 166 holds 57 of 57 at 40,000 and 57 of 57 at 80,000, with every must entry, so it passes both
+    times.** g09–burden's share of u is .89 at 40,000 and .86 at 80,000. Each factor's median share is 1.01–1.80
+    at both steps, falling by at most .07. The training record's fall after 40,000 (18:34; the trainer's linear read
+    of the full factor) therefore does not show in the rules' kernel reads of each factor's own part. That fall is
+    most likely the code turning more non-linear, not content lost.
+  - **B80 seed 166 holds 36 at 40,000 (stage 167's B at seed 166: 36) and 54 at 80,000.**
+    - Sulcal went from 0 to 14 of 15, and lr stayed at 15 of 15. This seed meets R172's per-seed bar for "a race".
+    - g09–ventricle is held at 80,000 (share .66 → .78).
+    - g09–burden is not held (share .03 → .06), so the run fails only on it.
+  - Checked first: every crop zeroes the voxels outside its parcel before the backbone (`cut`), and the dense readout
+    zeroes the cells the parcel does not reach. So g09's burden read comes from g09's own voxels, not from the
+    lesion's site in g10.
+  - D80's blocks are wider than B80's (TwoNN median 4.72 → 5.04 against 3.71 → 4.30). The shift drop at 80,000 is
+    +.205 for D80 and +.227 for B80.
+- **Early read of B80, 10 Dec 21:03 (`early_b80.txt`; the full scoring of all ten runs is the record):**
+  - **R172: the trade was a race; B holds both.** Sulcal / lr held of 15 by seed: 14/15, 15/15, 14/15, 14/15, 15/15.
+  - **L172 (B80): no, 0 of 5 pass.** Held at 80,000: 54, 56, 54, 55, 56 of 57 (at 40,000: 36–39, the same as
+    stage 167's B seed for seed). Every run fails only on g09–burden (share of u .06 at seed 166). g09–ventricle and
+    g10–burden are held in all five.
+  - Floors hold 0. There is no late fall: every factor's median share of u rose from 40,000 to 80,000 (sulcal .35 →
+    1.08).
+- **Read 11 Dec 07:50, from `score.json`'s main scores (written 06:31). The described part, purity and whole-code
+  holds, was still running; `rules.txt` follows when it ends.**
+  - **R172: the trade was a race; B holds both** (sulcal / lr of 15: 14/15, 15/15, 14/15, 14/15, 15/15).
+  - **L172, B80: no** (0 of 5). It holds 54–56 of 57, and every run fails only on g09–burden: share of u .03–.06,
+    and .48 at seed 170.
+  - **L172, D80: yes, each parcel's content as a block** (5 of 5). Every run holds 57 of 57 at 80,000, and at
+    40,000 too. This is the first parcel arm to pass stage 166's rule.
+  - **G172: the dense readout gives g09 its burden** (held in 5 of 5; share of u .85–.88).
+  - **D172: no difference** (D80 − B80 at 80,000: +3, +1, +3, +2, +1; median +2). By 80,000, B80 has caught up on
+    everything but g09–burden. At 40,000 the gap is 57 against 36–39 (described).
+  - Described:
+    - D80's shares of u hold from 40,000 to 80,000 (each factor within .08), although its training record's linear
+      lr read falls from .90 to .66.
+    - D80's g09 loss is .39–.53 with cross-view r .93–.94, against B80's 4.95–5.54 and .42–.68.
+    - T166 is unresolved for both arms: drops +.214 and +.216, against the components' +.289.
+    - The floors hold 0.
+  - Against the 05:51 expectation: R172 was right; L172 for B80 was right; G172 was wrong (expected unresolved or
+    "does not"); D172 at 80,000 matched "unresolved or no difference".
+  - **Stage 179's gate (L172 for D80 = yes) is met.** It still needs the user's OK for the cluster smoke run and the
+    three ADNI jobs.
+- **Full scoring done 11 Dec 10:03 (`rules.txt`, `score.json` with the described part): every verdict as read at
+  07:50.** Described: block purity has a median of 1.01–1.02, with 32 of 32 blocks ≥ .80 in every run of both arms;
+  the whole 128-unit code holds every factor's own part (kernel) in all ten runs.

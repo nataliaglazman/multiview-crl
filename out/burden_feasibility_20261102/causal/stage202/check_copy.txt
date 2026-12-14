@@ -1,0 +1,6 @@
+copy 9cfc714e6a5f original 69506dc92387
+flags off: 75 tensors, largest difference 0; reports equal
+flat cycle (TAU_MAX 0.1): largest difference from the original 0
+cycle (TAU_MAX 1.0, period 4): ran; largest difference from the original 0.34; step-0 evaluation equal
+cycle run loads through code_audit.load_run: True
+CHECK COPY PASSES

@@ -1,0 +1,3 @@
+stage 171 untied_b_s166 (--untied --parcel-batches) exit 0, peak GPU memory 15401 MiB, 0.78s/step
+2026-12-10 12:23:32 SMOKE B DONE
+2026-12-10 12:39:23 untied_b exports written (scorer smoke)

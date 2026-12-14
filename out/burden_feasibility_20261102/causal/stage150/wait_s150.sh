@@ -23,9 +23,10 @@ for _ in $(seq 1 432); do
                 scored=$((scored + 1))
                 continue
             fi
+            # A workload Run:ai no longer knows (deleted) counts as finished (added 11 Dec: the 16-unit jobs).
             phase=$(remote "runai training standard describe burden-s150-c${units}-s${seed} --project nglazman \
-                2>/dev/null | awk '/^Phase:/{print \$2}'")
-            case "$phase" in Succeeded|Failed|Completed|Error) terminal=$((terminal + 1)) ;; esac
+                2>&1 | awk '/^Phase:/{print \$2} /workload not found/{print \"NotFound\"}'")
+            case "$phase" in Succeeded|Failed|Completed|Error|NotFound) terminal=$((terminal + 1)) ;; esac
         done
     done
     if [ "$scored" -eq 18 ] || [ $((scored + terminal)) -eq 18 ]; then break; fi

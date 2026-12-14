@@ -1,0 +1,15 @@
+0c3688ae0aec  test_flair.npy
+61a87ad04242  test_flair_res.npy
+110f6930ec07  test_ids.npy
+1a347af6f2ee  test_t1.npy
+a160bd2a8ab4  test_t1_res.npy
+f61a59a32211  train_flair.npy
+62e9a563f8be  train_flair_res.npy
+75fa26fdff79  train_ids.npy
+e3d44388a0fc  train_t1.npy
+470e6d0c35e0  train_t1_res.npy
+ca1ed7081570  val_flair.npy
+05dad98c0421  val_flair_res.npy
+2c84afdfa704  val_ids.npy
+0f0741a940ac  val_t1.npy
+943de57cf7ed  val_t1_res.npy

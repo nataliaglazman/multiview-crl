@@ -1,0 +1,20 @@
+== Stage 174: diagnosis and MCI conversion classified from each code (AUC, cross-fitted logistic regression, both views side by side)
+   counts: cn_ad 906 (134 positive); cn_mci 1278 (506 positive); mci_ad 640 (134 positive); conversion 101 (23 positive)
+   1 mm contrastive seeds: [1, 2] (provisional)
+   X: mixed or unresolved
+     cn_ad      3mm: contrastive 0.748 vs autoencoder 0.797, ΔAUC -0.049 [-0.077, -0.006] -> autoencoder classifies better
+     cn_ad      2mm: contrastive 0.811 vs autoencoder 0.818, ΔAUC -0.007 [-0.032, +0.021] -> unresolved
+     cn_ad      1mm: contrastive 0.843 vs autoencoder 0.807, ΔAUC +0.036 [+0.008, +0.067] -> contrastive classifies better
+       references: freesurfer_anchors 0.918, age_sex 0.549, image3 0.817, image2 0.819
+       each view alone (contrastive vs autoencoder): 3mm|T1 0.735 vs 0.765; 3mm|FLAIR 0.779 vs 0.783; 2mm|T1 0.823 vs 0.798; 2mm|FLAIR 0.826 vs 0.799; 1mm|T1 0.841 vs 0.784; 1mm|FLAIR 0.845 vs 0.801
+     cn_mci     3mm: contrastive 0.630 vs autoencoder 0.641, ΔAUC -0.011 [-0.034, +0.016] -> unresolved
+     cn_mci     2mm: contrastive 0.661 vs autoencoder 0.653, ΔAUC +0.008 [-0.018, +0.029] -> level
+     cn_mci     1mm: contrastive 0.668 vs autoencoder 0.636, ΔAUC +0.033 [+0.012, +0.056] -> contrastive classifies better
+       references: freesurfer_anchors 0.662, age_sex 0.585, image3 0.630, image2 0.628
+       each view alone (contrastive vs autoencoder): 3mm|T1 0.607 vs 0.631; 3mm|FLAIR 0.626 vs 0.632; 2mm|T1 0.657 vs 0.629; 2mm|FLAIR 0.662 vs 0.643; 1mm|T1 0.662 vs 0.627; 1mm|FLAIR 0.653 vs 0.625
+     mci_ad     3mm: contrastive 0.649 vs autoencoder 0.658, ΔAUC -0.009 [-0.059, +0.036] -> unresolved
+     mci_ad     2mm: contrastive 0.683 vs autoencoder 0.685, ΔAUC -0.002 [-0.036, +0.034] -> unresolved
+     mci_ad     1mm: contrastive 0.686 vs autoencoder 0.661, ΔAUC +0.025 [-0.014, +0.064] -> unresolved
+       references: freesurfer_anchors 0.813, age_sex 0.511, image3 0.646, image2 0.654
+       each view alone (contrastive vs autoencoder): 3mm|T1 0.659 vs 0.658; 3mm|FLAIR 0.657 vs 0.657; 2mm|T1 0.673 vs 0.684; 2mm|FLAIR 0.672 vs 0.660; 1mm|T1 0.699 vs 0.661; 1mm|FLAIR 0.700 vs 0.660
+     conversion: not read (101 subjects, 23 positive)

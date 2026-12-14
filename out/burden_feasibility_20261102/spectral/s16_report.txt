@@ -1,0 +1,26 @@
+== Check S16: do the batch's negatives decide which own parts InfoNCE keeps? Fresh subjects at every step;
+   width 10; complete = every own part's kernel R2 at least .7 of the readings' ceiling in both views;
+   the bank's linear hold rule (last >= .40) beside it, described
+   arm        s    negatives  complete  holds | own parts' code/ceiling ratio (min over views, mean over seeds)
+   batch32    0.4  31         6/6       1/6    | brain 0.95 ventr 0.93 burde 0.95 thick 0.90 tempo 0.94 lr 0.94 sulca 0.94
+   batch2048  0.4  2047       6/6       0/6    | brain 0.92 ventr 0.84 burde 0.86 thick 0.87 tempo 0.88 lr 0.92 sulca 0.89
+   queue      0.4  2047       6/6       1/6    | brain 0.95 ventr 0.93 burde 0.93 thick 0.92 tempo 0.93 lr 0.95 sulca 0.94
+   batch2048  0.8  2047       6/6       0/6    | brain 0.93 ventr 0.93 burde 0.96 thick 0.93 tempo 0.92 lr 0.90 sulca 0.95
+   queue      0.8  2047       6/6       0/6    | brain 0.97 ventr 0.96 burde 0.97 thick 0.97 tempo 0.96 lr 0.97 sulca 0.97
+   floor      0.4  untrained  0/6       0/6    | brain 0.89 ventr 0.54 burde 0.42 thick 0.49 tempo 0.58 lr 0.81 sulca 0.49
+   floor      0.8  untrained  0/6       0/6    | brain 0.79 ventr 0.67 burde 0.56 thick 0.63 tempo 0.67 lr 0.69 sulca 0.61
+
+   described: the views' agreement on the 3,000 test subjects (mean over seeds; top-1 = each subject's other
+   view retrieved first among all 3,000, the lower of the two directions), the final training loss, time
+   arm        s    top-1   test loss (batches of 32)  training loss  seconds
+   batch32    0.4  0.413   0.495                      0.560          121
+   batch2048  0.4  0.504   0.388                      5.484          3727
+   queue      0.4  0.416   0.603                      5.916          245
+   batch2048  0.8  0.861   0.183                      4.326          3559
+   queue      0.8  0.804   0.216                      4.620          256
+   floor      0.4  0.000   12.545                     -              8
+   floor      0.8  0.000   12.552                     -              7
+   described: S6's batch 32 on 2,000 fixed subjects, width 10: s .4 1/6, s .8 6/6
+
+S16-0, nothing breaks (s .8: batch 2,048 6/6, queue 6/6): batch2048 holds; queue holds
+S16a, memorisation? (batch 32 at s .4, fresh subjects: 6/6): memorisation: S6's failure was memorisation, not the negatives; S16b is not read

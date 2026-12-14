@@ -1,0 +1,49 @@
+== Stage 165: why ADNI's crops read their own anatomy weakly; synthetic control first (rule S165)
+-- synthetic: every subject moved up to 2 voxels per axis; own readout, kernel R2, the lower scan
+   crop (own)          A0_unshifted           A0           A1 A2_unshifted           A2           A3           A4
+   V (ventricle   )            +0.93        +0.79        +0.64        +0.98        +0.76        +0.88        +0.98
+   L (burden      )            +0.82        +0.60        +0.58        +0.60        +0.25        +0.74        +0.60
+   T (temporal    )            +0.89        +0.66        +0.61        +0.56        +0.39        +0.69        +0.56
+   C (thickness   )            +0.91        +0.76        +0.69        +0.82        +0.74        +0.71        +0.82
+   median                     +0.90        +0.71        +0.62        +0.71        +0.57        +0.73        +0.71
+   yes  the shift lowers A0 by at least .10
+   NO   A2 or A3 wins back at least half the drop
+   yes  A4 reads within .02 of unshifted A2
+rule S165: fails
+-- revision 1, synthetic: shifts up to 2 voxels; M2 searches up to 3; own readout, kernel R2, the lower scan
+   crop (own)          A0_unshifted           A0           A1           M1           M2   M2 exact  M2 error
+   V (ventricle   )            +0.93        +0.79        +0.64        +0.93        +0.90       0.23       1.0
+   L (burden      )            +0.82        +0.60        +0.58        +0.82        +0.76       0.21       2.0
+   T (temporal    )            +0.89        +0.66        +0.61        +0.89        +0.90       0.02       3.0
+   C (thickness   )            +0.91        +0.76        +0.69        +0.91        +0.88       0.04       2.0
+   median                     +0.90        +0.71        +0.62        +0.90        +0.89
+   A0's drop +0.19; M1 wins back +0.19 (needs +0.15); M2 wins back +0.18 (needs +0.10)
+rule S165r: passes; M2 enters the ADNI rule
+-- ADNI (revision 1): 1019 subjects; own readout, kernel R2, the lower scan
+   parity MT: recomputed +0.258, stage 156 +0.258 (ok)
+   parity V: recomputed +0.643, stage 156 +0.643 (ok)
+   parity PV: recomputed +0.413, stage 156 +0.413 (ok)
+   parity LT: recomputed +0.016, stage 156 +0.016 (ok)
+   parity CX: recomputed +0.044, stage 156 +0.044 (ok)
+   parity DG: recomputed +0.342, stage 156 +0.342 (ok)
+   segmentations: 745 of 1019 kept subjects, 692 of 1121 training subjects; scan overlap median 0.887, 6 below 0.8; 739 usable for the reference
+   crop (own)            A0      A1      M1      M2   C (reference)
+   MT  (MTL   )       +0.26   +0.15   +0.24   +0.29   +0.44
+   V   (VENT  )       +0.64   +0.54   +0.61   +0.63   +0.90
+   PV  (WMH   )       +0.41   +0.32   +0.38   +0.48   -
+   LT  (THICK )       +0.02   +0.03   +0.02   +0.03   +0.21
+   CX  (THICK )       +0.04   +0.03   +0.05   +0.07   +0.21
+   DG  (DGM   )       +0.34   +0.27   +0.33   +0.38   +0.70
+   offsets MT: M1 median 1.0 voxels (43% zero); M2 median 1.0 (8% at the search edge); same 16%, apart 1.0
+   offsets V: M1 median 1.4 voxels (31% zero); M2 median 1.0 (7% at the search edge); same 8%, apart 1.7
+   offsets PV: M1 median 1.4 voxels (31% zero); M2 median 1.0 (7% at the search edge); same 8%, apart 1.7
+   offsets LT: M1 median 1.0 voxels (37% zero); M2 median 1.4 (17% at the search edge); same 5%, apart 1.7
+   offsets CX: M1 median 1.0 voxels (40% zero); M2 median 1.4 (14% at the search edge); same 8%, apart 1.7
+   offsets DG: M1 median 0.0 voxels (53% zero); M2 median 1.0 (7% at the search edge); same 20%, apart 1.0
+   offsets CB: M1 median 1.0 voxels (34% zero); M2 median 1.4 (11% at the search edge); same 12%, apart 1.4
+   A0's error against the M1 offset size (Spearman, T1): MT +0.16, V -0.02, PV +0.04, LT +0.05, CX +0.05, DG +0.15
+   gain over A0, A1: median -0.081; MT -0.11 V -0.10 PV -0.09 LT +0.01 CX -0.01 DG -0.07
+   gain over A0, M1: median -0.014; MT -0.02 V -0.03 PV -0.03 LT +0.01 CX +0.01 DG -0.01
+   gain over A0, M2: median +0.031; MT +0.04 V -0.01 PV +0.07 LT +0.02 CX +0.02 DG +0.04
+   reference C, median of the own pairs: +0.44
+rule R165 (revision 1; M2 in): unresolved

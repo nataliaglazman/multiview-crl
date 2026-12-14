@@ -1,0 +1,13 @@
+== Stage 154: stage 141's gap with both scans, and the autoencoders' own left-over (kernel readout)
+   A0, synthetic (stage 123's bundles; five folds over 1,000 subjects; one target view; views averaged)
+     replica of stage 141's same-view gaps: 75 of 75 within 0.005 (largest 0.0)
+      8 units, both views: partner 0.989, autoencoder 0.943, gap +0.042 (every seed above 0: True); with own parts +0.010 (closes 0.75); burden's alone +0.034; ridge gap +0.088
+        the target's view only (stage 141): gap +0.058, own parts close 0.81, burden's alone +0.053
+        both-view gaps per seed: 6 +0.024, 7 +0.035, 8 +0.034, 9 +0.098, 10 +0.036, 11 +0.069, 12 +0.048, 13 +0.055, 14 +0.051, 15 +0.034
+     10 units, both views: partner 0.987, autoencoder 0.938, gap +0.049 (every seed above 0: True); with own parts +0.016 (closes 0.68); burden's alone +0.041; ridge gap +0.093
+        the target's view only (stage 141): gap +0.066, own parts close 0.73, burden's alone +0.061
+        both-view gaps per seed: 66 +0.066, 67 +0.031, 68 +0.051, 69 +0.067, 70 +0.043, 71 +0.089, 72 +0.046, 73 +0.032, 74 +0.074, 75 +0.045
+     16 units, both views: partner 0.971, autoencoder 0.852, gap +0.120 (every seed above 0: True); with own parts +0.040 (closes 0.67); burden's alone +0.092; ridge gap +0.167
+        the target's view only (stage 141): gap +0.150, own parts close 0.77, burden's alone +0.133
+        both-view gaps per seed: 76 +0.120, 77 +0.114, 78 +0.105, 79 +0.120, 80 +0.121
+   P2: sees it

@@ -1,0 +1,48 @@
+== Stage 168: what limits stage 166's parcel blocks (no training; 5 runs, seeds 166-170, 57 entries)
+
+-- E1: was training still improving?
+  loss slope over steps 15,000-20,000 per 1,000 steps (median over seeds): g00 -0.170 g01 -0.202 g02 -0.172 g03 -0.221 g04 -0.187 g05 -0.213 g06 -0.157 g07 -0.189 g08 -0.210 g09 -0.074 g10 -0.112 g11 -0.176 g12 -0.161 g13 -0.224 g14 -0.134 g15 -0.115 | mean -0.167
+  the loss was still falling everywhere
+  mean loss at 2k/5k/10k/15k/20k: 7.05 6.33 5.52 4.72 3.78; g09: 7.45 7.00 6.55 6.12 5.78
+  record reads (ridge, full factor, lower view), 20k minus 10k, median over the 57 entries: +0.032: the reads were still rising
+    brain      entries 13: median rise +0.005; whole code +0.016 (at 20k: 0.96)
+    ventricle  entries  1: median rise +0.264; whole code +0.092 (at 20k: 0.90)
+    burden     entries  2: median rise +0.185; whole code +0.142 (at 20k: 0.83)
+    thickness  entries  4: median rise +0.023; whole code +0.033 (at 20k: 0.93)
+    temporal   entries  7: median rise +0.064; whole code +0.012 (at 20k: 0.95)
+    lr         entries 15: median rise +0.007; whole code +0.008 (at 20k: 0.93)
+    sulcal     entries 15: median rise +0.301; whole code +0.250 (at 20k: 0.77)
+  g09 cross-view r by record: 0.06 0.13 0.08 0.10 0.17 0.18 0.19 0.23 0.28 0.32 0.36
+
+-- E2: where does each entry's content sit? (kernel R2 of the unique part, lower view, median over seeds, as a share of u)
+  entries held by the block 19; elsewhere in the code 38; not in the code 0 (of 57)
+    brain      13 entries: block 0.64, with neighbours 1.73, whole code 1.84 of u
+    ventricle   1 entries: block 0.58, with neighbours 1.20, whole code 1.20 of u
+    burden      2 entries: block 0.57, with neighbours 1.19, whole code 1.17 of u
+    thickness   4 entries: block 0.60, with neighbours 1.62, whole code 1.80 of u
+    temporal    7 entries: block 0.90, with neighbours 1.18, whole code 1.20 of u
+    lr         15 entries: block 0.39, with neighbours 1.07, whole code 1.08 of u
+    sulcal     15 entries: block 0.66, with neighbours 1.38, whole code 1.58 of u
+    g09|burden     u 0.56: block 0.04, with neighbours 0.92, whole 0.92
+    g09|ventricle  u 0.59: block 0.58, with neighbours 1.20, whole 1.20
+    g10|burden     u 0.36: block 1.10, with neighbours 1.46, whole 1.42
+
+-- E3: the bar at matched width (each parcel's top 8 components, unmoved)
+  the 8 components read a median 0.79 of u (64 components: 1.00 by construction)
+  entries held against the 8-component bar, by seed: 28 29 28 32 31 (against the 64: 21 16 21 16 16); blocks read a median 0.75 of the 8 components (54 entries where those read >= .10)
+
+-- E4: how much do a parcel's two views share? (CCA, top 64 components per view, fitted on training subjects, measured on test subjects)
+  k (test canonical correlations >= .50): g00 44 g01 46 g02 44 g03 45 g04 44 g05 46 g06 45 g07 45 g08 45 g09 34 g10 45 g11 45 g12 44 g13 46 g14 45 g15 44
+  first five test canonical correlations, g09: 0.95 0.96 0.94 0.92 0.94; median parcel: 0.98 0.98 0.98 0.97 0.96
+  Spearman k vs block width -0.26: unresolved; k vs final loss -0.27: unresolved
+  block width (TwoNN, median): g00 3.3 g01 3.5 g02 3.5 g03 3.3 g04 3.6 g05 3.6 g06 3.6 g07 3.5 g08 3.4 g09 4.1 g10 3.3 g11 3.6 g12 3.7 g13 3.5 g14 3.7 g15 3.6 | floor median 7.7
+
+-- E5: global factors from all their entry parcels' blocks together (lower view, median over seeds)
+  lr    : together 0.97; the median single block 0.36; the whole code 0.96
+  brain : together 0.79; the median single block 0.28; the whole code 0.80
+
+-- post hoc: linear against kernel reads from the blocks: median 0.25 against 0.31; kernel minus linear median +0.04
+
+-- post hoc: block share of u against the components' shift survival, Spearman over the 57 entries -0.24; by factor: brain -0.41 temporal +0.79 lr -0.55 sulcal -0.04
+  temporal: g00 share 0.03 survival -0.02 g03 share 0.00 survival 0.14 g06 share 0.97 survival 0.33 g11 share 1.02 survival 0.38 g12 share 0.01 survival 0.09 g14 share 1.03 survival 0.38 g15 share 0.90 survival 0.37
+  T166 relative drop on the 32 entries both read at >= .30: blocks 0.38, components 0.61 of their unmoved reads

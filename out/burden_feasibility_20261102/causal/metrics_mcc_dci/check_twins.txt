@@ -1,0 +1,38 @@
+abl_codebatch_predict1_c10_20k.floor.npz z_content  max |diff| 0.00e+00 (scale 3.81e+00)
+abl_codebatch_predict1_c10_20k.floor.npz z_own      max |diff| 0.00e+00 (scale 3.96e+00)
+abl_codebatch_predict1_c10_20k.floor.npz emb_view1  max |diff| 4.09e-03 (scale 2.40e+00)
+abl_codebatch_predict1_c10_20k.floor.npz emb_view2  max |diff| 2.97e-03 (scale 3.50e+00)
+_codebatch_predict1_c10_20k_s2.floor.npz z_content  max |diff| 0.00e+00 (scale 3.81e+00)
+_codebatch_predict1_c10_20k_s2.floor.npz z_own      max |diff| 0.00e+00 (scale 3.96e+00)
+_codebatch_predict1_c10_20k_s2.floor.npz emb_view1  max |diff| 2.46e-03 (scale 2.36e+00)
+_codebatch_predict1_c10_20k_s2.floor.npz emb_view2  max |diff| 2.62e-03 (scale 2.29e+00)
+_codebatch_predict1_c10_20k_s3.floor.npz z_content  max |diff| 0.00e+00 (scale 3.81e+00)
+_codebatch_predict1_c10_20k_s3.floor.npz z_own      max |diff| 0.00e+00 (scale 3.96e+00)
+_codebatch_predict1_c10_20k_s3.floor.npz emb_view1  max |diff| 2.44e-03 (scale 2.50e+00)
+_codebatch_predict1_c10_20k_s3.floor.npz emb_view2  max |diff| 3.74e-03 (scale 4.12e+00)
+_codebatch_predict1_c10_20k_s4.floor.npz z_content  max |diff| 0.00e+00 (scale 3.81e+00)
+_codebatch_predict1_c10_20k_s4.floor.npz z_own      max |diff| 0.00e+00 (scale 3.96e+00)
+_codebatch_predict1_c10_20k_s4.floor.npz emb_view1  max |diff| 3.74e-03 (scale 2.47e+00)
+_codebatch_predict1_c10_20k_s4.floor.npz emb_view2  max |diff| 2.55e-03 (scale 2.20e+00)
+_codebatch_predict1_c10_20k_s5.floor.npz z_content  max |diff| 0.00e+00 (scale 3.81e+00)
+_codebatch_predict1_c10_20k_s5.floor.npz z_own      max |diff| 0.00e+00 (scale 3.96e+00)
+_codebatch_predict1_c10_20k_s5.floor.npz emb_view1  max |diff| 2.91e-03 (scale 4.22e+00)
+_codebatch_predict1_c10_20k_s5.floor.npz emb_view2  max |diff| 3.30e-03 (scale 3.82e+00)
+worst relative difference 1.70e-03: DIFFERENT TWIN
+s6: recipe and plain twins identical
+s7: recipe and plain twins identical
+s8: recipe and plain twins identical
+s9: recipe and plain twins identical
+s10: recipe and plain twins identical
+s11: recipe and plain twins identical
+s12: recipe and plain twins identical
+s13: recipe and plain twins identical
+s14: recipe and plain twins identical
+s15: recipe and plain twins identical
+
+Note (3 Dec 23:20, after reading the above): the label "DIFFERENT TWIN" comes from a 1e-3 threshold set before I knew
+the existing floors were made on the GPU. They are the same twin: z_content and z_own are identical (difference 0),
+every unit of every view correlates at r >= 0.999998 with the existing floor, and the largest single-subject
+difference is 1.0-1.6% of a unit's SD. That is GPU (RTX 3090; cuDNN convolutions default to TF32) against CPU
+float32 arithmetic, not a different init. score.py uses the existing floors for the PC codes and twins.py's CPU
+exports for the charts' floors.

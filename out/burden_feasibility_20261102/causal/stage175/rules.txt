@@ -1,0 +1,18 @@
+== Stage 175: width at 2 mm (contrastive: stage 131 and stage 150; autoencoders: stage 157 and part A)
+   precondition C (every wide autoencoder seed stops on patience): 64 units holds, 512 units holds
+   whole (190 readable measures):
+     contrastive: mean R² 20 units 0.185; 64 units 0.173; 512 units -1.572; 64 − 20 -0.013 [-0.037, +0.007] -> unresolved; 512 − 20 -1.757 [-2.069, -1.514] -> hurts
+     autoencoder: mean R² 20 units 0.185; 64 units 0.209; 512 units -0.821; 64 − 20 +0.024 [+0.013, +0.036] -> unresolved; 512 − 20 -1.006 [-1.168, -0.898] -> hurts
+     M at 20 units: D (autoencoder − contrastive) -0.000 [-0.012, +0.009] -> no difference
+     M at 64 units: D (autoencoder − contrastive) +0.037 [+0.011, +0.066] -> better
+     M at 512 units: D (autoencoder − contrastive) +0.751 [+0.595, +0.928] -> better
+     described, wide codes through their top 20 components: contrastive 64 − 20 -0.031 [-0.048, -0.014]; contrastive 512 − 20 -0.037 [-0.052, -0.025]; autoencoder 64 − 20 -0.002 [-0.010, +0.008]; autoencoder 512 − 20 -0.003 [-0.010, +0.004]
+     described, T1 hypointensity (ST128SV), T1 | FLAIR, seeds 42/1/2: c20 0.33/0.26/0.27 | 0.31/0.30/0.26; c64 0.33/0.28/0.24 | 0.45/0.33/0.36; c512 -1.74/-0.77/-0.65 | -0.58/-0.66/-0.81; ae20 0.25/0.24/0.25 | 0.21/0.19/0.14; ae64 0.23/0.21/0.30 | 0.33/0.45/0.29; ae512 -0.52/-0.79/-0.40 | 0.09/-0.16/-0.20; image 0.26 | 0.48
+   own (38 readable measures):
+     contrastive: mean R² 20 units 0.083; 64 units 0.094; 512 units -1.749; 64 − 20 +0.011 [-0.009, +0.025] -> unresolved; 512 − 20 -1.832 [-2.037, -1.697] -> hurts
+     autoencoder: mean R² 20 units 0.086; 64 units 0.155; 512 units -0.885; 64 − 20 +0.069 [+0.052, +0.083] -> helps; 512 − 20 -0.971 [-1.099, -0.878] -> hurts
+     M at 20 units: D (autoencoder − contrastive) +0.002 [-0.017, +0.021] -> no difference
+     M at 64 units: D (autoencoder − contrastive) +0.061 [+0.040, +0.082] -> better
+     M at 512 units: D (autoencoder − contrastive) +0.863 [+0.764, +1.005] -> better
+     described, wide codes through their top 20 components: contrastive 64 − 20 -0.007 [-0.023, +0.005]; contrastive 512 − 20 -0.021 [-0.034, -0.008]; autoencoder 64 − 20 +0.010 [-0.000, +0.021]; autoencoder 512 − 20 +0.007 [-0.004, +0.017]
+     described, T1 hypointensity (ST128SV), T1 | FLAIR, seeds 42/1/2: c20 0.10/0.05/0.05 | 0.14/0.08/0.07; c64 0.11/0.06/0.03 | 0.25/0.15/0.20; c512 -2.55/-1.32/-1.26 | -0.98/-0.98/-1.24; ae20 0.01/0.02/0.02 | 0.03/0.02/-0.02; ae64 0.03/-0.01/0.10 | 0.16/0.25/0.08; ae512 -0.84/-1.08/-0.82 | -0.13/-0.64/-0.47; image 0.05 | 0.29

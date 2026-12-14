@@ -1,0 +1,22 @@
+== Stage 195: synthetic factors read from warp stretch maps (log Jacobian of a nonlinear registration to one template; stage 145's crop readout, kernel R2, one view)
+-- checks: every map finite in every crop; folded voxels at most 0.0971% of brain voxels (needs under 0.1%); S0 brain size from C, raw 0.91 (needs 0.50); redrawn test subjects {'s0': 0, 's1': 1, 'a4': 1, 'a16': 1, 's3': 11}
+-- registration: median correlation with the template inside its brain, unwarped -> warped (test scans)
+   S0 main bank         0.817 -> 0.990
+   S1 small effects     0.818 -> 0.990
+   A = 1/4              0.816 -> 0.990
+   A = 1/16             0.817 -> 0.990
+   S3 both              0.732 -> 0.981
+-- own part from the stretch maps (raw); stage 194's intensity own part, T1 view / lower view, below each
+   arm                         T-temporal       T-thickness       C-thickness       V-ventricle          L-burden
+   S0 main bank            +0.68 (+0.85)    +0.46 (+0.86)    +0.34 (+0.86)    +0.51 (+0.81)    +0.31 (+0.68)
+     intensity (194)         +0.72/+0.68      +0.29/+0.29      +0.18/+0.17      +0.30/+0.29      +0.50/+0.50
+   S1 small effects        -0.00 (+0.23)    -0.00 (+0.60)    +0.00 (+0.61)    +0.50 (+0.78)    +0.29 (+0.65)
+     intensity (194)         +0.00/-0.00      -0.00/-0.00      -0.00/-0.00      +0.29/+0.28      +0.50/+0.50
+   A = 1/4                 +0.35 (+0.65)    +0.11 (+0.72)    +0.04 (+0.72)    +0.48 (+0.78)    +0.33 (+0.64)
+     intensity (194)         +0.45/+0.25      -0.03/-0.03      -0.01/-0.01      +0.29/+0.29      +0.50/+0.50
+   A = 1/16                +0.03 (+0.28)    -0.00 (+0.61)    -0.02 (+0.62)    +0.47 (+0.78)    +0.29 (+0.63)
+     intensity (194)         +0.00/-0.01      -0.00/-0.00      -0.01/-0.01      +0.29/+0.28      +0.50/+0.50
+   S3 both                 -0.00 (+0.12)    -0.00 (+0.50)    -0.00 (+0.52)    +0.34 (+0.79)    +0.05 (+0.50)
+     intensity (194)         -0.00/-0.00      -0.01/-0.01      -0.00/-0.00      +0.27/+0.27      +0.21/+0.21
+rule R195 (S1): temporal -0.00, thickness +0.00 (line 0.10)
+rule R195: they do not

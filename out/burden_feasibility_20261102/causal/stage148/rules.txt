@@ -1,0 +1,56 @@
+== Stage 148: stage 147's association under a strong base, with the roles swapped, with acquisition
+   replicas: stage 143's shares match; stage 147's statistics 29 of 29
+   precondition C (the new 64^3 seeds stop on patience): holds
+   subjects: {'all': 1552, 'with_acquisition': 1552}
+   C147: content shares T1 0.062 / FLAIR 0.057; L holds 0.49; the other codes predict 0.422 of L
+     B10         19 associated; mean partial R2 0.0254: mmse, ab42_40, diagnosis, age, tau_entorhinal, csf_ptau, csf_tau, adas13, cdrsb, faq, moca, ravlt_immediate, ravlt_delayed, logical_memory_delayed, animal_fluency, gds, not_white, conversion_cox, cdrsb_decline
+     B10+acq     15 associated; mean partial R2 0.0253: mmse, diagnosis, age, csf_ptau, csf_tau, adas13, cdrsb, faq, moca, ravlt_immediate, ravlt_delayed, logical_memory_delayed, animal_fluency, gds, not_white
+     strong      12 associated; mean partial R2 0.0170: mmse, diagnosis, csf_tau, adas13, cdrsb, faq, moca, ravlt_immediate, logical_memory_delayed, animal_fluency, gds, conversion_cox
+     strong+acq  12 associated; mean partial R2 0.0173: mmse, diagnosis, adas13, cdrsb, faq, moca, ravlt_immediate, ravlt_delayed, logical_memory_delayed, animal_fluency, gds, conversion_cox
+   C1: content shares T1 0.164 / FLAIR 0.159; L holds 0.54; the other codes predict 0.204 of L
+     B10         16 associated; mean partial R2 0.0289: mmse, diagnosis, age, tau_meta_temporal, csf_abeta42, adas13, cdrsb, faq, moca, ravlt_immediate, ravlt_delayed, logical_memory_delayed, animal_fluency, trails_b, gds, not_white
+     B10+acq     14 associated; mean partial R2 0.0300: mmse, diagnosis, age, adas13, cdrsb, faq, moca, ravlt_immediate, ravlt_delayed, logical_memory_delayed, animal_fluency, trails_b, gds, not_white
+     strong      15 associated; mean partial R2 0.0252: mmse, diagnosis, age, csf_abeta42, adas13, cdrsb, faq, moca, ravlt_immediate, ravlt_delayed, logical_memory_delayed, animal_fluency, trails_b, gds, not_white
+     strong+acq  16 associated; mean partial R2 0.0266: mmse, nfl, diagnosis, age, tau_meta_temporal, adas13, cdrsb, faq, moca, ravlt_immediate, ravlt_delayed, logical_memory_delayed, animal_fluency, trails_b, gds, not_white
+   A1: content shares T1 0.463 / FLAIR 0.414; L holds 0.64; the other codes predict 0.048 of L
+     B10          7 associated; mean partial R2 0.0161: mmse, adas13, cdrsb, faq, moca, gds, not_white
+     B10+acq     13 associated; mean partial R2 0.0204: mmse, diagnosis, adas13, cdrsb, faq, moca, ravlt_immediate, ravlt_delayed, logical_memory_delayed, trails_b, gds, left_handed, not_white
+     strong       7 associated; mean partial R2 0.0157: mmse, adas13, cdrsb, faq, moca, gds, not_white
+     strong+acq  13 associated; mean partial R2 0.0183: mmse, diagnosis, adas13, cdrsb, faq, moca, ravlt_immediate, ravlt_delayed, logical_memory_delayed, trails_b, gds, left_handed, not_white
+   Cx: content shares T1 0.160 / FLAIR 0.155; L holds 0.55; the other codes predict 0.187 of L
+     B10         18 associated; mean partial R2 0.0293: mmse, nfl, gfap, diagnosis, age, tau_meta_temporal, csf_abeta42, adas13, cdrsb, faq, moca, ravlt_immediate, ravlt_delayed, logical_memory_delayed, animal_fluency, trails_b, gds, not_white
+     B10+acq     17 associated; mean partial R2 0.0304: mmse, nfl, gfap, diagnosis, age, tau_meta_temporal, adas13, cdrsb, faq, moca, ravlt_immediate, ravlt_delayed, logical_memory_delayed, animal_fluency, trails_b, gds, not_white
+     strong      18 associated; mean partial R2 0.0253: mmse, nfl, gfap, diagnosis, age, tau_meta_temporal, csf_abeta42, adas13, cdrsb, faq, moca, ravlt_immediate, ravlt_delayed, logical_memory_delayed, animal_fluency, trails_b, gds, not_white
+     strong+acq  19 associated; mean partial R2 0.0268: mmse, nfl, gfap, diagnosis, age, tau_meta_temporal, adas13, cdrsb, faq, moca, ravlt_immediate, ravlt_delayed, logical_memory_delayed, animal_fluency, trails_b, gds, not_white, cdrsb_decline, adas13_decline
+   S (C147, strong base and acquisition): survives {'of': 19, 'kept': ['mmse', 'diagnosis', 'adas13', 'cdrsb', 'faq', 'moca', 'ravlt_immediate', 'ravlt_delayed', 'logical_memory_delayed', 'animal_fluency', 'gds', 'conversion_cox'], 'median_147': 0.031706769789103806, 'median_strong': 0.01777120233763459}
+   W (C1 against A1, strong base and acquisition): partly {'n_C1': 16, 'n_A1': 13, 'm_C1': 0.026591227919282843, 'm_A1': 0.01830435730696028}
+   per target, C147 / C1 / A1 under the strong base and acquisition (partial R2, q):
+     mmse                     0.0236 q 0.003 | 0.0413 q 0.001 | 0.0238 q 0.002
+     ptau217                  0.0119 q 0.352 | 0.0162 q 0.164 | 0.0129 q 0.318
+     ab42_40                  0.0058 q 0.738 | 0.0049 q 0.804 | 0.0169 q 0.198
+     nfl                      0.0154 q 0.255 | 0.0244 q 0.050 | 0.0140 q 0.307
+     gfap                     0.0085 q 0.542 | 0.0136 q 0.275 | 0.0108 q 0.440
+     diagnosis                0.0191 q 0.007 | 0.0345 q 0.001 | 0.0155 q 0.004
+     age                      0.0118 q 0.051 | 0.0291 q 0.001 | 0.0067 q 0.318
+     tau_meta_temporal        0.0118 q 0.352 | 0.0221 q 0.047 | 0.0136 q 0.290
+     tau_entorhinal           0.0138 q 0.291 | 0.0165 q 0.156 | 0.0136 q 0.295
+     csf_abeta42              0.0242 q 0.474 | 0.0548 q 0.076 | 0.0229 q 0.561
+     csf_ptau                 0.0414 q 0.230 | 0.0335 q 0.275 | 0.0049 q 0.960
+     csf_tau                  0.0594 q 0.055 | 0.0367 q 0.222 | 0.0070 q 0.950
+     csf_ptau_abeta42         0.0251 q 0.474 | 0.0469 q 0.117 | 0.0089 q 0.947
+     adas13                   0.0265 q 0.003 | 0.0404 q 0.001 | 0.0240 q 0.002
+     cdrsb                    0.0241 q 0.003 | 0.0358 q 0.001 | 0.0261 q 0.002
+     faq                      0.0210 q 0.003 | 0.0409 q 0.001 | 0.0280 q 0.002
+     moca                     0.0148 q 0.018 | 0.0360 q 0.001 | 0.0217 q 0.002
+     ravlt_immediate          0.0134 q 0.032 | 0.0244 q 0.001 | 0.0153 q 0.013
+     ravlt_delayed            0.0129 q 0.039 | 0.0175 q 0.002 | 0.0130 q 0.036
+     logical_memory_delayed   0.0195 q 0.003 | 0.0322 q 0.001 | 0.0134 q 0.010
+     animal_fluency           0.0164 q 0.014 | 0.0270 q 0.001 | 0.0091 q 0.138
+     trails_b                 0.0064 q 0.320 | 0.0196 q 0.002 | 0.0191 q 0.005
+     gds                      0.0114 q 0.032 | 0.0230 q 0.001 | 0.0234 q 0.002
+     left_handed              0.0013 q 0.879 | 0.0011 q 0.917 | 0.0114 q 0.022
+     hispanic                 0.0020 q 0.774 | 0.0022 q 0.747 | 0.0022 q 0.792
+     not_white                0.0089 q 0.093 | 0.0168 q 0.002 | 0.0977 q 0.002
+     conversion_cox           LR 18.7 q 0.039 | LR 11.7 q 0.157 | LR 12.9 q 0.134
+     cdrsb_decline            0.0313 q 0.110 | 0.0154 q 0.445 | 0.0113 q 0.684
+     adas13_decline           0.0190 q 0.440 | 0.0163 q 0.501 | 0.0102 q 0.791

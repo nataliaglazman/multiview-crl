@@ -1,0 +1,53 @@
+== Stage 145 step B, revision 1: where the M10 pieces are lost (described, read after the result)
+-- per piece over the 20 code-views: dims, coverage, purity (min / median / max), whole (median)
+   brain                    dims {0: 20}  coverage none  purity none  whole 0.98  passing coverage 0  purity 0
+   ventricle                dims {0: 20}  coverage none  purity none  whole 0.83  passing coverage 0  purity 0
+   thickness + lr + sulcal  dims {0: 0, 1: 0, 2: 0, 3: 6, 4: 14}  coverage 0.37/0.52/0.62 (n 20)  purity 0.90/0.96/1.01 (n 20)  whole 0.87  passing coverage 0  purity 20
+   burden                   dims {0: 0, 1: 0, 2: 20}  coverage 0.40/0.57/0.82 (n 20)  purity 0.74/0.82/0.91 (n 20)  whole 0.65  passing coverage 5  purity 12
+   temporal                 dims {0: 19, 1: 1}  coverage 0.06/0.06/0.06 (n 1)  purity 0.58/0.58/0.58 (n 1)  whole 0.86  passing coverage 0  purity 0
+-- recomputed subspaces (ranks checked against the JSON), per code and view
+   V-L cosines (step A: brain and ventricle shared) | brain's chain over its signature | temporal: T's directions' lengths after peeling (keep .5) | R2 gain of the next rank for L and T
+   s66 T1    ranks V2 L2 T4 C5 | V-L 0.74 0.11 | brain V-L-T-C: 0.74 - - | temporal 0.00 0.00 0.00 0.00 | gain L +0.0016 T -0.0010
+   s66 FLAIR ranks V2 L2 T4 C4 | V-L 0.77 0.55 | brain V-L-T-C: 0.77 - - | temporal 0.00 0.00 0.00 0.00 | gain L +0.0015 T +0.0008
+   s67 T1    ranks V2 L2 T3 C4 | V-L 0.75 0.02 | brain V-L-T-C: 0.75 - - | temporal 0.00 0.00 0.00 | gain L +0.0018 T -0.0020
+   s67 FLAIR ranks V2 L2 T3 C3 | V-L 0.73 0.67 | brain V-L-T-C: 0.73 - - | temporal 0.00 0.00 0.00 | gain L -0.0000 T -0.0005
+   s68 T1    ranks V2 L2 T4 C5 | V-L 0.76 0.12 | brain V-L-T-C: 0.76 - - | temporal 0.00 0.00 0.00 0.00 | gain L +0.0020 T +0.0002
+   s68 FLAIR ranks V2 L2 T4 C4 | V-L 0.76 0.61 | brain V-L-T-C: 0.76 - - | temporal 0.00 0.00 0.00 0.00 | gain L +0.0007 T +0.0005
+   s69 T1    ranks V2 L2 T4 C5 | V-L 0.73 0.15 | brain V-L-T-C: 0.73 - - | temporal 0.00 0.00 0.00 0.00 | gain L +0.0014 T -0.0009
+   s69 FLAIR ranks V2 L2 T4 C5 | V-L 0.79 0.58 | brain V-L-T-C: 0.79 - - | temporal 0.00 0.00 0.00 0.00 | gain L -0.0002 T +0.0001
+   s70 T1    ranks V2 L2 T4 C5 | V-L 0.70 0.22 | brain V-L-T-C: 0.70 - - | temporal 0.00 0.00 0.00 0.00 | gain L +0.0008 T -0.0007
+   s70 FLAIR ranks V2 L2 T4 C4 | V-L 0.82 0.55 | brain V-L-T-C: 0.82 - - | temporal 0.00 0.00 0.00 0.00 | gain L +0.0008 T +0.0002
+   s71 T1    ranks V2 L2 T3 C4 | V-L 0.76 0.03 | brain V-L-T-C: 0.76 - - | temporal 0.00 0.00 0.00 | gain L +0.0019 T +0.0007
+   s71 FLAIR ranks V2 L2 T3 C3 | V-L 0.72 0.63 | brain V-L-T-C: 0.72 - - | temporal 0.00 0.00 0.00 | gain L +0.0005 T +0.0022
+   s72 T1    ranks V2 L2 T4 C5 | V-L 0.78 0.07 | brain V-L-T-C: 0.78 - - | temporal 0.00 0.00 0.00 0.00 | gain L +0.0014 T -0.0015
+   s72 FLAIR ranks V2 L2 T4 C4 | V-L 0.77 0.65 | brain V-L-T-C: 0.77 - - | temporal 0.00 0.00 0.00 0.00 | gain L +0.0003 T +0.0003
+   s73 T1    ranks V2 L2 T4 C5 | V-L 0.76 0.16 | brain V-L-T-C: 0.76 - - | temporal 0.00 0.00 0.00 0.00 | gain L +0.0014 T -0.0016
+   s73 FLAIR ranks V2 L2 T4 C4 | V-L 0.81 0.55 | brain V-L-T-C: 0.81 - - | temporal 0.00 0.00 0.00 0.00 | gain L +0.0007 T +0.0006
+   s74 T1    ranks V2 L2 T3 C4 | V-L 0.81 0.09 | brain V-L-T-C: 0.81 - - | temporal 0.00 0.00 0.00 | gain L -0.0005 T +0.0024
+   s74 FLAIR ranks V2 L2 T4 C4 | V-L 0.74 0.70 | brain V-L-T-C: 0.74 - - | temporal 1.00 0.00 0.00 0.00 | gain L +0.0003 T +0.0007
+   s75 T1    ranks V2 L2 T4 C5 | V-L 0.75 0.11 | brain V-L-T-C: 0.75 - - | temporal 0.00 0.00 0.00 0.00 | gain L +0.0015 T +0.0001
+   s75 FLAIR ranks V2 L2 T4 C5 | V-L 0.73 0.55 | brain V-L-T-C: 0.73 - - | temporal 0.00 0.00 0.00 0.00 | gain L +0.0001 T +0.0007
+-- V-L: first cosine median 0.76, second 0.39; at least .9: first 0 of 20, second 0
+-- L: the next rank adds a median +0.0008 of held-out R2 (tolerance 0.005)
+-- T: the next rank adds a median +0.0002 of held-out R2 (tolerance 0.005)
+-- ceiling: the true factors as the code (7 units, linear by construction), revision 1
+   predicting the FLAIR crops: ranks V2 L2 T3 C4 | V-L cosines 0.72 0.50 | overlaps V-L 0 V-T 1 V-C 1 L-T 1 L-C 1 T-C 3
+     brain                    dims 0  coverage - purity - whole 1.00  recovered False
+     ventricle                dims 0  coverage - purity - whole 0.98  recovered False
+     thickness + lr + sulcal  dims 3  coverage 0.45 purity 0.83 whole 0.98  recovered False
+     burden                   dims 2  coverage 0.84 purity 0.92 whole 0.98  recovered True
+     temporal                 dims 0  coverage - purity - whole 0.99  recovered False
+   predicting the T1 crops: ranks V2 L2 T3 C3 | V-L cosines 0.87 0.42 | overlaps V-L 0 V-T 1 V-C 1 L-T 1 L-C 1 T-C 3
+     brain                    dims 0  coverage - purity - whole 1.00  recovered False
+     ventricle                dims 0  coverage - purity - whole 0.98  recovered False
+     thickness + lr + sulcal  dims 3  coverage 0.40 purity 0.79 whole 0.98  recovered False
+     burden                   dims 2  coverage 0.62 purity 0.81 whole 0.98  recovered False
+     temporal                 dims 0  coverage - purity - whole 0.99  recovered False
+-- how linear the M10 codes are: each factor's R2 from the whole code, linear ridge / kernel ridge (median over the 20 code-views; min of linear)
+   brain      linear 0.94 (min 0.93)  kernel 0.98
+   ventricle  linear 0.90 (min 0.84)  kernel 0.95
+   burden     linear 0.85 (min 0.83)  kernel 0.90
+   thickness  linear 0.91 (min 0.90)  kernel 0.97
+   temporal   linear 0.90 (min 0.86)  kernel 0.95
+   lr         linear 0.88 (min 0.62)  kernel 0.94
+   sulcal     linear 0.79 (min 0.73)  kernel 0.87

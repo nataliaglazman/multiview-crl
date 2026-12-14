@@ -1,0 +1,144 @@
+Stage 162 summary (rules in HANDOFF section 6)
+
+L0 gate: replay True, dropped True (R 0, I 8, P 6), retrieval True (median differences {'t1': -0.00202020202020202, 'flair': -0.0010101010101010166}, beyond .05: 0) -> passes
+L1: 22 of 29 complete codes see every change (>= 0.3) -> unresolved
+L2: 71 of 78 silent losses miss the change -> works
+    ae10_s66     T1    burden    R2_change 0.00 (complete median 0.40) misses
+    ae10_s66     T1    thickness R2_change 0.12 (complete median 0.65) misses
+    ae10_s66     FLAIR ventricle R2_change 0.02 (complete median 0.51) misses
+    ae10_s66     FLAIR thickness R2_change 0.12 (complete median 0.70) misses
+    ae10_s67     T1    burden    R2_change 0.00 (complete median 0.40) misses
+    ae10_s67     T1    thickness R2_change 0.09 (complete median 0.65) misses
+    ae10_s67     FLAIR ventricle R2_change 0.05 (complete median 0.51) misses
+    ae10_s67     FLAIR thickness R2_change 0.13 (complete median 0.70) misses
+    ae10_s68     T1    burden    R2_change 0.00 (complete median 0.40) misses
+    ae10_s68     FLAIR ventricle R2_change 0.05 (complete median 0.51) misses
+    ae10_s68     FLAIR thickness R2_change 0.15 (complete median 0.70) misses
+    ae10_s69     T1    burden    R2_change 0.00 (complete median 0.40) misses
+    ae10_s69     T1    thickness R2_change 0.13 (complete median 0.65) misses
+    ae10_s69     FLAIR ventricle R2_change 0.02 (complete median 0.51) misses
+    ae10_s70     T1    burden    R2_change 0.00 (complete median 0.40) misses
+    ae10_s70     T1    thickness R2_change 0.09 (complete median 0.65) misses
+    ae10_s70     FLAIR ventricle R2_change 0.09 (complete median 0.51) misses
+    ae10_s70     FLAIR thickness R2_change 0.14 (complete median 0.70) misses
+    ae10_s71     T1    burden    R2_change 0.00 (complete median 0.40) misses
+    ae10_s71     T1    thickness R2_change 0.11 (complete median 0.65) misses
+    ae10_s71     FLAIR ventricle R2_change 0.03 (complete median 0.51) misses
+    ae10_s71     FLAIR thickness R2_change 0.15 (complete median 0.70) misses
+    ae10_s72     T1    burden    R2_change 0.00 (complete median 0.40) misses
+    ae10_s72     T1    thickness R2_change 0.11 (complete median 0.65) misses
+    ae10_s72     FLAIR ventricle R2_change 0.07 (complete median 0.51) misses
+    ae10_s72     FLAIR thickness R2_change 0.13 (complete median 0.70) misses
+    ae10_s73     T1    burden    R2_change 0.00 (complete median 0.40) misses
+    ae10_s73     FLAIR ventricle R2_change 0.01 (complete median 0.51) misses
+    ae10_s73     FLAIR thickness R2_change 0.15 (complete median 0.70) misses
+    ae10_s74     T1    burden    R2_change 0.00 (complete median 0.40) misses
+    ae10_s74     T1    thickness R2_change 0.16 (complete median 0.65) misses
+    ae10_s74     FLAIR ventricle R2_change 0.04 (complete median 0.51) misses
+    ae10_s74     FLAIR thickness R2_change 0.16 (complete median 0.70) misses
+    ae10_s75     T1    burden    R2_change 0.00 (complete median 0.40) misses
+    ae10_s75     FLAIR ventricle R2_change 0.02 (complete median 0.51) misses
+    ae10_s75     FLAIR thickness R2_change 0.15 (complete median 0.70) misses
+    ae8_s10      T1    burden    R2_change 0.00 (complete median 0.40) misses
+    ae8_s10      T1    thickness R2_change 0.14 (complete median 0.65) misses
+    ae8_s10      FLAIR ventricle R2_change 0.03 (complete median 0.51) misses
+    ae8_s10      FLAIR thickness R2_change 0.16 (complete median 0.70) misses
+    ae8_s11      T1    burden    R2_change 0.00 (complete median 0.40) misses
+    ae8_s11      FLAIR ventricle R2_change 0.01 (complete median 0.51) misses
+    ae8_s11      FLAIR thickness R2_change 0.12 (complete median 0.70) misses
+    ae8_s12      T1    burden    R2_change 0.00 (complete median 0.40) misses
+    ae8_s12      T1    thickness R2_change 0.09 (complete median 0.65) misses
+    ae8_s12      FLAIR ventricle R2_change 0.03 (complete median 0.51) misses
+    ae8_s12      FLAIR thickness R2_change 0.16 (complete median 0.70) misses
+    ae8_s13      T1    burden    R2_change 0.00 (complete median 0.40) misses
+    ae8_s13      T1    thickness R2_change 0.04 (complete median 0.65) misses
+    ae8_s13      FLAIR ventricle R2_change 0.01 (complete median 0.51) misses
+    ae8_s14      T1    burden    R2_change 0.00 (complete median 0.40) misses
+    ae8_s14      T1    thickness R2_change 0.15 (complete median 0.65) misses
+    ae8_s14      FLAIR ventricle R2_change 0.02 (complete median 0.51) misses
+    ae8_s14      FLAIR thickness R2_change 0.16 (complete median 0.70) misses
+    ae8_s15      T1    burden    R2_change 0.00 (complete median 0.40) misses
+    ae8_s15      T1    thickness R2_change 0.08 (complete median 0.65) misses
+    ae8_s15      FLAIR ventricle R2_change 0.02 (complete median 0.51) misses
+    ae8_s15      FLAIR thickness R2_change 0.15 (complete median 0.70) misses
+    ae8_s6       T1    burden    R2_change 0.00 (complete median 0.40) misses
+    ae8_s6       FLAIR ventricle R2_change 0.03 (complete median 0.51) misses
+    ae8_s6       FLAIR thickness R2_change 0.12 (complete median 0.70) misses
+    ae8_s7       T1    burden    R2_change 0.00 (complete median 0.40) misses
+    ae8_s7       T1    thickness R2_change 0.08 (complete median 0.65) misses
+    ae8_s7       FLAIR ventricle R2_change 0.03 (complete median 0.51) misses
+    ae8_s7       FLAIR sulcal    R2_change 0.17 (complete median 0.44) misses
+    ae8_s8       T1    burden    R2_change 0.00 (complete median 0.40) misses
+    ae8_s8       FLAIR ventricle R2_change 0.03 (complete median 0.51) misses
+    ae8_s8       FLAIR thickness R2_change 0.08 (complete median 0.70) misses
+    ae8_s9       T1    burden    R2_change 0.00 (complete median 0.40) misses
+    ae8_s9       T1    thickness R2_change 0.10 (complete median 0.65) misses
+    ae8_s9       FLAIR ventricle R2_change 0.03 (complete median 0.51) misses
+    m8_s14       T1    burden    R2_change 0.28 (complete median 0.40) sees
+    m8_s42       T1    burden    R2_change 0.37 (complete median 0.40) sees
+    m8_s42       FLAIR burden    R2_change 0.38 (complete median 0.45) sees
+    m8_s7        T1    burden    R2_change 0.36 (complete median 0.40) sees
+    m8_s7        FLAIR burden    R2_change 0.40 (complete median 0.45) sees
+    m8_s9        T1    burden    R2_change 0.34 (complete median 0.40) sees
+    m8_s9        FLAIR burden    R2_change 0.36 (complete median 0.45) sees
+L3: rho_own 0.93, rho_raw 0.95, gap -0.02 [-0.05, 0.01] -> fails
+
+Described: R2_change per code (T1 | FLAIR), factors brai vent burd thic temp lr sulc
+  ae10_s66       -        0.67 0.53 0.00 0.12 0.26 0.59 0.03 | 0.70 0.02 0.00 0.12 0.27 0.54 0.17
+  ae10_s67       -        0.69 0.55 0.00 0.09 0.35 0.62 0.03 | 0.68 0.05 0.01 0.13 0.33 0.58 0.22
+  ae10_s68       -        0.70 0.53 0.00 0.22 0.34 0.60 0.04 | 0.70 0.05 0.01 0.15 0.26 0.56 0.16
+  ae10_s69       -        0.66 0.59 0.00 0.13 0.28 0.64 0.05 | 0.69 0.02 0.00 0.22 0.24 0.57 0.22
+  ae10_s70       -        0.68 0.52 0.00 0.09 0.31 0.58 0.03 | 0.70 0.09 0.01 0.14 0.31 0.59 0.20
+  ae10_s71       -        0.69 0.54 0.00 0.11 0.29 0.63 0.04 | 0.69 0.03 0.00 0.15 0.25 0.55 0.17
+  ae10_s72       -        0.69 0.56 0.00 0.11 0.32 0.65 0.03 | 0.66 0.07 0.01 0.13 0.26 0.56 0.21
+  ae10_s73       -        0.68 0.54 0.00 0.21 0.34 0.65 0.02 | 0.69 0.01 0.01 0.15 0.20 0.58 0.18
+  ae10_s74       -        0.71 0.58 0.00 0.16 0.36 0.61 0.04 | 0.70 0.04 0.00 0.16 0.25 0.56 0.16
+  ae10_s75       -        0.67 0.59 0.00 0.15 0.32 0.61 0.06 | 0.67 0.02 0.00 0.15 0.31 0.59 0.20
+  ae8_s10        -        0.69 0.53 0.00 0.14 0.33 0.63 0.03 | 0.70 0.03 0.01 0.16 0.25 0.58 0.19
+  ae8_s11        -        0.67 0.61 0.00 0.17 0.31 0.63 0.03 | 0.70 0.01 0.00 0.12 0.18 0.60 0.18
+  ae8_s12        -        0.67 0.52 0.00 0.09 0.30 0.63 0.03 | 0.68 0.03 0.00 0.16 0.25 0.58 0.19
+  ae8_s13        -        0.64 0.53 0.00 0.04 0.24 0.60 0.03 | 0.65 0.01 0.01 0.17 0.27 0.56 0.21
+  ae8_s14        -        0.71 0.58 0.00 0.15 0.31 0.63 0.07 | 0.66 0.02 0.00 0.16 0.32 0.58 0.17
+  ae8_s15        -        0.68 0.53 0.00 0.08 0.28 0.62 0.04 | 0.70 0.02 0.00 0.15 0.22 0.58 0.12
+  ae8_s6         -        0.72 0.52 0.00 0.17 0.33 0.58 0.03 | 0.66 0.03 0.00 0.12 0.26 0.54 0.17
+  ae8_s7         -        0.69 0.55 0.00 0.08 0.34 0.63 0.01 | 0.68 0.03 0.01 0.17 0.25 0.56 0.17
+  ae8_s8         -        0.71 0.54 0.00 0.20 0.33 0.69 0.04 | 0.70 0.03 0.01 0.08 0.31 0.60 0.17
+  ae8_s9         -        0.68 0.55 0.00 0.10 0.31 0.61 0.04 | 0.67 0.03 0.00 0.17 0.14 0.53 0.17
+  c10_s66        complete 0.86 0.66 0.40 0.64 0.65 0.73 0.32 | 0.83 0.50 0.45 0.66 0.66 0.70 0.46
+  c10_s67        complete 0.83 0.62 0.44 0.66 0.65 0.40 0.32 | 0.86 0.54 0.50 0.69 0.68 0.49 0.48
+  c10_s68        complete 0.84 0.64 0.45 0.60 0.68 0.60 0.32 | 0.83 0.52 0.50 0.71 0.64 0.62 0.46
+  c10_s69        complete 0.85 0.68 0.39 0.69 0.70 0.71 0.32 | 0.84 0.50 0.46 0.70 0.71 0.71 0.41
+  c10_s70        complete 0.84 0.63 0.42 0.67 0.71 0.73 0.34 | 0.80 0.52 0.37 0.61 0.67 0.70 0.45
+  c10_s71        complete 0.78 0.67 0.43 0.65 0.60 0.41 0.31 | 0.82 0.58 0.51 0.68 0.60 0.45 0.45
+  c10_s72        complete 0.83 0.52 0.40 0.69 0.65 0.73 0.38 | 0.84 0.48 0.45 0.72 0.68 0.74 0.51
+  c10_s73        complete 0.84 0.65 0.40 0.67 0.67 0.75 0.32 | 0.85 0.55 0.47 0.72 0.63 0.75 0.46
+  c10_s74        complete 0.81 0.64 0.43 0.59 0.69 0.52 0.33 | 0.83 0.53 0.45 0.70 0.69 0.49 0.39
+  c10_s75        complete 0.81 0.63 0.44 0.67 0.65 0.65 0.33 | 0.84 0.56 0.45 0.71 0.64 0.68 0.47
+  k7_s66         complete 0.81 0.62 0.38 0.62 0.61 0.70 0.28 | 0.77 0.47 0.43 0.62 0.60 0.67 0.44
+  k7_s67         complete 0.76 0.50 0.35 0.47 0.61 0.36 0.25 | 0.76 0.43 0.39 0.54 0.63 0.42 0.36
+  k7_s68         complete 0.81 0.57 0.40 0.51 0.51 0.49 0.26 | 0.79 0.46 0.47 0.64 0.53 0.47 0.39
+  k7_s69         complete 0.83 0.63 0.40 0.66 0.67 0.67 0.32 | 0.81 0.47 0.42 0.64 0.66 0.64 0.40
+  k7_s70         complete 0.77 0.58 0.38 0.58 0.59 0.63 0.31 | 0.73 0.47 0.41 0.58 0.60 0.61 0.43
+  k7_s71         complete 0.69 0.62 0.38 0.55 0.55 0.55 0.32 | 0.75 0.49 0.41 0.58 0.58 0.53 0.42
+  k7_s72         complete 0.80 0.44 0.35 0.62 0.63 0.64 0.32 | 0.81 0.39 0.42 0.63 0.68 0.66 0.45
+  k7_s73         complete 0.79 0.58 0.37 0.58 0.69 0.68 0.29 | 0.80 0.49 0.46 0.64 0.66 0.69 0.43
+  k7_s74         complete 0.76 0.56 0.36 0.47 0.63 0.56 0.29 | 0.76 0.48 0.39 0.60 0.62 0.59 0.35
+  k7_s75         complete 0.73 0.56 0.38 0.59 0.62 0.59 0.31 | 0.76 0.51 0.42 0.65 0.62 0.61 0.43
+  m8_s10         complete 0.85 0.66 0.43 0.69 0.64 0.70 0.38 | 0.86 0.53 0.46 0.75 0.66 0.66 0.41
+  m8_s11         complete 0.86 0.65 0.42 0.66 0.72 0.71 0.32 | 0.84 0.52 0.44 0.74 0.71 0.68 0.42
+  m8_s12         complete 0.84 0.69 0.37 0.65 0.70 0.70 0.34 | 0.84 0.51 0.44 0.71 0.70 0.71 0.50
+  m8_s13         complete 0.85 0.69 0.38 0.68 0.55 0.72 0.30 | 0.86 0.62 0.47 0.73 0.70 0.66 0.48
+  m8_s14         -        0.81 0.62 0.28 0.64 0.62 0.34 0.19 | 0.81 0.44 0.28 0.67 0.60 0.35 0.24
+  m8_s15         complete 0.83 0.57 0.42 0.65 0.63 0.69 0.26 | 0.84 0.44 0.46 0.73 0.68 0.70 0.35
+  m8_s2          complete 0.84 0.69 0.39 0.66 0.68 0.63 0.27 | 0.86 0.57 0.42 0.76 0.72 0.67 0.44
+  m8_s3          complete 0.84 0.67 0.42 0.68 0.69 0.71 0.36 | 0.86 0.58 0.47 0.73 0.66 0.70 0.41
+  m8_s4          -        0.83 0.39 0.32 0.68 0.66 0.31 0.31 | 0.85 0.33 0.36 0.72 0.71 0.37 0.43
+  m8_s42         -        0.82 0.26 0.37 0.73 0.70 0.63 0.30 | 0.84 0.24 0.38 0.73 0.70 0.63 0.45
+  m8_s5          complete 0.81 0.66 0.39 0.71 0.66 0.66 0.32 | 0.81 0.52 0.47 0.73 0.66 0.65 0.46
+  m8_s6          complete 0.85 0.66 0.44 0.68 0.71 0.71 0.34 | 0.87 0.57 0.46 0.74 0.68 0.67 0.52
+  m8_s7          -        0.84 0.24 0.36 0.69 0.64 0.63 0.31 | 0.84 0.21 0.40 0.69 0.60 0.62 0.49
+  m8_s8          -        0.79 0.50 0.42 0.66 0.69 0.23 0.28 | 0.82 0.45 0.42 0.68 0.68 0.24 0.36
+  m8_s9          -        0.84 0.40 0.34 0.69 0.67 0.72 0.17 | 0.83 0.36 0.36 0.72 0.70 0.70 0.24
+  twin_c10_s66   -        0.04 0.00 0.00 0.04 0.00 0.00 0.01 | 0.07 0.00 0.00 0.01 0.00 0.00 0.00
+  twin_m8_s6     -        0.06 0.00 0.00 0.01 0.00 0.00 0.01 | 0.07 0.00 0.00 0.01 0.00 0.00 0.00
+  image: {"cap": 132.57891845703125, "near_cap": 160, "burden_r2_vox_change": 0.8064503172852131, "burden_r2_vox_change_away_from_cap": 0.9232889529476527}

@@ -1,0 +1,12 @@
+readout dense parameters per parcel readout 673248
+seed 42 units per parcel 8 code 128 per view parcels 16 groups 1 margin 10 real True
+training images held on cuda: (1121, 2, 96, 96, 96) per view, 60 s
+step    50 g00 12.160 g01 11.068 g02 10.709 g03 12.309 g04 10.646 g05 11.849 g06 12.180 g07 11.212 g08 11.364 g09 11.808 g10 11.544 g11 11.335 g12 11.571 g13 10.799 g14 10.744 g15 11.548 mean 11.428 1.02s/step
+step   100 g00 6.383 g01 5.460 g02 5.418 g03 7.138 g04 5.313 g05 6.361 g06 5.641 g07 5.258 g08 5.684 g09 6.989 g10 6.179 g11 5.248 g12 5.274 g13 5.616 g14 5.353 g15 5.890 mean 5.825 0.96s/step
+step   150 g00 4.570 g01 4.092 g02 3.106 g03 5.379 g04 3.495 g05 4.275 g06 3.800 g07 3.858 g08 3.826 g09 4.871 g10 4.351 g11 3.936 g12 3.792 g13 3.952 g14 4.267 g15 4.219 mean 4.112 1.01s/step
+step   200 g00 3.636 g01 3.200 g02 2.282 g03 4.151 g04 2.578 g05 3.639 g06 3.047 g07 2.867 g08 3.365 g09 3.538 g10 3.364 g11 3.110 g12 2.857 g13 3.065 g14 3.377 g15 3.273 mean 3.209 0.98s/step
+PEAK torch allocated 31.51 GiB, reserved 33.29 GiB
+smoke exit 0; peak nvidia-smi 34623 MiB
+REAL BLOCKS out/burden_feasibility_20261102/adni/stage179/smoke/export_s42.npz {'train_t1': (1121, 128), 'train_flair': (1121, 128), 'val_t1': (275, 128), 'val_flair': (275, 128), 'test_t1': (156, 128), 'test_flair': (156, 128)} step 200 un
+2026-12-11 09:00:15 SMOKE DONE
+speed 0.98s/step

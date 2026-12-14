@@ -1,0 +1,9 @@
+stage 172, a described check of seed 166 (score.py's reads; no rule is read from one seed): 40,000 -> 80,000 steps
+  D80: held 57 -> 57 of 57 (floor 0); passes True -> True; must at 40,000: g09|ventricle g09|burden g10|burden; at 80,000: g09|ventricle g09|burden g10|burden
+    held per factor: brain 13 -> 13; thickness 4 -> 4; temporal 7 -> 7; lr 15 -> 15; sulcal 15 -> 15; ventricle 1 -> 1; burden 2 -> 2
+    share of u (median over a factor's entries): brain 1.30 -> 1.27; thickness 1.80 -> 1.73; temporal 1.18 -> 1.17; lr 1.03 -> 1.01; sulcal 1.32 -> 1.31; ventricle 1.13 -> 1.10; burden 1.18 -> 1.12; g09|burden: 0.89 -> 0.86
+    width 4.72 -> 5.04; shift drop at 80,000 +0.205
+  B80: held 36 -> 54 of 57 (floor 0); passes False -> False; must at 40,000: g09|ventricle! g09|burden! g10|burden; at 80,000: g09|ventricle g09|burden! g10|burden
+    held per factor: brain 12 -> 13; thickness 4 -> 4; temporal 4 -> 6; lr 15 -> 15; sulcal 0 -> 14; ventricle 0 -> 1; burden 1 -> 1
+    share of u (median over a factor's entries): brain 1.18 -> 1.28; thickness 1.25 -> 1.73; temporal 0.95 -> 1.06; lr 1.00 -> 1.01; sulcal 0.29 -> 1.08; ventricle 0.66 -> 0.78; burden 0.59 -> 0.66; g09|burden: 0.03 -> 0.06
+    width 3.71 -> 4.30; shift drop at 80,000 +0.227

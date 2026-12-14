@@ -1,0 +1,46 @@
+/home/ng24/miniconda3/envs/monai_env/lib/python3.12/site-packages/dateutil/tz/tz.py:37: DeprecationWarning: datetime.datetime.utcfromtimestamp() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.fromtimestamp(timestamp, datetime.UTC).
+  EPOCH = datetime.datetime.utcfromtimestamp(0)
+ast.Num is deprecated and will be removed in Python 3.14; use ast.Constant instead
+...............
+----------------------------------------------------------------------
+Ran 15 tests in 28.899s
+
+OK
+Stage 159: marker information beyond FreeSurfer's whole table at 2 mm (rules in HANDOFF section 6)
+
+== The synthetic control (stage 149's M10 codes and stage 137's crops; F = brain, ventricle, thickness, lr, sulcal) ==
+   not run yet
+
+== ADNI at 2 mm ==
+   not run yet
+
+Stage 159: marker information beyond FreeSurfer's whole table at 2 mm (rules in HANDOFF section 6)
+
+== The synthetic control (stage 149's M10 codes and stage 137's crops; F = brain, ventricle, thickness, lr, sulcal) ==
+   not run yet
+
+== ADNI at 2 mm ==
+   replicas: {'ok': True}
+   facts: {"kept": 700}, columns {'kept': 300}
+   rule P (the image beyond FreeSurfer): it does ['nfl']
+   rule H (the contrastive code beyond FreeSurfer): it does ['nfl'] (C20 carries ['nfl']; FLOOR carries [])
+   rule V (contrastive against the autoencoder): not specific (n C20 1, AE20 1; mean partial R2 0.0066 vs 0.0066)
+   seeds: {'C20': 3, 'AE20': 3, 'FLOOR': 3}
+   partial R2 (q) per marker; * associated; MDE in brackets
+   code                      ptau217              ab42_40                  nfl                 gfap          csf_abeta42              csf_tau             csf_ptau       csf_ptau_abeta       tau_entorhinal       tau_meta_tempo   leak  beyond F (T1/FLAIR)
+   C20_s42        0.004(0.60) [0.02]   0.004(0.60) [0.02]   0.030(0.01)*[0.02]   0.004(0.60) [0.02]   0.004(0.60) [0.02]   0.004(0.60) [0.02]   0.004(0.60) [0.02]   0.004(0.60) [0.02]   0.004(0.60) [0.02]   0.004(0.60) [0.02]   0.050  0.50/0.50
+   C20_s1         0.004(0.60) [0.02]   0.004(0.60) [0.02]   0.030(0.01)*[0.02]   0.004(0.60) [0.02]   0.004(0.60) [0.02]   0.004(0.60) [0.02]   0.004(0.60) [0.02]   0.004(0.60) [0.02]   0.004(0.60) [0.02]   0.004(0.60) [0.02]   0.050  0.50/0.50
+   C20_s2         0.004(0.60) [0.02]   0.004(0.60) [0.02]   0.030(0.01)*[0.02]   0.004(0.60) [0.02]   0.004(0.60) [0.02]   0.004(0.60) [0.02]   0.004(0.60) [0.02]   0.004(0.60) [0.02]   0.004(0.60) [0.02]   0.004(0.60) [0.02]   0.050  0.50/0.50
+   AE20_s42       0.004(0.60) [0.02]   0.004(0.60) [0.02]   0.030(0.01)*[0.02]   0.004(0.60) [0.02]   0.004(0.60) [0.02]   0.004(0.60) [0.02]   0.004(0.60) [0.02]   0.004(0.60) [0.02]   0.004(0.60) [0.02]   0.004(0.60) [0.02]   0.050  0.50/0.50
+   AE20_s1        0.004(0.60) [0.02]   0.004(0.60) [0.02]   0.030(0.01)*[0.02]   0.004(0.60) [0.02]   0.004(0.60) [0.02]   0.004(0.60) [0.02]   0.004(0.60) [0.02]   0.004(0.60) [0.02]   0.004(0.60) [0.02]   0.004(0.60) [0.02]   0.050  0.50/0.50
+   AE20_s2        0.004(0.60) [0.02]   0.004(0.60) [0.02]   0.030(0.01)*[0.02]   0.004(0.60) [0.02]   0.004(0.60) [0.02]   0.004(0.60) [0.02]   0.004(0.60) [0.02]   0.004(0.60) [0.02]   0.004(0.60) [0.02]   0.004(0.60) [0.02]   0.050  0.50/0.50
+   FLOOR_s42      0.002(0.90) [0.03]   0.002(0.90) [0.03]   0.002(0.90) [0.03]   0.002(0.90) [0.03]   0.002(0.90) [0.03]   0.002(0.90) [0.03]   0.002(0.90) [0.03]   0.002(0.90) [0.03]   0.002(0.90) [0.03]   0.002(0.90) [0.03]   0.050  0.50/0.50
+   FLOOR_s1       0.002(0.90) [0.03]   0.002(0.90) [0.03]   0.002(0.90) [0.03]   0.002(0.90) [0.03]   0.002(0.90) [0.03]   0.002(0.90) [0.03]   0.002(0.90) [0.03]   0.002(0.90) [0.03]   0.002(0.90) [0.03]   0.002(0.90) [0.03]   0.050  0.50/0.50
+   FLOOR_s2       0.002(0.90) [0.03]   0.002(0.90) [0.03]   0.002(0.90) [0.03]   0.002(0.90) [0.03]   0.002(0.90) [0.03]   0.002(0.90) [0.03]   0.002(0.90) [0.03]   0.002(0.90) [0.03]   0.002(0.90) [0.03]   0.002(0.90) [0.03]   0.050  0.50/0.50
+   IMGWHOLE_s0    0.004(0.60) [0.02]   0.004(0.60) [0.02]   0.030(0.01)*[0.02]   0.004(0.60) [0.02]   0.004(0.60) [0.02]   0.004(0.60) [0.02]   0.004(0.60) [0.02]   0.004(0.60) [0.02]   0.004(0.60) [0.02]   0.004(0.60) [0.02]   0.050  0.50/0.50
+   part B, ANAT (rule G):
+     nfl: regional ['PV']
+       marginal partial R2 (q): PV 0.020 (0.01), V 0.010 (0.20)
+       own partial R2 (q), marginal cells only: PV 0.015 (0.02), V 0.001 (0.80)
+       PV's marker direction held by: AE20_s42 0.30, C20_s42 0.40
+

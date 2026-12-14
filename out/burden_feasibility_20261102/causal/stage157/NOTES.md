@@ -384,3 +384,131 @@ marked where it stands, and the stage's row in section 8 of `HANDOFF.md` changes
   after the 12:31 amendments. `submit_s157d.sh`'s checks all passed, and every copied file matches the PC's
   (`compare157.py` 130ad98ff307, `job_s157d.sh` d33e8eb99ab8). `wait_s157d.sh` (PID 1136232, log
   `causal/stage157/wait_s157d.log`) reads the rules into `causal/stage157/out/step4/rules.txt`.
+- **Step 4 read, PROVISIONAL (seeds 1 and 2 only, seed 1 in seed 42's role; 10 Dec 12:31 amendments).** The core job
+  ran 12:32–13:44 and the rules were read at 13:45. The described job ran 12:32–16:03, and the rules were read again
+  at 16:05. Files are in `causal/stage157/out/step4/` (`rules.txt`, `rules.json`, `score.json`, `anchors.json`,
+  `described.json`, `twonn.json`, the checked 1 mm maps and `figures/`). No subject IDs are in any copied file.
+  - **Replicas hold, all exactly:** stage 131's 2 mm anchors 78/78; stage 144's 2 mm G 1/1; J2 20/20; O2's own-part
+    R² 5,060/5,060 (largest difference .0000).
+  - **T1: unresolved.**
+    - Thickness: +.023 in T1; −.031 in FLAIR, with the 1 mm seeds below.
+    - Hippocampus: +.009 in T1; +.029 in FLAIR, with the 1 mm seeds above.
+    - Neither target gains or loses .05, and one cell exceeds .03, so it is not "no gain".
+  - **K1: keeps** (no anchor drops by .05).
+    - **FreeSurfer's T1 hypointensity (wmh) is read better at 1 mm:** +.113 in T1 and +.110 in FLAIR, with every 1 mm
+      seed above every 2 mm seed (.48/.35 and .46/.38 against .30/.30 and .32/.29). The same holds linearly, raw and
+      on all subjects.
+    - Brain: +.061 in T1, apart. Ventricle: −.043 in both views, apart below.
+  - **G1: unresolved.** G is +.136 [+.126, +.146] at 2 mm and +.122 [+.111, +.133] at 1 mm. ΔG is −.014 [−.026, −.003]:
+    below 0, but not .03 below.
+    - Stage 144's 14-unit 2 mm G is reproduced (.069).
+    - With the 20-unit autoencoder, the 2 mm G over stage 131's three seeds is +.126.
+  - **J1: partly.** Ā at 1 mm is +.015 [−.010, +.040] and at 2 mm −.007. The difference is +.022 [+.001, +.048].
+  - **O1: no difference.** D at 1 mm is +.003 [−.014, +.020] over 44 readable own parts; the 1 mm − 2 mm difference
+    is −.001.
+  - **D: partly; N: the views differ.**
+    - The shares are T1 .114 and FLAIR .137, with the top three directions at .47 and .50.
+    - In T1 the first direction is unnamed. In FLAIR it is named by anatomy (.35; acquisition .21).
+    - The same construction at 2 mm is unnamed in both views.
+  - **Described.**
+    - **Stage 154's both-scan gap, with the autoencoder given both scans:**
+      - 2 mm: +.045 [+.035, +.056] (+.136 on the target's view alone);
+      - **1 mm: −.053 [−.067, −.038]** (+.122 alone). With both scans, the 1 mm autoencoder predicts each contrastive
+        seed better than the other seed does.
+    - **Stage 148's swapped arm** (strong base with acquisition, 1,000 permutations):
+      - 2 mm: shares .33/.35, leak .049, 15 of 29 associated;
+      - 1 mm: shares .25/.27, leak .108, 7 associated.
+    - **TwoNN** (no calibration): 1 mm seeds 12.0 and 13.0; 2 mm seeds 11.4–11.6.
+    - **Training:** cross-view top-1 at step 20,000 is .969 and .962 at 1 mm (6.0–6.3 s/step), against .953–.978 at
+      2 mm.
+  - **Against the expectation:**
+    - T1 unresolved, K1 keeps, J1 partly, O1 no difference and D/N not anatomy-dominated, as expected.
+    - G1 was expected level or shrinking: it shrinks, by too little to count.
+    - Not foreseen: the 1 mm codes read FreeSurfer's WMH anchor about .11 better, and the both-scan gap vanishes at
+      1 mm.
+  - **Reading (provisional until seed 42).** At 1 mm, as at 2 mm, nothing separates the objectives on anatomy, own
+    parts or clinical labels. The contrastive-only content that a one-scan autoencoder misses (G about .12–.14) is
+    fully recovered by the 1 mm autoencoder given both scans. The one resolution effect is that 1 mm reads white
+    matter hypointensity better, for both codes.
+- **10 Dec about 16:55: a post-hoc look, not a rule result.** The user suggested that the synthetic gap comes from
+  factors read through their own parts, and from more small-scale features than the autoencoder can resolve. This
+  breakdown was made after step 4's reading, over all 253 measures, so it is a lead to confirm, not a finding. It uses
+  step 4's per-measure R² (`score.json` C3; AE seed 42; contrastive seeds 1 and 2; kernel; 982 subjects).
+  - **The autoencoder falls behind more at 1 mm.** On whole measures, AE − contrastive over the readable measures
+    is −.010 at 2 mm (190 measures; behind by ≥ .05 on 23, ahead on 10) and −.027 at 1 mm (194; behind on 60, ahead
+    on 5).
+  - **The largest deficit at 1 mm is FreeSurfer's T1 white-matter hypointensity (ST128SV): −.20 whole and −.20 own
+    part.** Per view (contrastive seeds 1 / 2, AE, image):
+    - whole, 2 mm: T1 .26/.27, .25, .26; FLAIR .30/.26, .21, .48;
+    - whole, 1 mm: T1 .49/.33, .23, .29; FLAIR .47/.39, .21, .50;
+    - own part (k = 5), 2 mm: T1 .05/.05, .01, .05; FLAIR .08/.07, .03, .29;
+    - own part, 1 mm: **T1 .29/.10, .02, .08; FLAIR .29/.19, .02, .30.**
+  - **Reading (provisional).** This is the synthetic pattern: a shared, small factor whose own part the contrastive
+    code keeps at 1 mm and both per-view autoencoders drop.
+    - The FLAIR autoencoder drops it too (.02), although the FLAIR image holds it (.30).
+    - The T1 contrastive code reads it above the T1 image's components (.29 against .08).
+    - The seeds differ (.29 against .10). The autoencoder side is one seed, and no both-scan autoencoder has read it.
+  - **To be confirmed** under rules written before seed 42's 1 mm export exists.
+- **12 Dec, 09:21–09:34 (multiview-crl-e0): seed 42's spare links cancelled; the three-seed rerun of step 4 built**
+  (the user said "Yes" on 12 Dec to cancelling the links and submitting the rerun; the rerun itself was approved on
+  11 Dec, "Ok let's do it").
+  - Seed 42 trained in its first link (job 39205266, 10 Dec 12:31 to 11 Dec 20:49, arc-hpc-vm063). Its export reached
+    Run:ai at 20:59 (sha256 c7ad31f66026, checked by `wait_s157c.sh`). The two spare links (39205267, 39205268) would
+    only have redone the export; both were cancelled at 09:21, as seed 1's were.
+  - Amendment 3 says step 4 runs again unchanged. `compare157.py` (130ad98ff307) finds the 1 mm seeds from the exports
+    and puts seed 42 in its written role when it is there, so nothing in it changes.
+    - `job_s157e.sh` (69d6919921b8) is `job_s157d.sh` with only its output folder changed (`adni/stage157/step4_3seeds`),
+      so the provisional two-seed reading stays in `step4`.
+    - `submit_s157e.sh` (5b1ca3247bd5) is `submit_s157d.sh` with all three 1 mm seeds required (seed 42's sha256 as
+      recorded), the new folder, and the jobs `burden-s157-step4r` (core) and `burden-s157-step4rd` (described).
+    - `wait_s157e.sh` (6949abd4ac7c) is `wait_s157d.sh` with the new folders; the rules go to
+      `causal/stage157/out/step4_3seeds/rules.txt`.
+  - The described part reruns unchanged too, so its both-scan gap again uses the readout that stage 177 A1 found
+    defective for side-by-side views. Stage 181's cross-fitted reading (seeds 1 and 2 at 1 mm) remains the reference
+    for that gap.
+  - Dry run at about 09:25: every check passes up to the Run:ai login, whose token had expired. Not submitted yet.
+- **12 Dec 12:59 (multiview-crl-e0): the three-seed rerun of step 4 submitted**, under the user's "Yes" of 09:34, once
+  the user had renewed the Run:ai login.
+  - `submit_s157e.sh` passed every check again: the tests, the three 1 mm exports' sha256, the inputs and the pinned
+    files. It copied the files to the cluster with checksums.
+  - `burden-s157-step4r` (core) and `burden-s157-step4rd` (described) were both running at 13:00.
+  - `wait_s157e.sh` watches (PID 3037396 in `wait_s157e.pid`, log `wait_s157e.log`). It writes
+    `causal/stage157/out/step4_3seeds/rules.txt`. Expected: core about 1 h 10 min, described about 3.5 h.
+- **Step 4 read with all three seeds: the stage's reading (12 Dec 16:41–16:43, multiview-crl-e0).** The core job ran
+  12:59–14:18 and the described job 12:59–16:40. `wait_s157e.sh` read the rules after each. Files are in
+  `causal/stage157/out/step4_3seeds/`. Every copied file passed the subject-ID check, and the maps passed their own
+  check (8 maps, 192³ float16). Seeds 42, 1 and 2 at both resolutions, seed 42 in its written role (`provisional:
+  false`).
+  - **Replicas hold, all exactly** (stage 131's anchors 78/78; stage 144's G 1/1, J2 20/20, O2 5,060/5,060; largest
+    .0000).
+  - **T1: unresolved**, as provisional. Thickness +.032 in T1 and −.035 in FLAIR; hippocampus +.039 in T1 and +.035
+    in FLAIR (apart, 1 mm above). Nothing reaches .05 in both views.
+  - **K1: keeps**, as provisional. Brain +.073 in T1, apart; ventricle −.043 | −.046, apart below.
+    - **The 1 mm WMH lead shrinks with seed 42:** +.080 in T1, no longer apart (seed 42 reads .38 at 1 mm and .37
+      at 2 mm), and +.096 in FLAIR, still apart (1 mm .42/.46/.38 against 2 mm .34/.32/.29). Provisional: +.113 and
+      +.110, both apart. The linear, raw and all-subject readings agree: FLAIR apart, T1 not.
+  - **G1: LEVEL** (provisional: unresolved). G is +.126 [+.116, +.137] at 2 mm and +.120 [+.110, +.131] at 1 mm;
+    ΔG −.006 [−.018, +.007].
+  - **J1: partly**, as provisional. Ā at 1 mm +.013 [−.012, +.038], at 2 mm −.012; difference +.024 [−.001, +.049].
+  - **O1: no difference**, as provisional. D at 1 mm +.004 [−.013, +.019]; 1 mm − 2 mm +.001.
+  - **D: partly; N: the views differ**, as provisional, but T1's part of N changes. With seed 42 as Y, T1's first
+    direction is weakly named by anatomy (.22; acquisition .09), where seed 1 standing in left it unnamed. FLAIR's
+    first is named by anatomy (.33; acquisition .19), as before. Shares T1 .166 and FLAIR .193 (provisional .114 and
+    .137); top three .45 and .44. The same construction at 2 mm: shares .114 and .124, first directions unnamed in
+    both views.
+  - **Verdicts that differ from the provisional reading (amendment 3):** G1 (unresolved → level) and N's T1 view
+    (unnamed → weakly named by anatomy). N's verdict, "views differ", is unchanged.
+  - Described:
+    - **Stage 154's both-scan gap:** 2 mm +.040 [+.030, +.051], 1 mm −.052 [−.065, −.038]. This reran the readout
+      that stage 177 A1 found defective for side-by-side views, so it is not quoted. Stage 181's cross-fitted reading
+      (2 mm .082, 1 mm .069; seeds 1 and 2) stays the reference: the gap survives both scans.
+    - **Stage 148's swapped arm:** 2 mm shares .315 | .310, leak .074, 13 associated; 1 mm .240 | .279, leak .107,
+      14 associated.
+    - **TwoNN** (no calibration): 1 mm 12.0, 13.0, 12.7 (seeds 1, 2, 42); 2 mm 11.4, 11.5, 11.6.
+    - **Training:** seed 42 at 1 mm reached cross-view top-1 .958 at step 20,000 (5.69 s/step, on CREATE).
+  - **Reading.** The provisional reading stands, with one rule now settled. Going to 1 mm gains no fine anatomy (T1
+    unresolved) and loses nothing elsewhere (K1 keeps). Both objectives read own parts alike (O1), the contrastive
+    code adds partly to the clinical labels (J1), and the contrastive-only content a one-scan autoencoder misses is
+    the same size at both resolutions (G about .12; G1 level). The one resolution effect, the WMH lead, is smaller
+    with seed 42 (+.08 to +.10) and holds seed by seed only in FLAIR. The provisional reading's "fully recovered with
+    both scans" was withdrawn after stage 177 A1 and stays withdrawn.

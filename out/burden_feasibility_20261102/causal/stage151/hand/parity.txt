@@ -1,0 +1,11 @@
+step A regions: matches
+step A signatures: matches
+step A pieces: matches
+step A above: matches
+step A unseen: matches
+features.npz: matches (largest difference 0.0e+00 over 8 arrays)
+targets.npz: matches (largest difference 0.0e+00 over 7 arrays)
+stage 149 ceiling CEILING_A: matches
+stage 149 ceiling CEILING_B: matches
+stage 149 ceiling CEILING_C: matches
+parity: passes

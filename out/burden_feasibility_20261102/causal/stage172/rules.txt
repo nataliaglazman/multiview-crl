@@ -1,0 +1,98 @@
+stage 172, synthetic: stage 166's 57 entries; held = block reads >= 0.70 of u in both views; a run passes at >= 52 held incl. every burden and ventricle entry
+-- arm B80, parcel batches, 80,000 steps: held (floor), must entries, verdict, shift drop, width
+  s166: held 54/57 (floor 0); must g09|ventricle g09|burden! g10|burden; fails; drop +0.227; width 4.30
+  s167: held 56/57 (floor 0); must g09|ventricle g09|burden! g10|burden; fails; drop +0.229; width 4.44
+  s168: held 54/57 (floor 0); must g09|ventricle g09|burden! g10|burden; fails; drop +0.211; width 4.32
+  s169: held 55/57 (floor 0); must g09|ventricle g09|burden! g10|burden; fails; drop +0.216; width 4.38
+  s170: held 56/57 (floor 0); must g09|ventricle g09|burden! g10|burden; fails; drop +0.186; width 4.44
+-- arm D80, parcel batches + dense readout, 80,000 steps: held (floor), must entries, verdict, shift drop, width
+  s166: held 57/57 (floor 0); must g09|ventricle g09|burden g10|burden; passes; drop +0.205; width 5.04
+  s167: held 57/57 (floor 0); must g09|ventricle g09|burden g10|burden; passes; drop +0.223; width 4.83
+  s168: held 57/57 (floor 0); must g09|ventricle g09|burden g10|burden; passes; drop +0.228; width 4.90
+  s169: held 57/57 (floor 0); must g09|ventricle g09|burden g10|burden; passes; drop +0.214; width 4.85
+  s170: held 57/57 (floor 0); must g09|ventricle g09|burden g10|burden; passes; drop +0.211; width 4.93
+-- per entry: u (lower view) | components 64 unmoved / 8 unmoved | B80's reads | D80's reads (lower view, 80,000)
+  g00|brain        u 0.43 | 0.43 / 0.46 | 0.61 0.61 0.62 0.60 0.61 | 0.58 0.61 0.60 0.62 0.58
+  g00|thickness    u 0.38 | 0.38 / 0.43 | 0.73 0.74 0.68 0.69 0.74 | 0.74 0.75 0.73 0.75 0.69
+  g00|temporal     u 0.40 | 0.40 / -0.03 | 0.16! 0.65 0.09! 0.34 0.59 | 0.72 0.75 0.74 0.73 0.74
+  g00|lr           u 0.91 | 0.91 / 0.84 | 0.92 0.94 0.94 0.94 0.94 | 0.94 0.94 0.94 0.94 0.94
+  g00|sulcal       u 0.43 | 0.43 / 0.13 | 0.37! 0.63 0.24! 0.48 0.56 | 0.71 0.74 0.67 0.70 0.72
+  g01|brain        u 0.45 | 0.45 / 0.46 | 0.63 0.63 0.62 0.63 0.64 | 0.62 0.63 0.60 0.62 0.62
+  g01|lr           u 0.93 | 0.93 / 0.87 | 0.95 0.93 0.95 0.95 0.94 | 0.93 0.95 0.93 0.94 0.94
+  g01|sulcal       u 0.36 | 0.36 / 0.19 | 0.66 0.64 0.64 0.63 0.65 | 0.66 0.70 0.70 0.70 0.70
+  g02|lr           u 0.64 | 0.64 / 0.43 | 0.74 0.74 0.74 0.72 0.74 | 0.66 0.73 0.73 0.74 0.76
+  g02|sulcal       u 0.34 | 0.34 / 0.13 | 0.48 0.53 0.49 0.48 0.49 | 0.59 0.61 0.64 0.58 0.60
+  g03|brain        u 0.42 | 0.42 / 0.44 | 0.62 0.60 0.60 0.61 0.60 | 0.57 0.61 0.61 0.60 0.60
+  g03|thickness    u 0.38 | 0.38 / 0.46 | 0.75 0.72 0.75 0.75 0.67 | 0.75 0.76 0.73 0.74 0.74
+  g03|temporal     u 0.68 | 0.68 / -0.02 | 0.72 0.67 0.74 0.75 0.75 | 0.79 0.80 0.80 0.79 0.79
+  g03|lr           u 0.89 | 0.89 / 0.71 | 0.93 0.92 0.92 0.92 0.92 | 0.92 0.93 0.93 0.94 0.93
+  g03|sulcal       u 0.58 | 0.58 / 0.11 | 0.66 0.60 0.63 0.64 0.55 | 0.73 0.73 0.72 0.69 0.69
+  g04|brain        u 0.40 | 0.40 / 0.40 | 0.60 0.59 0.58 0.59 0.61 | 0.58 0.59 0.59 0.56 0.53
+  g04|lr           u 0.88 | 0.88 / 0.57 | 0.91 0.90 0.91 0.90 0.90 | 0.90 0.91 0.90 0.89 0.90
+  g04|sulcal       u 0.38 | 0.38 / 0.18 | 0.52 0.59 0.60 0.50 0.57 | 0.66 0.68 0.65 0.65 0.68
+  g05|brain        u 0.47 | 0.47 / 0.46 | 0.62 0.62 0.62 0.64 0.64 | 0.72 0.71 0.72 0.71 0.73
+  g05|lr           u 0.93 | 0.93 / 0.87 | 0.95 0.95 0.95 0.94 0.95 | 0.94 0.94 0.94 0.93 0.94
+  g05|sulcal       u 0.37 | 0.37 / 0.25 | 0.62 0.64 0.58 0.63 0.65 | 0.70 0.73 0.71 0.70 0.71
+  g06|brain        u 0.39 | 0.39 / 0.38 | 0.60 0.59 0.60 0.59 0.59 | 0.60 0.60 0.60 0.61 0.62
+  g06|thickness    u 0.34 | 0.34 / 0.47 | 0.73 0.68 0.70 0.70 0.71 | 0.70 0.71 0.71 0.68 0.70
+  g06|temporal     u 0.70 | 0.70 / 0.20 | 0.81 0.77 0.80 0.79 0.79 | 0.80 0.82 0.81 0.81 0.83
+  g06|lr           u 0.88 | 0.88 / 0.69 | 0.92 0.92 0.93 0.91 0.92 | 0.92 0.94 0.94 0.93 0.94
+  g06|sulcal       u 0.54 | 0.54 / 0.19 | 0.67 0.67 0.65 0.64 0.66 | 0.73 0.74 0.73 0.71 0.75
+  g07|brain        u 0.46 | 0.46 / 0.45 | 0.63 0.63 0.62 0.62 0.61 | 0.67 0.68 0.66 0.69 0.67
+  g07|lr           u 0.89 | 0.89 / 0.74 | 0.92 0.92 0.92 0.92 0.91 | 0.91 0.93 0.93 0.91 0.92
+  g07|sulcal       u 0.41 | 0.41 / 0.22 | 0.58 0.61 0.60 0.48 0.59 | 0.70 0.69 0.69 0.70 0.69
+  g08|brain        u 0.45 | 0.45 / 0.46 | 0.62 0.63 0.63 0.63 0.62 | 0.60 0.63 0.64 0.61 0.62
+  g08|lr           u 0.90 | 0.90 / 0.78 | 0.93 0.91 0.93 0.93 0.93 | 0.93 0.94 0.93 0.88 0.94
+  g08|sulcal       u 0.36 | 0.36 / 0.23 | 0.63 0.64 0.58 0.57 0.64 | 0.70 0.74 0.70 0.70 0.72
+  g09|brain        u 0.49 | 0.49 / 0.39 | 0.37 0.43 0.44 0.42 0.41 | 0.54 0.52 0.52 0.52 0.50
+  g09|ventricle    u 0.59 | 0.59 / 0.48 | 0.46 0.45 0.46 0.48 0.51 | 0.66 0.66 0.67 0.66 0.65
+  g09|burden       u 0.56 | 0.56 / 0.35 | 0.03! 0.03! 0.02! 0.03! 0.27! | 0.53 0.49 0.53 0.50 0.52
+  g10|brain        u 0.51 | 0.51 / 0.48 | 0.65 0.64 0.65 0.62 0.66 | 0.58 0.61 0.63 0.61 0.61
+  g10|burden       u 0.36 | 0.36 / 0.17 | 0.48 0.47 0.49 0.45 0.50 | 0.51 0.49 0.45 0.51 0.52
+  g10|lr           u 0.89 | 0.89 / 0.73 | 0.93 0.92 0.93 0.92 0.92 | 0.91 0.92 0.92 0.93 0.93
+  g10|sulcal       u 0.36 | 0.36 / 0.13 | 0.54 0.60 0.31 0.27! 0.45 | 0.66 0.67 0.67 0.67 0.69
+  g11|brain        u 0.41 | 0.41 / 0.38 | 0.57 0.57 0.58 0.57 0.60 | 0.60 0.61 0.60 0.59 0.59
+  g11|thickness    u 0.33 | 0.33 / 0.43 | 0.66 0.65 0.70 0.67 0.67 | 0.70 0.69 0.71 0.66 0.70
+  g11|temporal     u 0.68 | 0.68 / 0.28 | 0.78 0.82 0.81 0.80 0.79 | 0.81 0.84 0.86 0.84 0.85
+  g11|lr           u 0.90 | 0.90 / 0.74 | 0.92 0.92 0.94 0.93 0.92 | 0.94 0.94 0.94 0.94 0.94
+  g11|sulcal       u 0.61 | 0.61 / 0.20 | 0.65 0.72 0.74 0.68 0.69 | 0.72 0.74 0.75 0.75 0.77
+  g12|temporal     u 0.62 | 0.62 / -0.03 | 0.69 0.70 0.73 0.70 0.67 | 0.76 0.78 0.77 0.78 0.77
+  g12|lr           u 0.36 | 0.36 / 0.38 | 0.77 0.76 0.77 0.76 0.76 | 0.79 0.78 0.81 0.81 0.70
+  g12|sulcal       u 0.54 | 0.54 / 0.14 | 0.53 0.43 0.60 0.44 0.60 | 0.64 0.62 0.65 0.65 0.64
+  g13|brain        u 0.43 | 0.43 / 0.46 | 0.61 0.61 0.61 0.60 0.60 | 0.58 0.56 0.60 0.58 0.59
+  g13|lr           u 0.91 | 0.91 / 0.72 | 0.93 0.92 0.93 0.93 0.91 | 0.93 0.91 0.93 0.93 0.91
+  g13|sulcal       u 0.36 | 0.36 / 0.14 | 0.60 0.59 0.61 0.57 0.56 | 0.70 0.70 0.68 0.70 0.69
+  g14|brain        u 0.36 | 0.36 / 0.30 | 0.56 0.56 0.57 0.56 0.54 | 0.56 0.57 0.59 0.56 0.58
+  g14|temporal     u 0.65 | 0.65 / 0.39 | 0.82 0.79 0.78 0.80 0.78 | 0.84 0.83 0.83 0.79 0.82
+  g14|lr           u 0.84 | 0.84 / 0.44 | 0.88 0.88 0.88 0.88 0.88 | 0.90 0.92 0.92 0.87 0.92
+  g14|sulcal       u 0.52 | 0.52 / 0.15 | 0.62 0.58 0.54 0.55 0.52 | 0.69 0.70 0.69 0.66 0.67
+  g15|temporal     u 0.70 | 0.70 / 0.29 | 0.80 0.79 0.76 0.78 0.73 | 0.77 0.80 0.80 0.80 0.77
+  g15|lr           u 0.41 | 0.41 / 0.39 | 0.80 0.80 0.80 0.78 0.78 | 0.79 0.76 0.70 0.79 0.74
+  g15|sulcal       u 0.53 | 0.53 / 0.15 | 0.61 0.62 0.55 0.57 0.50 | 0.60 0.65 0.65 0.64 0.63
+rule R172 (B80 at 80,000; sulcal / lr entries held of 15, by seed 166, 167, 168, 169, 170): 14/15 15/15 14/15 14/15 15/15: the trade was a race: B holds both
+rule L172 (B80 at 80,000): 0 of 5 runs pass; floors hold a median 0%: no
+rule L172 (D80 at 80,000): 5 of 5 runs pass; floors hold a median 0%: yes: each parcel's content as a block
+rule G172 (D80, g09|burden held by seed): yes yes yes yes yes: the dense readout gives g09 its burden
+rule D172 (D80 - B80 held, by seed): +3 +1 +3 +2 +1; median +2.0: no difference
+-- described
+  B80 entries held per factor by seed, 40,000 -> 80,000: brain 12/13/13/12/12 -> 13/13/13/13/13; thickness 4/4/4/4/4 -> 4/4/4/4/4; temporal 4/4/5/4/5 -> 6/7/6/7/7; lr 15/15/15/15/15 -> 15/15/15/15/15; sulcal 0/1/0/1/0 -> 14/15/14/14/15; ventricle 0/1/1/0/0 -> 1/1/1/1/1; burden 1/1/1/1/1 -> 1/1/1/1/1
+  D80 entries held per factor by seed, 40,000 -> 80,000: brain 13/13/13/13/13 -> 13/13/13/13/13; thickness 4/4/4/4/4 -> 4/4/4/4/4; temporal 7/7/7/7/7 -> 7/7/7/7/7; lr 15/15/15/15/15 -> 15/15/15/15/15; sulcal 15/15/15/15/15 -> 15/15/15/15/15; ventricle 1/1/1/1/1 -> 1/1/1/1/1; burden 2/2/2/2/2 -> 2/2/2/2/2
+  B80 share of u, median over a factor's entries then seeds, 40,000 -> 80,000: brain 1.17 -> 1.26; thickness 1.25 -> 1.68; temporal 0.95 -> 1.09; lr 1.00 -> 1.01; sulcal 0.35 -> 1.08; ventricle 0.69 -> 0.78; burden 0.57 -> 0.66; g09|burden by seed at 80,000: 0.06 0.06 0.03 0.05 0.48
+  D80 share of u, median over a factor's entries then seeds, 40,000 -> 80,000: brain 1.34 -> 1.30; thickness 1.80 -> 1.72; temporal 1.20 -> 1.17; lr 1.03 -> 1.02; sulcal 1.28 -> 1.28; ventricle 1.08 -> 1.11; burden 1.15 -> 1.11; g09|burden by seed at 80,000: 0.86 0.85 0.88 0.87 0.87
+  held at 40,000 by seed: stage 167's B 36 39 39 37 37; B80 36 39 39 37 37; D80 57 57 57 57 57 (runs passing: B80 0, D80 5); width at 40,000: B80 3.79, D80 4.63
+  without g09|burden as a must entry: B80 5 of 5 runs pass, D80 5 of 5
+  B80 training record (ridge R2, full factor, lower view; steps 20k, 40k, 60k, 80k): lr 0.80 0.87 0.88 0.87; sulcal 0.11 0.34 0.58 0.69; burden 0.52 0.59 0.65 0.69
+  D80 training record (ridge R2, full factor, lower view; steps 20k, 40k, 60k, 80k): lr 0.90 0.89 0.81 0.66; sulcal 0.76 0.78 0.74 0.70; burden 0.73 0.74 0.73 0.71
+  matched width (8 components): B80 blocks read a median 1.60 of them (54 entries where they read >= .10)
+  matched width (8 components): D80 blocks read a median 1.62 of them (54 entries where they read >= .10)
+  T166's reading: components drop +0.289 (level 0.49); B80 drops +0.216 (level 0.64): unresolved; D80 drops +0.214 (level 0.70): unresolved
+  B80 s166: loss 7.16 -> 1.70; g09 5.54 (others 1.11-2.01); g09 cross-view r 0.52; purity median 1.01 (32/32 >= 0.80); whole code holds (kernel) True
+  B80 s167: loss 7.24 -> 1.64; g09 5.19 (others 1.15-2.03); g09 cross-view r 0.67; purity median 1.02 (32/32 >= 0.80); whole code holds (kernel) True
+  B80 s168: loss 7.25 -> 1.63; g09 4.95 (others 1.13-2.00); g09 cross-view r 0.42; purity median 1.01 (32/32 >= 0.80); whole code holds (kernel) True
+  B80 s169: loss 7.19 -> 1.70; g09 5.41 (others 1.13-2.15); g09 cross-view r 0.66; purity median 1.01 (32/32 >= 0.80); whole code holds (kernel) True
+  B80 s170: loss 7.12 -> 1.69; g09 5.33 (others 1.12-1.93); g09 cross-view r 0.68; purity median 1.02 (32/32 >= 0.80); whole code holds (kernel) True
+  D80 s166: loss 6.29 -> 0.31; g09 0.39 (others 0.22-0.49); g09 cross-view r 0.93; purity median 1.01 (32/32 >= 0.80); whole code holds (kernel) True
+  D80 s167: loss 6.39 -> 0.34; g09 0.52 (others 0.23-0.40); g09 cross-view r 0.93; purity median 1.01 (32/32 >= 0.80); whole code holds (kernel) True
+  D80 s168: loss 6.28 -> 0.34; g09 0.46 (others 0.23-0.42); g09 cross-view r 0.94; purity median 1.01 (32/32 >= 0.80); whole code holds (kernel) True
+  D80 s169: loss 6.38 -> 0.32; g09 0.42 (others 0.22-0.43); g09 cross-view r 0.94; purity median 1.01 (32/32 >= 0.80); whole code holds (kernel) True
+  D80 s170: loss 6.33 -> 0.34; g09 0.53 (others 0.23-0.49); g09 cross-view r 0.93; purity median 1.01 (32/32 >= 0.80); whole code holds (kernel) True

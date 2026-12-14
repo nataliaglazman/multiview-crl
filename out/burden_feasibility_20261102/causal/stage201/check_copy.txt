@@ -1,0 +1,5 @@
+copy d826e988b995 original 69506dc92387
+flags off: 75 tensors, largest difference 0; reports equal
+imix ran: True
+linear head ran: True | loads through code_audit.load_run: True
+CHECK COPY PASSES

@@ -1,0 +1,49 @@
+== Stage 151: crops placed without the factors (16 geometric parcels); step A, then stage 149's read map
+-- parity: passes
+-- step A on the geometric parcels: 16 crops, 5 pieces
+   brain + lr                     shows in 16: g00 g01 g02 g03 g04 g05 g06 g07 g08 g09 g10 g11 g12 g13 g14 g15  given (nothing)
+   thickness + sulcal             shows in 15: g00 g01 g02 g03 g04 g05 g06 g07 g08 g10 g11 g12 g13 g14 g15  given brain, lr
+   temporal                       shows in  8: g00 g03 g06 g09 g11 g12 g14 g15  given brain, lr
+   burden                         shows in  2: g09 g10  given brain, lr
+   ventricle                      shows in  1: g09  given brain, lr, temporal, burden
+rule A151: 5 pieces: label-free crops separate as many pieces as the hand-drawn crops
+-- pieces with the same factors as a hand-drawn piece: temporal, burden, ventricle (hand-drawn: brain | ventricle | thickness + lr + sulcal | burden | temporal)
+-- unique R2 (lower view) of each factor in each crop; * where it shows
+                 g00    g01    g02    g03    g04    g05    g06    g07    g08    g09    g10    g11    g12    g13    g14    g15
+   brain      +0.43* +0.45* +0.30* +0.42* +0.40* +0.47* +0.39* +0.46* +0.45* +0.49* +0.51* +0.41* +0.15* +0.43* +0.36* +0.14*
+   ventricle  -0.00  -0.01  -0.01  -0.00  -0.00  -0.01  -0.02  +0.00  -0.01  +0.59* +0.05  -0.00  -0.01  -0.00  -0.01  -0.00 
+   burden     -0.00  -0.00  -0.00  -0.00  -0.00  -0.00  -0.00  -0.00  -0.00  +0.56* +0.36* -0.00  -0.00  -0.00  -0.00  -0.01 
+   thickness  +0.38* +0.18* +0.18* +0.38* +0.23* +0.18* +0.34* +0.24* +0.22* -0.01  +0.22* +0.33* +0.25* +0.20* +0.30* +0.22*
+   temporal   +0.40* +0.00  +0.00  +0.68* +0.00  +0.00  +0.70* -0.00  +0.00  +0.10* -0.00  +0.68* +0.62* -0.00  +0.65* +0.70*
+   lr         +0.91* +0.93* +0.64* +0.89* +0.88* +0.93* +0.88* +0.89* +0.90* +0.24* +0.89* +0.90* +0.36* +0.91* +0.84* +0.41*
+   sulcal     +0.43* +0.36* +0.34* +0.58* +0.38* +0.37* +0.54* +0.41* +0.36* -0.01  +0.36* +0.61* +0.54* +0.36* +0.52* +0.53*
+-- stability: 1 factor-crop entries within 0.03 of the 0.1 line (lower view)
+   temporal   g09  +0.101
+   at line 0.08: 5 pieces: brain + lr | thickness + sulcal | temporal | burden | ventricle
+   at line 0.12: 5 pieces: brain + lr | thickness + sulcal | temporal | burden | ventricle
+-- the ceiling (gate: at least 4 of 5 in both views, in both (a) and (b))
+   ceiling (a)    recovered: brain + lr no, thickness + sulcal no, temporal no, burden yes, ventricle yes
+      reading FLAIR crops: dims 0 2 1 3 1 | coverage - 0.68 0.71 0.96 0.88 | purity - 1.00 0.95 0.98 1.00
+      reading T1    crops: dims 0 2 1 3 1 | coverage - 0.67 0.55 0.95 0.88 | purity - 0.98 0.95 0.96 1.00
+   ceiling (b)    recovered: brain + lr no, thickness + sulcal no, temporal no, burden no, ventricle no
+      reading FLAIR crops: dims 0 2 1 4 0 | coverage - 0.67 0.68 0.98 - | purity - 1.00 0.95 0.74 -
+      reading T1    crops: dims 0 2 1 3 1 | coverage - 0.66 0.56 0.97 0.87 | purity - 0.97 0.95 0.97 1.00
+   ceiling (c)    recovered: brain + lr no, thickness + sulcal no, temporal no, burden no, ventricle no
+      reading FLAIR crops: dims 0 2 1 4 0 | coverage - 0.71 0.69 0.97 - | purity - 0.99 0.96 0.76 -
+      reading T1    crops: dims 0 2 1 4 0 | coverage - 0.70 0.63 0.98 - | purity - 0.97 0.96 0.77 -
+gate: fails: the map fails its ceiling on these parcels; pieces kept for rule B151: none
+-- described: step A on the 16 co-varying parcels: 16 crops, 6 pieces; shows nowhere: thickness
+   lr                             shows in 16: c00 c01 c02 c03 c04 c05 c06 c07 c08 c09 c10 c11 c12 c13 c14 c15  given (nothing)
+   sulcal                         shows in 11: c00 c02 c04 c05 c06 c07 c11 c12 c13 c14 c15  given lr
+   brain                          shows in 10: c00 c02 c03 c04 c05 c06 c07 c12 c14 c15  given lr
+   temporal                       shows in  9: c00 c02 c03 c04 c06 c07 c12 c14 c15  given lr, brain
+   burden                         shows in  3: c03 c06 c14  given lr, brain, temporal
+   ventricle                      shows in  1: c03  given lr, brain, temporal, burden
+-- described: step A on 32 geometric parcels: 32 crops, 7 pieces
+   lr                             shows in 32: k00 k01 k02 k03 k04 k05 k06 k07 k08 k09 k10 k11 k12 k13 k14 k15 k16 k17 k18 k19 k20 k21 k22 k23 k24 k25 k26 k27 k28 k29 k30 k31  given (nothing)
+   brain                          shows in 31: k00 k01 k02 k03 k04 k05 k06 k08 k09 k10 k11 k12 k13 k14 k15 k16 k17 k18 k19 k20 k21 k22 k23 k24 k25 k26 k27 k28 k29 k30 k31  given lr
+   sulcal                         shows in 31: k00 k01 k02 k03 k04 k05 k07 k08 k09 k10 k11 k12 k13 k14 k15 k16 k17 k18 k19 k20 k21 k22 k23 k24 k25 k26 k27 k28 k29 k30 k31  given lr
+   thickness                      shows in 25: k00 k01 k02 k03 k05 k08 k10 k11 k13 k14 k15 k16 k17 k18 k19 k20 k21 k23 k24 k26 k27 k28 k29 k30 k31  given lr, brain, sulcal
+   temporal                       shows in 15: k00 k03 k07 k09 k10 k11 k12 k16 k17 k22 k24 k25 k28 k30 k31  given lr, sulcal
+   ventricle                      shows in  4: k04 k06 k22 k25  given lr, brain
+   burden                         shows in  1: k06  given lr, brain, ventricle

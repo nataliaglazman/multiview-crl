@@ -1,0 +1,20 @@
+stage 179, ADNI 2 mm: 1019 subjects (stage 156's), GEO16 blocks (dense readout, per-parcel batches, 40,000 steps), seeds 42, 1, 2; groups GLOBAL, VENT, MTL, THICK, DGM, WMH, ASYM
+-- entries (block = lower view, median over seeds; unique parts): parcel group | block | components | gain
+  g02 VENT   | 0.13 | 0.18 | -0.05
+  g03 GLOBAL | 0.13 | 0.10 | +0.03
+  g05 GLOBAL | 0.11 | 0.09 | +0.02
+  g11 GLOBAL | 0.12 | 0.08 | +0.04
+  g13 GLOBAL | 0.10 | 0.07 | +0.03
+  g14 VENT   | 0.22 | 0.19 | +0.04
+  g15 GLOBAL | 0.10 | 0.08 | +0.03
+rule A179: 7 entries; median gain +0.028; 6 of 7 gaining: no different
+-- described
+  at20000: the entries' block reads, median 0.12 (trained 0.12)
+  untrained: the entries' block reads, median -0.00 (trained 0.12)
+  s42: the whole 128-unit parcel code / C20, unique parts (lower view): GLOBAL 0.19/0.14; VENT 0.35/0.15; MTL 0.04/-0.00; THICK 0.04/0.04; DGM 0.01/0.00; WMH 0.03/0.03; ASYM 0.01/0.00
+  s1: the whole 128-unit parcel code / C20, unique parts (lower view): GLOBAL 0.19/0.15; VENT 0.32/0.12; MTL 0.05/0.00; THICK 0.04/0.03; DGM 0.02/0.00; WMH 0.04/0.03; ASYM 0.00/-0.00
+  s2: the whole 128-unit parcel code / C20, unique parts (lower view): GLOBAL 0.19/0.15; VENT 0.35/0.11; MTL 0.05/-0.00; THICK 0.05/0.04; DGM 0.02/-0.00; WMH 0.01/0.03; ASYM 0.01/-0.00
+  acquisition read from each block (lower view): median 0.03, max 0.05; from the components: median 0.05
+  stage 178's map, s42: blocks with own content ['g01', 'g07', 'g11', 'g13', 'g14']; exclusive pairs ['g00-g05', 'g00-g13', 'g01-g13', 'g11-g15', 'g12-g14']; flagged []
+  stage 178's map, s1: blocks with own content ['g01', 'g11', 'g13', 'g14']; exclusive pairs ['g01-g13', 'g09-g10', 'g11-g15']; flagged []
+  stage 178's map, s2: blocks with own content ['g00', 'g01', 'g11', 'g13', 'g14']; exclusive pairs ['g12-g14']; flagged []

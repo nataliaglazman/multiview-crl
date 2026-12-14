@@ -1,0 +1,11 @@
+step A regions: matches
+step A signatures: matches
+step A pieces: matches
+step A above: matches
+step A unseen: matches
+lattice targets: matches (largest difference 0.0e+00)
+stage 149 ceiling CEILING_A: matches
+stage 149 ceiling CEILING_B: matches
+stage 149 ceiling CEILING_C: matches
+stage 149 codes (23 of 23): matches
+parity: passes

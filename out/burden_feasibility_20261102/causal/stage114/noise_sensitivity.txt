@@ -1,0 +1,36 @@
+== Stage 114, described (code audit item 3): rule X's calibration at ADNI's measured view noise (post hoc; rule X's verdict stays as recorded, levels off at +1.13)
+ADNI's noise ratio by seed: 128 units s42 0.0513, s1 0.0628, s2 0.0602; 256 units s42 0.0719, s1 0.0689, s2 0.0693
+noise levels drawn (each width's median): 0.0602 (128 units), 0.0693 (256 units); stage 114's conditions: 0, .005, .025
+ADNI median TwoNN: 16.63 (128 units), 18.07 (256 units)
+mean TwoNN at D = 7 / 10 / 12 / 14 / 16 / 18 / 20 / 24 / 28 / 32:
+  uniform sigma 0.75 noise 0.0602 W 128      12.20 / 13.15 / 14.11 / 15.83 / 16.71 / 18.56 / 20.11 / 22.54 / 25.54 / 26.15
+  uniform sigma 0.75 noise 0.0602 W 256      12.46 / 13.35 / 14.30 / 15.96 / 17.58 / 18.66 / 20.30 / 23.04 / 26.39 / 28.77
+  uniform sigma 1.5 noise 0.0602 W 128       9.69 / 12.10 / 14.45 / 16.56 / 19.17 / 21.51 / 23.69 / 28.44 / 33.13 / 37.30
+  uniform sigma 1.5 noise 0.0602 W 256       9.80 / 12.37 / 14.64 / 16.82 / 19.40 / 21.77 / 24.67 / 29.55 / 34.09 / 39.10
+  gaussian sigma 0.75 noise 0.0602 W 128     12.82 / 14.25 / 15.83 / 17.39 / 18.73 / 20.07 / 20.95 / 23.83 / 26.38 / 27.71
+  gaussian sigma 0.75 noise 0.0602 W 256     13.08 / 14.63 / 16.15 / 17.76 / 19.38 / 20.63 / 22.67 / 25.11 / 28.07 / 30.17
+  gaussian sigma 1.5 noise 0.0602 W 128      10.41 / 13.78 / 16.20 / 19.00 / 21.16 / 23.37 / 25.38 / 30.01 / 34.21 / 37.66
+  gaussian sigma 1.5 noise 0.0602 W 256      10.68 / 13.94 / 16.33 / 19.18 / 21.99 / 24.66 / 26.85 / 31.30 / 35.55 / 40.76
+  uniform sigma 0.75 noise 0.0693 W 128      12.95 / 13.47 / 14.88 / 16.13 / 17.34 / 19.00 / 20.48 / 23.00 / 25.45 / 27.16
+  uniform sigma 0.75 noise 0.0693 W 256      13.18 / 13.81 / 15.01 / 16.60 / 17.69 / 19.79 / 20.90 / 23.77 / 26.40 / 29.48
+  uniform sigma 1.5 noise 0.0693 W 128       9.97 / 12.51 / 14.72 / 17.05 / 19.18 / 21.91 / 24.44 / 29.55 / 33.18 / 37.34
+  uniform sigma 1.5 noise 0.0693 W 256       10.19 / 12.55 / 14.91 / 16.93 / 19.73 / 22.30 / 24.81 / 29.97 / 35.06 / 40.03
+  gaussian sigma 0.75 noise 0.0693 W 128     13.72 / 14.93 / 16.50 / 17.98 / 19.61 / 20.70 / 21.95 / 24.35 / 26.30 / 28.43
+  gaussian sigma 0.75 noise 0.0693 W 256     14.04 / 15.65 / 16.78 / 18.34 / 20.09 / 21.53 / 22.73 / 25.65 / 28.60 / 30.76
+  gaussian sigma 1.5 noise 0.0693 W 128      10.93 / 14.47 / 16.49 / 18.82 / 21.44 / 23.66 / 25.72 / 30.26 / 34.03 / 37.44
+  gaussian sigma 1.5 noise 0.0693 W 256      11.05 / 14.33 / 16.77 / 19.18 / 21.86 / 24.31 / 26.99 / 31.71 / 36.89 / 41.13
+
+calibrated width T (median over the four pairs; each pair's value in brackets):
+  128 units at noise 0.0602: T = 13.54 (15.8, 14.1, 13.0, 12.3)
+  256 units at noise 0.0602: T = 14.67 (16.9, 15.0, 14.4, 13.2)
+  128 units at noise 0.0693: T = 12.91 (14.8, 13.6, 12.2, 12.1)
+  256 units at noise 0.0693: T = 14.24 (16.4, 14.8, 13.7, 13.1)
+
+rise 128 -> 256 units (stage 114 recorded 15.65 -> 16.78, +1.13; levels off within 1.5):
+  matched (each width at its own noise): 13.54 -> 14.24, +0.69 (levels off by rule X's thresholds)
+  both at 0.0602: 13.54 -> 14.67, +1.13 (levels off by rule X's thresholds)
+  both at 0.0693: 12.91 -> 14.24, +1.32 (levels off by rule X's thresholds)
+by seed, matched noise (T at 128 / 256 units; rise):
+  seed 42: 12.28 / 14.24; +1.95
+  seed 1: 13.54 / 13.91; +0.37
+  seed 2: 14.64 / 14.76; +0.13

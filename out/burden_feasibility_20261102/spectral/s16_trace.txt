@@ -1,0 +1,25 @@
+S16 follow-up, described only (no rule; run 8 Dec about 08:35, after S16's outcome was read). memorisation_trace.py:
+S6's batch-32 code (s .4, width 10) on the fixed 2,000 subjects or on fresh draws, seeds 0-2, read at checkpoints.
+The last checkpoint equals the stored S6 (fixed) and S16 (fresh) runs exactly (largest kernel R2 difference 0).
+train2k = the fixed 2,000 training subjects (unseen by the fresh arm); test2k = the first 2,000 test subjects.
+Shared content alone pairs 2,000 subjects at top-1 about .56-.58 (nearest neighbour on the two views' noisy readings).
+
+== fixed (mean of seeds 0-2; ratio = kernel R2 / readings ceiling, lower view)
+   step  train2k loss  test2k loss  train2k top-1  test2k top-1 | brain   lr  | ventr burde thick tempo sulca | complete
+     250        1.784        1.999          0.093         0.090 | 0.96 0.94 | 0.70  0.68  0.72  0.70  0.76 | 0/3
+    1000        1.144        1.367          0.190         0.166 | 0.97 0.96 | 0.80  0.80  0.83  0.77  0.84 | 3/3
+    2000        0.767        1.005          0.326         0.247 | 0.96 0.97 | 0.86  0.85  0.87  0.84  0.87 | 3/3
+    4000        0.512        0.829          0.449         0.298 | 0.92 0.93 | 0.87  0.87  0.86  0.88  0.87 | 3/3
+    8000        0.359        0.886          0.620         0.282 | 0.89 0.89 | 0.86  0.85  0.84  0.85  0.82 | 3/3
+   12000        0.267        1.067          0.786         0.234 | 0.83 0.84 | 0.82  0.81  0.81  0.80  0.77 | 3/3
+   19999        0.170        1.577          0.960         0.157 | 0.76 0.74 | 0.75  0.74  0.75  0.75  0.67 | 0/3
+
+== fresh (mean of seeds 0-2; ratio = kernel R2 / readings ceiling, lower view)
+   step  train2k loss  test2k loss  train2k top-1  test2k top-1 | brain   lr  | ventr burde thick tempo sulca | complete
+     250        1.964        1.981          0.088         0.090 | 0.96 0.94 | 0.71  0.68  0.74  0.74  0.78 | 0/3
+    1000        1.245        1.250          0.195         0.196 | 0.97 0.97 | 0.81  0.80  0.84  0.83  0.85 | 3/3
+    2000        0.918        0.929          0.301         0.289 | 0.96 0.98 | 0.86  0.86  0.89  0.89  0.89 | 3/3
+    4000        0.692        0.699          0.373         0.378 | 0.94 0.97 | 0.91  0.92  0.92  0.93  0.93 | 3/3
+    8000        0.605        0.611          0.413         0.413 | 0.95 0.97 | 0.91  0.94  0.91  0.94  0.94 | 3/3
+   12000        0.554        0.561          0.442         0.437 | 0.95 0.96 | 0.92  0.94  0.90  0.93  0.94 | 3/3
+   19999        0.508        0.504          0.474         0.460 | 0.94 0.94 | 0.92  0.94  0.88  0.93  0.93 | 3/3

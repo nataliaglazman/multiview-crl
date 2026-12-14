@@ -892,3 +892,548 @@ Entries are in the order they stood, which is not strictly by date. New entries 
   - The paper outline (Claude doc, revision 70) now has stages 103, 109 and 110. Its ADNI width lines, written from
     stage 109 on 2 Dec, now give the plateau found by stages 113, 114 and 127: about 17, or about 2 lower at ADNI's
     own noise.
+- **10 Dec, about 12:50: stage 173's rules written (`causal/stage173/NOTES.md`): the user's new ADNI tables.** The
+  user downloaded six tables: UC Davis WMH, DTI ROI means, UC Berkeley amyloid PET, vital signs, Hachinski and
+  medical history. The user put them in `new_data/` on the PC (excluded from git) and said "pull it to the pc and use
+  it". They were copied to `adni/stage173/tables/` on the cluster.
+  - Coverage of the 1,552 subjects (counts only): WMH on the subject's own FLAIR 1,417; DTI 1,237; Centiloid within a
+    year 1,143; systolic BP 1,445; BMI 1,183; Hachinski 541; medical history 170.
+  - Rule F asks whether either objective keeps a measured factor that the other drops (2 mm and 3 mm, matched width,
+    acquisition-adjusted targets). Rule L asks whether the new labels name the contrastive-only content. Not yet
+    built; the job needs the user's OK.
+- **10 Dec, 13:45 and 16:05: stage 157 step 4 read, provisional on seeds 1 and 2** (`causal/stage157/NOTES.md`).
+  - Every replica holds exactly.
+  - T1 unresolved, K1 keeps, G1 unresolved (ΔG −.014), J1 partly, O1 no difference, D partly, N views differ.
+  - The 1 mm codes read FreeSurfer's WMH anchor about .11 better (both views, apart).
+  - Given both scans, the 1 mm autoencoder leaves no contrastive-only content (G −.053; 2 mm +.045).
+  - Seed 42 has been training on CREATE since 12:31 (job 39205266, arc-hpc-vm063); its three-seed rerun of step 4
+    will be the stage's reading.
+- **10 Dec, about 13:05: stage 162 read (`causal/stage162/NOTES.md`): longitudinal step 0 on the synthetic main bank.**
+  - The gate passes; L1 is unresolved (22 of 29); L2 works only through the autoencoders; L3 fails.
+  - A code sees a factor's change about as well as it keeps the factor's own part.
+  - The autoencoders keep none of burden's own part. They miss its change entirely, and report a false burden change
+    when its causes move.
+  - The 8-unit contrastive failures sit just under the line (own .34–.41) and see the change.
+  - The ADNI steps still wait for the user's LONI image list and word on the mask tool.
+- **10 Dec, 16:36: stage 171 submitted (`causal/stage171/NOTES.md`): untied backbones, run as a test.**
+  - Each parcel gets its own pair of backbones on B80's settings (per-parcel batches): 40,000 steps, seeds 166–170,
+    read against B80 at 40,000. U171 asks whether the arm passes; D171 asks whether untying adds held entries.
+  - CREATE was fully booked at 12:29, so the five jobs went to Run:ai (the user: "sure"). They are queued behind
+    stage 172's four D80 jobs; results are expected on 11 Dec.
+  - Since 12:33, `causal/stage172/early_b80.sh` has been exporting and scoring stage 172's B80 runs as they finish,
+    so R172 can be read tonight. Its exports at 40,000 are stage 171's reference.
+- **10 Dec, 16:37: stage 173 submitted as `burden-s173`** (Run:ai CPU; the user chose "Build and run"). It was built
+  with 7 tests passing. `wait_s173.sh` reads rules F and L into `causal/stage173/rules.txt`.
+- **10 Dec, 17:07: stage 173 read: F partly.** UC Davis FLAIR WMH volume is kept more by the contrastive code at 2 mm
+  (T1 .21 against .15, FLAIR .21 against .17, intervals above 0; not dropped). It is the first measured ADNI factor
+  one objective keeps better than the other.
+  - At 1 mm (described, provisional) it is .32/.33 against .15/.14. The autoencoders stay flat with resolution, and
+    the contrastive codes rise.
+  - FA and MD: level or unresolved. Centiloid, BP and BMI: unreadable. L: not named.
+- **10 Dec, 17:07: stage 175 submitted as `burden-s175`** (Run:ai A100). It trains 2 mm autoencoders at 64 and 512
+  units, then reads FreeSurfer's whole table and own parts against stage 150's contrastive codes at those widths.
+- **10 Dec, 17:12: stage 174 submitted as `burden-s174`** (Run:ai CPU). It classifies diagnosis and conversion (AUC),
+  contrastive against autoencoder at 3, 2 and 1 mm (1 mm provisional).
+- **10 Dec, 17:20: stage 174 read: X mixed.**
+  - CN/AD: the autoencoder classifies better at 3 mm (.80 against .75); contrastive better at 1 mm (.84 against
+    .81, provisional).
+  - CN/MCI: contrastive better at 1 mm (+.033). MCI/AD: unresolved. Conversion: not read (23 converters).
+  - Same resolution pattern as WMH: the contrastive code rises with resolution, the autoencoder stays flat.
+  - FreeSurfer's anchors beat every code on CN/AD (.92) and MCI/AD (.81).
+- **10 Dec, 17:25: longitudinal step 1's inputs settled** (desktop session; proposal section 0; no stage number).
+  - The brain masks are FreeSurfer's SynthStrip 1.6, default settings, run on each BET output.
+    - Reproduced with `freesurfer/synthstrip:1.6` (Docker, the user's OK) on 16 scans: 13 masks identical, 3 off by
+      one voxel; all 16 `_brain_stripped` images identical.
+    - FSL's BET is no longer installed on the PC (`~/fsl` is gone). Reinstall it before preprocessing new visits.
+    - The bank's exclusion rule already drops the few collapsed masks: 15 of 3,567 are under 1.0 million voxels.
+  - The user's `new_data_2/` tables (MRI3META, UCD_WMH, ...) replace the IDA image list. Every bank image is 3T.
+  - 855 same-visit subjects have another ADNI3/4 session (1,885 sessions). Selected sessions:
+    - close 470;
+    - progression 95 (MCI → AD 49);
+    - stable 418;
+    - 915 of the 983 have both views.
+  - The subject list for IDA (the user's OK) is `/data/natalia/longitudinal/ida_subjects.txt`, outside the repo.
+    The download is about 170 GB; `/data` had 333 GB free.
+- **10 Dec, 17:39: FSL's BET reinstalled and checked** (desktop session, the user's OK; proposal section 0).
+  - FSL 6.0.7.19's BET only, at `~/fsl` (conda prefix, 574 MB), so `skull_strip.sh` runs unchanged:
+    `fsl-bet2` 2111.9 and `fsl-newimage` 2501.4, the builds of Dec 2025, when `~/.profile` got its FSL lines.
+  - On the 16 scans of the SynthStrip check, BET's outputs are identical to the stored `_brain` files, voxel for
+    voxel and in every header field.
+  - So both skull-stripping steps are reproduced. Still unchecked: dcm2niix, reorientation and `reg_aladin`.
+- **10 Dec, 18:04: the rest of the ADNI preprocessing chain checked; registration cannot be reproduced** (desktop
+  session, the user's OK; proposal section 0). Same 16 scans.
+  - dcm2niix: the PC's 1.0.20240202 gives the stored data and orientation in all 16. 8 names differ: parentheses
+    kept, and a different protocol field on GE ADNI4 FLAIRs, which has no "FLAIR". Use 1.0.20211006, which made the
+    stored files.
+  - Registration ran on the GPU (`-platf 1`). The NiftyReg build has only `sm_75` kernels, so the PC's RTX 3090
+    cannot run it.
+    - The CPU path lands 0.3–2.5 mm from the stored transforms; images correlate .955–.999.
+    - Plan: re-register the longitudinal subjects' visit 1 the same way as visit 2.
+  - At the user's request, the download list is now image IDs: `/data/natalia/longitudinal/ida_image_ids.txt`.
+    - 1,414 IDs, T1 from UCSFFSX7 and FLAIR from UCD_WMH. The subject search had returned about 13,000 scans.
+    - They cover 730 of the 937 picked ADNI3/4 sessions; 207, mostly ADNI4, have no IDs in the tables.
+
+- **10 Dec, about 18:20: stage 176 written and built, not submitted** (desktop session; the user asked whether a decoder from the 2 mm contrastive codes could show what a change in a causal-graph variable looks like, then chose "ADNI only").
+  - Rules in `causal/stage176/NOTES.md`. The graphs make age and sex the image's parents, so only they get an interventional map; MMSE and NfL get the anatomy they go with; p-tau217 is described.
+  - The noise check (`causal/stage176/noise_check.txt`) changed the statistic: the decoded and voxel maps agree at about .80 on the same subjects' pure noise, so they are compared across disjoint halves.
+  - `submit.sh` dry run passes; the Run:ai job `burden-s176` (about 2 hours on an A100) waits for the user's OK.
+- **10 Dec, about 18:30: stage 176's route amended, before any result.** All 24 working A100s were taken, with 10 of the project's jobs queued for them, while the V100 nodes were taking jobs. Stage 176 needs about 5 GB of GPU memory, so it becomes three per-seed jobs on any GPU type (8 cores, 32 GB), and the last to finish runs the maps (`causal/stage176/NOTES.md`).
+- **10 Dec, 18:29: registration re-examined at the user's request; GPU NiftyReg is not repeatable** (desktop session;
+  proposal section 0).
+  - It ran on this PC, not Run:ai: nipype's record (host `sie114-u-pc`, 18 Dec 2025); T1 19–20 Nov, FLAIR 19–20 Nov
+    and 17–18 Dec.
+  - The 18 Nov 2025 build detected a Turing card (capability 7.5). The PC now has an RTX 3090.
+  - Rebuilt the same commit for the 3090: `~/projects/mri_preproc/niftyreg-build-sm86/reg-apps/`, not installed.
+  - The GPU path is not repeatable: 0.6–4.9 mm run to run, and up to 19 mm from the CPU result.
+  - The CPU path is repeatable and lands 0.3–2.5 mm from the stored transforms; template mutual information matches
+    the stored registrations' to within .001.
+  - Recommended (not yet the user's decision): preprocess both visits with the CPU path.
+  - The user's IDA export has no image IDs or dates (4 columns); a re-export with them is needed for the 207 sessions.
+- **10 Dec, 18:30: stage 176 submitted** (the user: "Yes, submit"). `burden-s176-s42`, `-s1` and `-s2` started at once on V100s; `causal/stage176/wait.sh` is watching.
+- **10 Dec, 18:41: download list completed from the user's IDA export** (desktop session; proposal section 0).
+  - The export (13,499 series, 845 subjects; Image ID, Study Date, Description) is left at its upload path.
+  - `longitudinal_ida_ids.py` (new, this folder) writes `/data/natalia/longitudinal/ida_image_ids_all.txt` (1,690
+    IDs, about 77 GB) and `ida_image_ids_added.txt` (the 277 not in the first list).
+  - Rule added: a pick must have a T1 and a FLAIR in IDA; else the next session meeting the same rule (13 moved), else
+    dropped (97). The group is still decided from every session.
+  - Result: 840 of 937 sessions with both views (close 387, progression 74, stable 379).
+  - Dropped: 44 ADNI4 visits whose T1 is not in IDA yet (ADNI4 T1s lag the FLAIRs by months), 27 ADNI4 visits with no
+    images yet, 23 ADNI3 visits with no series in IDA, 3 missing one view.
+  - Repeated scans: every candidate is listed (1 T1 and 9 FLAIR sessions), to be chosen after download.
+- **10 Dec, about 19:25: independent review of stages 157 step 4, 173 and 174** (a read-only agent, given the code
+  and the rules). It found no coding bug that changes a verdict.
+  - Stage 174's rule is flawed: the pooled out-of-fold AUC mixes the folds' scales, which can move ΔAUC by up to
+    about .04.
+  - Its FreeSurfer comparison was unpaired.
+  - Recorded in the stages' notes.
+- **10 Dec, 19:29: stage 175 resubmitted on any GPU.** The A100s were full from 17:08, and nothing had run.
+- **10 Dec, 19:36: stage 177 submitted** (the triple check, Run:ai CPU; the user: "Yes, build and run").
+- **10 Dec, 19:39: the user's download is in** (`/data/natalia/longitudinal/ADNI`, 61 GB, 1,688 of 1,690 image IDs).
+  - The 2 missing IDs are table IDs that IDA did not serve. One is a stable ADNI4 T1, with a replacement in the export
+    on the same day (to be fetched alone). The other is a close ADNI3 FLAIR with no replacement, so that pick drops:
+    839 sessions with both views.
+- **10 Dec, 19:53: longitudinal preprocessing started** (desktop session; proposal section 0).
+  - The user said "Yes, both": preprocess visit 2 and re-register visit 1 on the CPU.
+  - New `longitudinal_preproc.py` (manifest + resumable run). `longitudinal_ida_ids.py` now exposes `final_picks`.
+  - Manifest: 838 visit-2 sessions plus 662 subjects' visit 1. One stable T1 waits on image 10864495.
+  - Test on 4 subjects: conversion identical to the stored NIfTIs (8 of 8), registration correlates .966–.998 with
+    the stored registrations, mask Dice .981–.991.
+  - The full run is in the background, about 7 h; outputs and logs are under `/data/natalia/longitudinal/`.
+  - The rule for repeated scans was written before any result (proposal).
+- **10 Dec, 20:16–20:38: stage 172's seed-166 check, and stages 178 and 179's rules written.**
+  - The check (`causal/stage172/NOTES.md`) is described only, from one seed:
+    - D80 seed 166 holds 57 of 57 at 40,000 and at 80,000, g09–burden included. The training record's fall after
+      40,000 is not a fall in the rules' own-part reads.
+    - B80 seed 166 goes from 36 to 54: sulcal from 0 to 14 of 15. It still lacks g09–burden.
+  - The user asked whether this reads parcels' features agnostically, then said "let's do both".
+    - Stage 178 (`causal/stage178/NOTES.md`; PC, no training, on stage 172's exports) is a label-free map of the
+      blocks: own content and exclusive pairs, scored against the factor map. It expects own content in g09
+      (ventricle) and one exclusive pair, g09–g10 (burden).
+    - Stage 179 (`causal/stage179/NOTES.md`) is stage 166's ADNI rule A166 with D80's settings. It is gated on
+      stage 172's L172 for D80 and the user's OK.
+
+- **10 Dec 20:48 (e0), stage 177 crashed; a readout defect.** `burden-s177` failed at 20:24 in V2's FreeSurfer
+  reference (a dict-per-subject bug); V1 never ran. V3 shows the defect. Stage 105's kernel readout
+  (`panel_check.LooKernel`, unpenalized least squares, then RBF) gives each contrastive code a *lower* R² with both
+  views side by side than with either view alone (e.g. 2 mm s42 ST128SV .33 → .04; 1 mm s2 → −.25). The autoencoders
+  do not show this. A stand-in simulation reproduces it: the views are closer on training subjects than on new ones,
+  and the least-squares stage overweights their differences. Replacing that stage with ridge fixes it and leaves
+  single views unchanged. **Suspect until rerun:**
+  - stage 154's V (64³ .062, read as "the autoencoder's one scan explains much of the gap");
+  - stage 157's described both-scan gap.
+  Per-view results are unaffected. Details: `causal/stage177/NOTES.md`. The rerun waits for the user.
+
+- **10 Dec 20:49 (e0), stage 177 amendment A1 written** (K′ ridge-first kernel, sanity check S, V4 recheck of stages 154/157 with a replica gate). Not built or submitted yet.
+
+- **11 Dec 07:50 (e0): stage 175 read (finished 10 Dec 21:11).**
+  - At 20 units the models are level. At 64 the autoencoder reads more: +.037 on whole measures, +.061 on own parts.
+    Its own parts gain +.069 from the extra width; the contrastive code gains nothing.
+  - Through each code's top 20 components, neither model gains from width.
+  - The 512-unit rows are withdrawn: stage 105's unpenalized least-squares stage overfits 512 columns (R² as low as
+    −1.8). This is stage 177's defect in another form. The 64-unit rows are provisional until re-read with the
+    ridge-first readout.
+
+- **11 Dec, about 08:00: stage 176 read** (finished 10 Dec 19:18; results copied back 19:21).
+  - G passes in both arms. Sex, MMSE and NfL are shown in both arms (V).
+  - D: MMSE level; age, sex and NfL unresolved. A is ahead wherever the seeds are apart, but never by the rule's .05
+    in both views (sex in T1: .049). C is never ahead.
+  - p-tau217 and NfL track the shared atrophy pattern. Their maps resemble MMSE's and age's, so r_x is well above
+    noise even where the code's partial R² is near 0.
+  - Corrected the notes' "ceiling c_x": a noise-free map reaches √c_x. No rule used it.
+  - `figure.py` draws the 10 map figures and the score chart into `causal/stage176/out/figures/` (with
+    `scores.csv`).
+  - The background wait loop on the PC never exited (its `pgrep -f` matched itself); stopped 07:47. Nothing
+    committed.
+
+- **11 Dec 08:02 (e0): stage 177 A1 submitted** as `burden-s177a1`: K′ for V2/V3, check S, the FreeSurfer reference fixed, V4 (stages 154/157 re-read with a replica gate), then V1. Outputs in `adni/stage177/a1/`.
+
+- **11 Dec 08:10 (desktop): stage 180 rules written** (claimed 08:03; the user: "Yes, write rules").
+  - Stage 157's 1 mm autoencoder trained at 64 units (seeds 42, 1, 2). Rule L: does the contrastive code's 1 mm lead
+    on lesion load's own part (ST128SV, FLAIR view) survive it? Rule W1: does width help it on FreeSurfer's table?
+  - Every code is read at 64 columns, with 20-unit codes padded with noise columns, under the ridge-first kernel K′.
+    The reason, found while reading stage 175: a simulation at its split shows the kernel charges about .07–.10 of R²
+    for 64 columns against 20, under stage 105's kernel or K′ (`causal/stage180/readout_sim.txt`). So stage 175's W
+    understates any gain from width, and a K′ re-read alone would too; D at equal width is unaffected.
+  - Seed 42's 1 mm contrastive export is not read, to leave stage 157's confirmation blind. Not built or submitted.
+    Details: `causal/stage180/NOTES.md`.
+- **11 Dec, 07:50: stage 172 read (`causal/stage172/NOTES.md`; section 8).**
+  - R172: the trade was a race.
+  - L172: B80 no (0 of 5). It holds 54–56 of 57 and fails only on g09–burden.
+  - **D80 yes (5 of 5; 57 of 57 in every run, at 40,000 too), the first parcel arm to pass stage 166's rule.**
+  - G172: yes. D172: no difference at 80,000 (median +2; at 40,000, 57 against 36–39).
+  - Stage 179's gate is met.
+- **11 Dec, 07:53: stage 178 built (`causal/stage178/`).** `run.sh` waits for stage 172's scoring, then runs the toy
+  check, then the maps.
+- **11 Dec, 08:08: stage 179's ADNI smoke submitted (`burden-s179-smoke`; the user: "sure").** The trainer is stage
+  172's with one guard removed, so per-parcel batches run on real banks (amended 08:03, before any run). A fake-bank
+  PC check passed, estimating about 30 GiB on a 40 GB A100.
+
+- **11 Dec 08:45 (e0): stage 177 A1 read.** Rule C is **not confirmed**.
+  - At 2 mm, the autoencoder given both scans reads WMH better than the contrastive code (−.054). Stage 173's
+    per-view lead was the one-scan confound. At 1 mm the contrastive code holds against a both-scan autoencoder
+    (+.061, provisional).
+  - X′: diagnosis is level. Its one positive cell (CN/AD 1 mm) fails SVM and the held-out test; stage 174's X is
+    superseded.
+  - V4: replicas exact. Under K′, stage 154's V stands (.069, a lower bound); stage 157's 1 mm both-scan gap −.053 →
+    −.001.
+  - K′ fixes the side-by-side readout when cross-fitted but not training → new subjects (check S fails in V3).
+  - The FreeSurfer WMH reference was not read (a column-key bug).
+  - Recorded in the stage 173, 174, 154 and 157 rows and in CLAIMS A4.
+
+- **11 Dec 08:43 (desktop): stage 180 built and submitted** as `burden-s180` (the user: "Yes, build and run").
+  - 10 tests pass on stand-ins. K′'s kernel stage reproduces `panel_check.LooKernel` to 1e-8. A smoke run of the whole
+    part B on synthetic arrays of the real shapes passes, with the gates refusing it as they should.
+  - Pending at 08:45: every Run:ai A100 is in use (dgxa100-b/c/d 8 of 8; dgxa100-a unschedulable). A V100 is too
+    small for the 1 mm autoencoder.
+  - `wait_s180.sh` is watching (PID 1748060) and reads the rules into `causal/stage180/rules.txt`.
+    Details: `causal/stage180/NOTES.md`.
+
+- **11 Dec 09:03 (e0): stage 181 submitted** as `burden-s181`. It re-reads, cross-fitted with K′, stage 154's V (rule V′), stage 157's both-scan gap and stage 175's W and M (with check S_w). Rules in `causal/stage181/NOTES.md` (08:56).
+- **11 Dec, 09:04: stage 179's ADNI smoke passed (`causal/stage179/NOTES.md`).** It ran at 0.98 s/step (about
+  11–12 hours per 40,000-step seed), with a peak of 33.8 of 40 GB on the A100, and its export worked. The three seeds
+  (42, 1, 2) wait for the user's OK.
+- **11 Dec, 09:10: stage 179's three ADNI seeds submitted (`burden-s179-s42/s1/s2`; the user: "yes";
+  `causal/stage179/NOTES.md`).** These are dense-readout GEO16 parcels on the 2 mm bank, about 11–12 hours each.
+  Scoring needs the user's OK. Stage 171's five runs had all finished by then; its `wait.sh` copies, exports and
+  scores them.
+
+- **11 Dec, about 09:15: stage 176 triple-checked** (the user: "can you triple check the above"; scripts and outputs
+  in `causal/stage176/triple_check/`).
+  - Rules G, V and D and every quoted number reproduce from `score.json`, recomputed without `decode.py`.
+  - Confirmed: the code path, the covariate order, logged NfL and p-tau217, the same splits in both arms, RAS
+    orientation, and no per-subject data on the PC.
+  - The √c_x bound holds in all 90 cells and in a simulation.
+  - Corrections, no verdict changed:
+    - C reads age better in T1 only.
+    - The CV fitting loss is about .045 at n = 572, not .035. Every partial R² beats its null, so the codes hold
+      about 5–12% of NfL's and p-tau217's residual variance, not "near 0".
+    - "Wider sulci", "smaller copies" and "a few per cent" (for sex) are withdrawn. Every map darkens the
+      ventricles' rim.
+    - Child maps show the anatomy that goes with the change, not what MMSE depends on. The rules' sentence and the
+      figure captions are corrected.
+    - HANDOFF's claim line no longer says "bootstrap intervals".
+  - Untested plain explanations: acquisition is not in W, and age enters linearly.
+
+- **11 Dec, about 10:45: stage 164 amended to option (b); its control's real case rerun** (desktop session; the
+  user: "Stage 164 option b first"; `causal/stage164/NOTES.md`).
+  - Written before the rerun and before any ADNI result:
+    - the real link is .26, the rules' written fallback;
+    - the real case passes if no set explains it in at least 8 of 10 draws;
+    - on ADNI, "unresolved" is declared as "no set takes the link, but the test cannot confirm it stands beyond all
+      of them".
+  - Only the real case reruns (`nfl_check.py control-real`). The 8 Dec cell and age draws are kept: `y_real` enters
+    only the real case's target, and a new test checks that. 20 tests pass.
+  - Running on the PC since 10:39 at `nice -n 5` (10 workers, one thread each; load about 40). `submit_s164.sh` and
+    `wait_s164.sh` now read `control_b.json`. The ADNI job `burden-s164` (Run:ai CPU) goes in only if the control
+    passes, and only with the user's OK.
+
+- **11 Dec, about 10:55 (desktop): stage 150 read** (`causal/stage150/NOTES.md`). It had sat unread on the cluster
+  since 8 Dec.
+  - 15 of 18 runs finished. The three 16-unit jobs were deleted early, so 16 units is incomplete. `wait_s150.sh` now
+    counts a job Run:ai no longer knows as finished (it would have waited 72 hours).
+  - 2 mm reads higher than 3 mm at 32, 64 and 128 units; 512 is unresolved (+1.23). At 2 mm, 512 → 1024 units levels
+    off (−0.19).
+  - At each width's measured view noise, 2 mm's calibrated width is about 15–16 from 32 to 1024 units (15.12 at
+    1024), and 3 mm's levels off at about 14 (14.28 at 512). Stage 127's "about 17" holds only at its calibration's
+    lower noise (code audit item 3).
+  - A rewording of CLAIMS A1 and HANDOFF finding 9 is proposed to the user. Neither is edited yet.
+
+- **11 Dec, about 11:45 (a desktop session): stage 182 rules written and built, not submitted (`causal/stage182/NOTES.md`).** FastICA on the 2 mm codes, each seed fitted on its own half of the 1,552 subjects and matched across seeds against random rotations. The simulation at the bank's n (synthetic only): the halves design's null is clean (0 of 32 runs), fitting both seeds on the same subjects is not (3 of 16); strong non-Gaussian parts are found at cross-seed R2 .84 (8 of 8) and .75 (6 of 8), not at about .5, and mildly skewed parts never. The Run:ai CPU job (`burden-s182`) waits for the user's OK.
+
+- **11 Dec, 11:56: stage 164's control passes under option (b); `burden-s164` submitted** (Run:ai CPU; the user's
+  10:50 OK, "Yes, if it passes"). The real case at .26 was found in 9 of 10 draws, and no set explains it in 10 of 10
+  (rule N: "neither" 7, "unresolved" 3). `wait_s164.sh` copies back the aggregates and writes `rules.txt`
+  (`causal/stage164/NOTES.md`).
+
+- **11 Dec 11:53 (a desktop session): stage 182 read (`causal/stage182/NOTES.md`).** Submitted 11:50 with the user's OK; ran under 3 minutes. R no split: no component is reproduced by every pair of seeds in both views (T1 none; FLAIR two of three pairs, one each). Gate P: cross-seed R² .74, so the miss is weak evidence against strongly non-Gaussian parts. The autoencoder does not split either (R² .93); the 1 mm pair cannot be read (R² .67). Post-hoc lead: ICA's picks agree slightly above the simulated null, as weak structure spread over many directions. The watcher's new not-found guard first stopped it early on a half-written score; it now needs three answers in a row.
+
+- **11 Dec 12:45 (e0): stage 181 read (finished 09:41).** Check S and S_w pass everywhere.
+  - V′ survives. With both scans the autoencoder still misses the contrastive seeds' shared content: 64³ .117,
+    16³ .056, 2 mm .082, 1 mm .069 (provisional). Stage 154's "partly" and stage 157's 1 mm −.053 were the readout
+    defect.
+  - Stage 175 is superseded. Level at 20 units; the wide autoencoder reads more (512 units +.061 whole, +.070 own);
+    the contrastive lesion lead (ST128SV own part) is a narrow-code effect.
+  - Updated: rows 154, 157, 175, 181 and CLAIMS A3e/A4.
+
+- **11 Dec 11:25 (desktop): stage 180 read** (`causal/stage180/NOTES.md`). It ran 08:56–11:24 on one A100. The
+  gates hold: C, the replica exact, readable 190/38.
+  - **L: unresolved**, G +.017 [−.072, +.108]. The 64-unit 1 mm autoencoders read ST128SV's FLAIR own part at
+    .17/.02/.16; the 20-unit contrastive codes .24/.12; the 20-unit autoencoders about −.02.
+    - Width closes .92 [.54, 1.56] of the 20-unit gap; under stage 105's kernel at full width, which leans the other
+      way, .72.
+    - The wide autoencoder holds it outside its top 20 components.
+  - **W1: helps**, whole +.091 and own +.132.
+  - So the 1 mm lead at 20 units is mostly width (stage 181's narrow-code effect, at 1 mm). Matched width at 1 mm is
+    untested.
+  - Described at 2 mm, padded, 64 against 64: the autoencoder is ahead on the table (+.026 whole, +.040 own); the
+    contrastive code is ahead on the lesion's own part (+.069, unresolved).
+
+- **11 Dec, about 13:00 (a desktop session): a feature-suppression audit, answered from existing results; no new stage.**
+  The user asked whether we can probe the frozen codes for global traits (age, sex, brain volume) against focal ones
+  (entorhinal atrophy, deep WMH, MCI conversion), with a masked-image-modelling term as the fix if the focal ones sit
+  near chance while the global ones read near 98%.
+  - Read from stages 138 (3 mm structures, linear), 144 (2 mm age and sex), 177 (diagnosis AUC, UC Davis WMH) and 181
+    (2 mm whole table).
+  - Nothing global is near 98%. Age R² is about .5, sex about .45 (0/1 target), ICV about .7.
+  - Focal measures read low: entorhinal .13–.15, hippocampus .30–.34. That is about what the image's own 64 components
+    read, and well above the untrained floor (about 0).
+  - The 14–20-unit autoencoders read the focal measures no better, and diagnosis is level.
+  - The one sign is width. At 512 units the autoencoder reads FreeSurfer's table .061 better (stage 181). With both
+    scans at 2 mm it also reads WMH better (.28 against .22), because it keeps what only FLAIR shows.
+  - Missing: deep WMH (UC Davis gives total WMH only) and MCI conversion (23 converters with 3-year follow-up).
+  - Offered: a 2 mm stage with these probes, conversion as a Cox model. Not claimed; waiting for the user.
+
+- **11 Dec 12:56 (e0): stage 185 submitted** as `burden-s185`. Feature suppression or invariance by design at 2 mm: rule U (where the 512-unit autoencoder's lead lies: measures both scans show, or those one scan shows more) and rule Q (does the contrastive spectrum saturate with width), with a replica gate on stage 181's M. Rules in `causal/stage185/NOTES.md` (12:50).
+
+- **11 Dec 13:10 (desktop): stage 184 rules written and built** (`causal/stage184/NOTES.md`, 13:00). Cross-seed
+  stability, autoencoder against contrastive: a, the share of one seed's code that another seed's predicts with every
+  direction counted once (K′, cross-fitted), and D = contrastive − autoencoder per cell, against a margin from a null
+  simulation at each n. Synthetic at 8, 10 and 16 units (same encoder and seeds) on the PC; ADNI at 2 mm (20 units
+  ruled; 64 units, 3 mm, 1 mm and narrow-from-wide described) as one CPU job, `burden-s184`, waiting for the user's OK.
+  Written knowing stage 141's synthetic partner P and stage 182's ADNI linear cross-seed R² (contrastive .74,
+  autoencoder .93). The first null repeats already show the point: with three seeds per arm, D moves by up to about
+  .02 when both arms are drawn the same way, and the subject-resampling interval often excludes 0, so the margin
+  comes from the simulation.
+
+- **11 Dec about 13:45 (desktop): the contrastive training logs read**, after the user said "fundamentally i think
+  something is wrong with the training". No stage. Sources: stage 131's and stage 157's logs on the PC, stage 150's
+  in the cluster's `adni/logs/`; `warm.py`'s TailCode.
+  - **The seed spread is real.**
+    - Per measure, K′ R² varies about twice as much across contrastive seeds as across autoencoder seeds: SD
+      .015–.025 against .007–.017 (stage 180's readings, 2 and 1 mm, 20 and 64 units).
+    - The contrastive seeds rank the measures less alike (r .93–.98 against .98–.99).
+    - Each seed's mean is level with the others'.
+  - **InfoNCE saturates early.** By 4,000–8,000 of the 20,000 steps, at every width and both resolutions, the
+    training loss is .04–.11, and about .015 at the end (chance is log 32 = 3.5).
+    - After that, the cross-view prediction term rises at 20 and 64 units (.30 → .34–.38). It falls only at 512 units.
+  - **The code keeps changing anyway.**
+    - Its effective rank climbs to the end: at 64 units from about 10 at 10k steps to 22–29 at 20k; at 512 units from
+      12 to 25–31. At 20 units it ends at 6 in one seed and 10–11 in the others.
+    - Evaluations with the running gauge swing by up to .5 between checkpoints. With the recomputed gauge, which the
+      exports use, they hold at .95–.98.
+  - **Design notes.**
+    - A batch is an anchor's 31 nearest neighbours in the current code, rebuilt every 500 steps.
+    - The pooled features are standardized by that batch's own statistics before the head (BatchNorm,
+      `--gauge batch`), so the loss sees only differences within a neighbourhood. Exports use population
+      statistics. TailCode's `--gauge running` exists for this mismatch; the recipe does not use it.
+  - **Reading** (post hoc): after about 8,000 steps neither loss improves at 20 or 64 units, yet the code keeps
+    moving. Each seed's code is wherever it had drifted at 20,000 steps. That fits both the low seed agreement and the
+    wide codes' smaller gain from width. No code defect was found.
+
+- **11 Dec 13:09 (e0): stage 185 read (finished 13:08).** Replica exact.
+  - U reads suppression: the wide autoencoder's lead is on measures both scans show (+.062, 144 measures).
+  - Q is mixed. The contrastive code's spectrum is wider than the autoencoder's at every width, so this is not
+    collapse.
+  - The leads concentrate on the posterior fossa (cerebellar cortex, brainstem, fourth ventricle) at the field edge.
+    Augmentation invariance (6 mm jitter) or under-training at width are untested plain alternatives to InfoNCE
+    suppression.
+
+- **11 Dec 13:16 (e0): stages 186 and 187 claimed, rules written (13:15).** Stage 187's six A100 training jobs submitted: 64 units without shifts or rotations, and the 512-unit runs continued 20,000 steps; three seeds each.
+
+- **11 Dec 13:32 (e0): stage 186 submitted** as `burden-s186`. From the atlas alone, training's shifts and rotations cannot carry the posterior fossa out of the 96³ box: only the frontal poles are exposed, so rule E is not read. Amendment A2 (13:20, before any D) adds rule E2: is the deficit where TailCode's tails cannot look (cells under 90% brain occupancy)? Stage 187's rule J moved to the whole table (its A1).
+
+- **11 Dec 13:43 (e0): stage 186 read (finished 13:42).** Replica exact.
+  - E is not read, and the box edge cannot carry the posterior fossa out of view. E2: TailCode's pooling is not it.
+  - Two separate effects.
+    - A contrastive blind spot on the posterior fossa at every width: cerebellar cortex +.22/+.21 already at 20
+      units, where the rest is level.
+    - A general width effect on everything else (+.008 → +.061).
+  - Untested plain explanation for the blind spot: posterior-fossa content differs between each subject's two scans
+    (FLAIR coverage or artifacts, skull-strip level), so the objective treats it as view-specific.
+
+- **11 Dec, 12:01: stage 164 on ADNI reads "unresolved".** AE20's NfL link (.057) is not scanner (ACQX r 1.14) and
+  not age (r 1.08). Scan-quality and mask measures take about half (QC r .54, just above the .5 cut; with QC ~.03,
+  p .06–.16). T1 and FLAIR carry it alike; C20 shows none. Details in `causal/stage164/NOTES.md`.
+
+- **11 Dec, about 15:50 (desktop): stage 183 rules written and built, not submitted (`causal/stage183/NOTES.md`).**
+  - The question: where the 2 mm 20-unit contrastive network loses small features' own parts (stage 158's k = 1),
+    to tell the user's two explanations apart. Suppression would show as the trained backbone holding less than its
+    untrained twin; width as the code dropping what its backbone holds, and a 64-unit code recovering it.
+  - Targets, each read in its home crop: VENT, MTL, DGM, WMH, THICK, hippocampal and ventricular asymmetry, and the
+    posterior fossa (PF, added 15:48 after reading stages 185–186's rows; before any result).
+  - The simulation at n = 1,019 (synthetic) set m = .05: the paired null's sd is .02, a loss of about .09 is detected
+    92–96% of the time, and a 64-column source reads .02–.03 below a 20-column one at the same signal.
+  - 17 tests pass, including the real 2 mm architecture end to end on a fake bank; its codes reproduce
+    `adni_width.export`'s exactly.
+  - The dry run passes. The cluster's `warm.py` differs from the PC's only in training additions.
+  - The Run:ai CPU job `burden-s183` (export, then score; about an hour) waits for the user's OK.
+
+- **11 Dec, about 16:00 (a desktop session): stage 188 rules written and built, not submitted (`causal/stage188/NOTES.md`).** The user asked whether a training set-up problem, maybe feature suppression, makes the contrastive seeds disagree. From existing results: a kernel readout leaves the seeds apart (stage 144), training subjects are told apart better than new ones on the training-time gauge (stage 131's logs), and S16 found memorisation, not too few negatives, behind lost parts on a fixed set. Stage 188 splits each seed's code into the part the other seeds predict and its own part, and asks whether the own part agrees between the views among training subjects only. The Run:ai CPU job (`burden-s188`) waits for the user's OK.
+- **11 Dec, 17:45: stage 171 read (`causal/stage171/NOTES.md`; section 8).**
+  - **Untied backbones pass too (5 of 5 at 40,000, 53–55 of 57); untying adds (median +16 over B80 at 40,000).**
+  - g09's burden is held with the averaged readout kept (share .73–.84).
+  - So B's failure was the shared backbone combined with averaging. Either fix works: a position-keeping readout
+    (stage 172's D80, 57 of 57) or a backbone per parcel.
+- **11 Dec, evening: longitudinal preprocessing done (proposal section 0).**
+  - All 3,010 manifest rows went through every stage except one visit-2 session (registration found no overlap: the head
+    is about 21 cm off-centre in the header).
+  - `longitudinal_preproc.py select`: bank exclusion rule on every pair; visit 1 645/662 kept, visit 2 809/838.
+  - 797 sessions / 635 subjects usable with both visits (close 363, progression 69, stable 365).
+  - Image 10864495 is still to download.
+
+- **11 Dec 17:45 (desktop): stage 184 part A read; part B submitted 17:43** (`burden-s184`, with the user's OK).
+  The null simulation puts both margins at the .03 floor. Synthetic, rule S: contrastive more stable at 8, 10 and
+  16 units (D in a: +.065, +.091, +.150; the expectation said level at 8 and 16). P, the variance-weighted share
+  stage 141 used, is nearly level (+.02, +.02, +.01) and replicates stage 141 to .001. The autoencoder's seeds agree
+  on its strong directions and differ on its weak ones; at 16 units its last four directions hold 0.3% of its
+  variance (described after the reading). What its seeds share includes each view's style (.10–.17 of the code).
+
+- **11 Dec 17:52 (e0): stage 188 submitted** as `burden-s188` (CPU), a desktop session's built stage, after the user said "ok run 188" in e0. The files were unchanged and checked against their recorded hashes. Its own `wait_s188.sh` is watching (PID 2509170) and writes `causal/stage188/rules.txt`.
+
+- **11 Dec 17:55 (desktop): stage 184 part B read** (job `burden-s184` 17:43–17:48). ADNI, rule S at 2 mm and 20
+  units: autoencoder more stable, D −.164 (a .72 against .89; margin .03). 3 mm (−.15), 1 mm (−.25) and 64 units
+  (−.31) agree. Not the readout, the weighting or width: the 20-unit contrastive codes are predicted equally by
+  another 20-unit seed (.72), a 64-unit contrastive code (.73) or a 64-unit autoencoder (.74). The contrastive seeds
+  share about 17 of 20 directions loosely and only 5 almost exactly (autoencoder 19 and 15.5). Synthetic, with
+  encoder and seeds matched, goes the other way. Post hoc, for A3e: with a 64-unit autoencoder as predictor, stage
+  181's 2 mm gap is +.02 (+.133 with the 20-unit one); CLAIMS.md not edited. The moves, training length and
+  memorisation explanations are stages 186–188's.
+
+- **11 Dec 17:55 (e0): stage 188 read (17:54).** Rule M reads memorised in all three 2 mm contrastive seeds.
+  - The part of each seed's code that other seeds do not predict agrees between a subject's T1 and FLAIR among
+    training subjects (.57–.72) but hardly among new ones (.13–.23). The drops are +.45 to +.49, against d* .027.
+  - Gate A passes. The whole contrastive code also drops (.96 → .81); the autoencoder's does not. 1 mm is memorised
+    too.
+  - The leading explanation for the contrastive symptoms is now memorisation of the 1,121 training subjects:
+    the seeds disagreeing, little gain from width, variance spread without anatomy.
+
+- **11 Dec 18:15 (desktop): why the 2 mm contrastive seeds disagree** (recorded in `causal/stage184/NOTES.md`).
+  Stage 188's memorisation shows in the training logs too: at step 20,000 the training InfoNCE loss is .02 (seeds 42,
+  1, 2) on nearest-neighbour batches; cross-view top-1 is .88–1.00 among training subjects against .65–.93 among new
+  ones. Synthetic, same recipe, ends at .23. Seed 42's exported code sits at a dip (new-subject top-1 .875 → .645 in
+  the last 4,000 steps; `warm.py` keeps the last step, the autoencoders their best validation weights). Untested:
+  whether code batches drive it on ADNI (their win over uniform batches is a synthetic result).
+
+- **11 Dec 18:15 (desktop): stage 189 drafted, not submitted.** Stage 131's 2 mm 20-unit contrastive recipe retrained
+  with uniform batches (`--uniform` in place of `--code-batches 500 --code-neighbours 31`), seeds 42, 1, 2, plus one
+  code-batch replica of seed 42. Rule B: does the own-part drop (stage 188's memorisation) fall by .08 or more, to at
+  most half of the code-batch arm's? Rule S: does cross-seed a (stage 184's) rise by .03 or more? Gate G recomputes
+  the code-batch arm's drops against stage 188's. Rules, code, tests and a dry run in `causal/stage189/`; four A100
+  jobs (`burden-s189-*`) and one CPU scoring job wait for the user's OK.
+
+- **11 Dec 18:14 (desktop): stage 189's four A100 jobs submitted with the user's OK ("Yes, submit").**
+  - Jobs: `burden-s189-uniform-s{42,1,2}`, `burden-s189-replica-s42`. All pending, behind stage 179's three running
+    jobs and stage 187's six jobs (three running, three pending).
+  - `causal/stage189/wait_s189.sh` is watching (PID in `wait.pid`). Once the training jobs finish, it submits the CPU
+    scoring job `burden-s189-score`, copies back the aggregates and reads rules B and S.
+- 11 Dec 19:50 stage 178: runner stuck 09:11-19:50 on a self-match in its heavy-scoring wait (its launching shell's command line held the pattern); relaunched detached, run.sh unchanged; nothing had been scored.
+- 11 Dec 20:11 stage 179: 3 ADNI seeds done at 40k, exports on cluster, aggregates copied back; scoring job awaits the user's OK.
+- 11 Dec 20:14 stage 179: scoring job burden-s179-score submitted 20:12 with the user's OK (dry run first; region_adni.py check amended, see NOTES); wait_score.sh watching.
+- 11 Dec 20:55 stage 178: toy check FAILS 0/5 (finds b09 own and the b09-b10 pair every seed, but adds spurious own b10 x3 / pairs x2); nothing mapped; amend or close is the user's call.
+- 11 Dec 21:14 stage 178: diagnosis on toy seed 179: the count fails because the counted directions are not factors; the amount version (own share, drop-one pair share) gives b09 own .39 vs b10 .09 vs the rest -.05, and pair b09-b10 .039 vs the others <= .006. Exploratory; any amendment is checked on fresh seeds.
+- 11 Dec 21:18 stage 178: amendment A1 written (amounts not counts; own share >= .20, pair >= .02; fresh toy seeds 190-194 at n=1,000 (decides) and n=431 (ADNI size); D80 maps only if n=1,000 passes).
+- 11 Dec 21:33 stage 178 A1: block_amounts.py and run_amounts.sh built and code-tested (smoke on seed 999 and the 200-step export; not results); run_amounts.sh launched 21:32 (toy A n=1,000 -> toy B n=431 -> D80 maps only if A passes).
+- 11 Dec 22:26 stage 178 A1: toy check A PASSES 4/5 (pair b09-b10 found 5/5 at .08-.17 vs others <= .008; own b09 4/5, missed in seed 192 at .113 < .20; no false hit above .033). Toy B (n=431) running; D80 maps follow.
+- 11 Dec 22:42 stage 178 A1: toy check B (n=431) PASSES 5/5 (own b09 .27-.43; b10 rises to <= .144; pair b09-b10 .08-.17 vs others <= .012). The measure may be used on ADNI's held-out subjects in a later stage with its own rules. D80 maps running.
+- 11 Dec 23:48 stage 178 A1: D80 maps (seeds 166-170) read: O178 YES 5/5 (g09 own share .25-.27, others <= .013); X178 UNRESOLVED 2/5 (pair g09-g10 .005-.039 vs line .02; in seeds 168-169 no larger than unshared pairs); N178 YES 5/5 (own part ventricle .34-.43, pair parts burden .47-.57; named in place, the map found the pair in 2 runs). Described maps (D80 40k, B80) running to ~01:50.
+- 12 Dec 00:51 stage 179: scoring done 00:40, aggregates copied back (no subject IDs). A179 NO DIFFERENT: 7 entries (5 GLOBAL, 2 VENT), median gain +.028 (line .05), 6 of 7 gaining; g02 VENT components better (-.05). Untrained blocks read nothing; blocks carry less scanner than components. Stage 178's count map on these blocks not read (that count failed its toy).
+- 12 Dec 01:35 stage 178 A1: described maps done 01:34 (rules unchanged). B80: g09 own .29-.50, NO g09-g10 pair (<= .002), as expected; D80's pair (.005-.039) is above B80's in all 5 runs but matches g05/g07-g09 sharing (<= .008) within runs. D80 at 40k: own .19-.23 (s170 .189 under the line), pair .006-.021. Stage 178 finished.
+- 12 Dec 09:18 (e0): status check. Stage 187's six A100 runs finished (64 units without moves 11 Dec 19:34–21:37; 512 units at 40,000 steps 12 Dec 02:14–03:01); exports on the cluster, not scored, scoring code still to write. Stage 157's seed 42 trained on CREATE (job 39205266, to 11 Dec 20:49); its export is on Run:ai (20:59, sha256 c7ad31f66026), so step 4's three-seed rerun can run; spare links 39205267/39205268 still queued. Stage 189: three of four runs done, uniform-s42 at step 18,350 of 20,000 at 09:11. Stage 183's job still waits for the user's OK.
+- 12 Dec 09:33 stage 190: rules written (causal/stage190/NOTES.md) before any code: 1 mm vs 2 mm voxel components of the 16 GEO16 regions on stage 179's targets (R190: >= 2 new regional pairs at .10, or median gain >= .05 with 2/3 gaining). The user chose 'Check only, decide later' (OK to submit the one CPU job). Gate for 1 mm parcel training.
+- 12 Dec 09:34 (e0): the user said "Yes" to scoring stage 187 (with stage 188's measure added, amendment A2 at 09:27),
+  submitting stage 157's three-seed rerun and cancelling seed 42's spare CREATE links. Links 39205267/39205268 were
+  cancelled at 09:21. Stage 187's scoring (`retrain.py`, 10 tests, smoke) and stage 157's rerun (`*_s157e.sh`, output
+  `step4_3seeds`) are built and their dry runs pass, but nothing can be submitted: Run:ai's token on aicheadnode expired
+  between 09:15 and 09:26. Stage 189's watcher will fail to submit its own scoring job too if the login is not renewed
+  by about 09:45.
+- 12 Dec 09:42 stage 191: rules written (causal/stage191/NOTES.md) before any code: does SynthSeg agree with FreeSurfer on each structure's region-specific part (22 matched volumes + 2 asymmetries; R191 per group r² >= .25 real, < .10 mostly tool-specific; VENT control >= .25). The user asked for this check before stage 190's 1 mm job, which waits (its stand-in test is being fixed).
+- 12 Dec 09:43 stage 191 amended before code: ASYM leaves R191 (its region-specific part is ~0 by construction: both inputs are MTL/VENT columns); R191 reads MTL and DGM with VENT the control. Same note added to stage 179 (A179's ASYM blanks say nothing about the images) and stage 190 (ASYM cannot contribute to (a)).
+- 12 Dec 09:47 stage 191 built and stand-in tested (TEST SCORE191 PASSES: control .97, MTL real .98, DGM tool-specific .00 by construction). Dry run next.
+- 12 Dec 09:49 stage 191 dry run: all checks pass except Run:ai login (token expired on aicheadnode); nothing submitted; waiting for the user's runai login.
+- 12 Dec 09:58 stage 190 built and stand-in tested (TEST SCORE190 PASSES: alignment guard works, verdicts at thresholds). Waits for stage 191's result and the Run:ai login.
+- 12 Dec 12:57 stage 191 submitted after the user's runai login ("okay run"): all checks passed, score191.py (6dc341b06fb6) and job_s191.sh (b4ec0be2210d) copied with checksums, burden-s191 running (CPU 8-16, 32-64 GB); wait_s191.sh watching. Stage 190 waits for its result.
+- 12 Dec 12:59 stage 190 dry run: every check passes (read-only; nothing copied or submitted). Its submission waits for stage 191's result.
+- 12 Dec 13:01 (e0): the user renewed the Run:ai login. Stage 157's three-seed rerun of step 4 was submitted at 12:59
+  (`burden-s157-step4r` and `burden-s157-step4rd`, both running; `wait_s157e.sh` watching). Stage 187's scoring was
+  submitted at 13:00 (`burden-s187-score`, running; `wait_s187_score.sh` watching). Both scripts passed all their
+  checks again first. Stage 189: all four runs finished (uniform-s42 at 09:46). Its watcher could not submit
+  `burden-s189-score` because the token had expired, and it exited at 09:46. Its scoring is not submitted; that is
+  for its owner or the user to decide.
+- 12 Dec 13:10 stage 191 read (ran 12:57-12:59, 739 subjects, median Dice .887): R191 control passes (VENT .71); MTL real (.32; hippocampus .71/.74, amygdala .46/.51, entorhinal/parahippocampal .07-.17); DGM real (.51). Stage 179's MTL/DGM blanks are anatomy a second tool measures, which the 2 mm codes miss. Results: causal/stage191/score.json (f782968e277d), rules.txt (0e2629bd8306); no subject IDs.
+- 12 Dec 13:10 stage 190 submitted (burden-s190, CPU 16-32, 64-128 GB; score190.py d8de6a371ca8, job_s190.sh 5bff24b33ed7), under the user's "Check only, decide later" OK, after stage 191 as the user asked; wait_s190.sh watching. No 1 mm trainer work until the user decides.
+- 12 Dec 13:25 (e0): stage 187 read (scored 13:19; replica holds). J THE MOVES HELP: the 64-unit code without
+  shifts and rotations reads less (Δ −.085 [−.095, −.074]) and memorises almost completely (training top-1 1.000,
+  validation .11–.17). L LONGER TRAINING COSTS ANATOMY: 20,000 more steps at 512 units after a warm restart give ΔL
+  −.040 [−.047, −.035] (held-out subjects alone −.024) while validation top-1 holds. Both 11 Dec expectations were
+  wrong. A2's memorisation expectation held in every seed (own-part drops B1 +.74–.75 against c64 +.57–.60; B2 +.88
+  against c512 +.54–.62). Neither of stage 185's plain alternatives explains the autoencoders' lead (D64 +.110, D512
+  +.101); the plain reading is overfitting at n = 710, as stage 188 predicts.
+- 12 Dec 13:35 stage 190: the first submission (burden-s190) stopped on its alignment check (T1 r .90-.92, FLAIR .84-.89; best one-voxel shift .957/.94; seven tries). Cause: adni_bank.py centres the 2 mm and 1 mm boxes 1 mm apart on the two 181-voxel axes (offsets -1, 0, -1, confirmed with the builder's own functions), and averages brain voxels only. Amendment A1 (before any read): 1 mm regions and the alignment check on the builder's grid; R190 unchanged. Old version kept in causal/stage190/v1/.
+- 12 Dec 13:57 stage 190 amendment A1 built and stand-in tested (TEST SCORE190 PASSES: offsets -1, 0, -1 as adni_bank.py gives; alignment r 1.0000 on the corrected grid against .97 shifted, .94-.95 old grid; guard works); dry run passes; resubmitted as burden-s190b (score190.py b606ae63b9db, job_s190.sh 51f647d2655c; log stage190b.log); the first version's files moved to stage190/v1/ on the cluster, nothing deleted; wait_s190.sh watching.
+- 12 Dec 15:20 stage 190 read (burden-s190b ran 13:57-15:12; alignment r 1.0000 on A1's grid, old grid .83-.92): R190 1 mm does not help. (a) No MTL/THICK/DGM/WMH/ASYM pair reaches .10 at 1 mm (best .02-.04). (b) 2 VENT entries (.18 at both sizes), median gain -.004, 0 of 2 gaining. Every read within about .01 of 2 mm; scanner the same. Results: causal/stage190/score.json (355b8d8ddeb2), rules.txt (f499b2403627), logs/stage190b.log (3e3967f64d6d); no subject IDs. No 1 mm trainer work; the user decides.
+- 12 Dec 16:43 (e0): stage 157 step 4 read with all three seeds; this is the stage's reading (core 12:59–14:18,
+  described to 16:40; replicas exact). T1 unresolved, K1 keeps, G1 LEVEL (ΔG −.006 [−.018, +.007]; provisional
+  unresolved), J1 partly, O1 no difference, D partly, N views differ (T1 now weakly named by anatomy; provisional
+  unnamed). The 1 mm WMH lead shrinks to +.080 in T1 (not apart) and +.096 in FLAIR (apart), from +.11 in both. Step
+  4's both-scan gap reran the defective readout; stage 181's cross-fitted reading stays the reference.
+- 12 Dec 18:33 (e0): stage 189's scoring submitted at 18:31 with the user's OK. The four training runs had finished by
+  09:46, but the watcher's submit failed then (expired Run:ai login). It was restarted after checking that the
+  cluster's five files still match (sha256) and that the four exports exist. `burden-s189-score` is running, and
+  `wait_s189.sh` (PID 3193561) will read the rules. Recorded in causal/stage189/NOTES.md, including that e0 read the
+  runs' step-20,000 evaluation lines at 14:55; they are described only and the rules are unchanged.
+- 12 Dec 18:36 (e0): stage 189 read (scored 18:31–18:34; gates G and T pass). B NOT THE CODE BATCHES: Δ_B +.062
+  against a .08 margin. Every uniform seed memorises slightly less (own-part drops .36–.42 against .45–.49), but
+  within the margin, and rule M on uniform alone says memorised. S NO DIFFERENCE BEYOND SEED NOISE (D_U −.002 [−.008,
+  +.002]). Both expectations were wrong. The code-batch replica reproduces stage 131's seed 42 exactly (a 1.000, the
+  same log line): training is deterministic per seed. With stage 187: the memorising follows from about 570 passes
+  over 1,121 subjects; the moves limit it, more steps add to it, and the batch rule does not matter. Correction to the
+  13:25 entry: the contrastive models trained on 1,121 subjects, not 710 (710 is the readout's training set); stage
+  187's notes and HANDOFF row are corrected.
+- 12 Dec 22:09 (e0): the user chose two follow-ups ("Let's do 1 and 2"). Stage 192 reruns stages 177 and 181's scorers unchanged now that stage 157 has exported a third 1 mm contrastive seed (42); it settles the two provisional 1 mm numbers in CLAIMS A4 (WMH +.061) and A3e (gap .069) by those stages' own rules (C1, G1), with every non-1 mm number as a replica gate. Stage 193 reads anatomy and memorisation at every 2,000 steps from stage 189's saved checkpoints (no training; rule F: does anatomy fall after its peak, the peak picked on training subjects and judged on held-out ones). Rules in causal/stage192/NOTES.md and causal/stage193/NOTES.md, written before any code or result. Correction to the 19:39 report to the user: CLAIMS A4 does wait on stage 157's third seed (it says so since 11 Dec); e0 had said nothing in CLAIMS did.
+- 12 Dec 22:11 stage 194 rules written (causal/stage194/NOTES.md), before any code or result. The user asked what fundamentally formed the synthetic-vs-ADNI difference and agreed to the proposed test ("Ok let's do that"). Synthetic main bank, stage 145's crop readout unchanged; arms S1 (temporal and thickness amplitudes x1/32, ADNI-sized), S2 (generator's nuisance fields on), S3 (both); R194: does an arm bring temporal and thickness own parts below .10, as on ADNI. PC only, no ADNI data. (Stages 192 and 193 were taken by another session at 22:09.)
+- 12 Dec 22:23 (e0): stages 192 and 193 built and submitted with the user's OK. Stage 192 (`burden-s192`, CPU, 22:16): `read192.py`'s 9 tests pass on stages 177 and 181's own reports; watcher PID 3297646. Stage 193 (four A100 export jobs, 22:23): `curve.py`'s 10 tests pass; watcher PID 3301201 submits the scoring job when the exports are done. Both dry runs' checks passed (cluster code matches the PC's; every input there).
+- 12 Dec 23:12 stage 194: amendment A1 (22:39, before any full-size build or read): each arm is read on its own 1,000 test subjects; the 990-common-subjects requirement is withdrawn, because the stand-in redrew 1 of 32 subjects under the nuisance fields (lesion no longer fits) and R194 compares each arm with a fixed line. Built and stand-in tested (TEST SCORE194 PASSES: hooks reach the renderer; S0 stand-in equals the stored main bank's first rows; scorer end to end). build194.py fd171fe8be47, score194.py 7db9b82d7f84. The seven full-size banks are building in the session scratchpad; scoring follows.
+- 12 Dec 23:15 (e0): stage 193 read (exports 22:23–22:42, scored 22:42–23:13; gates T, E, A, G pass, every replica exact). F LEVEL by the letter: the anatomy peak on training subjects is at step 20,000, so Δ_F = 0. The rules' reading is (3), still rising, on a near-tie (18,000 trails by .00004; with it the reading would be (2), level while memorisation grows). Rule M: memorised from step 4,000; own-part drops grow from .02–.06 to .36–.42. Anatomy is level to 10,000, then rises (held-out +.018 [+.003, +.033] whole, +.027 [+.013, +.041] own parts from 2,000 to 20,000). At 20 units memorising does not cost anatomy within 20,000 steps; stopping early would not help. Stage 187's cost was at 512 units and 20,000 → 40,000 steps, so width or later training remains open.
+- 12 Dec 23:20 (e0): stage 192 read (ran 22:16–23:17; gates pass, every replica exact). C1 NOT CONFIRMED: with three 1 mm contrastive seeds, the WMH lead over an autoencoder given both scans is +.022 [−.017, +.069] (two seeds +.061); per view the lead remains, so at 1 mm too it is the one-scan confound. G1 PARTLY: the 1 mm both-scan gap is .062 [.058, .069], just under half its same-view .131 (two seeds .069 survived). Rows 157, 173, 177 and 181 note the three-seed values. CLAIMS A4 (the 1 mm exception goes) and A3e (1 mm .062, partly) need rewording; proposed to the user, not edited.
+- 12 Dec 23:38 stage 194 read (seven synthetic banks built 22:41-23:32 in the session scratchpad, scored 23:34-23:37; S0 = stored main bank exactly and reproduces stage 145's factor map to .0000): R194 effect size alone suffices. S1 (temporal and thickness edges ~0.1 voxel): own parts temporal -.00, thickness -.00 (ADNI .04, .01); V and L unchanged. S2 (generator's nuisance, K=1): temporal .29, thickness .05 (no match); S3 matches. Sweep: temporal .68/.25/-.01/-.00 at 3.8/0.94/0.24/0.12 voxels; thickness gone by 0.47. K=3 (described): temporal and thickness gone, burden .06. Results: causal/stage194/score.json (4f09dff15a22), rules.txt (ee2068563242). The banks (~22 GB) stay in the scratchpad until the user says otherwise.
+- 13 Dec 00:11 stage 195 rules written (causal/stage195/NOTES.md), before any code or result. The user asked whether anything else could be done after stage 194 and agreed to the proposed route ("Yeah"): read the synthetic factors from the stretch maps of a nonlinear warp to a common template (NiftyReg reg_f3d, log Jacobian; tensor-based morphometry), with stage 145's crop readout, on stage 194's banks. R195: in S1 (ADNI-sized), do temporal and thickness own parts reach .10 from the stretch maps? PC only, no ADNI data.
+- 13 Dec 00:17 (e0): the user chose two remedies for memorisation ("Let's write and run stage 1 and 2"). Stage 196 (194 and 195 were taken by desktop sessions tonight; section 2's next-free line now says 197): stage 131's 2 mm 20-unit recipe retrained with stronger shifts and rotations (M) and with a softer InfoNCE (T, temperature 0.3), three seeds each, against stage 131's codes. Rules B (memorisation), S (seed agreement) and A (anatomy) reuse stages 189 and 187's margins. Rules in causal/stage196/NOTES.md, written before any code or run.
+- 13 Dec 00:23 (e0): stage 196 built (10 tests pass; dry run passes) and its six A100 training jobs submitted with the user's OK; watcher PID 3358516 submits the scoring job when they end (about 6–9 h per run).
+- 13 Dec 00:24 stage 197 claimed (section 2's next-free line now says 198) and its rules written (causal/stage197/NOTES.md), before any code and before stage 195's result. The user: "If this works run the ADNI run too without my okay". It runs only if R195 reads "recover" or "partly": NiftyReg stretch maps of the 2 mm T1 bank (template from 200 training subjects), stage 156's anatomical crops and step A readout; R197: do MT-MTL and DG-DGM unique parts read at least .05 above the T1 intensities (.08, .14)? One CPU job; per-subject maps stay on the cluster. Stage 195: amendment A1 (00:19, before any factor read): scans blurred (sigma 1 voxel) before registration, after calibration on known stretches showed the phantom's hard edges hide small stretches.
+- 13 Dec 00:41 stage 195: amendment A2 (00:40, before any factor read or full-size map): NiftyReg's affine reg_aladin now runs before reg_f3d. In the stand-in, about 15% of the default warps diverged (warped scan against the template r = -.64 to .53) and folded; with the affine step none of 8 test scans folded (r .87-.99). The stretch map is the log of the full Jacobian determinant, floored at .05 and counted (check: under 0.1% of brain voxels). Stage 197's A1 does the same for ADNI. The registration workers are launched with taskset on the parent's CPU set, because forked workers were found pinned to CPUs 0 and 8 (cause unknown; results unaffected). Both stand-in tests are rerunning.
+- 13 Dec 00:56 stage 195 built and stand-in tested (TEST STRETCH195 PASSES: known stretches through affine + nonlinear read within .006 of the truth; at most 0.03% of brain voxels floored); full run started on the PC (template, then five arms' maps, then scoring; about an hour). Stage 197 built and stand-in tested 00:53 (TEST SCORE197 PASSES); it waits for R195.
+- 13 Dec 04:43 stage 195 read (ran 00:56-04:42 on the PC): R195 they do not. In S1 (temporal and thickness edges about 0.1 voxel) the warp stretch maps read both own parts at .00, as the intensities did in stage 194. Checks passed: brain size .91 raw from C, folds at most 0.097% of brain voxels, warped scans .99 against the template. Stretch maps beat intensities on thickness at full size (.46 vs .29) and at A = 1/4 (.11 vs -.03), and on ventricle (.51 vs .30); below a quarter voxel neither reads anything. Results: causal/stage195/score.json (62477ca86f7f), rules.txt (71a67b4258a8). Stage 197 (ADNI) not run: the user's advance OK was conditional on stage 195 working; nothing was copied or submitted.
+- 13 Dec 08:24 stage 198 claimed (next free now 199) and its rules written (causal/stage198/NOTES.md), before any code or result: label-free tissue counts per crop on ADNI (a three-class Gaussian mixture of each 2 mm T1 scan's brain intensities, posteriors summed inside stage 156's anatomical crops); R198: do the counts read MT-MTL and DG-DGM unique parts at least .05 above the T1 intensity components (.08, .14)? Stage 197 amendment A2: it runs after all, with the user's OK ("Ok" to running both checks), because the phantom erases partial volume, so stage 195's negative does not settle real scans. Both are CPU jobs on the cluster; per-subject data stays there.
+- 13 Dec 08:34 stage 197: submitted 08:25 as burden-s197; it stopped at its first affine registration (exit 127: reg_aladin had not been copied when A1 added it; the PC's reg_aladin also links libcuda, absent on CPU nodes). A3 08:31: NiftyReg 1.5.78 rebuilt CPU-only from a copy of the same source (affine, warp, warped image and Jacobian bit-identical to the PC binaries on a test pair); resubmitted 08:33 as burden-s197b (stage197/binb, job_s197b.sh, adni/stage197b/, log stage197b.log), running; the failed burden-s197 keeps retrying and failing without touching 197b's files. Stage 198: A1 08:33 (mixture started by k-means, 5 starts, after the stand-in showed percentile starts mislabel classes when one tissue dominates); its stand-in test is rerunning.
+- 13 Dec 08:40 stage 198 built and stand-in tested 08:39 (TEST SCORE198 PASSES: tissue counts match known voxel counts on a made-up scan; end to end on 112 fake subjects); dry run passes; submitted as burden-s198 (CPU 16 cores, 32-64 GB; score198.py f0b73d2eca98, job_s198.sh 2d06d60d3a38); wait_s198.sh watching. Stage 197b running since 08:33.
+- 13 Dec 10:29 stages 197 and 198 read. Both jobs had computed and written score.json and rules.txt (197b at 10:07, 198 at 10:21) but exited with status 1 straight after: score197.py and score198.py's main() return the rules text, which sys.exit() prints as an error. Run:ai retried each pod (197b three times, 198 five), every retry overwriting the log, and the watchers (waiting for DONE) copied nothing. Copied back by hand 10:27 with the watchers' checks (no subject ID, files unchanged during the copy, JSON parses). **R197: the stretch maps read more of this anatomy:** MT-MTL .17 against T1 intensities .08, DG-DGM .39 against .14 (segmenters .32 and .51). **R198: it does not:** counts -.00 and -.00. Lead outside the rules: stretch maps read WMH's unique part at .52-.53 from V and PV. Readings in causal/stage197/NOTES.md and causal/stage198/NOTES.md.
+- 13 Dec 11:57 stage 196 read (multiview-crl-e0). Training ended 11:36 (M seed 2 on a slow node), scored 11:39–11:51. Gates G, A, T pass (C's replicas exact). **M, stronger moves (6 voxels, 6°): no effect** (Δ_B +.070, margin .08; D +.007; anatomy level, −.008). **T, softer InfoNCE (0.3): costs anatomy** (Δ_B +.035; seeds agree more, D +.071 [+.064, +.079]; anatomy −.0303 [−.037, −.023], a hair past −.03). Neither remedy fights memorisation by the rules; expectations wrong for both. Reading in causal/stage196/NOTES.md.
+- 13 Dec 17:32 stage 199 claimed (next free now 200; desktop session): a supervised upper bound on ADNI. Stage 131's 2 mm encoder (T1 view, 20-unit code) trained with labels on FreeSurfer's MTL, DGM and VENT own parts, cross-fitted over stage 156's 1,019 subjects, against the T1 crop components (.08, .14). Rules go in causal/stage199/NOTES.md before any code. The user said "Ok" to writing the rules; the GPU job waits for their OK.
+- 13 Dec 19:49 literature on memorisation remedies (multiview-crl-e0; nothing run). Saunshi et al. 2022 and HaoChen & Ma 2023: when augmented views of different samples never overlap (our case: training top-1 about 1.0), the contrastive loss has many equally good minimisers and the architecture and training decide among them. That fits the seed disagreement, and it fits stage 196: bigger moves never make two subjects overlap, and a higher temperature trades instance detail for group structure (Kukleva et al. 2023). Meehan et al. 2023: memorisation grows with training length and model size; Barlow Twins and VICReg memorise about 3x more than SimCLR and BYOL, so switching to them is not a remedy. Lee et al. 2021 (i-Mix: mix one view of two subjects, score against both partners' other views) is the remedy reported to help most on small training sets. Proposed to the user: an i-Mix arm and a linear-head arm (capacity), scored with stage 196's rules; waiting for an OK.
+- 13 Dec 19:53 stage 199 built and stand-in tested (desktop session; TEST SUPERVISE199 PASSES: readout matches kernel_r2 and read_crop; end to end on 112 fake subjects; easy image targets reach held-out R² .94-.97). Run 2 caught test_score197.py putting the repository's own warm.py first on sys.path; the test now imports warm first, and the job asserts the cluster warm.py's path and hash. Not submitted; needs the user's OK. The user also said the method should use agnostic parcels only (FreeSurfer only as a yardstick) and asked about geometric features or parcels learned during training; proposed (nothing run) a stage 200 check of stage 197's stretch maps pooled in GEO grid boxes, then a learned template warp with T1 and FLAIR warps made to agree.
+- 13 Dec 20:27 stage 200 claimed (next free now 201; desktop session) and its rules written (causal/stage200/NOTES.md), before any code or result. Agnostic parcels on ADNI: stage 197's stretch maps pooled in stage 156's GEO8 and GEO16 grid parcels and a new GEO64 grid (k-means on the same domain, about 4,500 voxels each, near the anatomical crops' size) instead of the anatomical crops. R200: GEO64's best parcel reads MT-MTL and DG-DGM own parts at least .05 above the anatomical T1 intensity reads (.083, .137). A shuffled-subject selection null is described. The user said "Sure" (to the rules, and to the stage 199 checks and submission). The stage 199 dry run passed its file checks but stopped at Run:ai's job list: the head node's runai login has expired; waiting for the user to log in.
+- 13 Dec 20:32 stage 201 claimed and its rules written (multiview-crl-e0; the user said "Okay let's do that"): i-Mix (X) and a linear code head (L) on stage 131's 2 mm recipe, three seeds each, scored with stage 196's rules against stage 131's codes. Trainer: a copy of the cluster's warm.py with two flags, off by default. Next free number 202.
+- 13 Dec 21:07 stage 200 built and stand-in tested (desktop session; TEST SCORE200 PASSES: helpers, end to end on 112 fake subjects with grid parcels and fake stretch maps, and the parcel check stops on swapped labels). Not submitted: the head node's runai login has expired; stages 199 and 200 go once the user logs in.
+- 13 Dec 21:21 stage 201 built (multiview-crl-e0): 21 tests pass; check_copy passes (the copy of warm.py, both flags off, leaves the original's model exactly on a synthetic stand-in bank). Dry run passes up to Run:ai: the cluster's runai token has expired ("Authentication failed. the token has expired"), which stops every session's Run:ai submissions and watchers until someone runs `runai login`.
+- 13 Dec 21:39 stages 199 and 200 submitted (desktop session) after the user renewed the runai login: burden-s199 (one A100) and burden-s200 (32 CPU cores); read-only checks passed for both; wait_s199.sh and wait_s200.sh watch them.
+- 13 Dec 21:39 stage 201 submitted 21:38 (multiview-crl-e0), after the user logged in to Run:ai again: six A100 jobs `burden-s201-{imix,linhead}-s{42,1,2}`; wait_s201.sh (PID 3996812) watches and submits the scoring job. The cluster's runai login works again.
+- 13 Dec 23:41 stage 199 read (desktop session): stopped on its "network trains" check, so R199 gives no verdict. Out of fold VENT −.09 (needs .13), MTL −.12, DGM −.19. Every fold's batch loss fell to .31–.34 in training mode, but the inner loss in evaluation mode never beat the mean (best 1.05–1.21) and swung up to 14.6. Likely cause, not verified: TailCode's default BatchNorm gauge (batch statistics in training, running ones at test), with the linear map to the targets fitted only on batch-normalized codes. Nothing learned about the anatomy. A rerun with gauge="running" needs a dated amendment and the user's OK. Stage 200 still running.
+- 14 Dec 00:02 stage 200 read (desktop session): partly (DG-DGM), as expected. Stage 197's stretch maps through GEO64's best parcel read DGM's own part at .35 (anatomical T1 intensity .14, gain +.22) and MTL's at .11 (gain +.03, under .05). All checks passed; the shuffled-subject selection null's best parcel reads about zero. Best-parcel stretch reads by grid: MTL .10/.10/.11, DGM .22/.29/.35 (GEO8/16/64). WMH's own part also reads .37-.43 from the stretch maps (not in the rules). Next step is the user's choice.
+- 14 Dec 05:40 stage 201 read (multiview-crl-e0). Training ended 05:22, scored 05:22–05:33. Gates G, A, T pass (C's replicas exact). **X, i-Mix: less memorisation, no gain in agreement** (Δ_B +.404, five times the margin; the seeds agree a little less, D −.039 [−.048, −.032]; anatomy level, −.005). **L, linear head: described as it comes** (more memorisation, Δ_B −.254; agree less, D −.072; anatomy level, +.005). i-Mix turns the memorised seed-specific part into noise, not shared content. Taken with stage 196, memorisation and seed agreement move separately: removing memorisation does not make the seeds agree. Expectations: X half right, L wrong. Reading in causal/stage201/NOTES.md.
+- 14 Dec 08:09 literature on why seed agreement is low and how to keep fine anatomy (multiview-crl-e0; nothing run). Where our setup departs from the literature: (1) scale: brain-MRI SSL pretrains on about 10^4 scans or adds weak labels (Dufumier et al. 2021; AnatCL 2024); identifiability results are population-level and mostly tested on synthetic data; (2) we read the head's output, while SimCLR practice discards the projection head because it throws information away (Chen et al. 2020; Gupta et al. 2022; Jing et al. 2022); (3) InfoNCE assumes isotropic latents; anisotropic content collapses (Rusak et al. 2024, AnInfoNCE); (4) easy features suppress others in contrastive losses, much less in autoencoders (Chen, Luo & Li 2021). Seed-level agreement of contrastive codes is rarely reported; the papers report probe accuracy. Remedies named: a cosine temperature schedule (Kukleva et al. 2023: both group-wise and instance features), reading pre-head features, seed consensus (idea 4). Nothing claimed.
+- 14 Dec 08:37 stage 202 claimed and its rules written (multiview-crl-e0; the user said "Ok can you implement the temperature cycling"): Y, the global InfoNCE's temperature on Kukleva et al.'s cosine schedule (1.0 → 0.1 → 1.0, period 4,000 steps, five cycles), stage 131's 2 mm recipe otherwise, three seeds, against stage 131's codes with stage 196's T described. Rules S and A as stage 196's, plus rule F (the measures' own parts, same margins). Next free number 203. The Run:ai jobs wait for the user's OK.
+- 14 Dec 09:04 stage 203 claimed (desktop session; the user said "Yes sure" to a readout-only check of combining parcel sizes): stage 197's stretch maps through GEO8+GEO16+GEO64 together and through three 64-box grids together, each against GEO64 alone at matched width. Rules next in causal/stage203/NOTES.md; the CPU job needs the user's OK.
+- 14 Dec 09:06 stage 203 rules written (desktop session; causal/stage203/NOTES.md): P (GEO8+GEO16+GEO64, 8 components per box, 704 features) against GEO64 alone at 11 per box, and S (three 64-box grids, seeds 156-158, 1,536 features) against GEO64 at 24 per box; kernel readout with its width grid scaled by 64/d; gain .05 on MTL and DGM own parts; stage 200's GEO64_35 and GEO64_03 reads must recompute. Expectation: neither helps.
+- 14 Dec 09:20 stage 202 built (multiview-crl-e0): 21 tests pass; check_copy passes (the copy, flag off, and a flat cycle leave the original's model exactly; the cycle trains and changes it). Not dry-run or submitted: both wait for the user's OK.
+- 14 Dec 09:22 stage 202 submitted (multiview-crl-e0) after the user's "yes": dry run passed; three A100 jobs `burden-s202-s{42,1,2}`; wait_s202.sh (PID 118946) watches and submits the scoring job.
+- 14 Dec stages 204, 205 and 206 claimed (multiview-crl-b9; next free now 207). The user, shown memorisation options after stages 184–202, said "can we test: 1, 5,6 and 7 please": 204 seed agreement across stage 193's checkpoint exports (no training); 205 a smaller backbone, weight decay and dropout on stage 131's 2 mm recipe; 206 the recipe plus a reconstruction term. Rules next, in each stage's NOTES.md, before any code runs.

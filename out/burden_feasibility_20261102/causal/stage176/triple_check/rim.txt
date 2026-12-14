@@ -1,0 +1,12 @@
+== t1: ventricles 1136 voxels, rim 2409, shell 24358, rest 119066
+  age      vox rim -2.23 (91% neg), inside -0.40, shell +0.32, rest -0.15 || dec_C rim -1.74 (85% neg), inside +0.15, shell +0.11, rest -0.18 || dec_A rim -2.35 (91% neg), inside -0.56, shell +0.28, rest -0.11
+  sex      vox rim -0.90 (85% neg), inside -0.33, shell +1.35, rest +0.20 || dec_C rim -0.61 (78% neg), inside +0.12, shell +1.52, rest +0.03 || dec_A rim -0.82 (90% neg), inside -0.02, shell +1.50, rest +0.13
+  mmse     vox rim -1.31 (83% neg), inside +0.31, shell -0.08, rest -0.23 || dec_C rim -1.87 (90% neg), inside -0.40, shell -0.94, rest -0.32 || dec_A rim -2.62 (95% neg), inside -1.05, shell -0.45, rest -0.20
+  nfl      vox rim -1.57 (83% neg), inside -0.77, shell +0.35, rest -0.01 || dec_C rim -2.57 (92% neg), inside -0.70, shell +0.34, rest -0.07 || dec_A rim -2.23 (89% neg), inside -0.62, shell +0.37, rest -0.03
+  ptau217  vox rim -1.88 (93% neg), inside -0.88, shell +0.13, rest -0.03 || dec_C rim -2.71 (92% neg), inside -0.83, shell -0.21, rest -0.16 || dec_A rim -2.91 (95% neg), inside -1.12, shell +0.22, rest -0.11
+== flair: ventricles 656 voxels, rim 1490, shell 25144, rest 125280
+  age      vox rim -2.31 (93% neg), inside -0.40, shell +0.13, rest -0.07 || dec_C rim -2.17 (93% neg), inside -0.21, shell +0.18, rest -0.07 || dec_A rim -2.45 (94% neg), inside -0.71, shell +0.21, rest -0.11
+  sex      vox rim -1.43 (92% neg), inside -0.78, shell +1.56, rest +0.10 || dec_C rim -1.19 (84% neg), inside -0.73, shell +1.62, rest +0.16 || dec_A rim -1.58 (98% neg), inside -0.64, shell +1.53, rest -0.01
+  mmse     vox rim -1.45 (85% neg), inside +0.38, shell -0.13, rest -0.16 || dec_C rim -2.37 (92% neg), inside -0.58, shell -0.73, rest -0.22 || dec_A rim -3.00 (97% neg), inside -1.31, shell -0.30, rest -0.13
+  nfl      vox rim -2.15 (92% neg), inside -1.51, shell +0.54, rest -0.02 || dec_C rim -3.31 (99% neg), inside -1.36, shell +0.47, rest -0.04 || dec_A rim -2.82 (94% neg), inside -1.50, shell +0.74, rest -0.08
+  ptau217  vox rim -1.81 (90% neg), inside -0.77, shell +0.20, rest +0.02 || dec_C rim -3.24 (99% neg), inside -1.47, shell +0.01, rest -0.08 || dec_A rim -2.62 (94% neg), inside -1.09, shell +0.31, rest -0.06

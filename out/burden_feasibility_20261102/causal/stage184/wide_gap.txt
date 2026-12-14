@@ -1,0 +1,15 @@
+A3e's G at 2 mm with 64-unit predictors (targets contrastive seeds 1, 2; partner the other; K′; views averaged)
+  P: partner predicts s1 0.813, s2 0.787
+    ae64mm2_s42  predicts s1 0.776, s2 0.790; G +0.017
+    ae64mm2_s1   predicts s1 0.771, s2 0.783; G +0.023
+    ae64mm2_s2   predicts s1 0.770, s2 0.784; G +0.023
+    c64mm2_s42   predicts s1 0.742, s2 0.757; G +0.050
+    c64mm2_s1    predicts s1 0.727, s2 0.737; G +0.068
+    c64mm2_s2    predicts s1 0.767, s2 0.783; G +0.024
+  a: partner predicts s1 0.749, s2 0.703
+    ae64mm2_s42  predicts s1 0.737, s2 0.749; G -0.017
+    ae64mm2_s1   predicts s1 0.730, s2 0.739; G -0.008
+    ae64mm2_s2   predicts s1 0.728, s2 0.743; G -0.010
+    c64mm2_s42   predicts s1 0.719, s2 0.733; G -0.000
+    c64mm2_s1    predicts s1 0.709, s2 0.722; G +0.010
+    c64mm2_s2    predicts s1 0.738, s2 0.754; G -0.020

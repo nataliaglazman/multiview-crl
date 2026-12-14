@@ -1,0 +1,37 @@
+== the trainer: stage 172's copy against stage 169's
+IDENTICAL 1c4cf0e35da4
+== stage 172's tests
+.......
+----------------------------------------------------------------------
+Ran 7 tests in 0.004s
+
+OK
+== test_parcel_warm against stage 172's parcel_warm.py
+.....parcel_warm from /home/ng24/projects/multiview-crl/out/burden_feasibility_20261102/causal/stage172/parcel_warm.py
+........
+----------------------------------------------------------------------
+Ran 13 tests in 24.889s
+
+OK
+== test_parcel_batches against stage 172's parcel_warm.py
+parcel_warm from /home/ng24/projects/multiview-crl/out/burden_feasibility_20261102/causal/stage172/parcel_warm.py
+........
+----------------------------------------------------------------------
+Ran 8 tests in 3.897s
+
+OK
+== test_dense against stage 172's parcel_warm.py
+parcel_warm from /home/ng24/projects/multiview-crl/out/burden_feasibility_20261102/causal/stage172/parcel_warm.py
+..usage: - [-h] --seed SEED --parcels PARCELS [--key KEY] [--real]
+         [--group GROUP] [--units UNITS] [--code-batches CODE_BATCHES]
+         [--code-neighbours CODE_NEIGHBOURS] [--jitter JITTER]
+         [--rotate ROTATE] [--t1key T1KEY] [--device DEVICE]
+         [--test-subjects TEST_SUBJECTS] [--parcel-batches]
+         [--keep-step KEEP_STEP] [--readout {tail,dense}]
+         bank out init steps every
+-: error: argument --readout: invalid choice: 'gap' (choose from tail, dense)
+....
+----------------------------------------------------------------------
+Ran 6 tests in 3.840s
+
+OK

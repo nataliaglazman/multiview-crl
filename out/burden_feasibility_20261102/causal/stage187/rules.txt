@@ -1,0 +1,31 @@
+== Stage 187: the recipe's moves (rule J) and training length at 512 units (rule L) (2 mm; stage 185's pipeline)
+   replica of stage 185's M (c64, c512, ae64, ae512; whole and own): holds (largest gap 0.0000, limit 0.002)
+   codes per group: {"c20": 3, "c64": 3, "c512": 3, "ae20": 3, "ae64": 3, "ae512": 3, "b1": 3, "b2": 3}; subjects 710 + 272; 253 measures
+   J: B1 (64 units, no moves) − stage 150's c64, whole readable measures: -0.085 [-0.095, -0.074] -> the moves help; M 0.128 against 0.213
+   L: B2 (512 units, 40,000 steps) − stage 150's c512, whole readable measures: -0.040 [-0.047, -0.035] -> longer training costs anatomy; M 0.158 against 0.199
+   described:
+     whole measures (192 readable): Δ (B1 − c64) -0.085 [-0.095, -0.074]; ΔL (B2 − c512) -0.040 [-0.047, -0.035]; D (ae64 − B1) +0.110 [+0.101, +0.119]; D (ae512 − B2) +0.101 [+0.093, +0.110]; stage 185's D64 +0.025, D512 +0.061
+       M: c20 0.185; c64 0.213; c512 0.199; ae20 0.193; ae64 0.237; ae512 0.259; b1 0.128; b2 0.158
+       Δ: posterior fossa (n 6) -0.238 [-0.262, -0.211] vs rest (n 167) -0.077 [-0.087, -0.067]; pooling-exposure top third -0.069 [-0.083, -0.056], bottom -0.092 [-0.100, -0.082], difference +0.023 [+0.010, +0.034]; frontal poles (n 0) n/a: 
+       ΔL: posterior fossa (n 6) -0.082 [-0.099, -0.062] vs rest (n 167) -0.037 [-0.043, -0.031]; pooling-exposure top third -0.035 [-0.044, -0.028], bottom -0.041 [-0.048, -0.034], difference +0.006 [-0.003, +0.014]; frontal poles (n 0) n/a: 
+       D (ae64 − B1): posterior fossa (n 6) +0.339 [+0.304, +0.368] vs rest (n 167) +0.102 [+0.094, +0.110]; pooling-exposure top third +0.099 [+0.089, +0.109], bottom +0.116 [+0.106, +0.127], difference -0.018 [-0.027, -0.006]; frontal poles (n 0) n/a: 
+       D (ae512 − B2): posterior fossa (n 6) +0.223 [+0.200, +0.246] vs rest (n 167) +0.098 [+0.090, +0.106]; pooling-exposure top third +0.101 [+0.092, +0.112], bottom +0.099 [+0.091, +0.109], difference +0.002 [-0.008, +0.012]; frontal poles (n 0) n/a: 
+     own parts (37 readable): Δ (B1 − c64) -0.120 [-0.131, -0.109]; ΔL (B2 − c512) -0.036 [-0.045, -0.028]; D (ae64 − B1) +0.148 [+0.132, +0.164]; D (ae512 − B2) +0.106 [+0.096, +0.118]; stage 185's D64 +0.028, D512 +0.070
+       M: c20 0.105; c64 0.166; c512 0.158; ae20 0.122; ae64 0.194; ae512 0.228; b1 0.046; b2 0.122
+     held-out subjects alone (192 readable): Δ (B1 − c64) -0.086 [-0.111, -0.063]; ΔL (B2 − c512) -0.024 [-0.035, -0.012]; D (ae64 − B1) +0.107 [+0.092, +0.123]; D (ae512 − B2) +0.082 [+0.070, +0.097]
+       M: c20 0.186; c64 0.200; c512 0.182; ae20 0.180; ae64 0.221; ae512 0.240; b1 0.114; b2 0.158
+     own parts, held-out subjects alone (37 readable): Δ (B1 − c64) -0.104 [-0.120, -0.085]; ΔL (B2 − c512) -0.013 [-0.029, +0.001]; D (ae64 − B1) +0.125 [+0.096, +0.152]; D (ae512 − B2) +0.079 [+0.057, +0.102]
+       M: c20 0.094; c64 0.132; c512 0.118; ae20 0.087; ae64 0.153; ae512 0.185; b1 0.028; b2 0.106
+     ST128SV (T1 | FLAIR, seeds 42/1/2): c64 0.46/0.32/0.38 | 0.49/0.38/0.41; b1 0.25/0.27/0.25 | 0.27/0.30/0.26; c512 0.40/0.48/0.46 | 0.49/0.49/0.47; b2 0.37/0.38/0.40 | 0.39/0.40/0.40; ae64 0.30/0.30/0.31 | 0.37/0.46/0.36; ae512 0.32/0.32/0.38 | 0.55/0.50/0.47; image 0.32 | 0.49
+     training logs:
+       c64: final val top-1 / train top-1 / held-out loss s42 0.887/0.996/0.707 (step 20000); s1 0.895/1.000/0.715 (step 20000); s2 0.871/1.000/0.730 (step 20000); train − val top-1 (seeds' median) 2000: +0.123, 10000: +0.195, 20000: +0.109
+       B1 (64 units, no moves): final val top-1 / train top-1 / held-out loss s42 0.133/1.000/4.465 (step 20000); s1 0.113/1.000/4.336 (step 20000); s2 0.169/1.000/3.934 (step 20000); train − val top-1 (seeds' median) 2000: +0.725, 10000: +0.833, 20000: +0.867
+       c512: final val top-1 / train top-1 / held-out loss s42 0.715/0.996/1.610 (step 20000); s1 0.804/0.998/1.385 (step 20000); s2 0.836/1.000/1.204 (step 20000); train − val top-1 (seeds' median) 2000: +0.105, 10000: +0.140, 20000: +0.194
+       B2 (512 units, 40,000 steps): final val top-1 / train top-1 / held-out loss s42 0.845/1.000/1.211 (step 20000); s1 0.873/1.000/1.146 (step 20000); s2 0.802/1.000/1.444 (step 20000); train − val top-1 (seeds' median) 2000: +0.149, 10000: +0.125, 20000: +0.155
+     memorisation (stage 188's measure, training -> new subjects; its d* 0.027 was simulated for 20-unit codes):
+       c64: s42 own 0.615 -> 0.038 (drop +0.577, share 0.94); s1 own 0.630 -> 0.035 (drop +0.596, share 0.94); s2 own 0.613 -> 0.045 (drop +0.568, share 0.93); medians: shared 0.922 -> 0.618, whole 0.892 -> 0.494, cross-seed 0.66
+       B1 (64 units, no moves): s42 own 0.732 -> -0.005 (drop +0.736, share 1.00); s1 own 0.745 -> -0.005 (drop +0.750, share 1.00); s2 own 0.751 -> -0.002 (drop +0.753, share 1.00); medians: shared 0.813 -> 0.370, whole 0.850 -> 0.147, cross-seed 0.22
+       c512: s42 own 0.547 -> 0.006 (drop +0.541, share 0.99); s1 own 0.649 -> 0.026 (drop +0.623, share 0.96); s2 own 0.638 -> 0.024 (drop +0.615, share 0.96); medians: shared 0.895 -> 0.536, whole 0.860 -> 0.360, cross-seed 0.54
+       B2 (512 units, 40,000 steps): s42 own 0.887 -> 0.006 (drop +0.881, share 0.99); s1 own 0.890 -> 0.006 (drop +0.884, share 0.99); s2 own 0.883 -> 0.001 (drop +0.882, share 1.00); medians: shared 0.921 -> 0.396, whole 0.940 -> 0.216, cross-seed 0.37
+       ae64: s42 own 0.000 -> -0.002 (drop +0.002, share nan); s1 own -0.002 -> -0.003 (drop +0.001, share nan); s2 own 0.000 -> -0.002 (drop +0.002, share nan); medians: shared 0.637 -> 0.641, whole 0.610 -> 0.620, cross-seed 0.95
+       ae512: s42 own -0.002 -> -0.003 (drop +0.001, share nan); s1 own -0.001 -> -0.000 (drop -0.001, share nan); s2 own 0.001 -> -0.000 (drop +0.001, share nan); medians: shared 0.560 -> 0.557, whole 0.514 -> 0.514, cross-seed 0.93

@@ -1,0 +1,40 @@
+== Stage 149: the region map read the other way (each crop reads the whitened code; held-out R2 >= .10)
+-- step A's pieces: brain | ventricle | thickness + lr + sulcal | burden | temporal
+-- the ceiling (gate: at least 4 of 5 in both (a) and (b))
+   ceiling (a)            recovered: brain yes, ventricle no, thickness + lr + sulcal yes, burden yes, temporal yes
+      reading FLAIR crops: ranks V3 L3 T5 C4 | dims 1 1 3 1 1 | coverage 0.95 0.57 0.88 0.84 0.88 | purity 0.95 0.88 0.99 0.96 0.99
+      reading T1    crops: ranks V3 L3 T5 C4 | dims 1 1 3 1 1 | coverage 0.89 0.50 0.84 0.83 0.88 | purity 0.90 0.82 0.98 0.94 1.00
+   ceiling (b)            recovered: brain yes, ventricle no, thickness + lr + sulcal yes, burden yes, temporal yes
+      reading FLAIR crops: ranks V3 L3 T5 C4 | dims 1 1 3 1 1 | coverage 0.94 0.58 0.85 0.85 0.86 | purity 0.95 0.88 0.97 0.96 0.99
+      reading T1    crops: ranks V3 L3 T5 C4 | dims 1 1 3 1 1 | coverage 0.88 0.51 0.82 0.83 0.87 | purity 0.90 0.83 0.96 0.94 1.00
+   ceiling (c)            recovered: brain yes, ventricle no, thickness + lr + sulcal yes, burden yes, temporal yes
+      reading FLAIR crops: ranks V2 L3 T5 C4 | dims 1 1 3 1 1 | coverage 0.93 0.70 0.90 0.90 0.95 | purity 0.95 0.80 0.97 0.91 0.98
+      reading T1    crops: ranks V2 L3 T5 C4 | dims 1 1 3 1 1 | coverage 0.90 0.71 0.87 0.92 0.94 | purity 0.92 0.76 0.96 0.94 0.98
+   step B's map on (b)    recovered: brain no, ventricle no, thickness + lr + sulcal no, burden no, temporal no
+      reading FLAIR crops: ranks V2 L2 T4 C4 | dims 0 0 4 2 0 | coverage - - 0.59 0.78 - | purity - - 0.81 0.92 -
+      reading T1    crops: ranks V2 L2 T3 C3 | dims 0 0 3 2 0 | coverage - - 0.40 0.60 - | purity - - 0.80 0.81 -
+gate: passes; pieces kept for the rules: brain, thickness + lr + sulcal, burden, temporal
+-- each crop's rank (median over codes and views) against the factors that show in it (step A)
+   ceiling (a)            V 3 (2)  L 3 (3)  T 5 (5)  C 4 (4) | V-L 2 (2)  V-T 1 (1)  V-C 1 (1)  L-T 1 (1)  L-C 1 (1)  T-C 4 (4)
+   ceiling (b)            V 3 (2)  L 3 (3)  T 5 (5)  C 4 (4) | V-L 2 (2)  V-T 2 (1)  V-C 1 (1)  L-T 1 (1)  L-C 1 (1)  T-C 4 (4)
+   ceiling (c)            V 2 (2)  L 3 (3)  T 5 (5)  C 4 (4) | V-L 2 (2)  V-T 1 (1)  V-C 1 (1)  L-T 1 (1)  L-C 1 (1)  T-C 4 (4)
+   step B's map on (b)    V 2 (2)  L 2 (3)  T 4 (5)  C 4 (4) | V-L 0 (2)  V-T 1 (1)  V-C 1 (1)  L-T 1 (1)  L-C 1 (1)  T-C 4 (4)
+-- the region-to-code table: held-out R2 at which each crop reads the piece's directions (median over codes and views; - where the piece has none)
+   ceiling (a)
+      brain                      V 0.56  L 0.69  T 0.89  C 0.89
+      ventricle                  V 0.50  L 0.57  T 0.28  C 0.26
+      thickness + lr + sulcal    V 0.06  L 0.07  T 0.70  C 0.72
+      burden                     V 0.03  L 0.37  T -0.10  C -0.10
+      temporal                   V 0.02  L -0.01  T 0.75  C -0.06
+   ceiling (b)
+      brain                      V 0.56  L 0.68  T 0.84  C 0.86
+      ventricle                  V 0.51  L 0.57  T 0.31  C 0.29
+      thickness + lr + sulcal    V 0.08  L 0.09  T 0.65  C 0.68
+      burden                     V 0.02  L 0.38  T -0.03  C -0.06
+      temporal                   V 0.01  L -0.01  T 0.68  C -0.01
+   ceiling (c)
+      brain                      V 0.63  L 0.71  T 0.86  C 0.90
+      ventricle                  V 0.36  L 0.40  T 0.20  C 0.18
+      thickness + lr + sulcal    V 0.02  L 0.05  T 0.62  C 0.63
+      burden                     V 0.01  L 0.38  T -0.00  C -0.04
+      temporal                   V 0.00  L -0.01  T 0.62  C -0.03

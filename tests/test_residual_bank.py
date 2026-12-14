@@ -87,6 +87,38 @@ class ResidualBankTests(unittest.TestCase):
         with self.assertRaises(SystemExit):
             build(self.source, *KEYS, "--source", self.source)
 
+    def test_a_frozen_bank_gets_the_reference_residual_of_the_same_scans(self):
+        """Stage 162: a test-only bank of the reference's own test scans must get exactly the reference's residuals,
+        and a bank of other scans must not move the reference's mask, basis or scale."""
+        copy = self.source.parent / "visit2"
+        copy.mkdir()
+        for key in KEYS:
+            np.save(copy / f"test_{key}.npy", np.load(self.source / f"test_{key}.npy"))
+        build(copy, *KEYS, "--frozen-from", self.source)
+        for key in KEYS:
+            np.testing.assert_array_equal(np.load(copy / f"test_{key}_res.npy"), np.load(self.source / f"test_{key}_res.npy"))
+            self.assertFalse((copy / f"basis_{key}.npz").exists())
+            self.assertFalse((copy / f"train_{key}_res.npy").exists())
+        other = self.source.parent / "other"
+        other.mkdir()
+        tiny_bank(other, seed=1)
+        build(other, *KEYS, "--frozen-from", self.source)
+        scan = np.load(other / "test_flair.npy")[2]
+        data = np.load(self.source / "basis_flair.npz")
+        sample = np.load(self.source / "train_flair.npy")[:200].astype(np.float32)
+        mask = (sample != 0).mean(0) >= 0.5
+        scale = float(
+            np.std([R.remove_anatomy(s, mask, data["mean"], data["basis"][:, :16]) for s in sample])
+        )
+        stored = np.load(other / "test_flair_res.npy")[2].astype(np.float32)
+        expected = R.remove_anatomy(scan, mask, data["mean"], data["basis"][:, :16]) / scale
+        np.testing.assert_allclose(stored[mask], expected, atol=2e-2)
+        self.assertFalse((other / "basis_flair.npz").exists())
+
+    def test_frozen_and_source_exclude_each_other(self):
+        with self.assertRaises(SystemExit):
+            build(self.source.parent / "x", *KEYS, "--frozen-from", self.source, "--source", self.source)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -1,0 +1,67 @@
+stage 178, amendment A1: a label-free map of the GEO16 blocks in amounts (own share >= .20; exclusive pair >= .02; null flag >= .02)
+toy check, n = 1000 (seeds 190, 191, 192, 193, 194): 4 of 5 seeds give own {b09} and pairs {b09-b10}: passes
+  seed 190: own ['b09'] pairs ['b09-b10'] flagged []; own share b09 +0.288, b10 -0.031, largest other -0.022; pair b09-b10 +0.079, largest other +0.007
+  seed 191: own ['b09'] pairs ['b09-b10'] flagged []; own share b09 +0.492, b10 +0.006, largest other -0.029; pair b09-b10 +0.094, largest other +0.006
+  seed 192: own [] pairs ['b09-b10'] flagged []; own share b09 +0.113, b10 +0.009, largest other -0.024; pair b09-b10 +0.094, largest other +0.006
+  seed 193: own ['b09'] pairs ['b09-b10'] flagged []; own share b09 +0.416, b10 +0.033, largest other -0.019; pair b09-b10 +0.168, largest other +0.008
+  seed 194: own ['b09'] pairs ['b09-b10'] flagged []; own share b09 +0.393, b10 +0.008, largest other -0.019; pair b09-b10 +0.164, largest other +0.007
+toy check, n = 431 (seeds 190, 191, 192, 193, 194): 5 of 5 seeds give own {b09} and pairs {b09-b10}: passes
+  seed 190: own ['b09'] pairs ['b09-b10'] flagged []; own share b09 +0.429, b10 +0.002, largest other -0.028; pair b09-b10 +0.134, largest other +0.012
+  seed 191: own ['b09'] pairs ['b09-b10'] flagged []; own share b09 +0.281, b10 +0.036, largest other -0.034; pair b09-b10 +0.117, largest other +0.007
+  seed 192: own ['b09'] pairs ['b09-b10'] flagged []; own share b09 +0.330, b10 +0.144, largest other -0.013; pair b09-b10 +0.166, largest other +0.011
+  seed 193: own ['b09'] pairs ['b09-b10'] flagged []; own share b09 +0.408, b10 +0.100, largest other -0.020; pair b09-b10 +0.077, largest other +0.006
+  seed 194: own ['b09'] pairs ['b09-b10'] flagged []; own share b09 +0.274, b10 +0.090, largest other -0.014; pair b09-b10 +0.163, largest other +0.008
+  d80_s166_trained: own ['g09'] (ok); exclusive pairs ['g09-g10'] (ok); flagged []; named ok
+    own_g09: ventricle 0.35 / 0.34 (best: ventricle 0.35 / ventricle 0.34)
+    x_g09|g10: burden 0.54 / 0.55 (best: burden 0.54 / burden 0.55)
+    x_g10|g09: burden 0.57 / 0.52 (best: burden 0.57 / burden 0.52)
+  d80_s167_trained: own ['g09'] (ok); exclusive pairs [] (not); flagged []; named ok
+    own_g09: ventricle 0.37 / 0.36 (best: ventricle 0.37 / ventricle 0.36)
+    x_g09|g10: burden 0.53 / 0.54 (best: burden 0.53 / burden 0.54)
+    x_g10|g09: burden 0.54 / 0.51 (best: burden 0.54 / burden 0.51)
+  d80_s168_trained: own ['g09'] (ok); exclusive pairs [] (not); flagged []; named ok
+    own_g09: ventricle 0.40 / 0.40 (best: ventricle 0.40 / ventricle 0.40)
+    x_g09|g10: burden 0.50 / 0.49 (best: burden 0.50 / burden 0.49)
+    x_g10|g09: burden 0.55 / 0.53 (best: burden 0.55 / burden 0.53)
+  d80_s169_trained: own ['g09'] (ok); exclusive pairs [] (not); flagged []; named ok
+    own_g09: ventricle 0.43 / 0.39 (best: ventricle 0.43 / ventricle 0.39)
+    x_g09|g10: burden 0.47 / 0.50 (best: burden 0.47 / burden 0.50)
+    x_g10|g09: burden 0.57 / 0.51 (best: burden 0.57 / burden 0.51)
+  d80_s170_trained: own ['g09'] (ok); exclusive pairs ['g09-g10'] (ok); flagged []; named ok
+    own_g09: ventricle 0.40 / 0.38 (best: ventricle 0.40 / ventricle 0.38)
+    x_g09|g10: burden 0.52 / 0.50 (best: burden 0.52 / burden 0.50)
+    x_g10|g09: burden 0.55 / 0.52 (best: burden 0.55 / burden 0.52)
+rule O178 (own content only in g09): 5 of 5 runs: the label-free map finds the content only one parcel shows
+rule X178 (the only exclusive pair is g09-g10): 2 of 5 runs: unresolved
+rule N178 (named ventricle and burden): 5 of 5 runs: the label-free pieces are ventricle and burden
+-- described
+  d80_s166_trained: own share per block 00:-0.008 01:-0.009 02:-0.001 03:-0.009 04:-0.005 05:-0.004 06:-0.005 07:-0.003 08:-0.023 09:+0.261 10:+0.013 11:-0.001 12:-0.001 13:-0.013 14:+0.003 15:-0.003
+    twin read 0.88-0.99; largest pair scores g09-g10 +0.039, g05-g09 +0.007, g07-g09 +0.004, g04-g13 +0.002; largest null R2 +0.000
+  d80_s167_trained: own share per block 00:-0.003 01:-0.011 02:-0.001 03:-0.008 04:-0.004 05:-0.005 06:-0.002 07:-0.009 08:-0.010 09:+0.254 10:+0.006 11:-0.001 12:-0.012 13:-0.009 14:+0.005 15:-0.002
+    twin read 0.89-0.98; largest pair scores g09-g10 +0.017, g05-g09 +0.008, g07-g09 +0.005, g12-g14 +0.003; largest null R2 +0.001
+  d80_s168_trained: own share per block 00:-0.008 01:-0.017 02:-0.009 03:-0.002 04:-0.005 05:-0.005 06:-0.001 07:-0.010 08:-0.004 09:+0.245 10:+0.004 11:-0.004 12:-0.011 13:-0.007 14:+0.003 15:+0.004
+    twin read 0.91-0.99; largest pair scores g07-g09 +0.008, g05-g09 +0.007, g09-g10 +0.006, g06-g11 +0.002; largest null R2 +0.001
+  d80_s169_trained: own share per block 00:-0.003 01:-0.004 02:+0.002 03:-0.001 04:-0.011 05:-0.004 06:-0.003 07:-0.005 08:-0.013 09:+0.261 10:+0.004 11:-0.001 12:-0.013 13:-0.007 14:+0.001 15:+0.002
+    twin read 0.90-0.99; largest pair scores g09-g10 +0.005, g05-g09 +0.004, g04-g13 +0.004, g07-g09 +0.003; largest null R2 +0.001
+  d80_s170_trained: own share per block 00:-0.013 01:-0.004 02:-0.009 03:-0.004 04:-0.012 05:-0.003 06:-0.003 07:-0.004 08:-0.002 09:+0.273 10:+0.011 11:-0.003 12:-0.013 13:-0.002 14:+0.003 15:-0.003
+    twin read 0.90-0.98; largest pair scores g09-g10 +0.026, g05-g09 +0.006, g04-g12 +0.003, g06-g15 +0.002; largest null R2 +0.001
+  d80_s166_at40000: own share per block 00:-0.004 01:-0.002 02:-0.001 03:-0.003 04:-0.002 05:-0.001 06:-0.001 07:-0.002 08:-0.003 09:+0.223 10:+0.004 11:-0.001 12:-0.001 13:-0.003 14:+0.002 15:-0.001
+    twin read 0.93-0.99; largest pair scores g09-g10 +0.021, g05-g09 +0.002, g07-g09 +0.002, g11-g15 +0.001; largest null R2 +0.001
+  d80_s167_at40000: own share per block 00:-0.001 01:-0.003 02:-0.000 03:-0.002 04:-0.002 05:+0.000 06:-0.000 07:-0.002 08:-0.004 09:+0.213 10:+0.004 11:-0.001 12:-0.003 13:-0.002 14:+0.002 15:+0.001
+    twin read 0.94-0.99; largest pair scores g09-g10 +0.018, g05-g09 +0.003, g06-g15 +0.001, g02-g15 +0.001; largest null R2 +0.001
+  d80_s168_at40000: own share per block 00:-0.001 01:-0.002 02:-0.001 03:-0.003 04:-0.002 05:-0.001 06:-0.001 07:-0.002 08:-0.002 09:+0.212 10:+0.002 11:-0.002 12:-0.002 13:-0.001 14:+0.001 15:+0.000
+    twin read 0.94-0.99; largest pair scores g09-g10 +0.006, g05-g09 +0.003, g06-g15 +0.001, g07-g09 +0.001; largest null R2 +0.001
+  d80_s169_at40000: own share per block 00:-0.002 01:-0.002 02:-0.001 03:-0.001 04:-0.004 05:-0.002 06:-0.001 07:-0.001 08:-0.003 09:+0.227 10:+0.002 11:-0.000 12:-0.003 13:-0.005 14:+0.001 15:-0.001
+    twin read 0.94-0.99; largest pair scores g09-g10 +0.011, g05-g09 +0.002, g06-g15 +0.001, g06-g14 +0.001; largest null R2 +0.001
+  d80_s170_at40000: own share per block 00:-0.002 01:-0.001 02:-0.002 03:+0.000 04:-0.002 05:+0.001 06:-0.002 07:-0.001 08:-0.003 09:+0.189 10:+0.004 11:-0.002 12:-0.003 13:-0.002 14:+0.003 15:-0.001
+    twin read 0.94-0.99; largest pair scores g09-g10 +0.014, g05-g09 +0.002, g11-g15 +0.001, g06-g15 +0.001; largest null R2 +0.000
+  b80_s166_trained: own share per block 00:-0.004 01:-0.001 02:-0.001 03:-0.001 04:-0.002 05:-0.002 06:-0.001 07:-0.001 08:-0.001 09:+0.497 10:+0.008 11:-0.000 12:-0.003 13:-0.001 14:+0.001 15:-0.000
+    twin read 0.59-1.00; largest pair scores g11-g15 +0.001, g09-g10 +0.001, g11-g14 +0.001, g06-g11 +0.000; largest null R2 +0.002
+  b80_s167_trained: own share per block 00:-0.003 01:-0.004 02:-0.000 03:-0.001 04:-0.001 05:-0.002 06:-0.003 07:-0.001 08:-0.001 09:+0.458 10:+0.004 11:-0.001 12:-0.002 13:-0.002 14:+0.003 15:+0.000
+    twin read 0.69-1.00; largest pair scores g09-g10 +0.001, g14-g15 +0.000, g11-g14 +0.000, g11-g15 +0.000; largest null R2 +0.001
+  b80_s168_trained: own share per block 00:-0.000 01:-0.006 02:-0.001 03:-0.001 04:-0.002 05:-0.001 06:-0.000 07:-0.002 08:-0.009 09:+0.380 10:+0.003 11:-0.002 12:-0.001 13:-0.004 14:+0.002 15:-0.000
+    twin read 0.56-0.99; largest pair scores g09-g10 +0.001, g06-g11 +0.001, g11-g15 +0.001, g07-g08 +0.000; largest null R2 +0.002
+  b80_s169_trained: own share per block 00:-0.001 01:-0.001 02:-0.000 03:-0.001 04:-0.001 05:-0.001 06:-0.002 07:-0.000 08:-0.001 09:+0.338 10:+0.002 11:-0.001 12:-0.002 13:-0.001 14:+0.002 15:+0.001
+    twin read 0.69-0.99; largest pair scores g09-g10 +0.001, g11-g15 +0.001, g06-g11 +0.001, g12-g14 +0.000; largest null R2 +0.002
+  b80_s170_trained: own share per block 00:-0.003 01:-0.001 02:-0.004 03:-0.004 04:-0.002 05:-0.001 06:-0.004 07:-0.001 08:-0.000 09:+0.293 10:+0.000 11:-0.001 12:-0.004 13:-0.005 14:+0.003 15:-0.004
+    twin read 0.73-0.99; largest pair scores g09-g10 +0.002, g02-g15 +0.001, g06-g11 +0.001, g06-g15 +0.000; largest null R2 +0.001

@@ -1,0 +1,33 @@
+== Stage 146: does seed 42's code add to both autoencoders (64^3 and 16^3 side by side)? dR2, kernel, held-out subjects
+   replica of stage 142 (MMSE and diagnosis, seed 42 | 64^3): 4 of 4 within 0.005 (largest 0.0000)
+   subjects per target: cdrsb_slope 369, adas13_slope 310, conversion 238, tau_meta_temporal 634, tau_entorhinal 634, csf_abeta42 292, csf_ptau 288, csf_tau 291, csf_ptau_abeta42 287, adas13 1172, cdrsb 1390, faq 1153, moca 1170, ravlt_immediate 1191, ravlt_delayed 1188, logical_memory_delayed 1398, animal_fluency 1190, trails_b 1171, gds 1392, left_handed 1410, hispanic 1409, not_white 1367, csf_abeta42_40 292
+   A, prognosis (3 targets): F -0.097 [-0.322, +0.016] (98.75% interval); 95% -0.097 [-0.247, -0.005] -> partly
+     cdrsb_slope (272+97): autoencoders R2 -0.05, code R2 -0.08; the code adds -0.095 [-0.283, +0.021]; the autoencoders add -0.080 [-0.225, +0.000]
+     adas13_slope (229+81): autoencoders R2 -0.00, code R2 -0.05; the code adds -0.132 [-0.433, +0.009]; the autoencoders add -0.041 [-0.327, +0.097]
+     conversion (172+66): autoencoders R2 -0.10, code R2 +0.02; the code adds -0.065 [-0.280, +0.098]; the autoencoders add -0.157 [-0.369, +0.003]
+   A, tau and CSF (6 targets): F -0.060 [-0.167, +0.032] (98.75% interval); 95% -0.060 [-0.143, +0.010] -> partly
+     tau_meta_temporal (451+183): autoencoders R2 +0.12, code R2 +0.14; the code adds -0.014 [-0.069, +0.043]; the autoencoders add +0.002 [-0.062, +0.062]
+     tau_entorhinal (451+183): autoencoders R2 +0.14, code R2 +0.16; the code adds -0.004 [-0.054, +0.047]; the autoencoders add +0.008 [-0.046, +0.059]
+     csf_abeta42 (215+77): autoencoders R2 +0.11, code R2 +0.21; the code adds +0.059 [-0.079, +0.197]; the autoencoders add -0.034 [-0.145, +0.060]
+     csf_ptau (212+76): autoencoders R2 +0.15, code R2 +0.04; the code adds -0.165 [-0.331, -0.036]; the autoencoders add -0.074 [-0.324, +0.085]
+     csf_tau (215+76): autoencoders R2 +0.15, code R2 +0.08; the code adds -0.151 [-0.291, -0.048]; the autoencoders add -0.109 [-0.364, +0.042]
+     csf_ptau_abeta42 (211+76): autoencoders R2 +0.10, code R2 +0.11; the code adds -0.085 [-0.298, +0.098]; the autoencoders add -0.108 [-0.242, -0.011]
+   A, neuropsychology (10 targets): F -0.015 [-0.042, +0.007] (98.75% interval); 95% -0.015 [-0.036, +0.003] -> partly
+     adas13 (854+318): autoencoders R2 +0.20, code R2 +0.22; the code adds +0.013 [-0.027, +0.046]; the autoencoders add +0.000 [-0.051, +0.043]
+     cdrsb (998+392): autoencoders R2 +0.14, code R2 +0.14; the code adds -0.038 [-0.075, -0.004]; the autoencoders add -0.006 [-0.066, +0.046]
+     faq (835+318): autoencoders R2 +0.17, code R2 +0.18; the code adds +0.006 [-0.026, +0.032]; the autoencoders add +0.003 [-0.057, +0.052]
+     moca (849+321): autoencoders R2 +0.17, code R2 +0.13; the code adds +0.011 [-0.027, +0.042]; the autoencoders add +0.041 [-0.010, +0.090]
+     ravlt_immediate (865+326): autoencoders R2 +0.14, code R2 +0.10; the code adds -0.014 [-0.048, +0.014]; the autoencoders add +0.035 [-0.009, +0.078]
+     ravlt_delayed (863+325): autoencoders R2 +0.09, code R2 +0.05; the code adds -0.039 [-0.074, -0.003]; the autoencoders add +0.008 [-0.032, +0.046]
+     logical_memory_delayed (1006+392): autoencoders R2 +0.13, code R2 +0.11; the code adds -0.017 [-0.046, +0.009]; the autoencoders add +0.014 [-0.021, +0.053]
+     animal_fluency (864+326): autoencoders R2 +0.14, code R2 +0.10; the code adds -0.010 [-0.045, +0.023]; the autoencoders add +0.025 [-0.011, +0.063]
+     trails_b (849+322): autoencoders R2 +0.14, code R2 +0.14; the code adds -0.014 [-0.053, +0.021]; the autoencoders add -0.018 [-0.057, +0.020]
+     gds (1001+391): autoencoders R2 -0.01, code R2 -0.02; the code adds -0.050 [-0.099, -0.011]; the autoencoders add -0.036 [-0.071, -0.007]
+   A, traits (3 targets): F -0.031 [-0.052, -0.011] (98.75% interval); 95% -0.031 [-0.047, -0.015] -> partly
+     left_handed (1014+396): autoencoders R2 -0.03, code R2 -0.06; the code adds -0.032 [-0.056, -0.005]; the autoencoders add +0.001 [-0.027, +0.027]
+     hispanic (1013+396): autoencoders R2 +0.03, code R2 -0.01; the code adds -0.039 [-0.079, -0.006]; the autoencoders add -0.001 [-0.034, +0.030]
+     not_white (982+385): autoencoders R2 +0.33, code R2 +0.20; the code adds -0.023 [-0.051, +0.003]; the autoencoders add +0.117 [+0.068, +0.164]
+   described, csf_abeta42_40: -0.069 [-0.271, +0.115]
+   described, stage 143's three directions read from each family's targets together (R2):
+     T1 (content share 0.062): prognosis (199) -0.02, -0.02, -0.01; tau and CSF (243) -0.01, +0.01, +0.03; neuropsychology (1078) +0.01, -0.00, +0.00; traits (1362) -0.00, -0.00, -0.00
+     FLAIR (content share 0.057): prognosis (199) -0.03, -0.01, -0.01; tau and CSF (243) -0.00, -0.00, +0.07; neuropsychology (1078) -0.01, +0.01, -0.01; traits (1362) -0.00, -0.00, -0.00

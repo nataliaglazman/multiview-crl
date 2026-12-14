@@ -1,0 +1,10 @@
+(a) n = 572, p = 4,000 voxels, 20 code directions; median over 50 draws
+  shift 0.00, voxel noise 2.0: c -0.003, sqrt(c) 0.000, r -0.017  -> r > c: False, r <= sqrt(c): True
+  shift 0.10, voxel noise 2.0: c +0.030, sqrt(c) 0.173, r +0.070  -> r > c: True, r <= sqrt(c): True
+  shift 0.15, voxel noise 2.0: c +0.065, sqrt(c) 0.254, r +0.132  -> r > c: True, r <= sqrt(c): True
+  shift 0.25, voxel noise 2.0: c +0.152, sqrt(c) 0.390, r +0.261  -> r > c: True, r <= sqrt(c): True
+  shift 0.40, voxel noise 1.0: c +0.543, sqrt(c) 0.737, r +0.622  -> r > c: True, r <= sqrt(c): True
+  shift 0.80, voxel noise 0.5: c +0.894, sqrt(c) 0.946, r +0.906  -> r > c: True, r <= sqrt(c): True
+(b) 10-fold least-squares R^2 on 20 columns: mean over 200 draws (true R^2 -> estimate)
+  n = 572: 0.00 -> -0.045 (95% -0.016) | 0.02 -> -0.024 (95% +0.009) | 0.05 -> +0.008 (95% +0.043) | 0.10 -> +0.058 (95% +0.110) | 0.45 -> +0.421 (95% +0.474)
+  n = 1120: 0.00 -> -0.022 (95% -0.011) | 0.02 -> -0.001 (95% +0.019) | 0.05 -> +0.029 (95% +0.055) | 0.10 -> +0.080 (95% +0.110) | 0.45 -> +0.440 (95% +0.483)

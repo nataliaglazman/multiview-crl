@@ -1,0 +1,14 @@
+== Stage 156: region sub-blocks on ADNI at 2 mm, and part D (crop training with shared slots)
+-- parity: passes
+-- part D on the synthetic bank: blocks brain 1 (V L T C), ventricle 1 (V L), thickness + lr + sulcal 3 (T C), burden 1 (L), temporal 1 (T)
+   SAME      recovery (median over seeds): brain 0.13, ventricle 0.10, thickness + lr + sulcal 0.13, burden 0.19, temporal 0.01
+   ALL       recovery (median over seeds): brain 0.77, ventricle 0.13, thickness + lr + sulcal 0.40, burden 0.28, temporal -0.00
+   UNTRAINED recovery (median over seeds): brain 0.03, ventricle 0.00, thickness + lr + sulcal 0.04, burden 0.01, temporal -0.01
+   per seed, ALL minus SAME on the shared blocks: +0.327 +0.286 +0.290 +0.210 +0.318
+rule D1: median +0.290: the cross-region losses improve the shared blocks
+   local burden: gain in ALL +0.173 +0.120 +0.208 +0.170 +0.115 | in SAME +0.099 +0.130 +0.115 +0.291 +0.267
+   local temporal: gain in ALL +0.155 +0.145 +0.113 +0.116 +0.088 | in SAME +0.075 +0.248 +0.118 +0.063 +0.091
+rule D2: the local slots add information beyond the shared ones
+D3 (described; written after this result) (burden): own slot's recovery in ALL +0.362 +0.223 +0.370 +0.279 +0.195: holds its own part
+D3 (described; written after this result) (temporal): own slot's recovery in ALL -0.007 -0.002 -0.002 -0.009 +0.001: does not hold its own part
+   agreement between crops' copies (first canonical correlation, median): brain SAME 0.12 ALL 0.76; ventricle SAME 0.34 ALL 0.86; thickness + lr + sulcal SAME 0.45 ALL 0.98

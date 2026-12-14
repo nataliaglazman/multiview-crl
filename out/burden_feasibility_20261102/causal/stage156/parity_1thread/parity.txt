@@ -1,0 +1,11 @@
+step A regions: matches
+step A signatures: matches
+step A pieces: matches
+step A above: matches
+step A unseen: matches
+lattice targets: matches (largest difference 2.7e-11)
+stage 149 ceiling CEILING_A: 46 mismatches, first ['CEILING_A.views.T1.pieces[2].own: 0.9892678408574573 vs 0.9892732106456515', 'CEILING_A.views.T1.pieces[2].purity: 0.989393436047839 vs 0.9893988065177695', 'CEILING_A.views.T1.pieces[2].directions[0][0]: -0.17607345833404117 vs 0.3111337780848328']
+stage 149 ceiling CEILING_B: 52 mismatches, first ['CEILING_B.views.T1.pieces[2].directions[0][0]: 0.11646459577945568 vs -0.024104329814301904', 'CEILING_B.views.T1.pieces[2].directions[0][2]: 0.43608225856683225 vs 0.45072244185291693', 'CEILING_B.views.T1.pieces[2].directions[1][0]: 0.2924117532529838 vs 0.48158625564683843']
+stage 149 ceiling CEILING_C: 56 mismatches, first ['CEILING_C.views.T1.pieces[2].own: 0.8955464396872695 vs 0.8953490177448789', 'CEILING_C.views.T1.pieces[2].full: 0.9192198863796088 vs 0.9195344344897741', 'CEILING_C.views.T1.pieces[2].purity: 0.9742461547632763 vs 0.9736981935229917']
+stage 149 codes (23 of 23): 2554 mismatches, first ['ssl_uni_jitter_nopatch_restail_t104_causal_nofield_fixedpos_abl_codebatch_predict1_c10_20k_a100_s66.npz.views.T1.pieces[2].own: 0.8045861047002603 vs 0.8040383893830946', 'ssl_uni_jitter_nopatch_restail_t104_causal_nofield_fixedpos_abl_codebatch_predict1_c10_20k_a100_s66.npz.views.T1.pieces[2].full: 0.8845194730633412 vs 0.8873460706507309', 'ssl_uni_jitter_nopatch_restail_t104_causal_nofield_fixedpos_abl_codebatch_predict1_c10_20k_a100_s66.npz.views.T1.pieces[2].purity: 0.9096307421178088 vs 0.9061159067211025']
+parity: FAILS: nothing is submitted (stage 156 rules). Corrected 8 Dec 10:25: the first run printed "passes" because its check read "matches" inside "mismatches"; stage 149 ceiling and codes mismatch beyond 1e-6

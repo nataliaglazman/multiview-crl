@@ -1,0 +1,256 @@
+/home/ng24/miniconda3/envs/monai_env/lib/python3.12/site-packages/dateutil/tz/tz.py:37: DeprecationWarning: datetime.datetime.utcfromtimestamp() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.fromtimestamp(timestamp, datetime.UTC).
+  EPOCH = datetime.datetime.utcfromtimestamp(0)
+ast.Num is deprecated and will be removed in Python 3.14; use ast.Constant instead
+M, ae64: G +0.123 [+0.108, +0.149]
+M, ae16: G +0.120 [+0.107, +0.140]
+ae64: G with the target's view +0.123 [+0.108, +0.149], with both views +0.140 [+0.117, +0.177]
+ae16: G with the target's view +0.120 [+0.107, +0.140], with both views +0.127 [+0.113, +0.153]
+ae64: G with the target's view +0.101 [+0.088, +0.116], with both views +0.002 [-0.004, +0.006]
+ae16: G with the target's view +0.110 [+0.097, +0.125], with both views +0.006 [+0.003, +0.009]
+ae64: G with the target's view +0.135 [+0.115, +0.161], with both views +0.136 [+0.119, +0.171]
+ae16: G with the target's view +0.132 [+0.113, +0.159], with both views +0.145 [+0.125, +0.175]
+A1, T1: P(y | E) 0.450, the other autoencoder seeds add 0.023; top 3 directions 0.81 of it
+A1, FLAIR: P(y | E) 0.449, the other autoencoder seeds add 0.036; top 3 directions 0.82 of it
+A1, T1: P(y | E) 0.448, the other autoencoder seeds add 0.036; top 3 directions 0.83 of it
+A1, FLAIR: P(y | E) 0.451, the other autoencoder seeds add 0.034; top 3 directions 0.82 of it
+ae64+ae16, T1: P(y | E) 0.684, the partners add 0.067; top 3 directions 0.85 of it
+ae64+ae16, FLAIR: P(y | E) 0.680, the partners add 0.078; top 3 directions 0.86 of it
+ae64, T1: P(y | E) 0.686, the partners add 0.074; top 3 directions 0.85 of it
+ae64, FLAIR: P(y | E) 0.690, the partners add 0.076; top 3 directions 0.86 of it
+N, A1's first direction: T1 named by scan statistics; FLAIR named by scan statistics
+X: S for A1 -0.005, for the contrastive left-over -0.001
+width 10: gap with the predictor's own view +0.153, with both views +0.163 (partner 0.960, autoencoder 0.797); own parts close 1.0256271050182433
+width 16: gap with the predictor's own view +0.157, with both views +0.171 (partner 0.959, autoencoder 0.788); own parts close 1.0274422293068246
+A1, T1: P(y | E) 0.458, the other autoencoder seeds add 0.025; top 3 directions 0.82 of it
+A1, FLAIR: P(y | E) 0.454, the other autoencoder seeds add 0.037; top 3 directions 0.83 of it
+ae64+ae16, T1: P(y | E) 0.694, the partners add 0.083; top 3 directions 0.87 of it
+ae64+ae16, FLAIR: P(y | E) 0.690, the partners add 0.083; top 3 directions 0.87 of it
+ae64, T1: P(y | E) 0.703, the partners add 0.087; top 3 directions 0.88 of it
+ae64, FLAIR: P(y | E) 0.695, the partners add 0.086; top 3 directions 0.87 of it
+N, A1's first direction: T1 unnamed; FLAIR unnamed
+X: S for A1 -0.000, for the contrastive left-over +0.003
+ae64: G with the target's view +0.109 [+0.094, +0.133], with both views +0.112 [+0.099, +0.141]
+ae16: G with the target's view +0.107 [+0.090, +0.135], with both views +0.110 [+0.091, +0.141]
+== Stage 154: stage 141's gap with both scans, and the autoencoders' own left-over (kernel readout)
+   A0, synthetic (stage 123's bundles; five folds over 1,000 subjects; one target view; views averaged)
+     replica of stage 141's same-view gaps: 24 of 24 within 0.005 (largest 0.0)
+     10 units, both views: partner 0.960, autoencoder 0.797, gap +0.163 (every seed above 0: True); with own parts -0.004 (closes 1.03); burden's alone +0.003; ridge gap +0.150
+        the target's view only (stage 141): gap +0.153, own parts close 1.12, burden's alone -0.001
+        both-view gaps per seed: 1 +0.158, 2 +0.166, 3 +0.160, 4 +0.167
+     16 units, both views: partner 0.959, autoencoder 0.788, gap +0.171 (every seed above 0: True); with own parts -0.005 (closes 1.03); burden's alone +0.003; ridge gap +0.154
+        the target's view only (stage 141): gap +0.157, own parts close 1.12, burden's alone -0.001
+        both-view gaps per seed: 5 +0.165, 6 +0.171, 7 +0.174, 8 +0.171
+   P2: sees it
+   A, ADNI (300 training and 150 held-out subjects; the targets seeds 42, 1 and 2, each view read separately; partners cut to 14 components)
+     replica of stage 141's G and per-seed gaps: 8 of 8 within 0.005 (largest 0.0000)
+     ae64: the target's view G +0.109 [+0.094, +0.133]; both views G_both +0.112 [+0.099, +0.141] (half of stage 141's G: 0.054); ridge G_both +0.110
+        per seed, both views: c20_20k_s42 ceiling 0.814, P 0.702, gap +0.112; c20_20k_s1 ceiling 0.799, P 0.666, gap +0.133; c20_20k_s2 ceiling 0.795, P 0.687, gap +0.108
+     ae16: the target's view G +0.107 [+0.090, +0.135]; both views G_both +0.110 [+0.091, +0.141] (half of stage 141's G: 0.054); ridge G_both +0.106
+        per seed, both views: c20_20k_s42 ceiling 0.814, P 0.704, gap +0.110; c20_20k_s1 ceiling 0.799, P 0.673, gap +0.127; c20_20k_s2 ceiling 0.795, P 0.695, gap +0.100
+   V: survives
+   described, each target view alone (the target view): ae64 T1 +0.108 [+0.090, +0.134], FLAIR +0.110 [+0.095, +0.136]; ae16 T1 +0.103 [+0.085, +0.132], FLAIR +0.112 [+0.093, +0.138]
+   described, each target view alone (both views): ae64 T1 +0.112 [+0.098, +0.141], FLAIR +0.112 [+0.099, +0.142]; ae16 T1 +0.108 [+0.089, +0.141], FLAIR +0.112 [+0.094, +0.139]
+   described, both autoencoders with both views (56 columns): G +0.144 [+0.127, +0.178]
+   described, the other scan's autoencoder alone, against the target view's partners: ae64 G +0.108 [+0.091, +0.133]; ae16 G +0.106 [+0.089, +0.132]
+   described, the image's 64 components with both views: G +0.030 [+0.024, +0.038]
+   B, the 64^3 autoencoder's own left-over R-hat_A1 (all subjects, stage 141's five folds):
+     replicas: stage 143's contrastive shares 4 of 4 within 0.005; stage 148's A1 shares 2 of 2 within 0.005
+     A1: T1 P(y | E) 0.458, the other autoencoder seeds add 0.025, top 3 directions 0.82 (0.70, 0.07, 0.06); FLAIR P(y | E) 0.454, the other autoencoder seeds add 0.037, top 3 directions 0.83 (0.69, 0.09, 0.06)
+     stage 143's contrastive left-over (E = both autoencoders): T1 share 0.083; FLAIR share 0.083
+     family subjects: anatomy 450, clinical 450, acquisition 450, scan statistics 450, geometry 450, all families 450, plasma 10
+     R-hat_A1's shares beside stage 148's: T1 0.025 / 0.025; FLAIR 0.037 / 0.037
+   D: concentrated
+   N, the first direction: unnamed (reads as neither)
+   each direction's numbers (N's: anatomy, clinical, acquisition, scan statistics and geometry over anatomy; raw scan statistics and geometry; all together; plasma):
+     T1 d1 (0.70 of the left-over): anatomy +0.00, clinical -0.01, acquisition -0.00, scan statistics -0.01, geometry -0.00; raw stats -0.02, raw geometry -0.00; together -0.01; plasma n/a -> unnamed
+     T1 d2 (0.07 of the left-over): anatomy -0.00, clinical -0.00, acquisition -0.01, scan statistics -0.00, geometry -0.00; raw stats -0.01, raw geometry -0.00; together -0.00; plasma n/a -> unnamed
+     T1 d3 (0.06 of the left-over): anatomy -0.00, clinical -0.00, acquisition -0.01, scan statistics -0.00, geometry -0.00; raw stats -0.01, raw geometry -0.01; together -0.01; plasma n/a -> unnamed
+     FLAIR d1 (0.69 of the left-over): anatomy +0.00, clinical -0.01, acquisition -0.01, scan statistics -0.01, geometry -0.01; raw stats -0.02, raw geometry -0.01; together -0.01; plasma n/a -> unnamed
+     FLAIR d2 (0.09 of the left-over): anatomy -0.00, clinical -0.01, acquisition -0.00, scan statistics -0.00, geometry -0.00; raw stats -0.00, raw geometry -0.01; together -0.00; plasma n/a -> unnamed
+     FLAIR d3 (0.06 of the left-over): anatomy -0.01, clinical -0.00, acquisition -0.00, scan statistics +0.01, geometry +0.01; raw stats -0.00, raw geometry -0.00; together -0.00; plasma n/a -> unnamed
+   X, read from each scan's image (64 components) after acquisition is taken out (450 subjects; kernel R2 own / other, S = own - other):
+     R-hat_A1: T1 0.282 / 0.284; FLAIR 0.271 / 0.270; S -0.000 (without the acquisition step +0.000: T1 0.283 / 0.284; FLAIR 0.273 / 0.270)
+     contrastive R-hat: T1 0.258 / 0.250; FLAIR 0.243 / 0.245; S +0.003 (without the acquisition step +0.003: T1 0.258 / 0.250; FLAIR 0.242 / 0.245)
+   X: not scan-specific
+   described, X's S for each whole code: ae64 -0.001 (T1 0.514 / 0.516, FLAIR 0.504 / 0.504); ae16 -0.000 (T1 0.505 / 0.504, FLAIR 0.508 / 0.510); c20_20k_s42 +0.000 (T1 0.801 / 0.801, FLAIR 0.795 / 0.794)
+   where in the image (R-hat_A1's directions against the scans' voxels; threshold from 20 shuffles):
+== Stage 154: stage 141's gap with both scans, and the autoencoders' own left-over (kernel readout)
+   A0, synthetic (stage 123's bundles; five folds over 1,000 subjects; one target view; views averaged)
+     replica of stage 141's same-view gaps: 24 of 24 within 0.005 (largest 0.0)
+     10 units, both views: partner 0.960, autoencoder 0.797, gap +0.163 (every seed above 0: True); with own parts -0.004 (closes 1.03); burden's alone +0.003; ridge gap +0.150
+        the target's view only (stage 141): gap +0.153, own parts close 1.12, burden's alone -0.001
+        both-view gaps per seed: 1 +0.158, 2 +0.166, 3 +0.160, 4 +0.167
+     16 units, both views: partner 0.959, autoencoder 0.788, gap +0.171 (every seed above 0: True); with own parts -0.005 (closes 1.03); burden's alone +0.003; ridge gap +0.154
+        the target's view only (stage 141): gap +0.157, own parts close 1.12, burden's alone -0.001
+        both-view gaps per seed: 5 +0.165, 6 +0.171, 7 +0.174, 8 +0.171
+   P2: sees it
+   A, ADNI (300 training and 150 held-out subjects; the targets seeds 42, 1 and 2, each view read separately; partners cut to 14 components)
+     replica of stage 141's G and per-seed gaps: 8 of 8 within 0.005 (largest 0.0000)
+     ae64: the target's view G +0.109 [+0.094, +0.133]; both views G_both +0.112 [+0.099, +0.141] (half of stage 141's G: 0.054); ridge G_both +0.110
+        per seed, both views: c20_20k_s42 ceiling 0.814, P 0.702, gap +0.112; c20_20k_s1 ceiling 0.799, P 0.666, gap +0.133; c20_20k_s2 ceiling 0.795, P 0.687, gap +0.108
+     ae16: the target's view G +0.107 [+0.090, +0.135]; both views G_both +0.110 [+0.091, +0.141] (half of stage 141's G: 0.054); ridge G_both +0.106
+        per seed, both views: c20_20k_s42 ceiling 0.814, P 0.704, gap +0.110; c20_20k_s1 ceiling 0.799, P 0.673, gap +0.127; c20_20k_s2 ceiling 0.795, P 0.695, gap +0.100
+   V: survives
+   described, each target view alone (the target view): ae64 T1 +0.108 [+0.090, +0.134], FLAIR +0.110 [+0.095, +0.136]; ae16 T1 +0.103 [+0.085, +0.132], FLAIR +0.112 [+0.093, +0.138]
+   described, each target view alone (both views): ae64 T1 +0.112 [+0.098, +0.141], FLAIR +0.112 [+0.099, +0.142]; ae16 T1 +0.108 [+0.089, +0.141], FLAIR +0.112 [+0.094, +0.139]
+   described, both autoencoders with both views (56 columns): G +0.144 [+0.127, +0.178]
+   described, the other scan's autoencoder alone, against the target view's partners: ae64 G +0.108 [+0.091, +0.133]; ae16 G +0.106 [+0.089, +0.132]
+   described, the image's 64 components with both views: G +0.030 [+0.024, +0.038]
+   B, the 64^3 autoencoder's own left-over R-hat_A1 (all subjects, stage 141's five folds):
+     replicas: stage 143's contrastive shares 4 of 4 within 0.005; stage 148's A1 shares pending (no stage 148 score)
+     A1: T1 P(y | E) 0.458, the other autoencoder seeds add 0.025, top 3 directions 0.82 (0.70, 0.07, 0.06); FLAIR P(y | E) 0.454, the other autoencoder seeds add 0.037, top 3 directions 0.83 (0.69, 0.09, 0.06)
+     stage 143's contrastive left-over (E = both autoencoders): T1 share 0.083; FLAIR share 0.083
+     family subjects: anatomy 450, clinical 450, acquisition 450, scan statistics 450, geometry 450, all families 450, plasma 10
+   D: not read (stage 148's A1 shares pending)
+   N, the first direction: not read (stage 148's A1 shares pending)
+   each direction's numbers (N's: anatomy, clinical, acquisition, scan statistics and geometry over anatomy; raw scan statistics and geometry; all together; plasma):
+     T1 d1 (0.70 of the left-over): anatomy +0.00, clinical -0.01, acquisition -0.00, scan statistics -0.01, geometry -0.00; raw stats -0.02, raw geometry -0.00; together -0.01; plasma n/a -> unnamed
+     T1 d2 (0.07 of the left-over): anatomy -0.00, clinical -0.00, acquisition -0.01, scan statistics -0.00, geometry -0.00; raw stats -0.01, raw geometry -0.00; together -0.00; plasma n/a -> unnamed
+     T1 d3 (0.06 of the left-over): anatomy -0.00, clinical -0.00, acquisition -0.01, scan statistics -0.00, geometry -0.00; raw stats -0.01, raw geometry -0.01; together -0.01; plasma n/a -> unnamed
+     FLAIR d1 (0.69 of the left-over): anatomy +0.00, clinical -0.01, acquisition -0.01, scan statistics -0.01, geometry -0.01; raw stats -0.02, raw geometry -0.01; together -0.01; plasma n/a -> unnamed
+     FLAIR d2 (0.09 of the left-over): anatomy -0.00, clinical -0.01, acquisition -0.00, scan statistics -0.00, geometry -0.00; raw stats -0.00, raw geometry -0.01; together -0.00; plasma n/a -> unnamed
+     FLAIR d3 (0.06 of the left-over): anatomy -0.01, clinical -0.00, acquisition -0.00, scan statistics +0.01, geometry +0.01; raw stats -0.00, raw geometry -0.00; together -0.00; plasma n/a -> unnamed
+   X, read from each scan's image (64 components) after acquisition is taken out (450 subjects; kernel R2 own / other, S = own - other):
+     R-hat_A1: T1 0.282 / 0.284; FLAIR 0.271 / 0.270; S -0.000 (without the acquisition step +0.000: T1 0.283 / 0.284; FLAIR 0.273 / 0.270)
+     contrastive R-hat: T1 0.258 / 0.250; FLAIR 0.243 / 0.245; S +0.003 (without the acquisition step +0.003: T1 0.258 / 0.250; FLAIR 0.242 / 0.245)
+   X: not read (stage 148's A1 shares pending)
+   described, X's S for each whole code: ae64 -0.001 (T1 0.514 / 0.516, FLAIR 0.504 / 0.504); ae16 -0.000 (T1 0.505 / 0.504, FLAIR 0.508 / 0.510); c20_20k_s42 +0.000 (T1 0.801 / 0.801, FLAIR 0.795 / 0.794)
+   where in the image (R-hat_A1's directions against the scans' voxels; threshold from 20 shuffles):
+== Stage 154: stage 141's gap with both scans, and the autoencoders' own left-over (kernel readout)
+   A0, synthetic (stage 123's bundles; five folds over 1,000 subjects; one target view; views averaged)
+     replica of stage 141's same-view gaps: 24 of 24 within 0.005 (largest 0.0)
+     10 units, both views: partner 0.960, autoencoder 0.797, gap +0.163 (every seed above 0: True); with own parts -0.004 (closes 1.03); burden's alone +0.003; ridge gap +0.150
+        the target's view only (stage 141): gap +0.153, own parts close 1.12, burden's alone -0.001
+        both-view gaps per seed: 1 +0.158, 2 +0.166, 3 +0.160, 4 +0.167
+     16 units, both views: partner 0.959, autoencoder 0.788, gap +0.171 (every seed above 0: True); with own parts -0.005 (closes 1.03); burden's alone +0.003; ridge gap +0.154
+        the target's view only (stage 141): gap +0.157, own parts close 1.12, burden's alone -0.001
+        both-view gaps per seed: 5 +0.165, 6 +0.171, 7 +0.174, 8 +0.171
+   P2: blind
+   A, ADNI (300 training and 150 held-out subjects; the targets seeds 42, 1 and 2, each view read separately; partners cut to 14 components)
+     replica of stage 141's G and per-seed gaps: 8 of 8 within 0.005 (largest 0.0000)
+     ae64: the target's view G +0.109 [+0.094, +0.133]; both views G_both +0.112 [+0.099, +0.141] (half of stage 141's G: 0.054); ridge G_both +0.110
+        per seed, both views: c20_20k_s42 ceiling 0.814, P 0.702, gap +0.112; c20_20k_s1 ceiling 0.799, P 0.666, gap +0.133; c20_20k_s2 ceiling 0.795, P 0.687, gap +0.108
+     ae16: the target's view G +0.107 [+0.090, +0.135]; both views G_both +0.110 [+0.091, +0.141] (half of stage 141's G: 0.054); ridge G_both +0.106
+        per seed, both views: c20_20k_s42 ceiling 0.814, P 0.704, gap +0.110; c20_20k_s1 ceiling 0.799, P 0.673, gap +0.127; c20_20k_s2 ceiling 0.795, P 0.695, gap +0.100
+   V: not read (P2: blind)
+   described, each target view alone (the target view): ae64 T1 +0.108 [+0.090, +0.134], FLAIR +0.110 [+0.095, +0.136]; ae16 T1 +0.103 [+0.085, +0.132], FLAIR +0.112 [+0.093, +0.138]
+   described, each target view alone (both views): ae64 T1 +0.112 [+0.098, +0.141], FLAIR +0.112 [+0.099, +0.142]; ae16 T1 +0.108 [+0.089, +0.141], FLAIR +0.112 [+0.094, +0.139]
+   described, both autoencoders with both views (56 columns): G +0.144 [+0.127, +0.178]
+   described, the other scan's autoencoder alone, against the target view's partners: ae64 G +0.108 [+0.091, +0.133]; ae16 G +0.106 [+0.089, +0.132]
+   described, the image's 64 components with both views: G +0.030 [+0.024, +0.038]
+   B, the 64^3 autoencoder's own left-over R-hat_A1 (all subjects, stage 141's five folds):
+     replicas: stage 143's contrastive shares 4 of 4 within 0.005; stage 148's A1 shares pending (no stage 148 score)
+     A1: T1 P(y | E) 0.458, the other autoencoder seeds add 0.025, top 3 directions 0.82 (0.70, 0.07, 0.06); FLAIR P(y | E) 0.454, the other autoencoder seeds add 0.037, top 3 directions 0.83 (0.69, 0.09, 0.06)
+     stage 143's contrastive left-over (E = both autoencoders): T1 share 0.083; FLAIR share 0.083
+     family subjects: anatomy 450, clinical 450, acquisition 450, scan statistics 450, geometry 450, all families 450, plasma 10
+   D: not read (stage 148's A1 shares pending)
+   N, the first direction: not read (stage 148's A1 shares pending)
+   each direction's numbers (N's: anatomy, clinical, acquisition, scan statistics and geometry over anatomy; raw scan statistics and geometry; all together; plasma):
+     T1 d1 (0.70 of the left-over): anatomy +0.00, clinical -0.01, acquisition -0.00, scan statistics -0.01, geometry -0.00; raw stats -0.02, raw geometry -0.00; together -0.01; plasma n/a -> unnamed
+     T1 d2 (0.07 of the left-over): anatomy -0.00, clinical -0.00, acquisition -0.01, scan statistics -0.00, geometry -0.00; raw stats -0.01, raw geometry -0.00; together -0.00; plasma n/a -> unnamed
+     T1 d3 (0.06 of the left-over): anatomy -0.00, clinical -0.00, acquisition -0.01, scan statistics -0.00, geometry -0.00; raw stats -0.01, raw geometry -0.01; together -0.01; plasma n/a -> unnamed
+     FLAIR d1 (0.69 of the left-over): anatomy +0.00, clinical -0.01, acquisition -0.01, scan statistics -0.01, geometry -0.01; raw stats -0.02, raw geometry -0.01; together -0.01; plasma n/a -> unnamed
+     FLAIR d2 (0.09 of the left-over): anatomy -0.00, clinical -0.01, acquisition -0.00, scan statistics -0.00, geometry -0.00; raw stats -0.00, raw geometry -0.01; together -0.00; plasma n/a -> unnamed
+     FLAIR d3 (0.06 of the left-over): anatomy -0.01, clinical -0.00, acquisition -0.00, scan statistics +0.01, geometry +0.01; raw stats -0.00, raw geometry -0.00; together -0.00; plasma n/a -> unnamed
+   X, read from each scan's image (64 components) after acquisition is taken out (450 subjects; kernel R2 own / other, S = own - other):
+     R-hat_A1: T1 0.282 / 0.284; FLAIR 0.271 / 0.270; S -0.000 (without the acquisition step +0.000: T1 0.283 / 0.284; FLAIR 0.273 / 0.270)
+     contrastive R-hat: T1 0.258 / 0.250; FLAIR 0.243 / 0.245; S +0.003 (without the acquisition step +0.003: T1 0.258 / 0.250; FLAIR 0.242 / 0.245)
+   X: not read (stage 148's A1 shares pending)
+   described, X's S for each whole code: ae64 -0.001 (T1 0.514 / 0.516, FLAIR 0.504 / 0.504); ae16 -0.000 (T1 0.505 / 0.504, FLAIR 0.508 / 0.510); c20_20k_s42 +0.000 (T1 0.801 / 0.801, FLAIR 0.795 / 0.794)
+   where in the image (R-hat_A1's directions against the scans' voxels; threshold from 20 shuffles):
+== Stage 154: stage 141's gap with both scans, and the autoencoders' own left-over (kernel readout)
+   A0, synthetic (stage 123's bundles; five folds over 1,000 subjects; one target view; views averaged)
+     replica of stage 141's same-view gaps: 24 of 24 within 0.005 (largest 0.0)
+     10 units, both views: partner 0.960, autoencoder 0.797, gap +0.163 (every seed above 0: True); with own parts -0.004 (closes 1.03); burden's alone +0.003; ridge gap +0.150
+        the target's view only (stage 141): gap +0.153, own parts close 1.12, burden's alone -0.001
+        both-view gaps per seed: 1 +0.158, 2 +0.166, 3 +0.160, 4 +0.167
+     16 units, both views: partner 0.959, autoencoder 0.788, gap +0.171 (every seed above 0: True); with own parts -0.005 (closes 1.03); burden's alone +0.003; ridge gap +0.154
+        the target's view only (stage 141): gap +0.157, own parts close 1.12, burden's alone -0.001
+        both-view gaps per seed: 5 +0.165, 6 +0.171, 7 +0.174, 8 +0.171
+   P2: partly
+   A, ADNI (300 training and 150 held-out subjects; the targets seeds 42, 1 and 2, each view read separately; partners cut to 14 components)
+     replica of stage 141's G and per-seed gaps: 8 of 8 within 0.005 (largest 0.0000)
+     ae64: the target's view G +0.109 [+0.094, +0.133]; both views G_both +0.112 [+0.099, +0.141] (half of stage 141's G: 0.054); ridge G_both +0.110
+        per seed, both views: c20_20k_s42 ceiling 0.814, P 0.702, gap +0.112; c20_20k_s1 ceiling 0.799, P 0.666, gap +0.133; c20_20k_s2 ceiling 0.795, P 0.687, gap +0.108
+     ae16: the target's view G +0.107 [+0.090, +0.135]; both views G_both +0.110 [+0.091, +0.141] (half of stage 141's G: 0.054); ridge G_both +0.106
+        per seed, both views: c20_20k_s42 ceiling 0.814, P 0.704, gap +0.110; c20_20k_s1 ceiling 0.799, P 0.673, gap +0.127; c20_20k_s2 ceiling 0.795, P 0.695, gap +0.100
+   V: survives (with a caveat: P2 is partly)
+   described, each target view alone (the target view): ae64 T1 +0.108 [+0.090, +0.134], FLAIR +0.110 [+0.095, +0.136]; ae16 T1 +0.103 [+0.085, +0.132], FLAIR +0.112 [+0.093, +0.138]
+   described, each target view alone (both views): ae64 T1 +0.112 [+0.098, +0.141], FLAIR +0.112 [+0.099, +0.142]; ae16 T1 +0.108 [+0.089, +0.141], FLAIR +0.112 [+0.094, +0.139]
+   described, both autoencoders with both views (56 columns): G +0.144 [+0.127, +0.178]
+   described, the other scan's autoencoder alone, against the target view's partners: ae64 G +0.108 [+0.091, +0.133]; ae16 G +0.106 [+0.089, +0.132]
+   described, the image's 64 components with both views: G +0.030 [+0.024, +0.038]
+   B, the 64^3 autoencoder's own left-over R-hat_A1 (all subjects, stage 141's five folds):
+     replicas: stage 143's contrastive shares 4 of 4 within 0.005; stage 148's A1 shares pending (no stage 148 score)
+     A1: T1 P(y | E) 0.458, the other autoencoder seeds add 0.025, top 3 directions 0.82 (0.70, 0.07, 0.06); FLAIR P(y | E) 0.454, the other autoencoder seeds add 0.037, top 3 directions 0.83 (0.69, 0.09, 0.06)
+     stage 143's contrastive left-over (E = both autoencoders): T1 share 0.083; FLAIR share 0.083
+     family subjects: anatomy 450, clinical 450, acquisition 450, scan statistics 450, geometry 450, all families 450, plasma 10
+   D: not read (stage 148's A1 shares pending)
+   N, the first direction: not read (stage 148's A1 shares pending)
+   each direction's numbers (N's: anatomy, clinical, acquisition, scan statistics and geometry over anatomy; raw scan statistics and geometry; all together; plasma):
+     T1 d1 (0.70 of the left-over): anatomy +0.00, clinical -0.01, acquisition -0.00, scan statistics -0.01, geometry -0.00; raw stats -0.02, raw geometry -0.00; together -0.01; plasma n/a -> unnamed
+     T1 d2 (0.07 of the left-over): anatomy -0.00, clinical -0.00, acquisition -0.01, scan statistics -0.00, geometry -0.00; raw stats -0.01, raw geometry -0.00; together -0.00; plasma n/a -> unnamed
+     T1 d3 (0.06 of the left-over): anatomy -0.00, clinical -0.00, acquisition -0.01, scan statistics -0.00, geometry -0.00; raw stats -0.01, raw geometry -0.01; together -0.01; plasma n/a -> unnamed
+     FLAIR d1 (0.69 of the left-over): anatomy +0.00, clinical -0.01, acquisition -0.01, scan statistics -0.01, geometry -0.01; raw stats -0.02, raw geometry -0.01; together -0.01; plasma n/a -> unnamed
+     FLAIR d2 (0.09 of the left-over): anatomy -0.00, clinical -0.01, acquisition -0.00, scan statistics -0.00, geometry -0.00; raw stats -0.00, raw geometry -0.01; together -0.00; plasma n/a -> unnamed
+     FLAIR d3 (0.06 of the left-over): anatomy -0.01, clinical -0.00, acquisition -0.00, scan statistics +0.01, geometry +0.01; raw stats -0.00, raw geometry -0.00; together -0.00; plasma n/a -> unnamed
+   X, read from each scan's image (64 components) after acquisition is taken out (450 subjects; kernel R2 own / other, S = own - other):
+     R-hat_A1: T1 0.282 / 0.284; FLAIR 0.271 / 0.270; S -0.000 (without the acquisition step +0.000: T1 0.283 / 0.284; FLAIR 0.273 / 0.270)
+     contrastive R-hat: T1 0.258 / 0.250; FLAIR 0.243 / 0.245; S +0.003 (without the acquisition step +0.003: T1 0.258 / 0.250; FLAIR 0.242 / 0.245)
+   X: not read (stage 148's A1 shares pending)
+   described, X's S for each whole code: ae64 -0.001 (T1 0.514 / 0.516, FLAIR 0.504 / 0.504); ae16 -0.000 (T1 0.505 / 0.504, FLAIR 0.508 / 0.510); c20_20k_s42 +0.000 (T1 0.801 / 0.801, FLAIR 0.795 / 0.794)
+   where in the image (R-hat_A1's directions against the scans' voxels; threshold from 20 shuffles):
+== Stage 154: stage 141's gap with both scans, and the autoencoders' own left-over (kernel readout)
+   A0, synthetic (stage 123's bundles; five folds over 1,000 subjects; one target view; views averaged)
+     replica of stage 141's same-view gaps: 0 of 24 within 0.005 (largest 0.01)
+     10 units, both views: partner 0.960, autoencoder 0.797, gap +0.163 (every seed above 0: True); with own parts -0.004 (closes 1.03); burden's alone +0.003; ridge gap +0.150
+        the target's view only (stage 141): gap +0.153, own parts close 1.12, burden's alone -0.001
+        both-view gaps per seed: 1 +0.158, 2 +0.166, 3 +0.160, 4 +0.167
+     16 units, both views: partner 0.959, autoencoder 0.788, gap +0.171 (every seed above 0: True); with own parts -0.005 (closes 1.03); burden's alone +0.003; ridge gap +0.154
+        the target's view only (stage 141): gap +0.157, own parts close 1.12, burden's alone -0.001
+        both-view gaps per seed: 5 +0.165, 6 +0.171, 7 +0.174, 8 +0.171
+   P2: not read (replica A0 fails)
+   A, ADNI (300 training and 150 held-out subjects; the targets seeds 42, 1 and 2, each view read separately; partners cut to 14 components)
+     replica of stage 141's G and per-seed gaps: 8 of 8 within 0.005 (largest 0.0000)
+     ae64: the target's view G +0.109 [+0.094, +0.133]; both views G_both +0.112 [+0.099, +0.141] (half of stage 141's G: 0.054); ridge G_both +0.110
+        per seed, both views: c20_20k_s42 ceiling 0.814, P 0.702, gap +0.112; c20_20k_s1 ceiling 0.799, P 0.666, gap +0.133; c20_20k_s2 ceiling 0.795, P 0.687, gap +0.108
+     ae16: the target's view G +0.107 [+0.090, +0.135]; both views G_both +0.110 [+0.091, +0.141] (half of stage 141's G: 0.054); ridge G_both +0.106
+        per seed, both views: c20_20k_s42 ceiling 0.814, P 0.704, gap +0.110; c20_20k_s1 ceiling 0.799, P 0.673, gap +0.127; c20_20k_s2 ceiling 0.795, P 0.695, gap +0.100
+   V: not read (P2: not read (replica A0 fails))
+   described, each target view alone (the target view): ae64 T1 +0.108 [+0.090, +0.134], FLAIR +0.110 [+0.095, +0.136]; ae16 T1 +0.103 [+0.085, +0.132], FLAIR +0.112 [+0.093, +0.138]
+   described, each target view alone (both views): ae64 T1 +0.112 [+0.098, +0.141], FLAIR +0.112 [+0.099, +0.142]; ae16 T1 +0.108 [+0.089, +0.141], FLAIR +0.112 [+0.094, +0.139]
+   described, both autoencoders with both views (56 columns): G +0.144 [+0.127, +0.178]
+   described, the other scan's autoencoder alone, against the target view's partners: ae64 G +0.108 [+0.091, +0.133]; ae16 G +0.106 [+0.089, +0.132]
+   described, the image's 64 components with both views: G +0.030 [+0.024, +0.038]
+   B, the 64^3 autoencoder's own left-over R-hat_A1 (all subjects, stage 141's five folds):
+     replicas: stage 143's contrastive shares 4 of 4 within 0.005; stage 148's A1 shares pending (no stage 148 score)
+     A1: T1 P(y | E) 0.458, the other autoencoder seeds add 0.025, top 3 directions 0.82 (0.70, 0.07, 0.06); FLAIR P(y | E) 0.454, the other autoencoder seeds add 0.037, top 3 directions 0.83 (0.69, 0.09, 0.06)
+     stage 143's contrastive left-over (E = both autoencoders): T1 share 0.083; FLAIR share 0.083
+     family subjects: anatomy 450, clinical 450, acquisition 450, scan statistics 450, geometry 450, all families 450, plasma 10
+   D: not read (stage 148's A1 shares pending)
+   N, the first direction: not read (stage 148's A1 shares pending)
+   each direction's numbers (N's: anatomy, clinical, acquisition, scan statistics and geometry over anatomy; raw scan statistics and geometry; all together; plasma):
+     T1 d1 (0.70 of the left-over): anatomy +0.00, clinical -0.01, acquisition -0.00, scan statistics -0.01, geometry -0.00; raw stats -0.02, raw geometry -0.00; together -0.01; plasma n/a -> unnamed
+     T1 d2 (0.07 of the left-over): anatomy -0.00, clinical -0.00, acquisition -0.01, scan statistics -0.00, geometry -0.00; raw stats -0.01, raw geometry -0.00; together -0.00; plasma n/a -> unnamed
+     T1 d3 (0.06 of the left-over): anatomy -0.00, clinical -0.00, acquisition -0.01, scan statistics -0.00, geometry -0.00; raw stats -0.01, raw geometry -0.01; together -0.01; plasma n/a -> unnamed
+     FLAIR d1 (0.69 of the left-over): anatomy +0.00, clinical -0.01, acquisition -0.01, scan statistics -0.01, geometry -0.01; raw stats -0.02, raw geometry -0.01; together -0.01; plasma n/a -> unnamed
+     FLAIR d2 (0.09 of the left-over): anatomy -0.00, clinical -0.01, acquisition -0.00, scan statistics -0.00, geometry -0.00; raw stats -0.00, raw geometry -0.01; together -0.00; plasma n/a -> unnamed
+     FLAIR d3 (0.06 of the left-over): anatomy -0.01, clinical -0.00, acquisition -0.00, scan statistics +0.01, geometry +0.01; raw stats -0.00, raw geometry -0.00; together -0.00; plasma n/a -> unnamed
+   X, read from each scan's image (64 components) after acquisition is taken out (450 subjects; kernel R2 own / other, S = own - other):
+     R-hat_A1: T1 0.282 / 0.284; FLAIR 0.271 / 0.270; S -0.000 (without the acquisition step +0.000: T1 0.283 / 0.284; FLAIR 0.273 / 0.270)
+     contrastive R-hat: T1 0.258 / 0.250; FLAIR 0.243 / 0.245; S +0.003 (without the acquisition step +0.003: T1 0.258 / 0.250; FLAIR 0.242 / 0.245)
+   X: not read (stage 148's A1 shares pending)
+   described, X's S for each whole code: ae64 -0.001 (T1 0.514 / 0.516, FLAIR 0.504 / 0.504); ae16 -0.000 (T1 0.505 / 0.504, FLAIR 0.508 / 0.510); c20_20k_s42 +0.000 (T1 0.801 / 0.801, FLAIR 0.795 / 0.794)
+   where in the image (R-hat_A1's directions against the scans' voxels; threshold from 20 shuffles):
+width 10: gap with the predictor's own view +0.161, with both views +0.168 (partner 0.964, autoencoder 0.795); own parts close 1.0368881506814174
+width 16: gap with the predictor's own view +0.167, with both views +0.175 (partner 0.965, autoencoder 0.790); own parts close 1.030966841059205
+width 10: gap with the predictor's own view +0.004, with both views +0.005 (partner 0.963, autoencoder 0.959); own parts close 2.2649643260589323
+width 16: gap with the predictor's own view +0.004, with both views +0.003 (partner 0.962, autoencoder 0.959); own parts close 3.3673795237831063
+width 10: gap with the predictor's own view +0.153, with both views +0.007 (partner 0.964, autoencoder 0.957); own parts close 1.8847091061339736
+width 16: gap with the predictor's own view +0.149, with both views +0.008 (partner 0.964, autoencoder 0.955); own parts close 1.6738249566573054
+width 10: contrastive from autoencoder, median gap +0.149 (partner 0.948, autoencoder 0.799); own parts close 1.1342586070764595
+width 10: gap with the predictor's own view +0.149, with both views +0.154 (partner 0.959, autoencoder 0.805); own parts close 1.0425589458560478
+----------------------------------------------------------------------
+Ran 19 tests in 105.671s
+
+OK

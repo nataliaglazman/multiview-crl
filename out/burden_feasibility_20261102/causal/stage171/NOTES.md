@@ -89,3 +89,48 @@ marked where it stands, and the stage's row in section 8 of `HANDOFF.md` changes
   - **Second smoke, 10 Dec 12:20 (`smoke_b.sh` b105b9330fd4, `smoke/smoke_b_summary.txt`):** `--untied
     --parcel-batches`, never run together before, seed 166, 200 steps on the PC's 3090. Exit 0, peak 15.4 GB,
     0.78 s/step (stage 167's B smoke: 0.65). That is about 0.53 s/step on an A100, so about 6 h per run.
+- **Built 10 Dec 16:34; submitted 16:36** (the user: "sure", to submitting on Run:ai).
+  - Scripts: `job.sh` (533f4e2f46d1), `submit.sh` (78687ebe8c54), `wait.sh` (869ba94a03c8), `score.py`
+    (555f5b42bbb6), `test_score.py` (8dbf06a2d0c8) and `run_tests.sh` (94d636613b11, writing `test.txt`).
+  - Tests: 30 pass against the trainer (4d589a57b8b5): stage 171's own 9 (4 for untying, 5 for the scorer), stage
+    166's 13 and stage 167's 8.
+  - **Scorer smoke** (`smoke/score_smoke.json`, `smoke/rules_smoke.txt`): every line of the rules text ran, in 14
+    minutes for one seed. The numbers mean nothing at 200 steps. It used:
+    - the second smoke's four exports, with its step-100 model standing in for step 20,000;
+    - stage 172's smoke exports as the reference;
+    - stage 167's real B run at seed 166, standing in for B80's training record.
+
+    The untied arm's untrained export read exactly as the reference's (largest difference .000): one shared start.
+  - The scorer reads:
+    - the joint read of lr and brain as stage 168's E5 (all of a factor's entry parcels' blocks together);
+    - how far each parcel's backbones moved from the shared start, rebuilt by the trainer's own `build()`;
+    - the training record against B80's every 10,000 steps.
+  - `DRY=1 submit.sh` passed every check at 16:34. `submit.sh` copied parcel_warm.py (4d589a57b8b5),
+    geo_parcels151.npz (51c60fb303c7) and job.sh into the cluster's `stage171/`, checked their checksums, and
+    created `burden-s171-s{166..170}` at 16:36. The jobs are queued behind stage 172's four waiting D80 jobs.
+    `wait.sh` (PID 1257894, log `wait.log`) watches. It copies back, exports, waits for B80's reference exports, and
+    scores into `rules.txt`.
+- **Read 11 Dec 17:45 (`rules.txt`, `score.json`; scored 10:06–13:48).**
+  - **U171: untied backbones give each parcel's content as a block** (5 of 5 pass at 40,000; 53, 55, 55, 55, 53 of
+    57 held, every must entry included; the floors hold 0).
+  - **D171: untying adds** (untied minus B80 at 40,000: +17, +16, +16, +18, +16; median +16).
+  - Per factor at 40,000, untied against B80:
+    - sulcal 11–13 of 15 against 0–1;
+    - temporal 7 against 4–5;
+    - ventricle 1 against 0–1;
+    - burden 2 against 1.
+  - g09–burden's share of u is .73–.84, against B80's −.02–.03. Untying is enough to give g09 its burden, with the
+    averaged readout (TailCode) unchanged.
+  - Described:
+    - at 20,000 the untied arm holds 42–48, against stage 167's B 22–25;
+    - the training record's sulcal read is .69 at 40,000, against .34;
+    - g09's cross-view r is .89–.94, against .17–.48;
+    - each parcel's backbones moved .67–.68 of their norm from the shared start by 40,000 (g09 a little less);
+    - the joint read is lr .97 and brain .90–.93 (B80 .85–.89);
+    - T166 is unresolved (drop +.169, against the components' +.289);
+    - the untied floor equals B80's exactly.
+  - **Against the expectation** ("no difference", low confidence): wrong. Untying the backbones does much of what
+    stage 172's dense readout does: all must entries and fast learning, with 2–4 sulcal entries still short at
+    40,000. So g09's missing burden in B was not the averaging alone: a shared backbone with an averaged summary
+    loses it. Separate backbones (with averaging) recover it, and so does a position-keeping readout (with a shared
+    backbone).

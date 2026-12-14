@@ -238,22 +238,74 @@ class Groups(unittest.TestCase):
         self.assertEqual((len(groups[0][1]), len(groups[0][2])), (15, 10))
 
 
-def export(path, codes, ids):
+def export(path, codes, ids, meta=None):
     """An adni_width-style export from (2, n, d) codes over the training, validation and test IDs."""
     arrays = {}
     for split in AA.SPLITS:
         arrays[f"code_{split}"] = codes[split].astype(np.float32)
         arrays[f"ids_{split}"] = np.asarray(ids[split])
-    np.savez(path, **arrays, meta=json.dumps({}))
+    np.savez(path, **arrays, meta=json.dumps(meta or {}))
 
 
-def chart(folder, parent, units, train, held):
-    np.savez(
-        folder / f"{parent}_u{units}.npz",
-        code_train=train,
-        code_heldout=held,
-        meta=json.dumps({"parent": parent, "units": units}),
-    )
+def chart(folder, parent, units, train, held, ids=None, step=None):
+    """A chart file as adni_width.chart writes it; without ids, as it wrote them before the 3 Dec code audit."""
+    meta = {"parent": parent, "units": units}
+    extra = {}
+    if ids is not None:
+        meta["parent_step"] = step
+        extra = {"ids_train": np.asarray(ids[0]), "ids_heldout": np.asarray(ids[1])}
+    np.savez(folder / f"{parent}_u{units}.npz", code_train=train, code_heldout=held, **extra, meta=json.dumps(meta))
+
+
+class ChartRows(unittest.TestCase):
+    """representations(): a chart's rows are its parent's subjects in its parent's order (code audit, 3 Dec)."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.folder = Path(self.tmp.name)
+        rng = np.random.default_rng(4)
+        n = {"train": 40, "val": 10, "test": 12}
+        self.ids = {split: [f"{split}{i:03d}" for i in range(k)] for split, k in n.items()}
+        codes = {split: rng.normal(size=(2, k, 6)) for split, k in n.items()}
+        export(self.folder / "parent.npz", codes, self.ids, meta={"step": 20000})
+        (self.folder / "charts").mkdir()
+        self.train = codes["train"][:, :, :3]
+        self.held = np.concatenate([codes["val"], codes["test"]], axis=1)[:, :, :3]
+        self.held_ids = self.ids["val"] + self.ids["test"]
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def load(self):
+        return AA.representations({"parent": str(self.folder / "parent.npz")}, {}, [self.folder / "charts"], None)
+
+    def write(self, ids=None, step=None):
+        chart(self.folder / "charts", "parent", 3, self.train, self.held, ids, step)
+
+    def test_its_parents_subjects_and_step_pass(self):
+        self.write((self.ids["train"], self.held_ids), 20000)
+        self.assertIn("parent_u3", self.load()[0])
+
+    def test_reordered_rows_stop(self):
+        swapped = self.ids["train"][1::-1] + self.ids["train"][2:]  # the first two training rows swapped
+        self.write((swapped, self.held_ids), 20000)
+        with self.assertRaises(SystemExit):
+            self.load()
+        self.write((self.ids["train"], self.ids["test"] + self.ids["val"]), 20000)  # test before validation
+        with self.assertRaises(SystemExit):
+            self.load()
+
+    def test_a_chart_of_another_step_stops(self):
+        self.write((self.ids["train"], self.held_ids), 18000)
+        with self.assertRaises(SystemExit):
+            self.load()
+
+    def test_a_chart_without_ids_loads_and_is_named(self):
+        self.write()
+        with mock.patch("builtins.print") as said:
+            reps, _ = self.load()
+        self.assertIn("parent_u3", reps)
+        self.assertIn("parent_u3.npz", " ".join(str(c) for c in said.call_args_list))
 
 
 class Scoring(unittest.TestCase):

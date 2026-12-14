@@ -1,0 +1,62 @@
+== Stage 173: the new ADNI labels against the codes (acquisition-adjusted targets, kernel R², cross-fitted)
+   subjects per target: wmh_ucd 1367, fa 1237, md 1237, centiloid 1143, sbp 1445, bmi 1171; amyloid tracers {'FBB': 502, 'FBP': 578, 'NAV': 63}
+   replicas (for L and the direct tests): stage 143's shares T1 0.0000, FLAIR 0.0000; stage 148's C147 leak 0.0000 -> hold
+   F: partly (wmh_ucd 2mm contrastive keeps more)
+     wmh_ucd    2mm: T1 C 0.208 vs AE 0.150, Δ +0.057 [+0.026, +0.091]; FLAIR C 0.211 vs AE 0.169, Δ +0.042 [+0.013, +0.084] -> contrastive keeps more
+     wmh_ucd    3mm: T1 C 0.171 vs AE 0.148, Δ +0.022 [-0.005, +0.055]; FLAIR C 0.174 vs AE 0.160, Δ +0.014 [-0.014, +0.041] -> unresolved
+     fa         2mm: T1 C 0.162 vs AE 0.135, Δ +0.028 [-0.001, +0.049]; FLAIR C 0.158 vs AE 0.159, Δ -0.001 [-0.030, +0.024] -> unresolved
+     fa         3mm: T1 C 0.122 vs AE 0.151, Δ -0.029 [-0.052, +0.002]; FLAIR C 0.135 vs AE 0.166, Δ -0.032 [-0.063, -0.010] -> unresolved
+     md         2mm: T1 C 0.390 vs AE 0.398, Δ -0.007 [-0.028, +0.024]; FLAIR C 0.416 vs AE 0.410, Δ +0.007 [-0.014, +0.029] -> level
+     md         3mm: T1 C 0.387 vs AE 0.413, Δ -0.026 [-0.053, +0.005]; FLAIR C 0.386 vs AE 0.419, Δ -0.033 [-0.054, -0.001] -> unresolved
+     centiloid  2mm: T1 C 0.037 vs AE 0.048, Δ -0.012 [-0.038, +0.016]; FLAIR C 0.036 vs AE 0.059, Δ -0.024 [-0.043, +0.002] -> unresolved
+     centiloid  3mm: T1 C 0.031 vs AE 0.042, Δ -0.011 [-0.041, +0.014]; FLAIR C 0.035 vs AE 0.043, Δ -0.008 [-0.030, +0.007] -> unreadable
+     sbp        2mm: T1 C 0.003 vs AE -0.011, Δ +0.013 [-0.005, +0.032]; FLAIR C 0.008 vs AE -0.004, Δ +0.013 [-0.008, +0.033] -> unreadable
+     sbp        3mm: T1 C 0.006 vs AE -0.008, Δ +0.015 [-0.004, +0.035]; FLAIR C 0.005 vs AE -0.005, Δ +0.010 [-0.009, +0.029] -> unreadable
+     bmi        2mm: T1 C 0.008 vs AE 0.047, Δ -0.038 [-0.063, -0.011]; FLAIR C 0.005 vs AE 0.029, Δ -0.024 [-0.050, +0.004] -> unreadable
+     bmi        3mm: T1 C 0.001 vs AE 0.041, Δ -0.040 [-0.069, -0.020]; FLAIR C -0.005 vs AE 0.014, Δ -0.019 [-0.050, +0.010] -> unreadable
+   described comparisons:
+     wmh_ucd    3mm_full_width: T1 Δ +0.036 [+0.007, +0.070]; FLAIR Δ +0.038 [+0.007, +0.069]
+     wmh_ucd    3mm_ae16: T1 Δ -0.014 [-0.042, +0.020]; FLAIR Δ -0.122 [-0.159, -0.089]
+     wmh_ucd    1mm: T1 Δ +0.170 [+0.136, +0.206]; FLAIR Δ +0.191 [+0.157, +0.227]
+     fa         3mm_full_width: T1 Δ -0.004 [-0.033, +0.019]; FLAIR Δ -0.026 [-0.053, -0.002]
+     fa         3mm_ae16: T1 Δ -0.085 [-0.113, -0.052]; FLAIR Δ -0.041 [-0.073, -0.015]
+     fa         1mm: T1 Δ +0.045 [+0.012, +0.075]; FLAIR Δ +0.029 [-0.000, +0.058]
+     md         3mm_full_width: T1 Δ -0.012 [-0.036, +0.017]; FLAIR Δ -0.011 [-0.034, +0.019]
+     md         3mm_ae16: T1 Δ -0.078 [-0.110, -0.044]; FLAIR Δ -0.038 [-0.062, -0.003]
+     md         1mm: T1 Δ +0.025 [-0.002, +0.058]; FLAIR Δ +0.034 [+0.008, +0.059]
+     centiloid  3mm_full_width: T1 Δ -0.010 [-0.039, +0.018]; FLAIR Δ -0.006 [-0.026, +0.015]
+     centiloid  3mm_ae16: T1 Δ -0.010 [-0.042, +0.013]; FLAIR Δ -0.022 [-0.047, -0.001]
+     centiloid  1mm: T1 Δ +0.009 [-0.020, +0.033]; FLAIR Δ -0.004 [-0.026, +0.018]
+     sbp        3mm_full_width: T1 Δ +0.020 [-0.002, +0.037]; FLAIR Δ +0.019 [-0.004, +0.036]
+     sbp        3mm_ae16: T1 Δ -0.004 [-0.020, +0.018]; FLAIR Δ +0.002 [-0.013, +0.021]
+     sbp        1mm: T1 Δ +0.017 [-0.003, +0.035]; FLAIR Δ +0.007 [-0.013, +0.026]
+     bmi        3mm_full_width: T1 Δ -0.037 [-0.065, -0.016]; FLAIR Δ -0.016 [-0.048, +0.016]
+     bmi        3mm_ae16: T1 Δ -0.035 [-0.063, -0.012]; FLAIR Δ -0.034 [-0.062, -0.006]
+     bmi        1mm: T1 Δ -0.019 [-0.046, +0.009]; FLAIR Δ -0.007 [-0.038, +0.021]
+   described targets (2 mm, contrastive median vs autoencoder median, T1 | FLAIR):
+     hachinski        n 541: 0.004 vs -0.009 | 0.016 vs -0.021
+     dbp              n 1445: 0.010 vs 0.002 | 0.012 vs 0.007
+     pulse            n 1443: 0.022 vs 0.026 | 0.016 vs 0.013
+     ad               n 1237: 0.405 vs 0.420 | 0.428 vs 0.424
+     rd               n 1237: 0.345 vs 0.337 | 0.354 vs 0.355
+     amyloid_positive n 1080: 0.036 vs 0.024 | 0.037 vs 0.030
+     mh_cardiac       n 170: -0.116 vs -0.099 | -0.047 vs -0.110
+     mh_endocrine     n 170: -0.066 vs -0.069 | -0.042 vs -0.039
+     mh_smoking       n 170: 0.048 vs -0.002 | 0.026 vs -0.023
+     mh_alcohol       n 170: -0.139 vs -0.143 | -0.144 vs -0.129
+     per-tract FA and MD at 2 mm (96 targets × 2 views): Δ median +0.001, range -0.045 to +0.058
+   L (stage 143's content at 3 mm, with the sixth family on 707 subjects): not named
+     contrastive T1 d1 (0.17): anatomy +0.18, clinical +0.01, acquisition +0.01, scan statistics +0.02, geometry +0.00, white matter and vascular +0.00 -> unnamed
+     contrastive T1 d2 (0.11): anatomy +0.18, clinical -0.00, acquisition +0.08, scan statistics +0.03, geometry +0.00, white matter and vascular +0.01 -> unnamed
+     contrastive T1 d3 (0.11): anatomy +0.06, clinical +0.01, acquisition -0.00, scan statistics +0.01, geometry +0.01, white matter and vascular +0.00 -> unnamed
+     contrastive FLAIR d1 (0.18): anatomy +0.14, clinical +0.01, acquisition +0.03, scan statistics +0.01, geometry +0.00, white matter and vascular -0.01 -> unnamed
+     contrastive FLAIR d2 (0.13): anatomy +0.23, clinical +0.01, acquisition +0.05, scan statistics +0.01, geometry -0.00, white matter and vascular +0.00 -> weakly named (anatomy)
+     contrastive FLAIR d3 (0.10): anatomy +0.17, clinical -0.00, acquisition +0.01, scan statistics +0.02, geometry -0.02, white matter and vascular +0.00 -> unnamed
+     autoencoder_A1 T1 d1 (0.26): anatomy +0.08, clinical -0.01, acquisition +0.07, scan statistics +0.03, geometry +0.66, white matter and vascular -0.00 -> named by geometry
+     autoencoder_A1 T1 d2 (0.17): anatomy +0.15, clinical +0.01, acquisition +0.07, scan statistics -0.00, geometry +0.52, white matter and vascular +0.00 -> named by geometry
+     autoencoder_A1 T1 d3 (0.14): anatomy +0.12, clinical -0.00, acquisition +0.09, scan statistics +0.08, geometry +0.27, white matter and vascular +0.00 -> weakly named (geometry)
+     autoencoder_A1 FLAIR d1 (0.27): anatomy +0.00, clinical -0.00, acquisition +0.01, scan statistics +0.01, geometry +0.73, white matter and vascular +0.00 -> named by geometry
+     autoencoder_A1 FLAIR d2 (0.20): anatomy +0.01, clinical -0.01, acquisition +0.04, scan statistics +0.04, geometry +0.40, white matter and vascular +0.00 -> named by geometry
+     autoencoder_A1 FLAIR d3 (0.17): anatomy +0.04, clinical -0.00, acquisition +0.02, scan statistics -0.00, geometry +0.29, white matter and vascular +0.00 -> weakly named (geometry)
+   direct, C147 (strong + acquisition, leak 0.422): wmh_ucd 0.001 q 0.937; fa 0.008 q 0.306; md 0.012 q 0.087; centiloid 0.003 q 0.789; sbp 0.006 q 0.316; bmi 0.004 q 0.789
+   direct, A1 (strong + acquisition, leak 0.048): wmh_ucd 0.018 q 0.002; fa 0.017 q 0.003; md 0.023 q 0.002; centiloid 0.010 q 0.076; sbp 0.003 q 0.590; bmi 0.039 q 0.002

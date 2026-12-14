@@ -136,3 +136,29 @@ marked where it stands, and the stage's row in section 8 of `HANDOFF.md` changes
   - Fixed by filling those rows with the subject's visit-1 code before the readout predicts.
   - The rows were already excluded from every statistic, so no rule changes. No visit-2 result had been read.
   - Readout and summary rerun from 12:39.
+
+#### Stage 162 read (10 Dec about 13:05; `summary.txt`, `readout.json`)
+
+- **L0 passes.** Replay 1,000 of 1,000. Dropped: R 0, I 8, P 6. Re-scan cross-view retrieval sits within .002 of
+  same-visit retrieval (median), with no code beyond .05.
+- **L1 is unresolved.** 22 of 29 complete codes (76%) see every change at .30 or more. The seven misses are all
+  sulcal in T1 (.25–.29): five K7 charts, and M8 s15 and s2.
+- **L2 works by the rule, but only through the autoencoders.** 71 of 78 silent losses miss the change, and all 71
+  are autoencoders.
+  - The autoencoders keep none of burden's own part (own R² about 0), yet read burden's value at .57–.67. They see
+    none of its change (R²_change .00).
+  - They report a false burden change when other factors move (R² .39–.43 in T1, against .02–.03 for the
+    contrastive codes).
+  - The seven contrastive silent losses (M8 s14, s42, s7 and s9; burden) sit just under the line, with own R²
+    .34–.41. They all see burden's change (.28–.40, against the complete codes' median .40–.45).
+- **L3 fails.** ρ_own .93 and ρ_raw .95, a gap of −.02 [−.05, .01]. On this set of codes, the own-part reading and
+  the raw reading rank the codes' change visibility equally well.
+- **Described.**
+  - Burden's change is hard for every code. Complete codes reach .40–.45, while the image itself reaches .81 (.92
+    away from the lesion cap; 160 subjects lie within 10 voxels of it).
+  - Untrained twins see nothing (≤ .07).
+  - Retest SD on a re-scan is about a quarter of the between-subject SD for every family.
+- **In short:** a code sees a factor's change about as well as it keeps the factor's own part. With none of it (the
+  autoencoders), the change is invisible and is mistaken for a change in its causes. The matched-width contrastive
+  failures here are near the line, not lost, so they show little longitudinal cost. The claim that the own part
+  predicts change better than the raw value (L3) is not supported on these codes.

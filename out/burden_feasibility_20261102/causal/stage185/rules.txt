@@ -1,0 +1,15 @@
+== Stage 185: feature suppression or invariance by design (2 mm; stage 181 part B's codes and readout)
+   replica of stage 181's M: holds (largest gap 0.0000, limit 0.002)
+   U (where the 512-unit autoencoder's lead lies, whole measures): suppression
+   Q (does the contrastive spectrum saturate): mixed (PR 512 / 64: contrastive 1.31, autoencoder 1.80)
+   whole: 192 readable, 144 shared, 13 one-sided; Spearman(D512, view ratio) -0.20 (p 0.006)
+     D (autoencoder − contrastive) at  20: readable +0.008 [+0.001, +0.015]; shared +0.007 [-0.001, +0.015]; one_sided +0.009 [-0.000, +0.019]
+     D (autoencoder − contrastive) at  64: readable +0.025 [+0.014, +0.035]; shared +0.023 [+0.012, +0.035]; one_sided +0.028 [+0.014, +0.040]
+     D (autoencoder − contrastive) at 512: readable +0.061 [+0.053, +0.070]; shared +0.062 [+0.054, +0.071]; one_sided +0.051 [+0.038, +0.065]
+     largest D512: ST17SV +0.20 (ratio 0.87, image 0.36|0.41); ST76SV +0.18 (ratio 0.89, image 0.38|0.42); ST1SV +0.17 (ratio 0.77, image 0.46|0.35); ST31SA +0.14 (ratio 0.64, image 0.22|0.14); ST31CV +0.14 (ratio 0.77, image 0.24|0.19); ST23CV +0.12 (ratio 0.52, image 0.14|0.07); ST36CV +0.12 (ratio 0.86, image 0.28|0.24); ST36SA +0.12 (ratio 0.84, image 0.27|0.23); ST9SV +0.11 (ratio 0.90, image 0.28|0.31); ST48SA +0.11 (ratio 0.62, image 0.16|0.10)
+   own: 37 readable, 20 shared, 5 one-sided; Spearman(D512, view ratio) -0.07 (p 0.699)
+     D (autoencoder − contrastive) at  20: readable +0.017 [+0.006, +0.028]; shared +0.033 [+0.017, +0.049]; one_sided -0.023 [-0.037, -0.009]
+     D (autoencoder − contrastive) at  64: readable +0.028 [+0.017, +0.040]; shared +0.039 [+0.025, +0.055]; one_sided +0.013 [-0.003, +0.030]
+     D (autoencoder − contrastive) at 512: readable +0.070 [+0.061, +0.080]; shared +0.078 [+0.065, +0.091]; one_sided +0.045 [+0.028, +0.064]
+     largest D512: ST17SV +0.24 (ratio 0.77, image 0.33|0.42); ST76SV +0.23 (ratio 0.80, image 0.35|0.44); ST154SV +0.18 (ratio 0.91, image 0.32|0.35); ST1SV +0.17 (ratio 0.83, image 0.33|0.27); ST36SA +0.14 (ratio 0.79, image 0.10|0.08); ST95SA +0.13 (ratio 0.63, image 0.13|0.08); ST147SV +0.12 (ratio 0.58, image 0.14|0.08); ST153SV +0.11 (ratio 0.56, image 0.07|0.12); ST9SV +0.11 (ratio 0.87, image 0.22|0.25); ST57SA +0.10 (ratio 0.00, image 0.11|-0.02)
+   spectra (seeds' median, views averaged; training subjects): c20 PR 13.2 (standardized 14.7), n90 16; c64 PR 38.0 (standardized 38.6), n90 35; c512 PR 49.8 (standardized 51.6), n90 52; ae20 PR 9.4 (standardized 11.2), n90 13; ae64 PR 15.2 (standardized 19.3), n90 28; ae512 PR 27.4 (standardized 43.3), n90 56

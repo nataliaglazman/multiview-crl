@@ -1,0 +1,54 @@
+== the trainer: stage 179's copy against stage 172's
+ONE GUARD REMOVED 2086f2359961
+== test_parcel_warm against stage 179's parcel_warm.py
+.....parcel_warm from /home/ng24/projects/multiview-crl/out/burden_feasibility_20261102/causal/stage179/parcel_warm.py
+........
+----------------------------------------------------------------------
+Ran 13 tests in 45.165s
+
+OK
+== test_parcel_batches against stage 179's parcel_warm.py
+parcel_warm from /home/ng24/projects/multiview-crl/out/burden_feasibility_20261102/causal/stage179/parcel_warm.py
+..E.....
+======================================================================
+ERROR: test_parcel_batches_refuse_real_banks (test_parcel_batches.Flags.test_parcel_batches_refuse_real_banks)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/ng24/projects/multiview-crl/out/burden_feasibility_20261102/causal/stage167/test_parcel_batches.py", line 113, in test_parcel_batches_refuse_real_banks
+    P.main(["bank", "out", "cold", "10", "5", "--seed", "1", "--parcels", "x", "--real", "--parcel-batches",
+  File "/home/ng24/projects/multiview-crl/out/burden_feasibility_20261102/causal/stage179/parcel_warm.py", line 643, in main
+    return train(a)
+           ^^^^^^^^
+  File "/home/ng24/projects/multiview-crl/out/burden_feasibility_20261102/causal/stage179/parcel_warm.py", line 372, in train
+    names, masks, margin = setup(a)
+                           ^^^^^^^^
+  File "/home/ng24/projects/multiview-crl/out/burden_feasibility_20261102/causal/stage179/parcel_warm.py", line 353, in setup
+    names, masks = parcel_masks(a.parcels, a.key)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ng24/projects/multiview-crl/out/burden_feasibility_20261102/causal/stage179/parcel_warm.py", line 81, in parcel_masks
+    with np.load(path) as z:
+         ^^^^^^^^^^^^^
+  File "/home/ng24/miniconda3/envs/monai_env/lib/python3.12/site-packages/numpy/lib/npyio.py", line 427, in load
+    fid = stack.enter_context(open(os_fspath(file), "rb"))
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'x'
+
+----------------------------------------------------------------------
+Ran 8 tests in 6.434s
+
+FAILED (errors=1)
+== test_dense against stage 179's parcel_warm.py
+parcel_warm from /home/ng24/projects/multiview-crl/out/burden_feasibility_20261102/causal/stage179/parcel_warm.py
+..usage: - [-h] --seed SEED --parcels PARCELS [--key KEY] [--real]
+         [--group GROUP] [--units UNITS] [--code-batches CODE_BATCHES]
+         [--code-neighbours CODE_NEIGHBOURS] [--jitter JITTER]
+         [--rotate ROTATE] [--t1key T1KEY] [--device DEVICE]
+         [--test-subjects TEST_SUBJECTS] [--parcel-batches]
+         [--keep-step KEEP_STEP] [--readout {tail,dense}]
+         bank out init steps every
+-: error: argument --readout: invalid choice: 'gap' (choose from tail, dense)
+....
+----------------------------------------------------------------------
+Ran 6 tests in 6.628s
+
+OK

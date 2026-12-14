@@ -1,0 +1,38 @@
+== Stage 144: 3 mm against 2 mm, paired (the 2 mm autoencoder: stage 120's network with a 96^3 edge)
+   A, FLAIR protocols: 3D 1552; by split train: 3D 1121; val: 3D 275; test: 3D 156
+     families: sagittal_3d_flair 730; sagittal_3d_flair_msv22 599; wip_sagittal_3d_flair 55; sagittal_3d_flair_msv23 45; sagittal_3d_flair_phase_a-p 23; wip_sagittal_3d_flair_sense 18; wip_sagittal_3d_flair_msv23 17; sagittal_3d_flair_sense 15; sagittal_3d_flair_msv23_sense 12; cs_sagittal_3d_flair_msv24 11; sagittal_3d_0_angle_flair_sense 8; wip_sagittal_3d_flair_msv22 6; sagittal_3d_flair_hs_1.4_dl_low_msv22 3; sagittal_3d_flair_msv22_tse_256 2; orig_sagittal_3d_flair 2; wip_cs_sagittal_3d_flair_msv24 1; sagittal_3d_flair_mpr_cor 1; sagittal_3d_flair_msv33 1; wip_sagittal_3d_flair_repeat 1; adni3_3d_flair 1; sagittal_3d_flair_msv23_rpt 1
+   B, precondition C: t1 stopped by patience at best epoch 28 of 78; flair stopped by patience at best epoch 31 of 81 -> holds
+   replicas: stage 141 6/6 (largest 0.0000); stage 140 8096/8096 (largest 0.0000); stage 142 20/20 (largest 0.0000)
+   C1: G at 3 mm +0.140 [+0.126, +0.155], at 2 mm +0.069 [+0.059, +0.078]; dG -0.071 [-0.086, -0.058] -> G2: the gap shrinks
+     per seed: 3mm_s42 ceiling 0.763, P 0.650, gap +0.113; 3mm_s1 ceiling 0.760, P 0.620, gap +0.140; 3mm_s2 ceiling 0.820, P 0.667, gap +0.153; 2mm_s42 ceiling 0.713, P 0.667, gap +0.045; 2mm_s1 ceiling 0.722, P 0.635, gap +0.088; 2mm_s2 ceiling 0.712, P 0.644, gap +0.069
+     within FLAIR groups, 3mm: 3D G +0.140
+     within FLAIR groups, 2mm: 3D G +0.069
+   C2: Ā (seed 42 added to the autoencoder) at 3 mm -0.006 [-0.031, +0.017], at 2 mm -0.002 [-0.031, +0.023]; difference +0.004 [-0.022, +0.030] -> J2: partly
+     mmse: 3mm code adds +0.027 [-0.017, +0.066], autoencoder adds +0.001 [-0.036, +0.037]; 2mm code adds +0.017 [-0.034, +0.057], autoencoder adds +0.015 [-0.024, +0.046]
+     ptau217: 3mm code adds +0.011 [-0.040, +0.056], autoencoder adds -0.020 [-0.065, +0.017]; 2mm code adds -0.000 [-0.085, +0.072], autoencoder adds -0.008 [-0.069, +0.045]
+     ab42_40: 3mm code adds -0.012 [-0.060, +0.038], autoencoder adds -0.034 [-0.070, +0.000]; 2mm code adds +0.018 [-0.029, +0.068], autoencoder adds -0.021 [-0.058, +0.014]
+     nfl: 3mm code adds -0.099 [-0.167, -0.044], autoencoder adds +0.002 [-0.038, +0.041]; 2mm code adds -0.097 [-0.150, -0.044], autoencoder adds +0.011 [-0.026, +0.048]
+     gfap: 3mm code adds -0.014 [-0.079, +0.037], autoencoder adds -0.018 [-0.060, +0.015]; 2mm code adds -0.002 [-0.068, +0.052], autoencoder adds +0.004 [-0.045, +0.039]
+     diagnosis: 3mm code adds +0.024 [-0.015, +0.061], autoencoder adds -0.014 [-0.044, +0.014]; 2mm code adds +0.023 [-0.025, +0.063], autoencoder adds -0.000 [-0.027, +0.024]
+     age: 3mm code adds +0.021 [-0.007, +0.049], autoencoder adds +0.015 [-0.009, +0.037]; 2mm code adds +0.024 [-0.018, +0.069], autoencoder adds -0.006 [-0.024, +0.012]
+     apoe4: 3mm code adds -0.034 [-0.070, -0.001], autoencoder adds -0.026 [-0.054, -0.000]; 2mm code adds -0.023 [-0.060, +0.014], autoencoder adds -0.026 [-0.049, -0.004]
+     male: 3mm code adds -0.016 [-0.046, +0.011], autoencoder adds +0.019 [-0.011, +0.047]; 2mm code adds -0.008 [-0.039, +0.022], autoencoder adds +0.032 [+0.002, +0.063]
+     education: 3mm code adds -0.049 [-0.086, -0.011], autoencoder adds +0.028 [-0.016, +0.072]; 2mm code adds -0.038 [-0.076, -0.002], autoencoder adds +0.005 [-0.030, +0.040]
+   C3 (45 readable own parts of 253): D at 3 mm +0.004 [-0.010, +0.021], at 2 mm -0.008 [-0.024, +0.005]; difference -0.012 [-0.028, -0.002] -> O2: no difference
+   C4 (2 mm, E the 2 mm autoencoder): T1 share 0.156, top 3 0.43; FLAIR share 0.164, top 3 0.43 -> D: partly; N: views differ (T1: weakly named (anatomy); FLAIR: unnamed)
+     T1 d1 (0.16): anatomy +0.21, clinical +0.01, acquisition +0.01, scan statistics +0.09, geometry -0.00; plasma +0.00 -> weakly named (anatomy)
+     T1 d2 (0.15): anatomy +0.21, clinical +0.03, acquisition +0.00, scan statistics +0.03, geometry +0.00; plasma -0.00 -> weakly named (anatomy)
+     T1 d3 (0.12): anatomy +0.19, clinical +0.00, acquisition +0.00, scan statistics +0.00, geometry +0.01; plasma -0.01 -> unnamed
+     T1_d1_on_T1: peak r +0.21 at (45, 42, 60), threshold 0.13, 0.3% of 189646 voxels beyond it
+     T1_d2_on_T1: peak r -0.28 at (48, 41, 67), threshold 0.12, 3.7% of 189646 voxels beyond it
+     T1_d3_on_T1: peak r +0.24 at (51, 27, 40), threshold 0.12, 2.7% of 189646 voxels beyond it
+     T1_d1_on_FLAIR: peak r +0.26 at (43, 41, 60), threshold 0.13, 1.0% of 189646 voxels beyond it
+     FLAIR d1 (0.16): anatomy +0.17, clinical +0.01, acquisition -0.00, scan statistics +0.01, geometry +0.02; plasma -0.00 -> unnamed
+     FLAIR d2 (0.14): anatomy +0.15, clinical +0.02, acquisition +0.01, scan statistics +0.09, geometry +0.00; plasma +0.00 -> unnamed
+     FLAIR d3 (0.12): anatomy +0.10, clinical -0.00, acquisition +0.00, scan statistics +0.02, geometry -0.01; plasma -0.01 -> unnamed
+     FLAIR_d1_on_T1: peak r -0.30 at (48, 78, 46), threshold 0.13, 2.5% of 189646 voxels beyond it
+     FLAIR_d1_on_FLAIR: peak r -0.24 at (48, 77, 49), threshold 0.13, 1.1% of 189646 voxels beyond it
+     FLAIR_d2_on_FLAIR: peak r -0.25 at (48, 57, 38), threshold 0.12, 3.0% of 189646 voxels beyond it
+     FLAIR_d3_on_FLAIR: peak r +0.22 at (43, 39, 60), threshold 0.13, 0.6% of 189646 voxels beyond it
+   3 mm reference (stage 143, the 64^3 autoencoder alone): T1 share 0.164, first unnamed; FLAIR share 0.159, first unnamed
+   gate: do not propose 1 mm

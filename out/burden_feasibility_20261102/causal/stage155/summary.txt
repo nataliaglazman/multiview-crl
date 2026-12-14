@@ -1,0 +1,132 @@
+== Stage 155: stage 149's read map on stage 97's 7- and 8-unit charts of the M10 codes
+-- toy test: OK
+-- parity with stage 149: parity: passes
+-- step A's pieces: brain | ventricle | thickness + lr + sulcal | burden | temporal
+-- stage 149's gate: passes; pieces counted: brain, thickness + lr + sulcal, burden, temporal
+-- pieces recovered (both views), per family (stage 149: M10, C8, FLOOR; this stage: the charts)
+   M10         (10 codes): brain 1, ventricle 0, thickness + lr + sulcal 10, burden 7, temporal 9
+   C8          (10 codes): brain 6, ventricle 0, thickness + lr + sulcal 10, burden 6, temporal 10
+   FLOOR       ( 3 codes): brain 2, ventricle 0, thickness + lr + sulcal 0, burden 0, temporal 0
+   CHART7      (10 codes): brain 7, ventricle 0, thickness + lr + sulcal 9, burden 5, temporal 9
+   CHART8      (10 codes): brain 4, ventricle 0, thickness + lr + sulcal 10, burden 1, temporal 10
+   ceiling (d) ( 1 codes): brain 0, ventricle 0, thickness + lr + sulcal 1, burden 1, temporal 1
+rule H7: 2 of 4 pieces the ceiling recovers carried (recovered in at least 8 of 10 7-unit charts): it does not
+rule H8: 2 of 4 pieces the ceiling recovers carried (recovered in at least 8 of 10 8-unit charts): it does not
+reading (fixed in the rules): the spare-direction reading is not enough: the charts' non-linearity or the map itself is the limit, and the region line waits until after 22 Jan (the user's call)
+-- per seed: pieces recovered in both views (+) by the parent (stage 149's M10) and its 7- and 8-unit charts; each chart's linear rule (stage 97)
+   (columns: brain | ventricle | thickness + lr + sulcal | burden | temporal)
+   seed  parent      7-unit      8-unit      linear rule 7 / 8
+   s66   . . + + +   + . . + +   + . + . +   holds / holds
+   s67   . . + + +   . . + . .   . . + . +   fails / holds
+   s68   . . + . +   . . + . +   . . + . +   fails / fails
+   s69   . . + + +   + . + . +   + . + + +   holds / holds
+   s70   + . + . +   + . + + +   + . + . +   holds / holds
+   s71   . . + + +   . . + . +   . . + . +   holds / fails
+   s72   . . + . +   + . + + +   . . + . +   fails / holds
+   s73   . . + + +   + . + + +   . . + . +   fails / holds
+   s74   . . + + .   + . + . +   + . + . +   holds / holds
+   s75   . . + + +   + . + + +   . . + . +   holds / holds
+   described, 7-unit charts: burden recovered in 3 of 6 that pass the linear rule and in 2 of 4 that fail it
+   described, 8-unit charts: burden recovered in 1 of 8 that pass the linear rule and in 0 of 2 that fail it
+-- each crop's rank (median over codes and views) against the factors that show in it (step A), and the overlaps
+   ceiling (a)            V 3 (2)  L 3 (3)  T 5 (5)  C 4 (4) | V-L 2 (2)  V-T 1 (1)  V-C 1 (1)  L-T 1 (1)  L-C 1 (1)  T-C 4 (4)
+   ceiling (b)            V 3 (2)  L 3 (3)  T 5 (5)  C 4 (4) | V-L 2 (2)  V-T 2 (1)  V-C 1 (1)  L-T 1 (1)  L-C 1 (1)  T-C 4 (4)
+   ceiling (c)            V 2 (2)  L 3 (3)  T 5 (5)  C 4 (4) | V-L 2 (2)  V-T 1 (1)  V-C 1 (1)  L-T 1 (1)  L-C 1 (1)  T-C 4 (4)
+   M10                    V 3 (2)  L 4 (3)  T 8 (5)  C 6 (4) | V-L 2 (2)  V-T 2 (1)  V-C 2 (1)  L-T 2 (1)  L-C 2 (1)  T-C 6 (4)
+   C8                     V 3 (2)  L 3 (3)  T 6 (5)  C 5 (4) | V-L 2 (2)  V-T 2 (1)  V-C 2 (1)  L-T 2 (1)  L-C 2 (1)  T-C 5 (4)
+   ceiling (d)            V 5 (2)  L 4 (3)  T 8 (5)  C 7 (4) | V-L 3 (2)  V-T 4 (1)  V-C 4 (1)  L-T 2 (1)  L-C 2 (1)  T-C 7 (4)
+   CHART7                 V 2 (2)  L 3 (3)  T 5 (5)  C 4 (4) | V-L 2 (2)  V-T 1 (1)  V-C 1 (1)  L-T 1 (1)  L-C 1 (1)  T-C 4 (4)
+   CHART8                 V 3 (2)  L 3 (3)  T 6 (5)  C 5 (4) | V-L 1 (2)  V-T 1 (1)  V-C 1 (1)  L-T 1 (1)  L-C 1 (1)  T-C 5 (4)
+   described, CHART7: ranks equal ceiling (a)'s in at least 3 of 4 crops in 16 of 20 code-views (all 4: 5)
+   described, CHART8: ranks equal ceiling (a)'s in at least 3 of 4 crops in 0 of 20 code-views (all 4: 0)
+-- per piece, median over codes and views: dims, coverage, purity, whole
+   M10
+      brain                      dims 1  coverage 0.73  purity 0.80  whole 0.98
+      ventricle                  dims 1  coverage 0.28  purity 0.78  whole 0.83
+      thickness + lr + sulcal    dims 5  coverage 0.94  purity 0.95  whole 0.87
+      burden                     dims 2  coverage 0.89  purity 0.89  whole 0.65
+      temporal                   dims 2  coverage 0.92  purity 0.98  whole 0.86
+   C8
+      brain                      dims 1  coverage 0.84  purity 0.85  whole 0.98
+      ventricle                  dims 1  coverage 0.30  purity 0.90  whole 0.83
+      thickness + lr + sulcal    dims 4  coverage 0.92  purity 0.97  whole 0.87
+      burden                     dims 1  coverage 0.85  purity 0.87  whole 0.62
+      temporal                   dims 1  coverage 0.92  purity 0.99  whole 0.86
+   CHART7
+      brain                      dims 1  coverage 0.85  purity 0.85  whole 0.96
+      ventricle                  dims 1  coverage 0.63  purity 0.72  whole 0.79
+      thickness + lr + sulcal    dims 3  coverage 0.87  purity 0.95  whole 0.84
+      burden                     dims 1  coverage 0.87  purity 0.86  whole 0.62
+      temporal                   dims 1  coverage 0.87  purity 0.99  whole 0.83
+   CHART8
+      brain                      dims 1  coverage 0.79  purity 0.83  whole 0.97
+      ventricle                  dims 1  coverage 0.39  purity 0.78  whole 0.82
+      thickness + lr + sulcal    dims 4  coverage 0.92  purity 0.95  whole 0.85
+      burden                     dims 2  coverage 0.88  purity 0.79  whole 0.63
+      temporal                   dims 1  coverage 0.93  purity 0.99  whole 0.84
+   ceiling (d)
+      brain                      dims 2  coverage 0.85  purity 0.75  whole 1.00
+      ventricle                  dims 1  coverage 0.27  purity 0.72  whole 0.99
+      thickness + lr + sulcal    dims 5  coverage 0.97  purity 0.97  whole 0.99
+      burden                     dims 1  coverage 0.86  purity 0.94  whole 0.98
+      temporal                   dims 1  coverage 0.92  purity 1.00  whole 0.99
+-- the region-to-code table: held-out R2 at which each crop reads the piece's directions (median over codes and views; - where the piece has none)
+   ceiling (a)
+      brain                      V 0.56  L 0.69  T 0.89  C 0.89
+      ventricle                  V 0.50  L 0.57  T 0.28  C 0.26
+      thickness + lr + sulcal    V 0.06  L 0.07  T 0.70  C 0.72
+      burden                     V 0.03  L 0.37  T -0.10  C -0.10
+      temporal                   V 0.02  L -0.01  T 0.75  C -0.06
+   M10
+      brain                      V 0.55  L 0.66  T 0.87  C 0.87
+      ventricle                  V 0.51  L 0.49  T 0.64  C 0.62
+      thickness + lr + sulcal    V 0.05  L 0.08  T 0.74  C 0.70
+      burden                     V 0.02  L 0.52  T 0.11  C 0.11
+      temporal                   V -0.01  L -0.02  T 0.69  C -0.08
+   C8
+      brain                      V 0.49  L 0.68  T 0.92  C 0.92
+      ventricle                  V 0.58  L 0.60  T 0.64  C 0.67
+      thickness + lr + sulcal    V 0.08  L 0.08  T 0.74  C 0.73
+      burden                     V -0.01  L 0.43  T 0.01  C 0.02
+      temporal                   V -0.02  L -0.03  T 0.74  C -0.11
+   ceiling (d)
+      brain                      V 0.54  L 0.59  T 0.63  C 0.80
+      ventricle                  V 0.61  L 0.61  T 0.55  C 0.56
+      thickness + lr + sulcal    V 0.11  L 0.08  T 0.70  C 0.73
+      burden                     V -0.01  L 0.43  T -0.07  C -0.09
+      temporal                   V -0.04  L -0.04  T 0.66  C -0.16
+   CHART7
+      brain                      V 0.61  L 0.71  T 0.93  C 0.92
+      ventricle                  V 0.40  L 0.26  T 0.12  C 0.19
+      thickness + lr + sulcal    V 0.03  L 0.02  T 0.68  C 0.63
+      burden                     V 0.01  L 0.45  T 0.01  C 0.05
+      temporal                   V -0.01  L -0.02  T 0.71  C -0.05
+   CHART8
+      brain                      V 0.62  L 0.71  T 0.88  C 0.89
+      ventricle                  V 0.51  L 0.31  T 0.19  C 0.27
+      thickness + lr + sulcal    V 0.04  L 0.02  T 0.69  C 0.64
+      burden                     V 0.02  L 0.41  T 0.07  C 0.09
+      temporal                   V -0.02  L -0.03  T 0.73  C -0.10
+-- the curve ceiling (d): the seven factors and brain^2, brain x lr, tanh(ventricle + thickness), each standardized, rotated by stage 149's matrix (described)
+   recovered: brain no, ventricle no, thickness + lr + sulcal yes, burden yes, temporal yes
+      reading FLAIR crops: ranks V5 L4 T8 C7 | dims 2 1 5 1 1 | coverage 0.85 0.27 0.97 0.86 0.91 | purity 0.73 0.72 0.97 0.93 1.00
+      reading T1    crops: ranks V5 L4 T8 C7 | dims 2 1 5 1 1 | coverage 0.86 0.27 0.97 0.87 0.92 | purity 0.77 0.72 0.96 0.95 1.00
+-- unique share of each whitened direction: 1 - held-out R2 from the code's other directions (kernel ridge, crop_gate's GRID, 5 folds); median (smallest) [number below .10]
+   ceiling (a)  dims  7  0.94 (0.83) [0]
+   ceiling (b)  dims 10  0.99 (0.93) [0]
+   ceiling (c)  dims 10  0.76 (0.58) [0]
+   ceiling (d)  dims 10  0.08 (0.01) [6]
+   seed  M10 T1           M10 FLAIR        7-unit T1        7-unit FLAIR     8-unit T1        8-unit FLAIR     
+   s66   0.31 (0.03) [1]  0.31 (0.02) [1]  0.83 (0.73) [0]  0.86 (0.75) [0]  0.59 (0.28) [0]  0.68 (0.23) [0]
+   s67   0.61 (0.18) [0]  0.65 (0.13) [0]  0.91 (0.78) [0]  0.88 (0.81) [0]  0.79 (0.73) [0]  0.81 (0.75) [0]
+   s68   0.34 (0.02) [2]  0.37 (0.02) [2]  0.81 (0.58) [0]  0.83 (0.60) [0]  0.78 (0.45) [0]  0.69 (0.47) [0]
+   s69   0.20 (0.03) [1]  0.27 (0.04) [1]  0.88 (0.60) [0]  0.88 (0.61) [0]  0.60 (0.45) [0]  0.63 (0.35) [0]
+   s70   0.41 (0.04) [1]  0.44 (0.03) [1]  0.88 (0.61) [0]  0.90 (0.79) [0]  0.68 (0.51) [0]  0.74 (0.57) [0]
+   s71   0.65 (0.44) [0]  0.66 (0.36) [0]  0.89 (0.79) [0]  0.81 (0.72) [0]  0.85 (0.68) [0]  0.85 (0.75) [0]
+   s72   0.43 (0.04) [1]  0.47 (0.03) [1]  0.84 (0.57) [0]  0.86 (0.58) [0]  0.73 (0.36) [0]  0.79 (0.38) [0]
+   s73   0.51 (0.02) [2]  0.52 (0.02) [2]  0.82 (0.55) [0]  0.84 (0.63) [0]  0.72 (0.52) [0]  0.77 (0.59) [0]
+   s74   0.50 (0.26) [0]  0.53 (0.34) [0]  0.83 (0.76) [0]  0.87 (0.82) [0]  0.79 (0.63) [0]  0.82 (0.66) [0]
+   s75   0.32 (0.04) [1]  0.28 (0.03) [1]  0.89 (0.66) [0]  0.96 (0.72) [0]  0.75 (0.48) [0]  0.76 (0.54) [0]
+   M10: median over seeds of each code's median, T1 0.42, FLAIR 0.45
+   7-unit: median over seeds of each code's median, T1 0.86, FLAIR 0.87
+   8-unit: median over seeds of each code's median, T1 0.74, FLAIR 0.76

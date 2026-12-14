@@ -1,0 +1,26 @@
+== Stage 200, ADNI: stage 197's stretch maps read through agnostic grid parcels (k-means on coordinates: GEO8, GEO16, GEO64) instead of anatomical crops; 1019 subjects
+-- checks: subjects rebuilt; GEO8 and GEO16 reproduce stage 156's parcels; their step A recomputed within .02; stage 197's anatomical stretch reads recomputed within .02; every map finite
+-- parcel sizes (voxels): GEO8 34119-38927; GEO16 16348-19844; GEO64 3982-5144; anatomical MT 2051, DG 3633
+-- unique, each set's best parcel: stretch maps | T1 intensity
+   set                 GLOBAL          VENT           MTL         THICK           DGM           WMH          ASYM
+   GEO8          +0.18|+0.12  +0.26|+0.20  +0.10|+0.03  +0.06|+0.02  +0.22|+0.05  +0.37|+0.03  -0.00|-0.00
+   GEO16         +0.19|+0.11  +0.31|+0.21  +0.10|+0.07  +0.05|+0.02  +0.29|+0.03  +0.42|+0.05  +0.05|+0.00
+   GEO64         +0.17|+0.10  +0.28|+0.22  +0.11|+0.06  +0.03|+0.02  +0.35|+0.13  +0.43|+0.16  +0.03|+0.01
+   GEO64 null    +0.00|       +0.00|       -0.00|       +0.00|       +0.00|       +0.00|       +0.00|     
+   ANAT MT       +0.05|+0.02  +0.12|+0.06  +0.17|+0.08  -0.00|-0.00  +0.01|+0.00  +0.02|-0.02  -0.00|-0.00
+   ANAT DG       +0.12|+0.03  +0.15|+0.10  +0.04|-0.00  +0.01|-0.01  +0.39|+0.14  +0.24|+0.05  +0.04|-0.01
+-- raw, each set's best parcel: stretch maps | T1 intensity
+   set                 GLOBAL          VENT           MTL         THICK           DGM           WMH          ASYM
+   GEO8          +0.75|+0.68  +0.67|+0.59  +0.33|+0.24  +0.17|+0.11  +0.56|+0.38  +0.66|+0.32  +0.06|+0.04
+   GEO16         +0.76|+0.64  +0.76|+0.70  +0.33|+0.25  +0.16|+0.12  +0.62|+0.38  +0.67|+0.33  +0.48|+0.39
+   GEO64         +0.73|+0.56  +0.75|+0.64  +0.32|+0.21  +0.16|+0.11  +0.67|+0.41  +0.68|+0.40  +0.41|+0.29
+   GEO64 null    +0.00|       +0.00|       +0.00|       +0.00|       +0.00|       +0.00|       +0.00|     
+   ANAT MT       +0.64|+0.41  +0.62|+0.45  +0.41|+0.29  +0.12|+0.07  +0.33|+0.20  +0.30|+0.17  +0.24|+0.12
+   ANAT DG       +0.71|+0.51  +0.70|+0.58  +0.29|+0.13  +0.15|+0.10  +0.71|+0.40  +0.54|+0.28  +0.44|+0.13
+-- GEO64_02 holds the most of MT (25% of its voxels): MTL unique, stretch +0.08, T1 +0.03
+-- GEO64_46 holds the most of DG (32% of its voxels): DGM unique, stretch +0.07, T1 +0.03
+-- share of stage 197's anatomical stretch read of MTL kept by the best parcel: GEO8 58%, GEO16 59%, GEO64 67%
+-- share of stage 197's anatomical stretch read of DGM kept by the best parcel: GEO8 56%, GEO16 75%, GEO64 90%
+rule R200 MT-MTL: GEO64's best parcel (GEO64_03) reads +0.11 from the stretch maps, the anatomical T1 intensity +0.08, gain +0.03 -> no; selection null's best -0.00; two segmenters agree at 0.32 (stage 191)
+rule R200 DG-DGM: GEO64's best parcel (GEO64_35) reads +0.35 from the stretch maps, the anatomical T1 intensity +0.14, gain +0.22 -> improves; selection null's best +0.00; two segmenters agree at 0.51 (stage 191)
+rule R200: partly (DG-DGM)

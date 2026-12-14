@@ -1,0 +1,33 @@
+== Stage 181: cross-fitted re-reads with K' (stage 177's ridge-first kernel), all subjects, five folds
+   part A: 1552 subjects (1121 training); 1 mm contrastive seeds [1, 2]
+   V′ (stage 154's V): survives; check S passes
+     same: ae64 G +0.139 [+0.132, +0.148] (held-out +0.139); ae16 G +0.096 [+0.090, +0.102] (held-out +0.098)
+     both: ae64 G +0.117 [+0.110, +0.126] (held-out +0.107); ae16 G +0.056 [+0.049, +0.063] (held-out +0.049)
+     earlier: stage 154 (old kernel, training → new) same .140/.103, both .062/.005; stage 177 (K′, training → new) both .069/.014
+   stage 157's both-scan gap at 2mm (described): check S passes
+     same: G +0.133 [+0.128, +0.139] (held-out +0.135)
+     both: G +0.082 [+0.077, +0.088] (held-out +0.092)
+   stage 157's both-scan gap at 1mm (described, provisional): check S passes
+     same: G +0.130 [+0.125, +0.137] (held-out +0.125)
+     both: G +0.069 [+0.063, +0.075] (held-out +0.079)
+     earlier: stage 157 (old kernel) 2 mm both .045, 1 mm both −.053; stage 177 (K′, training → new) .070, −.001
+   part B (710 + 272 subjects, 253 measures): check S_w whole c64 0.213 vs 0.154 ok; whole c512 0.199 vs 0.145 ok; whole ae64 0.237 vs 0.196 ok; whole ae512 0.259 vs 0.192 ok; own c64 0.166 vs 0.098 ok; own c512 0.158 vs 0.083 ok; own ae64 0.194 vs 0.126 ok; own ae512 0.228 vs 0.124 ok
+   stage 175's rules on these readings (before check S_w; the verdicts after it are in rules.json):
+     precondition C (every wide autoencoder seed stops on patience): 64 units holds, 512 units holds
+     whole (192 readable measures):
+       contrastive: mean R² 20 units 0.185; 64 units 0.213; 512 units 0.199; 64 − 20 +0.027 [+0.019, +0.035] -> unresolved; 512 − 20 +0.014 [+0.005, +0.022] -> unresolved
+       autoencoder: mean R² 20 units 0.193; 64 units 0.237; 512 units 0.259; 64 − 20 +0.044 [+0.039, +0.050] -> helps; 512 − 20 +0.066 [+0.060, +0.073] -> helps
+       M at 20 units: D (autoencoder − contrastive) +0.008 [+0.001, +0.015] -> no difference
+       M at 64 units: D (autoencoder − contrastive) +0.025 [+0.014, +0.035] -> partly
+       M at 512 units: D (autoencoder − contrastive) +0.061 [+0.053, +0.070] -> better
+       described, wide codes through their top 20 components: contrastive 64 − 20 -0.031 [-0.039, -0.021]; contrastive 512 − 20 -0.040 [-0.047, -0.031]; autoencoder 64 − 20 +0.003 [-0.000, +0.007]; autoencoder 512 − 20 -0.001 [-0.004, +0.003]
+       described, T1 hypointensity (ST128SV), T1 | FLAIR, seeds 42/1/2: c20 0.36/0.31/0.32 | 0.34/0.31/0.32; c64 0.46/0.32/0.38 | 0.49/0.38/0.41; c512 0.40/0.48/0.46 | 0.49/0.49/0.47; ae20 0.25/0.28/0.26 | 0.23/0.24/0.21; ae64 0.30/0.30/0.31 | 0.37/0.46/0.36; ae512 0.32/0.32/0.38 | 0.55/0.50/0.47; image 0.32 | 0.49
+     own (37 readable measures):
+       contrastive: mean R² 20 units 0.105; 64 units 0.166; 512 units 0.158; 64 − 20 +0.060 [+0.051, +0.070] -> helps; 512 − 20 +0.052 [+0.044, +0.064] -> helps
+       autoencoder: mean R² 20 units 0.122; 64 units 0.194; 512 units 0.228; 64 − 20 +0.072 [+0.064, +0.079] -> helps; 512 − 20 +0.106 [+0.097, +0.116] -> helps
+       M at 20 units: D (autoencoder − contrastive) +0.017 [+0.006, +0.028] -> partly
+       M at 64 units: D (autoencoder − contrastive) +0.028 [+0.017, +0.040] -> partly
+       M at 512 units: D (autoencoder − contrastive) +0.070 [+0.061, +0.080] -> better
+       described, wide codes through their top 20 components: contrastive 64 − 20 -0.008 [-0.016, +0.001]; contrastive 512 − 20 -0.022 [-0.031, -0.014]; autoencoder 64 − 20 +0.004 [-0.001, +0.008]; autoencoder 512 − 20 +0.002 [-0.003, +0.007]
+       described, T1 hypointensity (ST128SV), T1 | FLAIR, seeds 42/1/2: c20 0.12/0.10/0.08 | 0.12/0.10/0.09; c64 0.25/0.11/0.17 | 0.29/0.18/0.21; c512 0.19/0.28/0.25 | 0.27/0.31/0.28; ae20 -0.01/0.02/0.01 | 0.01/0.02/-0.00; ae64 0.07/0.06/0.08 | 0.16/0.23/0.14; ae512 0.10/0.09/0.16 | 0.35/0.29/0.25; image 0.10 | 0.30
+   verdicts after check S_w: W_whole_c64 unresolved; W_whole_c512 unresolved; W_whole_ae64 helps; W_whole_ae512 helps; M_whole_20 no difference; M_whole_64 partly; M_whole_512 better; W_own_c64 helps; W_own_c512 helps; W_own_ae64 helps; W_own_ae512 helps; M_own_20 partly; M_own_64 partly; M_own_512 better

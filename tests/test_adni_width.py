@@ -8,6 +8,7 @@ import json
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 import adni_width as AW
 import chart_check
@@ -132,6 +133,55 @@ class ChartFiles(unittest.TestCase):
                 AW.merged([a, self.write(folder, "b.json", {4: 0.07})])
             with self.assertRaises(SystemExit):
                 AW.merged([a, self.write(folder, "c.json", {3: 0.2}, kept=19)])
+
+
+class ChartCommand(unittest.TestCase):
+    """chart(): its report and chart files (code audit, 3 Dec)."""
+
+    def setUp(self):
+        self.kept = chart_check.HELD
+        rng = np.random.default_rng(0)
+        train, held = toy(rng.uniform(-1, 1, (500, 3)), rng.uniform(-1, 1, (200, 3)), 1, 3)
+        self.tmp = tempfile.TemporaryDirectory()
+        self.folder = Path(self.tmp.name)
+        self.ids = {
+            "train": [f"t{i:03d}" for i in range(500)],
+            "val": [f"v{i:03d}" for i in range(80)],
+            "test": [f"s{i:03d}" for i in range(120)],
+        }
+        self.export = self.folder / "run.npz"
+        np.savez(
+            self.export,
+            code_train=train,
+            code_val=held[:, :80],
+            code_test=held[:, 80:],
+            **{f"ids_{split}": np.asarray(ids) for split, ids in self.ids.items()},
+            meta=json.dumps({"step": 20000}),
+        )
+
+    def tearDown(self):
+        chart_check.HELD = self.kept
+        chart_check.UNITS = 8
+        self.tmp.cleanup()
+
+    def test_nothing_charted_when_every_width_is_too_wide(self):
+        out = self.folder / "fit.json"
+        AW.chart(out, self.export, [9, 12], 1, [9, 12])  # stopped at the reading before the audit's fix
+        r = json.loads(out.read_text())["run"]
+        self.assertEqual((r["charts"], r["unavailable"]), ({}, [9, 12]))
+        self.assertFalse((self.folder / "charts").exists())
+        self.assertEqual(AW.read([out], None, None, False), {})
+
+    def test_chart_files_carry_their_subjects_and_parent_step(self):
+        codes = {2: (np.ones((2, 500, 2)), np.zeros((2, 200, 2)))}
+        rows = {2: {"certificate": {"worst_upper95": 0.05, "worst": 0.04, "mean": 0.02}}}
+        with mock.patch.object(AW, "chart_widths", return_value=({"kept": 3}, rows, codes)):
+            AW.chart(self.folder / "fit.json", self.export, [2, 3], 1, [2])
+        c = np.load(self.folder / "charts" / "run_u2.npz")
+        np.testing.assert_array_equal(c["ids_train"], self.ids["train"])
+        np.testing.assert_array_equal(c["ids_heldout"], self.ids["val"] + self.ids["test"])  # heldout_of's order
+        self.assertEqual(json.loads(str(c["meta"])), {"parent": "run", "units": 2, "parent_step": 20000})
+        self.assertEqual(json.loads((self.folder / "fit.json").read_text())["run"]["unavailable"], [3])
 
 
 class ToyCodes(unittest.TestCase):

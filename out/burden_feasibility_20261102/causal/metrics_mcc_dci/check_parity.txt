@@ -1,0 +1,5 @@
+check c8_s2 T1 dci_d: here 0.290137, _score_dci 0.290137
+check c8_s2 T1 dci_d_null: here 0.012620, _score_dci 0.012620
+check c8_s2 T1 dci_c: here 0.311808, _score_dci 0.311808
+check c8_s2 T1 dci_c_null: here 0.015786, _score_dci 0.015786
+check passes: D and C are run_dci_compare._score_dci's

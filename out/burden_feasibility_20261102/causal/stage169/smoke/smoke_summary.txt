@@ -1,0 +1,5 @@
+stage 169 dense_s166 exit 0, peak GPU memory 14187 MiB, 0.69s/step
+BUNDLE out/burden_feasibility_20261102/causal/stage169/smoke/dense_s166_trained.npz rows 1000 code 128 step 200 untrained False shift_tag None
+BUNDLE out/burden_feasibility_20261102/causal/stage169/smoke/dense_s166_at100.npz rows 1000 code 128 step 100 untrained False shift_tag None
+BUNDLE out/burden_feasibility_20261102/causal/stage169/smoke/dense_s166_untrained.npz rows 1000 code 128 step 0 untrained True shift_tag None
+BUNDLE out/burden_feasibility_20261102/causal/stage169/smoke/dense_s166_shifttag2.npz rows 1000 code 128 step 200 untrained False shift_tag 2

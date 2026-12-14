@@ -1,0 +1,25 @@
+Stage 188: is each contrastive seed's own part memorised? (rules in causal/stage188/NOTES.md); out/burden_feasibility_20261102/causal/stage188/score.json
+
+The simulation at the bank's n: d* = 0.027 (the 95th percentile, over the runs without memorisation (scenarios real), of each run's largest own-part drop over its seeds). Per scenario, rule M's verdicts over runs, then means over seeds:
+  noise     (12 runs: memorised 0, partly 0, not memorised 12)
+    means: own -0.005 -> -0.005 (drop -0.000, memorised share nan); shared 0.683 -> 0.691; whole 0.534 -> 0.536; cross-seed 0.69
+  real      (12 runs: memorised 0, partly 1, not memorised 11)
+    means: own 0.282 -> 0.281 (drop +0.001, memorised share 0.00); shared 0.710 -> 0.713; whole 0.669 -> 0.668; cross-seed 0.67
+  memorised (12 runs: memorised 12, partly 0, not memorised 0)
+    means: own 0.326 -> -0.004 (drop +0.330, memorised share 1.00); shared 0.714 -> 0.695; whole 0.687 -> 0.533; cross-seed 0.68
+  both      (12 runs: memorised 7, partly 5, not memorised 0)
+    means: own 0.297 -> 0.115 (drop +0.182, memorised share 0.61); shared 0.715 -> 0.707; whole 0.680 -> 0.604; cross-seed 0.69
+  real      (36 runs: memorised 0, partly 2, not memorised 34)
+    means: own 0.278 -> 0.280 (drop -0.002, memorised share -0.01); shared 0.710 -> 0.715; whole 0.669 -> 0.670; cross-seed 0.68
+
+contrastive_2mm (RULE M): memorised; subjects 1121 + 431
+  seed 42: own 0.720 -> 0.230 (drop +0.489, memorised share 0.68); shared 0.974 -> 0.869; whole 0.966 -> 0.820; cross-seed T1 0.86 FLAIR 0.87
+  seed 1: own 0.572 -> 0.127 (drop +0.445, memorised share 0.78); shared 0.957 -> 0.826; whole 0.959 -> 0.813; cross-seed T1 0.87 FLAIR 0.88
+  seed 2: own 0.622 -> 0.162 (drop +0.460, memorised share 0.74); shared 0.952 -> 0.831; whole 0.960 -> 0.810; cross-seed T1 0.86 FLAIR 0.86
+autoencoder_2mm (gate A passes): not memorised; subjects 1121 + 431
+  seed 42: own -0.000 -> -0.001 (drop +0.000, memorised share nan); shared 0.646 -> 0.655; whole 0.636 -> 0.642; cross-seed T1 0.96 FLAIR 0.97
+  seed 1: own 0.019 -> 0.002 (drop +0.017, memorised share nan); shared 0.638 -> 0.648; whole 0.631 -> 0.651; cross-seed T1 0.96 FLAIR 0.96
+  seed 2: own 0.002 -> -0.003 (drop +0.006, memorised share nan); shared 0.661 -> 0.670; whole 0.651 -> 0.642; cross-seed T1 0.95 FLAIR 0.96
+contrastive_1mm (described): memorised; subjects 1121 + 431
+  seed 1: own 0.805 -> 0.291 (drop +0.514, memorised share 0.64); shared 0.956 -> 0.777; whole 0.961 -> 0.769; cross-seed T1 0.74 FLAIR 0.74
+  seed 2: own 0.829 -> 0.274 (drop +0.555, memorised share 0.67); shared 0.957 -> 0.778; whole 0.957 -> 0.714; cross-seed T1 0.70 FLAIR 0.70

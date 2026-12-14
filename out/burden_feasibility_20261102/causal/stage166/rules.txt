@@ -1,0 +1,78 @@
+stage 166, synthetic: 57 entries (parcel, factor) with step A's unique R2 >= 0.30 in both views; held = block reads >= 0.70 of u in both views
+-- per run: held of entries (floor), must entries (burden, ventricle), drop under the held-out shift
+s166: held 21/57 (floor 0); must g09|ventricle! g09|burden! g10|burden; fails; drop +0.101
+s167: held 16/57 (floor 0); must g09|ventricle! g09|burden! g10|burden; fails; drop +0.119
+s168: held 21/57 (floor 0); must g09|ventricle! g09|burden! g10|burden; fails; drop +0.108
+s169: held 16/57 (floor 0); must g09|ventricle! g09|burden! g10|burden; fails; drop +0.115
+s170: held 16/57 (floor 0); must g09|ventricle! g09|burden! g10|burden; fails; drop +0.106
+-- per entry: u (lower view) | components unmoved/moved (lower view) | trained runs' lower-view reads
+g00|brain        u 0.43 | comp 0.43/0.21 | 0.28! 0.36 0.22! 0.26! 0.28!
+g00|thickness    u 0.38 | comp 0.38/0.05 | 0.17! 0.25! 0.09! 0.21! 0.16!
+g00|temporal     u 0.40 | comp 0.40/-0.01 | -0.04! 0.03! -0.02! 0.03! 0.01!
+g00|lr           u 0.91 | comp 0.91/0.71 | 0.40! 0.56! 0.37! 0.49! 0.47!
+g00|sulcal       u 0.43 | comp 0.43/0.05 | 0.37 0.19! 0.36! 0.23! 0.34!
+g01|brain        u 0.45 | comp 0.45/0.15 | 0.32 0.26! 0.27! 0.31! 0.29!
+g01|lr           u 0.93 | comp 0.93/0.75 | 0.40! 0.28! 0.32! 0.44! 0.33!
+g01|sulcal       u 0.36 | comp 0.36/0.00 | 0.33 0.39 0.46 0.34 0.42
+g02|lr           u 0.64 | comp 0.64/0.21 | 0.48 0.48 0.43! 0.45! 0.48
+g02|sulcal       u 0.34 | comp 0.34/-0.00 | 0.29 0.12! 0.27 0.09! 0.24!
+g03|brain        u 0.42 | comp 0.42/0.18 | 0.21! 0.23! 0.22! 0.32! 0.32!
+g03|thickness    u 0.38 | comp 0.38/0.11 | 0.11! 0.19! 0.07! 0.20! 0.31
+g03|temporal     u 0.68 | comp 0.68/0.09 | -0.01! 0.18! -0.02! 0.00! 0.04!
+g03|lr           u 0.89 | comp 0.89/0.66 | 0.32! 0.47! 0.36! 0.51! 0.46!
+g03|sulcal       u 0.58 | comp 0.58/0.06 | 0.38! 0.34! 0.34! 0.28! 0.19!
+g04|brain        u 0.40 | comp 0.40/0.17 | 0.31 0.24! 0.26! 0.25! 0.19!
+g04|lr           u 0.88 | comp 0.88/0.60 | 0.32! 0.32! 0.32! 0.39! 0.33!
+g04|sulcal       u 0.38 | comp 0.38/0.06 | 0.12! 0.15! 0.28 0.17! 0.36
+g05|brain        u 0.47 | comp 0.47/0.18 | 0.29! 0.25! 0.27! 0.33! 0.36
+g05|lr           u 0.93 | comp 0.93/0.73 | 0.34! 0.35! 0.33! 0.33! 0.28!
+g05|sulcal       u 0.37 | comp 0.37/0.05 | 0.35 0.36 0.39 0.39 0.29
+g06|brain        u 0.39 | comp 0.39/0.16 | 0.30! 0.32! 0.33 0.39 0.24!
+g06|thickness    u 0.34 | comp 0.34/0.07 | 0.31 0.27! 0.30 0.39 0.21!
+g06|temporal     u 0.70 | comp 0.70/0.23 | 0.69 0.65 0.69 0.65 0.68
+g06|lr           u 0.88 | comp 0.88/0.65 | 0.23! 0.33! 0.28! 0.31! 0.25!
+g06|sulcal       u 0.54 | comp 0.54/0.04 | 0.34! 0.35! 0.39 0.23! 0.38!
+g07|brain        u 0.46 | comp 0.46/0.19 | 0.31! 0.28! 0.30! 0.28! 0.33!
+g07|lr           u 0.89 | comp 0.89/0.66 | 0.33! 0.30! 0.36! 0.30! 0.27!
+g07|sulcal       u 0.41 | comp 0.41/0.04 | 0.28! 0.29 0.33 0.22! 0.21!
+g08|brain        u 0.45 | comp 0.45/0.17 | 0.42 0.25! 0.34 0.26! 0.35
+g08|lr           u 0.90 | comp 0.90/0.68 | 0.41! 0.44! 0.37! 0.52! 0.28!
+g08|sulcal       u 0.36 | comp 0.36/0.02 | 0.31 0.38 0.36 0.31 0.27
+g09|brain        u 0.49 | comp 0.49/0.21 | 0.31! 0.38 0.30! 0.34! 0.24!
+g09|ventricle    u 0.59 | comp 0.59/0.36 | 0.34! 0.37! 0.34! 0.35! 0.21!
+g09|burden       u 0.56 | comp 0.56/0.07 | 0.02! -0.00! 0.04! 0.04! 0.01!
+g10|brain        u 0.51 | comp 0.51/0.24 | 0.35! 0.26! 0.23! 0.25! 0.28!
+g10|burden       u 0.36 | comp 0.36/0.06 | 0.45 0.38 0.40 0.35 0.44
+g10|lr           u 0.89 | comp 0.89/0.65 | 0.40! 0.29! 0.34! 0.38! 0.25!
+g10|sulcal       u 0.36 | comp 0.36/0.02 | 0.15! 0.09! 0.23! 0.15! 0.12!
+g11|brain        u 0.41 | comp 0.41/0.15 | 0.35 0.31 0.31 0.36 0.27!
+g11|thickness    u 0.33 | comp 0.33/0.07 | 0.30! 0.22! 0.23! 0.35 0.21!
+g11|temporal     u 0.68 | comp 0.68/0.26 | 0.70 0.65 0.71 0.66 0.69
+g11|lr           u 0.90 | comp 0.90/0.67 | 0.41! 0.30! 0.34! 0.24! 0.36!
+g11|sulcal       u 0.61 | comp 0.61/0.08 | 0.38! 0.41! 0.49 0.40! 0.35!
+g12|temporal     u 0.62 | comp 0.62/0.05 | 0.04! -0.02! -0.03! 0.02! 0.00!
+g12|lr           u 0.36 | comp 0.36/0.18 | 0.43 0.46 0.45 0.38 0.41
+g12|sulcal       u 0.54 | comp 0.54/0.04 | 0.31! 0.10! 0.32! 0.21! 0.34!
+g13|brain        u 0.43 | comp 0.43/0.21 | 0.35 0.36 0.29! 0.31 0.29!
+g13|lr           u 0.91 | comp 0.91/0.66 | 0.31! 0.27! 0.36! 0.37! 0.38!
+g13|sulcal       u 0.36 | comp 0.36/0.05 | 0.29 0.23! 0.31 0.21! 0.34
+g14|brain        u 0.36 | comp 0.36/0.19 | 0.17! 0.20! 0.21! 0.32 0.22!
+g14|temporal     u 0.65 | comp 0.65/0.25 | 0.71 0.67 0.70 0.65 0.67
+g14|lr           u 0.84 | comp 0.84/0.56 | 0.30! 0.30! 0.40! 0.33! 0.42!
+g14|sulcal       u 0.52 | comp 0.52/0.03 | 0.40 0.24! 0.39 0.18! 0.28!
+g15|temporal     u 0.70 | comp 0.70/0.26 | 0.67 0.62 0.66 0.63 0.62
+g15|lr           u 0.41 | comp 0.41/0.22 | 0.45 0.36 0.43 0.43 0.35
+g15|sulcal       u 0.53 | comp 0.53/0.07 | 0.29! 0.26! 0.37! 0.27! 0.38!
+rule S166: 0 of 5 runs pass; floors hold a median 0% of entries: parcel training does not give each parcel's content as a block
+rule T166: components drop +0.289, blocks drop +0.108 (median over runs): the trained blocks tolerate the misalignment that costs the components
+  (guard: unmoved level, median lower-view read over the 57 entries: components 0.49, blocks 0.32 (median over runs); T166 is read only when the blocks reach 50% of the components' level)
+described s166: purity median 1.01 (32/32 blocks >= 0.80); TwoNN width median 3.5; whole code holds (kernel) True, floor False
+  curve s166: loss 6.990 -> 3.780 over 20000 steps
+described s167: purity median 1.01 (32/32 blocks >= 0.80); TwoNN width median 3.6; whole code holds (kernel) True, floor False
+  curve s167: loss 7.118 -> 3.869 over 20000 steps
+described s168: purity median 1.01 (32/32 blocks >= 0.80); TwoNN width median 3.5; whole code holds (kernel) True, floor False
+  curve s168: loss 7.054 -> 3.709 over 20000 steps
+described s169: purity median 1.01 (32/32 blocks >= 0.80); TwoNN width median 3.5; whole code holds (kernel) True, floor False
+  curve s169: loss 6.993 -> 4.126 over 20000 steps
+described s170: purity median 1.01 (32/32 blocks >= 0.80); TwoNN width median 3.6; whole code holds (kernel) True, floor False
+  curve s170: loss 7.098 -> 3.715 over 20000 steps

@@ -5,6 +5,8 @@ result): stages 139-143's comparisons at 3 mm and at 2 mm, paired, and the bank'
     python high_res.py score OUT.json MAPS.npz --exports DIR --ae64 NPZ --ae96 NPZ --bank3 DIR --bank2 DIR
         --anchors CSV --freesurfer CSV --manifest CSV --demographics CSV --apoe CSV --plasma CSV --mmse CSV
         --stage141 JSON --flair FLAIR.json                                                        # cluster, CPU
+    python high_res.py c3 OUT.json --exports DIR --ae64 NPZ --ae96 NPZ --bank3 DIR --bank2 DIR
+        --anchors CSV --freesurfer CSV --manifest CSV                                             # cluster, CPU: C3 only
     python high_res.py rules SCORE.json --training JSON --flair JSON --stage140 JSON --stage142 JSON
         --stage143 JSON [--maps MAPS.npz] [--summary TXT] [--figures DIR]                         # PC
 
@@ -216,7 +218,8 @@ def d_statistics(r2, boot, n_measures):
 
 def c3(reps, ids, anchors, freesurfer, manifest, boot_n=None):
     """At k = 5, over the own parts either image reads: D per resolution (the autoencoder's R2 minus the seeds'
-    median, views averaged), its paired difference, and every representation's R2 (for stage 140's replica)."""
+    median, views averaged), its paired difference, and every representation's R2 (for stage 140's replica). Also
+    score the unprojected whole measures (k = 0), so the regional comparison is available at both target definitions."""
     import own_parts as O
     import shared_measures as SM
 
@@ -227,8 +230,16 @@ def c3(reps, ids, anchors, freesurfer, manifest, boot_n=None):
     y_tr, y_he, share, _ = O.own(x_tr, x_he, RULE_K)
     wanted = {k: reps[k] for k in [c for res in RES for c in codes_of(res)] + list(AE.values()) + list(IMAGE.values())}
     r2, boot = O.read(wanted, rows_tr, rows_he, y_tr, y_he, seed=100 + RULE_K, boot_n=boot_n)  # stage 139's resamples
+    whole_tr, whole_he, _, _ = O.own(x_tr, x_he, 0)
+    whole_r2, whole_boot = O.read(wanted, rows_tr, rows_he, whole_tr, whole_he, seed=100, boot_n=boot_n)
+    whole = {**d_statistics(whole_r2, whole_boot, len(names)),
+             "measures": len(names),
+             "subjects": {"train": len(rows_tr), "heldout": len(rows_he)},
+             "r2": {lab: {v: {ro: dict(zip(names, whole_r2[lab][v][ro].tolist())) for ro in A.READOUTS}
+                          for v in VIEWS} for lab in whole_r2}}
     out = d_statistics(r2, boot, len(names))
     return {**out,
+            "whole": whole,
             "measures": len(names), "share": share,
             "subjects": {"train": len(rows_tr), "heldout": len(rows_he)},
             "r2": {lab: {v: {ro: dict(zip(names, r2[lab][v][ro].tolist())) for ro in A.READOUTS} for v in VIEWS}
@@ -309,6 +320,15 @@ def score(out, maps_out, a):
     out.write_text(json.dumps(report, indent=1))
     np.savez_compressed(maps_out, **maps)
     print("SCORE", out, flush=True)
+
+
+def score_c3(out, a):
+    reps, ids = representations(a.exports, a.ae64, a.ae96, a.bank3, a.bank2)
+    report = {"C3": c3(reps, ids, a.anchors, a.freesurfer, a.manifest)}
+    out = Path(out)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(json.dumps(report, indent=1))
+    print("C3 SCORE", out, flush=True)
 
 
 # --- the rules (PC) ------------------------------------------------------------------------------------------------
@@ -460,6 +480,10 @@ def main():
     for name in ("exports", "ae64", "ae96", "bank3", "bank2", "anchors", "freesurfer", "manifest", "demographics",
                  "apoe", "plasma", "mmse", "stage141"):
         s.add_argument(f"--{name}", required=True)
+    c = sub.add_parser("c3", help="score C3 own parts and whole measures only")
+    c.add_argument("out", type=Path)
+    for name in ("exports", "ae64", "ae96", "bank3", "bank2", "anchors", "freesurfer", "manifest"):
+        c.add_argument(f"--{name}", required=True)
     r = sub.add_parser("rules")
     r.add_argument("score", type=Path)
     for name in ("training", "flair", "stage140", "stage142"):
@@ -478,6 +502,8 @@ def main():
         print("FLAIR", counts["dimension"], flush=True)
     elif a.cmd == "score":
         score(a.out, a.maps, a)
+    elif a.cmd == "c3":
+        score_c3(a.out, a)
     else:
         rules(a.score, a.training, a.flair, a.stage140, a.stage142, a.stage143, a.maps, a.summary, a.figures)
 

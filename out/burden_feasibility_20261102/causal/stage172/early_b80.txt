@@ -1,0 +1,18 @@
+stage 172, early read of B80 alone (score.py's code with ARMS = ('b80',), no described part; the full scoring of all ten runs follows and is the record)
+  s166: held 54/57 at 80,000 (floor 0; at 40,000 36); must g09|ventricle g09|burden! g10|burden; fails; width 4.30
+  s167: held 56/57 at 80,000 (floor 0; at 40,000 39); must g09|ventricle g09|burden! g10|burden; fails; width 4.44
+  s168: held 54/57 at 80,000 (floor 0; at 40,000 39); must g09|ventricle g09|burden! g10|burden; fails; width 4.32
+  s169: held 55/57 at 80,000 (floor 0; at 40,000 37); must g09|ventricle g09|burden! g10|burden; fails; width 4.38
+  s170: held 56/57 at 80,000 (floor 0; at 40,000 37); must g09|ventricle g09|burden! g10|burden; fails; width 4.44
+rule R172 (B80 at 80,000; sulcal / lr entries held of 15, by seed 166, 167, 168, 169, 170): 14/15 15/15 14/15 14/15 15/15: the trade was a race: B holds both
+rule L172 (B80 at 80,000): 0 of 5 runs pass; floors hold a median 0%: no
+-- described
+  entries held per factor by seed, 40,000 -> 80,000: brain 12/13/13/12/12 -> 13/13/13/13/13; thickness 4/4/4/4/4 -> 4/4/4/4/4; temporal 4/4/5/4/5 -> 6/7/6/7/7; lr 15/15/15/15/15 -> 15/15/15/15/15; sulcal 0/1/0/1/0 -> 14/15/14/14/15; ventricle 0/1/1/0/0 -> 1/1/1/1/1; burden 1/1/1/1/1 -> 1/1/1/1/1
+  share of u, median over a factor's entries then seeds, 40,000 -> 80,000: brain 1.17 -> 1.26; thickness 1.25 -> 1.68; temporal 0.95 -> 1.09; lr 1.00 -> 1.01; sulcal 0.35 -> 1.08; ventricle 0.69 -> 0.78; burden 0.57 -> 0.66; g09|burden by seed at 80,000: 0.06 0.06 0.03 0.05 0.48
+  held at 40,000 by seed: stage 167's B 36 39 39 37 37; B80 36 39 39 37 37
+  training record (ridge R2, full factor, lower view; steps 20k, 40k, 60k, 80k): lr 0.80 0.87 0.88 0.87; sulcal 0.11 0.34 0.58 0.69; burden 0.52 0.59 0.65 0.69
+  s166: loss 7.16 -> 1.70; g09 5.54 (others 1.11-2.01); g09 cross-view r 0.52
+  s167: loss 7.24 -> 1.64; g09 5.19 (others 1.15-2.03); g09 cross-view r 0.67
+  s168: loss 7.25 -> 1.63; g09 4.95 (others 1.13-2.00); g09 cross-view r 0.42
+  s169: loss 7.19 -> 1.70; g09 5.41 (others 1.13-2.15); g09 cross-view r 0.66
+  s170: loss 7.12 -> 1.69; g09 5.33 (others 1.12-1.93); g09 cross-view r 0.68

@@ -572,6 +572,26 @@ def image_scores(bank):
     return scores
 
 
+def chart_matches_parent(path, chart, meta, ids, parent_export):
+    """A chart's rows must be its parent's subjects in its parent's order (code audit, 3 Dec). Charts adni_width.chart
+    writes since then carry the subject IDs and the parent's training step, and both are checked here; older charts
+    carry neither (False: only their row counts can be checked)."""
+    if "ids_train" not in chart.files:
+        return False
+    same = np.array_equal(chart["ids_train"].astype(str), ids[0]) and np.array_equal(
+        chart["ids_heldout"].astype(str), ids[1]
+    )
+    if not same:
+        raise SystemExit(f"{Path(path).name}: its rows are not its parent's subjects in its parent's order")
+    step = meta.get("parent_step")
+    if step is not None:
+        with np.load(parent_export) as d:
+            have = json.loads(str(d["meta"])).get("step") if "meta" in d.files else None
+        if have is not None and have != step:
+            raise SystemExit(f"{Path(path).name}: charted from its parent at step {step}; the export is at step {have}")
+    return True
+
+
 def representations(codes, floors, chart_dirs, bank):
     """label -> (kind, units, parent or None, code_train (2, n, d), code_heldout (2, m, d)), with the training and
     held-out IDs every representation shares."""
@@ -596,6 +616,7 @@ def representations(codes, floors, chart_dirs, bank):
             raise SystemExit(f"floor {label} has no trained code")
         same_ids(d["ids_train"].astype(str), heldout_ids(d), label + UNTRAINED)
         reps[label + UNTRAINED] = ("floor", d["code_train"].shape[2], label, d["code_train"], heldout_codes(d))
+    legacy = []
     for folder in chart_dirs:
         for path in sorted(Path(folder).glob("*_u*.npz")):
             c = np.load(path)
@@ -606,7 +627,12 @@ def representations(codes, floors, chart_dirs, bank):
             train, held = c["code_train"], c["code_heldout"]
             if train.shape[1] != len(ids[0]) or held.shape[1] != len(ids[1]):
                 raise SystemExit(f"{path.name}: its rows differ from its parent's subjects")
+            if not chart_matches_parent(path, c, meta, ids, codes[parent]):
+                legacy.append(path.name)
             reps[path.stem] = ("chart", int(meta["units"]), parent, train, held)
+    if legacy:
+        print(f"{len(legacy)} chart(s) carry no subject IDs (written before 3 Dec); their rows are taken in their "
+              f"parents' order: {', '.join(legacy)}", flush=True)
     if bank is not None:
         s = image_scores(bank)
         same_ids(s["ids_train"], np.concatenate([s["ids_val"], s["ids_test"]]), "image")

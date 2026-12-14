@@ -1,0 +1,9 @@
+/home/ng24/miniconda3/envs/monai_env/lib/python3.12/site-packages/dateutil/tz/tz.py:37: DeprecationWarning: datetime.datetime.utcfromtimestamp() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.fromtimestamp(timestamp, datetime.UTC).
+  EPOCH = datetime.datetime.utcfromtimestamp(0)
+ast.Num is deprecated and will be removed in Python 3.14; use ast.Constant instead
+.........An input array is constant; the correlation coefficient is not defined.
+...
+----------------------------------------------------------------------
+Ran 12 tests in 5.855s
+
+OK

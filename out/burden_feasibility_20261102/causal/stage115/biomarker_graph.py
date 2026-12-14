@@ -202,11 +202,16 @@ def summarize(graphs, t):
             "tabular edges": adj[:, :t, :t].mean(0).round(4).tolist()}
 
 
-def load_chart(path, n_train, n_held):
+def load_chart(path, n_train, n_held, ids=None):
     c = np.load(path)
     train, held = c["code_train"], c["code_heldout"]
     if train.shape[:2] != (2, n_train) or held.shape[:2] != (2, n_held):
         raise SystemExit(f"{Path(path).name}: its rows differ from its parent's subjects")
+    # charts written since the 3 Dec code audit carry their subjects' IDs; older ones only their row counts
+    if ids is not None and "ids_train" in c.files:
+        same = [np.array_equal(c[f"ids_{part}"].astype(str), i) for part, i in zip(("train", "heldout"), ids)]
+        if not all(same):
+            raise SystemExit(f"{Path(path).name}: its rows are not its parent's subjects in its parent's order")
     return train, held
 
 
@@ -242,7 +247,7 @@ def prepare(scans, manifest, demographics, apoe, plasma, mmse, codes, floors, ch
     names = {u: A.PICKS[u][0] for u in RULED}
     blocks, twin_rho = {}, {}
     for u, name in names.items():
-        code = load_chart(charts[name], len(ids_train), len(ids_held))
+        code = load_chart(charts[name], len(ids_train), len(ids_held), (ids_train, ids_held))
         train, held, twin_rho[u] = shared_directions(floors[name], code[0].shape[2])
         blocks[u] = {"code": code, "twin": (train, held)}
     widths = {u: {kind: int(b[0].shape[2]) for kind, b in kinds.items()} for u, kinds in blocks.items()}

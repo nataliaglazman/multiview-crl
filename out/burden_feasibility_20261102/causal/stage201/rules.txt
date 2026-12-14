@@ -1,0 +1,44 @@
+Stage 201: two remedies for memorisation from the literature, at 2 mm (rules in causal/stage201/NOTES.md)
+subjects: {'train': 1121, 'new': 431}; missing exports: none
+d* (stage 188) 0.027; margin for D (stage 184) 0.030; m_B 0.08; rule A 0.03/0.01/0.03
+
+gate G (C's drops against stage 188's, within 0.005): passes (s42 0.0000, s1 0.0000, s2 0.0000)
+gate A (C's M against stage 187's c20, within 0.002): passes (whole 0.0000, own 0.0000)
+gate T (at least two seeds): X passes, L passes
+   C seed 42: own 0.720 -> 0.230 (drop +0.489, memorised share 0.68); shared 0.974 -> 0.869; whole 0.966 -> 0.820; cross-seed T1 0.86 FLAIR 0.87
+   C seed 1: own 0.572 -> 0.127 (drop +0.445, memorised share 0.78); shared 0.957 -> 0.826; whole 0.959 -> 0.813; cross-seed T1 0.87 FLAIR 0.88
+   C seed 2: own 0.622 -> 0.162 (drop +0.460, memorised share 0.74); shared 0.952 -> 0.831; whole 0.960 -> 0.810; cross-seed T1 0.86 FLAIR 0.86
+   X seed 42: own 0.171 -> 0.083 (drop +0.088, memorised share 0.52); shared 0.845 -> 0.763; whole 0.800 -> 0.676; cross-seed T1 0.83 FLAIR 0.87
+   X seed 1: own 0.057 -> 0.005 (drop +0.052, memorised share 0.91); shared 0.814 -> 0.735; whole 0.799 -> 0.709; cross-seed T1 0.87 FLAIR 0.89
+   X seed 2: own 0.066 -> 0.009 (drop +0.056, memorised share 0.86); shared 0.829 -> 0.751; whole 0.796 -> 0.702; cross-seed T1 0.87 FLAIR 0.89
+   L seed 42: own 0.868 -> 0.156 (drop +0.712, memorised share 0.82); shared 0.981 -> 0.748; whole 0.979 -> 0.705; cross-seed T1 0.80 FLAIR 0.81
+   L seed 1: own 0.869 -> 0.140 (drop +0.729, memorised share 0.84); shared 0.981 -> 0.748; whole 0.981 -> 0.706; cross-seed T1 0.80 FLAIR 0.80
+   L seed 2: own 0.880 -> 0.166 (drop +0.714, memorised share 0.81); shared 0.981 -> 0.757; whole 0.978 -> 0.699; cross-seed T1 0.80 FLAIR 0.79
+
+ARM X (i-Mix (one view mixed between two subjects)): LESS MEMORISATION, NO GAIN IN AGREEMENT
+   RULE B: less memorisation (Δ_B = C's median own-part drop − X's = +0.404); rule M on X alone (described): memorised
+   RULE S: agree less (D = X's median a − C's = -0.039 [-0.048, -0.032]); a K′: X 0.685 (0.661–0.707); C 0.724 (0.699–0.788)
+   RULE A: level (Δ_A = X's M − C's, whole table, all subjects = -0.005 [-0.012, +0.001]); M X 0.180, C 0.185
+
+ARM L (a linear code head): DESCRIBED AS IT COMES (B MORE MEMORISATION; S AGREE LESS; A LEVEL)
+   RULE B: more memorisation (Δ_B = C's median own-part drop − L's = -0.254); rule M on L alone (described): memorised
+   RULE S: agree less (D = L's median a − C's = -0.072 [-0.077, -0.067]); a K′: L 0.652 (0.647–0.678); C 0.724 (0.699–0.788)
+   RULE A: level (Δ_A = L's M − C's, whole table, all subjects = +0.005 [-0.000, +0.011]); M L 0.190, C 0.185
+
+described:
+   M, whole (192 measures): C all 0.185, held-out 0.186; X all 0.180, held-out 0.177; L all 0.190, held-out 0.181 | Δ against C: X all -0.005 [-0.012, +0.001], held-out -0.009 [-0.022, +0.004]; L all +0.005 [-0.000, +0.011], held-out -0.005 [-0.015, +0.003]
+   M, own (37 measures): C all 0.105, held-out 0.094; X all 0.111, held-out 0.093; L all 0.126, held-out 0.112 | Δ against C: X all +0.006 [-0.001, +0.014], held-out -0.001 [-0.014, +0.016]; L all +0.020 [+0.013, +0.027], held-out +0.019 [+0.005, +0.030]
+   C: own part training → new 0.72 → 0.23, 0.57 → 0.13, 0.62 → 0.16; whole code 0.97 → 0.82, 0.96 → 0.81, 0.96 → 0.81
+   X: own part training → new 0.17 → 0.08, 0.06 → 0.00, 0.07 → 0.01; whole code 0.80 → 0.68, 0.80 → 0.71, 0.80 → 0.70
+   L: own part training → new 0.87 → 0.16, 0.87 → 0.14, 0.88 → 0.17; whole code 0.98 → 0.70, 0.98 → 0.71, 0.98 → 0.70
+   64-unit autoencoders predicting each arm (a, kernel | ridge): C 0.739 (0.728–0.749, 9) | 0.596 (0.540–0.615, 9); X 0.680 (0.660–0.695, 9) | 0.614 (0.588–0.616, 9); L 0.711 (0.693–0.729, 9) | 0.679 (0.660–0.694, 9)
+   step 20,000 (top-1 new / training subjects, held-out loss, training loss; X also its i-Mix loss):
+      adni_n4_96_codebatch_predict1_c20_20k_j3_s42: 0.645 / 0.876, 1.104, 0.017
+      adni_n4_96_codebatch_predict1_c20_20k_j3_s1: 0.875 / 0.998, 0.460, 0.020
+      adni_n4_96_codebatch_predict1_c20_20k_j3_s2: 0.929 / 1.000, 0.428, 0.019
+      adni_n4_96_codebatch_predict1_c20_20k_j3_imix_s42: 0.847 / 0.975, 0.715, 0.180, i-Mix 2.484
+      adni_n4_96_codebatch_predict1_c20_20k_j3_imix_s1: 0.804 / 0.962, 0.819, 0.173, i-Mix 2.227
+      adni_n4_96_codebatch_predict1_c20_20k_j3_imix_s2: 0.822 / 0.960, 0.723, 0.173, i-Mix 2.555
+      adni_n4_96_codebatch_predict1_c20_20k_j3_linhead_s42: 0.973 / 1.000, 0.228, 0.013
+      adni_n4_96_codebatch_predict1_c20_20k_j3_linhead_s1: 0.978 / 1.000, 0.160, 0.013
+      adni_n4_96_codebatch_predict1_c20_20k_j3_linhead_s2: 0.975 / 1.000, 0.205, 0.013

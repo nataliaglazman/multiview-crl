@@ -1,0 +1,21 @@
+== Stage 165: why ADNI's crops read their own anatomy weakly; synthetic control first (rule S165)
+-- synthetic: every subject moved up to 2 voxels per axis; own readout, kernel R2, the lower scan
+   crop (own)          A0_unshifted           A0           A1 A2_unshifted           A2           A3           A4
+   V (ventricle   )            +0.93        +0.79        +0.64        +0.98        +0.76        +0.88        +0.98
+   L (burden      )            +0.82        +0.60        +0.58        +0.60        +0.25        +0.74        +0.60
+   T (temporal    )            +0.89        +0.66        +0.61        +0.56        +0.39        +0.69        +0.56
+   C (thickness   )            +0.91        +0.76        +0.69        +0.82        +0.74        +0.71        +0.82
+   median                     +0.90        +0.71        +0.62        +0.71        +0.57        +0.73        +0.71
+   yes  the shift lowers A0 by at least .10
+   NO   A2 or A3 wins back at least half the drop
+   yes  A4 reads within .02 of unshifted A2
+rule S165: fails
+-- revision 1, synthetic: shifts up to 2 voxels; M2 searches up to 3; own readout, kernel R2, the lower scan
+   crop (own)          A0_unshifted           A0           A1           M1           M2   M2 exact  M2 error
+   V (ventricle   )            +0.93        +0.79        +0.64        +0.93        +0.90       0.23       1.0
+   L (burden      )            +0.82        +0.60        +0.58        +0.82        +0.76       0.21       2.0
+   T (temporal    )            +0.89        +0.66        +0.61        +0.89        +0.90       0.02       3.0
+   C (thickness   )            +0.91        +0.76        +0.69        +0.91        +0.88       0.04       2.0
+   median                     +0.90        +0.71        +0.62        +0.90        +0.89
+   A0's drop +0.19; M1 wins back +0.19 (needs +0.15); M2 wins back +0.18 (needs +0.10)
+rule S165r: passes; M2 enters the ADNI rule

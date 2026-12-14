@@ -1,0 +1,10 @@
+CEILING_A T1 single-crop reads: match
+CEILING_A FLAIR single-crop reads: match
+CEILING_A stage 149's records: match
+CEILING_B T1 single-crop reads: match
+CEILING_B FLAIR single-crop reads: match
+CEILING_B stage 149's records: match
+CEILING_C T1 single-crop reads: match
+CEILING_C FLAIR single-crop reads: match
+CEILING_C stage 149's records: match
+parity: passes

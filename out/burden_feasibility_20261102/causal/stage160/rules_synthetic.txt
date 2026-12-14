@@ -1,0 +1,13 @@
+== Stage 160: crop training with learned sharing (Yao et al.); synthetic first (rule S160)
+-- synthetic: crops V L T C, K = 12, seeds [160, 161, 162, 163, 164]
+   seed 160: gates certain 0.12; blocks VLTC×12
+   seed 161: gates certain 0.06; blocks VLTC×12
+   seed 162: gates certain 0.10; blocks VLTC×12
+   seed 163: gates certain 0.04; blocks VLTC×12
+   seed 164: gates certain 0.23; blocks VLTC×12
+   brain                    (V L T C): found in 5 of 5; recovery/floor per seed +0.76/+0.48 +0.77/+0.46 +0.77/+0.48 +0.76/+0.48 +0.76/+0.50
+   ventricle                (V L): found in 0 of 5; recovery/floor per seed   absent     absent     absent     absent     absent  
+   thickness + lr + sulcal  (T C): found in 0 of 5; recovery/floor per seed   absent     absent     absent     absent     absent  
+   burden                   (L): found in 0 of 5 (described); recovery/floor per seed   absent     absent     absent     absent     absent  
+   temporal                 (T): found in 0 of 5 (described); recovery/floor per seed   absent     absent     absent     absent     absent  
+rule S160: it does not

@@ -11,12 +11,15 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 import numpy as np
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))  # the pinned copies come first
 import high_res as H  # noqa: E402
+import own_parts as O  # noqa: E402
+import shared_measures as SM  # noqa: E402
 
 
 def load(name, path):
@@ -132,6 +135,32 @@ class Comparisons(unittest.TestCase):
         self.assertEqual(out["readable"], 20)
         self.assertAlmostEqual(out["D"]["3mm"]["point"], 0.0, places=2)
         self.assertEqual(H.verdict_o2(out["D"]["2mm"]), "reconstruction falls behind")
+
+    def test_c3_scores_whole_measures_alongside_own_parts(self):
+        rng = np.random.default_rng(3)
+        n_train, n_held, n_measures = 80, 40, 12
+        x_train = rng.normal(size=(n_train, n_measures))
+        x_held = rng.normal(size=(n_held, n_measures))
+        reps = stand_in(n_train, n_held, seed=4)
+        for label in H.IMAGE.values():
+            all_x = np.concatenate([x_train, x_held])
+            features = np.column_stack([all_x, rng.normal(size=(n_train + n_held, 8))])
+            views = np.stack([features + 0.01 * rng.normal(size=features.shape) for _ in H.VIEWS])
+            reps[label] = ("image", features.shape[1], None, views[:, :n_train], views[:, n_train:])
+        names = [f"measure_{i}" for i in range(n_measures)]
+        rows_train, rows_held = np.arange(n_train), np.arange(n_held)
+        table = (names, rows_train, rows_held, x_train, x_held, {}, [])
+        ids = (np.array([f"train_{i}" for i in rows_train]), np.array([f"held_{i}" for i in rows_held]))
+        with patch.object(H.A, "load_anchors", return_value=({}, set(), None)), \
+                patch.object(SM, "raw_measures", return_value=({}, [], None)), \
+                patch.object(O, "table", return_value=table):
+            out = H.c3(reps, ids, "anchors.csv", "freesurfer.csv", "manifest.csv", boot_n=4)
+
+        whole = out["whole"]
+        self.assertEqual(whole["measures"], n_measures)
+        self.assertEqual(whole["subjects"], {"train": n_train, "heldout": n_held})
+        self.assertEqual(set(whole["r2"]["ae96"]["T1"]["kernel"]), set(names))
+        self.assertNotEqual(whole["r2"]["ae96"]["T1"]["kernel"], out["r2"]["ae96"]["T1"]["kernel"])
 
 
 def write(path, rows):
