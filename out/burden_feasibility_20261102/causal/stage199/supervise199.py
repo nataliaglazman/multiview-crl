@@ -12,6 +12,7 @@ region_adni (load_work, column_groups, unique_parts, bank_index) and stage 179's
 
     python supervise199.py OUT.json --work WORK --bank BANK --cached156 SCORE156.json --preds PREDS.npz
         [--exports156 ... --freesurfer ...] [--jobs 16] [--subjects-from-bank] [--steps 4000] [--every 250]
+        [--gauge batch|running] [--readout pooled|dense]
     python supervise199.py rules OUT.json [--summary TXT]
 """
 
@@ -30,6 +31,7 @@ GAIN, VENT_CHECK = 0.05, 0.13
 UNITS, BATCH, SHIFT, DEGREES = 20, 32, 3.0, 3.0
 STEPS, EVERY, INNER, INNER_SEED, MODEL_SEED = 4000, 250, 0.10, 199, 42
 RESAMPLES, RESAMPLE_SEED = 1000, 199
+MAP_CHANNELS, DENSE_HIDDEN, DENSE_DOWNSAMPLE, DENSE_GRID = 64, 100, 2, 6  # amendment A2: 24^3 map -> 6^3, flattened
 STRETCH_197 = {"MTL": 0.167, "DGM": 0.391}  # stage 197's stretch maps (described)
 CEILING_191 = {"MTL": 0.32, "DGM": 0.51}  # stage 191: group-median agreement of two segmenters (described)
 
@@ -122,9 +124,10 @@ def load_images(bank, subjects, where):
 
 
 class Net:
-    """Stage 131's recipe network for the T1 view: backbone (widened), TailCode (view 0), 20-unit code, linear map."""
+    """Stage 131's recipe network for the T1 view: backbone (widened), TailCode (view 0), 20-unit code, linear map.
+    readout="dense" (amendment A2): models.dense_readout's DenseReadout3d replaces TailCode and its head, same code width."""
 
-    def __init__(self, bank, outputs, device):
+    def __init__(self, bank, outputs, device, gauge="batch", readout="pooled"):
         import torch
         from torch import nn
 
@@ -139,10 +142,18 @@ class Net:
         W.widen_input(model)
         latent = UNITS + args.latent_dim - args.content_channels
         self.backbone = model.encoder.to(device)
-        self.pool = W.TailCode(W.interior_cells(bank), latent=latent, units=UNITS).to(device)
+        if readout == "dense":
+            from models.dense_readout import DenseReadout3d
+
+            self.pool = None
+            self.dense = DenseReadout3d(MAP_CHANNELS, DENSE_HIDDEN, UNITS, downsample=DENSE_DOWNSAMPLE,
+                                        grid=DENSE_GRID).to(device)
+        else:
+            self.pool = W.TailCode(W.interior_cells(bank), latent=latent, units=UNITS, gauge=gauge).to(device)
+            self.dense = None
         self.readout = nn.Linear(UNITS, outputs).to(device)
         self.lr, self.clip = args.lr, args.grad_clip
-        self.modules = (self.backbone, self.pool, self.readout)
+        self.modules = (self.backbone, self.pool or self.dense, self.readout)
 
     def parameters(self):
         return [p for m in self.modules for p in m.parameters()]
@@ -160,6 +171,8 @@ class Net:
 
     def __call__(self, x):
         h = self.backbone(x)
+        if self.dense is not None:
+            return self.readout(self.dense(h))
         code = self.pool.head(self.pool.pooled_view(h, 0))[:, :UNITS]
         return self.readout(code)
 
@@ -176,7 +189,8 @@ def predict(net, x, rows, device, batch=BATCH):
     return np.concatenate(out).astype(np.float64)
 
 
-def train_fold(bank, x, t, weights, train_rows, inner_rows, device, steps, every, fold):
+def train_fold(bank, x, t, weights, train_rows, inner_rows, device, steps, every, fold, gauge="batch",
+               readout="pooled"):
     """One fold: the kept state's net, the training columns' mean and SD, and what training did."""
     import torch
 
@@ -184,7 +198,7 @@ def train_fold(bank, x, t, weights, train_rows, inner_rows, device, steps, every
 
     mean, sd = t[train_rows].mean(0), t[train_rows].std(0)
     ts = (t - mean) / sd
-    net = Net(bank, t.shape[1], device)
+    net = Net(bank, t.shape[1], device, gauge, readout)
     opt = torch.optim.AdamW(net.parameters(), lr=net.lr)
     w = torch.as_tensor(weights, dtype=torch.float32, device=device)
     rng = np.random.default_rng(MODEL_SEED + fold)
@@ -257,13 +271,15 @@ def score(out, a):
     x = load_images(a.bank, subjects, R.bank_index(a.bank))
     print(f"images: {x.shape} in memory", flush=True)
     device = "cuda" if torch.cuda.is_available() else "cpu"
-    report.update(device=device, gpu=torch.cuda.get_device_name(0) if device == "cuda" else None)
+    report.update(device=device, gpu=torch.cuda.get_device_name(0) if device == "cuda" else None, gauge=a.gauge,
+                  readout=a.readout)
     p = np.zeros_like(t)
     fold_of = np.zeros(len(t), int)
     info = []
     for k, held in enumerate(folds(len(t))):
         train_rows, inner_rows = inner_split(np.setdiff1d(np.arange(len(t)), held), INNER_SEED + k)
-        net, mean, sd, fit, fi = train_fold(a.bank, x, t, weights, train_rows, inner_rows, device, a.steps, a.every, k)
+        net, mean, sd, fit, fi = train_fold(a.bank, x, t, weights, train_rows, inner_rows, device, a.steps, a.every, k,
+                                            a.gauge, a.readout)
         p[held] = predict(net, x, held, device) * sd + mean
         fold_of[held] = k
         fi["train_r2"] = group_reads(t[train_rows], fit, owner)
@@ -289,7 +305,9 @@ def score(out, a):
 def rules(path, summary=None):
     rep = json.loads(Path(path).read_text())
     lines = [f"== Stage 199, ADNI: stage 131's 2 mm encoder (T1, 20-unit code) trained with FreeSurfer's own parts as "
-             f"labels; five folds over {rep.get('subjects', '?')} subjects; a diagnostic, never the method"]
+             f"labels; five folds over {rep.get('subjects', '?')} subjects; readout {rep.get('readout', 'pooled')}"
+             f"{'' if rep.get('readout') == 'dense' else ', TailCode gauge ' + rep.get('gauge', 'batch')}; "
+             f"a diagnostic, never the method"]
     if "reads" in rep:
         iv = rep["intervals"]
         for g in READ:
@@ -340,6 +358,10 @@ def main(argv=None):
     p.add_argument("--jobs", type=int, default=16)
     p.add_argument("--steps", type=int, default=STEPS)
     p.add_argument("--every", type=int, default=EVERY)
+    p.add_argument("--gauge", choices=("batch", "running"), default="batch",
+                   help="TailCode's gauge (amendment A1: running, the same normalization in training and at test)")
+    p.add_argument("--readout", choices=("pooled", "dense"), default="pooled",
+                   help="pooled: stage 131's TailCode; dense (amendment A2): DenseReadout3d, no position averaged")
     p.add_argument("--subjects-from-bank", action="store_true", help="PC stand-in test only")
     a = p.parse_args(argv)
     score(a.out, a)

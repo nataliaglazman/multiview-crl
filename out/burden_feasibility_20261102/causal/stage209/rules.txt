@@ -1,0 +1,23 @@
+Stage 209 (rules in causal/stage209/NOTES.md)
+subjects: {"ashs": {"bank subjects with an ASHS row": 1613, "within the window": 1402, "with all core volumes": 1383, "QC at least 2 on both sides": 1203, "of them on the bank's own T1 image": 1088}, "ashs_qc_levels": {"1": 137, "4": 412, "0": 23, "3": 433, "2": 358, "-1": 2, "unrated": 18}, "tau": {"bank subjects with a flortaucipir scan (image QC 1)": 1124, "within the window": 637}, "subfields (ASHS, table, acquisition)": 778, "tau (tau, table, acquisition)": 417}
+simulation (n 778): 80 null runs, base R2 0.384; m_G -0.0102, m_P 0.0085
+  null verdicts (G2 / G1 / P): {'adds nothing detectable / adds nothing detectable / does not': 72, 'adds nothing detectable / adds nothing detectable / carries': 4, 'unresolved / unresolved / does not': 1, 'adds nothing detectable / unresolved / does not': 1, 'unresolved / adds nothing detectable / does not': 2}
+  power: {"P at 0.02": {"runs": 20, "carries": 1.0}, "P at 0.05": {"runs": 20, "carries": 1.0}, "G at 0.05": {"runs": 20, "adds (C2 and C1)": 1.0}}
+gates I, S, T pass; base R2 (FreeSurfer's table, ASHS ICV, acquisition) mean 0.391, per target 0.57 0.62 0.40 0.26 0.36 0.32 0.14 0.63 0.61 0.39 0.27 0.29 0.33 0.28
+gain over the base, G: C2 -0.0103 [-0.0212, -0.0015], C1 -0.0043 [-0.0145, +0.0033], A2 -0.0067 [-0.0157, +0.0017], A1 -0.0051 [-0.0133, +0.0025]
+  per seed {"C2": [-0.0092, -0.0112, -0.0092], "C1": [-0.0024, -0.0051, -0.0056], "A2": [-0.0064, -0.0069, -0.0064], "A1": [-0.0052, -0.0051, -0.0051]}
+  P +0.0100 [+0.0050, +0.0162]; per 1 mm seed {"42": 0.0113, "1": 0.01, "2": 0.0079}
+RULE G, 2 mm: ADDS NOTHING DETECTABLE
+RULE G, 1 mm: UNRESOLVED
+RULE P: CARRIES
+READING: DESCRIBED AS IT COMES
+described:
+  delta (G C1 - G C2) +0.0060 [+0.0011, +0.0107]; D 2mm -0.0036 [-0.0115, +0.0043], 1mm +0.0009 [-0.0059, +0.0068]
+  gain per target (LEFT_CA1, LEFT_DG, LEFT_SUB, LEFT_ERC, LEFT_BA35, LEFT_BA36, LEFT_PHC, RIGHT_CA1, RIGHT_DG, RIGHT_SUB, RIGHT_ERC, RIGHT_BA35, RIGHT_BA36, RIGHT_PHC):
+    C2: -0.019 -0.016 -0.009 +0.003 -0.002 -0.008 -0.036 -0.028 -0.019 -0.005 +0.010 -0.014 +0.006 -0.008
+    C1: -0.017 -0.005 -0.006 +0.009 +0.005 +0.002 -0.024 -0.021 -0.013 -0.007 +0.014 -0.012 +0.021 -0.004
+    A2: -0.012 -0.013 -0.003 +0.003 +0.004 +0.016 -0.050 -0.017 -0.012 +0.004 +0.011 -0.018 +0.012 -0.018
+    A1: -0.013 -0.013 -0.005 +0.005 +0.006 +0.019 -0.042 -0.017 -0.011 +0.006 +0.017 -0.021 +0.018 -0.020
+  the code alone (R2, not adjusted): C2 0.191, C1 0.192, A2 0.201, A1 0.199
+  tau (417 subjects): base R2 0.22 0.29; G C2 -0.0329 [-0.0623, -0.0011], C1 -0.0287 [-0.0590, +0.0007], A2 -0.0277 [-0.0564, +0.0014], A1 -0.0242 [-0.0515, +0.0047]; P +0.0118 [-0.0062, +0.0278]
+  time: {"subfields": 100, "tau": 15} s

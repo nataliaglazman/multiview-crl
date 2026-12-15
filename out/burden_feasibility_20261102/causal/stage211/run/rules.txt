@@ -1,0 +1,23 @@
+== Stage 211, ADNI: 3DINO-ViT (pretrained on about 100,000 3D scans), frozen; each GEO16 grid parcel's tokens read side by side (amendment A1); 1019 subjects
+-- checks: subjects rebuilt; the intensity bar recomputed (MT-MTL 0.0832 vs 0.0832, DG-DGM 0.1372 vs 0.1372); weights 7e1c1504b52a as the PC's, fixed-volume tokens within 2.6e-06 (torch 2.3.1+cu121 on Tesla V100-SXM2-32GB, PC 2.0.0+cu117); VENT raw 0.77 from GEO16_02 (needs .50)
+-- box [80, 96, 79] bank voxels; a token covers about 24 mm; 266 brain tokens, 10-20 per parcel (each parcel overlaps 30-42)
+-- unique parts, VENT, MTL, DGM in each column: best GEO16 parcel, tokens side by side (the rule) | described: best averaged parcel (AVG16), every brain token (ALL), class token, mean token
+   model                               dense parcel (the rule)                                 averaged parcel                     ALL                     CLS                    MEAN
+   pretrained      +0.317 (02)     +0.086 (09)     +0.094 (02)     +0.294 (14)     +0.055 (10)     +0.112 (02)  +0.193  +0.029  +0.032  +0.135  +0.005  +0.021  +0.171  +0.012  +0.031
+   twin0           +0.296 (02)     +0.073 (09)     +0.042 (02)     +0.149 (02)     +0.015 (09)     +0.030 (02)  +0.213  +0.030  +0.051  +0.058  -0.002  +0.008  +0.032  -0.001  +0.000
+   twin1           +0.302 (02)     +0.077 (09)     +0.040 (02)     +0.147 (02)     +0.014 (09)     +0.030 (02)  +0.214  +0.031  +0.052  +0.064  -0.002  +0.015  +0.035  -0.002  -0.001
+   twin2           +0.305 (02)     +0.071 (09)     +0.043 (02)     +0.131 (02)     +0.014 (10)     +0.033 (02)  +0.209  +0.030  +0.054  +0.056  -0.001  +0.000  +0.045  -0.003  +0.002
+   T1              +0.213 (14)     +0.066 (09)     +0.032 (02)                                                                                                                        
+   null            +0.000 (08)     -0.001 (11)     +0.000 (05)                                                                                                                        
+-- raw parts, VENT, MTL, DGM in each column: best GEO16 parcel, tokens side by side (the rule) | described: best averaged parcel (AVG16), every brain token (ALL), class token, mean token
+   model                               dense parcel (the rule)                                 averaged parcel                     ALL                     CLS                    MEAN
+   pretrained      +0.767 (02)     +0.366 (09)     +0.470 (02)     +0.731 (02)     +0.342 (10)     +0.484 (02)  +0.699  +0.292  +0.410  +0.665  +0.222  +0.357  +0.682  +0.276  +0.409
+   twin0           +0.743 (02)     +0.290 (10)     +0.402 (02)     +0.634 (02)     +0.196 (10)     +0.336 (02)  +0.703  +0.288  +0.423  +0.552  +0.141  +0.341  +0.382  +0.118  +0.321
+   twin1           +0.750 (02)     +0.292 (10)     +0.398 (02)     +0.637 (02)     +0.190 (09)     +0.346 (02)  +0.704  +0.289  +0.425  +0.563  +0.143  +0.350  +0.391  +0.122  +0.321
+   twin2           +0.748 (02)     +0.289 (10)     +0.401 (02)     +0.628 (02)     +0.202 (10)     +0.339 (02)  +0.702  +0.289  +0.424  +0.547  +0.140  +0.340  +0.385  +0.113  +0.320
+   T1              +0.698 (02)     +0.247 (09)     +0.383 (02)                                                                                                                        
+   null            +0.000 (08)     +0.000 (09)     +0.000 (05)                                                                                                                        
+-- beside: anatomical T1 components MTL 0.083, DGM 0.137; our 20-unit codes about 0 for both; stage 179's label-free dense code MTL .04-.05, DGM .01-.03; two segmenters (stage 191) MTL 0.32, DGM 0.51
+rule R211 MTL: 3DINO +0.086 [+0.065, +0.105] (GEO16_09) against twin +0.073 (GEO16_09; gain +0.013 [-0.003, +0.029]) and the T1 bar 0.083; needs 0.133 -> no; selection null's best -0.001
+rule R211 DGM: 3DINO +0.094 [+0.074, +0.114] (GEO16_02) against twin +0.042 (GEO16_02; gain +0.053 [+0.037, +0.069]) and the T1 bar 0.137; needs 0.187 -> no; selection null's best +0.000
+rule R211: it does not

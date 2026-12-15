@@ -9,7 +9,13 @@
    of the report is there, no ID-like string appears and the rules print. The VENT check is computed but not enforced
    at n = 112 and 40 steps; the reads mean nothing (the stand-in's own parts are sub-voxel by design).
 5. The network learns: on the same stand-in images, three targets read straight off the images (brain voxels, bright
-   and dark voxel sums) reach a held-out R² of at least .80 in every group within 400 steps of one fold.
+   and dark voxel sums) reach a held-out R² of at least .80 in every group within 400 steps of one fold, with either
+   gauge.
+6. Amendment A1: with the running gauge, the trained network's predictions in training mode and in evaluation mode
+   agree (largest gap under 5% of each output's SD). The gap with the BatchNorm gauge is printed beside it.
+7. Amendment A2: the dense readout runs end to end (the report and rules name it), learns the easy targets (held-out
+   R² at least .80) and computes the same in both modes. The stand-in's 40^3 input gives a 10^3 map, 2^3 after the
+   two stride-2 convolutions, so the test flattens a 2^3 grid (the job: 6^3 at 96^3).
 
     python test_supervise199.py OUT_DIR
 """
@@ -74,27 +80,32 @@ def test_images(bank):
     print("images: each subject's T1 and residual in its own row")
 
 
-def test_end_to_end(out):
-    bank, work = T7.build(out)
-    add_residuals(bank)
-    test_images(bank)
+def test_end_to_end(out, readout="pooled"):
+    name = "score.json" if readout == "pooled" else f"score_{readout}.json"
+    bank, work = out / "bank", out / "work"
+    if readout == "pooled":
+        bank, work = T7.build(out)
+        add_residuals(bank)
+        test_images(bank)
     SV.VENT_CHECK = -10.0
-    SV.main([str(out / "score.json"), "--work", str(work), "--bank", str(bank), "--cached156",
+    SV.main([str(out / name), "--work", str(work), "--bank", str(bank), "--cached156",
              str(out / "stage156_score.json"), "--preds", str(out / "preds.npz"), "--jobs", "8", "--steps", "40",
-             "--every", "20", "--subjects-from-bank"])
-    SV.main(["rules", str(out / "score.json"), "--summary", str(out / "rules.txt")])
-    rep = json.loads((out / "score.json").read_text())
+             "--every", "20", "--subjects-from-bank", "--gauge", "running", "--readout", readout])
+    SV.main(["rules", str(out / name), "--summary", str(out / f"rules_{readout}.txt")])
+    rep = json.loads((out / name).read_text())
     for part in ("reads", "columns", "components", "intervals", "folds", "checks", "r199"):
         assert part in rep, f"the report lacks {part}"
-    assert len(rep["columns"]) == 26 and len(rep["folds"]) == 5
+    assert len(rep["columns"]) == 26 and len(rep["folds"]) == 5 and rep["readout"] == readout
+    text = (out / f"rules_{readout}.txt").read_text()
+    assert ("readout dense;" in text) if readout == "dense" else ("TailCode gauge running" in text), text[:300]
     assert "_S_" not in json.dumps(rep), "an ID-like string in the report"
     import warm as W
     import hashlib
     assert hashlib.sha256(Path(W.__file__).read_bytes()).hexdigest()[:12] == "69506dc92387", W.__file__
-    print("end to end: passes;", rep["r199"]["verdict"], "(stand-in, n = 112, 40 steps)")
+    print(f"end to end ({readout}): passes;", rep["r199"]["verdict"], "(stand-in, n = 112, 40 steps)")
 
 
-def test_learns(out):
+def test_learns(out, gauge, readout="pooled"):
     import region_adni as R
 
     bank = out / "bank"
@@ -107,10 +118,34 @@ def test_learns(out):
     weights = np.repeat([1 / 36, 1 / 24, 1 / 18], [12, 8, 6])
     held = SV.folds(len(t))[0]
     train_rows, inner_rows = SV.inner_split(np.setdiff1d(np.arange(len(t)), held))
-    net, mean, sd, _, _ = SV.train_fold(bank, x, t, weights, train_rows, inner_rows, "cpu", 400, 100, 0)
+    net, mean, sd, _, _ = SV.train_fold(bank, x, t, weights, train_rows, inner_rows, "cpu", 400, 100, 0, gauge,
+                                        readout)
     reads = SV.group_reads(t[held], SV.predict(net, x, held, "cpu") * sd + mean, owner)
     assert min(reads.values()) >= 0.80, reads
-    print("learns: image-read targets reach held-out R²", {g: round(v, 2) for g, v in reads.items()})
+    print(f"learns ({readout}, {gauge} gauge): image-read targets reach held-out R²", {g: round(v, 2) for g, v in reads.items()})
+    return mode_gap(net, x, train_rows[:64])
+
+
+def mode_gap(net, x, rows):
+    """Largest |training-mode - evaluation-mode| prediction over the rows, per output in units of its evaluation-mode
+    SD. The training-mode pass runs on a copy whose running averages are frozen (momentum 0), so it measures how the
+    two modes normalize, not the 1% update a training step makes to the averages (the first version of this check
+    let that update in: 0.117 SD with the running gauge, test_supervise199_a1_run1.log)."""
+    import copy
+
+    import torch
+
+    at_test = SV.predict(net, x, rows, "cpu")
+    twin = copy.deepcopy(net)
+    if twin.pool is not None:
+        twin.pool.momentum = 0.0
+        for g in twin.pool.gauges:
+            g.momentum = 0.0
+    twin.train(True)
+    with torch.no_grad():
+        in_training = np.concatenate([twin(torch.from_numpy(x[rows[i:i + SV.BATCH]].astype(np.float32))).numpy()
+                                      for i in range(0, len(rows), SV.BATCH)])
+    return float((np.abs(in_training - at_test).max(0) / at_test.std(0)).max())
 
 
 if __name__ == "__main__":
@@ -119,6 +154,15 @@ if __name__ == "__main__":
     os.environ.setdefault("OMP_NUM_THREADS", "8")
     test_readout()
     test_verdicts()
+    SV.DENSE_GRID = 2
     test_end_to_end(out)
-    test_learns(out)
+    test_end_to_end(out, "dense")
+    gap_running = test_learns(out, "running")
+    gap_batch = test_learns(out, "batch")
+    print(f"modes: training vs evaluation gap {gap_running:.4f} SD with the running gauge, {gap_batch:.4f} SD with the "
+          "BatchNorm gauge")
+    assert gap_running < 0.05, gap_running
+    gap_dense = test_learns(out, "batch", "dense")
+    print(f"modes: training vs evaluation gap {gap_dense:.4f} SD with the dense readout")
+    assert gap_dense < 0.05, gap_dense
     print("TEST SUPERVISE199 PASSES")

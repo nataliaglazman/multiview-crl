@@ -1,0 +1,10 @@
+copy 74ad37258a12 original 69506dc92387
+flags off: largest difference 0; reports equal
+neutral scale 1: largest difference from the original 0
+neutral decay .01: largest difference from the original 0
+neutral dropout 0: largest difference from the original 0
+arm N --backbone-scale 0.5: trains (difference inf) True; reloads for export True
+arm W --weight-decay 0.1: trains (difference 0.0236) True; reloads for export True
+arm D --head-dropout 0.2: trains (difference 0.665) True; reloads for export True
+arm R --recon-weight auto: trains (difference 0.02) True; reloads for export True; weight logged and decoders saved True
+CHECK COPY PASSES

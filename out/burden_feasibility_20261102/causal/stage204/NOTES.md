@@ -47,3 +47,29 @@
   stays about flat: Δ_E about +.01, s* late. Reason: stage 201 found agreement unmoved when memorisation was removed.
 - **Runs as** one CPU Run:ai job reading the exports where they are; only aggregates come back. The job needs the
   user's OK.
+- **Built (14 Dec, multiview-crl-b9; no result seen).**
+  - `agree_curve.py` (ebcb816972b3): `score` on the cluster (each step's three U seeds and R, then L, through stage 202's
+    unchanged copies of `seed_stability.py` daf32adad324 and `batches.py` 101e156ede24); `rules` on the PC. Gate R's
+    value is stage 189's U cell (kernel a, median .7239, `causal/stage189/score.json`). s_L comes from stage 193's
+    `score.json` evaluations (the held-out InfoNCE every 2,000 steps).
+  - `test_agree_curve.py`: 5 tests pass (rules E and L on made-up curves, s_L, end to end on stand-in exports with
+    fake IDs).
+  - `job_s204.sh`, `submit_s204.sh` (submits `burden-s204`, CPU only, waits, copies back aggregates checked for subject
+    IDs, reads the rules). Dry run passes: 40 exports and stage 193's score.json on the cluster, runai logged in.
+    Not submitted: needs the user's OK.
+- **Scored 14 Dec 10:29–10:36 (`burden-s204`), read 10:40 (multiview-crl-b9).** `rules.txt`. The submit script's
+  copy-back step had a bug (a file with no subject ID made `grep -c` exit 1, which also printed "missing"); fixed in
+  `submit_s204.sh` and the three aggregates copied by hand with the same check (0 ID-shaped lines each).
+  - **Gates R and T pass** (a at 20,000 .7214 against stage 189's .7239).
+  - **RULE E: AGREEMENT FALLS LATE.** The seeds agree most at step 10,000 (a .786) and lose it after: Δ_E +.064
+    [+.059, +.071] against step 20,000 (.721), s* chosen again in each resample. a rises from .58 at 2,000 to .78 by
+    8,000, holds to 12,000, then falls every 2,000 steps.
+  - **RULE L: NO HELP.** Each seed's held-out InfoNCE is lowest at 18,000 or 20,000, so stopping on it keeps the late,
+    less-agreeing code (Δ_L −.005 [−.006, −.003]).
+  - **Reading: an earlier code agrees more, but no label-free signal finds it.** Expectation (level) wrong.
+  - Described: anatomy (stage 193's M) is .162 at 10,000 and .181 at 20,000, so stopping at the agreement peak would
+    trade about .02 of anatomy (under rule A's .03 margin, not tested here). The variance-weighted agreement P falls
+    from .87 to .72 throughout; the ridge a keeps rising (.44 → .63); directions shared at .9 peak at 7 (6,000–8,000)
+    and fall to 5. Memorisation (the own-part drop) grows throughout (.04 → .40), rank correlation with a +.14: the two
+    do not move together, as across stage 201's arms. R (the code-batch replica) onto the uniform seeds follows the
+    same rise and fall (peak .777 at 14,000).

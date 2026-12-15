@@ -41,3 +41,10 @@
   lines and the reconstruction loss.
 - **Expectation (before results), low confidence:** agreement at a cost to fine anatomy: D about +.08, Δ_A level,
   Δ_F about −.02, memorisation less (Δ_B about +.10).
+- **Built (14 Dec, multiview-crl-b9; no run).** Arm R runs from stage 205's files: the same `warm.py` (74ad37258a12;
+  `--recon-weight auto`: two `ReconDecoder`s, stage 144's decoder; the weight set at step 1 to the global term's
+  value over the reconstruction term's, logged and saved with the decoders in each checkpoint), `job_train.sh R SEED`,
+  stage 205's scoring job and `remedies.py` (stage 206's reading for R), and `submit_s205.sh`. Its runs write under
+  `adni/stage206/` on the cluster; the rules are read into `causal/stage205/rules.txt` with stage 205's arms.
+- **Submitted 14 Dec 12:27 (multiview-crl-b9)** with stage 205 (see its notes): `burden-s206-r-s{42,1,2}`, A100; scored and read by stage 205's `wait_s205.sh`.
+- **Resubmitted 14 Dec 17:50** with stage 205 (see its notes): any GPU type, a preempted run restarts from step 0.

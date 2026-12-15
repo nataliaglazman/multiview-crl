@@ -51,3 +51,23 @@
   autoencoders' a onto each arm; each run's step-20,000 lines.
 - **Expectation (before results), low confidence:** N memorises less (Δ_B about +.10) with no gain in agreement and a
   small cost to the own parts; W no effect; D memorises a little less, below the margin.
+- **Built (14 Dec, multiview-crl-b9; no run).**
+  - `warm.py` (74ad37258a12): stage 202's copy (9cfc714e6a5f) with four flags, off by default: `--backbone-scale` (the
+    backbone's hidden and residual channels scaled before it is built; TailCode takes the map's channels),
+    `--weight-decay` (AdamW's), `--head-dropout` (dropout on the gauged pooled vector and after the head's LeakyReLU, so
+    the Linear layers keep their state keys), and stage 206's `--recon-weight`. One copy serves both stages
+    (`stage206/warm.py` is the same file).
+  - `export205.py` (9bcef493d139): stage90/adni_width.py's export with the copy imported as warm; for a scaled run it first
+    sets `warm.run_args` and TailCode's default channels from the run's report, so code_audit.load_run rebuilds it.
+  - `check_copy.py`: flags off and the neutral settings (scale 1, decay .01, dropout 0) must leave the cluster
+    original's model exactly; each arm must train and reload for export. Running on the PC (CPU, slow under another
+    session's load); `submit_s205.sh` refuses until `check_copy.txt` says it passes for this copy.
+  - `remedies.py` (19bbd6f91eab): stage 202's with arms C, N, W, D, R and each stage's reading; rule B is a rule for N, W and D.
+    `test_remedies.py`: 12 tests pass (stage 202's, adapted).
+  - `job_train.sh ARM SEED`, `job_s205_score.sh` (one scoring job for both stages), `submit_s205.sh` (twelve A100
+    jobs: `burden-s205-{n,w,d}-s{42,1,2}`, `burden-s206-r-s{42,1,2}`), `wait_s205.sh` (scores and reads the rules into
+    `causal/stage205/rules.txt`). Dry run passes; submitted 14 Dec 12:27 (below).
+- **Submitted 14 Dec 12:27 (multiview-crl-b9), with the user's "sure let's submit".** `check_copy.txt` passes (flags off and the neutral settings: largest difference from the cluster original 0; N, W, D and R each train and reload for export; R's weight is logged and its decoders saved). The dry run passes. Twelve A100 jobs: `burden-s205-{n,w,d}-s{42,1,2}` and stage 206's `burden-s206-r-s{42,1,2}`. `wait_s205.sh` (PID in `wait.pid`, log `wait.log`) submits `burden-s205-score` when they end and reads the rules into `rules.txt`.
+- **14 Dec 17:40:** N s1, N s2, W s1 and W s42 were preempted at 14:29 by another project's job; the retries refused the partial folders and the watcher marked them failed. N s42 and D s1 run; the rest wait for GPUs. A restart needs the user's OK.
+- **Resubmitted 14 Dec 17:50 (user's "yes" and "maybe dont require them to run on an a100"):** `job_train.sh` (f92a571b4cba) now moves a preempted run's partial folder to `adni/preempted/` and trains again from step 0. `resubmit_s205.sh` resubmitted the ten jobs not running, with any GPU (A100 or V100-32GB; ~10 GB used); N s42 and D s1 continue on A100. Deviation, named before results: C (stage 131) trained on A100, so some arm seeds may run on a different GPU type; floating-point differences between GPUs are of the order of run-to-run noise, not a change of recipe. Each run's GPU is in its job log and will be listed with the results.
+- **23:42:** N s42 and D s1 were also preempted (17:39); resubmitted with any GPU from step 0 on the user's OK. All twelve now run with the job script that restarts a preempted run.

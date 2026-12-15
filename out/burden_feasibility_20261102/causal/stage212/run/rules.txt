@@ -1,0 +1,39 @@
+== Stage 212, ADNI: T1 intensities through learned parcels (Ward, by co-variation over training subjects) and grid boxes (k-means on coordinates); 1019 subjects
+-- checks: subjects rebuilt; GEO16 reproduces stage 156's; fast readout = kernel_r2 on 156 columns (largest difference 6.7e-15); GEO64 = stage 200 (largest difference 3.1e-05); WARD's VENT raw 0.66 (need 0.50)
+-- parcel sizes (voxels): GEO64 64 parcels, 3982-5144 (median 4583); GEO128 128 parcels, 1888-2511 (median 2274); GEO256 256 parcels, 989-1295 (median 1135); WARD64 64 parcels, 277-30095 (median 3488); WARD128 127 parcels, 277-12172 (median 1880); WARD256 253 parcels, 270-10671 (median 1001); TIS64 177 parcels, 270-4062 (median 1233)
+-- not read (under 256 voxels): WARD128 1, WARD256 3, TIS64 15
+-- unique: chosen on training folds | plain best parcel
+   set                   VENT             MTL             DGM
+   GEO64       +0.223|+0.223  +0.057|+0.057  +0.114|+0.132
+   GEO128      +0.232|+0.232  +0.067|+0.067  +0.107|+0.107
+   GEO256      +0.168|+0.180  +0.094|+0.094  +0.136|+0.146
+   WARD64      +0.204|+0.204  +0.048|+0.055  +0.029|+0.037
+   WARD128     +0.196|+0.196  +0.092|+0.092  +0.071|+0.071
+   WARD256     +0.180|+0.180  +0.082|+0.092  +0.075|+0.088
+   TIS64       +0.204|+0.210  +0.057|+0.057  +0.113|+0.123
+   GEO all     +0.226|        +0.094|        +0.136|      
+   WARD all    +0.202|        +0.082|        +0.075|      
+   WARD null   -0.016|        -0.009|        -0.003|      
+-- raw: chosen on training folds | plain best parcel
+   set                   VENT             MTL             DGM
+   GEO64       +0.644|+0.644  +0.180|+0.205  +0.395|+0.410
+   GEO128      +0.632|+0.632  +0.236|+0.236  +0.365|+0.365
+   GEO256      +0.638|+0.638  +0.254|+0.254  +0.348|+0.348
+   WARD64      +0.658|+0.658  +0.215|+0.215  +0.299|+0.311
+   WARD128     +0.633|+0.633  +0.206|+0.211  +0.277|+0.286
+   WARD256     +0.604|+0.604  +0.203|+0.203  +0.277|+0.290
+   TIS64       +0.626|+0.626  +0.184|+0.194  +0.393|+0.406
+   GEO all     +0.641|        +0.254|        +0.395|      
+   WARD all    +0.658|        +0.195|        +0.299|      
+   WARD null   -0.036|        -0.012|        -0.013|      
+-- mask MT-MTL: +0.083 (stage 156 +0.083)
+   GEO chose GEO256_214 (1170 vox; MT 29%, DG 0%, V 0% of crop), GEO256_214 (1170 vox; MT 29%, DG 0%, V 0% of crop), GEO256_214 (1170 vox; MT 29%, DG 0%, V 0% of crop), GEO256_214 (1170 vox; MT 29%, DG 0%, V 0% of crop), GEO256_214 (1170 vox; MT 29%, DG 0%, V 0% of crop); read +0.094 [+0.077, +0.109]
+   WARD chose WARD128_051 (1899 vox; MT 12%, DG 2%, V 0% of crop), WARD128_051 (1899 vox; MT 12%, DG 2%, V 0% of crop), WARD256_215 (916 vox; MT 10%, DG 0%, V 0% of crop), WARD128_051 (1899 vox; MT 12%, DG 2%, V 0% of crop), WARD256_215 (916 vox; MT 10%, DG 0%, V 0% of crop); read +0.082 [+0.064, +0.099]
+   WARD - GEO -0.012 [-0.029, +0.004]; WARD - mask -0.001 [-0.019, +0.017]
+-- mask DG-DGM: +0.137 (stage 156 +0.137)
+   GEO chose GEO256_121 (1271 vox; MT 0%, DG 15%, V 0% of crop), GEO256_121 (1271 vox; MT 0%, DG 15%, V 0% of crop), GEO256_121 (1271 vox; MT 0%, DG 15%, V 0% of crop), GEO256_121 (1271 vox; MT 0%, DG 15%, V 0% of crop), GEO256_121 (1271 vox; MT 0%, DG 15%, V 0% of crop); read +0.136 [+0.113, +0.156]
+   WARD chose WARD256_127 (732 vox; MT 1%, DG 12%, V 0% of crop), WARD256_127 (732 vox; MT 1%, DG 12%, V 0% of crop), WARD256_220 (771 vox; MT 0%, DG 10%, V 0% of crop), WARD256_200 (551 vox; MT 0%, DG 7%, V 0% of crop), WARD256_127 (732 vox; MT 1%, DG 12%, V 0% of crop); read +0.075 [+0.054, +0.092]
+   WARD - GEO -0.061 [-0.083, -0.039]; WARD - mask -0.063 [-0.086, -0.038]
+rule R212 MTL: WARD +0.082, GEO +0.094, gain -0.012 [-0.029, +0.004] (beats boxes: at least +0.02, interval above zero); mask - 0.02 = 0.063 -> no better than boxes (both reach the mask)
+rule R212 DGM: WARD +0.075, GEO +0.136, gain -0.061 [-0.083, -0.039] (beats boxes: at least +0.02, interval above zero); mask - 0.02 = 0.117 -> worse than boxes
+rule R212: MTL: no better than boxes (both reach the mask); DGM: worse than boxes

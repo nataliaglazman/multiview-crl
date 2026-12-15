@@ -1,0 +1,13 @@
+== Stage 199, ADNI: stage 131's 2 mm encoder (T1, 20-unit code) trained with FreeSurfer's own parts as labels; five folds over 1019 subjects; readout dense; a diagnostic, never the method
+-- MTL: trained -0.032 [-0.065, +0.001]; T1 components 0.08, stretch maps 0.17, two segmenters 0.32
+-- DGM: trained +0.027 [-0.008, +0.058]; T1 components 0.14, stretch maps 0.39, two segmenters 0.51
+-- VENT: trained +0.244 [+0.211, +0.276]
+   fold 0: kept step 750 of 4000; training subjects MTL +0.51, DGM +0.73, VENT +0.81; held MTL -0.02, DGM +0.07, VENT +0.20
+   fold 1: kept step 500 of 4000; training subjects MTL +0.33, DGM +0.50, VENT +0.65; held MTL -0.04, DGM +0.00, VENT +0.32
+   fold 2: kept step 750 of 4000; training subjects MTL +0.49, DGM +0.72, VENT +0.78; held MTL +0.03, DGM +0.01, VENT +0.22
+   fold 3: kept step 2000 of 4000; training subjects MTL +0.79, DGM +0.89, VENT +0.94; held MTL -0.14, DGM +0.00, VENT +0.20
+   fold 4: kept step 500 of 4000; training subjects MTL +0.32, DGM +0.53, VENT +0.66; held MTL -0.03, DGM +0.02, VENT +0.25
+-- check: VENT's own part reads 0.244 (needs 0.13)
+rule R199 MT-MTL: trained -0.032, T1 components +0.083, gain -0.116 [-0.148, -0.082] -> no
+rule R199 DG-DGM: trained +0.027, T1 components +0.137, gain -0.110 [-0.145, -0.079] -> no
+rule R199: it cannot

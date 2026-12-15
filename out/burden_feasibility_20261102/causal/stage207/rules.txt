@@ -1,0 +1,25 @@
+Stage 207 (rules in causal/stage207/NOTES.md): 1121 training and 431 new subjects; 1000 resamples of the new subjects
+simulation: spread 0.6, 80 null runs (mean W 1mm 0.856, 2mm 0.858); g* 0.0049
+  null runs read 'same content' under rule R (amended, leak 0.2): 77 of 80
+  power, 1 mm-only content at 0.02: '1 mm adds' in 1.00 of 20 runs (as first written 0.95; median A1 +0.0112)
+  power, 1 mm-only content at 0.05: '1 mm adds' in 1.00 of 20 runs (as first written 0.75; median A1 +0.0373)
+  power, 1 mm-only content at 0.10: '1 mm adds' in 1.00 of 20 runs (as first written 0.45; median A1 +0.0906)
+  smallest share detected in at least 80% of runs: 0.02 (as first written 0.02)
+gate I: passed in the job (one set of subjects in one order); gate R (2 mm W against stage 188's cross-seed share, within 0.005): passes (largest difference 0.0000)
+A1 (1 mm-only content) +0.0910 [+0.0842, +0.0974]; A2 (2 mm-only content) +0.0168 [+0.0150, +0.0192]
+RULE R (amendment A2: each side against g* + 0.2 x the other): 1 MM ADDS
+  rule R as first written (each side against g*): they differ
+described:
+  A1 - A2 (paired) +0.0741 [+0.0671, +0.0805]
+  1mm: mean W 0.814 (its own resolution's other seeds), mean X 0.712 (the other resolution's codes)
+    seed 42: W 0.817/0.823, X 0.712/0.709, g +0.0858/+0.0962 (T1/FLAIR)
+    seed 1: W 0.822/0.827, X 0.748/0.744, g +0.0674/+0.0764 (T1/FLAIR)
+    seed 2: W 0.800/0.799, X 0.672/0.686, g +0.1045/+0.0967 (T1/FLAIR)
+  2mm: mean W 0.865 (its own resolution's other seeds), mean X 0.806 (the other resolution's codes)
+    seed 42: W 0.857/0.867, X 0.798/0.811, g +0.0175/+0.0154 (T1/FLAIR)
+    seed 1: W 0.873/0.880, X 0.809/0.810, g +0.0175/+0.0194 (T1/FLAIR)
+    seed 2: W 0.856/0.858, X 0.805/0.806, g +0.0163/+0.0174 (T1/FLAIR)
+  naming (pooled ridge R2, cross-fitted; subjects {'anatomy': 982, 'acquisition': 1552}):
+    1mm: added part (median g +0.0910): anatomy 0.159, acquisition 0.092; whole code: anatomy 0.253, acquisition 0.038
+    2mm: added part (median g +0.0174): anatomy 0.116, acquisition 0.008; whole code: anatomy 0.229, acquisition 0.018
+  time: {"measure": 77, "naming": 14} s

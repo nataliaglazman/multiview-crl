@@ -1,0 +1,49 @@
+== Stage 213, ADNI: a two-view InfoNCE code per box (stage 212's 256 boxes, 32 units, seeds 42, 1, 2) against the boxes' T1 components; 1019 subjects
+-- checks: subjects rebuilt; the bar recomputes stage 212's reads (largest difference 0.0e+00); exports complete and finite; VENT raw from the trained T1 codes s42 0.66, s1 0.66, s2 0.66 (need 0.30)
+-- unique, chosen on training folds (256 boxes): VENT  MTL  DGM
+   PCA                      +0.168   +0.094   +0.136
+   s42_trained_t1           +0.206   +0.085   +0.072
+   s42_trained_flair        +0.193   +0.058   +0.034
+   s42_trained_mean         +0.217   +0.072   +0.046
+   s42_untrained_t1         +0.117   +0.010   +0.058
+   s1_trained_t1            +0.205   +0.086   +0.068
+   s1_trained_flair         +0.179   +0.056   +0.038
+   s1_trained_mean          +0.207   +0.077   +0.050
+   s1_untrained_t1          +0.125   +0.025   +0.044
+   s2_trained_t1            +0.210   +0.081   +0.057
+   s2_trained_flair         +0.173   +0.053   +0.037
+   s2_trained_mean          +0.199   +0.073   +0.047
+   s2_untrained_t1          +0.108   +0.010   +0.050
+-- raw, chosen on training folds (256 boxes): VENT  MTL  DGM
+   PCA                      +0.638   +0.254   +0.348
+   s42_trained_t1           +0.663   +0.289   +0.280
+   s42_trained_flair        +0.658   +0.279   +0.235
+   s42_trained_mean         +0.673   +0.304   +0.263
+   s42_untrained_t1         +0.563   +0.127   +0.209
+   s1_trained_t1            +0.657   +0.294   +0.262
+   s1_trained_flair         +0.653   +0.273   +0.245
+   s1_trained_mean          +0.667   +0.301   +0.275
+   s1_untrained_t1          +0.575   +0.142   +0.238
+   s2_trained_t1            +0.663   +0.280   +0.254
+   s2_trained_flair         +0.655   +0.267   +0.255
+   s2_trained_mean          +0.670   +0.276   +0.277
+   s2_untrained_t1          +0.557   +0.088   +0.252
+-- masks: MTL 0.083, DGM 0.137
+   MTL s42: code +0.085, components +0.094, gain -0.010 [-0.028, +0.009]; boxes chosen GEO256_214, GEO256_214, GEO256_214, GEO256_214, GEO256_214
+   MTL s1: code +0.086, components +0.094, gain -0.008 [-0.026, +0.011]; boxes chosen GEO256_214, GEO256_214, GEO256_214, GEO256_214, GEO256_214
+   MTL s2: code +0.081, components +0.094, gain -0.014 [-0.032, +0.005]; boxes chosen GEO256_214, GEO256_214, GEO256_214, GEO256_214, GEO256_214
+   DGM s42: code +0.072, components +0.136, gain -0.064 [-0.083, -0.044]; boxes chosen GEO256_121, GEO256_121, GEO256_121, GEO256_121, GEO256_121
+   DGM s1: code +0.068, components +0.136, gain -0.068 [-0.092, -0.045]; boxes chosen GEO256_028, GEO256_028, GEO256_121, GEO256_121, GEO256_028
+   DGM s2: code +0.057, components +0.136, gain -0.079 [-0.098, -0.059]; boxes chosen GEO256_121, GEO256_121, GEO256_121, GEO256_121, GEO256_121
+-- acquisition read at MTL s42's box (GEO256_214): code +0.044, components +0.039
+-- acquisition read at MTL s1's box (GEO256_214): code +0.052, components +0.039
+-- acquisition read at MTL s2's box (GEO256_214): code +0.051, components +0.039
+-- acquisition read at DGM s42's box (GEO256_121): code +0.054, components +0.029
+-- acquisition read at DGM s1's box (GEO256_028): code +0.045, components +0.032
+-- acquisition read at DGM s2's box (GEO256_121): code +0.048, components +0.029
+-- s42 curve: step 20000, train loss 2.69; top-1 training subjects 0.72, val 0.75 (chance 0.016)
+-- s1 curve: step 20000, train loss 2.70; top-1 training subjects 0.66, val 0.75 (chance 0.016)
+-- s2 curve: step 20000, train loss 2.75; top-1 training subjects 0.72, val 0.74 (chance 0.016)
+rule R213 MTL: s42 no, s1 no, s2 no -> no different
+rule R213 DGM: s42 worse, s1 worse, s2 worse -> less
+rule R213: MTL: no different; DGM: less

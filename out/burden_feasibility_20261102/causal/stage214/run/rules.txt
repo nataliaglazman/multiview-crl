@@ -1,0 +1,69 @@
+== Stage 214, ADNI: per-box InfoNCE codes with each box's T1 paired with a second augmented copy of the same T1; 1019 subjects
+-- checks: subjects rebuilt; the bar recomputes stage 212's reads (largest difference 0.0e+00); code sets complete and finite; VENT raw t1t1_s42 0.62, t1t1_s1 0.61, t1t1_s2 0.60 (need 0.30)
+-- unique, chosen on training folds (256 boxes): VENT  MTL  DGM
+   PCA                      +0.168   +0.094   +0.136
+   t1t1_s42                 +0.169   +0.030   +0.056
+   t1t1_untrained_s42       +0.126   +0.022   +0.075
+   t1flair_s42              +0.206   +0.085   +0.072
+   t1t1_s1                  +0.169   +0.017   +0.050
+   t1t1_untrained_s1        +0.129   +0.027   +0.045
+   t1flair_s1               +0.205   +0.086   +0.068
+   t1t1_s2                  +0.167   +0.030   +0.032
+   t1t1_untrained_s2        +0.107   +0.030   +0.049
+   t1flair_s2               +0.210   +0.081   +0.057
+-- raw, chosen on training folds (256 boxes): VENT  MTL  DGM
+   PCA                      +0.638   +0.254   +0.348
+   t1t1_s42                 +0.619   +0.134   +0.233
+   t1t1_untrained_s42       +0.563   +0.124   +0.246
+   t1flair_s42              +0.663   +0.289   +0.280
+   t1t1_s1                  +0.608   +0.170   +0.220
+   t1t1_untrained_s1        +0.566   +0.139   +0.211
+   t1flair_s1               +0.657   +0.294   +0.262
+   t1t1_s2                  +0.595   +0.181   +0.234
+   t1t1_untrained_s2        +0.563   +0.145   +0.194
+   t1flair_s2               +0.663   +0.280   +0.254
+-- masks: MTL 0.083, DGM 0.137
+   R214a VENT s42: t1t1_s42 +0.169 - PCA +0.168 = +0.001 [-0.020, +0.021]
+   R214a VENT s1: t1t1_s1 +0.169 - PCA +0.168 = +0.000 [-0.020, +0.021]
+   R214a VENT s2: t1t1_s2 +0.167 - PCA +0.168 = -0.001 [-0.024, +0.022]
+   R214a MTL s42: t1t1_s42 +0.030 - PCA +0.094 = -0.064 [-0.082, -0.048]
+   R214a MTL s1: t1t1_s1 +0.017 - PCA +0.094 = -0.078 [-0.095, -0.061]
+   R214a MTL s2: t1t1_s2 +0.030 - PCA +0.094 = -0.064 [-0.081, -0.049]
+   R214a DGM s42: t1t1_s42 +0.056 - PCA +0.136 = -0.080 [-0.100, -0.057]
+   R214a DGM s1: t1t1_s1 +0.050 - PCA +0.136 = -0.085 [-0.110, -0.061]
+   R214a DGM s2: t1t1_s2 +0.032 - PCA +0.136 = -0.104 [-0.128, -0.080]
+   R214b VENT s42: t1t1_s42 +0.169 - t1flair_s42 +0.206 = -0.037 [-0.060, -0.016]
+   R214b VENT s1: t1t1_s1 +0.169 - t1flair_s1 +0.205 = -0.037 [-0.059, -0.013]
+   R214b VENT s2: t1t1_s2 +0.167 - t1flair_s2 +0.210 = -0.042 [-0.066, -0.019]
+   R214b MTL s42: t1t1_s42 +0.030 - t1flair_s42 +0.085 = -0.054 [-0.073, -0.035]
+   R214b MTL s1: t1t1_s1 +0.017 - t1flair_s1 +0.086 = -0.070 [-0.093, -0.047]
+   R214b MTL s2: t1t1_s2 +0.030 - t1flair_s2 +0.081 = -0.051 [-0.069, -0.032]
+   R214b DGM s42: t1t1_s42 +0.056 - t1flair_s42 +0.072 = -0.016 [-0.036, +0.004]
+   R214b DGM s1: t1t1_s1 +0.050 - t1flair_s1 +0.068 = -0.018 [-0.039, +0.003]
+   R214b DGM s2: t1t1_s2 +0.032 - t1flair_s2 +0.057 = -0.025 [-0.046, -0.005]
+   twin VENT s42: t1t1_s42 +0.169 - t1t1_untrained_s42 +0.126 = +0.043 [+0.021, +0.067]
+   twin VENT s1: t1t1_s1 +0.169 - t1t1_untrained_s1 +0.129 = +0.040 [+0.020, +0.063]
+   twin VENT s2: t1t1_s2 +0.167 - t1t1_untrained_s2 +0.107 = +0.061 [+0.038, +0.083]
+   twin MTL s42: t1t1_s42 +0.030 - t1t1_untrained_s42 +0.022 = +0.008 [-0.006, +0.023]
+   twin MTL s1: t1t1_s1 +0.017 - t1t1_untrained_s1 +0.027 = -0.010 [-0.023, +0.004]
+   twin MTL s2: t1t1_s2 +0.030 - t1t1_untrained_s2 +0.030 = -0.000 [-0.018, +0.017]
+   twin DGM s42: t1t1_s42 +0.056 - t1t1_untrained_s42 +0.075 = -0.019 [-0.041, +0.003]
+   twin DGM s1: t1t1_s1 +0.050 - t1t1_untrained_s1 +0.045 = +0.005 [-0.015, +0.026]
+   twin DGM s2: t1t1_s2 +0.032 - t1t1_untrained_s2 +0.049 = -0.018 [-0.041, +0.005]
+-- PCA chose: MTL GEO256_214, GEO256_214, GEO256_214, GEO256_214, GEO256_214; DGM GEO256_121, GEO256_121, GEO256_121, GEO256_121, GEO256_121
+-- t1t1_s42 chose: MTL GEO256_214, GEO256_214, GEO256_214, GEO256_214, GEO256_214; DGM GEO256_121, GEO256_121, GEO256_121, GEO256_121, GEO256_121
+-- t1t1_s1 chose: MTL GEO256_224, GEO256_224, GEO256_214, GEO256_224, GEO256_214; DGM GEO256_121, GEO256_028, GEO256_121, GEO256_121, GEO256_028
+-- t1t1_s2 chose: MTL GEO256_214, GEO256_214, GEO256_214, GEO256_214, GEO256_214; DGM GEO256_121, GEO256_028, GEO256_028, GEO256_121, GEO256_028
+-- acquisition at MTL t1t1_s42's box (GEO256_214): code +0.013, components +0.039
+-- acquisition at MTL t1t1_s1's box (GEO256_224): code +0.040, components +0.055
+-- acquisition at MTL t1t1_s2's box (GEO256_214): code +0.023, components +0.039
+-- acquisition at DGM t1t1_s42's box (GEO256_121): code +0.026, components +0.029
+-- acquisition at DGM t1t1_s1's box (GEO256_121): code +0.024, components +0.029
+-- acquisition at DGM t1t1_s2's box (GEO256_028): code +0.010, components +0.032
+-- s42 curve: step 20000, train loss 0.12, val loss 0.09; top-1 training subjects 1.00, val 1.00 (first record: step 1000, val loss 0.70)
+-- s1 curve: step 20000, train loss 0.11, val loss 0.09; top-1 training subjects 1.00, val 1.00 (first record: step 1000, val loss 0.72)
+-- s2 curve: step 20000, train loss 0.11, val loss 0.09; top-1 training subjects 0.99, val 1.00 (first record: step 1000, val loss 0.71)
+rule R214a MTL: s42 down, s1 down, s2 down -> less
+rule R214a DGM: s42 down, s1 down, s2 down -> less
+rule R214b DGM: s42 no, s1 no, s2 down -> it does not
+rules: R214a MTL: less; R214a DGM: less; R214b DGM: it does not

@@ -1,0 +1,21 @@
+Stage 204: the 2 mm uniform-batch seeds' agreement over training (stage 193's checkpoint exports)
+
+gate R: a at 20000 0.7214 against stage 189's 0.7239 (tolerance 0.005): PASSES
+gate T: every step's six U pairs and L's present: PASSES
+
+RULE E: AGREEMENT FALLS LATE (s* 10000; Δ_E +0.0642 [+0.0591, +0.0706], s* chosen again in each resample; margin 0.03)
+RULE L: NO HELP (stopping steps {'42': 18000, '1': 20000, '2': 20000}; Δ_L -0.0052 [-0.0063, -0.0025])
+READING: E falls late, L no help: an earlier code agrees more, but no label-free signal finds it
+
+described, by step: a [95%] | a linear | P | directions shared at .5 / .9 | R onto U | own-part drop (median of seeds, stage 193) | anatomy M all (stage 193)
+    2000  0.5809 [0.5589, 0.5892] | 0.4424 | 0.8745 | 12.0 / 5.0 | 0.5865 | 0.040 | 0.1619
+    4000  0.6978 [0.6812, 0.7056] | 0.5426 | 0.8707 | 15.2 / 6.8 | 0.6644 | 0.086 | 0.1611
+    6000  0.7674 [0.7543, 0.7732] | 0.5882 | 0.8756 | 17.2 / 7.0 | 0.7270 | 0.119 | 0.1613
+    8000  0.7838 [0.7743, 0.7869] | 0.6038 | 0.8536 | 17.0 / 7.0 | 0.7502 | 0.168 | 0.1633
+   10000  0.7856 [0.7779, 0.7878] | 0.6122 | 0.8307 | 17.8 / 6.5 | 0.7699 | 0.201 | 0.1622
+   12000  0.7839 [0.7764, 0.7858] | 0.6193 | 0.8176 | 18.0 / 6.8 | 0.7760 | 0.251 | 0.1694
+   14000  0.7798 [0.7728, 0.7817] | 0.6311 | 0.8035 | 18.0 / 6.2 | 0.7774 | 0.274 | 0.1713
+   16000  0.7643 [0.7572, 0.7659] | 0.6292 | 0.7775 | 17.8 / 6.2 | 0.7752 | 0.306 | 0.1767
+   18000  0.7458 [0.7389, 0.7471] | 0.6362 | 0.7483 | 18.0 / 5.8 | 0.7515 | 0.352 | 0.1820
+   20000  0.7214 [0.7142, 0.7223] | 0.6348 | 0.7181 | 17.0 / 5.2 | 0.7140 | 0.398 | 0.1812
+  rank correlation of a with the own-part drop over steps: +0.14
