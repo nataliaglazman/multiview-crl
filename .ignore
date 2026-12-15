@@ -1,0 +1,9 @@
+# Paths hidden from agents' searches (ripgrep, and Claude Code's Grep/Glob, read this file; git does not).
+# Everything here stays tracked and can still be opened by path. Added 15 Dec 2026 to cut search noise.
+
+# Old material: superseded code and pilots, and byte-for-byte copies of old HANDOFF.md versions
+archive/
+out/burden_feasibility_20261102/HANDOFF_archive_*.md
+
+# Generated Run:ai scripts (a test keeps them in step with experiments/encoder/*.yaml)
+experiments/generated/

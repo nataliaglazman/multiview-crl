@@ -2,7 +2,14 @@
 
 Multiview contrastive representation learning on paired T1/T2 brain MRI (ADNI). Learns content (shared anatomy) vs style (modality contrast) representations. PhD research code.
 
-**Full details:** `METHODOLOGY_REPORT.md` (63KB). Read it only when you need specifics — changelog at the top captures recent design decisions.
+**Full details:** `METHODOLOGY_REPORT.md` (123KB). Read it only when you need specifics — changelog at the top captures recent design decisions.
+
+## Current research (start here)
+
+- Active work is the staged study in `out/burden_feasibility_20261102/`. Read its `HANDOFF.md` whole before working: goal, rules, findings, every recent stage's verdict, next steps. A stage's rules and readings are in `causal/stageN/NOTES.md`.
+- Older stage verdicts are in `HANDOFF_verdicts.md`, stage-number claims in `STAGES_CLAIMED.md`, the dated log in `HANDOFF_log.md`, theory checks in `HANDOFF_checks.md`. Open them when a task needs them.
+- Early stage folders are not dead: the paper rests on stages 84–97, and later stages read data from earlier ones by path. Never move or rename a `causal/stageN/` folder.
+- `archive/` and `HANDOFF_archive_*.md` are hidden from searches by `.ignore`; open them by path only when tracing history.
 
 ## Layout
 
