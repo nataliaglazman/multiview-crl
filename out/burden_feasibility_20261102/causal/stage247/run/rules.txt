@@ -1,0 +1,32 @@
+== Stage 247, ADNI: does a box's 1 mm-only part add to its 2 mm part? (together against the 2 mm part)
+-- G2: offsets [-1, 0, -1]; 290818 2 mm voxels, 2326544 1 mm voxels, 256 boxes
+-- G1 T1: 18 anchor reads of stage 245 reproduced (largest difference 0.0e+00, T1 coarse GEO256_214 VENT)
+-- G1 FLAIR: 18 anchor reads of stage 245 reproduced (largest difference 0.0e+00, FLAIR coarse GEO256_214 VENT)
+-- 1019 subjects; 1121 training subjects fit the components
+-- reads, T1, best box (corrected / original):              VENT               MTL               DGM
+   2 mm part (64)           +0.171 / +0.167   +0.102 / +0.097   +0.140 / +0.136
+   together (64 + 64)       +0.180 / +0.174   +0.097 / +0.089   +0.125 / +0.127
+   2 mm part (128)          +0.160 / +0.157   +0.089 / +0.078   +0.118 / +0.113
+-- described T1 VENT: together minus 2 mm part +0.009 [-0.001, +0.019]; together minus width control +0.020 [+0.010, +0.031]; width control minus 2 mm part -0.012
+-- rule R247 T1 MTL: together minus 2 mm part -0.005 [-0.011, +0.001]; together minus width control +0.008 [+0.000, +0.017]; width control minus 2 mm part -0.013 -> no different (at .02: no different; original: no different)
+-- rule R247 T1 DGM: together minus 2 mm part -0.015 [-0.027, -0.004]; together minus width control +0.007 [-0.014, +0.027]; width control minus 2 mm part -0.022 -> no different (at .02: no different; original: no different)
+-- chosen boxes, T1 2 mm part (64): VENT GEO256_035,GEO256_131; MTL GEO256_214; DGM GEO256_028,GEO256_121
+-- chosen boxes, T1 together (64 + 64): VENT GEO256_035,GEO256_131; MTL GEO256_214; DGM GEO256_028,GEO256_121
+-- chosen boxes, T1 2 mm part (128): VENT GEO256_035,GEO256_131; MTL GEO256_214; DGM GEO256_028,GEO256_121
+-- anchor T1 GEO256_214: 2 mm part (64) VENT +0.072, MTL +0.102, DGM -0.002; together (64 + 64) VENT +0.053, MTL +0.097, DGM +0.003; 2 mm part (128) VENT +0.053, MTL +0.089, DGM +0.003
+-- anchor T1 GEO256_028: 2 mm part (64) VENT +0.044, MTL -0.004, DGM +0.152; together (64 + 64) VENT +0.034, MTL -0.003, DGM +0.140; 2 mm part (128) VENT +0.026, MTL -0.002, DGM +0.128
+-- anchor T1 GEO256_121: 2 mm part (64) VENT +0.042, MTL -0.001, DGM +0.144; together (64 + 64) VENT +0.044, MTL +0.002, DGM +0.131; 2 mm part (128) VENT +0.033, MTL -0.000, DGM +0.116
+-- reads, FLAIR, best box (corrected / original):              VENT               MTL               DGM
+   2 mm part (64)           +0.161 / +0.152   +0.046 / +0.040   +0.060 / +0.062
+   together (64 + 64)       +0.151 / +0.149   +0.030 / +0.026   +0.061 / +0.053
+   2 mm part (128)          +0.152 / +0.149   +0.039 / +0.034   +0.066 / +0.057
+-- described FLAIR VENT: together minus 2 mm part -0.010 [-0.026, +0.006]; together minus width control -0.001 [-0.014, +0.014]; width control minus 2 mm part -0.010
+-- rule R247 FLAIR MTL: together minus 2 mm part -0.015 [-0.021, -0.009]; together minus width control -0.009 [-0.015, -0.001]; width control minus 2 mm part -0.007 -> no different (at .02: no different; original: no different)
+-- rule R247 FLAIR DGM: together minus 2 mm part +0.001 [-0.010, +0.011]; together minus width control -0.005 [-0.016, +0.007]; width control minus 2 mm part +0.005 -> no different (at .02: no different; original: no different)
+-- chosen boxes, FLAIR 2 mm part (64): VENT GEO256_035,GEO256_131,GEO256_146; MTL GEO256_214; DGM GEO256_028,GEO256_121
+-- chosen boxes, FLAIR together (64 + 64): VENT GEO256_035,GEO256_131; MTL GEO256_214; DGM GEO256_028
+-- chosen boxes, FLAIR 2 mm part (128): VENT GEO256_035,GEO256_131,GEO256_146; MTL GEO256_214; DGM GEO256_028
+-- anchor FLAIR GEO256_214: 2 mm part (64) VENT +0.045, MTL +0.046, DGM +0.003; together (64 + 64) VENT +0.029, MTL +0.030, DGM +0.003; 2 mm part (128) VENT +0.038, MTL +0.039, DGM +0.001
+-- anchor FLAIR GEO256_028: 2 mm part (64) VENT +0.020, MTL -0.001, DGM +0.071; together (64 + 64) VENT +0.016, MTL -0.001, DGM +0.061; 2 mm part (128) VENT +0.015, MTL -0.000, DGM +0.066
+-- anchor FLAIR GEO256_121: 2 mm part (64) VENT +0.026, MTL -0.000, DGM +0.054; together (64 + 64) VENT +0.027, MTL +0.000, DGM +0.041; 2 mm part (128) VENT +0.010, MTL -0.000, DGM +0.043
+CALLS (R247): T1 MTL no different, DGM no different; FLAIR MTL no different, DGM no different; what follows: the 1 mm-only signal is a copy of what the 2 mm image shows: 2 mm stays, no 1 mm box model is warranted

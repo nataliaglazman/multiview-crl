@@ -1,0 +1,7 @@
+warm 9a37181e57fe export228 e39d2e2c8bc3 job_train.sh 1d688d97787d
+job flags: --pool tail --t1key t1_04 --real --residual --jitter 3 --rotate 3 --patch-weight 0 --contrastive-loss-type infonce --predict-weight 0 --content-units 512 --code-batches 500 --code-neighbours 31 --keep-checkpoints --backbone ae | E - | P --recon-only
+arm E512: encoders move (difference 0.000603) True; the rest of the network untouched True; linear map (512, 4096); input channels 2; reloads for export with finite 512-unit codes True; held-out reconstruction logged [None, None, None]; checks True
+arm P512: encoders move (difference 0.000502) True; the rest of the network untouched True; linear map (512, 4096); input channels 2; reloads for export with finite 512-unit codes True; held-out reconstruction logged [0.09517, 0.09511, 0.09504]; checks True
+P512 starts from E512's untrained network True
+InfoNCE scaled by 3: P512's largest difference from P512 0 (0: the InfoNCE trains nothing); E512's from E512 0.000974 (the control: must move)
+CHECK 251 PASSES

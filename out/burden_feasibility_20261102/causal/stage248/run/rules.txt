@@ -1,0 +1,46 @@
+stage 248 rules (2026-12-17 12:48, cpu, 32 threads)
+A's gates G1 and G2 pass; R248a partly different; R248b near
+what follows: described; the training arm is the user's choice
+
+[cv] step: O (gauge noise lowest) | K (gauge noise highest) | drift to next | top-1 train stored/recomputed | log train top-1
+adni_n4_96_codebatch_predict1_c20_20k_j3_v100_s42
+    2000: O 0.774 (0.968) | K   17.0 ( 16.0) | drift 0.645 | top-1 0.419/0.650 | log 0.616
+    4000: O 0.806 (0.935) | K   17.0 ( 16.0) | drift 0.710 | top-1 0.690/0.921 | log 0.873
+    6000: O 0.774 (0.968) | K   17.0 ( 16.0) | drift 0.774 | top-1 0.139/0.983 | log 0.260
+    8000: O 0.806 (0.968) | K   16.0 ( 16.0) | drift 0.806 | top-1 0.750/0.994 | log 0.887
+   10000: O 0.806 (0.968) | K   17.0 ( 16.0) | drift 0.806 | top-1 0.997/0.998 | log 0.998
+   12000: O 0.806 (0.968) | K   17.0 ( 16.0) | drift 0.806 | top-1 0.426/0.997 | log 0.653
+   14000: O 0.742 (0.968) | K   18.0 ( 16.0) | drift 0.774 | top-1 0.639/0.999 | log 0.756
+   16000: O 0.742 (0.968) | K   18.0 ( 16.0) | drift 0.806 | top-1 0.600/0.998 | log 0.749
+   18000: O 0.710 (0.935) | K   18.0 ( 16.0) | drift 0.742 | top-1 0.646/0.999 | log 0.789
+   20000: O 0.742 (0.968) | K   18.0 ( 16.0) | drift nan | top-1 0.999/1.000 | log 1.000
+adni_n4_96_codebatch_predict1_c20_20k_j3_v100_s1
+    2000: O 0.774 (0.968) | K   17.0 ( 16.0) | drift 0.645 | top-1 0.128/0.609 | log 0.240
+    4000: O 0.806 (0.968) | K   17.0 ( 16.0) | drift 0.742 | top-1 0.489/0.934 | log 0.698
+    6000: O 0.806 (0.968) | K   17.0 ( 16.0) | drift 0.774 | top-1 0.456/0.986 | log 0.647
+    8000: O 0.806 (0.968) | K   17.0 ( 16.0) | drift 0.806 | top-1 0.671/0.992 | log 0.855
+   10000: O 0.774 (0.968) | K   17.0 ( 16.0) | drift 0.806 | top-1 0.677/0.999 | log 0.818
+   12000: O 0.774 (0.968) | K   17.0 ( 16.0) | drift 0.806 | top-1 0.233/1.000 | log 0.393
+   14000: O 0.806 (0.968) | K   17.0 ( 16.0) | drift 0.806 | top-1 0.934/1.000 | log 0.975
+   16000: O 0.742 (0.968) | K   18.0 ( 16.0) | drift 0.806 | top-1 0.893/1.000 | log 0.933
+   18000: O 0.710 (0.968) | K   19.0 ( 16.0) | drift 0.710 | top-1 0.542/1.000 | log 0.693
+   20000: O 0.742 (0.968) | K   18.0 ( 16.0) | drift nan | top-1 0.879/1.000 | log 0.953
+adni_n4_96_codebatch_predict1_c20_20k_j3_v100_s2
+    2000: O 0.806 (0.968) | K   16.0 ( 16.0) | drift 0.613 | top-1 0.441/0.667 | log 0.658
+    4000: O 0.806 (0.935) | K   17.0 ( 16.0) | drift 0.710 | top-1 0.698/0.948 | log 0.838
+    6000: O 0.806 (0.968) | K   16.0 ( 16.0) | drift 0.774 | top-1 0.882/0.984 | log 0.953
+    8000: O 0.806 (0.968) | K   17.0 ( 16.0) | drift 0.806 | top-1 0.799/0.996 | log 0.905
+   10000: O 0.774 (0.968) | K   17.0 ( 16.0) | drift 0.806 | top-1 0.664/0.998 | log 0.833
+   12000: O 0.806 (0.968) | K   17.0 ( 16.0) | drift 0.839 | top-1 0.835/0.999 | log 0.935
+   14000: O 0.742 (0.968) | K   18.0 ( 16.0) | drift 0.774 | top-1 0.994/1.000 | log 1.000
+   16000: O 0.742 (0.968) | K   18.0 ( 16.0) | drift 0.774 | top-1 0.938/1.000 | log 0.975
+   18000: O 0.774 (0.968) | K   17.0 ( 16.0) | drift 0.742 | top-1 0.886/1.000 | log 0.942
+   20000: O 0.742 (0.968) | K   18.0 ( 16.0) | drift nan | top-1 0.993/1.000 | log 0.995
+
+[c131] step: O (gauge noise lowest) | K (gauge noise highest) | drift to next | top-1 train stored/recomputed | log train top-1
+adni_n4_96_codebatch_predict1_c20_20k_j3_s42
+   20000: O 0.710 (0.968) | K   19.0 ( 16.0) | drift nan | top-1 0.792/1.000 | log 0.876
+adni_n4_96_codebatch_predict1_c20_20k_j3_s1
+   20000: O 0.806 (0.968) | K   17.0 ( 16.0) | drift nan | top-1 0.988/1.000 | log 0.998
+adni_n4_96_codebatch_predict1_c20_20k_j3_s2
+   20000: O 0.742 (0.968) | K   17.0 ( 16.0) | drift nan | top-1 1.000/1.000 | log 1.000

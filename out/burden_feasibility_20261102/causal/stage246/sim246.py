@@ -9,8 +9,9 @@ run on the PC.
 Stage 240's generator (noise240.py, calibrated to C: s / w .758) with two arms of three seeds on the same simulated
 subjects, measures and image. Arm A is N0 (each seed carries the 8 leading directions and 6 of the 12 anatomy-free
 ones, drawn per seed). Arm B is N0 too (null); or its seeds share 3 of their 6 extra directions and draw the other 3
-from the rest (check R); or they carry 3 of the measure-bearing ("finer") directions in common in place of 3 others
-(check M).
+from the rest (check R); or they all carry one of the 4 dense measure-bearing directions no N0 seed carries, in place of
+one anatomy-free extra (check M; correction 1 in NOTES.md: the first plan, 3 finer directions in common, moved M by only
++.003 to +.011 in a pilot). Scenario "Mfine" keeps that first plan, described only.
 """
 
 import argparse
@@ -30,9 +31,9 @@ import seed_stability as S
 
 ARMS, REF = ("A", "B"), "A"
 BASE_SEED = 246
-SCENARIOS = ("null", "R", "M", "Mmid")
-SHARED = 3  # check R: extra directions B's seeds share; check M: finer directions B's seeds carry in common
-MID = 2  # pilot scenario Mmid: dense measure-bearing directions B's seeds carry in common
+SCENARIOS = ("null", "R", "M", "Mfine")
+SHARED = 3  # check R: extra directions B's seeds share (Mfine: finer directions they carry in common)
+MID = 1  # check M: dense measure-bearing directions B's seeds carry in common
 BOOT = 300  # resamples of the new subjects per draw (stage 219's simulation; the scorer uses 1,000)
 
 
@@ -42,9 +43,9 @@ def extras(rng, arm, scenario, common_other, common_fine, common_mid=None):
     if arm == "B" and scenario == "R":
         rest = np.setdiff1d(np.arange(N.D_OTHER), common_other)
         return other0 + np.concatenate([common_other, rng.choice(rest, N.CARRY - SHARED, replace=False)])
-    if arm == "B" and scenario == "M":
+    if arm == "B" and scenario == "Mfine":
         return np.concatenate([N.D_LEAD + common_fine, other0 + rng.choice(N.D_OTHER, N.CARRY - SHARED, replace=False)])
-    if arm == "B" and scenario == "Mmid":
+    if arm == "B" and scenario == "M":
         mid0 = N.D_LEAD + N.D_FINE + N.D_OTHER
         return np.concatenate([mid0 + common_mid, other0 + rng.choice(N.D_OTHER, N.CARRY - MID, replace=False)])
     return other0 + rng.choice(N.D_OTHER, N.CARRY, replace=False)
@@ -72,7 +73,7 @@ def generate_two(rng, prm, scenario):
     img = np.stack([seen[v] @ mix + prm["img_noise"] * rng.standard_normal((n, N.IMAGE)) for v in range(2)])
     common_other = rng.choice(N.D_OTHER, SHARED, replace=False)
     common_fine = rng.choice(N.D_FINE, SHARED, replace=False)
-    common_mid = rng.choice(N.D_MID, MID, replace=False) if scenario == "Mmid" else None
+    common_mid = rng.choice(N.D_MID, MID, replace=False) if scenario == "M" else None
     codes = {}
     for arm in ARMS:
         for s in N.SEEDS:

@@ -61,3 +61,73 @@ together, the user said "sure".
   - nothing that comes back holds an ID-like string;
   - a stopped or moved stage 245 report stops the job.
 - **What comes back:** `score.json`, `rules.txt` and the log, each checked for a subject ID.
+
+#### Build (17 Dec 09:52): the stand-in test passes
+
+- **Files:**
+  - `score247.py` (stage 245's split; stage 243's helpers; stage 235's readout unchanged);
+  - `test_score247.py`;
+  - `job_s247.sh`, `submit_s247.sh` and `wait_s247.sh` (stage 245's pattern, written by hand).
+- **Stand-in test** (`test_score247.log`, 854 s): stage 243's stand-in worlds with stage 245's stand-in reports.
+  - Nothing planted: every gate passes, and stage 245's anchor reads reproduce exactly. Together minus the 2 mm part
+    is −.009 to +.002, so no call is "adds".
+  - Planted: T1 DGM together minus the 2 mm part is +.894, and minus the width control +.894, so it "adds". FLAIR DGM
+    is +.002.
+  - A stopped stage 245 report, a moved anchor read and other offsets each stop the job.
+
+#### Submitted (17 Dec 09:53)
+
+- `submit_s247.sh` re-ran every check, copied `score247.py` (4ca904ac3f71) and `job_s247.sh` (aaac0094fb19),
+  submitted `burden-s247` (CPU, 32 cores, 64–128G) and started `wait_s247.sh`.
+
+#### Read (17 Dec 10:19): no different in either scan. T1's 1 mm-only deep grey signal is a copy of what the 2 mm image shows
+
+- **Run.** `burden-s247` ran 09:53–10:17 (1,421 s). `run/score.json`, `run/rules.txt` and `run/logs/stage247.log` came
+  back after the ID check.
+- **Gates pass.**
+  - G1: stage 245's 36 anchor reads reproduce exactly (largest difference 0).
+  - G2: same subjects, offsets (−1, 0, −1), and every 2 mm voxel's eight 1 mm voxels lie in its box.
+- **Reads** (corrected, best box, 1,019 subjects):
+
+  | | T1 VENT | T1 MTL | T1 DGM | FLAIR VENT | FLAIR MTL | FLAIR DGM |
+  |---|---|---|---|---|---|---|
+  | 2 mm part (64) | .171 | .102 | .140 | .161 | .046 | .060 |
+  | together (64 + 64) | .180 | .097 | .125 | .151 | .030 | .061 |
+  | width control: 2 mm part (128) | .160 | .089 | .118 | .152 | .039 | .066 |
+
+- **Rule R247** (together minus the 2 mm part; together minus the width control; paired 95% intervals):
+
+  | | together − 2 mm part | together − width control | call (at .02) |
+  |---|---|---|---|
+  | T1 MTL | −.005 [−.011, +.001] | +.008 [+.000, +.017] | no different (no different) |
+  | T1 DGM | −.015 [−.027, −.004] | +.007 [−.014, +.027] | no different (no different) |
+  | FLAIR MTL | −.015 [−.021, −.009] | −.009 [−.015, −.001] | no different (no different) |
+  | FLAIR DGM | +.001 [−.010, +.011] | −.005 [−.016, +.007] | no different (no different) |
+
+  - The original readout gives the same four calls.
+  - Described VENT: T1 +.009 [−.001, +.019] against the 2 mm part and +.020 [+.010, +.031] against the width control.
+    FLAIR −.010.
+  - The same boxes win with every feature set (214; 028, 121).
+- **What follows** (fixed beforehand): no call is "adds". T1's 1 mm-only signal is a copy of what the 2 mm image
+  shows, so 2 mm stays the resolution for the boxes and no 1 mm box model is warranted.
+- **Plainly.**
+  - Read alone, T1's 1 mm-only detail reads DGM at .061 (stage 245). Read beside the 2 mm part, it adds nothing: the
+    pair reads .125 against the 2 mm part's .140.
+  - Extra features cost this readout something at 1,019 subjects. Adding 64 more 2 mm components lowers T1 DGM from
+    .140 to .118. Adding the 1 mm-only part's 64 instead lowers it to .125. The difference, +.007 [−.014, +.027], is
+    what the 1 mm-only detail adds, and it is within noise.
+  - If the 1 mm-only signal were separate information, the pair should read roughly .14 + .06 less the width cost,
+    about .18. It reads .125. So nearly all of the deep grey information in the 1 mm-only detail is information the
+    2 mm image already holds. This arithmetic is a rough reading, not a rule.
+  - Most likely the detail tracks where edges fall inside the 2 mm voxels, which the neighbouring 2 mm voxels already
+    show. That mechanism is a reading, not tested here.
+- **Expectation:**
+  - "No different in both scans": right.
+  - "T1 DGM together − 2 mm part ≈ +.01": wrong in sign (−.015).
+  - "The width control reads a little lower": right in T1 (−.012 to −.022). FLAIR's is −.010 to +.005.
+- **Limits.**
+  - This holds for this readout: 64 components per part and stage 235's kernel readout at 1,019 subjects.
+  - The width cost could hide a small 1 mm-only gain. Against the width control, the T1 DGM interval reaches +.027,
+    below the .035 margin.
+  - A trained 1 mm model could still find detail that no fixed set of components holds. Nothing here points to it for
+    the MTL or DGM own parts.

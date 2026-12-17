@@ -165,3 +165,6 @@ MTL and DGM show. A cheap check was offered, and the user said "let's do it".
 - Read alone, T1's 1 mm-only detail reads DGM .061 (R245 "carries") and MTL .032; FLAIR's reads DGM .019 and MTL −.008.
 - This stage's calls stand as reads of 64 components per box. Its sentences about what 1 mm shows are narrowed where
   they stand. Whether the 1 mm-only signal adds to the 2 mm part is open (stage 245's read).
+- Stage 247 (17 Dec 10:19): read beside the 2 mm part, the 1 mm-only detail adds nothing (T1 DGM .125 against .140). So
+  this stage's conclusion, no 1 mm box model, stands. The reason is that what the 1 mm images add for these structures
+  is already implied by the 2 mm images.

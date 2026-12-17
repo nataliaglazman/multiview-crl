@@ -1,0 +1,16 @@
+job_train.sh 1d688d97787d
+export_twin251.py a290dc981e6b
+score251.py ed7f0c2d2c2e
+job_s251_score.sh 0b82225de7f0
+warm 9a37181e57fe export228 e39d2e2c8bc3 adni_width (cluster) 04369a9e05ec
+flags: --pool tail --t1key t1_04 --real --residual --jitter 3 --rotate 3 --patch-weight 0 --contrastive-loss-type infonce --predict-weight 0 --content-units 512 --code-batches 500 --code-neighbours 31 --keep-checkpoints --backbone ae
+P512: best held-out checkpoint at step 50 of 25, 50
+exports/adni_n4_96_codebatch_predict0_c512_20k_j3_aeenc_s42.npz: {'code_train': (2, 64, 512), 'code_val': (2, 32, 512), 'code_test': (2, 32, 512)} finite and 512 wide True
+exports/adni_n4_96_codebatch_predict0_c512_20k_j3_aerecon_s42.npz: {'code_train': (2, 64, 512), 'code_val': (2, 32, 512), 'code_test': (2, 32, 512)} finite and 512 wide True
+exports_10k/adni_n4_96_codebatch_predict0_c512_20k_j3_aeenc_s42_step10k.npz: {'code_train': (2, 64, 512), 'code_val': (2, 32, 512), 'code_test': (2, 32, 512)} finite and 512 wide True
+exports_10k/adni_n4_96_codebatch_predict0_c512_20k_j3_aerecon_s42_step10k.npz: {'code_train': (2, 64, 512), 'code_val': (2, 32, 512), 'code_test': (2, 32, 512)} finite and 512 wide True
+exports_best/adni_n4_96_codebatch_predict0_c512_20k_j3_aerecon_s42_best.npz: {'code_train': (2, 64, 512), 'code_val': (2, 32, 512), 'code_test': (2, 32, 512)} finite and 512 wide True
+exports_untrained/adni_n4_96_codebatch_predict0_c512_20k_j3_aeenc_s42_untrained.npz: {'code_train': (2, 64, 512), 'code_val': (2, 32, 512), 'code_test': (2, 32, 512)} finite and 512 wide True
+untrained twin: equals the untrained encoders' codes True; equals P512's untrained codes True; differs from E512's trained export by up to 0.0281; step 0
+finals from the real logs: E512 steps [0, 25, 50], step 50 terms {'global': 3.504}; P512 steps [0, 25, 50], step 50 terms {'global': 8.053, 'recon': 0.123}, best step 50; parsed True
+EXPORT PATH PASSES

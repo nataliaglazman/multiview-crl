@@ -1,0 +1,4 @@
+cuda, cudnn TF32 on: mean 0.0089 SD, variance ratio 0.03
+cuda, cudnn TF32 off: mean 4.8e-06 SD, variance ratio 5.9e-05
+the test's export (cuda, defaults): mean 0.0089 SD, variance ratio 0.03
+PyTorch 2.6.0+cu124 default torch.backends.cudnn.allow_tf32 = True; stand-in run of test_overlap248.py, its gauge recomputed over the 64 stand-in training subjects, compared with the CPU's (RTX 3090)

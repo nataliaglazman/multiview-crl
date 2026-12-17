@@ -1,0 +1,12 @@
+copy 866b5c7e7498 stage 220's copy f7e9b6412679 stand-in training rows 64
+refused, without --code-batches: True
+refused, with --pool gap: True
+default: largest difference from stage 220's copy 0; report history equal; no rebuild-gauge line True
+stored: largest difference from stage 220's copy 0; report history equal; no rebuild-gauge line True
+recomputed, instrumented (6 steps, rebuilds at [1, 3, 5]): one rebuild-gauge line per rebuild True; report records 'recomputed'; differs from the stored run True
+recomputes: 3 in the training loop, 4 in evaluation; torch's random state unchanged by every one True; running statistics at BatchNorm's start at the first rebuild only True; the stored run recomputes none in its loop True
+checkpoint 2: recomputed-gauge neighbours equal the rebuild at step 3 in 64 of 64 rows; stored-gauge neighbours equal it in 0 of 64
+checkpoint 4: recomputed-gauge neighbours equal the rebuild at step 5 in 64 of 64 rows; stored-gauge neighbours equal it in 0 of 64
+step 1: the recomputed run's first neighbours differ from the stored run's True (the stored gauge starts at mean 0, variance 1)
+the recomputed run reloads for export (code_audit.load_run, this copy as warm): True
+CHECK COPY PASSES

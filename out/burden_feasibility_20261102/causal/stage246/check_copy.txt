@@ -1,0 +1,9 @@
+copy 474470bd8d39 stage 233's copy efd1949e6324 stand-in: main 40 + extra 24 training rows, 32 validation rows
+interior cells: main bank 333, joined bank 300, equal False (the reference run takes the main bank's)
+refused, no residual: True
+refused, with train rows: True
+refused, missing array: True
+option unused: largest difference 0; reports equal
+joined = one bank in the joined order: largest difference 0; reports equal; log names count and digest True; report records them True
+every training row of both banks read: True; besides them only validation rows: True
+CHECK COPY PASSES

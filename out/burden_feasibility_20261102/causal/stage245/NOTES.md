@@ -193,3 +193,9 @@ The user said "yeah let's do that".
   - The shares come from the training subjects.
   - The white-noise reference is one seeded draw per box.
   - The average images blur fine anatomy, because 1,121 brains never line up exactly.
+
+#### Answered by stage 247 (17 Dec 10:19)
+
+- "New information or a copy?": a copy. Each box's 2 mm part and 1 mm-only part read together (64 + 64 components) read
+  no more than the 2 mm part alone, in either scan. T1 DGM gives .125 against .140; T1 MTL .097 against .102. So R245's
+  "carries" does not lead to a 1 mm box model: stage 247's rule, fixed beforehand, keeps 2 mm.

@@ -1,0 +1,18 @@
+# Stage 246's preprocessing image (rules in ../NOTES.md): the bank's chain with the PC's own tools, for Run:ai CPU jobs.
+#   SynthStrip 1.6: the official image itself (its python 3.10, surfa 0.6.0, torch 2.1.2, models), unchanged.
+#   niftyreg 1.5.78: the PC's source (commit d7e15df), CPU only (USE_CUDA off), the PC build's other settings.
+#   FSL BET: the PC's ~/fsl prefix recreated package for package (fsl_spec.txt = conda list --explicit of ~/fsl).
+FROM freesurfer/synthstrip:1.6
+USER root
+RUN apt-get update && apt-get install -y --no-install-recommends cmake g++ make zlib1g-dev curl bzip2 ca-certificates \
+    && rm -rf /var/lib/apt/lists/*
+COPY niftyreg /tmp/niftyreg
+RUN cmake -S /tmp/niftyreg -B /tmp/niftyreg-build -DUSE_CUDA=OFF -DUSE_OPENMP=ON -DCMAKE_INSTALL_PREFIX=/opt/niftyreg \
+    && cmake --build /tmp/niftyreg-build -j 8 && cmake --install /tmp/niftyreg-build \
+    && rm -rf /tmp/niftyreg /tmp/niftyreg-build
+COPY fsl_spec.txt /tmp/fsl_spec.txt
+RUN curl -Ls https://micro.mamba.pm/api/micromamba/linux-64/latest | tar -xj -C /usr/local bin/micromamba \
+    && micromamba create -y -p /opt/fsl -f /tmp/fsl_spec.txt && micromamba clean -a -y
+ENV FSLDIR=/opt/fsl FSLOUTPUTTYPE=NIFTI_GZ PATH=/opt/niftyreg/bin:/opt/fsl/share/fsl/bin:/opt/fsl/bin:$PATH
+ENTRYPOINT []
+CMD ["bash"]

@@ -1,0 +1,21 @@
+main 40 + extra 24 training rows, 32 validation and test rows
+extra bank: 24 rows from /tmp/claude-9972/-home-ng24-projects-multiview-crl/9fa814cf-d6cf-49ea-89e3-e4eaa711ef57/scratchpad/exporttest246/extra (sha256 18e69402fea04dc40dfbe255217f95b4a657c7032431c26574ff30f8e6f56f7d); training set 40 + 24 = 64 rows, order seed 246
+gauge lines:
+  export_B: 1 all-rows gauge line(s)
+  export20k_B: 1 all-rows gauge line(s)
+  export_Bbank: 0 all-rows gauge line(s)
+  export_W246: 0 all-rows gauge line(s)
+  export_W233: 0 all-rows gauge line(s)
+B step 4 run adni_n4_96_codebatch_predict1_c20_50k_j3_amigo_s42 {'code_train': (2, 40, 20), 'code_val': (2, 32, 20), 'code_test': (2, 32, 20)} finite True the main bank's subjects True
+B20 step 2 run adni_n4_96_codebatch_predict1_c20_50k_j3_amigo_s42_step20k {'code_train': (2, 40, 20), 'code_val': (2, 32, 20), 'code_test': (2, 32, 20)} finite True the main bank's subjects True
+Bbank step 4 run adni_n4_96_codebatch_predict1_c20_50k_j3_amigo_s42_bankgauge {'code_train': (2, 40, 20), 'code_val': (2, 32, 20), 'code_test': (2, 32, 20)} finite True the main bank's subjects True
+W246 step 4 run adni_n4_96_codebatch_predict1_c20_20k_j3_whole_s42 {'code_train': (2, 40, 20), 'code_val': (2, 32, 20), 'code_test': (2, 32, 20)} finite True the main bank's subjects True
+W233 step 4 run adni_n4_96_codebatch_predict1_c20_20k_j3_whole_s42 {'code_train': (2, 40, 20), 'code_val': (2, 32, 20), 'code_test': (2, 32, 20)} finite True the main bank's subjects True
+B final and mid-run codes differ by 2.4705257415771484
+B with all rows' gauge and with the bank's split alone differ by 1.029840111732483
+the run without the option exported by export246.py and by export233.py differ by 0.0
+EXTRA CODES adni_n4_96_codebatch_predict1_c20_50k_j3_amigo_s42_step20k.npz: 40 training rows of the bank and 24 extra rows, step 2; gauge over 64 rows (all training rows)
+EXTRA CODES adni_n4_96_codebatch_predict1_c20_20k_j3_whole_s42.npz: 40 training rows of the bank and 24 extra rows, step 4; gauge over 40 rows (the bank's training split)
+adni_n4_96_codebatch_predict1_c20_50k_j3_amigo_s42_step20k extra (2, 24, 20) gauge rows 64 step 2 training codes against its export: largest difference 0.0
+adni_n4_96_codebatch_predict1_c20_20k_j3_whole_s42 extra (2, 24, 20) gauge rows 40 step 4 training codes against its export: largest difference 0.0
+EXPORT PATH PASSES

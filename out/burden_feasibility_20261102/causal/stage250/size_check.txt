@@ -1,0 +1,17 @@
+20000 subjects s0 step  2000 complete top-1 train 0.312 test 0.304 loss 0.909 0.904 ratio [0.97, 0.89, 0.85, 0.88, 0.89, 0.98, 0.92]
+20000 subjects s0 step  8000 complete top-1 train 0.463 test 0.439 loss 0.532 0.582 ratio [0.97, 0.95, 0.95, 0.94, 0.95, 0.97, 0.96]
+20000 subjects s0 step 12000 complete top-1 train 0.456 test 0.438 loss 0.499 0.547 ratio [0.97, 0.95, 0.95, 0.96, 0.95, 0.96, 0.95]
+20000 subjects s0 step 19999 complete top-1 train 0.498 test 0.449 loss 0.448 0.507 ratio [0.95, 0.94, 0.95, 0.95, 0.95, 0.96, 0.96]
+   s0: 67 s
+20000 subjects s1 step  2000 complete top-1 train 0.322 test 0.323 loss 0.827 0.854 ratio [0.98, 0.89, 0.87, 0.9, 0.91, 0.98, 0.91]
+20000 subjects s1 step  8000 complete top-1 train 0.438 test 0.415 loss 0.565 0.602 ratio [0.98, 0.95, 0.95, 0.95, 0.96, 0.95, 0.96]
+20000 subjects s1 step 12000 complete top-1 train 0.469 test 0.437 loss 0.491 0.543 ratio [0.97, 0.93, 0.95, 0.96, 0.95, 0.94, 0.95]
+20000 subjects s1 step 19999 complete top-1 train 0.503 test 0.475 loss 0.448 0.503 ratio [0.95, 0.95, 0.96, 0.96, 0.96, 0.95, 0.95]
+   s1: 286 s
+20000 subjects s2 step  2000 complete top-1 train 0.278 test 0.280 loss 0.929 0.954 ratio [0.97, 0.87, 0.88, 0.89, 0.89, 0.98, 0.91]
+20000 subjects s2 step  8000 complete top-1 train 0.438 test 0.417 loss 0.540 0.604 ratio [0.95, 0.91, 0.94, 0.92, 0.93, 0.95, 0.93]
+20000 subjects s2 step 12000 complete top-1 train 0.469 test 0.426 loss 0.502 0.558 ratio [0.95, 0.93, 0.95, 0.9, 0.91, 0.96, 0.93]
+20000 subjects s2 step 19999 complete top-1 train 0.508 test 0.449 loss 0.453 0.535 ratio [0.94, 0.89, 0.92, 0.87, 0.93, 0.93, 0.93]
+   s2: 2093 s
+(seed 2 ran on one thread after two 2-thread attempts were stopped without output on the busy PC)
+complete at the last step: 3 of 3
