@@ -1,0 +1,61 @@
+== Stage 229, ADNI: gates G1 True, G2 [('42', 'box224', 0.742), ('1', 'box224', 0.752), ('2', 'box224', 0.765)], G3 {'42': True, '1': True, '2': True}
+== Part A: stage 225's 70% graph with box 214 added (730 subjects); box 214's seed stability 0.957 (rank 126 of 256; the 32 need 0.973)
+-- s42 full sample: box224 - no score; box214 - ['adas13']; box 214's edges [['box028', '->', 'box214'], ['box085', '->', 'box214'], ['box214', '->', 'box224'], ['box214', '->', 'adas13']]; other edges added [], removed ['adas13 box224', 'box085 box224', 'box224 faq']
+-- s1 full sample: box224 - ['adas13', 'faq']; box214 - no score; box 214's edges [['box085', '->', 'box214'], ['box214', '->', 'box224']]; other edges added [], removed ['box028 box085', 'box063 box224', 'box085 box224']
+-- s2 full sample: box224 - no score; box214 - no score; box 214's edges [['box028', '->', 'box214'], ['box085', '->', 'box214'], ['box214', '<-', 'box224']]; other edges added [], removed ['adas13 box224', 'box028 box085', 'box224 faq']
+-- s42 subsamples (100): f_box224 0.06, f_box214 0.59 (d -0.53); f_box224 without box 214 0.81; edges: adas13-box214 0.51; box214-faq 0.08; adas13-box224 0.06
+-- s1 subsamples (100): f_box224 0.89, f_box214 0.00 (d +0.89); f_box224 without box 214 0.92; edges: adas13-box224 0.79; box224-faq 0.46; adas13-box085 0.02
+-- s2 subsamples (100): f_box224 0.12, f_box214 0.05 (d +0.07); f_box224 without box 214 0.60; edges: box224-faq 0.12; adas13-box214 0.05; adas13-box028 0.02; box028-faq 0.01
+-- planted from box214 at 0.08: found 0.98 [0.96, 0.99] (189/192); the other box 0.00 [0.00, 0.02] (0/192); R2 given tier 0 0.061
+-- planted from box214 at 0.16: found 1.00 [0.98, 1.00] (192/192); the other box 0.00 [0.00, 0.02] (0/192); R2 given tier 0 0.122
+-- planted from box224 at 0.08: found 0.99 [0.97, 1.00] (191/192); the other box 0.00 [0.00, 0.02] (0/192); R2 given tier 0 0.059
+-- planted from box224 at 0.16: found 1.00 [0.98, 1.00] (192/192); the other box 0.00 [0.00, 0.02] (0/192); R2 given tier 0 0.121
+-- noise outcomes: linked to box214 or box224 0.00 [0.00, 0.02] (0/192); any box 0.00 [0.00, 0.02] (0/192)
+-- adas13 R2 given tier 0 (per seed): box224 0.141/0.165/0.127; box214 0.172/0.112/0.138; box224 given box214 0.024/0.068/0.025; box214 given box224 0.059/0.010/0.037
+-- faq R2 given tier 0 (per seed): box224 0.149/0.169/0.137; box214 0.169/0.109/0.127; box224 given box214 0.029/0.074/0.036; box214 given box224 0.052/0.007/0.025
+-- cdrsb R2 given tier 0 (per seed): box224 0.137/0.154/0.121; box214 0.159/0.108/0.116; box224 given box214 0.025/0.061/0.030; box214 given box224 0.050/0.010/0.024
+-- mmse R2 given tier 0 (per seed): box224 0.105/0.119/0.100; box214 0.142/0.090/0.111; box224 given box214 0.013/0.042/0.018; box214 given box224 0.053/0.011/0.030
+rule R229a: neither box carries it alone (d -0.53/+0.89/+0.07)
+rule R229b: separates
+== Part B: A1's 40% graph (303 subjects)
+-- s42 subsamples (100): biomarker-score adjacency in 0.27, biomarker-box in 0.00; other biomarker edges ptau217 tau_entorhinal 0.24; apoe4 tau_entorhinal 0.14; logical_memory_delayed tau_entorhinal 0.13; adas13 tau_meta_temporal 0.10; age gfap 0.08
+-- s1 subsamples (100): biomarker-score adjacency in 0.19, biomarker-box in 0.00; other biomarker edges ptau217 tau_entorhinal 0.20; apoe4 tau_entorhinal 0.16; adas13 tau_meta_temporal 0.09; logical_memory_delayed tau_entorhinal 0.07; adas13 tau_entorhinal 0.05
+-- s2 subsamples (100): biomarker-score adjacency in 0.31, biomarker-box in 0.03; other biomarker edges ptau217 tau_entorhinal 0.19; adas13 tau_meta_temporal 0.16; apoe4 tau_entorhinal 0.13; logical_memory_delayed tau_entorhinal 0.12; age gfap 0.08
+-- arrow gfap -> ptau217: reversed in 0.25/0.33/0.31 of subsamples
+-- arrow nfl -> gfap: reversed in 0.06/0.05/0.04 of subsamples
+-- arrow nfl -> ptau217: reversed in 0.06/0.05/0.04 of subsamples
+-- arrow ptau217 -> ab42_40: reversed in 0.11/0.08/0.11 of subsamples
+-- arrow tau_meta_temporal -> ptau217: reversed in 0.24/0.23/0.28 of subsamples
+-- s42 triple box070 - age - nfl: separated by [['box028'], ['box028']] -> collider
+-- s42 triple ab42_40 - ptau217 - gfap: separated by [['ptau217'], ['ptau217']] -> not a collider
+-- s42 triple ab42_40 - ptau217 - nfl: separated by [['adas13', 'age', 'cdrsb', 'gfap', 'mmse', 'ptau217', 'tau_entorhinal', 'tau_meta_temporal'], ['adas13', 'age', 'cdrsb', 'gfap', 'mmse', 'ptau217', 'tau_entorhinal', 'tau_meta_temporal']] -> not a collider
+-- s42 triple ab42_40 - ptau217 - tau_meta_temporal: separated by [['ptau217', 'tau_entorhinal'], ['ptau217', 'tau_entorhinal']] -> not a collider
+-- s42 triple gfap - ptau217 - tau_meta_temporal: separated by [['adas13', 'moca', 'tau_entorhinal'], ['adas13', 'moca', 'tau_entorhinal']] -> collider
+-- s42 triple nfl - ptau217 - tau_meta_temporal: separated by [['adas13', 'gfap', 'moca', 'tau_entorhinal'], ['adas13', 'gfap', 'moca', 'tau_entorhinal']] -> collider
+-- s42 triple apoe4 - ab42_40 - ptau217: separated by [['ab42_40', 'tau_entorhinal'], ['ab42_40', 'tau_entorhinal', 'tau_meta_temporal']] -> not a collider
+-- s42 triple age - nfl - gfap: separated by [['nfl'], ['nfl']] -> not a collider
+-- s42 triple age - nfl - ptau217: separated by [['adas13', 'box224', 'gfap', 'nfl'], ['adas13', 'box224', 'gfap', 'nfl']] -> not a collider
+-- s42 triple ptau217 - tau_meta_temporal - tau_entorhinal: separated by [['ab42_40', 'gfap', 'tau_meta_temporal'], []] -> not a collider
+-- weakest marginal correlations: apoe4 nfl r -0.04 (p 0.520); age tau_meta_temporal r +0.08 (p 0.184); apoe4 gfap r +0.11 (p 0.049); age tau_entorhinal r +0.15 (p 0.010); apoe4 age r -0.16 (p 0.005); age ab42_40 r -0.23 (p 0.000)
+-- largest biomarker-score R2 given tier 0: tau_meta_temporal-adas13 0.352; tau_entorhinal-adas13 0.321; tau_meta_temporal-moca 0.281; tau_entorhinal-moca 0.245; ptau217-adas13 0.226; tau_meta_temporal-cdrsb 0.219
+-- largest biomarker-box R2 given tier 0 (first seed): nfl-box028 0.075; ptau217-box224 0.069; tau_meta_temporal-box085 0.067; tau_meta_temporal-box028 0.064
+-- planted from a biomarker at 0.02: found 0.00 [0.00, 0.01] (0/288); R2 given tier 0 0.016
+-- planted from a biomarker at 0.04: found 0.17 [0.13, 0.22] (49/288); R2 given tier 0 0.032
+-- planted from a biomarker at 0.08: found 0.59 [0.54, 0.65] (171/288); R2 given tier 0 0.063
+-- planted from a biomarker at 0.16: found 0.95 [0.92, 0.97] (275/288); R2 given tier 0 0.130
+-- planted from a biomarker at 0.32: found 1.00 [0.99, 1.00] (288/288); R2 given tier 0 0.265
+-- noise outcomes: linked to a biomarker 0.00 [0.00, 0.02] (0/192); a box 0.01 [0.00, 0.04] (2/192)
+rule R229c (edge): ab42_40 apoe4 in 0.99/1.00/0.98 of subsamples -> robust
+rule R229c (edge): ab42_40 ptau217 in 0.88/0.83/0.87 of subsamples -> robust
+rule R229c (edge): age nfl in 1.00/1.00/1.00 of subsamples -> robust
+rule R229c (edge): gfap nfl in 1.00/1.00/1.00 of subsamples -> robust
+rule R229c (edge): gfap ptau217 in 0.77/0.89/0.85 of subsamples -> robust
+rule R229c (edge): nfl ptau217 in 1.00/1.00/1.00 of subsamples -> robust
+rule R229c (edge): ptau217 tau_meta_temporal in 1.00/1.00/1.00 of subsamples -> robust
+rule R229c (edge): tau_entorhinal tau_meta_temporal in 1.00/1.00/1.00 of subsamples -> robust
+rule R229c (arrow): gfap -> ptau217 in 0.46/0.41/0.42 of subsamples -> fragile
+rule R229c (arrow): nfl -> gfap in 0.89/0.92/0.90 of subsamples -> robust
+rule R229c (arrow): nfl -> ptau217 in 0.94/0.95/0.96 of subsamples -> robust
+rule R229c (arrow): ptau217 -> ab42_40 in 0.77/0.75/0.76 of subsamples -> robust
+rule R229c (arrow): tau_meta_temporal -> ptau217 in 0.76/0.77/0.72 of subsamples -> robust
+rule R229d: a lone link from a biomarker to a score of strength 0.16 or more is found in at least 80% of runs

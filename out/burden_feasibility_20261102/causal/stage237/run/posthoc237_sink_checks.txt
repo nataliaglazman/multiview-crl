@@ -1,0 +1,7 @@
+seed 42: T1 no-sink = stock PC (graph, separating sets); T2 sink rule = stock PC on the upstream nodes (50 edges, every mark); cognition's neighbours: stock ['box224', 'tau_pet'], sink rule ['box224', 'tau_pet']  (18 s)
+seed 42: options done (34 s)
+seed 1: T1 no-sink = stock PC (graph, separating sets); T2 sink rule = stock PC on the upstream nodes (50 edges, every mark); cognition's neighbours: stock ['box224', 'tau_pet'], sink rule ['box224', 'tau_pet']  (51 s)
+seed 1: options done (67 s)
+seed 2: T1 no-sink = stock PC (graph, separating sets); T2 sink rule = stock PC on the upstream nodes (47 edges, every mark); cognition's neighbours: stock ['box224', 'tau_pet'], sink rule ['box224', 'tau_pet']  (84 s)
+seed 2: options done (99 s)
+CHECKS PASS; options in causal/stage237/run/posthoc237_sink_options.json (first run from the scratchpad)

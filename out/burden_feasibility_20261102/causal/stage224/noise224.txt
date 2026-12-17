@@ -1,0 +1,3 @@
+null    n=200: remainder gap -0.001, rule 'above' 0.04, 'below' 0.06, interval width 0.045; full-code gap -0.001; g1 0.060, r1 -0.002, r2 -0.001
+blurry  n=200: remainder gap +0.036, rule 'above' 0.69, 'below' 0.00, interval width 0.053; full-code gap +0.035; g1 0.062, r1 0.028, r2 -0.007
+t1only  n=200: remainder gap +0.015, rule 'above' 0.29, 'below' 0.01, interval width 0.046; full-code gap +0.017; g1 0.057, r1 0.012, r2 -0.003

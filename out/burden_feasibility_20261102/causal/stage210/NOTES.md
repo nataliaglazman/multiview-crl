@@ -78,3 +78,14 @@
   - The logs say `code units 64`. Each GPU holds a steady 58,803 MiB of 81,920; the samples are one GPU per file. That is stage 157's 57.4 GiB, so the wider head adds nothing visible.
   - Step-0 evaluation, untrained: held-out top-1 .127 / .125 / .162 (training .160 / .147 / .218).
   - At 23:40 the seeds were at steps 1,550 / 1,450 / 1,550, at 5.67–6.01 s per step. That is about 31–33 hours of training plus evaluations, inside one 48-hour link.
+- **Seeds 42 and 2 done (recorded 16 Dec 07:16, multiview-crl-e0).** `wait_s210.sh` streamed each export to Run:ai's `adni/stage210/exports/` with matching sha256: seed 42 at 06:53 (62a7462e1162) and seed 2 at 07:14 (6a056b98c51f). Their run logs and GPU samples passed the subject-ID check and are in `out/logs/`.
+  - Step-20,000 line, held-out top-1 (training): seed 42 .825 (.998), held-out loss 1.234; seed 2 .918 (1.000), loss .559. Effective rank T1 25.7 / 26.0. Stage 157's 20-unit seeds ended at .93–.96.
+  - About 6.0 s per step at the end. One link each (no resume); the first link ran from 20:44 and 20:59 on 14 Dec, about 34 hours to export.
+  - Peak GPU memory 58,805 MiB of 81,920.
+  - Gate R: both say DONE at step 20,000 and their exports exist. The subject order against the 20-unit exports is checked on Run:ai when the code is next read.
+  - At 07:13, seed 1 was at step 18,650 (6.56 s per step), so it should export around 10:00.
+- **Seed 1 done; all three seeds exported (recorded 16 Dec 11:33, multiview-crl-e0).**
+  - Seed 1 exported at 09:54 (81a76ce5dc64, sha256 matched on Run:ai). Step-20,000 held-out top-1 .876 (training 1.000), held-out loss .847, effective rank T1 28.2. About 6.5 s per step at the end, one link (20:50 on 14 Dec to 09:48 on 16 Dec, 37 h), peak 58,805 MiB.
+  - The three seeds' held-out top-1 is .825 / .876 / .918, against stage 157's 20-unit .93–.96.
+  - Every spare link ran at about 11:16–11:19, found the run finished and exported, and ended in seconds (`sacct`: all nine COMPLETED). Nothing is left in CREATE's queue, and `wait_s210.sh` has finished ("seeds: 42 exported; 1 exported; 2 exported").
+  - Gate R: all three pass, pending the subject-order check on Run:ai when the code is first read. Gate T is met with three seeds.

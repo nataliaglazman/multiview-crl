@@ -1,0 +1,28 @@
+== only ptau217 (tau_pet left out); cognition left out
+  seed 42: biomarker-box edges none
+    ptau217 - box224 given tier 0 + the other biomarkers r -0.132 (p 0.0232); PC's stored sets [['box028', 'box085', 'nfl'], ['ab42_40', 'nfl']]
+  seed 1: biomarker-box edges [['box224', '->', 'ptau217']]
+    ptau217 - box224 given tier 0 + the other biomarkers r -0.160 (p 0.0056); PC's stored sets adjacent
+  seed 2: biomarker-box edges none
+    ptau217 - box224 given tier 0 + the other biomarkers r -0.137 (p 0.0178); PC's stored sets [['ab42_40', 'nfl']]
+== only ptau217 (tau_pet left out); cognition in
+  seed 42: biomarker-box edges none; cognition's edges [['box224', '->', 'cognition'], ['ptau217', '->', 'cognition']]
+    ptau217 - box224 given tier 0 + the other biomarkers r -0.132 (p 0.0232); PC's stored sets [['cognition'], ['cognition']]
+  seed 1: biomarker-box edges none; cognition's edges [['box224', '->', 'cognition'], ['ptau217', '->', 'cognition']]
+    ptau217 - box224 given tier 0 + the other biomarkers r -0.160 (p 0.0056); PC's stored sets [['cognition'], ['cognition']]
+  seed 2: biomarker-box edges none; cognition's edges [['box224', '->', 'cognition'], ['ptau217', '->', 'cognition']]
+    ptau217 - box224 given tier 0 + the other biomarkers r -0.137 (p 0.0178); PC's stored sets [['cognition'], ['cognition']]
+== only tau_pet (ptau217 left out); cognition left out
+  seed 42: biomarker-box edges none
+    tau_pet - box224 given tier 0 + the other biomarkers r -0.143 (p 0.0135); PC's stored sets [['nfl'], ['nfl']]
+  seed 1: biomarker-box edges [['box224', '->', 'tau_pet']]
+    tau_pet - box224 given tier 0 + the other biomarkers r -0.203 (p 0.0004); PC's stored sets adjacent
+  seed 2: biomarker-box edges none
+    tau_pet - box224 given tier 0 + the other biomarkers r -0.165 (p 0.0043); PC's stored sets [['box061', 'box085', 'nfl'], []]
+== only tau_pet (ptau217 left out); cognition in
+  seed 42: biomarker-box edges none; cognition's edges [['box224', '->', 'cognition'], ['tau_pet', '->', 'cognition']]
+    tau_pet - box224 given tier 0 + the other biomarkers r -0.143 (p 0.0135); PC's stored sets [['cognition', 'nfl'], ['cognition', 'nfl']]
+  seed 1: biomarker-box edges none; cognition's edges [['box224', '->', 'cognition'], ['tau_pet', '->', 'cognition']]
+    tau_pet - box224 given tier 0 + the other biomarkers r -0.203 (p 0.0004); PC's stored sets [['cognition'], ['cognition']]
+  seed 2: biomarker-box edges none; cognition's edges [['box224', '->', 'cognition'], ['tau_pet', '->', 'cognition']]
+    tau_pet - box224 given tier 0 + the other biomarkers r -0.165 (p 0.0043); PC's stored sets [['cognition'], ['cognition']]

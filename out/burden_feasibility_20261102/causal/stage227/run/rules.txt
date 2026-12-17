@@ -1,0 +1,12 @@
+== Stage 227, ADNI: the boxes' FLAIR read on the aligned bank; 1014 matched subjects (5 dropped of 1019; 11 dropped from the bank)
+-- pass 1: masks recompute stage 156; boxes recompute stage 223 within 0.0e+00
+-- own-part reads (unique): T1 VENT 0.176 MTL 0.102 DGM 0.136; FLAIR_stored VENT 0.157 MTL 0.046 DGM 0.067; FLAIR VENT 0.174 MTL 0.049 DGM 0.072
+-- R227a (FLAIR minus FLAIR_stored): VENT +0.017 [-0.003, +0.036]; MTL +0.003 [-0.007, +0.013]; DGM +0.005 [-0.009, +0.019]
+-- R227b (T1 minus FLAIR): VENT +0.002 [-0.015, +0.020]; MTL +0.053 [+0.039, +0.068]; DGM +0.064 [+0.042, +0.088]
+-- R227c (T1-view code minus aligned FLAIR): VENT s42 +0.024 [+0.002, +0.044], s1 +0.030 [+0.010, +0.052], s2 +0.013 [-0.009, +0.032]; MTL s42 +0.062 [+0.042, +0.083], s1 +0.066 [+0.045, +0.087], s2 +0.057 [+0.034, +0.078]; DGM s42 +0.043 [+0.020, +0.069], s1 +0.031 [+0.009, +0.055], s2 +0.019 [-0.005, +0.045]
+-- FLAIR-view code against the aligned FLAIR read: VENT +0.008, +0.011, +0.007; MTL +0.033, +0.017, +0.008; DGM -0.011, -0.020, -0.036
+-- mean of the two views against the aligned FLAIR read: VENT +0.016, +0.033, +0.027; MTL +0.058, +0.059, +0.036; DGM +0.012, -0.003, -0.016
+-- T1-view code against the stored FLAIR read (R223b on matched subjects): VENT +0.041, +0.047, +0.030; MTL +0.064, +0.068, +0.060; DGM +0.048, +0.036, +0.024
+-- T1-view code against the T1 read: VENT +0.022, +0.029, +0.011; MTL +0.008, +0.012, +0.003; DGM -0.021, -0.033, -0.045
+-- T1 against the stored FLAIR read (R223a on matched subjects): VENT +0.019 [-0.003, +0.040]; MTL +0.056 [+0.041, +0.071]; DGM +0.069 [+0.044, +0.095]
+rules: R227a MTL: no different; R227b MTL: the T1 bar overstates the content bar; R227c MTL: above; R227a DGM: no different; R227b DGM: the T1 bar overstates the content bar; R227c DGM: above

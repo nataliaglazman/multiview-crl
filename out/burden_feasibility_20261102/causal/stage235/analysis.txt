@@ -1,0 +1,21 @@
+-- base DGM: 40 worlds
+   A-A2  fires at .02: original 0.12, corrected 0.10, nested 0.10, reference 0.12; original and corrected call it differently in 0.03
+   A-C   fires at .02: original 0.03, corrected 0.15, nested 0.15, reference 0.12; original and corrected call it differently in 0.12
+   A-F   fires at .02: original 1.00, corrected 1.00, nested 1.00, reference 1.00; original and corrected call it differently in 0.00
+-- base MTL: 40 worlds
+   A-A2  fires at .02: original 0.15, corrected 0.12, nested 0.12, reference 0.12; original and corrected call it differently in 0.03
+   A-C   fires at .02: original 0.05, corrected 0.12, nested 0.12, reference 0.15; original and corrected call it differently in 0.17
+   A-F   fires at .02: original 0.97, corrected 0.97, nested 0.97, reference 0.97; original and corrected call it differently in 0.00
+-- strong_x DGM: 20 worlds
+   A-A2  fires at .02: original 0.00, corrected 0.00, nested 0.00, reference 0.05; original and corrected call it differently in 0.00
+   A-C   fires at .02: original 0.30, corrected 0.05, nested 0.05, reference 0.05; original and corrected call it differently in 0.25
+   A-F   fires at .02: original 0.95, corrected 0.95, nested 0.95, reference 0.95; original and corrected call it differently in 0.00
+-- strong_x MTL: 20 worlds
+   A-A2  fires at .02: original 0.05, corrected 0.10, nested 0.10, reference 0.10; original and corrected call it differently in 0.05
+   A-C   fires at .02: original 0.20, corrected 0.05, nested 0.05, reference 0.10; original and corrected call it differently in 0.15
+   A-F   fires at .02: original 1.00, corrected 1.00, nested 1.00, reference 1.00; original and corrected call it differently in 0.00
+-- the twins (A-A2), every setting and group pooled:
+   original : 120 comparisons, fire at .02 in 0.100; at most 5% from margin 0.035
+   corrected: 120 comparisons, fire at .02 in 0.092; at most 5% from margin 0.035
+   nested   : 120 comparisons, fire at .02 in 0.092; at most 5% from margin 0.035
+   reference: 120 comparisons, fire at .02 in 0.108; at most 5% from margin 0.037

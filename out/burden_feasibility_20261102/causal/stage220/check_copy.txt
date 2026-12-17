@@ -1,0 +1,7 @@
+copy f7e9b6412679 original 69506dc92387 stage 205's copy 74ad37258a12
+--recon-target other alone refused: True
+flags off: largest difference 0; reports equal
+R (--recon-weight auto) against stage 205's copy: largest difference 0, decoders and weight 0; reports equal
+R same (--recon-weight auto --recon-target same) against stage 205's copy: largest difference 0, decoders and weight 0; reports equal
+arm X --recon-weight auto --recon-target other: differs from R (difference 0.019) True; weight and other-view target logged, decoders saved True; reloads for export True
+CHECK COPY PASSES

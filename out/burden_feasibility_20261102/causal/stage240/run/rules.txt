@@ -1,0 +1,40 @@
+Stage 240: do the 2 mm 20-unit contrastive seeds' seed-specific directions carry anatomy? (rules in causal/stage240/NOTES.md, with correction 1)
+gates: G1 (the readout, within 0.002) pass (largest gap 0.000000); G2 (the split, within 0.005) pass (largest gap 0.000000)
+margins (noise240.py, 200 N0 draws; held-out subjects): whole m_K 0.010 m_J 0.010 m_J20 0.010; own m_K 0.010 m_J 0.010 m_J20 0.010
+whole table: 192 readable measures; held-out subjects
+   M: W 0.1862 [0.1505, 0.2127], S 0.1883 [0.1535, 0.2177], O -0.0091 [-0.0270, 0.0004], J 0.2159 [0.1770, 0.2462], J20 0.1954 [0.1589, 0.2238]
+   rule K: Δ_K (S − W) +0.0022 [-0.0029, +0.0090] -> keeps
+   gate S_J: M(J) 0.2159, M(J20) 0.1954 -> pass
+   rule J: Δ_J (J − W) +0.0297 [+0.0174, +0.0423] -> adds
+   READING: K keeps, J adds: each seed holds anatomy the others lack
+own parts (k = 5): 37 readable measures; held-out subjects
+   M: W 0.0935 [0.0621, 0.1126], S 0.0917 [0.0623, 0.1101], O -0.0202 [-0.0353, -0.0167], J 0.1233 [0.0944, 0.1431], J20 0.0976 [0.0665, 0.1187]
+   rule K: Δ_K (S − W) -0.0018 [-0.0078, +0.0038] -> keeps
+   gate S_J: M(J) 0.1233, M(J20) 0.0976 -> pass
+   rule J: Δ_J (J − W) +0.0298 [+0.0191, +0.0408] -> adds
+   READING: K keeps, J adds: each seed holds anatomy the others lack
+described:
+   whole, all 982 subjects: Δ_K -0.0015 [-0.0036, +0.0015], Δ_J +0.0298 [+0.0252, +0.0348], M(W) 0.1851, M(O) -0.0046
+   whole, the 710 training subjects: Δ_K -0.0025 [-0.0048, +0.0010], Δ_J +0.0294 [+0.0247, +0.0350], M(W) 0.1831, M(O) -0.0047
+   whole, held-out: O − noise +0.0327 [+0.0194, +0.0467]
+   whole, held-out: J20 − W +0.0093 [+0.0020, +0.0171]
+   whole, held-out: J − J20 +0.0205 [+0.0100, +0.0298]
+   whole, held-out: J − the 64-unit codes +0.0158 [+0.0034, +0.0293]
+   whole, held-out: M(64-unit codes) 0.2001 [0.1592, 0.2293], M(noise) -0.0417 [-0.0614, -0.0327], M(image) 0.1974 [0.1625, 0.2206]
+   whole, readout fitted on the 272 held-out subjects alone: M(W) 0.1342, M(S) 0.1339, M(J) 0.1449; Δ_K -0.0003 [-0.0064, +0.0060], Δ_J +0.0106 [+0.0028, +0.0182]
+   whole, CV (stage 220's V100 seeds; the same rules, described): M(W) 0.1825; Δ_K -0.0010 [-0.0058, +0.0035] -> keeps; Δ_J +0.0334 [+0.0206, +0.0437] -> adds: each seed holds anatomy the others lack
+   whole, the measures that move most in Δ_K: ST85TA -0.048, ST6SV +0.040, ST147SV +0.029, ST149SV +0.029, ST116SA +0.027, ST154SV +0.026, ST39CV +0.026, ST121SA -0.026, ST50CV -0.025, ST57SA -0.023
+   whole, the measures that move most in Δ_J: ST9SV +0.156, ST128SV +0.103, ST76SV +0.097, ST154SV +0.096, ST17SV +0.095, ST149SV +0.093, ST147SV +0.091, ST28SA +0.089, ST148SV +0.086, ST39CV +0.071
+   own, all 982 subjects: Δ_K -0.0047 [-0.0075, -0.0007], Δ_J +0.0443 [+0.0382, +0.0505], M(W) 0.1055, M(O) -0.0107
+   own, the 710 training subjects: Δ_K -0.0044 [-0.0097, -0.0004], Δ_J +0.0487 [+0.0409, +0.0560], M(W) 0.1095, M(O) -0.0072
+   own, held-out: O − noise +0.0232 [+0.0115, +0.0337]
+   own, held-out: J20 − W +0.0041 [-0.0036, +0.0127]
+   own, held-out: J − J20 +0.0257 [+0.0127, +0.0388]
+   own, held-out: J − the 64-unit codes -0.0089 [-0.0248, +0.0079]
+   own, held-out: M(64-unit codes) 0.1322 [0.0984, 0.1549], M(noise) -0.0434 [-0.0574, -0.0384], M(image) 0.1522 [0.1242, 0.1724]
+   own, readout fitted on the 272 held-out subjects alone: M(W) 0.0455, M(S) 0.0468, M(J) 0.0586; Δ_K +0.0014 [-0.0049, +0.0077], Δ_J +0.0131 [+0.0059, +0.0208]
+   own, CV (stage 220's V100 seeds; the same rules, described): M(W) 0.0934; Δ_K -0.0061 [-0.0117, +0.0012] -> keeps; Δ_J +0.0306 [+0.0190, +0.0426] -> adds: each seed holds anatomy the others lack
+   own, the measures that move most in Δ_K: ST57SA -0.023, ST6SV +0.019, ST36SA -0.017, ST30SV -0.017, ST56TA -0.017, ST116TA +0.015, ST127SV +0.014, ST37SV -0.013, ST124SV +0.012, ST65SV +0.012
+   own, the measures that move most in Δ_J: ST9SV +0.175, ST128SV +0.095, ST17SV +0.088, ST76SV +0.076, ST127SV +0.067, ST151SV +0.064, ST152SV +0.064, ST150SV +0.060, ST77SV +0.047, ST96SV +0.045
+   split C: seed 42 own 0.720 -> 0.230 (drop +0.489), cross-seed 0.862; seed 1 own 0.572 -> 0.127 (drop +0.445), cross-seed 0.876; seed 2 own 0.622 -> 0.162 (drop +0.460), cross-seed 0.857
+   split CV: seed 42 own 0.585 -> 0.145 (drop +0.440), cross-seed 0.866; seed 1 own 0.582 -> 0.163 (drop +0.419), cross-seed 0.862; seed 2 own 0.622 -> 0.197 (drop +0.425), cross-seed 0.849

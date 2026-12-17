@@ -1,0 +1,74 @@
+== Stage 216, ADNI: the per-box T1-FLAIR codes continued from 40,000 to 80,000 steps; 1019 subjects
+-- checks: subjects rebuilt; the bar recomputes stage 212's reads (largest difference 0.0e+00); code sets complete and finite; VENT raw s42_80k 0.66, s1_80k 0.66, s2_80k 0.66 (need 0.30)
+-- unique, chosen on training folds (256 boxes): VENT  MTL  DGM
+   PCA                      +0.168   +0.094   +0.136
+   s42_80k                  +0.213   +0.095   +0.097
+   s42_40k                  +0.198   +0.085   +0.079
+   s42_20k                  +0.206   +0.085   +0.072
+   s42_80k_flair            +0.187   +0.073   +0.053
+   s1_80k                   +0.205   +0.096   +0.095
+   s1_40k                   +0.205   +0.092   +0.080
+   s1_20k                   +0.205   +0.086   +0.068
+   s1_80k_flair             +0.187   +0.066   +0.039
+   s2_80k                   +0.211   +0.096   +0.076
+   s2_40k                   +0.208   +0.081   +0.080
+   s2_20k                   +0.210   +0.081   +0.057
+   s2_80k_flair             +0.176   +0.070   +0.019
+-- raw, chosen on training folds (256 boxes): VENT  MTL  DGM
+   PCA                      +0.638   +0.254   +0.348
+   s42_80k                  +0.662   +0.344   +0.262
+   s42_40k                  +0.665   +0.299   +0.291
+   s42_20k                  +0.663   +0.289   +0.280
+   s42_80k_flair            +0.657   +0.294   +0.237
+   s1_80k                   +0.658   +0.333   +0.319
+   s1_40k                   +0.660   +0.319   +0.267
+   s1_20k                   +0.657   +0.294   +0.262
+   s1_80k_flair             +0.651   +0.285   +0.234
+   s2_80k                   +0.663   +0.317   +0.277
+   s2_40k                   +0.664   +0.290   +0.287
+   s2_20k                   +0.663   +0.280   +0.254
+   s2_80k_flair             +0.654   +0.302   +0.260
+-- masks: MTL 0.083, DGM 0.137
+   R216 VENT s42: s42_80k +0.213 - s42_40k +0.198 = +0.015 [+0.003, +0.026]
+   R216 VENT s1: s1_80k +0.205 - s1_40k +0.205 = +0.001 [-0.006, +0.008]
+   R216 VENT s2: s2_80k +0.211 - s2_40k +0.208 = +0.003 [-0.004, +0.009]
+   R216 MTL s42: s42_80k +0.095 - s42_40k +0.085 = +0.009 [+0.002, +0.016]
+   R216 MTL s1: s1_80k +0.096 - s1_40k +0.092 = +0.005 [-0.001, +0.010]
+   R216 MTL s2: s2_80k +0.096 - s2_40k +0.081 = +0.015 [+0.008, +0.022]
+   R216 DGM s42: s42_80k +0.097 - s42_40k +0.079 = +0.018 [+0.004, +0.031]
+   R216 DGM s1: s1_80k +0.095 - s1_40k +0.080 = +0.015 [+0.002, +0.028]
+   R216 DGM s2: s2_80k +0.076 - s2_40k +0.080 = -0.004 [-0.017, +0.007]
+   against PCA VENT s42: s42_80k +0.213 - PCA +0.168 = +0.044 [+0.027, +0.062]
+   against PCA VENT s1: s1_80k +0.205 - PCA +0.168 = +0.037 [+0.021, +0.053]
+   against PCA VENT s2: s2_80k +0.211 - PCA +0.168 = +0.042 [+0.024, +0.061]
+   against PCA MTL s42: s42_80k +0.095 - PCA +0.094 = +0.000 [-0.020, +0.018]
+   against PCA MTL s1: s1_80k +0.096 - PCA +0.094 = +0.002 [-0.017, +0.020]
+   against PCA MTL s2: s2_80k +0.096 - PCA +0.094 = +0.002 [-0.017, +0.019]
+   against PCA DGM s42: s42_80k +0.097 - PCA +0.136 = -0.038 [-0.058, -0.019]
+   against PCA DGM s1: s1_80k +0.095 - PCA +0.136 = -0.040 [-0.063, -0.019]
+   against PCA DGM s2: s2_80k +0.076 - PCA +0.136 = -0.060 [-0.081, -0.040]
+   against 20,000 VENT s42: s42_80k +0.213 - s42_20k +0.206 = +0.006 [-0.005, +0.018]
+   against 20,000 VENT s1: s1_80k +0.205 - s1_20k +0.205 = +0.000 [-0.009, +0.010]
+   against 20,000 VENT s2: s2_80k +0.211 - s2_20k +0.210 = +0.001 [-0.008, +0.010]
+   against 20,000 MTL s42: s42_80k +0.095 - s42_20k +0.085 = +0.010 [-0.001, +0.021]
+   against 20,000 MTL s1: s1_80k +0.096 - s1_20k +0.086 = +0.010 [+0.002, +0.018]
+   against 20,000 MTL s2: s2_80k +0.096 - s2_20k +0.081 = +0.016 [+0.005, +0.025]
+   against 20,000 DGM s42: s42_80k +0.097 - s42_20k +0.072 = +0.025 [+0.013, +0.037]
+   against 20,000 DGM s1: s1_80k +0.095 - s1_20k +0.068 = +0.027 [+0.008, +0.048]
+   against 20,000 DGM s2: s2_80k +0.076 - s2_20k +0.057 = +0.018 [+0.003, +0.032]
+-- PCA chose: MTL GEO256_214, GEO256_214, GEO256_214, GEO256_214, GEO256_214; DGM GEO256_121, GEO256_121, GEO256_121, GEO256_121, GEO256_121
+-- s42_80k chose: MTL GEO256_214, GEO256_214, GEO256_214, GEO256_214, GEO256_214; DGM GEO256_121, GEO256_121, GEO256_121, GEO256_121, GEO256_121
+-- s1_80k chose: MTL GEO256_214, GEO256_214, GEO256_214, GEO256_214, GEO256_214; DGM GEO256_121, GEO256_121, GEO256_121, GEO256_121, GEO256_028
+-- s2_80k chose: MTL GEO256_214, GEO256_214, GEO256_214, GEO256_214, GEO256_214; DGM GEO256_121, GEO256_028, GEO256_121, GEO256_121, GEO256_121
+-- acquisition at MTL s42_80k's box (GEO256_214): code +0.048, components +0.039
+-- acquisition at MTL s1_80k's box (GEO256_214): code +0.053, components +0.039
+-- acquisition at MTL s2_80k's box (GEO256_214): code +0.059, components +0.039
+-- acquisition at DGM s42_80k's box (GEO256_121): code +0.056, components +0.029
+-- acquisition at DGM s1_80k's box (GEO256_121): code +0.061, components +0.029
+-- acquisition at DGM s2_80k's box (GEO256_121): code +0.063, components +0.029
+-- s42 curve: step 80000, train loss 1.89, val loss 1.55; top-1 training subjects 0.80, val 0.83 (first record: step 41000, val loss 1.78)
+-- s1 curve: step 80000, train loss 1.92, val loss 1.58; top-1 training subjects 0.76, val 0.82 (first record: step 41000, val loss 1.80)
+-- s2 curve: step 80000, train loss 1.95, val loss 1.59; top-1 training subjects 0.81, val 0.82 (first record: step 41000, val loss 1.83)
+rule R216 MTL: s42 no, s1 no, s2 no -> no different
+rule R216 DGM: s42 no, s1 no, s2 no -> no different
+rules: R216 MTL: no different; R216 DGM: no different

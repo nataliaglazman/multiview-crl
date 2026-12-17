@@ -1,0 +1,46 @@
+== Stage 245, ADNI: what the 1 mm boxes hold that the 2 mm boxes do not (2 mm part and 1 mm-only part)
+-- G2: offsets [-1, 0, -1]; 290818 2 mm voxels, 2326544 1 mm voxels, 256 boxes
+-- G1 T1: 9 anchor reads of stage 243 reproduced (largest difference 0.0e+00, T1 GEO256_214 VENT)
+-- G1 FLAIR: 9 anchor reads of stage 243 reproduced (largest difference 0.0e+00, FLAIR GEO256_214 VENT)
+-- G3 T1: the split adds up (largest relative error 3.7e-15)
+-- G3 FLAIR: the split adds up (largest relative error 3.1e-15)
+-- 1121 training subjects (pictures, shares); 1019 subjects (reads)
+-- shares, T1, all boxes (5% / median / 95%): f 0.111 / 0.208 / 0.330; top 64 of the 1 mm box keep: 2 mm part 0.707 / 0.771 / 0.863, 1 mm-only part 0.041 / 0.079 / 0.130; 2 mm part's own top 64 0.778 / 0.855 / 0.927; 1 mm-only part's own top 64 0.307 / 0.408 / 0.543 (white noise 0.098 / 0.100 / 0.102)
+   GEO256_214: f 0.214; kept 2 mm part 0.734, 1 mm-only part 0.076; own top 64: 2 mm part 0.814, 1 mm-only part 0.408 (white noise 0.099)
+   GEO256_028: f 0.157; kept 2 mm part 0.831, 1 mm-only part 0.072; own top 64: 2 mm part 0.886, 1 mm-only part 0.399 (white noise 0.098)
+   GEO256_121: f 0.138; kept 2 mm part 0.852, 1 mm-only part 0.066; own top 64: 2 mm part 0.902, 1 mm-only part 0.412 (white noise 0.097)
+-- shares, FLAIR, all boxes (5% / median / 95%): f 0.154 / 0.224 / 0.290; top 64 of the 1 mm box keep: 2 mm part 0.610 / 0.731 / 0.835, 1 mm-only part 0.047 / 0.080 / 0.140; 2 mm part's own top 64 0.679 / 0.824 / 0.908; 1 mm-only part's own top 64 0.310 / 0.411 / 0.516 (white noise 0.098 / 0.100 / 0.102)
+   GEO256_214: f 0.218; kept 2 mm part 0.698, 1 mm-only part 0.066; own top 64: 2 mm part 0.773, 1 mm-only part 0.375 (white noise 0.099)
+   GEO256_028: f 0.176; kept 2 mm part 0.791, 1 mm-only part 0.076; own top 64: 2 mm part 0.859, 1 mm-only part 0.430 (white noise 0.098)
+   GEO256_121: f 0.169; kept 2 mm part 0.801, 1 mm-only part 0.085; own top 64: 2 mm part 0.866, 1 mm-only part 0.441 (white noise 0.097)
+-- reads, T1 (corrected):     VENT      MTL      DGM
+   1 mm-only part, best box      +0.131   +0.032   +0.061   (boxes: VENT GEO256_131; MTL GEO256_214; DGM GEO256_028,GEO256_121)
+   GEO256_214 1 mm (stage 243)    +0.066   +0.093   -0.004
+   GEO256_214 2 mm (stage 243)    +0.070   +0.100   -0.003
+   GEO256_214 2 mm part           +0.072   +0.102   -0.002
+   GEO256_214 1 mm-only part      +0.022   +0.032   +0.000
+   GEO256_028 1 mm (stage 243)    +0.038   -0.003   +0.149
+   GEO256_028 2 mm (stage 243)    +0.045   -0.003   +0.152
+   GEO256_028 2 mm part           +0.044   -0.004   +0.152
+   GEO256_028 1 mm-only part      +0.027   +0.000   +0.067
+   GEO256_121 1 mm (stage 243)    +0.043   -0.001   +0.139
+   GEO256_121 2 mm (stage 243)    +0.042   -0.001   +0.144
+   GEO256_121 2 mm part           +0.042   -0.001   +0.144
+   GEO256_121 1 mm-only part      +0.029   +0.001   +0.068
+-- reads, FLAIR (corrected):     VENT      MTL      DGM
+   1 mm-only part, best box      +0.096   -0.008   +0.019   (boxes: VENT GEO256_035,GEO256_131; MTL GEO256_042,GEO256_050,GEO256_086,GEO256_214,GEO256_218; DGM GEO256_028)
+   GEO256_214 1 mm (stage 243)    +0.042   +0.044   +0.002
+   GEO256_214 2 mm (stage 243)    +0.046   +0.044   +0.001
+   GEO256_214 2 mm part           +0.045   +0.046   +0.003
+   GEO256_214 1 mm-only part      +0.012   +0.003   +0.002
+   GEO256_028 1 mm (stage 243)    +0.019   -0.002   +0.068
+   GEO256_028 2 mm (stage 243)    +0.020   -0.002   +0.071
+   GEO256_028 2 mm part           +0.020   -0.001   +0.071
+   GEO256_028 1 mm-only part      +0.011   -0.001   +0.019
+   GEO256_121 1 mm (stage 243)    +0.025   -0.001   +0.052
+   GEO256_121 2 mm (stage 243)    +0.026   -0.000   +0.054
+   GEO256_121 2 mm part           +0.026   -0.000   +0.054
+   GEO256_121 1 mm-only part      +0.018   +0.000   +0.011
+-- sharpness by direction, T1 (share of neighbour differences, median [5%, 95%]): left-right 0.337 [0.323, 0.352]; back-front 0.315 [0.301, 0.328]; down-up 0.348 [0.338, 0.360]
+-- sharpness by direction, FLAIR (share of neighbour differences, median [5%, 95%]): left-right 0.339 [0.317, 0.361]; back-front 0.308 [0.286, 0.334]; down-up 0.353 [0.339, 0.365]
+CALLS (R245, the 1 mm-only part's best-box read >= .035): T1 MTL no, DGM carries; FLAIR MTL no, DGM no; what follows: the 1 mm-only detail carries size information (T1 DGM): a trained 1 mm readout is worth proposing; the user decides

@@ -1,0 +1,88 @@
+60 runs
+-- base MTL: 40 runs, base R2 0.41
+   A   original +0.1190  corrected +0.1277  nested +0.1282  reference +0.1199
+   A2  original +0.1241  corrected +0.1325  nested +0.1330  reference +0.1242
+   C   original +0.1177  corrected +0.1355  nested +0.1355  reference +0.1276
+   F   original +0.0448  corrected +0.0535  nested +0.0539  reference +0.0448
+   N   original -0.0027  corrected -0.0012  nested -0.0028  reference -0.0023
+   (C - A) under original minus under the reference: -0.0091 (se 0.0006)
+   (C - A) under corrected minus under the reference: +0.0001 (se 0.0007)
+   (C - A) under nested minus under the reference: -0.0004 (se 0.0006)
+   A-A2  original  gain -0.0050 (se 0.0030, sd 0.0188); fires at 0.020: 0.15; mean width 0.060
+   A-A2  corrected gain -0.0048 (se 0.0030, sd 0.0192); fires at 0.020: 0.12; mean width 0.060
+   A-A2  nested    gain -0.0048 (se 0.0030, sd 0.0188); fires at 0.020: 0.12; mean width 0.061
+   A-A2  reference gain -0.0042 (se 0.0030, sd 0.0193); fires at 0.020: 0.12; mean width 0.061
+   A-C   original  gain +0.0014 (se 0.0016, sd 0.0104); fires at 0.020: 0.05; mean width 0.035
+   A-C   corrected gain -0.0078 (se 0.0016, sd 0.0100); fires at 0.020: 0.12; mean width 0.034
+   A-C   nested    gain -0.0073 (se 0.0016, sd 0.0099); fires at 0.020: 0.12; mean width 0.035
+   A-C   reference gain -0.0077 (se 0.0017, sd 0.0108); fires at 0.020: 0.15; mean width 0.035
+   A-F   original  gain +0.0742 (se 0.0034, sd 0.0214); fires at 0.020: 0.97; mean width 0.056
+   A-F   corrected gain +0.0742 (se 0.0033, sd 0.0210); fires at 0.020: 0.97; mean width 0.056
+   A-F   nested    gain +0.0742 (se 0.0033, sd 0.0208); fires at 0.020: 0.97; mean width 0.057
+   A-F   reference gain +0.0751 (se 0.0034, sd 0.0212); fires at 0.020: 0.97; mean width 0.056
+-- base DGM: 40 runs, base R2 0.42
+   A   original +0.1198  corrected +0.1290  nested +0.1295  reference +0.1214
+   A2  original +0.1256  corrected +0.1346  nested +0.1352  reference +0.1270
+   C   original +0.1194  corrected +0.1370  nested +0.1370  reference +0.1285
+   F   original +0.0485  corrected +0.0576  nested +0.0580  reference +0.0495
+   N   original -0.0022  corrected -0.0010  nested -0.0023  reference -0.0023
+   (C - A) under original minus under the reference: -0.0074 (se 0.0006)
+   (C - A) under corrected minus under the reference: +0.0009 (se 0.0006)
+   (C - A) under nested minus under the reference: +0.0004 (se 0.0007)
+   A-A2  original  gain -0.0058 (se 0.0029, sd 0.0185); fires at 0.020: 0.12; mean width 0.066
+   A-A2  corrected gain -0.0056 (se 0.0029, sd 0.0181); fires at 0.020: 0.10; mean width 0.066
+   A-A2  nested    gain -0.0057 (se 0.0029, sd 0.0181); fires at 0.020: 0.10; mean width 0.066
+   A-A2  reference gain -0.0056 (se 0.0031, sd 0.0196); fires at 0.020: 0.12; mean width 0.067
+   A-C   original  gain +0.0003 (se 0.0018, sd 0.0115); fires at 0.020: 0.03; mean width 0.038
+   A-C   corrected gain -0.0080 (se 0.0018, sd 0.0113); fires at 0.020: 0.15; mean width 0.037
+   A-C   nested    gain -0.0075 (se 0.0017, sd 0.0110); fires at 0.020: 0.15; mean width 0.037
+   A-C   reference gain -0.0071 (se 0.0019, sd 0.0119); fires at 0.020: 0.12; mean width 0.038
+   A-F   original  gain +0.0713 (se 0.0027, sd 0.0170); fires at 0.020: 1.00; mean width 0.062
+   A-F   corrected gain +0.0714 (se 0.0027, sd 0.0168); fires at 0.020: 1.00; mean width 0.062
+   A-F   nested    gain +0.0715 (se 0.0026, sd 0.0165); fires at 0.020: 1.00; mean width 0.062
+   A-F   reference gain +0.0719 (se 0.0029, sd 0.0184); fires at 0.020: 1.00; mean width 0.062
+-- strong_x MTL: 20 runs, base R2 0.41
+   A   original +0.1215  corrected +0.1309  nested +0.1311  reference +0.1242
+   A2  original +0.1192  corrected +0.1292  nested +0.1294  reference +0.1213
+   C   original +0.1086  corrected +0.1275  nested +0.1270  reference +0.1199
+   F   original +0.0437  corrected +0.0531  nested +0.0534  reference +0.0449
+   N   original -0.0019  corrected -0.0010  nested -0.0027  reference -0.0024
+   (C - A) under original minus under the reference: -0.0085 (se 0.0007)
+   (C - A) under corrected minus under the reference: +0.0010 (se 0.0008)
+   (C - A) under nested minus under the reference: +0.0002 (se 0.0007)
+   A-A2  original  gain +0.0023 (se 0.0047, sd 0.0208); fires at 0.020: 0.05; mean width 0.061
+   A-A2  corrected gain +0.0017 (se 0.0046, sd 0.0205); fires at 0.020: 0.10; mean width 0.061
+   A-A2  nested    gain +0.0017 (se 0.0046, sd 0.0206); fires at 0.020: 0.10; mean width 0.061
+   A-A2  reference gain +0.0029 (se 0.0046, sd 0.0207); fires at 0.020: 0.10; mean width 0.061
+   A-C   original  gain +0.0129 (se 0.0028, sd 0.0126); fires at 0.020: 0.20; mean width 0.034
+   A-C   corrected gain +0.0034 (se 0.0028, sd 0.0124); fires at 0.020: 0.05; mean width 0.034
+   A-C   nested    gain +0.0041 (se 0.0028, sd 0.0124); fires at 0.020: 0.05; mean width 0.034
+   A-C   reference gain +0.0044 (se 0.0029, sd 0.0128); fires at 0.020: 0.10; mean width 0.035
+   A-F   original  gain +0.0778 (se 0.0037, sd 0.0163); fires at 0.020: 1.00; mean width 0.058
+   A-F   corrected gain +0.0777 (se 0.0036, sd 0.0160); fires at 0.020: 1.00; mean width 0.057
+   A-F   nested    gain +0.0777 (se 0.0036, sd 0.0159); fires at 0.020: 1.00; mean width 0.058
+   A-F   reference gain +0.0793 (se 0.0036, sd 0.0161); fires at 0.020: 1.00; mean width 0.057
+-- strong_x DGM: 20 runs, base R2 0.41
+   A   original +0.1248  corrected +0.1342  nested +0.1346  reference +0.1252
+   A2  original +0.1267  corrected +0.1358  nested +0.1364  reference +0.1295
+   C   original +0.1112  corrected +0.1292  nested +0.1292  reference +0.1211
+   F   original +0.0474  corrected +0.0567  nested +0.0569  reference +0.0496
+   N   original -0.0015  corrected -0.0008  nested -0.0026  reference -0.0022
+   (C - A) under original minus under the reference: -0.0094 (se 0.0009)
+   (C - A) under corrected minus under the reference: -0.0008 (se 0.0009)
+   (C - A) under nested minus under the reference: -0.0012 (se 0.0010)
+   A-A2  original  gain -0.0020 (se 0.0035, sd 0.0157); fires at 0.020: 0.00; mean width 0.066
+   A-A2  corrected gain -0.0015 (se 0.0034, sd 0.0153); fires at 0.020: 0.00; mean width 0.066
+   A-A2  nested    gain -0.0018 (se 0.0033, sd 0.0150); fires at 0.020: 0.00; mean width 0.066
+   A-A2  reference gain -0.0043 (se 0.0035, sd 0.0156); fires at 0.020: 0.05; mean width 0.066
+   A-C   original  gain +0.0135 (se 0.0022, sd 0.0098); fires at 0.020: 0.30; mean width 0.037
+   A-C   corrected gain +0.0050 (se 0.0022, sd 0.0100); fires at 0.020: 0.05; mean width 0.036
+   A-C   nested    gain +0.0053 (se 0.0022, sd 0.0097); fires at 0.020: 0.05; mean width 0.037
+   A-C   reference gain +0.0042 (se 0.0022, sd 0.0098); fires at 0.020: 0.05; mean width 0.037
+   A-F   original  gain +0.0774 (se 0.0056, sd 0.0252); fires at 0.020: 0.95; mean width 0.061
+   A-F   corrected gain +0.0775 (se 0.0058, sd 0.0257); fires at 0.020: 0.95; mean width 0.061
+   A-F   nested    gain +0.0776 (se 0.0055, sd 0.0246); fires at 0.020: 0.95; mean width 0.062
+   A-F   reference gain +0.0756 (se 0.0054, sd 0.0242); fires at 0.020: 0.95; mean width 0.061
+margin from the corrected null pairs (fires at most 5%, at least .02): 0.0313
+margin from the nested null pairs (fires at most 5%, at least .02): 0.0309
+margin from the original null pairs (fires at most 5%, at least .02): 0.0307

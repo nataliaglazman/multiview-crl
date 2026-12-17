@@ -1,0 +1,14 @@
+the tests pass on the PC
+the copied modules are unchanged (stage 189's batches, 184's seed_stability, 188's memorisation, 219's recon_check)
+all 47 required exports are on the cluster
+stage 228's exports on the cluster: 0 of 27 (scored when present)
+checks passed: no stage 236 output and no burden-s236 job on the cluster; Run:ai is logged in
++ remote mkdir -p /nfs/home/nglazman/crl-2/multiview-crl/out/burden_feasibility_20261102/stage236 /nfs/home/nglazman/crl-2/multiview-crl/out/burden_feasibility_20261102/adni/stage236 /nfs/home/nglazman/crl-2/multiview-crl/out/burden_feasibility_20261102/adni/logs
++ scp -q -o BatchMode=yes out/burden_feasibility_20261102/causal/stage236/rescore236.py aicheadnode:/nfs/home/nglazman/crl-2/multiview-crl/out/burden_feasibility_20261102/stage236/rescore236.py
++ scp -q -o BatchMode=yes out/burden_feasibility_20261102/causal/stage236/recon_check.py aicheadnode:/nfs/home/nglazman/crl-2/multiview-crl/out/burden_feasibility_20261102/stage236/recon_check.py
++ scp -q -o BatchMode=yes out/burden_feasibility_20261102/causal/stage236/batches.py aicheadnode:/nfs/home/nglazman/crl-2/multiview-crl/out/burden_feasibility_20261102/stage236/batches.py
++ scp -q -o BatchMode=yes out/burden_feasibility_20261102/causal/stage236/seed_stability.py aicheadnode:/nfs/home/nglazman/crl-2/multiview-crl/out/burden_feasibility_20261102/stage236/seed_stability.py
++ scp -q -o BatchMode=yes out/burden_feasibility_20261102/causal/stage236/memorisation.py aicheadnode:/nfs/home/nglazman/crl-2/multiview-crl/out/burden_feasibility_20261102/stage236/memorisation.py
++ scp -q -o BatchMode=yes out/burden_feasibility_20261102/causal/stage236/job_s236.sh aicheadnode:/nfs/home/nglazman/crl-2/multiview-crl/out/burden_feasibility_20261102/stage236/job_s236.sh
++ remote runai training standard submit burden-s236 --project nglazman     --image aicregistry:5000/nglazman:multiview-crl --run-as-user --large-shm     --cpu-core-request 16 --cpu-core-limit 32 --cpu-memory-request 64G --cpu-memory-limit 128G     --host-path path=/nfs,mount=/nfs,readwrite --command -- bash -c "cd /nfs/home/nglazman/crl-2/multiview-crl && bash out/burden_feasibility_20261102/stage236/job_s236.sh  >> out/burden_feasibility_20261102/adni/logs/stage236.log 2>&1"
+dry run: nothing copied or submitted

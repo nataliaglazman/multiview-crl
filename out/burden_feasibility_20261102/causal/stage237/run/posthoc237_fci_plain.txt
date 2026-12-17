@@ -1,0 +1,36 @@
+seed 42 (6 s): PC 52 edges, FCI 52; FCI adds none; FCI drops none
+     PC apoe4 --> ab42_40            FCI apoe4 --> ab42_40
+     PC ptau217 --> ab42_40          FCI ptau217 --> ab42_40
+     PC age --> nfl                  FCI age --> nfl
+     PC box224 --> cognition         FCI box224 --> cognition
+     PC tau_pet --> cognition        FCI tau_pet --> cognition
+     PC nfl --> gfap                 FCI nfl --> gfap
+     PC ptau217 --> gfap             FCI ptau217 --> gfap
+     PC ptau217 <-- nfl              FCI ptau217 <-- nfl
+     PC ptau217 <-- tau_pet          FCI ptau217 <-o tau_pet
+     box224 - tau_pet: PC no edge, FCI no edge
+     box224 - ptau217: PC no edge, FCI no edge
+seed 1 (11 s): PC 52 edges, FCI 52; FCI adds none; FCI drops none
+     PC apoe4 --> ab42_40            FCI apoe4 --> ab42_40
+     PC ptau217 --> ab42_40          FCI ptau217 --> ab42_40
+     PC age --> nfl                  FCI age --> nfl
+     PC box224 --> cognition         FCI box224 --> cognition
+     PC tau_pet --> cognition        FCI tau_pet --> cognition
+     PC nfl --> gfap                 FCI nfl --> gfap
+     PC ptau217 --> gfap             FCI ptau217 --> gfap
+     PC ptau217 <-- nfl              FCI ptau217 <-- nfl
+     PC ptau217 <-- tau_pet          FCI ptau217 <-o tau_pet
+     box224 - tau_pet: PC no edge, FCI no edge
+     box224 - ptau217: PC no edge, FCI no edge
+seed 2 (17 s): PC 49 edges, FCI 49; FCI adds none; FCI drops none
+     PC apoe4 --> ab42_40            FCI apoe4 --> ab42_40
+     PC ptau217 --> ab42_40          FCI ptau217 --> ab42_40
+     PC age --> nfl                  FCI age --> nfl
+     PC box224 --> cognition         FCI box224 --> cognition
+     PC tau_pet --> cognition        FCI tau_pet --> cognition
+     PC nfl --> gfap                 FCI nfl --> gfap
+     PC ptau217 --> gfap             FCI ptau217 --> gfap
+     PC ptau217 <-- nfl              FCI ptau217 <-- nfl
+     PC ptau217 <-- tau_pet          FCI ptau217 <-o tau_pet
+     box224 - tau_pet: PC no edge, FCI no edge
+     box224 - ptau217: PC no edge, FCI no edge

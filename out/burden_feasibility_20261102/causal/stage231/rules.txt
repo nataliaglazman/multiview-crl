@@ -1,0 +1,27 @@
+Stage 231 (rules in causal/stage231/NOTES.md): stage 209 at 64 units
+subjects: {"ashs": {"bank subjects with an ASHS row": 1613, "within the window": 1402, "with all core volumes": 1383, "QC at least 2 on both sides": 1203, "of them on the bank's own T1 image": 1088}, "ashs_qc_levels": {"1": 137, "4": 412, "0": 23, "3": 433, "2": 358, "-1": 2, "unrated": 18}, "tau": {"bank subjects with a flortaucipir scan (image QC 1)": 1124, "within the window": 637}, "subfields (ASHS, table, acquisition)": 778, "tau (tau, table, acquisition)": 417}
+simulation (n 778, 64 units, 19 seed-specific): 80 null runs, base R2 0.383; m_G -0.0200, m_P 0.0083
+  the simulated codes alone (R2, median of 20 null runs): C2 0.308, C1 0.293
+  null verdicts (G2 / G1 / P): {'adds nothing detectable / adds nothing detectable / does not': 72, 'unresolved / adds nothing detectable / does not': 4, 'adds nothing detectable / adds nothing detectable / carries': 4}
+  power: {"P at 0.02": {"runs": 20, "carries": 1.0}, "P at 0.05": {"runs": 20, "carries": 1.0}, "G at 0.05": {"runs": 20, "adds (C2 and C1)": 1.0}}
+gate A (the 20-unit re-read against stage 209's G and P, within 0.0005): passes (C2 0.00000, C1 0.00000, A2 0.00000, A1 0.00000, P 0.00000)
+gates I, S, T, A pass; base R2 (FreeSurfer's table, ASHS ICV, acquisition) mean 0.391, per target 0.57 0.62 0.40 0.26 0.36 0.32 0.14 0.63 0.61 0.39 0.27 0.29 0.33 0.28
+gain over the base at 64 units, G: C2 -0.0130 [-0.0258, -0.0046], C1 -0.0165 [-0.0305, -0.0078], A2 -0.0061 [-0.0167, +0.0029], A1 -0.0055 [-0.0167, +0.0033]
+  per seed {"C2": [-0.015, -0.014, -0.0149], "C1": [-0.0162, -0.0169, -0.017], "A2": [-0.007, -0.0069, -0.0037], "A1": [-0.0055, -0.0044, -0.0066]}
+  P +0.0044 [-0.0003, +0.0119]; per 1 mm seed {"42": 0.0044, "1": 0.0039, "2": 0.0114}
+RULE G, 2 mm: UNRESOLVED
+RULE G, 1 mm: UNRESOLVED
+RULE P: DOES NOT
+READING: DESCRIBED AS IT COMES
+described:
+  W = G(64) - G(20), paired: C2 -0.0028 [-0.0105, +0.0028], C1 -0.0122 [-0.0189, -0.0076], A2 +0.0007 [-0.0046, +0.0052], A1 -0.0004 [-0.0062, +0.0041]
+  G at 20 units (this job): C2 -0.0103 [-0.0212, -0.0015], C1 -0.0043 [-0.0145, +0.0033], A2 -0.0067 [-0.0157, +0.0017], A1 -0.0051 [-0.0133, +0.0025]; P +0.0100 [+0.0050, +0.0162]
+  delta (G C1 - G C2) -0.0034 [-0.0096, +0.0031]; D 2mm -0.0070 [-0.0141, -0.0019], 1mm -0.0110 [-0.0189, -0.0054]
+  gain per target at 64 units (LEFT_CA1, LEFT_DG, LEFT_SUB, LEFT_ERC, LEFT_BA35, LEFT_BA36, LEFT_PHC, RIGHT_CA1, RIGHT_DG, RIGHT_SUB, RIGHT_ERC, RIGHT_BA35, RIGHT_BA36, RIGHT_PHC):
+    C2: -0.021 -0.024 -0.020 -0.003 +0.003 +0.007 -0.039 -0.028 -0.024 -0.022 +0.009 -0.024 +0.008 -0.004
+    C1: -0.029 -0.019 -0.028 -0.015 +0.006 +0.002 -0.051 -0.024 -0.022 -0.033 -0.005 -0.020 +0.014 -0.008
+    A2: -0.025 -0.024 -0.015 +0.023 +0.012 +0.033 -0.054 -0.025 -0.024 -0.018 +0.031 -0.011 +0.024 -0.012
+    A1: -0.022 -0.020 -0.011 +0.015 +0.018 +0.024 -0.048 -0.025 -0.020 -0.011 +0.030 -0.013 +0.020 -0.015
+  the 64-unit code alone (R2, not adjusted): C2 0.203, C1 0.177, A2 0.219, A1 0.220
+  tau (417 subjects): base R2 0.22 0.29; G C2 -0.0312 [-0.0612, -0.0009], C1 -0.0355 [-0.0721, -0.0026], A2 -0.0222 [-0.0537, +0.0048], A1 -0.0226 [-0.0521, +0.0059]; P +0.0241 [-0.0016, +0.0450]
+  time: {"subfields": 130, "tau": 15} s

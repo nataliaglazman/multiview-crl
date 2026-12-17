@@ -1,0 +1,55 @@
+train 64
+val 32
+test 32
+model_00002.pt
+model_00004.pt
+model.pt
+report.json
+export imports /home/ng24/projects/multiview-crl/out/burden_feasibility_20261102/causal/stage228/warm.py
+held-out reconstruction by step [(0, 0.104652), (2000, 0.104517), (4000, 0.104382)]
+best held-out checkpoint at (scaled) step 4000, the run's step 4
+backbone ae (stage 157's encoder)
+EXPORT adni_n4_96_codebatch_predict0_c20_20k_j3_aerecon_s42.npz {'code_train': (2, 64, 20), 'code_val': (2, 32, 20), 'code_test': (2, 32, 20)} step 4
+backbone ae (stage 157's encoder)
+EXPORT adni_n4_96_codebatch_predict0_c20_20k_j3_aerecon_s42_step10k.npz {'code_train': (2, 64, 20), 'code_val': (2, 32, 20), 'code_test': (2, 32, 20)} step 2
+backbone ae (stage 157's encoder)
+EXPORT adni_n4_96_codebatch_predict0_c20_20k_j3_aerecon_s42_best.npz {'code_train': (2, 64, 20), 'code_val': (2, 32, 20), 'code_test': (2, 32, 20)} step 4
+final step 4 run adni_n4_96_codebatch_predict0_c20_20k_j3_aerecon_s42 {'code_train': (2, 64, 20), 'code_val': (2, 32, 20), 'code_test': (2, 32, 20)} finite True
+mid step 2 run adni_n4_96_codebatch_predict0_c20_20k_j3_aerecon_s42_step10k {'code_train': (2, 64, 20), 'code_val': (2, 32, 20), 'code_test': (2, 32, 20)} finite True
+best step 4 run adni_n4_96_codebatch_predict0_c20_20k_j3_aerecon_s42_best {'code_train': (2, 64, 20), 'code_val': (2, 32, 20), 'code_test': (2, 32, 20)} finite True
+final and mid-run codes differ by 0.0007910518907010555
+model_00002.pt
+model_00004.pt
+model.pt
+report.json
+export imports /home/ng24/projects/multiview-crl/out/burden_feasibility_20261102/causal/stage228/warm.py
+held-out reconstruction by step [(0, 0.104652), (2000, 0.104517), (4000, 0.104382)]
+best held-out checkpoint at (scaled) step 4000, the run's step 4
+backbone ae (stage 157's encoder)
+EXPORT adni_n4_96_codebatch_predict0_c20_20k_j0_aerecon_s42.npz {'code_train': (2, 64, 20), 'code_val': (2, 32, 20), 'code_test': (2, 32, 20)} step 4
+backbone ae (stage 157's encoder)
+EXPORT adni_n4_96_codebatch_predict0_c20_20k_j0_aerecon_s42_step10k.npz {'code_train': (2, 64, 20), 'code_val': (2, 32, 20), 'code_test': (2, 32, 20)} step 2
+backbone ae (stage 157's encoder)
+EXPORT adni_n4_96_codebatch_predict0_c20_20k_j0_aerecon_s42_best.npz {'code_train': (2, 64, 20), 'code_val': (2, 32, 20), 'code_test': (2, 32, 20)} step 4
+final step 4 run adni_n4_96_codebatch_predict0_c20_20k_j0_aerecon_s42 {'code_train': (2, 64, 20), 'code_val': (2, 32, 20), 'code_test': (2, 32, 20)} finite True
+mid step 2 run adni_n4_96_codebatch_predict0_c20_20k_j0_aerecon_s42_step10k {'code_train': (2, 64, 20), 'code_val': (2, 32, 20), 'code_test': (2, 32, 20)} finite True
+best step 4 run adni_n4_96_codebatch_predict0_c20_20k_j0_aerecon_s42_best {'code_train': (2, 64, 20), 'code_val': (2, 32, 20), 'code_test': (2, 32, 20)} finite True
+final and mid-run codes differ by 0.0008168080821633339
+model_00002.pt
+model_00004.pt
+model.pt
+report.json
+export imports /home/ng24/projects/multiview-crl/out/burden_feasibility_20261102/causal/stage228/warm.py
+held-out reconstruction by step [(0, 0.093542), (2000, 0.093523), (4000, 0.093494)]
+best held-out checkpoint at (scaled) step 4000, the run's step 4
+backbone ae (stage 157's encoder)
+EXPORT adni_n4_96_codebatch_predict0_c20_20k_j3_nores_aerecon_s42.npz {'code_train': (2, 64, 20), 'code_val': (2, 32, 20), 'code_test': (2, 32, 20)} step 4
+backbone ae (stage 157's encoder)
+EXPORT adni_n4_96_codebatch_predict0_c20_20k_j3_nores_aerecon_s42_step10k.npz {'code_train': (2, 64, 20), 'code_val': (2, 32, 20), 'code_test': (2, 32, 20)} step 2
+backbone ae (stage 157's encoder)
+EXPORT adni_n4_96_codebatch_predict0_c20_20k_j3_nores_aerecon_s42_best.npz {'code_train': (2, 64, 20), 'code_val': (2, 32, 20), 'code_test': (2, 32, 20)} step 4
+final step 4 run adni_n4_96_codebatch_predict0_c20_20k_j3_nores_aerecon_s42 {'code_train': (2, 64, 20), 'code_val': (2, 32, 20), 'code_test': (2, 32, 20)} finite True
+mid step 2 run adni_n4_96_codebatch_predict0_c20_20k_j3_nores_aerecon_s42_step10k {'code_train': (2, 64, 20), 'code_val': (2, 32, 20), 'code_test': (2, 32, 20)} finite True
+best step 4 run adni_n4_96_codebatch_predict0_c20_20k_j3_nores_aerecon_s42_best {'code_train': (2, 64, 20), 'code_val': (2, 32, 20), 'code_test': (2, 32, 20)} finite True
+final and mid-run codes differ by 0.001010681502521038
+EXPORT PATH PASSES

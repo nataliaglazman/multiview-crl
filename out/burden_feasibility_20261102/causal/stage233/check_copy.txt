@@ -1,0 +1,9 @@
+copy efd1949e6324 stage 220's copy f7e9b6412679 stand-in training rows 64
+refused, missing file: True
+refused, a repeated row: True
+refused, a row past the end: True
+refused, fewer rows than a batch: True
+option unused: largest difference 0; reports equal
+every row listed: largest difference 0 from the run without the option; reports equal; log names the rows True
+half listed (32 of 64): rows read from the training split = the listed rows True (32 distinct read; 9888 other-split reads); log names count and sha256 True; report records them True; model differs from the whole-split run (difference 10.7)
+CHECK COPY PASSES

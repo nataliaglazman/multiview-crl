@@ -1,0 +1,342 @@
+Stage 236: the 2 mm 20-unit arms of stages 201-228 re-read on the 431 new subjects with stage 219's split (rules in causal/stage236/NOTES.md)
+subjects {'train': 1121, 'val': 275, 'test': 156}; missing exports: ['Y202_s42', 'P228_s42', 'P228_s1', 'P228_s2', 'PJ228_s42', 'PJ228_s1', 'PJ228_s2', 'PQ228_s42', 'PQ228_s1', 'PQ228_s2', 'P228k_s42', 'P228k_s1', 'P228k_s2', 'PJ228k_s42', 'PJ228k_s1', 'PJ228k_s2', 'PQ228k_s42', 'PQ228k_s1', 'PQ228k_s2', 'P228b_s42', 'P228b_s1', 'P228b_s2', 'PJ228b_s42', 'PJ228b_s1', 'PJ228b_s2', 'PQ228b_s42', 'PQ228b_s1', 'PQ228b_s2']
+margins: a_new 0.03, s 0.03, w 0.035, a_new - s 0.03; rule E 0.03
+gate T (same subjects in every export; scored): passes; fewer than 2 seeds: none; absent: ['P228', 'PJ228', 'PQ228', 'P228k', 'PJ228k', 'PQ228k', 'P228b', 'PJ228b', 'PQ228b']
+gate G (stage 219's new-subject values within 0.002): passes (C a_new 0.658262 (0.658262); C s 0.565616 (0.565616); C w 0.736744 (0.736744); R206 a_new 0.685317 (0.685317); R206 s 0.505405 (0.505405); R206 w 0.589111 (0.589111); AE a_new 0.841767 (0.841767); AE s 0.512983 (0.512983); AE w 0.522297 (0.522297))
+gate P (pooled a against each stage's report, within 0.002): C 0.723885 (0.723885) passes; CV 0.733219 (0.733219) passes; AE 0.887425 (0.887425) passes; X201 0.684993 (0.684993) passes; L201 0.651848 (0.651848) passes; Y202 0.672383 (0.672383) passes; T196 0.794930 (0.794930) passes; N205 0.625697 (0.625697) passes; W205 0.753918 (0.753918) passes; D205 0.725641 (0.725641) passes; R206 0.774543 (0.774543) passes; X220 0.738247 (0.738247) passes; A222 0.715304 (0.715304) passes; E222 0.743810 (0.743810) passes; A222k 0.588586 (0.588586) passes; E222k 0.769924 (0.769924) passes
+C - CV (one real draw of seed noise): a_new -0.003, s +0.004, w -0.001, a_new - s -0.007 -> within the margins
+
+RULE E (each earlier verdict on agreement, re-read on a_new):
+   AE - C (184 S): earlier agree more (+0.164, pooled); now agree more (D(a_new) +0.184 [+0.178, +0.199]) -> STANDS
+   X201 - C (201 S): earlier agree less (-0.039, pooled); now agree less (D(a_new) -0.042 [-0.069, -0.019]) -> STANDS
+   L201 - C (201 S): earlier agree less (-0.072, pooled); now agree less (D(a_new) -0.036 [-0.047, -0.025], seed-sensitive) -> STANDS
+   Y202 - C (202 S): earlier agree less (-0.052, pooled); now agree less (D(a_new) -0.104 [-0.154, -0.086]) -> STANDS
+   N205 - C (205 S): earlier agree less (-0.098, pooled); now agree less (D(a_new) -0.108 [-0.122, -0.101]) -> STANDS
+   W205 - C (205 S): earlier agree more (+0.030, pooled); now no difference beyond seed noise (D(a_new) +0.019 [+0.008, +0.030]) -> CHANGES
+   D205 - C (205 S): earlier no difference beyond seed noise (+0.002, pooled); now agree less (D(a_new) -0.035 [-0.064, -0.020]) -> CHANGES
+   R206 - C (206 S): earlier agree more (+0.051, pooled); now no difference beyond seed noise (D(a_new) +0.027 [+0.018, +0.037]) -> CHANGES
+   X220 - CV (220 S): earlier no difference beyond seed noise (+0.005, pooled); now no difference beyond seed noise (D(a_new) -0.028 [-0.040, -0.018]) -> STANDS
+   R206 - CV (220 S): earlier agree more (+0.041, pooled); now no difference beyond seed noise (D(a_new) +0.024 [+0.016, +0.032]) -> CHANGES
+   A222 (222 O): earlier not; now described (D_A -0.105 [-0.198, -0.058], Δ_A -0.286 [-0.383, -0.241]) -> CHANGES
+   E222 (222 N): earlier not; now part of it (D_E +0.084 [+0.076, +0.096], Δ_E -0.097 [-0.109, -0.090]) -> CHANGES
+   stage 222 together: now described as it comes (O described; N part of it) -> CHANGES
+   stage 228 (P, J, Q): not read (its exports are missing)
+
+RULE H (where each difference lies; D = arm - reference on the new subjects):
+   AE-C: H3 SHARED CONTENT TRADED FOR SCAN-SPECIFIC AGREEMENT
+      D(a_new) +0.184 [+0.178, +0.199] more [seeds separate, 3 vs 3 values]
+      D(s) -0.053 [-0.069, -0.038] less [seeds separate, 3 vs 3 values]
+      D(w) -0.214 [-0.239, -0.201] less [seeds separate, 3 vs 3 values]
+      D(a_new - s) +0.236 [+0.228, +0.256] more [seeds separate, 3 vs 3 values]
+   X201-C: H3 SHARED CONTENT TRADED FOR SCAN-SPECIFIC AGREEMENT
+      D(a_new) -0.042 [-0.069, -0.019] less [seeds separate, 3 vs 3 values]
+      D(s) -0.113 [-0.130, -0.098] less [seeds separate, 3 vs 3 values]
+      D(w) -0.216 [-0.249, -0.202] less [seeds separate, 3 vs 3 values]
+      D(a_new - s) +0.071 [+0.056, +0.087] more [seeds separate, 3 vs 3 values]
+   L201-C: H4 LESS OF THE SHARED CONTENT REPRODUCED
+      D(a_new) -0.036 [-0.047, -0.025] less (seed-sensitive) [seeds overlap, 3 vs 3 values]
+      D(s) -0.055 [-0.066, -0.042] less [seeds separate, 3 vs 3 values]
+      D(w) -0.065 [-0.078, -0.054] less [seeds separate, 3 vs 3 values]
+      D(a_new - s) +0.019 [+0.011, +0.025] level [seeds separate, 3 vs 3 values]
+   Y202-C: H3 SHARED CONTENT TRADED FOR SCAN-SPECIFIC AGREEMENT
+      D(a_new) -0.104 [-0.154, -0.086] less [seeds separate, 1 vs 3 values]
+      D(s) -0.159 [-0.226, -0.135] less [seeds separate, 1 vs 3 values]
+      D(w) +0.036 [+0.019, +0.049] more [seeds separate, 2 vs 3 values]
+      D(a_new - s) +0.055 [+0.023, +0.099] more [seeds separate, 1 vs 3 values]
+   N205-C: H4 LESS OF THE SHARED CONTENT REPRODUCED
+      D(a_new) -0.108 [-0.122, -0.101] less [seeds separate, 3 vs 3 values]
+      D(s) -0.101 [-0.114, -0.091] less [seeds separate, 3 vs 3 values]
+      D(w) -0.103 [-0.119, -0.094] less [seeds separate, 3 vs 3 values]
+      D(a_new - s) -0.008 [-0.017, -0.002] level [seeds separate, 3 vs 3 values]
+   W205-C: H7 NO DIFFERENCE IN EITHER PART
+      D(a_new) +0.019 [+0.008, +0.030] level [seeds overlap, 3 vs 3 values]
+      D(s) +0.017 [+0.006, +0.029] level [seeds overlap, 3 vs 3 values]
+      D(w) +0.031 [+0.018, +0.041] level [seeds separate, 3 vs 3 values]
+      D(a_new - s) +0.002 [-0.006, +0.008] level [seeds overlap, 3 vs 3 values]
+   D205-C: H3 SHARED CONTENT TRADED FOR SCAN-SPECIFIC AGREEMENT
+      D(a_new) -0.035 [-0.064, -0.020] less [seeds separate, 3 vs 3 values]
+      D(s) -0.118 [-0.150, -0.105] less [seeds separate, 3 vs 3 values]
+      D(w) -0.031 [-0.056, -0.013] level [seeds separate, 3 vs 3 values]
+      D(a_new - s) +0.083 [+0.067, +0.106] more [seeds separate, 3 vs 3 values]
+   R206-C: H3 SHARED CONTENT TRADED FOR SCAN-SPECIFIC AGREEMENT
+      D(a_new) +0.027 [+0.018, +0.037] level [seeds overlap, 3 vs 3 values]
+      D(s) -0.060 [-0.075, -0.049] less [seeds separate, 3 vs 3 values]
+      D(w) -0.148 [-0.167, -0.134] less [seeds separate, 3 vs 3 values]
+      D(a_new - s) +0.087 [+0.078, +0.100] more [seeds separate, 3 vs 3 values]
+   X220-CV: H3 SHARED CONTENT TRADED FOR SCAN-SPECIFIC AGREEMENT
+      D(a_new) -0.028 [-0.040, -0.018] level [seeds separate, 3 vs 3 values]
+      D(s) -0.061 [-0.077, -0.053] less [seeds separate, 3 vs 3 values]
+      D(w) -0.156 [-0.175, -0.142] less [seeds separate, 3 vs 3 values]
+      D(a_new - s) +0.034 [+0.025, +0.044] more [seeds separate, 3 vs 3 values]
+   R206-CV: H3 SHARED CONTENT TRADED FOR SCAN-SPECIFIC AGREEMENT
+      D(a_new) +0.024 [+0.016, +0.032] level [seeds overlap, 3 vs 3 values]
+      D(s) -0.056 [-0.072, -0.046] less [seeds separate, 3 vs 3 values]
+      D(w) -0.149 [-0.165, -0.134] less [seeds separate, 3 vs 3 values]
+      D(a_new - s) +0.080 [+0.071, +0.093] more [seeds separate, 3 vs 3 values]
+   T196-C: H1 MORE OF THE SHARED CONTENT REPRODUCED
+      D(a_new) +0.087 [+0.076, +0.103] more [seeds separate, 3 vs 3 values]
+      D(s) +0.090 [+0.075, +0.107] more [seeds separate, 3 vs 3 values]
+      D(w) +0.095 [+0.086, +0.111] more [seeds separate, 3 vs 3 values]
+      D(a_new - s) -0.003 [-0.011, +0.006] level [seeds overlap, 3 vs 3 values]
+   CV-C: H7 NO DIFFERENCE IN EITHER PART
+      D(a_new) +0.003 [-0.006, +0.013] level [seeds overlap, 3 vs 3 values]
+      D(s) -0.004 [-0.013, +0.008] level [seeds overlap, 3 vs 3 values]
+      D(w) +0.001 [-0.013, +0.010] level [seeds overlap, 3 vs 3 values]
+      D(a_new - s) +0.007 [-0.001, +0.013] level [seeds overlap, 3 vs 3 values]
+   W205-CV: H7 NO DIFFERENCE IN EITHER PART
+      D(a_new) +0.016 [+0.006, +0.025] level [seeds separate, 3 vs 3 values]
+      D(s) +0.022 [+0.010, +0.030] level [seeds separate, 3 vs 3 values]
+      D(w) +0.029 [+0.020, +0.042] level [seeds separate, 3 vs 3 values]
+      D(a_new - s) -0.006 [-0.012, +0.002] level [seeds separate, 3 vs 3 values]
+   AE-CV: H3 SHARED CONTENT TRADED FOR SCAN-SPECIFIC AGREEMENT
+      D(a_new) +0.181 [+0.176, +0.196] more [seeds separate, 3 vs 3 values]
+      D(s) -0.048 [-0.066, -0.034] less [seeds separate, 3 vs 3 values]
+      D(w) -0.216 [-0.238, -0.201] less [seeds separate, 3 vs 3 values]
+      D(a_new - s) +0.229 [+0.221, +0.251] more [seeds separate, 3 vs 3 values]
+   A222-C: H3 SHARED CONTENT TRADED FOR SCAN-SPECIFIC AGREEMENT
+      D(a_new) -0.102 [-0.196, -0.053] less [seeds separate, 3 vs 3 values]
+      D(s) -0.323 [-0.379, -0.292] less [seeds separate, 3 vs 3 values]
+      D(w) -0.476 [-0.535, -0.462] less [seeds separate, 3 vs 3 values]
+      D(a_new - s) +0.221 [+0.172, +0.260] more [seeds separate, 3 vs 3 values]
+   E222-C: H5 MORE SCAN-SPECIFIC AGREEMENT ONLY
+      D(a_new) +0.087 [+0.079, +0.099] more [seeds separate, 3 vs 3 values]
+      D(s) +0.017 [+0.007, +0.032] level [seeds separate, 3 vs 3 values]
+      D(w) -0.047 [-0.062, -0.035] less [seeds separate, 3 vs 3 values]
+      D(a_new - s) +0.069 [+0.061, +0.079] more [seeds separate, 3 vs 3 values]
+   A222-CV: H3 SHARED CONTENT TRADED FOR SCAN-SPECIFIC AGREEMENT
+      D(a_new) -0.105 [-0.198, -0.058] less [seeds separate, 3 vs 3 values]
+      D(s) -0.318 [-0.376, -0.291] less [seeds separate, 3 vs 3 values]
+      D(w) -0.477 [-0.533, -0.462] less [seeds separate, 3 vs 3 values]
+      D(a_new - s) +0.213 [+0.165, +0.253] more [seeds separate, 3 vs 3 values]
+   E222-CV: H5 MORE SCAN-SPECIFIC AGREEMENT ONLY
+      D(a_new) +0.084 [+0.076, +0.096] more [seeds separate, 3 vs 3 values]
+      D(s) +0.022 [+0.010, +0.035] level [seeds separate, 3 vs 3 values]
+      D(w) -0.048 [-0.062, -0.033] less [seeds separate, 3 vs 3 values]
+      D(a_new - s) +0.062 [+0.054, +0.073] more [seeds separate, 3 vs 3 values]
+   A222-AE: H4 LESS OF THE SHARED CONTENT REPRODUCED
+      D(a_new) -0.286 [-0.383, -0.241] less [seeds separate, 3 vs 3 values]
+      D(s) -0.270 [-0.330, -0.239] less [seeds separate, 3 vs 3 values]
+      D(w) -0.262 [-0.318, -0.239] less [seeds separate, 3 vs 3 values]
+      D(a_new - s) -0.016 [-0.066, +0.014] level [seeds overlap, 3 vs 3 values]
+   E222-AE: H1 MORE OF THE SHARED CONTENT REPRODUCED
+      D(a_new) -0.097 [-0.109, -0.090] less [seeds separate, 3 vs 3 values]
+      D(s) +0.070 [+0.058, +0.088] more [seeds separate, 3 vs 3 values]
+      D(w) +0.167 [+0.155, +0.188] more [seeds separate, 3 vs 3 values]
+      D(a_new - s) -0.167 [-0.187, -0.157] less [seeds separate, 3 vs 3 values]
+   A222k-A222: H4 LESS OF THE SHARED CONTENT REPRODUCED
+      D(a_new) -0.174 [-0.260, -0.145] less [seeds separate, 3 vs 3 values]
+      D(s) -0.139 [-0.232, -0.137] less [seeds separate, 3 vs 3 values]
+      D(w) -0.105 [-0.191, -0.083] less [seeds separate, 3 vs 3 values]
+      D(a_new - s) -0.034 [-0.061, +0.026] unresolved [seeds overlap, 3 vs 3 values]
+   E222k-E222: H7 NO DIFFERENCE IN EITHER PART
+      D(a_new) +0.013 [+0.009, +0.018] level [seeds overlap, 3 vs 3 values]
+      D(s) +0.020 [+0.014, +0.026] level [seeds overlap, 3 vs 3 values]
+      D(w) +0.022 [+0.015, +0.027] level [seeds overlap, 3 vs 3 values]
+      D(a_new - s) -0.007 [-0.011, -0.001] level [seeds overlap, 3 vs 3 values]
+
+READING FOR THE SET:
+   arms reading 1 against their stage's reference (a fix for the seed problem in the shared content): none: no recipe change tried in stages 201-228 fixes it
+   AE - C reads H3: propose that ae20 stop serving as an agreement target
+   propose that section 8's rows built on pooled a carry this stage's new-subject values
+
+PER ARM (new subjects; median ± half its subject-resampled interval's width; each seed pair beside it, with its own ±):
+   C (stage 131's recipe (A100)): pooled a 0.724
+      a_new 0.658 ±0.009 (seed pairs span 0.037, 2.0 times the interval's width); P 0.772; directions >= .9 5.0, >= .5 15.2
+         unordered pairs: 1-2 0.661, 1-42 0.681, 2-42 0.644
+         ordered pairs: 42->1 0.706 ±0.011, 42->2 0.661 ±0.012, 1->42 0.656 ±0.011, 1->2 0.645 ±0.012, 2->42 0.628 ±0.012, 2->1 0.676 ±0.012
+      s 0.566 ±0.011 (seed pairs span 0.019, 0.9 times the interval's width); P 0.695; directions >= .9 2.8, >= .5 13.0
+         unordered pairs: 1-2 0.562, 1-42 0.578, 2-42 0.559
+         ordered pairs: 42->1 0.594 ±0.013, 42->2 0.569 ±0.012, 1->42 0.562 ±0.012, 1->2 0.551 ±0.013, 2->42 0.548 ±0.012, 2->1 0.573 ±0.014
+      w 0.737 ±0.014 (seeds span 0.015, 0.5 times the interval's width); P 0.810; directions >= .9 4.0, >= .5 18.0
+         seeds: 1 0.747, 2 0.737, 42 0.732
+         per seed (with its interval): 42->42 0.732 ±0.014, 1->1 0.747 ±0.014, 2->2 0.737 ±0.015
+      a_new - s 0.093 ±0.007; unordered pairs: 1-2 0.098, 1-42 0.103, 2-42 0.086; s / w 0.768 [0.746, 0.770]
+   CV (the recipe on V100 (stage 220)): pooled a 0.733
+      a_new 0.661 ±0.009 (seed pairs span 0.008, 0.5 times the interval's width); P 0.770; directions >= .9 5.0, >= .5 15.2
+         unordered pairs: 1-2 0.666, 1-42 0.659, 2-42 0.667
+         ordered pairs: 42->1 0.657 ±0.010, 42->2 0.658 ±0.012, 1->42 0.662 ±0.011, 1->2 0.660 ±0.010, 2->42 0.676 ±0.013, 2->1 0.671 ±0.010
+      s 0.561 ±0.011 (seed pairs span 0.006, 0.2 times the interval's width); P 0.685; directions >= .9 2.8, >= .5 13.0
+         unordered pairs: 1-2 0.564, 1-42 0.561, 2-42 0.566
+         ordered pairs: 42->1 0.562 ±0.013, 42->2 0.559 ±0.013, 1->42 0.560 ±0.013, 1->2 0.561 ±0.013, 2->42 0.573 ±0.013, 2->1 0.567 ±0.014
+      w 0.738 ±0.015 (seeds span 0.013, 0.4 times the interval's width); P 0.806; directions >= .9 4.0, >= .5 18.0
+         seeds: 1 0.738, 2 0.741, 42 0.729
+         per seed (with its interval): 42->42 0.729 ±0.015, 1->1 0.738 ±0.015, 2->2 0.741 ±0.016
+      a_new - s 0.100 ±0.008; unordered pairs: 1-2 0.102, 1-42 0.098, 2-42 0.101; s / w 0.760 [0.744, 0.766]
+   AE (ae20 (stage 157)): pooled a 0.887
+      a_new 0.842 ±0.008 (seed pairs span 0.030, 1.9 times the interval's width); P 0.933; directions >= .9 12.2, >= .5 18.2
+         unordered pairs: 1-2 0.816, 1-42 0.842, 2-42 0.847
+         ordered pairs: 42->1 0.841 ±0.008, 42->2 0.849 ±0.008, 1->42 0.842 ±0.008, 1->2 0.817 ±0.007, 2->42 0.845 ±0.008, 2->1 0.816 ±0.007
+      s 0.513 ±0.015 (seed pairs span 0.007, 0.2 times the interval's width); P 0.650; directions >= .9 3.2, >= .5 11.0
+         unordered pairs: 1-2 0.511, 1-42 0.517, 2-42 0.510
+         ordered pairs: 42->1 0.516 ±0.016, 42->2 0.512 ±0.015, 1->42 0.518 ±0.016, 1->2 0.514 ±0.015, 2->42 0.508 ±0.016, 2->1 0.508 ±0.016
+      w 0.522 ±0.016 (seeds span 0.032, 1.0 times the interval's width); P 0.649; directions >= .9 3.0, >= .5 12.0
+         seeds: 1 0.522, 2 0.497, 42 0.529
+         per seed (with its interval): 42->42 0.529 ±0.017, 1->1 0.522 ±0.017, 2->2 0.497 ±0.016
+      a_new - s 0.329 ±0.015; unordered pairs: 1-2 0.306, 1-42 0.325, 2-42 0.337; s / w 0.982 [0.968, 0.999]
+   X201 (i-Mix): pooled a 0.685
+      a_new 0.616 ±0.028 (seed pairs span 0.050, 0.9 times the interval's width); P 0.787; directions >= .9 5.0, >= .5 13.5
+         unordered pairs: 1-2 0.631, 1-42 0.581, 2-42 0.616
+         ordered pairs: 42->1 0.564 ±0.065, 42->2 0.608 ±0.048, 1->42 0.598 ±0.023, 1->2 0.627 ±0.023, 2->42 0.625 ±0.025, 2->1 0.634 ±0.025
+      s 0.452 ±0.020 (seed pairs span 0.017, 0.4 times the interval's width); P 0.650; directions >= .9 1.2, >= .5 10.0
+         unordered pairs: 1-2 0.457, 1-42 0.439, 2-42 0.450
+         ordered pairs: 42->1 0.428 ±0.038, 42->2 0.439 ±0.049, 1->42 0.451 ±0.021, 1->2 0.460 ±0.016, 2->42 0.462 ±0.018, 2->1 0.453 ±0.018
+      w 0.521 ±0.025 (seeds span 0.014, 0.3 times the interval's width); P 0.705; directions >= .9 2.0, >= .5 12.0
+         seeds: 1 0.515, 2 0.521, 42 0.529
+         per seed (with its interval): 42->42 0.529 ±0.045, 1->1 0.515 ±0.022, 2->2 0.521 ±0.023
+      a_new - s 0.164 ±0.017; unordered pairs: 1-2 0.174, 1-42 0.141, 2-42 0.166; s / w 0.869 [0.847, 0.890]
+   L201 (a linear code head): pooled a 0.652
+      a_new 0.622 ±0.009 (seed pairs span 0.031, 1.8 times the interval's width); P 0.671; directions >= .9 3.0, >= .5 15.0
+         unordered pairs: 1-2 0.622, 1-42 0.648, 2-42 0.617
+         ordered pairs: 42->1 0.648 ±0.010, 42->2 0.617 ±0.010, 1->42 0.647 ±0.011, 1->2 0.620 ±0.010, 2->42 0.617 ±0.010, 2->1 0.625 ±0.009
+      s 0.511 ±0.012 (seed pairs span 0.024, 1.0 times the interval's width); P 0.561; directions >= .9 1.0, >= .5 11.5
+         unordered pairs: 1-2 0.511, 1-42 0.529, 2-42 0.504
+         ordered pairs: 42->1 0.528 ±0.014, 42->2 0.504 ±0.013, 1->42 0.529 ±0.013, 1->2 0.509 ±0.013, 2->42 0.505 ±0.013, 2->1 0.513 ±0.012
+      w 0.672 ±0.014 (seeds span 0.020, 0.7 times the interval's width); P 0.703; directions >= .9 1.0, >= .5 16.0
+         seeds: 1 0.681, 2 0.661, 42 0.672
+         per seed (with its interval): 42->42 0.672 ±0.014, 1->1 0.681 ±0.014, 2->2 0.661 ±0.013
+      a_new - s 0.111 ±0.008; unordered pairs: 1-2 0.111, 1-42 0.119, 2-42 0.113; s / w 0.760 [0.738, 0.768]
+   Y202 (a cycling temperature): pooled a 0.672
+      a_new 0.554 ±0.033 (one value: seed pairs cannot spread); P 0.923; directions >= .9 11.2, >= .5 15.0
+         unordered pairs: 1-2 0.554
+         ordered pairs: 1->2 0.507 ±0.051, 2->1 0.601 ±0.040
+      s 0.406 ±0.046 (one value: seed pairs cannot spread); P 0.859; directions >= .9 6.2, >= .5 13.5
+         unordered pairs: 1-2 0.406
+         ordered pairs: 1->2 0.323 ±0.081, 2->1 0.490 ±0.037
+      w 0.773 ±0.015 (seeds span 0.018, 0.6 times the interval's width); P 0.913; directions >= .9 8.5, >= .5 17.8
+         seeds: 1 0.782, 2 0.764
+         per seed (with its interval): 1->1 0.782 ±0.016, 2->2 0.764 ±0.019
+      a_new - s 0.148 ±0.039; unordered pairs: 1-2 0.148; s / w 0.526 [0.429, 0.544]
+   T196 (temperature .3): pooled a 0.795
+      a_new 0.746 ±0.012 (seed pairs span 0.105, 4.5 times the interval's width); P 0.835; directions >= .9 9.0, >= .5 17.0
+         unordered pairs: 1-2 0.686, 1-42 0.746, 2-42 0.791
+         ordered pairs: 42->1 0.744 ±0.013, 42->2 0.778 ±0.013, 1->42 0.747 ±0.013, 1->2 0.671 ±0.012, 2->42 0.804 ±0.012, 2->1 0.702 ±0.013
+      s 0.656 ±0.016 (seed pairs span 0.080, 2.5 times the interval's width); P 0.755; directions >= .9 5.0, >= .5 15.0
+         unordered pairs: 1-2 0.610, 1-42 0.656, 2-42 0.689
+         ordered pairs: 42->1 0.656 ±0.016, 42->2 0.680 ±0.016, 1->42 0.656 ±0.016, 1->2 0.599 ±0.015, 2->42 0.699 ±0.016, 2->1 0.620 ±0.015
+      w 0.832 ±0.014 (seeds span 0.007, 0.2 times the interval's width); P 0.868; directions >= .9 7.5, >= .5 20.0
+         seeds: 1 0.831, 2 0.838, 42 0.832
+         per seed (with its interval): 42->42 0.832 ±0.016, 1->1 0.831 ±0.015, 2->2 0.838 ±0.014
+      a_new - s 0.090 ±0.010; unordered pairs: 1-2 0.077, 1-42 0.090, 2-42 0.102; s / w 0.788 [0.766, 0.790]
+   N205 (channels halved): pooled a 0.626
+      a_new 0.550 ±0.008 (seed pairs span 0.006, 0.4 times the interval's width); P 0.688; directions >= .9 3.0, >= .5 12.5
+         unordered pairs: 1-2 0.545, 1-42 0.551, 2-42 0.547
+         ordered pairs: 42->1 0.553 ±0.010, 42->2 0.554 ±0.011, 1->42 0.550 ±0.011, 1->2 0.550 ±0.011, 2->42 0.540 ±0.011, 2->1 0.540 ±0.010
+      s 0.465 ±0.012 (seed pairs span 0.006, 0.3 times the interval's width); P 0.611; directions >= .9 1.5, >= .5 10.0
+         unordered pairs: 1-2 0.460, 1-42 0.466, 2-42 0.462
+         ordered pairs: 42->1 0.467 ±0.012, 42->2 0.468 ±0.013, 1->42 0.465 ±0.012, 1->2 0.465 ±0.014, 2->42 0.456 ±0.013, 2->1 0.456 ±0.013
+      w 0.633 ±0.015 (seeds span 0.006, 0.2 times the interval's width); P 0.737; directions >= .9 3.0, >= .5 15.0
+         seeds: 1 0.633, 2 0.630, 42 0.636
+         per seed (with its interval): 42->42 0.636 ±0.018, 1->1 0.633 ±0.016, 2->2 0.630 ±0.017
+      a_new - s 0.085 ±0.008; unordered pairs: 1-2 0.085, 1-42 0.085, 2-42 0.085; s / w 0.734 [0.709, 0.735]
+   W205 (weight decay .1): pooled a 0.754
+      a_new 0.677 ±0.010 (seed pairs span 0.009, 0.5 times the interval's width); P 0.774; directions >= .9 5.0, >= .5 15.8
+         unordered pairs: 1-2 0.677, 1-42 0.668, 2-42 0.669
+         ordered pairs: 42->1 0.701 ±0.010, 42->2 0.708 ±0.010, 1->42 0.635 ±0.011, 1->2 0.680 ±0.012, 2->42 0.630 ±0.010, 2->1 0.674 ±0.011
+      s 0.583 ±0.013 (seed pairs span 0.010, 0.4 times the interval's width); P 0.692; directions >= .9 3.0, >= .5 13.5
+         unordered pairs: 1-2 0.583, 1-42 0.573, 2-42 0.575
+         ordered pairs: 42->1 0.597 ±0.013, 42->2 0.604 ±0.012, 1->42 0.548 ±0.014, 1->2 0.586 ±0.014, 2->42 0.546 ±0.013, 2->1 0.580 ±0.014
+      w 0.768 ±0.014 (seeds span 0.017, 0.6 times the interval's width); P 0.828; directions >= .9 4.0, >= .5 19.0
+         seeds: 1 0.768, 2 0.772, 42 0.754
+         per seed (with its interval): 42->42 0.754 ±0.016, 1->1 0.768 ±0.015, 2->2 0.772 ±0.017
+      a_new - s 0.094 ±0.009; unordered pairs: 1-2 0.094, 1-42 0.095, 2-42 0.094; s / w 0.760 [0.740, 0.762]
+   D205 (head dropout .2): pooled a 0.726
+      a_new 0.624 ±0.025 (seed pairs span 0.052, 1.0 times the interval's width); P 0.908; directions >= .9 5.8, >= .5 15.0
+         unordered pairs: 1-2 0.596, 1-42 0.624, 2-42 0.572
+         ordered pairs: 42->1 0.612 ±0.033, 42->2 0.476 ±0.050, 1->42 0.635 ±0.024, 1->2 0.495 ±0.022, 2->42 0.667 ±0.035, 2->1 0.698 ±0.021
+      s 0.448 ±0.024 (seed pairs span 0.105, 2.2 times the interval's width); P 0.843; directions >= .9 3.5, >= .5 12.0
+         unordered pairs: 1-2 0.448, 1-42 0.504, 2-42 0.399
+         ordered pairs: 42->1 0.528 ±0.028, 42->2 0.382 ±0.043, 1->42 0.479 ±0.028, 1->2 0.426 ±0.020, 2->42 0.415 ±0.049, 2->1 0.470 ±0.037
+      w 0.706 ±0.024 (seeds span 0.082, 1.7 times the interval's width); P 0.897; directions >= .9 5.0, >= .5 16.0
+         seeds: 1 0.720, 2 0.638, 42 0.706
+         per seed (with its interval): 42->42 0.706 ±0.024, 1->1 0.720 ±0.018, 2->2 0.638 ±0.022
+      a_new - s 0.175 ±0.020; unordered pairs: 1-2 0.148, 1-42 0.120, 2-42 0.173; s / w 0.635 [0.583, 0.638]
+   R206 (own-scan reconstruction): pooled a 0.775
+      a_new 0.685 ±0.008 (seed pairs span 0.035, 2.2 times the interval's width); P 0.805; directions >= .9 5.0, >= .5 15.5
+         unordered pairs: 1-2 0.692, 1-42 0.658, 2-42 0.687
+         ordered pairs: 42->1 0.656 ±0.009, 42->2 0.685 ±0.010, 1->42 0.660 ±0.011, 1->2 0.699 ±0.010, 2->42 0.690 ±0.010, 2->1 0.686 ±0.009
+      s 0.505 ±0.013 (seed pairs span 0.025, 0.9 times the interval's width); P 0.655; directions >= .9 1.0, >= .5 11.0
+         unordered pairs: 1-2 0.509, 1-42 0.484, 2-42 0.507
+         ordered pairs: 42->1 0.481 ±0.015, 42->2 0.508 ±0.014, 1->42 0.486 ±0.014, 1->2 0.514 ±0.014, 2->42 0.507 ±0.014, 2->1 0.504 ±0.015
+      w 0.589 ±0.016 (seeds span 0.019, 0.6 times the interval's width); P 0.718; directions >= .9 2.0, >= .5 13.0
+         seeds: 1 0.581, 2 0.600, 42 0.589
+         per seed (with its interval): 42->42 0.589 ±0.017, 1->1 0.581 ±0.018, 2->2 0.600 ±0.018
+      a_new - s 0.180 ±0.011; unordered pairs: 1-2 0.184, 1-42 0.174, 2-42 0.180; s / w 0.858 [0.836, 0.865]
+   X220 (cross-view reconstruction): pooled a 0.738
+      a_new 0.633 ±0.011 (seed pairs span 0.011, 0.5 times the interval's width); P 0.786; directions >= .9 3.5, >= .5 14.5
+         unordered pairs: 1-2 0.633, 1-42 0.622, 2-42 0.626
+         ordered pairs: 42->1 0.641 ±0.011, 42->2 0.643 ±0.010, 1->42 0.603 ±0.010, 1->2 0.631 ±0.011, 2->42 0.608 ±0.010, 2->1 0.636 ±0.012
+      s 0.500 ±0.013 (seed pairs span 0.013, 0.5 times the interval's width); P 0.664; directions >= .9 1.0, >= .5 10.5
+         unordered pairs: 1-2 0.501, 1-42 0.489, 2-42 0.488
+         ordered pairs: 42->1 0.507 ±0.013, 42->2 0.504 ±0.014, 1->42 0.470 ±0.013, 1->2 0.496 ±0.014, 2->42 0.473 ±0.013, 2->1 0.507 ±0.015
+      w 0.582 ±0.017 (seeds span 0.051, 1.5 times the interval's width); P 0.716; directions >= .9 2.0, >= .5 13.0
+         seeds: 1 0.618, 2 0.582, 42 0.567
+         per seed (with its interval): 42->42 0.567 ±0.017, 1->1 0.618 ±0.017, 2->2 0.582 ±0.018
+      a_new - s 0.134 ±0.011; unordered pairs: 1-2 0.132, 1-42 0.134, 2-42 0.137; s / w 0.859 [0.836, 0.867]
+   A222 (reconstruction on C's network): pooled a 0.715
+      a_new 0.556 ±0.075 (seed pairs span 0.015, 0.1 times the interval's width); P 0.784; directions >= .9 5.0, >= .5 13.0
+         unordered pairs: 1-2 0.541, 1-42 0.545, 2-42 0.556
+         ordered pairs: 42->1 0.589 ±0.042, 42->2 0.567 ±0.056, 1->42 0.501 ±0.181, 1->2 0.511 ±0.130, 2->42 0.545 ±0.089, 2->1 0.571 ±0.079
+      s 0.243 ±0.045 (seed pairs span 0.058, 0.6 times the interval's width); P 0.524; directions >= .9 0.5, >= .5 6.0
+         unordered pairs: 1-2 0.210, 1-42 0.245, 2-42 0.269
+         ordered pairs: 42->1 0.273 ±0.031, 42->2 0.268 ±0.032, 1->42 0.217 ±0.097, 1->2 0.218 ±0.084, 2->42 0.269 ±0.035, 2->1 0.203 ±0.070
+      w 0.261 ±0.037 (seeds span 0.093, 1.2 times the interval's width); P 0.548; directions >= .9 0.0, >= .5 6.5
+         seeds: 1 0.205, 2 0.261, 42 0.298
+         per seed (with its interval): 42->42 0.298 ±0.029, 1->1 0.205 ±0.089, 2->2 0.261 ±0.039
+      a_new - s 0.313 ±0.044; unordered pairs: 1-2 0.331, 1-42 0.300, 2-42 0.288; s / w 0.933 [0.822, 1.065]
+   E222 (InfoNCE on the autoencoder's encoder): pooled a 0.744
+      a_new 0.745 ±0.009 (seed pairs span 0.045, 2.5 times the interval's width); P 0.780; directions >= .9 5.2, >= .5 17.5
+         unordered pairs: 1-2 0.731, 1-42 0.745, 2-42 0.776
+         ordered pairs: 42->1 0.742 ±0.009, 42->2 0.775 ±0.009, 1->42 0.748 ±0.009, 1->2 0.734 ±0.009, 2->42 0.777 ±0.008, 2->1 0.728 ±0.010
+      s 0.583 ±0.013 (seed pairs span 0.024, 0.9 times the interval's width); P 0.626; directions >= .9 1.0, >= .5 14.0
+         unordered pairs: 1-2 0.579, 1-42 0.583, 2-42 0.602
+         ordered pairs: 42->1 0.581 ±0.014, 42->2 0.601 ±0.015, 1->42 0.585 ±0.014, 1->2 0.581 ±0.013, 2->42 0.604 ±0.014, 2->1 0.577 ±0.013
+      w 0.690 ±0.014 (seeds span 0.009, 0.3 times the interval's width); P 0.720; directions >= .9 1.5, >= .5 17.0
+         seeds: 1 0.690, 2 0.694, 42 0.685
+         per seed (with its interval): 42->42 0.685 ±0.016, 1->1 0.690 ±0.015, 2->2 0.694 ±0.014
+      a_new - s 0.162 ±0.010; unordered pairs: 1-2 0.152, 1-42 0.162, 2-42 0.174; s / w 0.845 [0.831, 0.850]
+   A222k (A222 at step 10,000): pooled a 0.589
+      a_new 0.383 ±0.127 (seed pairs span 0.062, 0.2 times the interval's width); P 0.779; directions >= .9 4.5, >= .5 11.5
+         unordered pairs: 1-2 0.378, 1-42 0.364, 2-42 0.425
+         ordered pairs: 42->1 0.382 ±0.141, 42->2 0.407 ±0.104, 1->42 0.346 ±0.195, 1->2 0.373 ±0.154, 2->42 0.444 ±0.093, 2->1 0.384 ±0.136
+      s 0.104 ±0.081 (seed pairs span 0.069, 0.4 times the interval's width); P 0.572; directions >= .9 0.0, >= .5 5.5
+         unordered pairs: 1-2 0.088, 1-42 0.080, 2-42 0.149
+         ordered pairs: 42->1 0.054 ±0.089, 42->2 0.124 ±0.054, 1->42 0.106 ±0.120, 1->2 0.101 ±0.092, 2->42 0.175 ±0.061, 2->1 0.075 ±0.076
+      w 0.156 ±0.076 (seeds span 0.160, 1.1 times the interval's width); P 0.566; directions >= .9 0.5, >= .5 6.0
+         seeds: 1 0.032, 2 0.156, 42 0.192
+         per seed (with its interval): 42->42 0.192 ±0.059, 1->1 0.032 ±0.101, 2->2 0.156 ±0.075
+      a_new - s 0.279 ±0.069; unordered pairs: 1-2 0.290, 1-42 0.284, 2-42 0.276; s / w 0.664 [-1.267, 0.837]
+   E222k (E222 at step 10,000): pooled a 0.770
+      a_new 0.758 ±0.009 (seed pairs span 0.038, 2.2 times the interval's width); P 0.796; directions >= .9 6.5, >= .5 17.5
+         unordered pairs: 1-2 0.755, 1-42 0.757, 2-42 0.793
+         ordered pairs: 42->1 0.755 ±0.009, 42->2 0.793 ±0.009, 1->42 0.759 ±0.009, 1->2 0.757 ±0.009, 2->42 0.794 ±0.008, 2->1 0.753 ±0.009
+      s 0.603 ±0.013 (seed pairs span 0.024, 0.9 times the interval's width); P 0.652; directions >= .9 1.0, >= .5 15.0
+         unordered pairs: 1-2 0.603, 1-42 0.598, 2-42 0.622
+         ordered pairs: 42->1 0.597 ±0.014, 42->2 0.621 ±0.014, 1->42 0.599 ±0.014, 1->2 0.605 ±0.013, 2->42 0.623 ±0.014, 2->1 0.601 ±0.014
+      w 0.712 ±0.014 (seeds span 0.022, 0.8 times the interval's width); P 0.744; directions >= .9 2.0, >= .5 17.0
+         seeds: 1 0.712, 2 0.715, 42 0.693
+         per seed (with its interval): 42->42 0.693 ±0.015, 1->1 0.712 ±0.014, 2->2 0.715 ±0.014
+      a_new - s 0.155 ±0.010; unordered pairs: 1-2 0.152, 1-42 0.159, 2-42 0.171; s / w 0.847 [0.833, 0.854]
+
+VALIDATION (275) AGAINST TEST (156) ROWS (described; same predictions; ± within each set):
+   C: a_new val 0.655 ±0.012 test 0.626 ±0.029; s val 0.562 ±0.015 test 0.519 ±0.030; w val 0.730 ±0.016 test 0.708 ±0.029; a_new val - test +0.028
+   CV: a_new val 0.657 ±0.011 test 0.626 ±0.031; s val 0.558 ±0.014 test 0.523 ±0.035; w val 0.738 ±0.017 test 0.703 ±0.038; a_new val - test +0.031
+   AE: a_new val 0.835 ±0.011 test 0.827 ±0.018; s val 0.507 ±0.019 test 0.477 ±0.034; w val 0.512 ±0.022 test 0.487 ±0.036; a_new val - test +0.009
+   X201: a_new val 0.624 ±0.019 test 0.574 ±0.070; s val 0.448 ±0.019 test 0.425 ±0.053; w val 0.522 ±0.024 test 0.483 ±0.060; a_new val - test +0.050
+   L201: a_new val 0.619 ±0.011 test 0.588 ±0.023; s val 0.510 ±0.016 test 0.470 ±0.028; w val 0.662 ±0.017 test 0.659 ±0.030; a_new val - test +0.030
+   Y202: a_new val 0.558 ±0.045 test 0.458 ±0.100; s val 0.409 ±0.058 test 0.303 ±0.132; w val 0.775 ±0.021 test 0.732 ±0.035; a_new val - test +0.100
+   T196: a_new val 0.739 ±0.018 test 0.719 ±0.035; s val 0.646 ±0.022 test 0.628 ±0.038; w val 0.832 ±0.018 test 0.815 ±0.029; a_new val - test +0.020
+   N205: a_new val 0.544 ±0.012 test 0.518 ±0.024; s val 0.460 ±0.015 test 0.430 ±0.027; w val 0.633 ±0.018 test 0.601 ±0.031; a_new val - test +0.026
+   W205: a_new val 0.672 ±0.012 test 0.649 ±0.029; s val 0.580 ±0.015 test 0.545 ±0.034; w val 0.770 ±0.016 test 0.732 ±0.033; a_new val - test +0.023
+   D205: a_new val 0.632 ±0.024 test 0.559 ±0.076; s val 0.439 ±0.030 test 0.371 ±0.069; w val 0.714 ±0.023 test 0.650 ±0.067; a_new val - test +0.073
+   R206: a_new val 0.684 ±0.010 test 0.651 ±0.027; s val 0.496 ±0.017 test 0.472 ±0.032; w val 0.589 ±0.022 test 0.555 ±0.037; a_new val - test +0.033
+   X220: a_new val 0.628 ±0.012 test 0.602 ±0.030; s val 0.489 ±0.017 test 0.470 ±0.032; w val 0.571 ±0.021 test 0.562 ±0.036; a_new val - test +0.026
+   A222: a_new val 0.602 ±0.023 test 0.416 ±0.241; s val 0.259 ±0.025 test 0.137 ±0.158; w val 0.255 ±0.027 test 0.191 ±0.140; a_new val - test +0.186
+   E222: a_new val 0.751 ±0.011 test 0.700 ±0.023; s val 0.584 ±0.018 test 0.538 ±0.031; w val 0.688 ±0.018 test 0.655 ±0.030; a_new val - test +0.051
+   A222k: a_new val 0.454 ±0.047 test 0.137 ±0.458; s val 0.098 ±0.046 test -0.064 ±0.294; w val 0.132 ±0.053 test 0.024 ±0.275; a_new val - test +0.317
+   E222k: a_new val 0.762 ±0.011 test 0.718 ±0.023; s val 0.601 ±0.017 test 0.563 ±0.029; w val 0.708 ±0.019 test 0.681 ±0.030; a_new val - test +0.044
+   selection check: median val - test over the last-step contrastive arms +0.031; AE +0.009 -> none by 0.03 or more: the 431-subject reading stands
+
+AE20 TRAINING (described; training.json):
+   seed 42: t1 epoch 104 of 154 (patience), validation loss 0.26065; flair epoch 71 of 121 (patience), validation loss 0.31562
+   seed 1: t1 epoch 47 of 97 (patience), validation loss 0.25927; flair epoch 33 of 83 (patience), validation loss 0.31463
+   seed 2: t1 epoch 80 of 130 (patience), validation loss 0.26136; flair epoch 79 of 129 (patience), validation loss 0.31434

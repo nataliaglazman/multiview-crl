@@ -44,3 +44,27 @@ it stands, and the stage's row in section 8 of `HANDOFF.md` changes with it.
   covers the trainer.
 - The read-only checks passed; code copied with checksums; no ADNI data moved. Submitted as `burden-s216-s42`,
   `-s1`, `-s2`; `wait_s216.sh` submits `burden-s216-score` once all three are DONE.
+
+#### Stage 216 read (15 Dec 13:30; continued 11:11–13:14, scored 13:14–13:30)
+
+- **Checks passed:** subjects rebuilt; the bar recomputes exactly; twelve code sets complete and finite; VENT raw .66;
+  no subject ID in `score.json`, `rules.txt` or the logs.
+- **R216: MTL no different; DGM no different** (each seed's 80,000-step code against its 40,000-step code):
+  - MTL +.009, +.005, +.015; DGM +.018, +.015, −.004. No seed reaches .02, although four intervals lie above zero.
+- **Described, across the three lengths** (own parts, T1-view code; seeds 42, 1, 2):
+
+  | Steps | MTL | DGM | VENT |
+  |---|---|---|---|
+  | 20,000 (213) | .085, .086, .081 | .072, .068, .057 | .206, .205, .210 |
+  | 40,000 (215) | .085, .092, .081 | .079, .080, .080 | .198, .205, .208 |
+  | 80,000 (216) | .095, .096, .096 | .097, .095, .076 | .213, .205, .211 |
+  | T1 components | .094 | .136 | .168 |
+
+  - Against 20,000 steps, 80,000 gains DGM +.025, +.027, +.018 and MTL +.010, +.010, +.016, every DGM interval above
+    zero. The gain is slow and steady rather than absent.
+  - Against the components at 80,000: MTL +.000 to +.002 (equal); DGM −.038, −.040, −.060 (intervals below zero);
+    VENT +.04 (above zero).
+  - The contrastive task kept improving (val loss 1.78 to 1.55; val top-1 .79 to .82–.83).
+- **Reading:** by the rule, a 40,000-step doubling does not add .02. Over the two doublings from 20,000, MTL reached the
+  components' level and DGM closed about a third of its gap. Closing the rest at this pace would take several more
+  doublings.

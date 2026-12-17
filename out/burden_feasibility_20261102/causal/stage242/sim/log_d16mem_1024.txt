@@ -1,0 +1,2 @@
+worlds W 1024: phi.05k10 D 16 done
+worlds W 1024: phi.15k10 D 16 done

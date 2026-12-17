@@ -1,0 +1,13 @@
+anchor centres (MNI mm): {'box214': (-21.4, -15.9, -19.6), 'box121': (23.2, 0.6, 6.7), 'box028': (-20.1, -0.2, 0.2)}
+subjects with one T1 and one FLAIR: 1776; sampled 150
+mask Dice T1 vs FLAIR: median 0.964, 10th pct 0.930
+DGM     misalignment mm: median 1.36, 75th 2.48, 90th 4.30; share >= 2 mm 0.34, >= 4 mm 0.13 | repeat 0.03; interior-only median 1.41 (differs by 0.12); known 3 mm shift recovered within 0.01
+MTL     misalignment mm: median 1.28, 75th 2.16, 90th 3.60; share >= 2 mm 0.29, >= 4 mm 0.10 | repeat 0.03; interior-only median 1.23 (differs by 0.12); known 3 mm shift recovered within 0.01
+VENT    misalignment mm: median 1.57, 75th 2.84, 90th 4.87; share >= 2 mm 0.36, >= 4 mm 0.15 | repeat 0.02; interior-only median 1.59 (differs by 0.12); known 3 mm shift recovered within 0.01
+box214  misalignment mm: median 1.20, 75th 2.25, 90th 3.78; share >= 2 mm 0.29, >= 4 mm 0.08 | repeat 0.03; interior-only median 1.19 (differs by 0.12); known 3 mm shift recovered within 0.01
+box121  misalignment mm: median 1.41, 75th 2.47, 90th 4.76; share >= 2 mm 0.34, >= 4 mm 0.13 | repeat 0.03; interior-only median 1.49 (differs by 0.11); known 3 mm shift recovered within 0.01
+box028  misalignment mm: median 1.32, 75th 2.47, 90th 4.49; share >= 2 mm 0.36, >= 4 mm 0.11 | repeat 0.03; interior-only median 1.32 (differs by 0.12); known 3 mm shift recovered within 0.01
+brain   misalignment mm: median 1.62, 75th 2.76, 90th 5.14; share >= 2 mm 0.40, >= 4 mm 0.15 | repeat 0.03; interior-only median 1.69 (differs by 0.13); known 3 mm shift recovered within 0.02
+shift at the thalamus midpoint, LPS mm: mean [0.05 0.61 0.15] spread (sd) [0.64 1.36 2.33]
+brain-mask centroid offset FLAIR minus T1, LPS mm: mean [-0.06 -0.47 -0.19] sd [0.8  4.09 2.07] | correlation with the registration's shift per axis: [0.87, 0.54, 0.71]
+exit 0

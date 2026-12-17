@@ -1,0 +1,16 @@
+check_export.sh e2e2e80aa76f, run 15 Dec, logs written 18:57-18:58, on the PC (stand-in bank: check_copy's 64/32 subjects, val reused as test, dummy IDs); adni_width.py the cluster's 04369a9e05ec; warm.py 1ce1815b5411; export222.py 4fbed4b68f2c
+export_A.log: backbone the recipe's
+export_A.log: EXPORT adni_n4_96_codebatch_predict0_c20_20k_j3_recononly_s42.npz {'code_train': (2, 64, 20), 'code_val': (2, 32, 20), 'code_test': (2, 32, 20)} step 4
+export10k_A.log: backbone the recipe's
+export10k_A.log: EXPORT adni_n4_96_codebatch_predict0_c20_20k_j3_recononly_s42_step10k.npz {'code_train': (2, 64, 20), 'code_val': (2, 32, 20), 'code_test': (2, 32, 20)} step 2
+export_E.log: backbone ae (stage 157's encoder)
+export_E.log: EXPORT adni_n4_96_codebatch_predict0_c20_20k_j3_aeenc_s42.npz {'code_train': (2, 64, 20), 'code_val': (2, 32, 20), 'code_test': (2, 32, 20)} step 4
+export10k_E.log: backbone ae (stage 157's encoder)
+export10k_E.log: EXPORT adni_n4_96_codebatch_predict0_c20_20k_j3_aeenc_s42_step10k.npz {'code_train': (2, 64, 20), 'code_val': (2, 32, 20), 'code_test': (2, 32, 20)} step 2
+recononly final: file adni_n4_96_codebatch_predict0_c20_20k_j3_recononly_s42.npz step 4 {'code_train': (2, 64, 20), 'code_val': (2, 32, 20), 'code_test': (2, 32, 20)} finite True
+recononly mid-run: file adni_n4_96_codebatch_predict0_c20_20k_j3_recononly_s42_step10k.npz step 2 {'code_train': (2, 64, 20), 'code_val': (2, 32, 20), 'code_test': (2, 32, 20)} finite True
+recononly: final and mid-run codes differ by 0.667; True
+aeenc final: file adni_n4_96_codebatch_predict0_c20_20k_j3_aeenc_s42.npz step 4 {'code_train': (2, 64, 20), 'code_val': (2, 32, 20), 'code_test': (2, 32, 20)} finite True
+aeenc mid-run: file adni_n4_96_codebatch_predict0_c20_20k_j3_aeenc_s42_step10k.npz step 2 {'code_train': (2, 64, 20), 'code_val': (2, 32, 20), 'code_test': (2, 32, 20)} finite True
+aeenc: final and mid-run codes differ by 0.00181; True
+EXPORT PATH PASSES

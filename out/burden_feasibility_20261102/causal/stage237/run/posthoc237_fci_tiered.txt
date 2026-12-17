@@ -1,0 +1,35 @@
+seed 42 (6 s): check passes (FCI's adjacency phase = tiered PC's skeleton, 54 edges); Possible-D-Sep removes none
+     PC apoe4 --> ab42_40            FCI apoe4 --> ab42_40
+     PC ptau217 --> ab42_40          FCI ptau217 --> ab42_40
+     PC age --> nfl                  FCI age --> nfl
+     PC apoe4 --> tau_pet            FCI apoe4 --> tau_pet
+     PC box224 --> cognition         FCI box224 --> cognition
+     PC tau_pet --> cognition        FCI tau_pet --> cognition
+     PC nfl --> gfap                 FCI nfl --> gfap
+     PC ptau217 --> gfap             FCI ptau217 --> gfap
+     PC ptau217 <-- nfl              FCI ptau217 <-- nfl
+     PC ptau217 <-- tau_pet          FCI ptau217 <-- tau_pet
+seed 1 (11 s): check passes (FCI's adjacency phase = tiered PC's skeleton, 54 edges); Possible-D-Sep removes none
+     PC apoe4 --> ab42_40            FCI apoe4 --> ab42_40
+     PC ptau217 --> ab42_40          FCI ptau217 --> ab42_40
+     PC age --> nfl                  FCI age --> nfl
+     PC apoe4 --> tau_pet            FCI apoe4 --> tau_pet
+     PC box224 --> cognition         FCI box224 --> cognition
+     PC box224 --> tau_pet           FCI box224 --> tau_pet
+     PC tau_pet --> cognition        FCI tau_pet --> cognition
+     PC nfl --> gfap                 FCI nfl --> gfap
+     PC ptau217 --> gfap             FCI ptau217 --> gfap
+     PC ptau217 <-- nfl              FCI ptau217 <-- nfl
+     PC ptau217 <-- tau_pet          FCI ptau217 <-- tau_pet
+seed 2 (16 s): check passes (FCI's adjacency phase = tiered PC's skeleton, 52 edges); Possible-D-Sep removes none
+     PC apoe4 --> ab42_40            FCI apoe4 --> ab42_40
+     PC ptau217 --> ab42_40          FCI ptau217 --> ab42_40
+     PC age --> nfl                  FCI age --> nfl
+     PC apoe4 --> tau_pet            FCI apoe4 --> tau_pet
+     PC box224 --> cognition         FCI box224 --> cognition
+     PC box224 --> tau_pet           FCI box224 --> tau_pet
+     PC tau_pet --> cognition        FCI tau_pet --> cognition
+     PC nfl --> gfap                 FCI nfl --> gfap
+     PC ptau217 --> gfap             FCI ptau217 --> gfap
+     PC ptau217 <-- nfl              FCI ptau217 <-- nfl
+     PC ptau217 <-- tau_pet          FCI ptau217 <-- tau_pet

@@ -1,0 +1,10 @@
+copy 1ce1815b5411 original 69506dc92387 stage205 74ad37258a12
+flags off: largest difference 0; reports equal
+neutral --backbone recipe: largest difference from the original 0
+stage 206's R (--recon-weight auto): largest difference from stage 205's copy 0; reports equal
+arm A --predict-weight 0 --recon-only: trains (difference 0.000493) True; reloads for export True; held-out reconstruction loss logged [0.09648, 0.09639, 0.09631]; checks True
+arm E --predict-weight 0 --backbone ae: trains (difference 0.000603) True; reloads for export True; encoder tensors 10 + 10, linear map (20, 4096); the rest of the network untouched True; checks True
+arm E: both views' encoders start from the same weights True
+arm A with --tau 0.3: largest difference from arm A 0 (0: the InfoNCE trains nothing)
+CHECK COPY PASSES
+exit 0

@@ -1,0 +1,7 @@
+3 mm exports found: 18 of 18 (described; the job skips any missing)
+checks passed
++ remote mkdir -p /nfs/home/nglazman/crl-2/multiview-crl/out/burden_feasibility_20261102/stage242
++ scp -q -o BatchMode=yes out/burden_feasibility_20261102/causal/stage242/score242.py aicheadnode:/nfs/home/nglazman/crl-2/multiview-crl/out/burden_feasibility_20261102/stage242/score242.py
++ scp -q -o BatchMode=yes out/burden_feasibility_20261102/causal/stage242/job_s242.sh aicheadnode:/nfs/home/nglazman/crl-2/multiview-crl/out/burden_feasibility_20261102/stage242/job_s242.sh
++ remote runai training standard submit burden-s242 --project nglazman     --image aicregistry:5000/nglazman:multiview-crl --run-as-user --large-shm     --cpu-core-request 8 --cpu-core-limit 8 --cpu-memory-request 16G --cpu-memory-limit 32G     --host-path path=/nfs,mount=/nfs,readwrite --command -- bash -c "cd /nfs/home/nglazman/crl-2/multiview-crl && bash out/burden_feasibility_20261102/stage242/job_s242.sh >> out/burden_feasibility_20261102/logs/stage242.log 2>&1"
+dry run: nothing copied or submitted

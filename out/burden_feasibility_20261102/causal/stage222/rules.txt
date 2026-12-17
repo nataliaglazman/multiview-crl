@@ -1,0 +1,74 @@
+Stage 222: is the 2 mm seed-agreement gap the objective or the network? (rules in causal/stage222/NOTES.md)
+subjects: {'train': 1121, 'new': 431}; missing exports: none
+seeds loaded: {'C': 3, 'CV': 3, 'A': 3, 'E': 3, 'A10': 3, 'E10': 3, 'AE': 3}; margin m (stage 184's null) 0.030
+the contrastive reference: CV (stage 220 CV, V100)
+
+gate R (C 0.723885, ae20 0.887425, within 0.002): passes (C 0.723885, AE 0.887425)
+gate T (at least two seeds): A passes, E passes, AE passes, CV passes
+gate L (each arm trained): A passes (s42 training reconstruction 0.742 → 0.308; held-out 0.74466 → 0.41359, described, s1 training reconstruction 0.744 → 0.310; held-out 0.74997 → 0.47292, described, s2 training reconstruction 0.741 → 0.311; held-out 0.74506 → 0.38679, described); E passes (s42 training InfoNCE 6.191 → 0.010, s1 training InfoNCE 7.090 → 0.011, s2 training InfoNCE 6.220 → 0.011)
+
+G = a(ae20) − a(CV) = +0.154 [+0.150, +0.161] (described)
+RULE O (A: the autoencoder's loss on the contrastive network): NOT
+   D_A = a(A) − a(CV) = -0.018 [-0.039, -0.002]; Δ_A = a(A) − a(ae20) = -0.172 [-0.194, -0.158]
+   a K′: A 0.715 (0.700–0.730); CV 0.733 (0.724–0.753); ae20 0.887 (0.869–0.905)
+RULE N (E: the contrastive loss on the autoencoder's encoder): NOT
+   D_E = a(E) − a(CV) = +0.011 [+0.004, +0.017]; Δ_E = a(E) − a(ae20) = -0.144 [-0.151, -0.139]
+   a K′: E 0.744 (0.730–0.774); CV 0.733 (0.724–0.753); ae20 0.887 (0.869–0.905)
+
+READING: NEITHER SWAP MOVES AGREEMENT: IT SITS IN WHAT BOTH ARMS KEEP FROM C, OR IN HOW NETWORK AND OBJECTIVE COMBINE
+
+described:
+   A against C: D -0.009 [-0.029, +0.008]
+   E against C: D +0.020 [+0.014, +0.026]
+   the GPU, CV − C: D +0.009 [+0.004, +0.014]
+   A at step 10,000: a 0.589 (0.579–0.607); step 10,000 − step 20,000 D -0.127 [-0.146, -0.114]
+   E at step 10,000: a 0.770 (0.768–0.809); step 10,000 − step 20,000 D +0.026 [+0.022, +0.031]
+   cross-arm a (kernel, median over pairs): A → ae20 0.526 (0.503–0.551, 9); ae20 → A 0.722 (0.691–0.743, 9); E → C 0.572 (0.555–0.587, 9); C → E 0.448 (0.426–0.483, 9); E → CV 0.581 (0.550–0.605, 9); CV → E 0.439 (0.415–0.470, 9)
+   C: own part training → new 0.72 → 0.23, 0.57 → 0.13, 0.62 → 0.16; whole code (T1–FLAIR) 0.97 → 0.82, 0.96 → 0.81, 0.96 → 0.81
+   CV: own part training → new 0.59 → 0.14, 0.58 → 0.16, 0.62 → 0.20; whole code (T1–FLAIR) 0.96 → 0.80, 0.96 → 0.81, 0.96 → 0.81
+   A: own part training → new -0.00 → -0.10, 0.00 → -0.01, -0.00 → -0.03; whole code (T1–FLAIR) 0.55 → 0.53, 0.55 → 0.44, 0.55 → 0.58
+   E: own part training → new 0.84 → 0.10, 0.87 → 0.16, 0.85 → 0.12; whole code (T1–FLAIR) 0.98 → 0.71, 0.98 → 0.73, 0.98 → 0.72
+   AE: own part training → new -0.00 → -0.00, 0.02 → 0.00, 0.00 → -0.00; whole code (T1–FLAIR) 0.64 → 0.64, 0.63 → 0.65, 0.65 → 0.64
+   C: P (kernel) 0.810; per direction (median, strongest first) 0.99 0.96 0.95 0.94 0.93 0.90 0.88 0.87 0.85 0.83 0.82 0.79 0.75 0.72 0.66 0.60 0.54 0.39 0.15 0.01
+   CV: P (kernel) 0.805; per direction (median, strongest first) 0.99 0.96 0.95 0.94 0.93 0.90 0.88 0.86 0.84 0.83 0.80 0.78 0.75 0.72 0.69 0.63 0.54 0.41 0.26 0.03
+   A: P (kernel) 0.879; per direction (median, strongest first) 0.97 0.96 0.94 0.94 0.93 0.91 0.89 0.87 0.84 0.82 0.78 0.74 0.68 0.63 0.59 0.53 0.45 0.39 0.30 0.12
+   E: P (kernel) 0.757; per direction (median, strongest first) 0.92 0.91 0.90 0.90 0.89 0.87 0.87 0.86 0.85 0.83 0.82 0.81 0.79 0.76 0.74 0.66 0.58 0.54 0.37 0.14
+   A10: P (kernel) 0.873; per direction (median, strongest first) 0.96 0.95 0.94 0.93 0.91 0.88 0.85 0.82 0.77 0.71 0.66 0.60 0.53 0.43 0.38 0.33 0.23 0.12 -0.00 -0.15
+   E10: P (kernel) 0.788; per direction (median, strongest first) 0.94 0.94 0.93 0.93 0.92 0.91 0.90 0.89 0.87 0.87 0.86 0.84 0.83 0.81 0.77 0.68 0.61 0.57 0.38 0.14
+   AE: P (kernel) 0.954; per direction (median, strongest first) 1.00 0.99 0.99 0.99 0.98 0.98 0.98 0.97 0.97 0.96 0.96 0.95 0.95 0.94 0.92 0.90 0.85 0.75 0.60 0.16
+   anatomy M, whole (192 measures): C all 0.185, held-out 0.186; CV all 0.180, held-out 0.183; A all 0.155, held-out 0.141; E all 0.160, held-out 0.159 | Δ: C-CV all +0.005 [-0.000, +0.011]; CV-C all -0.005 [-0.011, +0.000]; A-C all -0.031 [-0.040, -0.020]; A-CV all -0.025 [-0.035, -0.015]; E-C all -0.025 [-0.032, -0.016]; E-CV all -0.019 [-0.029, -0.010]
+   anatomy M, own (37 measures): C all 0.105, held-out 0.094; CV all 0.101, held-out 0.093; A all 0.072, held-out 0.058; E all 0.125, held-out 0.111 | Δ: C-CV all +0.005 [-0.002, +0.012]; CV-C all -0.005 [-0.012, +0.002]; A-C all -0.034 [-0.043, -0.024]; A-CV all -0.029 [-0.039, -0.018]; E-C all +0.020 [+0.010, +0.029]; E-CV all +0.025 [+0.015, +0.034]
+   logs (step: top-1 new / training, held-out InfoNCE; A's held-out reconstruction; training terms):
+      adni_n4_96_codebatch_predict0_c20_20k_j3_recononly_s42 step 0: top-1 0.071 / 0.082, held-out 6.690; held-out reconstruction 0.74466
+      adni_n4_96_codebatch_predict0_c20_20k_j3_recononly_s42 step 50: global 12.864 recon 0.742
+      adni_n4_96_codebatch_predict0_c20_20k_j3_recononly_s42 step 10000: top-1 0.009 / 0.007, held-out 13.109; held-out reconstruction 0.49656; global 10.036 recon 0.332
+      adni_n4_96_codebatch_predict0_c20_20k_j3_recononly_s42 step 20000: top-1 0.025 / 0.020, held-out 8.189; held-out reconstruction 0.41359; global 9.006 recon 0.308
+      adni_n4_96_codebatch_predict0_c20_20k_j3_recononly_s1 step 0: top-1 0.038 / 0.035, held-out 7.276; held-out reconstruction 0.74997
+      adni_n4_96_codebatch_predict0_c20_20k_j3_recononly_s1 step 50: global 11.180 recon 0.744
+      adni_n4_96_codebatch_predict0_c20_20k_j3_recononly_s1 step 10000: top-1 0.009 / 0.025, held-out 10.808; held-out reconstruction 0.51035; global 11.505 recon 0.331
+      adni_n4_96_codebatch_predict0_c20_20k_j3_recononly_s1 step 20000: top-1 0.025 / 0.022, held-out 9.742; held-out reconstruction 0.47292; global 9.129 recon 0.310
+      adni_n4_96_codebatch_predict0_c20_20k_j3_recononly_s2 step 0: top-1 0.055 / 0.067, held-out 6.482; held-out reconstruction 0.74506
+      adni_n4_96_codebatch_predict0_c20_20k_j3_recononly_s2 step 50: global 12.197 recon 0.741
+      adni_n4_96_codebatch_predict0_c20_20k_j3_recononly_s2 step 10000: top-1 0.027 / 0.024, held-out 8.392; held-out reconstruction 0.44645; global 9.912 recon 0.328
+      adni_n4_96_codebatch_predict0_c20_20k_j3_recononly_s2 step 20000: top-1 0.031 / 0.038, held-out 7.498; held-out reconstruction 0.38679; global 8.083 recon 0.311
+      adni_n4_96_codebatch_predict0_c20_20k_j3_aeenc_s42 step 0: top-1 0.180 / 0.187, held-out 4.696
+      adni_n4_96_codebatch_predict0_c20_20k_j3_aeenc_s42 step 50: global 6.191
+      adni_n4_96_codebatch_predict0_c20_20k_j3_aeenc_s42 step 10000: top-1 0.969 / 0.993, held-out 0.169; global 0.013
+      adni_n4_96_codebatch_predict0_c20_20k_j3_aeenc_s42 step 20000: top-1 0.975 / 1.000, held-out 0.173; global 0.010
+      adni_n4_96_codebatch_predict0_c20_20k_j3_aeenc_s1 step 0: top-1 0.145 / 0.173, held-out 5.033
+      adni_n4_96_codebatch_predict0_c20_20k_j3_aeenc_s1 step 50: global 7.090
+      adni_n4_96_codebatch_predict0_c20_20k_j3_aeenc_s1 step 10000: top-1 0.967 / 0.993, held-out 0.184; global 0.015
+      adni_n4_96_codebatch_predict0_c20_20k_j3_aeenc_s1 step 20000: top-1 0.965 / 0.993, held-out 0.202; global 0.011
+      adni_n4_96_codebatch_predict0_c20_20k_j3_aeenc_s2 step 0: top-1 0.160 / 0.184, held-out 4.816
+      adni_n4_96_codebatch_predict0_c20_20k_j3_aeenc_s2 step 50: global 6.220
+      adni_n4_96_codebatch_predict0_c20_20k_j3_aeenc_s2 step 10000: top-1 0.971 / 1.000, held-out 0.167; global 0.013
+      adni_n4_96_codebatch_predict0_c20_20k_j3_aeenc_s2 step 20000: top-1 0.962 / 0.996, held-out 0.185; global 0.011
+      adni_n4_96_codebatch_predict1_c20_20k_j3_s42 step 20000: top-1 0.645 / 0.876, held-out 1.104; global 0.017 predict 0.348
+      adni_n4_96_codebatch_predict1_c20_20k_j3_s1 step 20000: top-1 0.875 / 0.998, held-out 0.460; global 0.020 predict 0.338
+      adni_n4_96_codebatch_predict1_c20_20k_j3_s2 step 20000: top-1 0.929 / 1.000, held-out 0.428; global 0.019 predict 0.341
+      adni_n4_96_codebatch_predict1_c20_20k_j3_v100_s42 step 20000: top-1 0.916 / 1.000, held-out 0.421; global 0.020 predict 0.328
+      adni_n4_96_codebatch_predict1_c20_20k_j3_v100_s1 step 20000: top-1 0.740 / 0.953, held-out 0.832; global 0.022 predict 0.337
+      adni_n4_96_codebatch_predict1_c20_20k_j3_v100_s2 step 20000: top-1 0.905 / 0.995, held-out 0.427; global 0.020 predict 0.333
+      ae96_u20_s42: best validation loss T1 0.26065 FLAIR 0.31562
+      ae96_u20_s1: best validation loss T1 0.25927 FLAIR 0.31463
+      ae96_u20_s2: best validation loss T1 0.26136 FLAIR 0.31434

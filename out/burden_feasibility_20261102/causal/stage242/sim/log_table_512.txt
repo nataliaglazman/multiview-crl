@@ -1,0 +1,4 @@
+table W 512: condition uniform 0.75 done
+table W 512: condition uniform 1.5 done
+table W 512: condition gaussian 0.75 done
+table W 512: condition gaussian 1.5 done

@@ -1,0 +1,41 @@
+gfap _|_ tau_meta_temporal | ['tau_entorhinal']: partial r -0.064, p 0.2648 -> independent
+gfap _|_ tau_meta_temporal | ['ptau217']: partial r -0.159, p 0.0055 -> dependent
+gfap _|_ tau_meta_temporal | ['ptau217', 'tau_entorhinal']: partial r -0.210, p 0.0002 -> dependent
+nfl _|_ tau_meta_temporal | ['tau_entorhinal']: partial r +0.007, p 0.9101 -> independent
+nfl _|_ tau_meta_temporal | ['gfap', 'tau_entorhinal']: partial r +0.058, p 0.3203 -> independent
+nfl _|_ tau_meta_temporal | ['ptau217']: partial r -0.175, p 0.0022 -> dependent
+age _|_ gfap | ['nfl']: partial r +0.144, p 0.0124 -> independent
+age _|_ tau_entorhinal | []: partial r +0.147, p 0.0104 -> independent
+ptau217 _|_ tau_entorhinal | ['tau_meta_temporal']: partial r +0.294, p 0.0000 -> dependent
+ptau217 _|_ tau_entorhinal | ['ab42_40', 'gfap', 'tau_meta_temporal']: partial r +0.133, p 0.0212 -> independent
+ptau217 _|_ tau_meta_temporal | ['tau_entorhinal']: partial r +0.268, p 0.0000 -> dependent
+ptau217 _|_ tau_meta_temporal | ['ab42_40', 'gfap', 'tau_entorhinal']: partial r +0.351, p 0.0000 -> dependent
+PC on these 8 alone (no boxes, no scores, no sex):
+   apoe4 -> ab42_40
+   age -> nfl
+   ptau217 -> ab42_40
+   ptau217 <- nfl
+   ptau217 <- gfap
+   ptau217 <- tau_meta_temporal
+   nfl -> gfap
+   tau_meta_temporal -- tau_entorhinal
+   sep apoe4 age [[], []]
+   sep apoe4 ptau217 [['ab42_40', 'tau_entorhinal'], ['ab42_40', 'tau_entorhinal', 'tau_meta_temporal']]
+   sep apoe4 nfl [[], []]
+   sep apoe4 gfap [[], []]
+   sep apoe4 tau_meta_temporal [['ptau217', 'tau_entorhinal'], ['ptau217', 'tau_entorhinal']]
+   sep apoe4 tau_entorhinal [['ab42_40', 'ptau217'], ['ptau217', 'tau_meta_temporal']]
+   sep age ptau217 [['gfap', 'nfl'], ['gfap', 'nfl']]
+   sep age ab42_40 [['gfap', 'nfl', 'ptau217'], ['gfap', 'nfl', 'ptau217']]
+   sep age gfap [['nfl'], ['nfl']]
+   sep age tau_meta_temporal [[], []]
+   sep age tau_entorhinal [[], []]
+   sep ptau217 tau_entorhinal [['ab42_40', 'gfap', 'tau_meta_temporal'], []]
+   sep ab42_40 nfl [['age', 'gfap', 'ptau217', 'tau_entorhinal', 'tau_meta_temporal'], ['age', 'gfap', 'ptau217', 'tau_entorhinal', 'tau_meta_temporal']]
+   sep ab42_40 gfap [['ptau217'], ['ptau217']]
+   sep ab42_40 tau_meta_temporal [['ptau217', 'tau_entorhinal'], ['ptau217', 'tau_entorhinal']]
+   sep ab42_40 tau_entorhinal [['ptau217'], ['ptau217']]
+   sep nfl tau_meta_temporal [['gfap', 'tau_entorhinal'], ['gfap', 'tau_entorhinal']]
+   sep nfl tau_entorhinal [['gfap', 'ptau217'], ['gfap', 'ptau217']]
+   sep gfap tau_meta_temporal [['tau_entorhinal'], ['tau_entorhinal']]
+   sep gfap tau_entorhinal [['ptau217'], ['ptau217']]

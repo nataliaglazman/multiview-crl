@@ -1,0 +1,10 @@
+copy 9a37181e57fe stage222 1ce1815b5411
+recipe (--predict-weight 1): largest difference from stage 222's copy 0; reports equal
+A (--predict-weight 0 --recon-only): largest difference from stage 222's copy 0; reports equal
+E (--predict-weight 0 --backbone ae): largest difference from stage 222's copy 0; reports equal
+arm P (moves True, residual True): encoders move (difference 0.000573) True; the rest of the network untouched True; reloads for export True; input channels 2; held-out reconstruction logged [0.10465, 0.10445, 0.10425]; checks True
+arm PJ (moves False, residual True): encoders move (difference 0.000573) True; the rest of the network untouched True; reloads for export True; input channels 2; held-out reconstruction logged [0.10465, 0.10445, 0.10425]; checks True
+arm PQ (moves True, residual False): encoders move (difference 0.000579) True; the rest of the network untouched True; reloads for export True; input channels 1; held-out reconstruction logged [0.09354, 0.09351, 0.09347]; checks True
+arm P starts from E's untrained network True
+InfoNCE scaled by 3: arm P's largest difference from arm P 0 (0: the InfoNCE trains nothing); arm E's from arm E 0.000913 (the control: must move); P's logged held-out InfoNCE [17.22, 17.22, 17.221]
+CHECK COPY PASSES

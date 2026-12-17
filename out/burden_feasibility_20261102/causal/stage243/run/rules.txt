@@ -1,0 +1,44 @@
+== Stage 243, ADNI: the boxes' own-part reads at 1 mm against 2 mm, T1 and FLAIR read apart
+-- G3: offsets [-1, 0, -1]; alignment r T1 1.0000 (best one-voxel shift 0.9564, old grid 0.9188), FLAIR 1.0000 (best one-voxel shift 0.9421, old grid 0.8849)
+-- G4: 256 boxes, domain 290818 -> 2326544 voxels; 2 mm boxes 989-1295 voxels (median 1135); eight times: True
+-- G1: 12 published reads of stage 235 reproduced (largest difference 0.0e+00, T1 original VENT)
+-- 1019 subjects; reads (corrected / original):            VENT             MTL             DGM
+   T1_2mm       +0.171 / +0.168   +0.100 / +0.094   +0.140 / +0.136
+   T1_1mm       +0.172 / +0.171   +0.093 / +0.087   +0.136 / +0.133
+   FLAIR_2mm    +0.163 / +0.152   +0.044 / +0.037   +0.060 / +0.062
+   FLAIR_1mm    +0.149 / +0.150   +0.044 / +0.038   +0.060 / +0.060
+-- described FLAIR VENT (1 mm minus 2 mm, corrected): -0.014 [-0.032, +0.003] -> no different (at .02: no different); original -0.002 [-0.015, +0.011]
+-- rule R243a FLAIR MTL (1 mm minus 2 mm, corrected): -0.000 [-0.004, +0.003] -> no different (at .02: no different); original +0.001 [-0.002, +0.004]
+-- rule R243a FLAIR DGM (1 mm minus 2 mm, corrected): +0.000 [-0.004, +0.004] -> no different (at .02: no different); original -0.002 [-0.007, +0.002]
+-- described T1 VENT (1 mm minus 2 mm, corrected): +0.001 [-0.005, +0.009] -> no different (at .02: no different); original +0.003 [-0.003, +0.010]
+-- rule R243b T1 MTL (1 mm minus 2 mm, corrected): -0.007 [-0.011, -0.003] -> no different (at .02: no different); original -0.007 [-0.012, -0.004]
+-- rule R243b T1 DGM (1 mm minus 2 mm, corrected): -0.004 [-0.009, +0.001] -> no different (at .02: no different); original -0.003 [-0.008, +0.003]
+-- chosen boxes, T1_2mm: VENT GEO256_035,GEO256_131; MTL GEO256_214; DGM GEO256_028,GEO256_121
+-- chosen boxes, FLAIR_2mm: VENT GEO256_035,GEO256_146; MTL GEO256_214; DGM GEO256_028,GEO256_121
+-- chosen boxes, T1_1mm: VENT GEO256_035,GEO256_131; MTL GEO256_214; DGM GEO256_028,GEO256_121
+-- chosen boxes, FLAIR_1mm: VENT GEO256_035,GEO256_131,GEO256_146; MTL GEO256_214; DGM GEO256_028,GEO256_121
+-- anchor FLAIR_1mm|GEO256_028: VENT +0.019, MTL -0.002, DGM +0.068
+-- anchor FLAIR_1mm|GEO256_028|256: VENT +0.013, MTL -0.001, DGM +0.056
+-- anchor FLAIR_1mm|GEO256_121: VENT +0.025, MTL -0.001, DGM +0.052
+-- anchor FLAIR_1mm|GEO256_121|256: VENT +0.011, MTL -0.002, DGM +0.035
+-- anchor FLAIR_1mm|GEO256_214: VENT +0.042, MTL +0.044, DGM +0.002
+-- anchor FLAIR_1mm|GEO256_214|256: VENT +0.025, MTL +0.032, DGM +0.000
+-- anchor FLAIR_2mm|GEO256_028: VENT +0.020, MTL -0.002, DGM +0.071
+-- anchor FLAIR_2mm|GEO256_028|256: VENT +0.019, MTL +0.000, DGM +0.059
+-- anchor FLAIR_2mm|GEO256_121: VENT +0.026, MTL -0.000, DGM +0.054
+-- anchor FLAIR_2mm|GEO256_121|256: VENT +0.009, MTL -0.002, DGM +0.026
+-- anchor FLAIR_2mm|GEO256_214: VENT +0.046, MTL +0.044, DGM +0.001
+-- anchor FLAIR_2mm|GEO256_214|256: VENT +0.030, MTL +0.036, DGM +0.000
+-- anchor T1_1mm|GEO256_028: VENT +0.038, MTL -0.003, DGM +0.149
+-- anchor T1_1mm|GEO256_028|256: VENT +0.015, MTL -0.001, DGM +0.098
+-- anchor T1_1mm|GEO256_121: VENT +0.043, MTL -0.001, DGM +0.139
+-- anchor T1_1mm|GEO256_121|256: VENT +0.021, MTL -0.001, DGM +0.088
+-- anchor T1_1mm|GEO256_214: VENT +0.066, MTL +0.093, DGM -0.004
+-- anchor T1_1mm|GEO256_214|256: VENT +0.036, MTL +0.070, DGM +0.006
+-- anchor T1_2mm|GEO256_028: VENT +0.045, MTL -0.003, DGM +0.152
+-- anchor T1_2mm|GEO256_028|256: VENT +0.013, MTL -0.002, DGM +0.104
+-- anchor T1_2mm|GEO256_121: VENT +0.042, MTL -0.001, DGM +0.144
+-- anchor T1_2mm|GEO256_121|256: VENT +0.027, MTL -0.000, DGM +0.081
+-- anchor T1_2mm|GEO256_214: VENT +0.070, MTL +0.100, DGM -0.003
+-- anchor T1_2mm|GEO256_214|256: VENT +0.045, MTL +0.066, DGM +0.002
+VERDICTS: R243a (FLAIR) MTL no different, DGM no different; R243b (T1) MTL no different, DGM no different; what follows: this check gives no reason to build a 1 mm box model

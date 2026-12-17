@@ -48,3 +48,17 @@ it stands, and the stage's row in section 8 of `HANDOFF.md` changes with it.
   stage 212 read and a 2 mm bank moved by one voxel each stop the job.
 - The read-only checks passed; code copied with checksums; no ADNI data moved. Submitted as `burden-s217` (CPU, 32
   cores, 96–128 GB); `wait_s217.sh` copies back `score.json`, `rules.txt` and the log.
+
+#### Stage 217 read (15 Dec 13:08; `burden-s217` ran about 12:57–13:07)
+
+- **Checks passed:** subjects rebuilt; the same subjects in both banks; grid offsets (−1, 0, −1), as stage 190; T1
+  alignment r 1.0000 (best one-voxel shift .956); every 1 mm box exactly 8 times its 2 mm voxels (2,326,544 against
+  290,818); the 2 mm side reproduces stage 212 exactly; no subject ID in `score.json`, `rules.txt` or the log.
+- **R217: MTL no different; DGM no different.** Own parts, the box chosen on training folds:
+  - MTL: 1 mm .087, 2 mm .094, gain −.007 [−.012, −.003];
+  - DGM: 1 mm .133, 2 mm .136, gain −.003 [−.008, +.003];
+  - VENT (described): .171 against .168.
+  - Raw measures within .005 for all three groups.
+- **The same boxes win** at both sizes (214 for MTL, 121 for DGM) in every fold.
+- **What follows (the rules):** 2 mm stays the resolution for regional reads, as stages 157, 190 and 207 suggested.
+  The caveat stands that 64 components of a 1 mm box may miss detail a trained reader could reach.

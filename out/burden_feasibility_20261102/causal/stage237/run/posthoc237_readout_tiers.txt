@@ -1,0 +1,38 @@
+seed 42: check passes (tiered PC, current tiers = sink rule). With plasma as readouts: 54 edges (52 before); changed: +['apoe4 -> tau_pet', 'box224 <- age'] -[]
+   box 224 - tau PET: [['box028', 'box085'], []]; partial r given tier 0 -0.236
+      age -> nfl
+      apoe4 -> ab42_40
+      apoe4 -> tau_pet
+      box224 -> cognition
+      nfl -> gfap
+      ptau217 -> ab42_40
+      ptau217 -> gfap
+      ptau217 <- nfl
+      ptau217 <- tau_pet
+      tau_pet -> cognition
+seed 1: check passes (tiered PC, current tiers = sink rule). With plasma as readouts: 54 edges (52 before); changed: +['apoe4 -> tau_pet', 'box224 -> tau_pet'] -[]
+   box 224 - tau PET: adjacent; partial r given tier 0 -0.293
+      age -> nfl
+      apoe4 -> ab42_40
+      apoe4 -> tau_pet
+      box224 -> cognition
+      box224 -> tau_pet
+      nfl -> gfap
+      ptau217 -> ab42_40
+      ptau217 -> gfap
+      ptau217 <- nfl
+      ptau217 <- tau_pet
+      tau_pet -> cognition
+seed 2: check passes (tiered PC, current tiers = sink rule). With plasma as readouts: 52 edges (49 before); changed: +['apoe4 -> tau_pet', 'box070 <- age', 'box224 -> tau_pet'] -[]
+   box 224 - tau PET: adjacent; partial r given tier 0 -0.251
+      age -> nfl
+      apoe4 -> ab42_40
+      apoe4 -> tau_pet
+      box224 -> cognition
+      box224 -> tau_pet
+      nfl -> gfap
+      ptau217 -> ab42_40
+      ptau217 -> gfap
+      ptau217 <- nfl
+      ptau217 <- tau_pet
+      tau_pet -> cognition

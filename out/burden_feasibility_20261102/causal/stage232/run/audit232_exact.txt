@@ -1,0 +1,14 @@
+-- s42: all nodes: A1's graph reproduced exactly (63 edges)
+-- loadings and share from the matrix equal the job's: True (largest difference 2.8e-16)
+   s42 full: kept edges, biomarkers, boxes equal [True, True, True]; biomarkers adjacent none
+   s42 cognition: kept edges, biomarkers, boxes equal [True, True, True]; biomarkers adjacent none
+   s42: R232a's p-values equal causal-learn's fisherz on the matrix: True (24 pairs; largest difference 9.1e-15)
+-- s1: all nodes: A1's graph reproduced exactly (64 edges)
+   s1 full: kept edges, biomarkers, boxes equal [True, True, True]; biomarkers adjacent none
+   s1 cognition: kept edges, biomarkers, boxes equal [True, True, True]; biomarkers adjacent none
+   s1: R232a's p-values equal causal-learn's fisherz on the matrix: True (24 pairs; largest difference 2.2e-14)
+-- s2: all nodes: A1's graph reproduced exactly (60 edges)
+   s2 full: kept edges, biomarkers, boxes equal [True, True, True]; biomarkers adjacent none
+   s2 cognition: kept edges, biomarkers, boxes equal [True, True, True]; biomarkers adjacent none
+   s2: R232a's p-values equal causal-learn's fisherz on the matrix: True (24 pairs; largest difference 1.2e-14)
+AUDIT232 EXACT: every full-sample graph and test reproduced from the correlation matrices

@@ -1,0 +1,42 @@
+== Stage 238, ADNI: the per-box code with code batches against stage 213's plain code (20,000 steps)
+-- s42: spread first 0.781, worst after the first 0.674; rebuilds 1896 s; top-1 val 0.719 fit 0.691 (plain: val 0.749 fit 0.720); draws min 2950 median 18592 max 30817
+-- s1: spread first 0.777, worst after the first 0.677; rebuilds 1902 s; top-1 val 0.724 fit 0.635 (plain: val 0.746 fit 0.661); draws min 2619 median 18543 max 31598
+-- s2: spread first 0.784, worst after the first 0.666; rebuilds 1903 s; top-1 val 0.719 fit 0.695 (plain: val 0.737 fit 0.722); draws min 2761 median 18694 max 31362
+-- G1: 21 published reads reproduced (largest difference 0.0e+00, T1 components VENT (stage 213's PCA))
+-- own-part reads (original -> corrected):                VENT                 MTL                 DGM
+   T1                +0.168 -> +0.171  +0.094 -> +0.100  +0.136 -> +0.140
+   s42_plain         +0.206 -> +0.222  +0.085 -> +0.092  +0.072 -> +0.079
+   s42_cb            +0.214 -> +0.223  +0.102 -> +0.112  +0.049 -> +0.073
+   s42_cb_untrained  +0.117 -> +0.124  +0.010 -> +0.021  +0.058 -> +0.066
+   s42_160k          +0.220 -> +0.229  +0.101 -> +0.114  +0.105 -> +0.115
+   s1_plain          +0.205 -> +0.211  +0.086 -> +0.098  +0.068 -> +0.077
+   s1_cb             +0.202 -> +0.209  +0.082 -> +0.094  +0.045 -> +0.056
+   s1_cb_untrained   +0.125 -> +0.128  +0.025 -> +0.029  +0.044 -> +0.048
+   s1_160k           +0.201 -> +0.209  +0.104 -> +0.117  +0.092 -> +0.102
+   s2_plain          +0.210 -> +0.218  +0.081 -> +0.091  +0.057 -> +0.068
+   s2_cb             +0.223 -> +0.228  +0.087 -> +0.099  +0.058 -> +0.067
+   s2_cb_untrained   +0.108 -> +0.106  +0.010 -> +0.015  +0.050 -> +0.065
+   s2_160k           +0.187 -> +0.189  +0.102 -> +0.114  +0.085 -> +0.099
+-- described VENT (original): s42 +0.008 [-0.005, +0.020] no; s1 -0.003 [-0.011, +0.006] no; s2 +0.013 [+0.004, +0.022] no -> no different (at .02: no different)
+-- described MTL (original): s42 +0.017 [+0.004, +0.030] no; s1 -0.004 [-0.015, +0.007] no; s2 +0.007 [-0.002, +0.017] no -> no different (at .02: no different)
+-- described DGM (original): s42 -0.023 [-0.039, -0.008] no; s1 -0.023 [-0.040, -0.002] no; s2 +0.001 [-0.019, +0.020] no -> no different (at .02: less)
+-- described VENT (corrected): s42 +0.001 [-0.007, +0.008] no; s1 -0.002 [-0.010, +0.007] no; s2 +0.010 [+0.001, +0.019] no -> no different (at .02: no different)
+-- rule R238a MTL (corrected): s42 +0.020 [+0.006, +0.033] no; s1 -0.004 [-0.016, +0.007] no; s2 +0.009 [-0.001, +0.019] no -> no different (at .02: no different)
+-- rule R238a DGM (corrected): s42 -0.006 [-0.020, +0.008] no; s1 -0.021 [-0.039, -0.001] no; s2 -0.001 [-0.021, +0.018] no -> no different (at .02: no different)
+-- described, code batches minus 160k VENT (corrected): s42 -0.005 [-0.015, +0.004]; s1 +0.000 [-0.015, +0.015]; s2 +0.039 [+0.019, +0.057]
+-- described, code batches minus 160k MTL (corrected): s42 -0.002 [-0.015, +0.011]; s1 -0.023 [-0.036, -0.010]; s2 -0.015 [-0.028, -0.002]
+-- described, code batches minus 160k DGM (corrected): s42 -0.042 [-0.060, -0.026]; s1 -0.046 [-0.065, -0.025]; s2 -0.032 [-0.051, -0.013]
+-- described, code batches minus T1 VENT (corrected): s42 +0.052 [+0.033, +0.072]; s1 +0.038 [+0.019, +0.057]; s2 +0.057 [+0.036, +0.078]
+-- described, code batches minus T1 MTL (corrected): s42 +0.012 [-0.008, +0.031]; s1 -0.006 [-0.026, +0.012]; s2 -0.001 [-0.022, +0.019]
+-- described, code batches minus T1 DGM (corrected): s42 -0.067 [-0.091, -0.043]; s1 -0.084 [-0.107, -0.061]; s2 -0.073 [-0.097, -0.052]
+-- described, code batches minus cb_untrained VENT (corrected): s42 +0.099 [+0.078, +0.120]; s1 +0.081 [+0.061, +0.100]; s2 +0.122 [+0.099, +0.144]
+-- described, code batches minus cb_untrained MTL (corrected): s42 +0.091 [+0.069, +0.112]; s1 +0.065 [+0.043, +0.086]; s2 +0.085 [+0.061, +0.107]
+-- described, code batches minus cb_untrained DGM (corrected): s42 +0.007 [-0.017, +0.027]; s1 +0.008 [-0.015, +0.031]; s2 +0.002 [-0.021, +0.025]
+-- R238b plain_s42: median redundancy 0.781 [0.638, 0.883]; 256 boxes with a shared direction, 0 without
+-- R238b plain_s1: median redundancy 0.787 [0.657, 0.883]; 256 boxes with a shared direction, 0 without
+-- R238b plain_s2: median redundancy 0.788 [0.640, 0.885]; 256 boxes with a shared direction, 0 without
+-- R238b cb_s42: median redundancy 0.781 [0.633, 0.887]; 256 boxes with a shared direction, 0 without
+-- R238b cb_s1: median redundancy 0.785 [0.644, 0.877]; 256 boxes with a shared direction, 0 without
+-- R238b cb_s2: median redundancy 0.782 [0.644, 0.885]; 256 boxes with a shared direction, 0 without
+-- rule R238b: m_b 0.050; code batches minus plain s42 -0.000 no; s1 -0.002 no; s2 -0.006 no -> no different
+VERDICTS: R238a MTL no different, DGM no different; R238b no different

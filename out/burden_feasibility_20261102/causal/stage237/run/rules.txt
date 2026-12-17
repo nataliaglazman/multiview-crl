@@ -1,0 +1,12 @@
+== Stage 237, ADNI: gate G1 True (graphs {'42': True, '1': True, '2': True}; correlation matrices within 0.0e+00 of stage 232's); G2 True; 303 subjects; 100 subsamples of 80% per seed; merged ['tau_meta_temporal', 'tau_entorhinal'] into tau_pet
+-- s42 b (composite, merged): full sample ['tau_pet'] (boxes ['box224']); merged node adjacent in 1.00 of subsamples; any biomarker 1.00 (tau_pet 1.00); boxes box224 0.84, box028 0.20
+   unmerged on the same subsamples (stage 232): any biomarker 0.23; paired: merged only 77, unmerged only 0, both 23
+-- s42 a (ten scores, merged): full sample merged node - ['adas13']; adjacent to a score in 0.74 of subsamples (adas13 0.71, logical_memory_delayed 0.01, moca 0.03); any biomarker 0.74 (tau_pet 0.74)
+-- s1 b (composite, merged): full sample ['tau_pet'] (boxes ['box224']); merged node adjacent in 1.00 of subsamples; any biomarker 1.00 (tau_pet 1.00); boxes box224 0.99, box028 0.01
+   unmerged on the same subsamples (stage 232): any biomarker 0.33; paired: merged only 67, unmerged only 0, both 33
+-- s1 a (ten scores, merged): full sample merged node - ['adas13']; adjacent to a score in 0.86 of subsamples (adas13 0.82, moca 0.06); any biomarker 0.86 (gfap 0.01, tau_pet 0.86)
+-- s2 b (composite, merged): full sample ['tau_pet'] (boxes ['box224']); merged node adjacent in 1.00 of subsamples; any biomarker 1.00 (tau_pet 1.00); boxes box224 0.58, box028 0.28
+   unmerged on the same subsamples (stage 232): any biomarker 0.38; paired: merged only 62, unmerged only 0, both 38
+-- s2 a (ten scores, merged): full sample merged node - ['adas13']; adjacent to a score in 0.79 of subsamples (adas13 0.78, moca 0.04); any biomarker 0.79 (tau_pet 0.79)
+rule R237b: robust (1.00/1.00/1.00)
+rule R237a: robust (0.74/0.86/0.79)

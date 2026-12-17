@@ -94,3 +94,10 @@
   - The Pending retry runs `job_s202.sh 2` unchanged when it gets a GPU, and now trains from step 0: about 8 hours at 1.42 s/step. It can be preempted again (the project is over quota). If it is, resume gets added before any further restart.
   - `wait_s202.sh` (still running, unchanged) scores on seeds 1 and 2 when seed 2 writes `DONE_s2`. The scoring reads exports by exact name and only the step-20,000 log lines, so neither the renamed folder nor seed 42's partial one enters it.
 - **Seed 2's retry started (15 Dec 08:56; recorded 09:01, multiview-crl-e0).** Pod `burden-s202-s2-v7zrc` runs on an A100-SXM4-40GB with the unchanged `warm.py` copy 9cfc714e6a5f, training from step 0. At 09:01 it was at step 100, τ .997, 1.22 s per step: about 8 hours, so it ends around 17:00 if not preempted. The watcher then scores seeds 1 and 2.
+- **Read (15 Dec 14:51 by `wait_s202.sh`; recorded 14:52, multiview-crl-e0). Rule reading: ARM Y COSTS ANATOMY, NO GAIN IN AGREEMENT** (seeds 1 and 2; gates G, A and T pass).
+  - Rule S: D = −.052 [−.069, −.041]; Y's seeds agree less by stage 184's a (K′ .672 against C's .724).
+  - Rule A: Δ_A −.033 [−.040, −.024] (M .153 against .185). Rule F: Δ_F −.053 [−.063, −.045] (own parts .052 against .105). Rule B: memorises less (+.105).
+  - Stage 196's T, recomputed, matches (D +.071, Δ_A −.030, Δ_F −.047).
+  - Described, not a rule: variance-weighted agreement P is higher for Y (.936; C .810, T .855), but two of Y's 20 directions do not carry across seeds (−.55, −1.30), which pulls a down. The 64-unit autoencoders predict Y at a .015, against C's .739.
+  - Step 20,000 held-out top-1: Y .336 / .700, against C's .65–.93. The run ends in the cycle's high phase (τ about 1.0).
+  - The expectation (agreement at a smaller cost) was wrong.

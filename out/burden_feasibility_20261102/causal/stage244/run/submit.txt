@@ -1,0 +1,7 @@
+checks passed
+copied stage244/score244.py (c43d44b30473)
+copied stage244/job_s244.sh (31b183a5b041)
+Creating training burden-s244...
+To track the workload's status, run 'runai training standard describe burden-s244'
+submitted burden-s244
+wait_s244.sh started (PID in out/burden_feasibility_20261102/causal/stage244/run/wait.pid)

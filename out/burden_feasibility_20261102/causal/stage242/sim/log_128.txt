@@ -1,0 +1,14 @@
+table W 128: condition uniform 0.75 done
+table W 128: condition uniform 1.5 done
+table W 128: condition gaussian 0.75 done
+table W 128: condition gaussian 1.5 done
+worlds W 128: null D 10 done
+worlds W 128: null D 14 done
+worlds W 128: phi.05k10 D 10 done
+worlds W 128: phi.05k10 D 14 done
+worlds W 128: phi.15k3 D 10 done
+worlds W 128: phi.15k3 D 14 done
+worlds W 128: phi.15k10 D 10 done
+worlds W 128: phi.15k10 D 14 done
+worlds W 128: phi.15k32 D 10 done
+worlds W 128: phi.15k32 D 14 done

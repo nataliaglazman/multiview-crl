@@ -1,0 +1,21 @@
+train 64
+val 32
+test 32
+training rows: 32 of 64 from /tmp/claude-9972/-home-ng24-projects-multiview-crl/31465f16-22bd-44bf-8260-b28682e3a732/scratchpad/s233/exporttest/half_rows.npy (sha256 2748140149fe2dff83c715454b50825db04c2063661e782e8d01d90d18a1e32a)
+gauge lines:
+  export_H: 1 listed-rows gauge line(s)
+  export10k_H: 1 listed-rows gauge line(s)
+  export_Hwhole: 0 listed-rows gauge line(s)
+  export_W233: 0 listed-rows gauge line(s)
+  export_W220: 0 listed-rows gauge line(s)
+  export10k_CV: 0 listed-rows gauge line(s)
+H step 4 run adni_n4_96_codebatch_predict1_c20_20k_j3_half_s42 {'code_train': (2, 64, 20), 'code_val': (2, 32, 20), 'code_test': (2, 32, 20)} finite True same subjects True
+H10 step 2 run adni_n4_96_codebatch_predict1_c20_20k_j3_half_s42_step10k {'code_train': (2, 64, 20), 'code_val': (2, 32, 20), 'code_test': (2, 32, 20)} finite True same subjects True
+Hwhole step 4 run adni_n4_96_codebatch_predict1_c20_20k_j3_half_s42_wholegauge {'code_train': (2, 64, 20), 'code_val': (2, 32, 20), 'code_test': (2, 32, 20)} finite True same subjects True
+W233 step 4 run adni_n4_96_codebatch_predict1_c20_20k_j3_whole_s42 {'code_train': (2, 64, 20), 'code_val': (2, 32, 20), 'code_test': (2, 32, 20)} finite True same subjects True
+W220 step 4 run adni_n4_96_codebatch_predict1_c20_20k_j3_whole_s42 {'code_train': (2, 64, 20), 'code_val': (2, 32, 20), 'code_test': (2, 32, 20)} finite True same subjects True
+CV10 step 2 run adni_n4_96_codebatch_predict1_c20_20k_j3_v100_s42_step10k {'code_train': (2, 64, 20), 'code_val': (2, 32, 20), 'code_test': (2, 32, 20)} finite True same subjects True
+H final and mid-run codes differ by 3.3497633934020996
+H with the listed rows' gauge and with the whole split's differ by 5.691308975219727
+the whole-split run exported by export233.py and by export220.py differ by 0.0
+EXPORT PATH PASSES

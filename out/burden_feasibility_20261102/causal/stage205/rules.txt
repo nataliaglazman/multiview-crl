@@ -1,0 +1,77 @@
+Stages 205 and 206: memorisation remedies at 2 mm (rules in causal/stage205/ and stage206/NOTES.md)
+subjects: {'train': 1121, 'new': 431}; missing exports: none
+d* (stage 188) 0.027; margin for D (stage 184) 0.030; m_B 0.08; rule A 0.03/0.01/0.03
+
+gate G (C's drops against stage 188's, within 0.005): passes (s42 0.0000, s1 0.0000, s2 0.0000)
+gate A (C's M against stage 187's c20, within 0.002): passes (whole 0.0000, own 0.0000)
+gate T (at least two seeds): N passes, W passes, D passes, R passes
+   C seed 42: own 0.720 -> 0.230 (drop +0.489, memorised share 0.68); shared 0.974 -> 0.869; whole 0.966 -> 0.820; cross-seed T1 0.86 FLAIR 0.87
+   C seed 1: own 0.572 -> 0.127 (drop +0.445, memorised share 0.78); shared 0.957 -> 0.826; whole 0.959 -> 0.813; cross-seed T1 0.87 FLAIR 0.88
+   C seed 2: own 0.622 -> 0.162 (drop +0.460, memorised share 0.74); shared 0.952 -> 0.831; whole 0.960 -> 0.810; cross-seed T1 0.86 FLAIR 0.86
+   N seed 42: own 0.670 -> 0.129 (drop +0.541, memorised share 0.81); shared 0.958 -> 0.781; whole 0.939 -> 0.720; cross-seed T1 0.78 FLAIR 0.77
+   N seed 1: own 0.677 -> 0.114 (drop +0.563, memorised share 0.83); shared 0.957 -> 0.803; whole 0.950 -> 0.737; cross-seed T1 0.80 FLAIR 0.80
+   N seed 2: own 0.651 -> 0.105 (drop +0.546, memorised share 0.84); shared 0.957 -> 0.802; whole 0.944 -> 0.740; cross-seed T1 0.81 FLAIR 0.81
+   W seed 42: own 0.732 -> 0.292 (drop +0.440, memorised share 0.60); shared 0.968 -> 0.849; whole 0.958 -> 0.808; cross-seed T1 0.83 FLAIR 0.84
+   W seed 1: own 0.587 -> 0.144 (drop +0.443, memorised share 0.75); shared 0.954 -> 0.838; whole 0.963 -> 0.827; cross-seed T1 0.88 FLAIR 0.88
+   W seed 2: own 0.570 -> 0.158 (drop +0.411, memorised share 0.72); shared 0.956 -> 0.845; whole 0.960 -> 0.831; cross-seed T1 0.88 FLAIR 0.89
+   D seed 42: own 0.408 -> 0.159 (drop +0.249, memorised share 0.61); shared 0.972 -> 0.900; whole 0.966 -> 0.900; cross-seed T1 0.96 FLAIR 0.96
+   D seed 1: own 0.418 -> 0.148 (drop +0.271, memorised share 0.65); shared 0.970 -> 0.906; whole 0.969 -> 0.897; cross-seed T1 0.96 FLAIR 0.96
+   D seed 2: own 0.499 -> 0.238 (drop +0.260, memorised share 0.52); shared 0.959 -> 0.888; whole 0.964 -> 0.873; cross-seed T1 0.91 FLAIR 0.92
+   R seed 42: own 0.219 -> 0.030 (drop +0.189, memorised share 0.86); shared 0.872 -> 0.735; whole 0.882 -> 0.704; cross-seed T1 0.86 FLAIR 0.87
+   R seed 1: own 0.212 -> 0.038 (drop +0.174, memorised share 0.82); shared 0.878 -> 0.741; whole 0.884 -> 0.719; cross-seed T1 0.88 FLAIR 0.87
+   R seed 2: own 0.185 -> 0.027 (drop +0.157, memorised share 0.85); shared 0.878 -> 0.745; whole 0.879 -> 0.717; cross-seed T1 0.87 FLAIR 0.88
+
+ARM N (stage 205 N, a smaller backbone (channels halved)): DESCRIBED AS IT COMES (B MORE MEMORISATION; S AGREE LESS; A UNRESOLVED; F LEVEL)
+   RULE S: agree less (D = N's median a − C's = -0.098 [-0.103, -0.093]); a K′: N 0.626 (0.618–0.649); C 0.724 (0.699–0.788)
+   RULE A: unresolved (Δ_A = N's M − C's, whole table, all subjects = -0.023 [-0.028, -0.016]); M N 0.163, C 0.185
+   RULE F: level (Δ_F = N's M − C's, the measures' own parts, all subjects = -0.007 [-0.015, -0.000]); M N 0.099, C 0.105
+   RULE B: more memorisation (Δ_B = C's median own-part drop − N's = -0.086); rule M on N alone (described): memorised
+
+ARM W (stage 205 W, weight decay 0.1): DESCRIBED AS IT COMES (B NO DIFFERENCE; S AGREE MORE; A LEVEL; F UNRESOLVED)
+   RULE S: agree more (D = W's median a − C's = +0.030 [+0.025, +0.035]); a K′: W 0.754 (0.693–0.789); C 0.724 (0.699–0.788)
+   RULE A: level (Δ_A = W's M − C's, whole table, all subjects = -0.003 [-0.009, +0.002]); M W 0.182, C 0.185
+   RULE F: unresolved (Δ_F = W's M − C's, the measures' own parts, all subjects = -0.011 [-0.017, -0.005]); M W 0.094, C 0.105
+   RULE B: no difference (Δ_B = C's median own-part drop − W's = +0.020); rule M on W alone (described): memorised
+
+ARM D (stage 205 D, dropout 0.2 in the head): COSTS ANATOMY
+   RULE S: no difference beyond seed noise (D = D's median a − C's = +0.002 [-0.009, +0.010]); a K′: D 0.726 (0.639–0.759); C 0.724 (0.699–0.788)
+   RULE A: unresolved (Δ_A = D's M − C's, whole table, all subjects = -0.020 [-0.028, -0.012]); M D 0.165, C 0.185
+   RULE F: costs anatomy (Δ_F = D's M − C's, the measures' own parts, all subjects = -0.040 [-0.048, -0.031]); M D 0.065, C 0.105
+   RULE B: less memorisation (Δ_B = C's median own-part drop − D's = +0.200); rule M on D alone (described): memorised
+
+ARM R (stage 206 R, a reconstruction term): A REMEDY
+   RULE S: agree more (D = R's median a − C's = +0.051 [+0.046, +0.056]); a K′: R 0.775 (0.754–0.787); C 0.724 (0.699–0.788)
+   RULE A: level (Δ_A = R's M − C's, whole table, all subjects = -0.001 [-0.007, +0.007]); M R 0.184, C 0.185
+   RULE F: level (Δ_F = R's M − C's, the measures' own parts, all subjects = +0.006 [-0.002, +0.015]); M R 0.112, C 0.105
+   RULE B: less memorisation (Δ_B = C's median own-part drop − R's = +0.286); rule M on R alone (described): memorised
+
+described:
+   M, whole (192 measures): C all 0.185, held-out 0.186; N all 0.163, held-out 0.163; W all 0.182, held-out 0.186; D all 0.165, held-out 0.181; R all 0.184, held-out 0.177 | Δ against C: N all -0.023 [-0.028, -0.016], held-out -0.024 [-0.034, -0.012]; W all -0.003 [-0.009, +0.002], held-out -0.000 [-0.012, +0.011]; D all -0.020 [-0.028, -0.012], held-out -0.006 [-0.023, +0.011]; R all -0.001 [-0.007, +0.007], held-out -0.009 [-0.019, +0.003]
+   M, own (37 measures): C all 0.105, held-out 0.094; N all 0.099, held-out 0.087; W all 0.094, held-out 0.086; D all 0.065, held-out 0.076; R all 0.112, held-out 0.095 | Δ against C: N all -0.007 [-0.015, -0.000], held-out -0.007 [-0.019, +0.004]; W all -0.011 [-0.017, -0.005], held-out -0.008 [-0.018, +0.002]; D all -0.040 [-0.048, -0.031], held-out -0.018 [-0.031, -0.005]; R all +0.006 [-0.002, +0.015], held-out +0.002 [-0.014, +0.020]
+   C: own part training → new 0.72 → 0.23, 0.57 → 0.13, 0.62 → 0.16; whole code 0.97 → 0.82, 0.96 → 0.81, 0.96 → 0.81
+   N: own part training → new 0.67 → 0.13, 0.68 → 0.11, 0.65 → 0.10; whole code 0.94 → 0.72, 0.95 → 0.74, 0.94 → 0.74
+   W: own part training → new 0.73 → 0.29, 0.59 → 0.14, 0.57 → 0.16; whole code 0.96 → 0.81, 0.96 → 0.83, 0.96 → 0.83
+   D: own part training → new 0.41 → 0.16, 0.42 → 0.15, 0.50 → 0.24; whole code 0.97 → 0.90, 0.97 → 0.90, 0.96 → 0.87
+   R: own part training → new 0.22 → 0.03, 0.21 → 0.04, 0.18 → 0.03; whole code 0.88 → 0.70, 0.88 → 0.72, 0.88 → 0.72
+   C: seed agreement weighted by variance (P, kernel) 0.810; per direction (median, strongest first) 0.99 0.96 0.95 0.94 0.93 0.90 0.88 0.87 0.85 0.83 0.82 0.79 0.75 0.72 0.66 0.60 0.54 0.39 0.15 0.01
+   N: seed agreement weighted by variance (P, kernel) 0.724; per direction (median, strongest first) 0.98 0.94 0.92 0.89 0.86 0.83 0.80 0.78 0.77 0.74 0.70 0.68 0.61 0.58 0.45 0.39 0.29 0.22 0.10 0.05
+   W: seed agreement weighted by variance (P, kernel) 0.818; per direction (median, strongest first) 0.99 0.97 0.96 0.95 0.93 0.90 0.89 0.87 0.85 0.84 0.82 0.79 0.77 0.75 0.70 0.67 0.61 0.50 0.24 0.08
+   D: seed agreement weighted by variance (P, kernel) 0.916; per direction (median, strongest first) 0.99 0.97 0.96 0.95 0.94 0.92 0.90 0.89 0.87 0.86 0.81 0.75 0.71 0.69 0.64 0.59 0.55 0.46 0.23 -0.07
+   R: seed agreement weighted by variance (P, kernel) 0.857; per direction (median, strongest first) 0.96 0.95 0.95 0.94 0.93 0.92 0.90 0.89 0.88 0.87 0.86 0.84 0.80 0.76 0.72 0.65 0.57 0.48 0.37 0.23
+   64-unit autoencoders predicting each arm (a, kernel | ridge): C 0.739 (0.728–0.749, 9) | 0.596 (0.540–0.615, 9); N 0.660 (0.643–0.677, 9) | 0.563 (0.528–0.576, 9); W 0.742 (0.731–0.749, 9) | 0.530 (0.506–0.587, 9); D 0.436 (0.285–0.515, 9) | 0.305 (0.292–0.343, 9); R 0.808 (0.799–0.815, 9) | 0.710 (0.696–0.720, 9)
+   step 20,000 (top-1 new / training subjects, held-out loss, training loss; R's training loss includes its reconstruction term):
+      adni_n4_96_codebatch_predict1_c20_20k_j3_s42: 0.645 / 0.876, 1.104, 0.017
+      adni_n4_96_codebatch_predict1_c20_20k_j3_s1: 0.875 / 0.998, 0.460, 0.020
+      adni_n4_96_codebatch_predict1_c20_20k_j3_s2: 0.929 / 1.000, 0.428, 0.019
+      adni_n4_96_codebatch_predict1_c20_20k_j3_bscale05_s42: 0.929 / 1.000, 0.382, 0.027
+      adni_n4_96_codebatch_predict1_c20_20k_j3_bscale05_s1: 0.922 / 1.000, 0.389, 0.024
+      adni_n4_96_codebatch_predict1_c20_20k_j3_bscale05_s2: 0.895 / 1.000, 0.418, 0.026
+      adni_n4_96_codebatch_predict1_c20_20k_j3_wd01_s42: 0.913 / 1.000, 0.432, 0.019
+      adni_n4_96_codebatch_predict1_c20_20k_j3_wd01_s1: 0.758 / 0.929, 0.693, 0.020
+      adni_n4_96_codebatch_predict1_c20_20k_j3_wd01_s2: 0.862 / 0.973, 0.601, 0.021
+      adni_n4_96_codebatch_predict1_c20_20k_j3_hdrop02_s42: 0.556 / 0.700, 1.095, 0.366
+      adni_n4_96_codebatch_predict1_c20_20k_j3_hdrop02_s1: 0.822 / 0.993, 0.762, 0.359
+      adni_n4_96_codebatch_predict1_c20_20k_j3_hdrop02_s2: 0.873 / 0.996, 0.558, 0.271
+      adni_n4_96_codebatch_predict1_c20_20k_j3_recon_s42: 0.815 / 0.976, 0.665, 0.064
+      adni_n4_96_codebatch_predict1_c20_20k_j3_recon_s1: 0.813 / 0.989, 0.694, 0.066
+      adni_n4_96_codebatch_predict1_c20_20k_j3_recon_s2: 0.733 / 0.971, 0.872, 0.062

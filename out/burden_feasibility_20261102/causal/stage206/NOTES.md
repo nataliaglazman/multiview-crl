@@ -48,3 +48,16 @@
   `adni/stage206/` on the cluster; the rules are read into `causal/stage205/rules.txt` with stage 205's arms.
 - **Submitted 14 Dec 12:27 (multiview-crl-b9)** with stage 205 (see its notes): `burden-s206-r-s{42,1,2}`, A100; scored and read by stage 205's `wait_s205.sh`.
 - **Resubmitted 14 Dec 17:50** with stage 205 (see its notes): any GPU type, a preempted run restarts from step 0.
+- **Scored with stage 205 (15 Dec 13:21), read 13:30 (multiview-crl-b9).** `causal/stage205/rules.txt`. Gates pass. Trained on V100-32GB; C on A100.
+  - **Reading: A REMEDY.** S agree more: D +.051 [+.046, +.056] (a .775 against .724). A level (Δ_A −.001 [−.007, +.007]; held-out −.009). F level (Δ_F +.006 [−.002, +.015]). B memorises less (Δ_B +.286).
+  - Expectation (agreement +.08 at a cost to fine anatomy, Δ_B about +.10): direction right, size of agreement smaller, no anatomy cost, memorisation fell more.
+  - **Plain explanations:**
+    - *The term dominates*: partly. The 64-unit autoencoders predict R's code .81 against C's .74 (ridge .71 against .60), so R moved toward the autoencoder code, but its anatomy is level with C's on the measures' own parts too. The rule-named measures (ae20 onto R; R onto C and C onto R) were not computed by the scorer; they need a cluster job.
+    - *Style enters the code*: consistent. R's whole-code T1–FLAIR match is lower than C's (training .88 against .96; new subjects .70–.72 against .81–.82).
+    - *Why memorisation fell*: R's seed-specific part is small (own-part match on training subjects .18–.22 against C's .57–.72), but what is left is still mostly memorised (share .82–.86 against .68–.78). Less memorisation here means less seed-specific code, not a seed-specific part that generalises.
+    - *The weight*: one rule-set weight; not tuned.
+- **Qualified by stage 219 (15 Dec 14:36, multiview-crl-b9).** The reading "a remedy" stands under this stage's
+  rules, but stage 219 finds that R's extra seed agreement is scan-specific content that every seed learns the same
+  way. It displaces part of the content T1 and FLAIR share: rule K loses part (D_K −.092, kept share .34), and rule H
+  reads shared content displaced (Δ_s −.060). So R is not a fix for the shared content. Stage 220's cross-view arm X
+  tests the version without the scan-specific reward.

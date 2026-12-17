@@ -1,0 +1,26 @@
+Stage 219: does R keep C's content (rule K), and where does its extra agreement lie (rule H)? (rules in causal/stage219/NOTES.md)
+subjects {'train': 1121, 'new': 431}; missing none
+simulation: m_H 0.0300 (95th percentile of |delta_s| between arms drawn alike 0.0268, floor 0.03); checks {"null": {"in the shared content": 0.015, "shared content displaced": 0.025, "specific to each scan": 0.02, "unresolved": 0.94}, "scan": {"in the shared content": 0.02, "shared content displaced": 0.04, "specific to each scan": 0.94}, "content": {"in the shared content": 1.0}, "passes": true}
+gate T (nine codes, same subjects, both parts scored): passes
+gate R (median same-view a against stage 205's, within 0.002): passes (C 0.723885 against 0.723885, R 0.774543 against 0.774543)
+
+RULE K: LOSES PART (D_K = median a(R -> C) - median a(C -> another C) = -0.092 [-0.099, -0.086]; R -> C 0.632, C -> C 0.724)
+   G (C -> C minus AE -> C) +0.139 [+0.134, +0.145]: holds -- 'keeps' covers what the 20-unit autoencoder misses
+RULE H: SHARED CONTENT DISPLACED (new subjects; m_H 0.030): delta_s (R - C) -0.060 [-0.075, -0.049]; delta_new (R - C) +0.027 [+0.018, +0.037]
+READING: R trades part of C's content for agreement (H described)
+
+described (same view, all subjects; median a, kernel K' [min-max]; P; ridge a):
+   C->C: 0.724 [0.699-0.788], n 6; P 0.810; ridge 0.642
+   R->C: 0.632 [0.606-0.653], n 9; P 0.717; ridge 0.493
+   AE->C: 0.584 [0.575-0.598], n 9; P 0.681; ridge 0.414
+   C->R: 0.554 [0.526-0.572], n 9; P 0.687; ridge 0.494
+   R->R: 0.775 [0.754-0.787], n 6; P 0.857; ridge 0.689
+   AE->R: 0.738 [0.727-0.750], n 9; P 0.816; ridge 0.599
+   AE->AE: 0.887 [0.869-0.905], n 6; P 0.954; ridge 0.857
+   kept share kappa (R -> C minus AE -> C, over C -> C minus AE -> C) +0.342 [+0.296, +0.381]
+described (new subjects; a_new same view, s across views and seeds, w across views within a seed, a_new - s scan-specific):
+   C: a_new 0.658, s 0.566, w 0.737, a_new - s +0.093 [+0.088, +0.102]; P a_new 0.772, s 0.695, w 0.810
+   R: a_new 0.685, s 0.505, w 0.589, a_new - s +0.180 [+0.172, +0.195]; P a_new 0.805, s 0.655, w 0.718
+   AE: a_new 0.842, s 0.513, w 0.522, a_new - s +0.329 [+0.323, +0.352]; P a_new 0.933, s 0.650, w 0.649
+   delta_s (AE - C) -0.053 [-0.069, -0.038]
+   delta_new (AE - C) +0.184 [+0.178, +0.199]

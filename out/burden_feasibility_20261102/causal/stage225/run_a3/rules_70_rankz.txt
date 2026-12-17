@@ -1,0 +1,45 @@
+== Stage 225 A3, test rankz (coverage 0.7, floor 500), ADNI: tiered PC (alpha 0.01) on the first shared direction of the 32 most seed-stable boxes with the clinical variables; 730 of 1019 subjects (complete cases)
+-- boxes: cross-seed |r| of the first direction at least 0.973 (median over all boxes 0.956): 101, 120, 128, 136, 155, 158, 172, 174, 176, 177, 182, 19, 192, 196, 216, 224, 228, 238, 239, 243, 253, 26, 28, 37, 44, 61, 63, 68, 70, 81, 85, 87
+-- clinical kept: age, male, apoe4, mmse, adas13, cdrsb, faq, moca, ravlt_immediate, ravlt_delayed, logical_memory_delayed, animal_fluency, trails_b
+-- left out: ptau217 (observed 0.42); ab42_40 (observed 0.42); nfl (observed 0.42); gfap (observed 0.42); csf_abeta42 (observed 0.28); csf_ptau (observed 0.28); csf_tau (observed 0.28); tau_meta_temporal (observed 0.50); tau_entorhinal (observed 0.50)
+-- s42: 0 box-cognition adjacencies; permuted median 0, 95th 0.0; with the global factor 0 (global adjacent to: none)
+   
+-- s1: 1 box-cognition adjacencies; permuted median 0, 95th 0.0; with the global factor 1 (global adjacent to: none)
+   adas13-box085
+-- s2: 1 box-cognition adjacencies; permuted median 0, 95th 0.0; with the global factor 1 (global adjacent to: none)
+   adas13-box085
+-- edges with one box end found in 2+ seeds: adas13 box085; age box070; age box085; box019 male; box101 male; box158 male
+-- edges with a biomarker end (seeds): none
+-- box019: best own part GLOBAL: total grey matter (ST154SV) R2 0.06; measure GLOBAL: intracranial volume (ST10CV) R2 0.31; age 0.07; acquisition -0.04
+-- box026: best own part GLOBAL: total grey matter (ST154SV) R2 0.05; measure GLOBAL: supratentorial (ST155SV) R2 0.27; age 0.07; acquisition 0.02
+-- box028: best own part VENT: fourth ventricle (ST9SV) R2 0.05; measure VENT: lateral ventricle L (ST37SV) R2 0.54; age 0.20; acquisition 0.01
+-- box037: best own part GLOBAL: total grey matter (ST154SV) R2 0.06; measure GLOBAL: supratentorial (ST155SV) R2 0.35; age 0.03; acquisition -0.05
+-- box044: best own part GLOBAL: total grey matter (ST154SV) R2 0.05; measure GLOBAL: intracranial volume (ST10CV) R2 0.29; age 0.05; acquisition -0.01
+-- box061: best own part GLOBAL: total grey matter (ST154SV) R2 0.05; measure GLOBAL: intracranial volume (ST10CV) R2 0.30; age 0.05; acquisition -0.02
+-- box063: best own part VENT: third ventricle (ST127SV) R2 0.17; measure VENT: third ventricle (ST127SV) R2 0.74; age 0.23; acquisition 0.03
+-- box068: best own part GLOBAL: supratentorial (ST155SV) R2 0.05; measure GLOBAL: supratentorial (ST155SV) R2 0.29; age 0.09; acquisition -0.05
+-- box070: best own part VENT: third ventricle (ST127SV) R2 0.15; measure VENT: third ventricle (ST127SV) R2 0.76; age 0.29; acquisition 0.01
+-- box081: best own part VENT: lateral ventricle L (ST37SV) R2 0.04; measure VENT: lateral ventricle R (ST96SV) R2 0.40; age 0.07; acquisition -0.05
+-- box085: best own part VENT: inferior lateral ventricle L (ST30SV) R2 0.09; measure VENT: inferior lateral ventricle L (ST30SV) R2 0.61; age 0.27; acquisition 0.01
+-- box087: best own part VENT: lateral ventricle L (ST37SV) R2 0.13; measure VENT: lateral ventricle L (ST37SV) R2 0.72; age 0.09; acquisition -0.10
+-- box101: best own part GLOBAL: total grey matter (ST154SV) R2 0.04; measure GLOBAL: supratentorial (ST155SV) R2 0.30; age 0.00; acquisition -0.07
+-- box120: best own part GLOBAL: total grey matter (ST154SV) R2 0.05; measure GLOBAL: intracranial volume (ST10CV) R2 0.29; age 0.05; acquisition -0.02
+-- box128: best own part GLOBAL: intracranial volume (ST10CV) R2 0.01; measure VENT: lateral ventricle L (ST37SV) R2 0.07; age 0.04; acquisition -0.04
+-- box136: best own part GLOBAL: supratentorial (ST155SV) R2 0.06; measure GLOBAL: supratentorial (ST155SV) R2 0.26; age 0.10; acquisition 0.02
+-- box155: best own part GLOBAL: supratentorial (ST155SV) R2 0.05; measure GLOBAL: supratentorial (ST155SV) R2 0.25; age 0.07; acquisition 0.02
+-- box158: best own part GLOBAL: supratentorial (ST155SV) R2 0.07; measure GLOBAL: supratentorial (ST155SV) R2 0.40; age 0.02; acquisition -0.05
+-- box172: best own part GLOBAL: total grey matter (ST154SV) R2 0.07; measure GLOBAL: supratentorial (ST155SV) R2 0.34; age 0.00; acquisition -0.07
+-- box174: best own part VENT: third ventricle (ST127SV) R2 0.05; measure VENT: third ventricle (ST127SV) R2 0.23; age 0.11; acquisition -0.01
+-- box176: best own part GLOBAL: supratentorial (ST155SV) R2 0.07; measure GLOBAL: supratentorial (ST155SV) R2 0.31; age 0.07; acquisition -0.02
+-- box177: best own part GLOBAL: supratentorial (ST155SV) R2 0.07; measure GLOBAL: supratentorial (ST155SV) R2 0.33; age 0.07; acquisition 0.02
+-- box182: best own part GLOBAL: supratentorial (ST155SV) R2 0.04; measure GLOBAL: supratentorial (ST155SV) R2 0.27; age 0.08; acquisition 0.02
+-- box192: best own part VENT: lateral ventricle L (ST37SV) R2 0.15; measure VENT: lateral ventricle R (ST96SV) R2 0.79; age 0.21; acquisition -0.00
+-- box196: best own part VENT: fourth ventricle (ST9SV) R2 0.14; measure VENT: fourth ventricle (ST9SV) R2 0.23; age 0.05; acquisition -0.03
+-- box216: best own part GLOBAL: total grey matter (ST154SV) R2 0.10; measure GLOBAL: supratentorial (ST155SV) R2 0.42; age 0.03; acquisition -0.04
+-- box224: best own part VENT: inferior lateral ventricle R (ST89SV) R2 0.21; measure VENT: inferior lateral ventricle R (ST89SV) R2 0.65; age 0.18; acquisition -0.07
+-- box228: best own part GLOBAL: supratentorial (ST155SV) R2 0.07; measure GLOBAL: supratentorial (ST155SV) R2 0.40; age 0.04; acquisition -0.02
+-- box238: best own part VENT: lateral ventricle L (ST37SV) R2 0.11; measure VENT: lateral ventricle L (ST37SV) R2 0.82; age 0.16; acquisition -0.05
+-- box239: best own part VENT: lateral ventricle L (ST37SV) R2 0.13; measure VENT: lateral ventricle R (ST96SV) R2 0.76; age 0.18; acquisition -0.02
+-- box243: best own part VENT: lateral ventricle L (ST37SV) R2 0.16; measure VENT: lateral ventricle L (ST37SV) R2 0.82; age 0.20; acquisition -0.05
+-- box253: best own part GLOBAL: total grey matter (ST154SV) R2 0.08; measure GLOBAL: supratentorial (ST155SV) R2 0.40; age 0.06; acquisition -0.02
+rule R225: (a) beyond chance in seeds [1, 2] -> True; (b) of 1 box-cognition adjacencies, 100% found in two seeds -> True; verdict: a stable box-to-cognition graph

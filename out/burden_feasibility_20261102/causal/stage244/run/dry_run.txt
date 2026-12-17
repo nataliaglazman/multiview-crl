@@ -1,0 +1,7 @@
+runai cannot list jobs (log in on aicheadnode with runai login?):
+Error: Authentication failed. the token has expired 
+Log in by running 'runai login'
+
+manual checks 08:34 after the runai token error (read-only ssh):
+no adni/stage244/score.json
+no logs/stage244.log

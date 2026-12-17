@@ -1,0 +1,79 @@
+Stage 220: cross-view reconstruction (X) and stage 206's R against stage 131's recipe on V100s (CV) (rules in causal/stage220/NOTES.md)
+subjects: {'train': 1121, 'new': 431}; missing exports: none
+d* (stage 188) 0.027; margin for D (stage 184) 0.030; rule V 0.03; m_B (described) 0.08; rule A 0.03/0.01/0.03
+
+gate G (C's drops against stage 188's, within 0.005): passes (s42 0.0000, s1 0.0000, s2 0.0000)
+gate A (C's M against stage 187's c20, within 0.002): passes (whole 0.0000, own 0.0000)
+gate T (at least two seeds): C passes, CV passes, W passes, R passes, X passes
+   C seed 42: own 0.720 -> 0.230 (drop +0.489, memorised share 0.68); shared 0.974 -> 0.869; whole 0.966 -> 0.820; cross-seed T1 0.86 FLAIR 0.87
+   C seed 1: own 0.572 -> 0.127 (drop +0.445, memorised share 0.78); shared 0.957 -> 0.826; whole 0.959 -> 0.813; cross-seed T1 0.87 FLAIR 0.88
+   C seed 2: own 0.622 -> 0.162 (drop +0.460, memorised share 0.74); shared 0.952 -> 0.831; whole 0.960 -> 0.810; cross-seed T1 0.86 FLAIR 0.86
+   CV seed 42: own 0.585 -> 0.145 (drop +0.440, memorised share 0.75); shared 0.950 -> 0.829; whole 0.960 -> 0.803; cross-seed T1 0.87 FLAIR 0.87
+   CV seed 1: own 0.582 -> 0.163 (drop +0.419, memorised share 0.72); shared 0.951 -> 0.832; whole 0.956 -> 0.815; cross-seed T1 0.86 FLAIR 0.87
+   CV seed 2: own 0.622 -> 0.197 (drop +0.425, memorised share 0.68); shared 0.949 -> 0.824; whole 0.959 -> 0.810; cross-seed T1 0.84 FLAIR 0.85
+   W seed 42: own 0.732 -> 0.292 (drop +0.440, memorised share 0.60); shared 0.968 -> 0.849; whole 0.958 -> 0.808; cross-seed T1 0.83 FLAIR 0.84
+   W seed 1: own 0.587 -> 0.144 (drop +0.443, memorised share 0.75); shared 0.954 -> 0.838; whole 0.963 -> 0.827; cross-seed T1 0.88 FLAIR 0.88
+   W seed 2: own 0.570 -> 0.158 (drop +0.411, memorised share 0.72); shared 0.956 -> 0.845; whole 0.960 -> 0.831; cross-seed T1 0.88 FLAIR 0.89
+   R seed 42: own 0.219 -> 0.030 (drop +0.189, memorised share 0.86); shared 0.872 -> 0.735; whole 0.882 -> 0.704; cross-seed T1 0.86 FLAIR 0.87
+   R seed 1: own 0.212 -> 0.038 (drop +0.174, memorised share 0.82); shared 0.878 -> 0.741; whole 0.884 -> 0.719; cross-seed T1 0.88 FLAIR 0.87
+   R seed 2: own 0.185 -> 0.027 (drop +0.157, memorised share 0.85); shared 0.878 -> 0.745; whole 0.879 -> 0.717; cross-seed T1 0.87 FLAIR 0.88
+   X seed 42: own 0.230 -> 0.035 (drop +0.195, memorised share 0.85); shared 0.919 -> 0.768; whole 0.908 -> 0.703; cross-seed T1 0.84 FLAIR 0.84
+   X seed 1: own 0.186 -> 0.027 (drop +0.159, memorised share 0.86); shared 0.917 -> 0.768; whole 0.910 -> 0.746; cross-seed T1 0.86 FLAIR 0.87
+   X seed 2: own 0.199 -> 0.014 (drop +0.185, memorised share 0.93); shared 0.918 -> 0.760; whole 0.911 -> 0.713; cross-seed T1 0.86 FLAIR 0.86
+
+X AGAINST CV (cross-view reconstruction (each view's code rebuilds the other view's scan)): DESCRIBED AS IT COMES (S NO DIFFERENCE BEYOND SEED NOISE; A LEVEL; F UNRESOLVED; V MATCHES LESS)
+   RULE S: no difference beyond seed noise (D = X's median a − CV's = +0.005 [-0.000, +0.011]); a K′: X 0.738 (0.714–0.750); CV 0.733 (0.724–0.753)
+   RULE A: level (Δ_A, whole table, all subjects = +0.006 [-0.000, +0.012]); M X 0.185, CV 0.180
+   RULE F: unresolved (Δ_F, the measures' own parts, all subjects = +0.013 [+0.004, +0.022]); M X 0.113, CV 0.101
+   RULE V: matches less (Δ_V = -0.098; whole-code T1–FLAIR agreement, new subjects: X 0.713, CV 0.810)
+   B (described): less memorisation (Δ_B = CV's median own-part drop − X's = +0.240)
+
+R AGAINST CV (stage 206's reconstruction (each view's code rebuilds its own scan)): DESCRIBED AS IT COMES (S AGREE MORE; A LEVEL; F UNRESOLVED; V MATCHES LESS)
+   RULE S: agree more (D = R's median a − CV's = +0.041 [+0.036, +0.047]); a K′: R 0.775 (0.754–0.787); CV 0.733 (0.724–0.753)
+   RULE A: level (Δ_A, whole table, all subjects = +0.005 [-0.003, +0.012]); M R 0.184, CV 0.180
+   RULE F: unresolved (Δ_F, the measures' own parts, all subjects = +0.011 [+0.003, +0.021]); M R 0.112, CV 0.101
+   RULE V: matches less (Δ_V = -0.094; whole-code T1–FLAIR agreement, new subjects: R 0.717, CV 0.810)
+   B (described): less memorisation (Δ_B = CV's median own-part drop − R's = +0.251)
+
+described:
+   CV against C (stage 131's recipe on V100s against stage 131's codes (A100)):
+      RULE S: no difference beyond seed noise (D = CV's median a − C's = +0.009 [+0.004, +0.014]); a K′: CV 0.733 (0.724–0.753); C 0.724 (0.699–0.788)
+      RULE A: level (Δ_A, whole table, all subjects = -0.005 [-0.011, +0.000]); M CV 0.180, C 0.185
+      RULE F: level (Δ_F, the measures' own parts, all subjects = -0.005 [-0.012, +0.002]); M CV 0.101, C 0.105
+      RULE V: level (Δ_V = -0.002; whole-code T1–FLAIR agreement, new subjects: CV 0.810, C 0.813)
+      B (described): no difference (Δ_B = C's median own-part drop − CV's = +0.035)
+   W against CV (stage 205's weight decay 0.1 against stage 131's recipe on V100s):
+      RULE S: no difference beyond seed noise (D = W's median a − CV's = +0.021 [+0.016, +0.026]); a K′: W 0.754 (0.693–0.789); CV 0.733 (0.724–0.753)
+      RULE A: level (Δ_A, whole table, all subjects = +0.002 [-0.003, +0.006]); M W 0.182, CV 0.180
+      RULE F: level (Δ_F, the measures' own parts, all subjects = -0.007 [-0.013, +0.001]); M W 0.094, CV 0.101
+      RULE V: level (Δ_V = +0.017; whole-code T1–FLAIR agreement, new subjects: W 0.827, CV 0.810)
+      B (described): no difference (Δ_B = CV's median own-part drop − W's = -0.015)
+   M, whole (192 measures): C all 0.185, held-out 0.186; CV all 0.180, held-out 0.183; W all 0.182, held-out 0.186; R all 0.184, held-out 0.177; X all 0.185, held-out 0.187 | Δ: X-CV all +0.006 [-0.000, +0.012], held-out +0.004 [-0.010, +0.016]; R-CV all +0.005 [-0.003, +0.012], held-out -0.006 [-0.023, +0.011]; CV-C all -0.005 [-0.011, +0.000], held-out -0.004 [-0.016, +0.011]; W-CV all +0.002 [-0.003, +0.006], held-out +0.003 [-0.006, +0.011]
+   M, own (37 measures): C all 0.105, held-out 0.094; CV all 0.101, held-out 0.093; W all 0.094, held-out 0.086; R all 0.112, held-out 0.095; X all 0.113, held-out 0.095 | Δ: X-CV all +0.013 [+0.004, +0.022], held-out +0.001 [-0.013, +0.020]; R-CV all +0.011 [+0.003, +0.021], held-out +0.002 [-0.018, +0.021]; CV-C all -0.005 [-0.012, +0.002], held-out -0.000 [-0.010, +0.011]; W-CV all -0.007 [-0.013, +0.001], held-out -0.008 [-0.018, +0.002]
+   C: own part training → new 0.72 → 0.23, 0.57 → 0.13, 0.62 → 0.16; whole code 0.97 → 0.82, 0.96 → 0.81, 0.96 → 0.81; rule M alone memorised
+   CV: own part training → new 0.59 → 0.14, 0.58 → 0.16, 0.62 → 0.20; whole code 0.96 → 0.80, 0.96 → 0.81, 0.96 → 0.81; rule M alone memorised
+   W: own part training → new 0.73 → 0.29, 0.59 → 0.14, 0.57 → 0.16; whole code 0.96 → 0.81, 0.96 → 0.83, 0.96 → 0.83; rule M alone memorised
+   R: own part training → new 0.22 → 0.03, 0.21 → 0.04, 0.18 → 0.03; whole code 0.88 → 0.70, 0.88 → 0.72, 0.88 → 0.72; rule M alone memorised
+   X: own part training → new 0.23 → 0.04, 0.19 → 0.03, 0.20 → 0.01; whole code 0.91 → 0.70, 0.91 → 0.75, 0.91 → 0.71; rule M alone memorised
+   C: seed agreement weighted by variance (P, kernel) 0.810; per direction (median, strongest first) 0.99 0.96 0.95 0.94 0.93 0.90 0.88 0.87 0.85 0.83 0.82 0.79 0.75 0.72 0.66 0.60 0.54 0.39 0.15 0.01
+   CV: seed agreement weighted by variance (P, kernel) 0.805; per direction (median, strongest first) 0.99 0.96 0.95 0.94 0.93 0.90 0.88 0.86 0.84 0.83 0.80 0.78 0.75 0.72 0.69 0.63 0.54 0.41 0.26 0.03
+   W: seed agreement weighted by variance (P, kernel) 0.818; per direction (median, strongest first) 0.99 0.97 0.96 0.95 0.93 0.90 0.89 0.87 0.85 0.84 0.82 0.79 0.77 0.75 0.70 0.67 0.61 0.50 0.24 0.08
+   R: seed agreement weighted by variance (P, kernel) 0.857; per direction (median, strongest first) 0.96 0.95 0.95 0.94 0.93 0.92 0.90 0.89 0.88 0.87 0.86 0.84 0.80 0.76 0.72 0.65 0.57 0.48 0.37 0.23
+   X: seed agreement weighted by variance (P, kernel) 0.844; per direction (median, strongest first) 0.97 0.95 0.94 0.92 0.91 0.89 0.88 0.86 0.85 0.83 0.81 0.80 0.76 0.70 0.65 0.59 0.52 0.40 0.30 0.22
+   64-unit autoencoders predicting each arm (a, kernel | ridge): C 0.739 (0.728–0.749, 9) | 0.596 (0.540–0.615, 9); CV 0.722 (0.715–0.734, 9) | 0.557 (0.539–0.584, 9); W 0.742 (0.731–0.749, 9) | 0.530 (0.506–0.587, 9); R 0.808 (0.799–0.815, 9) | 0.710 (0.696–0.720, 9); X 0.736 (0.728–0.741, 9) | 0.613 (0.593–0.636, 9)
+   step 20,000 (top-1 new / training subjects, held-out loss, training loss; R's and X's training loss include the reconstruction term; recon: the reconstruction loss):
+      adni_n4_96_codebatch_predict1_c20_20k_j3_s42: 0.645 / 0.876, 1.104, 0.017
+      adni_n4_96_codebatch_predict1_c20_20k_j3_s1: 0.875 / 0.998, 0.460, 0.020
+      adni_n4_96_codebatch_predict1_c20_20k_j3_s2: 0.929 / 1.000, 0.428, 0.019
+      adni_n4_96_codebatch_predict1_c20_20k_j3_v100_s42: 0.916 / 1.000, 0.421, 0.020
+      adni_n4_96_codebatch_predict1_c20_20k_j3_v100_s1: 0.740 / 0.953, 0.832, 0.022
+      adni_n4_96_codebatch_predict1_c20_20k_j3_v100_s2: 0.905 / 0.995, 0.427, 0.020
+      adni_n4_96_codebatch_predict1_c20_20k_j3_wd01_s42: 0.913 / 1.000, 0.432, 0.019
+      adni_n4_96_codebatch_predict1_c20_20k_j3_wd01_s1: 0.758 / 0.929, 0.693, 0.020
+      adni_n4_96_codebatch_predict1_c20_20k_j3_wd01_s2: 0.862 / 0.973, 0.601, 0.021
+      adni_n4_96_codebatch_predict1_c20_20k_j3_recon_s42: 0.815 / 0.976, 0.665, 0.064; recon 0.311
+      adni_n4_96_codebatch_predict1_c20_20k_j3_recon_s1: 0.813 / 0.989, 0.694, 0.066; recon 0.308
+      adni_n4_96_codebatch_predict1_c20_20k_j3_recon_s2: 0.733 / 0.971, 0.872, 0.062; recon 0.310
+      adni_n4_96_codebatch_predict1_c20_20k_j3_xrecon_s42: 0.693 / 0.955, 0.915, 0.058; recon 0.318
+      adni_n4_96_codebatch_predict1_c20_20k_j3_xrecon_s1: 0.631 / 0.884, 1.105, 0.062; recon 0.322
+      adni_n4_96_codebatch_predict1_c20_20k_j3_xrecon_s2: 0.831 / 0.998, 0.572, 0.057; recon 0.319

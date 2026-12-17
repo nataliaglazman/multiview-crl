@@ -1,0 +1,22 @@
+== s42 (b) composite graph, tau PET merged: the composite's neighbours ['box224', 'tau_pet']; merged node adjacent: True [['tau_pet', '->', 'cognition']]
+   merged node - composite given tier 0: r +0.587, p 4.7e-31
+   merged node - composite given tier 0 + ptau217: r +0.401, p 2.8e-13
+   merged node - composite given tier 0 + the other biomarkers: r +0.411, p 8.1e-14
+   merged node - composite given tier 0 + the other biomarkers + the 32 boxes: r +0.365, p 6.4e-10
+   merged node - composite given tier 0 + the composite's other neighbours: r +0.553, p 9.1e-27
+-- s42 (a) ten-score graph, tau PET merged: biomarker-score edges [['tau_pet', '->', 'adas13']]
+== s1 (b) composite graph, tau PET merged: the composite's neighbours ['box224', 'tau_pet']; merged node adjacent: True [['tau_pet', '->', 'cognition']]
+   merged node - composite given tier 0: r +0.587, p 4.7e-31
+   merged node - composite given tier 0 + ptau217: r +0.401, p 2.8e-13
+   merged node - composite given tier 0 + the other biomarkers: r +0.411, p 8.1e-14
+   merged node - composite given tier 0 + the other biomarkers + the 32 boxes: r +0.383, p 7e-11
+   merged node - composite given tier 0 + the composite's other neighbours: r +0.533, p 1.4e-24
+-- s1 (a) ten-score graph, tau PET merged: biomarker-score edges [['tau_pet', '->', 'adas13']]
+== s2 (b) composite graph, tau PET merged: the composite's neighbours ['box224', 'tau_pet']; merged node adjacent: True [['tau_pet', '->', 'cognition']]
+   merged node - composite given tier 0: r +0.587, p 4.7e-31
+   merged node - composite given tier 0 + ptau217: r +0.401, p 2.8e-13
+   merged node - composite given tier 0 + the other biomarkers: r +0.411, p 8.1e-14
+   merged node - composite given tier 0 + the other biomarkers + the 32 boxes: r +0.388, p 3.8e-11
+   merged node - composite given tier 0 + the composite's other neighbours: r +0.549, p 2.7e-26
+-- s2 (a) ten-score graph, tau PET merged: biomarker-score edges [['tau_pet', '->', 'adas13']]
+READING (fixed in NOTES.md before this ran): merging brings the link back (merged node adjacent to the composite in 3 of 3 seeds)

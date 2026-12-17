@@ -1,0 +1,43 @@
+== seed 42
+  ptau217    best box box224 partial R2 0.069 (p 4.0e-06); boxes p<.01: 10/32 (Bonferroni 3); all 32 together: partial R2 0.203, adjusted 0.107, F p 7.1e-04
+  ab42_40    best box box224 partial R2 0.007 (p 1.4e-01); boxes p<.01: 0/32 (Bonferroni 0); all 32 together: partial R2 0.101, adjusted -0.007, F p 5.7e-01
+  nfl        best box box028 partial R2 0.075 (p 1.6e-06); boxes p<.01: 11/32 (Bonferroni 6); all 32 together: partial R2 0.235, adjusted 0.143, F p 2.3e-05
+  gfap       best box box224 partial R2 0.047 (p 1.5e-04); boxes p<.01: 7/32 (Bonferroni 1); all 32 together: partial R2 0.207, adjusted 0.112, F p 4.7e-04
+  tau_pet    best box box224 partial R2 0.056 (p 3.7e-05); boxes p<.01: 8/32 (Bonferroni 3); all 32 together: partial R2 0.204, adjusted 0.108, F p 6.3e-04
+  cognition  best box box224 partial R2 0.145 (p 8.7e-12); boxes p<.01: 10/32 (Bonferroni 8); all 32 together: partial R2 0.362, adjusted 0.285, F p 3.7e-13
+== seed 1
+  ptau217    best box box224 partial R2 0.085 (p 2.6e-07); boxes p<.01: 9/32 (Bonferroni 3); all 32 together: partial R2 0.211, adjusted 0.116, F p 3.2e-04
+  ab42_40    best box box224 partial R2 0.009 (p 1.0e-01); boxes p<.01: 0/32 (Bonferroni 0); all 32 together: partial R2 0.118, adjusted 0.013, F p 3.1e-01
+  nfl        best box box224 partial R2 0.061 (p 1.4e-05); boxes p<.01: 12/32 (Bonferroni 7); all 32 together: partial R2 0.214, adjusted 0.120, F p 2.3e-04
+  gfap       best box box224 partial R2 0.053 (p 5.8e-05); boxes p<.01: 7/32 (Bonferroni 1); all 32 together: partial R2 0.191, adjusted 0.094, F p 2.1e-03
+  tau_pet    best box box224 partial R2 0.086 (p 2.4e-07); boxes p<.01: 7/32 (Bonferroni 2); all 32 together: partial R2 0.213, adjusted 0.119, F p 2.4e-04
+  cognition  best box box224 partial R2 0.189 (p 3.1e-15); boxes p<.01: 10/32 (Bonferroni 8); all 32 together: partial R2 0.359, adjusted 0.282, F p 6.0e-13
+== seed 2
+  ptau217    best box box224 partial R2 0.068 (p 4.9e-06); boxes p<.01: 10/32 (Bonferroni 2); all 32 together: partial R2 0.183, adjusted 0.085, F p 4.3e-03
+  ab42_40    best box box224 partial R2 0.007 (p 1.4e-01); boxes p<.01: 0/32 (Bonferroni 0); all 32 together: partial R2 0.094, adjusted -0.014, F p 6.7e-01
+  nfl        best box box243 partial R2 0.067 (p 5.3e-06); boxes p<.01: 10/32 (Bonferroni 7); all 32 together: partial R2 0.207, adjusted 0.112, F p 4.8e-04
+  gfap       best box box224 partial R2 0.042 (p 3.3e-04); boxes p<.01: 7/32 (Bonferroni 0); all 32 together: partial R2 0.197, adjusted 0.101, F p 1.2e-03
+  tau_pet    best box box224 partial R2 0.063 (p 1.1e-05); boxes p<.01: 8/32 (Bonferroni 2); all 32 together: partial R2 0.188, adjusted 0.090, F p 2.8e-03
+  cognition  best box box224 partial R2 0.143 (p 1.3e-11); boxes p<.01: 11/32 (Bonferroni 9); all 32 together: partial R2 0.361, adjusted 0.284, F p 4.3e-13
+== seed 42, merged composite graph: what separates the strongest biomarker-box pairs
+  tau_pet - box224: r given tier 0 -0.236 (p 3.4e-05); given tier 0 + cognition -0.017 (p 0.774); stored sets [['cognition', 'nfl', 'ptau217'], ['cognition', 'nfl', 'ptau217']]
+  ptau217 - box224: r given tier 0 -0.263 (p 3.6e-06); given tier 0 + cognition -0.101 (p 0.082); stored sets [['cognition'], ['cognition']]
+  gfap - box224: r given tier 0 -0.217 (p 1.4e-04); given tier 0 + cognition -0.106 (p 0.067); stored sets [['nfl'], ['nfl']]
+  nfl - box028: r given tier 0 +0.273 (p 1.4e-06); given tier 0 + cognition +0.176 (p 0.002); stored sets [['box070', 'box224', 'cognition'], []]
+== cognition as a sink: the box-biomarker pairs without cognition in the graph, and the collider algebra (seed 42)
+  seed 42: graph without cognition and scores, biomarker-box edges: none
+    tau_pet - box224: given tier 0 + the other biomarkers r -0.078 (p 0.181); PC's stored sets [['nfl', 'ptau217'], ['nfl', 'ptau217']]
+    ptau217 - box224: given tier 0 + the other biomarkers r -0.054 (p 0.359); PC's stored sets [['box028', 'box085', 'nfl'], ['ab42_40', 'nfl', 'tau_pet']]
+    gfap - box224: given tier 0 + the other biomarkers r -0.066 (p 0.261); PC's stored sets [['nfl'], ['nfl']]
+    nfl - box028: given tier 0 + the other biomarkers r +0.147 (p 0.011); PC's stored sets [['box070', 'box224'], []]
+  seed 1: graph without cognition and scores, biomarker-box edges: none
+    tau_pet - box224: given tier 0 + the other biomarkers r -0.133 (p 0.022); PC's stored sets [['ptau217'], ['ptau217']]
+    ptau217 - box224: given tier 0 + the other biomarkers r -0.042 (p 0.476); PC's stored sets [['nfl', 'tau_pet']]
+    gfap - box224: given tier 0 + the other biomarkers r -0.069 (p 0.239); PC's stored sets [['nfl'], ['nfl']]
+    nfl - box028: given tier 0 + the other biomarkers r +0.128 (p 0.028); PC's stored sets [['box070', 'box085', 'box224', 'box238'], ['age', 'box224', 'ptau217']]
+  seed 2: graph without cognition and scores, biomarker-box edges: none
+    tau_pet - box224: given tier 0 + the other biomarkers r -0.102 (p 0.081); PC's stored sets [['ptau217'], ['ptau217']]
+    ptau217 - box224: given tier 0 + the other biomarkers r -0.043 (p 0.459); PC's stored sets [['ab42_40', 'nfl', 'tau_pet']]
+    gfap - box224: given tier 0 + the other biomarkers r -0.058 (p 0.322); PC's stored sets [['nfl'], ['nfl']]
+    nfl - box028: given tier 0 + the other biomarkers r +0.149 (p 0.010); PC's stored sets [['box243'], ['box243']]
+  given tier 0: box224-tau_pet -0.236, box224-cognition -0.381, tau_pet-cognition +0.587; conditioning on cognition adds +0.298 to a pair with opposite-signed effects; the partial given cognition is -0.017

@@ -1,0 +1,14 @@
+== Stage 217, ADNI: stage 212's 256 boxes read from 1 mm against 2 mm T1 voxels; 1019 subjects
+-- checks: subjects rebuilt; same subjects in both banks; grid offsets (-1, 0, -1); alignment T1 r 1.0000-1.0000 (best one-voxel shift 0.9564); 1 mm boxes 8 times the 2 mm (2326544 against 290818 voxels); the 2 mm side recomputes stage 212 (largest difference 0.0e+00)
+-- unique, chosen on training folds (256 boxes): VENT  MTL  DGM
+   2mm      +0.168   +0.094   +0.136
+   1mm      +0.171   +0.087   +0.133
+-- raw, chosen on training folds (256 boxes): VENT  MTL  DGM
+   2mm      +0.638   +0.254   +0.348
+   1mm      +0.635   +0.249   +0.349
+-- 2mm chose: MTL GEO256_214, GEO256_214, GEO256_214, GEO256_214, GEO256_214; DGM GEO256_121, GEO256_121, GEO256_121, GEO256_121, GEO256_121
+-- 1mm chose: MTL GEO256_214, GEO256_214, GEO256_214, GEO256_214, GEO256_214; DGM GEO256_121, GEO256_121, GEO256_121, GEO256_121, GEO256_121
+described VENT: 1 mm +0.171, 2 mm +0.168, gain +0.003 [-0.002, +0.011] -> no different
+rule R217 MTL: 1 mm +0.087, 2 mm +0.094, gain -0.007 [-0.012, -0.003] -> no different
+rule R217 DGM: 1 mm +0.133, 2 mm +0.136, gain -0.003 [-0.008, +0.003] -> no different
+rule R217: MTL: no different; DGM: no different

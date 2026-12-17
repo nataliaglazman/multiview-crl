@@ -1,0 +1,102 @@
+== s42: the composite's neighbours in the full-sample graph: ['box224']
+-- ptau217: r given tier 0 +0.475 (p 5.6e-19); stored sets [['gfap', 'nfl', 'tau_entorhinal', 'tau_meta_temporal'], ['box028', 'box085', 'box224', 'gfap', 'nfl', 'tau_entorhinal', 'tau_meta_temporal']]
+   given tier 0 + the other two tau markers: r +0.093, p 0.1111 -> independent
+   given tier 0 + the other biomarkers: r -0.007, p 0.9051 -> independent
+   given tier 0 + the 32 boxes: r +0.391, p 0.0000 -> dependent
+   given tier 0 + the composite's neighbours: r +0.420, p 0.0000 -> dependent
+   given tier 0 + the other biomarkers + the 32 boxes: r +0.002, p 0.9749 -> independent
+   given tier 0 + tau_meta_temporal: r +0.122, p 0.0354
+   given tier 0 + tau_entorhinal: r +0.156, p 0.0067
+   given its stored set ['gfap', 'nfl', 'tau_entorhinal', 'tau_meta_temporal']: r +0.016, p 0.7860
+   given its stored set ['box028', 'box085', 'box224', 'gfap', 'nfl', 'tau_entorhinal', 'tau_meta_temporal']: r -0.016, p 0.7887
+-- ab42_40: r given tier 0 -0.183 (p 1.4e-03); stored sets [['ptau217', 'tau_entorhinal', 'tau_meta_temporal'], ['ptau217', 'tau_entorhinal', 'tau_meta_temporal']]
+-- nfl: r given tier 0 +0.332 (p 2.7e-09); stored sets [['age', 'box028', 'box224', 'gfap', 'ptau217'], ['box028', 'box085', 'box224', 'gfap', 'ptau217']]
+-- gfap: r given tier 0 +0.327 (p 4.7e-09); stored sets [['nfl', 'ptau217'], ['box028', 'box085', 'box224', 'nfl', 'ptau217', 'tau_entorhinal', 'tau_meta_temporal']]
+-- tau_meta_temporal: r given tier 0 +0.572 (p 3.8e-29); stored sets [['ptau217', 'tau_entorhinal'], ['box028', 'box085', 'ptau217', 'tau_entorhinal']]
+   given tier 0 + the other two tau markers: r +0.176, p 0.0022 -> dependent
+   given tier 0 + the other biomarkers: r +0.201, p 0.0005 -> dependent
+   given tier 0 + the 32 boxes: r +0.471, p 0.0000 -> dependent
+   given tier 0 + the composite's neighbours: r +0.540, p 0.0000 -> dependent
+   given tier 0 + the other biomarkers + the 32 boxes: r +0.076, p 0.2211 -> independent
+   given tier 0 + ptau217: r +0.379, p 0.0000
+   given tier 0 + tau_entorhinal: r +0.216, p 0.0002
+   given its stored set ['ptau217', 'tau_entorhinal']: r +0.129, p 0.0254
+   given its stored set ['box028', 'box085', 'ptau217', 'tau_entorhinal']: r +0.106, p 0.0680
+-- tau_entorhinal: r given tier 0 +0.559 (p 1.4e-27); stored sets [['ptau217', 'tau_meta_temporal'], ['gfap', 'ptau217', 'tau_meta_temporal']]
+   given tier 0 + the other two tau markers: r +0.141, p 0.0146 -> independent
+   given tier 0 + the other biomarkers: r +0.121, p 0.0377 -> independent
+   given tier 0 + the 32 boxes: r +0.512, p 0.0000 -> dependent
+   given tier 0 + the composite's neighbours: r +0.523, p 0.0000 -> dependent
+   given tier 0 + the other biomarkers + the 32 boxes: r +0.200, p 0.0011 -> dependent
+   given tier 0 + ptau217: r +0.366, p 0.0000
+   given tier 0 + tau_meta_temporal: r +0.162, p 0.0050
+   given its stored set ['ptau217', 'tau_meta_temporal']: r +0.145, p 0.0120
+   given its stored set ['gfap', 'ptau217', 'tau_meta_temporal']: r +0.118, p 0.0417
+== s1: the composite's neighbours in the full-sample graph: ['box224']
+-- ptau217: r given tier 0 +0.475 (p 5.6e-19); stored sets [['gfap', 'nfl', 'tau_entorhinal', 'tau_meta_temporal'], ['box085', 'box224', 'gfap', 'nfl', 'tau_entorhinal', 'tau_meta_temporal']]
+   given tier 0 + the other two tau markers: r +0.093, p 0.1111 -> independent
+   given tier 0 + the other biomarkers: r -0.007, p 0.9051 -> independent
+   given tier 0 + the 32 boxes: r +0.389, p 0.0000 -> dependent
+   given tier 0 + the composite's neighbours: r +0.404, p 0.0000 -> dependent
+   given tier 0 + the other biomarkers + the 32 boxes: r -0.011, p 0.8646 -> independent
+   given tier 0 + tau_meta_temporal: r +0.122, p 0.0354
+   given tier 0 + tau_entorhinal: r +0.156, p 0.0067
+   given its stored set ['gfap', 'nfl', 'tau_entorhinal', 'tau_meta_temporal']: r +0.016, p 0.7860
+   given its stored set ['box085', 'box224', 'gfap', 'nfl', 'tau_entorhinal', 'tau_meta_temporal']: r -0.005, p 0.9252
+-- ab42_40: r given tier 0 -0.183 (p 1.4e-03); stored sets [['ptau217', 'tau_entorhinal', 'tau_meta_temporal'], ['ptau217', 'tau_entorhinal', 'tau_meta_temporal']]
+-- nfl: r given tier 0 +0.332 (p 2.7e-09); stored sets [['age', 'box028', 'box224', 'gfap', 'ptau217'], ['box085', 'box224', 'gfap', 'ptau217']]
+-- gfap: r given tier 0 +0.327 (p 4.7e-09); stored sets [['nfl', 'ptau217'], ['box085', 'box224', 'nfl', 'ptau217', 'tau_entorhinal', 'tau_meta_temporal']]
+-- tau_meta_temporal: r given tier 0 +0.572 (p 3.8e-29); stored sets [['ptau217', 'tau_entorhinal'], ['box085', 'ptau217', 'tau_entorhinal']]
+   given tier 0 + the other two tau markers: r +0.176, p 0.0022 -> dependent
+   given tier 0 + the other biomarkers: r +0.201, p 0.0005 -> dependent
+   given tier 0 + the 32 boxes: r +0.475, p 0.0000 -> dependent
+   given tier 0 + the composite's neighbours: r +0.520, p 0.0000 -> dependent
+   given tier 0 + the other biomarkers + the 32 boxes: r +0.070, p 0.2604 -> independent
+   given tier 0 + ptau217: r +0.379, p 0.0000
+   given tier 0 + tau_entorhinal: r +0.216, p 0.0002
+   given its stored set ['ptau217', 'tau_entorhinal']: r +0.129, p 0.0254
+   given its stored set ['box085', 'ptau217', 'tau_entorhinal']: r +0.108, p 0.0622
+-- tau_entorhinal: r given tier 0 +0.559 (p 1.4e-27); stored sets [['ptau217', 'tau_meta_temporal'], ['gfap', 'ptau217', 'tau_meta_temporal']]
+   given tier 0 + the other two tau markers: r +0.141, p 0.0146 -> independent
+   given tier 0 + the other biomarkers: r +0.121, p 0.0377 -> independent
+   given tier 0 + the 32 boxes: r +0.522, p 0.0000 -> dependent
+   given tier 0 + the composite's neighbours: r +0.505, p 0.0000 -> dependent
+   given tier 0 + the other biomarkers + the 32 boxes: r +0.224, p 0.0002 -> dependent
+   given tier 0 + ptau217: r +0.366, p 0.0000
+   given tier 0 + tau_meta_temporal: r +0.162, p 0.0050
+   given its stored set ['ptau217', 'tau_meta_temporal']: r +0.145, p 0.0120
+   given its stored set ['gfap', 'ptau217', 'tau_meta_temporal']: r +0.118, p 0.0417
+== s2: the composite's neighbours in the full-sample graph: ['box224']
+-- ptau217: r given tier 0 +0.475 (p 5.6e-19); stored sets [['gfap', 'nfl', 'tau_entorhinal', 'tau_meta_temporal'], ['box028', 'box085', 'box224', 'gfap', 'nfl', 'tau_entorhinal', 'tau_meta_temporal']]
+   given tier 0 + the other two tau markers: r +0.093, p 0.1111 -> independent
+   given tier 0 + the other biomarkers: r -0.007, p 0.9051 -> independent
+   given tier 0 + the 32 boxes: r +0.404, p 0.0000 -> dependent
+   given tier 0 + the composite's neighbours: r +0.421, p 0.0000 -> dependent
+   given tier 0 + the other biomarkers + the 32 boxes: r -0.016, p 0.8009 -> independent
+   given tier 0 + tau_meta_temporal: r +0.122, p 0.0354
+   given tier 0 + tau_entorhinal: r +0.156, p 0.0067
+   given its stored set ['gfap', 'nfl', 'tau_entorhinal', 'tau_meta_temporal']: r +0.016, p 0.7860
+   given its stored set ['box028', 'box085', 'box224', 'gfap', 'nfl', 'tau_entorhinal', 'tau_meta_temporal']: r -0.008, p 0.8952
+-- ab42_40: r given tier 0 -0.183 (p 1.4e-03); stored sets [['ptau217', 'tau_entorhinal', 'tau_meta_temporal'], ['ptau217', 'tau_entorhinal', 'tau_meta_temporal']]
+-- nfl: r given tier 0 +0.332 (p 2.7e-09); stored sets [['age', 'box224', 'box243', 'gfap', 'ptau217'], ['box028', 'box085', 'box224', 'gfap', 'ptau217']]
+-- gfap: r given tier 0 +0.327 (p 4.7e-09); stored sets [['nfl', 'ptau217'], ['box028', 'box085', 'box224', 'nfl', 'ptau217', 'tau_entorhinal', 'tau_meta_temporal']]
+-- tau_meta_temporal: r given tier 0 +0.572 (p 3.8e-29); stored sets [['ptau217', 'tau_entorhinal'], ['box028', 'box085', 'ptau217', 'tau_entorhinal']]
+   given tier 0 + the other two tau markers: r +0.176, p 0.0022 -> dependent
+   given tier 0 + the other biomarkers: r +0.201, p 0.0005 -> dependent
+   given tier 0 + the 32 boxes: r +0.490, p 0.0000 -> dependent
+   given tier 0 + the composite's neighbours: r +0.536, p 0.0000 -> dependent
+   given tier 0 + the other biomarkers + the 32 boxes: r +0.070, p 0.2605 -> independent
+   given tier 0 + ptau217: r +0.379, p 0.0000
+   given tier 0 + tau_entorhinal: r +0.216, p 0.0002
+   given its stored set ['ptau217', 'tau_entorhinal']: r +0.129, p 0.0254
+   given its stored set ['box028', 'box085', 'ptau217', 'tau_entorhinal']: r +0.102, p 0.0769
+-- tau_entorhinal: r given tier 0 +0.559 (p 1.4e-27); stored sets [['ptau217', 'tau_meta_temporal'], ['gfap', 'ptau217', 'tau_meta_temporal']]
+   given tier 0 + the other two tau markers: r +0.141, p 0.0146 -> independent
+   given tier 0 + the other biomarkers: r +0.121, p 0.0377 -> independent
+   given tier 0 + the 32 boxes: r +0.535, p 0.0000 -> dependent
+   given tier 0 + the composite's neighbours: r +0.520, p 0.0000 -> dependent
+   given tier 0 + the other biomarkers + the 32 boxes: r +0.225, p 0.0002 -> dependent
+   given tier 0 + ptau217: r +0.366, p 0.0000
+   given tier 0 + tau_meta_temporal: r +0.162, p 0.0050
+   given its stored set ['ptau217', 'tau_meta_temporal']: r +0.145, p 0.0120
+   given its stored set ['gfap', 'ptau217', 'tau_meta_temporal']: r +0.118, p 0.0417

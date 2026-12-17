@@ -1,0 +1,3 @@
+seed 42: 52 edges stock, 52 with the sink rule; only with the sink rule: []; only stock: []
+seed 1: 52 edges stock, 52 with the sink rule; only with the sink rule: []; only stock: []
+seed 2: 49 edges stock, 49 with the sink rule; only with the sink rule: []; only stock: []

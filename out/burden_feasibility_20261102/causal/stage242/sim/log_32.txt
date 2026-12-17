@@ -1,0 +1,14 @@
+table W 32: condition uniform 0.75 done
+table W 32: condition uniform 1.5 done
+table W 32: condition gaussian 0.75 done
+table W 32: condition gaussian 1.5 done
+worlds W 32: null D 10 done
+worlds W 32: null D 14 done
+worlds W 32: phi.05k10 D 10 done
+worlds W 32: phi.05k10 D 14 done
+worlds W 32: phi.15k3 D 10 done
+worlds W 32: phi.15k3 D 14 done
+worlds W 32: phi.15k10 D 10 done
+worlds W 32: phi.15k10 D 14 done
+worlds W 32: phi.15k32 D 10 done
+worlds W 32: phi.15k32 D 14 done

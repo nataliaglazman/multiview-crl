@@ -90,3 +90,12 @@ expectation had been written.
 - **Misses.** No expectation was written. The 16-unit width is incomplete. The results sat on the cluster for three
   days before anyone read them.
 
+- **Post hoc (16 Dec, described; not a rule).** The 1,412 subjects this stage reads (stage 107's `adni_purepy.py`, as
+  every ADNI TwoNN since stage 107) are 1,016 training-split subjects and 396 held out, read together. Stage 188 (11 Dec)
+  later found the codes memorise their training subjects (whole-code T1–FLAIR agreement .96 there, .81 on new ones).
+  - `posthoc150_memo_twonn.py` (synthetic only; log `posthoc150_memo_twonn.log`): stage 108's generator plus a
+    per-subject fingerprint both views share on training rows and draw apart on new rows, 15% of code variance. The
+    pooled TwoNN rises by 2–4 (true width 8: 8.65 → 10.31–12.41 at 32 units; 12: 12.60 → 14.56–15.95), while the
+    noise ratio rises only to .04–.05, inside what this stage measured on ADNI (.04–.08).
+  - So the readings above may run high. The test is TwoNN on held-out and training subjects read apart (not run).
+  - HANDOFF finding 9 and CLAIMS A1 now cite this stage's reading with this caveat (the user: "Correct them").

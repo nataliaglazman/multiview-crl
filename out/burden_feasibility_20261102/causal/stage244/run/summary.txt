@@ -1,0 +1,31 @@
+Stage 244: what ADNI's T1-FLAIR disagreement is on the 396 held-out subjects (rules in causal/stage244/NOTES.md, correction 1)
+
+gate G passes: every code's held-out TwoNN of m and noise ratio equal stage 242's, with its counts
+
+width | dv by seed (42 / 1 / 2) | dv median | PR(e) / PR_E | R_N (10) | TwoNN m / T1 / FLAIR / e | dv (mean views) | PR(m) | e comps 90% | R_N 5 / 20 / gain removed | gain share | noise ratio | size Spearman (42-1 / 42-2 / 1-2)
+   32 | +1.42 / +0.78 / +0.50 | +0.78 | 0.952 | -0.016 | 11.13 / 11.71 / 11.91 / 16.2 | +0.40 | 21.1 | 23 | -0.096 / +0.010 / -0.019 | 0.0043 | 0.087 | +0.472 / +0.518 / +0.487
+   64 | +1.39 / +2.29 / +1.79 | +1.79 | 0.706 | -0.026 | 13.64 / 15.42 / 14.35 / 20.3 | +1.25 | 31.5 | 35 | -0.104 / +0.006 / -0.028 | 0.0039 | 0.166 | +0.480 / +0.405 / +0.454
+  128 | +2.09 / +2.40 / +1.93 | +2.09 | 0.515 | -0.032 | 14.82 / 17.11 / 15.48 / 21.9 | +1.22 | 38.4 | 47 | -0.118 / +0.006 / -0.033 | 0.0034 | 0.203 | +0.407 / +0.422 / +0.365
+  512 | +2.67 / +1.44 / +2.96 | +2.67 | 0.235 | -0.045 | 15.36 / 17.89 / 15.11 / 22.5 | +1.65 | 38.9 | 54 | -0.127 / -0.002 / -0.046 | 0.0033 | 0.234 | +0.470 / +0.476 / +0.410
+ 1024 | +1.80 / +1.44 / +2.34 | +1.80 | 0.179 | -0.038 | 14.97 / 17.20 / 15.31 / 21.4 | +1.01 | 37.8 | 54 | -0.123 / -0.005 / -0.039 | 0.0032 | 0.218 | +0.457 / +0.447 / +0.436
+
+VERDICT 1: not even noise (S_V +1.797; cuts +5.516 / +8.157)
+VERDICT 2: fewer directions (S_P 0.515; cut 0.870)
+VERDICT 3: not shown (S_N -0.032; cut +0.000)
+what follows (rule 1): the calibrations at measured view noise count disagreement that does not raise TwoNN as if it did; W_0 and W_pool,0 described; a proposal on finding 9 and A1 goes to the user
+
+S_V among the simulated worlds (5th / median / 95th percentile, D pooled): E +5.52 / +6.60 / +8.16; F +0.91 / +1.99 / +2.92; H +2.53 / +3.18 / +4.00; S +0.06 / +0.18 / +0.53; U +9.97 / +11.54 / +14.18; ADNI +1.80 lies inside: F
+
+no-noise calibration (described): width | W_0 by seed (held-out) | curves readable | W_pool,0 by seed (pooled) | curves readable
+   32 | 10.92 / 12.25 / 14.00 | False | 16.74 / 18.17 / 21.46 | False
+   64 | 14.04 / 14.45 / 14.35 | True | 20.31 / 20.37 / 19.11 | True
+  128 | 15.03 / 15.44 / 15.89 | True | 19.58 / 20.20 / 20.69 | True
+  512 | 15.60 / 16.81 / 14.00 | True | 20.02 / 20.84 / 19.10 | True
+ 1024 | 14.80 / 14.40 / 14.35 | True | 19.59 / 19.72 / 19.49 | True
+
+training sets of 396 (described; mean over 5 sets, median over seeds): width | dv | PR(e) / PR_E | R_N | noise ratio | TwoNN m
+   32 | +0.04 | 0.921 | +0.069 | 0.019 | 20.36
+   64 | +0.09 | 0.732 | +0.062 | 0.031 | 27.48
+  128 | +0.84 | 0.539 | +0.057 | 0.042 | 28.96
+  512 | +1.07 | 0.266 | +0.050 | 0.041 | 31.98
+ 1024 | +0.61 | 0.201 | +0.044 | 0.035 | 31.47

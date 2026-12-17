@@ -1,0 +1,49 @@
+== Stage 232, ADNI: gate G1 True (graphs {'42': True, '1': True, '2': True}; R2 equal stage 229's True); 303 subjects; 100 subsamples of 80% per seed
+-- the ten scores: their first principal component takes 0.64 of their variance; each score's R2 on the other nine given tier 0: mmse 0.66, adas13 0.78, cdrsb 0.81, faq 0.78, moca 0.69, ravlt_immediate 0.74, ravlt_delayed 0.65, logical_memory_delayed 0.58, animal_fluency 0.41, trails_b 0.38
+-- the composite's R2 with each biomarker given tier 0: ptau217 0.226, ab42_40 0.033, nfl 0.110, gfap 0.107, tau_meta_temporal 0.327, tau_entorhinal 0.312
+-- strong pairs (R2 given tier 0 >= 0.13): 24; [biomarker score R2 | p given tier 0 and the other scores | given tier 0 and the other tier-1 nodes (s42) | given all others (s42)]
+   tau_meta_temporal adas13 0.352 | 0.0000 | 0.0293 | 0.0112
+   tau_entorhinal adas13 0.321 | 0.0001 | 0.0027 | 0.5688
+   tau_meta_temporal moca 0.281 | 0.0137 | 0.0451 | 0.2361
+   tau_entorhinal moca 0.245 | 0.0434 | 0.0360 | 0.8696
+   ptau217 adas13 0.226 | 0.0051 | 0.7025 | 0.3554
+   tau_meta_temporal cdrsb 0.219 | 0.5592 | 0.1447 | 0.2801
+   tau_entorhinal logical_memory_delayed 0.218 | 0.0592 | 0.0001 | 0.0210
+   tau_meta_temporal mmse 0.198 | 0.2999 | 0.1972 | 0.9548
+   tau_entorhinal cdrsb 0.198 | 0.9817 | 0.1498 | 0.2511
+   tau_meta_temporal faq 0.197 | 0.8124 | 0.2611 | 0.5598
+   tau_entorhinal ravlt_immediate 0.186 | 0.1674 | 0.0039 | 0.4806
+   tau_entorhinal mmse 0.180 | 0.3459 | 0.0509 | 0.8604
+   tau_entorhinal faq 0.177 | 0.5186 | 0.1628 | 0.5288
+   tau_entorhinal ravlt_delayed 0.171 | 0.2492 | 0.0001 | 0.0415
+   tau_meta_temporal logical_memory_delayed 0.171 | 0.8231 | 0.2166 | 0.0154
+   tau_meta_temporal ravlt_immediate 0.169 | 0.1224 | 0.8776 | 0.5470
+   ptau217 moca 0.166 | 0.2678 | 0.4954 | 0.5779
+   ptau217 cdrsb 0.162 | 0.6654 | 0.9119 | 0.9896
+   tau_meta_temporal animal_fluency 0.152 | 0.4768 | 0.1121 | 0.3438
+   ptau217 faq 0.147 | 0.4703 | 0.7627 | 0.9256
+   tau_meta_temporal trails_b 0.144 | 0.5286 | 0.0660 | 0.4762
+   ptau217 logical_memory_delayed 0.142 | 0.3491 | 0.1529 | 0.0790
+   ptau217 ravlt_immediate 0.136 | 0.7485 | 0.3507 | 0.6272
+   ptau217 mmse 0.134 | 0.5579 | 0.2953 | 0.3205
+-- s42: strong pairs independent given tier 0 and the other scores 0.88, given tier 0 and the other tier-1 nodes 0.83, given all others 1.00
+-- s1: strong pairs independent given tier 0 and the other scores 0.88, given tier 0 and the other tier-1 nodes 0.83, given all others 1.00
+-- s2: strong pairs independent given tier 0 and the other scores 0.88, given tier 0 and the other tier-1 nodes 0.83, given all others 1.00
+-- s42: PC's stored sets for the 24 unlinked strong pairs hold another score in 24, another biomarker in 13, a box in 2
+-- s1: PC's stored sets for the 24 unlinked strong pairs hold another score in 24, another biomarker in 13, a box in 2
+-- s2: PC's stored sets for the 24 unlinked strong pairs hold another score in 24, another biomarker in 13, a box in 2
+rule R232a: the other scores screen the links (share 0.875, 24 pairs)
+-- s42: composite: full sample no biomarker; subsamples 0.23 (tau_meta_temporal 0.09, tau_entorhinal 0.14); boxes box224 0.83, box028 0.19; the ten scores on the same subsamples 0.21
+-- s1: composite: full sample no biomarker; subsamples 0.33 (tau_meta_temporal 0.14, tau_entorhinal 0.19); boxes box224 0.97, box028 0.01; the ten scores on the same subsamples 0.25
+-- s2: composite: full sample no biomarker; subsamples 0.38 (tau_meta_temporal 0.17, tau_entorhinal 0.21); boxes box224 0.47, box028 0.28; the ten scores on the same subsamples 0.32
+-- mmse alone: biomarker adjacent in 0.16/0.10/0.18 of subsamples (ptau217 0.00, ab42_40 0.00, nfl 0.00, gfap 0.10, tau_meta_temporal 0.05, tau_entorhinal 0.00)
+-- adas13 alone: biomarker adjacent in 0.35/0.39/0.54 of subsamples (ptau217 0.00, ab42_40 0.00, nfl 0.00, gfap 0.00, tau_meta_temporal 0.37, tau_entorhinal 0.06)
+-- cdrsb alone: biomarker adjacent in 0.04/0.07/0.11 of subsamples (ptau217 0.00, ab42_40 0.00, nfl 0.00, gfap 0.00, tau_meta_temporal 0.07, tau_entorhinal 0.00)
+-- faq alone: biomarker adjacent in 0.09/0.13/0.17 of subsamples (ptau217 0.00, ab42_40 0.00, nfl 0.00, gfap 0.00, tau_meta_temporal 0.12, tau_entorhinal 0.01)
+-- moca alone: biomarker adjacent in 0.62/0.64/0.66 of subsamples (ptau217 0.00, ab42_40 0.00, nfl 0.00, gfap 0.02, tau_meta_temporal 0.62, tau_entorhinal 0.01)
+-- ravlt_immediate alone: biomarker adjacent in 0.08/0.14/0.07 of subsamples (ptau217 0.00, ab42_40 0.00, nfl 0.00, gfap 0.00, tau_meta_temporal 0.00, tau_entorhinal 0.10)
+-- ravlt_delayed alone: biomarker adjacent in 0.80/0.79/0.85 of subsamples (ptau217 0.00, ab42_40 0.00, nfl 0.00, gfap 0.00, tau_meta_temporal 0.00, tau_entorhinal 0.81)
+-- logical_memory_delayed alone: biomarker adjacent in 0.98/0.96/1.00 of subsamples (ptau217 0.00, ab42_40 0.00, nfl 0.00, gfap 0.00, tau_meta_temporal 0.00, tau_entorhinal 0.98)
+-- animal_fluency alone: biomarker adjacent in 0.16/0.21/0.25 of subsamples (ptau217 0.00, ab42_40 0.00, nfl 0.00, gfap 0.00, tau_meta_temporal 0.21, tau_entorhinal 0.00)
+-- trails_b alone: biomarker adjacent in 0.52/0.52/0.44 of subsamples (ptau217 0.00, ab42_40 0.00, nfl 0.00, gfap 0.00, tau_meta_temporal 0.49, tau_entorhinal 0.00)
+rule R232b: it does not appear (0.23/0.33/0.38)
