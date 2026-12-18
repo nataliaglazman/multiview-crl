@@ -473,6 +473,56 @@ it stands, and the stage's row in section 8 of `HANDOFF.md` changes with it.
     20,500 comes at about 02:30 on 18 Dec.
   - **The user's OK to score the early read (16:42):** "Yes, score overnight". It is recorded in
     `pre/early_score_ok`, so the driver scores once the exports are made.
+- **The early read at step 20,000 (scored 18 Dec 06:40; aggregates in `causal/stage246/early/`).**
+  - **The run:** all three B logs passed step 20,500 by 04:33. The export job `burden-s246-early` ran on dgx1-b, 04:35–06:31
+    (sha256 prefixes in `pre/early.log`). The scoring job `burden-s246-score-early` ran there 06:34–06:40. Every
+    file came back with no line shaped like a subject ID. The PC re-read the rules and got the same `rules.txt`.
+  - **Gates:** G, P, E, T and L pass. L: training InfoNCE 9.17–9.39 at step 50, .063–.064 at step 20,000.
+  - **Rule A: more people, more agreement.** D_A = +.079 [+.071, +.090] (m_A .0685): B .740, CV .661.
+  - **Rule R (described only):** D_R = +.030 [+.015, +.041] (m_R .086 for scale): B .791, CV .760.
+  - **Reading:** more people raise agreement on ADNI's new subjects. Whether the share each seed holds alone moves is
+    described (D_R above).
+  - **Rule M, whole table: level.** D_M = −.003 [−.012, +.006]: B .1792, CV .1825.
+  - **Rule M, own parts: less.** D_M = −.023 [−.039, −.008]: B .0708, CV .0934.
+  - **Rule J, both tables: adds** (gate S_J passes). Whole Δ_J +.027 [+.016, +.035] (B joined .2058; the raw image
+    reads .1974). Own Δ_J +.020 [+.009, +.030] (B joined .0910).
+  - **Step 50,000:** missing; not read (by design).
+  - **Described:**
+    - s +.106 [+.095, +.119] (B .668, CV .561; m_s .067). Directions another seed predicts at R² ≥ .9: B 7.5, CV 5.0.
+    - Memorisation (stage 188's own-part drop, ADNI training subjects): B +.15 to +.18 (memorised share .39–.50);
+      CV +.42 to +.44 (.68–.75). B's own parts on training subjects start lower (.37–.39 vs .58–.62).
+    - Cohort readability (5 sources, chance .20): B T1 .559, FLAIR .545; CV, which never saw these scans, T1 .553,
+      FLAIR .505.
+    - Own parts by arm: CV .093, C .094, H (half the people) .093, B .071. Going from 560 to 1,121 people left them
+      level; going to 2,686 lowers them.
+    - Expectation (before results): A about +.05 (got +.079); M level on both (own parts read less); J adds about
+      +.03 (got +.027 / +.020).
+    - Training log, B seed 2 at step 20,000: top-1 among new subjects .389 (training .424) through the running gauge,
+      but .962 recalibrated. Seeds 42 and 1 read .807 and .856. The exports recompute the gauge over all training rows
+      (checked by `GAUGE`), so the scores do not use the running gauge. Described only.
+  - **Post-hoc leads (not rule readings):**
+    - B sees each person about 229 times by step 20,000; CV sees each 571 times. Step 50,000 (about 572 times) will
+      show whether "own parts less" is a matter of passes per person.
+    - Other plain explanations, not yet separated: the added people are other cohorts and scanners, and the units may
+      spend capacity on what those people share; the anatomy table is ADNI's own measures.
+  - **Still to do:** compare the end-of-training step-20,000 export with the frozen early copies (withdraw the early
+    read if any code differs by more than 1e-4). Score step 50,000 (described), on its own OK.
+  - **The user's OK for the rest (18 Dec about 07:00):** asked "Score step 50,000 and check the early exports when
+    training ends?", the user answered "Yes, when it ends". `final246.sh` 33cda005ef3c (PC, `pre/final.pid`, started
+    07:17):
+    - it waits for `wait_s246.sh train` to end;
+    - it runs `job_compare246.sh` 0fe2f3058846 (CPU job `burden-s246-compare`), which compares every array of each
+      seed's export and extra codes with the early copies. Keys, shapes and text must be equal, and numbers within
+      1e-4. It writes `compare_early.json`: stands, withdrawn, or stands where checked (a seed that did not finish is
+      unchecked, not withdrawn);
+    - with at least two seeds done, it runs the final scoring (`job_s246_score.sh`, job `burden-s246-score-final`)
+      and re-reads the rules on the PC. `wait_s246.sh score` is not used: its check for an existing job also matches
+      `burden-s246-score-early`.
+    - Named before the check: the early exports ran on a CPU, and the end-of-training ones run on the V100. Float
+      differences between the two are possible. The 1e-4 rule stands as written, and the largest difference is
+      reported either way.
+    - Steps at 07:15: 28,000, 24,500 and 26,500. Training should end at about 19:30 (s42), 21:00 (s2) and 23:30 (s1),
+      with each export about an hour after that.
 - **Runs as:** CPU preprocessing jobs (allowed without asking), then three V100 jobs (about 26 hours each at 50,000
   steps; the user's OK first), then one CPU scoring job (the user's OK first). Only aggregates come back to the PC.
-- **Status:** rules written (17 Dec, from 09:35); correction 1 (about 09:47) after the simulation's pilot; the simulation runs on the PC (from 09:49); preprocessing built (above), started 10:33; first chain attempt failed on relative paths, fixed and resubmitted 11:04 (CPU jobs on the cluster, not h1–h3); trainer copy and export built; correction 2 (11:25: ADNI3 unusable, gate P's source pending), selection rerun 11:32 and chain restarted 11:35; simulation's null and checks done (check R fails: rule R pending); training job, scorer, watcher and submission built (dry run 11:49); copy and export checks to rerun once the PC is quieter; correction 3 (11:55: rule R described only; gate P on the PC's stored visit-1 scans, the user's OK to copy 20 people's), its driver waiting for the bank; the user's OK to submit training once every check passes (12:15); simulation done 12:20; copy and export checks pass (12:56, 14:22); chain done with no failure (13:41); the bank step failed on SimpleITK, fixed and resubmitted 13:48; submission check fixed for correction 3. Extra bank built 14:49 (1,565 kept; gate E passes, recorded). **Gate P fails (15:13): 19 of 20 reach its bank (one lost to QC); training not submitted, the user's decision pending.** Correction 4 (about 15:30, the user: "Correct and submit"): QC losses counted; gates recomputed, P passes (15:36). **Training submitted 15:40 (`burden-s246-b-s{42,1,2}`, V100); scoring needs the user's OK.**
+- **Status:** rules written (17 Dec, from 09:35); correction 1 (about 09:47) after the simulation's pilot; the simulation runs on the PC (from 09:49); preprocessing built (above), started 10:33; first chain attempt failed on relative paths, fixed and resubmitted 11:04 (CPU jobs on the cluster, not h1–h3); trainer copy and export built; correction 2 (11:25: ADNI3 unusable, gate P's source pending), selection rerun 11:32 and chain restarted 11:35; simulation's null and checks done (check R fails: rule R pending); training job, scorer, watcher and submission built (dry run 11:49); copy and export checks to rerun once the PC is quieter; correction 3 (11:55: rule R described only; gate P on the PC's stored visit-1 scans, the user's OK to copy 20 people's), its driver waiting for the bank; the user's OK to submit training once every check passes (12:15); simulation done 12:20; copy and export checks pass (12:56, 14:22); chain done with no failure (13:41); the bank step failed on SimpleITK, fixed and resubmitted 13:48; submission check fixed for correction 3. Extra bank built 14:49 (1,565 kept; gate E passes, recorded). **Gate P fails (15:13): 19 of 20 reach its bank (one lost to QC); training not submitted, the user's decision pending.** Correction 4 (about 15:30, the user: "Correct and submit"): QC losses counted; gates recomputed, P passes (15:36). Training submitted 15:40 (`burden-s246-b-s{42,1,2}`, V100); early read set up 16:40 and OK'd (16:42). **Early read scored 18 Dec 06:40: A more, M whole level, M own less, J adds (both); the end-of-training check and step 50,000 pending.**

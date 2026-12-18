@@ -241,6 +241,42 @@ it stands, and the stage's row in section 8 of `HANDOFF.md` changes with it.
   240's real Δ_J lies above that 95th percentile (`sim/near.json`). If the real Δ_J lies on the same side of all
   four, the reading adds "at every near-miss setting"; if not, it names the settings that disagree. Twenty draws
   give only a rough 95th percentile, so this is described and never changes rule J′.
-- **Status:** rules written 17 Dec about 10:43; code built 11:11 (`noise249.py`, `test_noise249.py`, `run_noise249.sh`);
-  the fast tests and G2 pass; G1 passes after correction 1 (`gates.json`). Calibration done 12:23: no pair passed, so
-  the null is uncalibrated (above). Margin, power and described draws started 12:56; no Δ_J computed yet.
+- **Reading (17 Dec, written 16:55; chain ran 12:56–16:51 as written, `sim/rules.json`, `sim/near.json`,
+  `sim/curves_alone.json`, `sim/chain.log`; gates pass; N0R 200 draws, N1R 100).**
+  - **Rule J′, whole table: stands.** Δ_J +.0297 [+.0174, +.0423] against m_J′ .0161 (N0R Δ_J mean .0131, 95th
+    percentile .0161, largest .0180). Power: N1R reads "adds" at m_J′ in 100% of draws (N1R Δ_J mean .0224).
+  - **Rule J′, own table: stands.** Δ_J +.0298 [+.0191, +.0408] against m_J′ .0143 (N0R mean .0097). Power 99% (N1R
+    mean .0301).
+  - **Reading (as fixed):** stage 240's reading stands on both tables. Three seeds read more than any null that
+    reproduces C with no seed-specific anatomy, curved re-encoding included; **with an uncalibrated null** (misses
+    a_new and M(W) whole on its step-2 draws; a_new, own_new, M(W) whole and M(W) own on its confirmation draws).
+    The expectation (both stand) held. Dilution (described): every N0R draw passes stage 240's gate S_J.
+  - **At every near-miss setting (described):** the real Δ_J lies above the 95th percentile at all four. Whole /
+    own 95th percentiles: γ .5 .0116 / .0120; γ .75 (chosen) .0161 / .0143; probe setting .0136 / .0132; γ 1 .0221 /
+    .0176. The margin rises with the curve. At γ 1 (a_new .548, below C's .658, so curved past C) the whole-table
+    margin is three-quarters of the real point and above the real interval's lower end (.0174). So the whole
+    table's verdict holds only while the null is no more curved than C's seed agreement allows; the own table has
+    more room.
+  - **Curves alone (described):** at γ .75 with no fingerprint and no unit noise, a_new .90–.93 and own parts agree
+    .80–.82 across the views on new subjects (4 draws). The curves carry about a fifth of C's disagreement
+    (1 − a_new .08 of C's .34); fingerprint and noise carry the rest.
+  - **Realism (described):** N0R's own parts agree .11 across the views on new subjects (C .13–.23, at the low edge),
+    a_new .59 (C .66), M(W) whole .174 (C .186), own .087 (C .094), readable 162 / 40 (C 192 / 37 to 40).
+  - **Δ_K (described):** the real Δ_K (whole +.002, own −.002) lies below N0R's 2.5th percentile (+.0047, +.0013).
+    C's shared part gains less over the whole code than the null's does.
+  - **s / w (described):** N0R's .841 is more than .05 from C's .768, so stage 219's .77 is not within what this
+    null's curved re-encoding reads (N1R .713). Stage 219 is not re-read here.
+  - **What this does and does not say.** In this flow family, curved copies of one content read Δ_J up to about
+    .016 at C's levels, about half the real +.030. The real gain is above that, so re-encoding alone, as modelled
+    here, does not explain it. Still open:
+    - the flow family (one family; named, not tested);
+    - the null's misses (uncalibrated);
+    - and what the extra content is. It may be anatomy, or it may be scan-specific content such as scanner or
+      site. C's own parts agree only .13–.23 across the views on new subjects (stage 188), so they are mostly
+      specific to each scan; and stage 240's FreeSurfer targets are adjusted for log ICV
+      only, not for acquisition (corrected 17:10: first written as "adjusted outside the readout's folds"; that is
+      stage 156's regional scorer, the audit's item 4), so a code that carries the scanner can read FreeSurfer's own
+      scanner shifts as anatomy. Stage 255, a scanner-content check, asks this. (Stage 255, read 17 Dec 19:45: with the acquisition labels removed inside each fold, Δ_J reads +.023 (whole) and +.026 (own), still above this stage's margins.)
+- **Status:** rules written 17 Dec about 10:43; code built 11:11; G1 passes after correction 1; calibration done
+  12:23 (uncalibrated fallback); margin, power and described draws 12:56–16:51; read 16:55: rule J′ stands on both
+  tables, with an uncalibrated null.

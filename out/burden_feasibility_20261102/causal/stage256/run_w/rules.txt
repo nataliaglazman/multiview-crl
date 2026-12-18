@@ -1,0 +1,69 @@
+== Stage 256, ADNI, read again: rule R256 under the old reader O and the repaired reader W (core257)
+-- G3: alignment r T1 1.0000 (best one-voxel shift 0.9564), FLAIR 1.0000 (best one-voxel shift 0.9421)
+-- GO: O reproduces the first job's ruled reads within 3.5e-05, the described ones within 6.2e-05, its gains within 3.5e-05
+-- GW: W held to O's settings equals O within 1.2e-07 on GEO256_214 (11 representations)
+-- 1019 people; own-part reads under O -> W, VENT/MTL/DGM (share of W's fits at its grid's end)
+   T1 components            0.171 -> 0.358 (0.00), 0.100 -> 0.152 (0.00), 0.140 -> 0.169 (0.00)
+   SimCLR features          0.229 -> 0.423 (0.00), 0.176 -> 0.269 (0.00), 0.215 -> 0.242 (0.00)
+   own s42                  0.229 -> 0.406 (0.00), 0.114 -> 0.140 (0.00), 0.115 -> 0.111 (0.00)
+   own s1                   0.209 -> 0.402 (0.00), 0.117 -> 0.140 (0.00), 0.102 -> 0.123 (0.00)
+   own s2                   0.189 -> 0.394 (0.00), 0.114 -> 0.141 (0.00), 0.099 -> 0.114 (0.00)
+   code s42                 0.207 -> 0.397 (0.00), 0.183 -> 0.224 (0.00), 0.160 -> 0.189 (0.00)
+   code s42, FLAIR          0.192 -> 0.364 (0.00), 0.107 -> 0.126 (0.00), 0.097 -> 0.111 (0.00)
+   code s1                  0.207 -> 0.390 (0.00), 0.181 -> 0.225 (0.00), 0.164 -> 0.187 (0.00)
+   code s1, FLAIR           0.188 -> 0.363 (0.00), 0.108 -> 0.128 (0.00), 0.106 -> 0.121 (0.00)
+   code s2                  0.207 -> 0.397 (0.00), 0.179 -> 0.220 (0.00), 0.159 -> 0.184 (0.00)
+   code s2, FLAIR           0.190 -> 0.359 (0.00), 0.104 -> 0.122 (0.00), 0.093 -> 0.111 (0.00)
+-- W's settings, T1 components: MTL gamma 0.001 3%/0.003 22%/0.01 67%/0.03 8%, own scale kept 92%; DGM gamma 0.003 32%/0.01 62%/0.03 5%, own scale kept 70%
+-- boxes chosen, T1 components: MTL O GEO256_214 x60; MTL W GEO256_214 x32, GEO256_145 x9, GEO256_184 x7, GEO256_224 x5; DGM O GEO256_121 x32, GEO256_028 x8; DGM W GEO256_121 x16, GEO256_028 x9, GEO256_057 x5, GEO256_123 x4
+-- W's settings, SimCLR features: MTL gamma 0.0003 18%/0.001 57%/0.003 15%/0.01 10%, own scale kept 75%; DGM gamma 0.0003 40%/0.001 15%/0.003 25%/0.01 20%, own scale kept 68%
+-- boxes chosen, SimCLR features: MTL O GEO256_214 x60; MTL W GEO256_214 x33, GEO256_145 x10, GEO256_184 x10, GEO256_224 x5; DGM O GEO256_121 x40; DGM W GEO256_028 x17, GEO256_123 x7, GEO256_121 x6, GEO256_239 x4
+-- W's settings, own s42: MTL gamma 0.0003 3%/0.001 5%/0.003 20%/0.01 68%/0.03 3%, own scale kept 73%; DGM gamma 0.0003 8%/0.001 5%/0.003 12%/0.01 42%/0.03 32%, own scale kept 57%
+-- boxes chosen, own s42: MTL O GEO256_214 x60; MTL W GEO256_214 x16, GEO256_145 x11, GEO256_085 x11, GEO256_224 x9; DGM O GEO256_121 x40; DGM W GEO256_121 x16, GEO256_063 x5, GEO256_157 x5, GEO256_028 x5
+-- W's settings, own s1: MTL gamma 0.0003 5%/0.001 13%/0.003 18%/0.01 60%/0.03 3%, own scale kept 62%; DGM gamma 0.0003 10%/0.001 10%/0.003 18%/0.01 32%/0.03 30%, own scale kept 50%
+-- boxes chosen, own s1: MTL O GEO256_214 x60; MTL W GEO256_214 x22, GEO256_145 x11, GEO256_224 x7, GEO256_085 x7; DGM O GEO256_028 x24, GEO256_121 x16; DGM W GEO256_028 x14, GEO256_121 x9, GEO256_057 x4, GEO256_157 x4
+-- W's settings, own s2: MTL gamma 0.0003 2%/0.001 10%/0.003 22%/0.01 62%/0.03 5%, own scale kept 80%; DGM gamma 0.0003 22%/0.001 10%/0.003 18%/0.01 35%/0.03 15%, own scale kept 68%
+-- boxes chosen, own s2: MTL O GEO256_214 x60; MTL W GEO256_214 x20, GEO256_145 x15, GEO256_085 x9, GEO256_224 x6; DGM O GEO256_121 x40; DGM W GEO256_121 x16, GEO256_028 x7, GEO256_157 x6, GEO256_063 x4
+-- W's settings, code s42: MTL gamma 0.0003 5%/0.001 15%/0.003 15%/0.01 65%, own scale kept 50%; DGM gamma 0.0003 8%/0.001 30%/0.003 18%/0.01 32%/0.03 12%, own scale kept 52%
+-- boxes chosen, code s42: MTL O GEO256_214 x60; MTL W GEO256_214 x35, GEO256_184 x10, GEO256_145 x8, GEO256_224 x7; DGM O GEO256_028 x40; DGM W GEO256_028 x17, GEO256_123 x9, GEO256_121 x6, GEO256_107 x5
+-- W's settings, code s42, FLAIR: MTL gamma 0.0003 2%/0.001 8%/0.003 28%/0.01 60%/0.03 2%, own scale kept 40%; DGM gamma 0.0003 12%/0.001 20%/0.003 10%/0.01 55%/0.03 2%, own scale kept 42%
+-- boxes chosen, code s42, FLAIR: MTL O GEO256_214 x60; MTL W GEO256_214 x28, GEO256_145 x8, GEO256_224 x7, GEO256_167 x5; DGM O GEO256_028 x40; DGM W GEO256_028 x20, GEO256_121 x8, GEO256_057 x7, GEO256_107 x2
+-- W's settings, code s1: MTL gamma 0.0003 5%/0.001 23%/0.003 17%/0.01 53%/0.03 2%, own scale kept 62%; DGM gamma 0.0003 10%/0.001 18%/0.003 22%/0.01 48%/0.03 2%, own scale kept 40%
+-- boxes chosen, code s1: MTL O GEO256_214 x60; MTL W GEO256_214 x35, GEO256_184 x10, GEO256_145 x8, GEO256_224 x6; DGM O GEO256_028 x32, GEO256_121 x8; DGM W GEO256_028 x16, GEO256_123 x9, GEO256_121 x9, GEO256_239 x2
+-- W's settings, code s1, FLAIR: MTL gamma 0.001 13%/0.003 28%/0.01 57%/0.03 2%, own scale kept 40%; DGM gamma 0.0003 5%/0.001 12%/0.003 12%/0.01 65%/0.03 5%, own scale kept 42%
+-- boxes chosen, code s1, FLAIR: MTL O GEO256_214 x60; MTL W GEO256_214 x29, GEO256_145 x10, GEO256_224 x7, GEO256_167 x5; DGM O GEO256_028 x32, GEO256_121 x8; DGM W GEO256_028 x16, GEO256_121 x13, GEO256_057 x7, GEO256_123 x3
+-- W's settings, code s2: MTL gamma 0.0003 5%/0.001 20%/0.003 17%/0.01 55%/0.03 3%, own scale kept 55%; DGM gamma 0.0003 5%/0.001 20%/0.003 15%/0.01 55%/0.03 5%, own scale kept 52%
+-- boxes chosen, code s2: MTL O GEO256_214 x60; MTL W GEO256_214 x33, GEO256_184 x10, GEO256_145 x8, GEO256_224 x7; DGM O GEO256_028 x40; DGM W GEO256_028 x17, GEO256_123 x9, GEO256_121 x7, GEO256_239 x3
+-- W's settings, code s2, FLAIR: MTL gamma 0.0003 2%/0.001 7%/0.003 35%/0.01 52%/0.03 5%, own scale kept 48%; DGM gamma 0.0003 8%/0.001 8%/0.003 12%/0.01 70%/0.03 2%, own scale kept 55%
+-- boxes chosen, code s2, FLAIR: MTL O GEO256_214 x60; MTL W GEO256_214 x28, GEO256_145 x10, GEO256_224 x7, GEO256_167 x5; DGM O GEO256_028 x32, GEO256_121 x8; DGM W GEO256_028 x17, GEO256_121 x12, GEO256_057 x5, GEO256_123 x4
+-- gains: under W; under O; the shift (W minus O)
+   rule R256, MTL seed 42, code minus stage 218's code: +0.084 [+0.065, +0.103]; +0.069 [+0.050, +0.089]; +0.015 [-0.005, +0.034]
+   rule R256, MTL seed 42, code minus the T1 components: +0.072 [+0.053, +0.091]; +0.083 [+0.062, +0.106]; -0.011 [-0.027, +0.006]
+   rule R256, MTL seed 1, code minus stage 218's code: +0.085 [+0.065, +0.104]; +0.064 [+0.043, +0.085]; +0.021 [+0.002, +0.037]
+   rule R256, MTL seed 1, code minus the T1 components: +0.073 [+0.055, +0.092]; +0.081 [+0.059, +0.101]; -0.008 [-0.025, +0.009]
+   rule R256, MTL seed 2, code minus stage 218's code: +0.079 [+0.059, +0.098]; +0.065 [+0.047, +0.085]; +0.014 [-0.005, +0.029]
+   rule R256, MTL seed 2, code minus the T1 components: +0.068 [+0.049, +0.088]; +0.079 [+0.057, +0.101]; -0.011 [-0.027, +0.005]
+   rule R256, DGM seed 42, code minus stage 218's code: +0.079 [+0.055, +0.102]; +0.044 [+0.016, +0.070]; +0.034 [+0.011, +0.056]
+   rule R256, DGM seed 42, code minus the T1 components: +0.021 [-0.004, +0.044]; +0.020 [-0.004, +0.046]; +0.001 [-0.022, +0.021]
+   rule R256, DGM seed 1, code minus stage 218's code: +0.064 [+0.043, +0.086]; +0.062 [+0.037, +0.087]; +0.002 [-0.023, +0.024]
+   rule R256, DGM seed 1, code minus the T1 components: +0.019 [-0.006, +0.041]; +0.024 [-0.001, +0.047]; -0.005 [-0.030, +0.017]
+   rule R256, DGM seed 2, code minus stage 218's code: +0.070 [+0.046, +0.095]; +0.060 [+0.034, +0.087]; +0.010 [-0.012, +0.032]
+   rule R256, DGM seed 2, code minus the T1 components: +0.015 [-0.011, +0.038]; +0.018 [-0.007, +0.045]; -0.003 [-0.029, +0.018]
+   described, VENT seed 42, code minus stage 218's code: -0.009 [-0.030, +0.011]; -0.022 [-0.042, -0.003]; +0.013 [-0.012, +0.039]
+   described, VENT seed 42, code minus the T1 components: +0.039 [+0.018, +0.060]; +0.035 [+0.014, +0.054]; +0.003 [-0.022, +0.029]
+   described, VENT seed 1, code minus stage 218's code: -0.012 [-0.034, +0.012]; -0.002 [-0.019, +0.014]; -0.010 [-0.033, +0.012]
+   described, VENT seed 1, code minus the T1 components: +0.032 [+0.011, +0.055]; +0.035 [+0.013, +0.056]; -0.003 [-0.029, +0.023]
+   described, VENT seed 2, code minus stage 218's code: +0.003 [-0.017, +0.025]; +0.018 [+0.000, +0.036]; -0.015 [-0.036, +0.008]
+   described, VENT seed 2, code minus the T1 components: +0.038 [+0.017, +0.061]; +0.036 [+0.015, +0.055]; +0.003 [-0.024, +0.028]
+   described, code minus its input features, VENT: s42 -0.026 [-0.043, -0.010]; -0.022 [-0.038, -0.007] | s1 -0.033 [-0.049, -0.017]; -0.022 [-0.040, -0.005] | s2 -0.026 [-0.041, -0.011]; -0.022 [-0.038, -0.008]
+   described, code minus its input features, MTL: s42 -0.045 [-0.058, -0.032]; +0.007 [-0.007, +0.020] | s1 -0.044 [-0.057, -0.032]; +0.005 [-0.009, +0.018] | s2 -0.049 [-0.063, -0.037]; +0.003 [-0.011, +0.017]
+   described, code minus its input features, DGM: s42 -0.053 [-0.075, -0.031]; -0.055 [-0.079, -0.032] | s1 -0.055 [-0.076, -0.033]; -0.051 [-0.075, -0.029] | s2 -0.058 [-0.079, -0.037]; -0.056 [-0.082, -0.030]
+   described, code, T1 side minus FLAIR side, VENT: s42 +0.032 [+0.013, +0.053]; +0.015 [-0.003, +0.035] | s1 +0.027 [+0.008, +0.047]; +0.019 [-0.002, +0.039] | s2 +0.038 [+0.017, +0.060]; +0.016 [-0.004, +0.037]
+   described, code, T1 side minus FLAIR side, MTL: s42 +0.097 [+0.080, +0.116]; +0.076 [+0.059, +0.095] | s1 +0.097 [+0.079, +0.115]; +0.073 [+0.056, +0.092] | s2 +0.098 [+0.081, +0.115]; +0.075 [+0.057, +0.094]
+   described, code, T1 side minus FLAIR side, DGM: s42 +0.078 [+0.056, +0.101]; +0.062 [+0.040, +0.088] | s1 +0.066 [+0.042, +0.090]; +0.058 [+0.032, +0.085] | s2 +0.072 [+0.049, +0.098]; +0.066 [+0.041, +0.093]
+   described, SimCLR features minus the T1 components, VENT: +0.065 [+0.043, +0.086]; +0.058 [+0.038, +0.076]
+   described, SimCLR features minus the T1 components, MTL: +0.117 [+0.099, +0.137]; +0.076 [+0.056, +0.098]
+   described, SimCLR features minus the T1 components, DGM: +0.073 [+0.045, +0.098]; +0.075 [+0.050, +0.099]
+rule R256 MTL: STANDS: O "kept (3 of 3 seeds)", W "kept (3 of 3 seeds)"; seeds with a clear change 0; at the grid's end: T1 components 0.00, own s42 0.00, own s1 0.00, own s2 0.00, code s42 0.00, code s1 0.00, code s2 0.00
+rule R256 DGM: STANDS: O "not kept (0 of 3 seeds)", W "not kept (0 of 3 seeds)"; seeds with a clear change 0; at the grid's end: T1 components 0.00, own s42 0.00, own s1 0.00, own s2 0.00, code s42 0.00, code s1 0.00, code s2 0.00
+VERDICT R256 read again (margin 0.03): MTL kept (3 of 3 seeds) under W, kept (3 of 3 seeds) under O: stands; DGM not kept (0 of 3 seeds) under W, not kept (0 of 3 seeds) under O: stands; what follows: the two-view code on SimCLR's features is proposed as the study's ADNI box code, and training SimCLR itself with the two-view loss can be proposed, with its own rules; the user decides

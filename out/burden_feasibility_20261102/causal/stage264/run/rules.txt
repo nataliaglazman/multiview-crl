@@ -1,0 +1,6 @@
+== Stage 264: 1121 fitting people, 431 read people, 256 boxes; G1 the files the rules name; G2, G5 passed; G3 rebuilt (0 near ties); G4 236 boxes, largest difference 2.2e-16
+rule R264: TRAINING RAISES SEED AGREEMENT (GRID-LIMITED) (margin 0.05): s42 +0.328 [+0.323, +0.341] more, s1 +0.339 [+0.331, +0.350] more, s2 +0.342 [+0.334, +0.352] more; 228 boxes (left out 28); grid-limited by ['twin']
+-- matched A: trained 0.954, twins 0.616; k median 1 (0-4)
+-- whole A (the figure's measure): trained 0.755, twins 0.580; kept directions, median: trained s42 25, trained s1 25.5, trained s2 25, twin s42 2, twin s1 2, twin s2 2
+-- first direction r: trained 0.914, twins 0.685 (shuffled 0.094, 0.093); other-box share: trained 0.077, twins 0.388
+-- stage 221's reader, matched d(s): s42 +0.329, s1 +0.339, s2 +0.342

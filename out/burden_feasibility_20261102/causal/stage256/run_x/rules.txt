@@ -1,0 +1,28 @@
+== Stage 256, ADNI: the adopted two-view code exported for everyone in the bank (rule R256x)
+-- head, seed 42: fitted on 1121 people, stopped on 275; best at step 2600 (the first job's 2400), held-back loss 4.149 (4.156), match rate 0.599 (0.597; chance 0.0036)
+-- head, seed 1: fitted on 1121 people, stopped on 275; best at step 2700 (the first job's 2400), held-back loss 4.160 (4.154), match rate 0.596 (0.597; chance 0.0036)
+-- head, seed 2: fitted on 1121 people, stopped on 275; best at step 2700 (the first job's 2700), held-back loss 4.158 (4.149), match rate 0.598 (0.600; chance 0.0036)
+-- GX, seed 42: the file is its head's code within 8.2e-06 of a unit's spread; test people match 0.664 (chance 0.0064)
+-- GX, seed 1: the file is its head's code within 7.7e-06 of a unit's spread; test people match 0.661 (chance 0.0064)
+-- GX, seed 2: the file is its head's code within 8.5e-06 of a unit's spread; test people match 0.663 (chance 0.0064)
+-- GW: W held to O's settings equals O within 5.7e-13 on GEO256_214 (6 representations)
+-- GR: the re-read's reads of the three cross-fitted codes again: O within 0.0e+00, W within 0.0e+00
+-- described, under O, VENT/MTL/DGM, here against the first job's same-split heads: export s42 0.218 (0.216), 0.189 (0.188), 0.170 (0.169); export s1 0.206 (0.202), 0.184 (0.182), 0.146 (0.158); export s2 0.213 (0.210), 0.187 (0.185), 0.160 (0.166)
+-- 1019 people; own-part reads under O -> W, VENT/MTL/DGM (share of W's fits at its grid's end)
+   code s42     0.207 -> 0.397 (0.00), 0.183 -> 0.224 (0.00), 0.160 -> 0.189 (0.00)
+   code s1      0.207 -> 0.390 (0.00), 0.181 -> 0.225 (0.00), 0.164 -> 0.187 (0.00)
+   code s2      0.207 -> 0.397 (0.00), 0.179 -> 0.220 (0.00), 0.159 -> 0.184 (0.00)
+   export s42   0.218 -> 0.404 (0.00), 0.189 -> 0.226 (0.00), 0.170 -> 0.188 (0.00)
+   export s1    0.206 -> 0.396 (0.00), 0.184 -> 0.227 (0.00), 0.146 -> 0.194 (0.00)
+   export s2    0.213 -> 0.405 (0.00), 0.187 -> 0.229 (0.00), 0.160 -> 0.182 (0.00)
+   rule R256x, VENT seed 42, export minus the adopted code: under W +0.007 [-0.005, +0.019] -> level; under O +0.011 [-0.003, +0.026]
+   rule R256x, VENT seed 1, export minus the adopted code: under W +0.006 [-0.004, +0.017] -> level; under O -0.001 [-0.015, +0.014]
+   rule R256x, VENT seed 2, export minus the adopted code: under W +0.009 [-0.006, +0.023] -> level; under O +0.006 [-0.008, +0.020]
+   rule R256x, MTL seed 42, export minus the adopted code: under W +0.002 [-0.007, +0.011] -> level; under O +0.006 [-0.002, +0.014]
+   rule R256x, MTL seed 1, export minus the adopted code: under W +0.002 [-0.007, +0.012] -> level; under O +0.002 [-0.007, +0.012]
+   rule R256x, MTL seed 2, export minus the adopted code: under W +0.009 [-0.002, +0.019] -> level; under O +0.008 [-0.001, +0.018]
+   rule R256x, DGM seed 42, export minus the adopted code: under W -0.001 [-0.017, +0.014] -> level; under O +0.011 [-0.003, +0.024]
+   rule R256x, DGM seed 1, export minus the adopted code: under W +0.007 [-0.007, +0.020] -> level; under O -0.018 [-0.037, -0.001]
+   rule R256x, DGM seed 2, export minus the adopted code: under W -0.002 [-0.017, +0.013] -> level; under O +0.002 [-0.012, +0.017]
+-- files: s42.npz 101784268 bytes b4ac65540f54; head_s42.pt 8914707 bytes d6d62914d5bb; s1.npz 101784264 bytes 81175d16216e; head_s1.pt 8914700 bytes b7c77691ad75; s2.npz 101784264 bytes 6ea26e386cc0; head_s2.pt 8914700 bytes f48d5ba9061a
+VERDICT R256x (margin 0.03, under W): ACCEPTED; what follows: other stages load the adopted code from the exports folder's s{seed}.npz; head_s{seed}.pt codes new people

@@ -1,0 +1,23 @@
+layers260.py 481e003fdb45
+warm (root) 24d2c6355401 warm (stage228) 9a37181e57fe export228 e39d2e2c8bc3 adni_width (cluster) 04369a9e05ec
+C: trained 4 steps with the root's warm.py and exported
+layers_C.log:GATE E passes [{"units": 512, "constant_units": 0, "constant_recomputed_spread": 0.0, "min_corr": 1.0, "max_rms_over_sd": 0.0, "median_rms_over_sd": 0.0, "max_abs": 0.0
+layers_C.log:Cmap100: width 4096 -> 100, variance kept 1.000 / 1.000
+layers_C.log:Cpool100: width 448 -> 100, variance kept 1.000 / 1.000
+layers_C.log:Chidden100: width 100 -> 100, variance kept 1.000 / 1.000
+layers_C.log:Ccode100: width 512 -> 100, variance kept 1.000 / 1.000
+layers_E.log:GATE E passes [{"units": 512, "constant_units": 0, "constant_recomputed_spread": 0.0, "min_corr": 1.0, "max_rms_over_sd": 0.0, "median_rms_over_sd": 0.0, "max_abs": 0.0
+layers_E.log:Emap100: width 4096 -> 100, variance kept 1.000 / 1.000
+layers_E.log:Ecode100: width 512 -> 100, variance kept 1.000 / 1.000
+a second call refuses
+Cmap100: (2, 64, 64) (2, 32, 64) (2, 32, 64) ok
+Cpool100: (2, 64, 64) (2, 32, 64) (2, 32, 64) ok
+Chidden100: (2, 64, 64) (2, 32, 64) (2, 32, 64) ok
+Ccode100: (2, 64, 64) (2, 32, 64) (2, 32, 64) ok
+Cfull: (2, 64, 512) (2, 32, 512) (2, 32, 512) ok
+Emap100: (2, 64, 64) (2, 32, 64) (2, 32, 64) ok
+Ecode100: (2, 64, 64) (2, 32, 64) (2, 32, 64) ok
+Efull: (2, 64, 512) (2, 32, 512) (2, 32, 512) ok
+C gate E passes {} min corr 1.0 max rms/sd 0.0 widths {'map': 4096, 'pool': 448, 'hidden': 100, 'code': 512}
+E gate E passes {} min corr 1.0 max rms/sd 0.0 widths {'map': 4096, 'code': 512}
+CHECK LAYERS PASSES

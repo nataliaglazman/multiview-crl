@@ -2,7 +2,8 @@
 
 Claimed 17 Dec 10:28 by session c9201e90, started by desktop session 772b0187 for the normalization issue of the
 17 Dec audit of a Codex review. The user's words to this session: "Submit it" (11:46, to submitting `burden-s248`).
-Read 13:05: R248a "partly different", R248b "near"; the training arm is the user's choice.
+Read 13:05: R248a "partly different", ~~R248b "near"~~ [withdrawn 17 Dec 22:28: correction 1, at the end]; the
+training arm is the user's choice.
 
 **The issue.** The recipe rebuilds its batches every 500 steps (`--code-batches 500 --code-neighbours 31`): each
 batch becomes an anchor and its 31 nearest training subjects in the current code. The rebuild computes that code with
@@ -184,14 +185,17 @@ code is in the cluster's trainer copies (stage 220's `warm.py`, lines 1997–200
   - **O .48–.68 (median .60).** Training's batches shared about 60% of their 31 with the intended neighbours. Gauge
     noise keeps 30 of 31 in every run (N_b .968), so the neighbour sets are not fragile here: the change is the stored
     gauge's. Share of subjects with O ≤ .5: .02–.55 (median .13).
-  - **K 20–33 (median 23.5; intended 16; gauge noise 16).** The swapped-in subjects sat just beyond the intended
-    neighbourhood. By R248b's words, "near" in 9 of 10 runs (seed 67: K 33).
+  - **K 20–33 (median 23.5; intended 16; gauge noise 16).** ~~The swapped-in subjects sat just beyond the intended
+    neighbourhood. By R248b's words, "near" in 9 of 10 runs (seed 67: K 33).~~ [withdrawn 17 Dec 22:28: correction 1.
+    In the 9 runs whose median subject keeps 16 or more of its 31, K is set by the kept neighbours. In seed 67
+    (median O .484), K 33 is the rank of one of the median subject's nearest swapped-in subjects, not of the rest.]
   - Gauge offsets: median mean shift .15 SD in each view (90th percentile .53 T1, .42 FLAIR); median SD ratio .90 /
     .84 (10th percentile .43 / .40, 90th 1.68 / 1.37).
   - Cross-view top-1 among all 2,000 training subjects: stored .42–.92, recomputed .62–.82, with no consistent
     direction.
   - **Expectation** (C "same", O ≥ .8): wrong. The paper's synthetic code batches were built in the stored gauge too.
-    At step 20,000 about 60% of each batch was the intended 31 nearest, and the rest sat just beyond them. So "an
+    At step 20,000 about 60% of each batch was the intended 31 nearest~~, and the rest sat just beyond them~~
+    [withdrawn 17 Dec 22:28: correction 1]. So "an
     anchor and its 31 nearest subjects in the current code" describes them only approximately. Whether that changes
     any synthetic finding is not measured here; stage 78 found the stored statistics change one evaluation verdict of
     55.
@@ -211,10 +215,14 @@ code is in the cluster's trainer copies (stage 220's `warm.py`, lines 1997–200
   shares 22–25 of its 31 with its 31 nearest in the recomputed code. The gauge's own noise keeps 29–30 (N_b
   .935–.968), so the change comes from the stored statistics, not from the fragility of 31-neighbour sets. No
   checkpoint comes near "mostly different": the share of subjects with O ≤ .5 is at most .021 (median .002).
-- **R248b: "near."** K is 16–19 (mean rank 17.0–19.9; 75th percentile 17–22), against 16 for the intended batches
-  and 16 under gauge noise. The swapped-in subjects sat just beyond the intended 31, in the next few ranks.
+- **R248b: "near" by its letter; withdrawn as a reading (correction 1, 17 Dec 22:28).** K is 16–19 (mean rank
+  17.0–19.9; 75th percentile 17–22), against 16 for the intended batches and 16 under gauge noise. ~~The swapped-in
+  subjects sat just beyond the intended 31, in the next few ranks.~~ [withdrawn 17 Dec 22:28: correction 1. Once a
+  subject keeps 16 of its 31, K lies between 16 and 47 minus the number kept wherever the swapped-in subjects sit.
+  K 16–19 says only that the intended neighbours that dropped out were mostly the outer ones.]
 - **What follows (fixed at 10:40):** described; the training arm is the user's choice.
-- **Expectation** ("mostly different", K about 40–150): wrong. On ADNI the stored gauge moves the batches less than
+- **Expectation** ("mostly different", K about 40–150): wrong [17 Dec 22:28, correction 1: its K part cannot be read
+  apart from O]. On ADNI the stored gauge moves the batches less than
   it does on the synthetic bank (C: O .48–.68, K 20–33).
 - **Described.**
   - Step 20,000 of A: O .742 and K 18 in all three seeds. B (stage 131's finals): O .71, .81, .74; K 19, 17, 17. B
@@ -231,10 +239,12 @@ code is in the cluster's trainer copies (stage 220's `warm.py`, lines 1997–200
   - Gauge offsets (A): median mean shift .12–.40 SD (T1) and .12–.38 (FLAIR); median SD ratio .67–1.05 and .66–1.02.
   - Cross-view top-1 among all 1,121 training subjects: stored .128–.999 with no trend; recomputed .61–.67 at step
     2,000 and .98 or more from step 6,000 in every seed.
-- **What it means.** On ADNI the recipe's code batches were close to the intended ones. About three quarters of each
-  batch was the subject's 31 nearest in the exported code, and the rest came from just beyond them. The stored
-  gauge's large effect is on the logs' running-gauge evaluation lines. Its effect on which subjects trained together
-  is smaller and steady: about a quarter of each batch, swapped for the next few ranks. Why a gauge error that
+- **What it means.** ~~On ADNI the recipe's code batches were close to the intended ones.~~ About three quarters of
+  each batch was the subject's 31 nearest in the exported code~~, and the rest came from just beyond them~~. The
+  stored gauge's large effect is on the logs' running-gauge evaluation lines. Its effect on which subjects trained
+  together is smaller and steady: about a quarter of each batch~~, swapped for the next few ranks~~. [withdrawn
+  17 Dec 22:28: correction 1. Where the swapped quarter came from is not measured here; stage 258 measures it.]
+  Why a gauge error that
   collapses cross-view top-1 leaves the batches nearly in place is not tested here. Top-1 is a fine match between the
   two views (each subject's T1 code must be nearer its own FLAIR code than all 1,120 others' FLAIR codes), while a
   batch is a coarse neighbourhood in both views' codes joined. Whether rebuilding in the recomputed gauge changes any
@@ -262,3 +272,43 @@ If the reading calls for it, the arm that rebuilds the neighbours from the recom
 - **Scoring:** stage 220's `remedies220.py` comparisons with G in X's place: S (seed agreement), A and F (anatomy), V
   (the T1–FLAIR match), B (memorisation) described. Its rules and expectation would be written after stage 248 is
   read and before anything is built.
+
+### Correction 1 (17 Dec 22:28, desktop session 25b1445a; the user: "Correct and measure")
+
+A Codex review said this stage's conclusion that the swapped-in neighbours sat nearby has a mathematical flaw. Desktop
+session 25b1445a checked it; the flaw is real.
+
+- **Why K cannot see the swapped-in subjects.** K is, per subject, the median of the recomputed-code ranks of its 31
+  stored-gauge neighbours: the 16th smallest of 31 ranks (`median_rank_per_subject`). The kept neighbours (those also
+  among its 31 recomputed-gauge neighbours) have ranks 1–31; the swapped-in ones have ranks of 32 or more. So when a
+  subject keeps s ≥ 16, its 16th smallest rank is a kept neighbour's, between 16 and 47 − s, wherever the 31 − s
+  swapped-in subjects sit (rank 32 or rank 1,100). With 31 neighbours, O ≤ .5 means s ≤ 15.
+- **On ADNI that held for nearly every subject.** At each of the 33 checkpoints at most 2.1% of subjects kept 15 or
+  fewer (`share_overlap_le_half` .000–.021), and every K (16–19) lies inside the range the median overlap alone allows
+  (16 to 22–25). So K ≤ 31 followed from R248a's overlaps. "Far" (K ≥ 112) could have read only if more than half
+  the subjects kept 15 or fewer, close to R248a's "mostly different": R248b was not a separate test. The gauge noise's
+  K_b (16) and the mean rank and 75th percentile above (over subjects, of the same per-subject median) are bound the
+  same way.
+- **Checked** with `median_rank_per_subject` on made-up ranks: 23 kept at ranks 1–23 and 8 swapped-in placed at 32–39,
+  40–47, 100–107, 560–567 or 1,100–1,107 read 16 every time; 23 kept at ranks 9–31 with 8 at 1,000–1,007 read 24
+  (47 − 23).
+- **What K does show:** the median subject kept 16 of its nearest 16–19, so the intended neighbours that dropped out
+  were mostly the outer ones.
+- **Synthetic C:** the same in 9 of 10 runs. In seed 67 (median O .484; 55% of subjects keep 15 or fewer), K 33 is the
+  rank of one of the median subject's nearest swapped-in subjects, not of the rest.
+- **Withdrawn where they stand:** R248b's reading and "the swapped-in subjects sat just beyond the intended 31"
+  (Reading); "close to the intended ones", "the rest came from just beyond them" and "swapped for the next few ranks"
+  (What it means); C's "near in 9 of 10 runs" and "the rest sat just beyond them"; the same claim in section 8's row
+  and in stage 253's notes (its background and the reason behind its expectation, before any stage 253 result). The
+  13:05 entry of `HANDOFF_log.md` keeps its words; a dated entry records this correction.
+- **Stands:** R248a "partly different" (22–25 of 31 kept; gauge noise 29–30), the gates, O against the top-1
+  collapse, training's drift T and the gauge offsets.
+- **What follows does not change:** fixed at 10:40, it was "described; the arm is the user's choice" for any reading
+  but "far", and the user chose the arm (stage 253). Where the swapped-in quarter sat is stage 258's question.
+- **The same review's other figure** (scan matching 13.9% to 98.3% from recomputing the statistics, with identical
+  weights) is this stage's CV seed 42 at step 6,000 on all 1,121 training subjects (`run/score.json`), described
+  above. ADNI exports recompute the gauge (G2), so it touches the logs' evaluation lines and the batches, not exports.
+- **Measured by stage 258 (read 17 Dec 23:39): R258 "near".** The swapped-in subjects sat at median rank 41–48 at
+  the 27 rule checkpoints (nine in ten within 64–94), 1.035–1.051 times the subject's 31st-nearest distance; the
+  gauge's own noise swaps at 33, training's drift over 2,000 steps at 40–55. So the withdrawn sentence holds, now
+  measured: three quarters of each batch kept, the swapped-in quarter from just beyond the intended 31.

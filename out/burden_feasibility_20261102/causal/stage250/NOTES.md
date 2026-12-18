@@ -85,8 +85,10 @@ it stands, and the stage's row in section 8 of `HANDOFF.md` changes with it.
    blames. So a gain would not show that memorising was the cause. The trainer's log gives the spread in both arms.
    The arm that would separate the two, the same 20,000 subjects with each batch drawn from the 310 nearest
    (`--code-neighbours 310`), is named here and not run. It is worth running only after a gain.
-3. **Fewer passes.** The steps are the same, so each subject is seen about 32 times, not 320. Too little training would
-   lower every factor, not one own part. The last loss and cross-view agreement are listed for both arms.
+3. **Fewer passes.** The steps are the same, so each subject is seen about 32 times, not 320. ~~Too little training
+   would lower every factor, not one own part.~~ [withdrawn 18 Dec, after the result: burden is learned last, so a code
+   stopped early lacks that one own part; see Readings] The last loss and cross-view agreement are listed for both
+   arms.
 
 **Did the arm do its job?** (described) The gap between training and test subjects in finding the other view, .073 in
 the reference, should shrink. If it does not, more subjects did not reduce memorisation here, and C4's evidence says so.
@@ -195,7 +197,9 @@ status.
 `causal/stage250/`: `size_check.py`, `grow_bank.py` (renders the bank and runs the gates), `job_bank.sh`, `job.sh`,
 `submit.sh` (`bank`, then `train`; `DRY=1` prints and submits nothing), `wait.sh`, `scoring_view.sh` (the folder of
 links), `score.sh`, `summary.py` (rule R), and tests of `grow_bank.py` and `summary.py`. On the cluster: `stage250/`,
-the bank, and runs named `…_fixedpos_n20k_abl_codebatch_predict1_c8_20k_a100_sN`.
+the bank, and runs named `…_fixedpos_n20k_abl_codebatch_predict1_c8_20k_a100_sN`. Results: `summary.txt` (rule R),
+`a.json` and `detect.json` (the two readings), and `describe.py` with `describe.txt` (the described checks, written
+after rule R was read).
 
 #### Built and tested (17 Dec, 13:00–15:50; nothing submitted)
 
@@ -263,4 +267,56 @@ the bank, and runs named `…_fixedpos_n20k_abl_codebatch_predict1_c8_20k_a100_s
 - **Training, submitted 17 Dec 15:56** under the same OK: `burden-s250-a` and `burden-s250-b`. Both wait in the queue,
   because every A100 is in use. `wait.sh train` runs on the PC, copies the codes back and scores them. If it stops,
   start it again with `bash causal/stage250/wait.sh train`.
-- **Rule R: not read yet.**
+- **The runs (17–18 Dec).** `burden-s250-a` ran 22:45–03:23 on dgxa100-b; `burden-s250-b` started 23:01 on dgxa100-c.
+  Both machines hold A100s. All ten logs end in DONE, and the PC's copies of the ten checkpoints and records have the
+  cluster's checksums.
+  - **One restart, which changed nothing.** At 03:23 Run:ai's scheduler moved job b to dgxa100-b ("bin packing"). Seeds
+    11 and 14 had finished. Seeds 12, 13 and 15, at about steps 17,300, 19,400 and 18,600, began again from step 0, as
+    the rules ask for a run that stops. They ended at 07:28, 07:13 and 07:04.
+  - The first attempts' last lines survive in those three logs: 70 lines, one an evaluation printed to 16 digits. Each
+    equals the second attempt's line at the same step. So one seed gives the same run on two A100 machines.
+  - Each new run's recorded settings equal its reference run's, but for the bank and the output folder (`describe.txt`,
+    part 1).
+- **Rule R, read 18 Dec 07:50: ten times the subjects does not make the matched width reliable. C4 stands, with this
+  control added (draft A).** K = 4 of 10 complete on 20,000 subjects (s7, s8, s10, s14), against 6 of 10 on 2,000. The
+  reference re-reads as 6 and 5, as required. The linear reading agrees: 3 of 10 hold (s8, s10, s14), against 5 of 10.
+  - Chance (`describe.txt`, part 4). A true rate of .9 gives 4 or fewer of 10 in .015% of cases, and .8 in .6%. The
+    exact 95% interval for the rate is .12 to .74. The two arms do not differ (Fisher p = .66).
+  - The pairs (described). 3 seeds gained (s7, s8, s14) and 5 lost (s6, s11, s12, s13, s15); s10 is complete in both
+    and s9 in neither. Eight of ten seeds changed sides, so a seed's success does not carry over to another training
+    set.
+- **Did the arm do its job? Yes** (described). The new codes find a training subject's other view as often as a test
+  subject's (difference -.003; reference +.073). Memorising is gone, and the failures are not.
+- **The plain explanations.**
+  1. Chance: read above.
+  2. Closer neighbours: the batches were tighter, as calculated. Spread at the last step, 20,000 against 2,000
+     subjects: anatomy .37 against .50, lesion position .36 against .46, burden .59 against .57. There was no gain, so
+     the separating arm is not needed.
+  3. Fewer passes: **not excluded. It limits the reading**, as follows.
+- **The new codes had not settled at step 20,000** (described; `describe.txt`, parts 2 and 3).
+  - The sign the rules named for too little training, every factor lower, is absent. In the six failures the other own
+    parts read as well as in the reference's failures or better (ventricle .86 against .72, thickness .87 against .80,
+    lr .93 against .86).
+  - That sign was badly chosen, and the sentence is withdrawn where it stands. Burden is the factor learned last, and on
+    20,000 subjects it enters later. The trainer's own reading of burden first passes .75 at steps 10,000, 12,000,
+    14,000 and 18,000 in the four complete codes, and never in the other six (s13 comes nearest: .748 at step 18,000).
+    On 2,000 subjects it passes .75 between steps 6,000 and 12,000 in all ten.
+  - From step 18,000 to 20,000 the trainer's evaluations still rose by .014 on average (reference .003).
+  - What the six failures lack: burden's own part in five (R² -.05 to .37; three at .15 or under) and sulcal's in one
+    (s11, .38 / .44). The reference's four failures keep more of burden (.34–.52) and lose some of ventricle, lr and
+    sulcal.
+  - So the result holds for equal steps only. Whether the six would learn burden with more steps is not known. s14 sat
+    at .53–.60 from step 10,000 to 16,000 and then rose to .87; s6, s9 and s15 have been flat since step 12,000.
+- **C4's wording** (amended after the result; the drafts above stay as written). Draft A, with the condition named:
+  - Claim: "No change to training makes the matched width reliable, and neither does ten times the training subjects at
+    the same number of steps."
+  - Added evidence: "On 20,000 training subjects in place of 2,000, 4 of 10 are complete (linear 3 of 10), against 6 of
+    10 (5 of 10) at the same seeds, steps and GPU type. The codes no longer find training subjects' other views more
+    often than test subjects' (difference 0, against .07), and still fail (stage 250)."
+  - Status: "FROZEN. One bank, 5–10 seeds per variant; one larger training set, each subject seen about 32 times, not
+    320. Those codes were still improving at the last step and learn burden later; longer training on the larger set
+    was not tried: say so."
+- **By-product for claim C5** (described). ρ1 orders 17 of 21 holder–failure pairs rightly on the new codes (25 of 25 on
+  the reference). The new code with the lowest ρ1 (s12, .15) holds no burden at all.
+- **What follows.** By the rules nothing more is trained. A longer run on the 20,000 subjects would answer the open
+  point. It needs its own rules and the user's OK, and is not started.

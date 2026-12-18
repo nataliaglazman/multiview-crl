@@ -1,0 +1,91 @@
+== Stage 254, ADNI: the old reader (O) against the repaired one (N), and a box with its middle parcels; 1014 subjects; margins 0.020 and 0.020
+-- gates: G1 T1 1.9e-16, FLAIR 1.3e-15; G2 4.4e-16 and the same pyramid; G3 T1 5.3e-13, FLAIR 5.0e-13; G4 passed
+-- T1 own reads (MTL/DGM/VENT/THICK/WMH): O 0.107/0.144/0.182/-0.008/0.191; O1 0.134/0.167/0.347/-0.007/0.191; BG 0.134/0.168/0.201/-0.004/0.295; B 0.160/0.179/0.374/0.016/0.295; X 0.171/0.238/0.401/0.033/0.276; P 0.177/0.267/0.398/0.041/0.262; Y 0.168/0.228/0.399/0.053/0.276
+   T1 own B-O   MTL +0.054 [+0.039, +0.068], DGM +0.035 [+0.016, +0.054], VENT +0.192 [+0.169, +0.215], THICK +0.024 [+0.007, +0.041], WMH +0.104 [+0.044, +0.165]
+   T1 own BG-O  MTL +0.027 [+0.017, +0.038], DGM +0.024 [+0.010, +0.039], VENT +0.019 [+0.008, +0.030], THICK +0.004 [-0.011, +0.020], WMH +0.104 [+0.044, +0.165]
+   T1 own O1-O  MTL +0.027 [+0.017, +0.039], DGM +0.023 [+0.007, +0.038], VENT +0.165 [+0.144, +0.186], THICK +0.001 [-0.015, +0.016], WMH +0.000 [+0.000, +0.000]
+   T1 own X-B   MTL +0.011 [+0.003, +0.018], DGM +0.059 [+0.040, +0.077], VENT +0.027 [+0.009, +0.044], THICK +0.017 [-0.003, +0.035], WMH -0.019 [-0.045, +0.006]
+   T1 own P-B   MTL +0.016 [+0.007, +0.026], DGM +0.088 [+0.067, +0.109], VENT +0.024 [+0.007, +0.040], THICK +0.025 [+0.002, +0.045], WMH -0.033 [-0.060, -0.004]
+   T1 own P-X   MTL +0.006 [-0.001, +0.012], DGM +0.029 [+0.016, +0.042], VENT -0.003 [-0.019, +0.013], THICK +0.008 [-0.004, +0.019], WMH -0.013 [-0.028, +0.000]
+   T1 own P-Y   MTL +0.008 [+0.002, +0.014], DGM +0.039 [+0.023, +0.053], VENT -0.001 [-0.018, +0.014], THICK -0.012 [-0.025, +0.002], WMH -0.013 [-0.028, +0.000]
+   T1 own Y-X   MTL -0.002 [-0.004, -0.001], DGM -0.009 [-0.015, -0.003], VENT -0.002 [-0.005, +0.002], THICK +0.020 [+0.008, +0.031], WMH +0.000 [+0.000, +0.000]
+-- T1 raw reads (MTL/DGM/VENT/THICK/WMH): O 0.260/0.361/0.637/0.074/0.452; O1 0.293/0.378/0.729/0.075/0.452; BG 0.300/0.380/0.658/0.082/0.536; B 0.335/0.416/0.761/0.101/0.536; X 0.394/0.560/0.806/0.150/0.552; P 0.409/0.572/0.811/0.157/0.552; Y 0.392/0.556/0.807/0.178/0.552
+   T1 raw B-O   MTL +0.075 [+0.055, +0.097], DGM +0.056 [+0.031, +0.081], VENT +0.124 [+0.103, +0.142], THICK +0.027 [+0.002, +0.051], WMH +0.085 [+0.045, +0.123]
+   T1 raw BG-O  MTL +0.040 [+0.021, +0.059], DGM +0.019 [+0.002, +0.036], VENT +0.021 [+0.013, +0.029], THICK +0.008 [-0.012, +0.028], WMH +0.085 [+0.045, +0.123]
+   T1 raw O1-O  MTL +0.033 [+0.020, +0.048], DGM +0.018 [+0.002, +0.033], VENT +0.091 [+0.075, +0.108], THICK +0.001 [-0.017, +0.020], WMH +0.000 [+0.000, +0.000]
+   T1 raw X-B   MTL +0.060 [+0.046, +0.074], DGM +0.143 [+0.123, +0.164], VENT +0.045 [+0.035, +0.054], THICK +0.050 [+0.024, +0.072], WMH +0.016 [-0.021, +0.055]
+   T1 raw P-B   MTL +0.075 [+0.058, +0.091], DGM +0.156 [+0.136, +0.177], VENT +0.050 [+0.041, +0.058], THICK +0.056 [+0.031, +0.080], WMH +0.016 [-0.021, +0.055]
+   T1 raw P-X   MTL +0.015 [+0.006, +0.024], DGM +0.012 [+0.004, +0.021], VENT +0.005 [+0.000, +0.010], THICK +0.007 [-0.007, +0.019], WMH +0.000 [+0.000, +0.000]
+   T1 raw P-Y   MTL +0.017 [+0.009, +0.025], DGM +0.016 [+0.008, +0.024], VENT +0.004 [-0.001, +0.010], THICK -0.021 [-0.036, -0.005], WMH +0.000 [+0.000, +0.000]
+   T1 raw Y-X   MTL -0.002 [-0.005, +0.001], DGM -0.004 [-0.007, -0.000], VENT +0.001 [-0.002, +0.003], THICK +0.028 [+0.014, +0.041], WMH +0.000 [+0.000, +0.000]
+   T1 settings O: alpha largest 0.87 (measures read above .02: 0.93), smallest 0.06; gamma smallest 0.12, largest 0.03; kept 0.00; weights 1.00/0.00/0.00
+   T1 settings O1: alpha largest 0.85 (measures read above .02: 0.85), smallest 0.02; gamma smallest 0.29, largest 0.00; kept 0.00; weights 1.00/0.00/0.00
+   T1 settings BG: alpha largest 0.02 (measures read above .02: 0.00), smallest 0.00; gamma smallest 0.03, largest 0.71; kept 0.85; weights 1.00/0.00/0.00
+   T1 settings B: alpha largest 0.00 (measures read above .02: 0.00), smallest 0.00; gamma smallest 0.00, largest 0.82; kept 0.85; weights 1.00/0.00/0.00
+   T1 settings X: alpha largest 0.00 (measures read above .02: 0.00), smallest 0.00; gamma smallest 0.01, largest 0.66; kept 0.88; weights 0.76/0.24/0.00
+   T1 settings P: alpha largest 0.00 (measures read above .02: 0.00), smallest 0.00; gamma smallest 0.02, largest 0.65; kept 0.87; weights 0.64/0.16/0.20
+   T1 settings Y: alpha largest 0.00 (measures read above .02: 0.00), smallest 0.00; gamma smallest 0.02, largest 0.68; kept 0.88; weights 0.72/0.23/0.04
+-- FLAIR own reads (MTL/DGM/VENT/THICK/WMH): O 0.053/0.072/0.182/-0.011/0.214; O1 0.057/0.074/0.345/-0.019/0.214; BG 0.069/0.072/0.197/0.021/0.342; B 0.070/0.088/0.371/0.007/0.342; X 0.081/0.112/0.422/0.019/0.390; P 0.087/0.131/0.420/0.027/0.418; Y 0.085/0.114/0.427/0.039/0.438
+   FLAIR own B-O   MTL +0.017 [+0.005, +0.028], DGM +0.016 [+0.005, +0.027], VENT +0.189 [+0.169, +0.211], THICK +0.018 [-0.003, +0.037], WMH +0.128 [+0.065, +0.192]
+   FLAIR own BG-O  MTL +0.015 [+0.006, +0.025], DGM -0.001 [-0.012, +0.011], VENT +0.016 [+0.003, +0.027], THICK +0.032 [+0.015, +0.050], WMH +0.128 [+0.065, +0.192]
+   FLAIR own O1-O  MTL +0.004 [-0.006, +0.014], DGM +0.002 [-0.007, +0.010], VENT +0.163 [+0.145, +0.180], THICK -0.007 [-0.025, +0.011], WMH +0.000 [+0.000, +0.000]
+   FLAIR own X-B   MTL +0.012 [+0.005, +0.018], DGM +0.024 [+0.014, +0.034], VENT +0.051 [+0.036, +0.065], THICK +0.013 [-0.006, +0.029], WMH +0.048 [+0.005, +0.094]
+   FLAIR own P-B   MTL +0.017 [+0.007, +0.029], DGM +0.042 [+0.029, +0.055], VENT +0.049 [+0.035, +0.064], THICK +0.020 [+0.002, +0.038], WMH +0.076 [+0.029, +0.125]
+   FLAIR own P-X   MTL +0.006 [-0.002, +0.014], DGM +0.019 [+0.008, +0.027], VENT -0.002 [-0.008, +0.004], THICK +0.008 [-0.006, +0.022], WMH +0.028 [-0.018, +0.069]
+   FLAIR own P-Y   MTL +0.002 [-0.006, +0.010], DGM +0.016 [+0.005, +0.027], VENT -0.006 [-0.012, -0.000], THICK -0.011 [-0.026, +0.004], WMH -0.020 [-0.061, +0.018]
+   FLAIR own Y-X   MTL +0.004 [-0.001, +0.010], DGM +0.002 [-0.006, +0.010], VENT +0.004 [-0.000, +0.009], THICK +0.019 [+0.005, +0.033], WMH +0.048 [+0.010, +0.089]
+-- FLAIR raw reads (MTL/DGM/VENT/THICK/WMH): O 0.221/0.283/0.618/0.051/0.499; O1 0.227/0.291/0.699/0.089/0.499; BG 0.263/0.323/0.646/0.112/0.580; B 0.266/0.347/0.727/0.114/0.580; X 0.340/0.463/0.797/0.143/0.613; P 0.353/0.472/0.803/0.156/0.651; Y 0.339/0.462/0.801/0.150/0.639
+   FLAIR raw B-O   MTL +0.045 [+0.029, +0.059], DGM +0.064 [+0.043, +0.083], VENT +0.109 [+0.094, +0.127], THICK +0.063 [+0.038, +0.086], WMH +0.081 [+0.044, +0.118]
+   FLAIR raw BG-O  MTL +0.043 [+0.031, +0.054], DGM +0.040 [+0.022, +0.055], VENT +0.028 [+0.019, +0.036], THICK +0.061 [+0.034, +0.087], WMH +0.081 [+0.044, +0.118]
+   FLAIR raw O1-O  MTL +0.006 [-0.006, +0.019], DGM +0.008 [-0.004, +0.020], VENT +0.081 [+0.065, +0.097], THICK +0.037 [+0.013, +0.061], WMH +0.000 [+0.000, +0.000]
+   FLAIR raw X-B   MTL +0.075 [+0.061, +0.089], DGM +0.117 [+0.097, +0.134], VENT +0.069 [+0.058, +0.080], THICK +0.029 [+0.007, +0.049], WMH +0.033 [+0.006, +0.063]
+   FLAIR raw P-B   MTL +0.088 [+0.071, +0.104], DGM +0.126 [+0.105, +0.144], VENT +0.075 [+0.064, +0.086], THICK +0.041 [+0.018, +0.064], WMH +0.072 [+0.044, +0.103]
+   FLAIR raw P-X   MTL +0.013 [+0.003, +0.022], DGM +0.009 [-0.002, +0.019], VENT +0.006 [+0.002, +0.011], THICK +0.012 [-0.002, +0.027], WMH +0.038 [+0.017, +0.060]
+   FLAIR raw P-Y   MTL +0.014 [+0.004, +0.023], DGM +0.010 [-0.001, +0.021], VENT +0.002 [-0.003, +0.006], THICK +0.006 [-0.010, +0.022], WMH +0.013 [-0.012, +0.037]
+   FLAIR raw Y-X   MTL -0.001 [-0.008, +0.006], DGM -0.001 [-0.007, +0.004], VENT +0.004 [+0.001, +0.008], THICK +0.007 [-0.009, +0.023], WMH +0.026 [+0.004, +0.049]
+   FLAIR settings O: alpha largest 0.75 (measures read above .02: 0.79), smallest 0.13; gamma smallest 0.22, largest 0.04; kept 0.00; weights 1.00/0.00/0.00
+   FLAIR settings O1: alpha largest 0.85 (measures read above .02: 0.84), smallest 0.02; gamma smallest 0.26, largest 0.01; kept 0.00; weights 1.00/0.00/0.00
+   FLAIR settings BG: alpha largest 0.00 (measures read above .02: 0.00), smallest 0.00; gamma smallest 0.08, largest 0.65; kept 0.78; weights 1.00/0.00/0.00
+   FLAIR settings B: alpha largest 0.00 (measures read above .02: 0.00), smallest 0.00; gamma smallest 0.03, largest 0.68; kept 0.81; weights 1.00/0.00/0.00
+   FLAIR settings X: alpha largest 0.00 (measures read above .02: 0.00), smallest 0.00; gamma smallest 0.05, largest 0.65; kept 0.77; weights 0.76/0.24/0.00
+   FLAIR settings P: alpha largest 0.00 (measures read above .02: 0.00), smallest 0.00; gamma smallest 0.08, largest 0.63; kept 0.69; weights 0.57/0.15/0.28
+   FLAIR settings Y: alpha largest 0.00 (measures read above .02: 0.00), smallest 0.00; gamma smallest 0.07, largest 0.67; kept 0.75; weights 0.62/0.22/0.16
+   T1 own ST29SV: O 0.099, B 0.144, X 0.185, P 0.159, Y 0.185; folds with a left/right box: O 5/0, B 5/0
+   T1 own ST88SV: O 0.100, B 0.152, X 0.188, P 0.159, Y 0.188; folds with a left/right box: O 5/0, B 5/0
+   T1 own ST12SV: O 0.164, B 0.191, X 0.216, P 0.253, Y 0.205; folds with a left/right box: O 5/0, B 5/0
+   T1 own ST71SV: O 0.104, B 0.232, X 0.260, P 0.299, Y 0.260; folds with a left/right box: O 5/0, B 0/5
+   T1 own ST24CV: O 0.152, B 0.181, X 0.190, P 0.196, Y 0.181; folds with a left/right box: O 5/0, B 5/0
+   T1 own ST24TA: O 0.089, B 0.108, X 0.089, P 0.096, Y 0.082; folds with a left/right box: O 5/0, B 5/0
+   T1 own ST83CV: O 0.031, B 0.085, X 0.112, P 0.110, Y 0.112; folds with a left/right box: O 5/0, B 0/5
+   T1 own ST83TA: O 0.026, B 0.051, X 0.066, P 0.070, Y 0.064; folds with a left/right box: O 5/0, B 1/4
+   T1 own ST44CV: O 0.187, B 0.214, X 0.213, P 0.192, Y 0.213; folds with a left/right box: O 5/0, B 5/0
+   T1 own ST44TA: O 0.250, B 0.262, X 0.268, P 0.268, Y 0.268; folds with a left/right box: O 5/0, B 5/0
+   T1 own ST103CV: O 0.005, B 0.165, X 0.147, P 0.153, Y 0.147; folds with a left/right box: O 5/0, B 0/5
+   T1 own ST103TA: O 0.068, B 0.138, X 0.146, P 0.184, Y 0.146; folds with a left/right box: O 5/0, B 0/5
+   T1 own ST61SV: O 0.028, B 0.147, X 0.208, P 0.208, Y 0.208; folds with a left/right box: O 0/5, B 5/0
+   T1 own ST120SV: O 0.056, B 0.134, X 0.226, P 0.214, Y 0.206; folds with a left/right box: O 0/5, B 3/2
+   T1 own ST16SV: O 0.080, B 0.116, X 0.168, P 0.213, Y 0.168; folds with a left/right box: O 0/5, B 3/2
+   T1 own ST75SV: O 0.084, B 0.103, X 0.111, P 0.292, Y 0.111; folds with a left/right box: O 0/5, B 0/5
+   T1 own ST53SV: O 0.219, B 0.241, X 0.311, P 0.314, Y 0.303; folds with a left/right box: O 0/5, B 2/3
+   T1 own ST112SV: O 0.248, B 0.253, X 0.335, P 0.333, Y 0.335; folds with a left/right box: O 0/5, B 0/5
+   T1 own ST42SV: O 0.170, B 0.216, X 0.270, P 0.270, Y 0.265; folds with a left/right box: O 0/5, B 5/0
+   T1 own ST101SV: O 0.192, B 0.197, X 0.263, P 0.248, Y 0.220; folds with a left/right box: O 0/5, B 4/1
+   T1 own ST37SV: O -0.006, B 0.333, X 0.330, P 0.335, Y 0.324; folds with a left/right box: O 0/0, B 0/5
+   T1 own ST96SV: O -0.008, B 0.334, X 0.332, P 0.333, Y 0.318; folds with a left/right box: O 0/0, B 0/5
+   T1 own ST30SV: O -0.003, B 0.194, X 0.201, P 0.204, Y 0.203; folds with a left/right box: O 0/0, B 5/0
+   T1 own ST89SV: O -0.004, B 0.225, X 0.235, P 0.231, Y 0.235; folds with a left/right box: O 0/0, B 0/5
+   T1 own ST127SV: O 0.016, B 0.348, X 0.431, P 0.434, Y 0.430; folds with a left/right box: O 0/0, B 0/0
+   T1 own ST9SV: O 0.539, B 0.565, X 0.590, P 0.580, Y 0.590; folds with a left/right box: O 0/0, B 0/0
+   T1 own lobe:frontal: O -0.021, B 0.039, X 0.037, P 0.038, Y 0.037; folds with a left/right box: O 2/1, B 2/1
+   T1 own lobe:parietal: O 0.008, B 0.065, X 0.101, P 0.090, Y 0.155; folds with a left/right box: O 2/1, B 0/1
+   T1 own lobe:occipital: O -0.003, B -0.039, X -0.019, P -0.013, Y -0.025; folds with a left/right box: O 2/1, B 2/3
+   T1 own lobe:temporal: O -0.017, B -0.000, X 0.017, P 0.064, Y 0.059; folds with a left/right box: O 2/1, B 2/3
+   T1 own ST128SV: O 0.191, B 0.295, X 0.276, P 0.262, Y 0.276; folds with a left/right box: O 5/0, B 4/1
+-- N's own grid: not at its end
+rule R254a MTL: N - O +0.054 [+0.039, +0.068] -> understates
+rule R254a DGM: N - O +0.035 [+0.016, +0.054] -> understates
+rule R254a VENT: N - O +0.192 [+0.169, +0.215] -> understates
+rule R254b MTL: P - X +0.006 [-0.001, +0.012]; P - Y +0.008 [+0.002, +0.014] -> no gain of m
+rule R254b DGM: P - X +0.029 [+0.016, +0.042]; P - Y +0.039 [+0.023, +0.053] -> the middle scales add
+rule R254b VENT: P - X -0.003 [-0.019, +0.013]; P - Y -0.001 [-0.018, +0.014] -> no gain of m
+READING: R254a MTL: understates; DGM: understates; VENT: understates | R254b MTL: no gain of m; DGM: the middle scales add; VENT: no gain of m | the pyramid: reopened

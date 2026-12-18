@@ -1,0 +1,72 @@
+Name:                               burden-s259-b
+ID:                                 27d7f839-5a0a-44cb-b07b-6b43cebd3132
+Type:                               Training
+Phase:                              Running
+Created At:                         2026-12-18T09:44:09Z
+Updated At:                         2026-12-18T13:20:06Z
+Project:                            nglazman
+Department:                         neuro
+Submitted By:                       natalia.glazman@kcl.ac.uk
+Priority:                           low (40)
+Category:                           Train
+Preemptible:                        true
+Current Node Pool:                  default
+Requested Node Pool:                default
+Image:                              aicregistry:5000/nglazman:multiview-crl
+Labels:                             [run.ai/converted-from-native:true,
+                                     project:nglazman,
+                                     createdBy:Job,
+                                     run.ai/category:Train,
+                                     run.ai/control-plane-managed:true,
+                                     workloadKind:Training,
+                                     release:burden-s259-b,
+                                     run.ai/top-owner-uid:27d7f839-5a0a-44cb-b07b-6b43cebd3132,
+                                     run.ai/workload:true,
+                                     app:job,
+                                     priorityClassName:low,
+                                     run.ai/workload-id:27d7f839-5a0a-44cb-b07b-6b43cebd3132,
+                                     run.ai/project:4514575,
+                                     kai.scheduler/preemptibility:preemptible,
+                                     workloadName:burden-s259-b]
+Annotations:                        [run.ai/submitted-by:natalia.glazman@kcl.ac.uk,
+                                     runai-submit-command:runai training standard submit burden-s259-b --project nglazman --image aicregistry:5000/nglazman:multiview-crl --run-as-user --large-shm --cpu-memory-request 64G --cpu-memory-limit 128G --host-path path=/nfs,mount=/nfs,readwrite --node-type A100 --gpu-devices-request 1 --cpu-core-request 16 --cpu-core-limit 32 --command -- bash -c 'cd /nfs/home/nglazman/crl-2/multiview-crl && bash out/burden_feasibility_20261102/stage259/job.sh 11 12 13 14 15 >> out/burden_feasibility_20261102/logs/stage259_b.log 2>&1',
+                                     workloadId:27d7f839-5a0a-44cb-b07b-6b43cebd3132]
+Environment Variables:              []
+
+
+Compute Resources
+
+ Resource              Requested   Limit       Allocated  
+──────────────────────────────────────────────────────────
+ GPU Compute           1.00        1.00        1.00       
+ CPU Cores             16.00       32.00       16.00      
+ GPU Memory                                    42949M     
+ CPU Memory            64G         128G        64G        
+
+
+Pods
+
+  Running Pods:                       1/1
+ Name                 Node             Phase            Completed At     Node Pool       
+─────────────────────────────────────────────────────────────────────────────────────────
+ burden-s259-b-jbghw  dgxa100-b        Running                           default         
+
+
+Events
+
+ Date & Timestamp           Event            Event Issuer     Component                                              Details                                                                                                                    
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ 2026-12-18T09:44:13Z       Pipelined        runai-scheduler  burden-s259-b-ndgrk                                    Pod runai-nglazman/burden-s259-b-ndgrk was pipelined to node dgxa100-c                                                     
+ 2026-12-18T09:44:45Z       Scheduled        runai-scheduler  burden-s259-b-ndgrk                                    Successfully assigned pod runai-nglazman/burden-s259-b-ndgrk to node dgxa100-c at node-pool default                        
+ 2026-12-18T09:44:46Z       Bound            binder           burden-s259-b-ndgrk                                    Pod bound successfully to node dgxa100-c                                                                                   
+ 2026-12-18T09:44:46Z       Pulled           kubelet          burden-s259-b-ndgrk                                    Container image "aicregistry:5000/nglazman:multiview-crl" already present on machine and can be accessed by the pod        
+ 2026-12-18T09:44:46Z       Created          kubelet          burden-s259-b-ndgrk                                    Container created                                                                                                          
+ 2026-12-18T09:44:47Z       Started          kubelet          burden-s259-b-ndgrk                                    Container started                                                                                                          
+ 2026-12-18T10:09:24Z       Killing          kubelet          burden-s259-b-ndgrk                                    Stopping container burden-s259-b                                                                                           
+ 2026-12-18T10:09:24Z       Pipelined        runai-scheduler  burden-s259-b-ndgrk                                    Pod runai-nglazman/burden-s259-b-ndgrk was pipelined to node dgxa100-b                                                     
+ 2026-12-18T10:09:24Z       Evict            runai-scheduler  pg-burden-s259-b-84f8daec-e453-40b8-9be3-b2f05a1e0121  Pod runai-nglazman/burden-s259-b-ndgrk was preempted and rescheduled due to bin packing (resource consolidation) procedure 
+ 2026-12-18T10:09:35Z       Scheduled        runai-scheduler  burden-s259-b-jbghw                                    Successfully assigned pod runai-nglazman/burden-s259-b-jbghw to node dgxa100-b at node-pool default                        
+ 2026-12-18T10:09:35Z       Created          kubelet          burden-s259-b-jbghw                                    Container created                                                                                                          
+ 2026-12-18T10:09:35Z       Bound            binder           burden-s259-b-jbghw                                    Pod bound successfully to node dgxa100-b                                                                                   
+ 2026-12-18T10:09:35Z       Pulled           kubelet          burden-s259-b-jbghw                                    Container image "aicregistry:5000/nglazman:multiview-crl" already present on machine and can be accessed by the pod        
+ 2026-12-18T10:09:36Z       Started          kubelet          burden-s259-b-jbghw                                    Container started                                                                                                          

@@ -1,0 +1,80 @@
+Stage 251: does the loss or the network carry the wide autoencoder's anatomy lead on ADNI? (rules in causal/stage251/NOTES.md)
+subjects: {'train': 710, 'heldout': 272}; readable measures: whole 192, own 37; missing exports: none
+seeds loaded: {'c512': 3, 'ae512': 3, 'E512': 3, 'P512': 3, 'E512_10k': 3, 'P512_10k': 3, 'P512_best': 3, 'U512': 3, 'ae512_untrained': 3}
+
+gate R (stage 187's M for c512 and ae512, within 0.002): passes (whole heldout: c512 0.181832 (stage 187 0.181832), ae512 0.240432 (stage 187 0.240432); own heldout: c512 0.118369 (stage 187 0.118369), ae512 0.184586 (stage 187 0.184586); whole all: c512 0.198875 (stage 187 0.198875), ae512 0.259399 (stage 187 0.259399); own all: c512 0.157863 (stage 187 0.157863), ae512 0.228235 (stage 187 0.228235))
+gate T (at least two seeds): E512 passes, P512 passes, c512 passes, ae512 passes
+gate L (each arm trained): E512 passes (s42 training InfoNCE 1.801 → 0.005, s1 training InfoNCE 2.494 → 0.004, s2 training InfoNCE 1.809 → 0.004); P512 passes (s42 training reconstruction 0.737 → 0.174, s1 training reconstruction 0.747 → 0.169, s2 training reconstruction 0.739 → 0.167)
+
+G = M(ae512) − M(c512), held out: whole +0.0586 [+0.0404, +0.0786]; own +0.0662 [+0.0460, +0.0874]
+PIECES (held out; carries: Δ ≥ .03, interval above 0, every seed of the first code above every seed of the second; none: |Δ| ≤ .01, interval within ±.03; reverses: the mirror of carries; part: anything else):
+   Δ_net = M(E512) − M(c512), whole: +0.0458 [+0.0312, +0.0598] → CARRIES; seeds E512 0.2231 0.2262 0.2309 | c512 0.1772 0.1794 0.1882
+   Δ_net = M(E512) − M(c512), own: +0.0691 [+0.0516, +0.0848] → CARRIES; seeds E512 0.1750 0.1880 0.1954 | c512 0.1164 0.1170 0.1265
+   Δ_loss = M(P512) − M(E512), whole: +0.0037 [-0.0065, +0.0146] → NONE; seeds P512 0.2226 0.2311 0.2384 | E512 0.2231 0.2262 0.2309
+   Δ_loss = M(P512) − M(E512), own: +0.0001 [-0.0143, +0.0117] → NONE; seeds P512 0.1733 0.1893 0.1913 | E512 0.1750 0.1880 0.1954
+   Δ_pipe = M(ae512) − M(P512), whole: +0.0091 [-0.0071, +0.0232] → NONE; seeds ae512 0.2374 0.2411 0.2431 | P512 0.2226 0.2311 0.2384
+   Δ_pipe = M(ae512) − M(P512), own: -0.0030 [-0.0132, +0.0129] → NONE; seeds ae512 0.1811 0.1876 0.1918 | P512 0.1733 0.1893 0.1913
+
+READING: THE NETWORK
+   the network: InfoNCE on a layout-keeping encoder keeps anatomy that C's network drops at width; the wide comparison of stages 175 and 187 compared networks, not only objectives. Fix: the autoencoder's encoder becomes the ADNI contrastive encoder at width, once E512's seed agreement and memorisation are read. Next: where C's network drops it, without training (c512's 24³ map averaged to 6³, its 448 pooled values, its 100 hidden units and its code, each cut to the same number of principal components, the same readout); the prediction term's share (c512 with --predict-weight 0) only if the layers do not settle it
+
+described:
+   M, whole (192 measures), held out | all: c512 0.1818 (0.142–0.210) | 0.1989; ae512 0.2404 (0.205–0.266) | 0.2594; E512 0.2276 (0.191–0.252) | 0.2313; P512 0.2313 (0.192–0.257) | 0.2525; E512_10k 0.2363 (0.197–0.262) | 0.2441; P512_10k 0.2335 (0.195–0.259) | 0.2443; P512_best 0.2296 (0.190–0.257) | 0.2374; U512 0.0710 (0.031–0.094) | 0.0714; ae512_untrained 0.1205 (0.083–0.146) | 0.1211
+   pieces, whole, all 982 subjects: Δ_net +0.0325 [+0.0247, +0.0404]; Δ_loss +0.0212 [+0.0135, +0.0293]; Δ_pipe +0.0069 [+0.0013, +0.0123]; G +0.0605 [+0.0529, +0.0696]
+   each seed's M, whole, held out | all: c512_s42 0.1794 | 0.1961; c512_s1 0.1772 | 0.2012; c512_s2 0.1882 | 0.1998; ae512_s42 0.2374 | 0.2574; ae512_s1 0.2411 | 0.2591; ae512_s2 0.2431 | 0.2622; E512_s42 0.2262 | 0.2299; E512_s1 0.2309 | 0.2321; E512_s2 0.2231 | 0.2313; P512_s42 0.2384 | 0.2544; P512_s1 0.2311 | 0.2537; P512_s2 0.2226 | 0.2498; E512_10k_s42 0.2344 | 0.2417; E512_10k_s1 0.2354 | 0.2432; E512_10k_s2 0.2387 | 0.2469; P512_10k_s42 0.2380 | 0.2450; P512_10k_s1 0.2325 | 0.2454; P512_10k_s2 0.2288 | 0.2424; P512_best_s42 0.2340 | 0.2389; P512_best_s1 0.2288 | 0.2380; P512_best_s2 0.2234 | 0.2342; U512_s42 0.0628 | 0.0663; U512_s1 0.0666 | 0.0644; U512_s2 0.0791 | 0.0869; ae512_untrained_s42 0.1207 | 0.1230; ae512_untrained_s1 0.1366 | 0.1341; ae512_untrained_s2 0.1011 | 0.1016
+   E512_10k − E512, whole: held out +0.0087 [+0.0026, +0.0142]; all +0.0128 [+0.0091, +0.0165]
+   P512_10k − P512, whole: held out +0.0021 [-0.0016, +0.0053]; all -0.0082 [-0.0106, -0.0062]
+   P512_best − P512, whole: held out -0.0018 [-0.0076, +0.0024]; all -0.0151 [-0.0183, -0.0126]
+   E512 − U512, whole: held out +0.1567 [+0.1367, +0.1773]; all +0.1599 [+0.1496, +0.1688]
+   ae512 − ae512_untrained, whole: held out +0.1200 [+0.1032, +0.1388]; all +0.1383 [+0.1309, +0.1483]
+   M, own (37 measures), held out | all: c512 0.1184 (0.086–0.143) | 0.1579; ae512 0.1846 (0.146–0.217) | 0.2282; E512 0.1874 (0.150–0.214) | 0.2161; P512 0.1876 (0.151–0.210) | 0.2311; E512_10k 0.1893 (0.154–0.214) | 0.2243; P512_10k 0.1787 (0.144–0.203) | 0.2157; P512_best 0.1688 (0.134–0.194) | 0.2040; U512 0.0165 (-0.011–0.031) | 0.0270; ae512_untrained 0.0439 (0.016–0.060) | 0.0633
+   pieces, own, all 982 subjects: Δ_net +0.0583 [+0.0472, +0.0670]; Δ_loss +0.0149 [+0.0075, +0.0223]; Δ_pipe -0.0029 [-0.0079, +0.0043]; G +0.0704 [+0.0609, +0.0801]
+   each seed's M, own, held out | all: c512_s42 0.1265 | 0.1611; c512_s1 0.1164 | 0.1632; c512_s2 0.1170 | 0.1557; ae512_s42 0.1811 | 0.2291; ae512_s1 0.1918 | 0.2325; ae512_s2 0.1876 | 0.2284; E512_s42 0.1750 | 0.2109; E512_s1 0.1954 | 0.2195; E512_s2 0.1880 | 0.2179; P512_s42 0.1913 | 0.2299; P512_s1 0.1893 | 0.2341; P512_s2 0.1733 | 0.2277; E512_10k_s42 0.1759 | 0.2186; E512_10k_s1 0.1934 | 0.2263; E512_10k_s2 0.1923 | 0.2276; P512_10k_s42 0.1776 | 0.2108; P512_10k_s1 0.1837 | 0.2211; P512_10k_s2 0.1709 | 0.2163; P512_best_s42 0.1663 | 0.1999; P512_best_s1 0.1716 | 0.2054; P512_best_s2 0.1641 | 0.2039; U512_s42 0.0041 | 0.0195; U512_s1 0.0152 | 0.0294; U512_s2 0.0205 | 0.0326; ae512_untrained_s42 0.0347 | 0.0568; ae512_untrained_s1 0.0578 | 0.0803; ae512_untrained_s2 0.0315 | 0.0524
+   E512_10k − E512, own: held out +0.0019 [-0.0066, +0.0079]; all +0.0081 [+0.0039, +0.0126]
+   P512_10k − P512, own: held out -0.0089 [-0.0147, -0.0029]; all -0.0154 [-0.0188, -0.0118]
+   P512_best − P512, own: held out -0.0188 [-0.0254, -0.0124]; all -0.0271 [-0.0319, -0.0232]
+   E512 − U512, own: held out +0.1710 [+0.1444, +0.2006]; all +0.1891 [+0.1738, +0.2050]
+   ae512 − ae512_untrained, own: held out +0.1407 [+0.1191, +0.1682]; all +0.1649 [+0.1531, +0.1794]
+   20 units, stage 222 (not matched), E − C, InfoNCE on the autoencoder's encoder against C (the network): whole held out -0.0276 [-0.0403, -0.0153], all -0.0248 [-0.0324, -0.0163]; own held out +0.0178 [+0.0026, +0.0351], all +0.0200 [+0.0099, +0.0295]
+   20 units, stage 222 (not matched), A − C, reconstruction alone on C's network: whole held out -0.0447 [-0.0590, -0.0287], all -0.0306 [-0.0401, -0.0203]; own held out -0.0354 [-0.0507, -0.0151], all -0.0339 [-0.0433, -0.0237]
+   20 units, stage 187, ae20 − c20 (the gap at 20 units; points): whole held out -0.0059, all +0.0079; own held out -0.0067, all +0.0169
+   logs (step: top-1 new / training, held-out InfoNCE; held-out reconstruction; training terms):
+      adni_n4_96_codebatch_predict0_c512_20k_j3_aeenc_s42: gpu Tesla V100-SXM2-32GB, 32768 MiB
+      adni_n4_96_codebatch_predict0_c512_20k_j3_aeenc_s42 step 0: top-1 0.916 / 0.931, held-out 1.774
+      adni_n4_96_codebatch_predict0_c512_20k_j3_aeenc_s42 step 50: global 1.801
+      adni_n4_96_codebatch_predict0_c512_20k_j3_aeenc_s42 step 10000: top-1 0.998 / 0.995, held-out 0.104; global 0.007
+      adni_n4_96_codebatch_predict0_c512_20k_j3_aeenc_s42 step 20000: top-1 0.996 / 0.996, held-out 0.178; global 0.005
+      adni_n4_96_codebatch_predict0_c512_20k_j3_aeenc_s1: gpu Tesla V100-SXM2-32GB, 32768 MiB
+      adni_n4_96_codebatch_predict0_c512_20k_j3_aeenc_s1 step 0: top-1 0.871 / 0.913, held-out 1.908
+      adni_n4_96_codebatch_predict0_c512_20k_j3_aeenc_s1 step 50: global 2.494
+      adni_n4_96_codebatch_predict0_c512_20k_j3_aeenc_s1 step 10000: top-1 0.998 / 0.995, held-out 0.098; global 0.006
+      adni_n4_96_codebatch_predict0_c512_20k_j3_aeenc_s1 step 20000: top-1 0.991 / 1.000, held-out 0.190; global 0.004
+      adni_n4_96_codebatch_predict0_c512_20k_j3_aeenc_s2: gpu Tesla V100-SXM2-32GB, 32768 MiB
+      adni_n4_96_codebatch_predict0_c512_20k_j3_aeenc_s2 step 0: top-1 0.895 / 0.913, held-out 1.722
+      adni_n4_96_codebatch_predict0_c512_20k_j3_aeenc_s2 step 50: global 1.809
+      adni_n4_96_codebatch_predict0_c512_20k_j3_aeenc_s2 step 10000: top-1 1.000 / 0.993, held-out 0.096; global 0.007
+      adni_n4_96_codebatch_predict0_c512_20k_j3_aeenc_s2 step 20000: top-1 1.000 / 0.996, held-out 0.175; global 0.004
+      adni_n4_96_codebatch_predict0_c512_20k_j3_aerecon_s42: gpu Tesla V100-SXM2-32GB, 32768 MiB
+      adni_n4_96_codebatch_predict0_c512_20k_j3_aerecon_s42 step 0: top-1 0.916 / 0.931, held-out 1.774; held-out reconstruction 0.74822
+      adni_n4_96_codebatch_predict0_c512_20k_j3_aerecon_s42 step 50: global 5.879 recon 0.737
+      adni_n4_96_codebatch_predict0_c512_20k_j3_aerecon_s42 step 10000: top-1 0.007 / 0.009, held-out 6.820; held-out reconstruction 0.29371; global 6.900 recon 0.214
+      adni_n4_96_codebatch_predict0_c512_20k_j3_aerecon_s42 step 20000: top-1 0.004 / 0.007, held-out 6.847; held-out reconstruction 0.30970; global 6.928 recon 0.174
+      adni_n4_96_codebatch_predict0_c512_20k_j3_aerecon_s42: best held-out reconstruction at step 8000
+      adni_n4_96_codebatch_predict0_c512_20k_j3_aerecon_s1: gpu Tesla V100-SXM2-32GB, 32768 MiB
+      adni_n4_96_codebatch_predict0_c512_20k_j3_aerecon_s1 step 0: top-1 0.871 / 0.913, held-out 1.908; held-out reconstruction 0.74247
+      adni_n4_96_codebatch_predict0_c512_20k_j3_aerecon_s1 step 50: global 6.157 recon 0.747
+      adni_n4_96_codebatch_predict0_c512_20k_j3_aerecon_s1 step 10000: top-1 0.007 / 0.004, held-out 7.080; held-out reconstruction 0.29143; global 7.145 recon 0.210
+      adni_n4_96_codebatch_predict0_c512_20k_j3_aerecon_s1 step 20000: top-1 0.005 / 0.002, held-out 7.185; held-out reconstruction 0.30906; global 7.175 recon 0.169
+      adni_n4_96_codebatch_predict0_c512_20k_j3_aerecon_s1: best held-out reconstruction at step 8000
+      adni_n4_96_codebatch_predict0_c512_20k_j3_aerecon_s2: gpu Tesla V100-SXM2-32GB, 32768 MiB
+      adni_n4_96_codebatch_predict0_c512_20k_j3_aerecon_s2 step 0: top-1 0.895 / 0.913, held-out 1.722; held-out reconstruction 0.74268
+      adni_n4_96_codebatch_predict0_c512_20k_j3_aerecon_s2 step 50: global 6.052 recon 0.739
+      adni_n4_96_codebatch_predict0_c512_20k_j3_aerecon_s2 step 10000: top-1 0.015 / 0.002, held-out 7.044; held-out reconstruction 0.29369; global 7.042 recon 0.209
+      adni_n4_96_codebatch_predict0_c512_20k_j3_aerecon_s2 step 20000: top-1 0.009 / 0.000, held-out 7.108; held-out reconstruction 0.31226; global 7.056 recon 0.167
+      adni_n4_96_codebatch_predict0_c512_20k_j3_aerecon_s2: best held-out reconstruction at step 8000
+      adni_n4_96_codebatch_predict1_c512_20k_j3_s42 step 20000: top-1 0.715 / 0.996, held-out 1.610; global 0.012 predict 0.221
+      adni_n4_96_codebatch_predict1_c512_20k_j3_s1 step 20000: top-1 0.804 / 0.998, held-out 1.385; global 0.012 predict 0.213
+      adni_n4_96_codebatch_predict1_c512_20k_j3_s2 step 20000: top-1 0.836 / 1.000, held-out 1.204; global 0.013 predict 0.210
+      ae96_u512_s42: best validation loss T1 0.23974 FLAIR 0.29446
+      ae96_u512_s1: best validation loss T1 0.24046 FLAIR 0.29107
+      ae96_u512_s2: best validation loss T1 0.24045 FLAIR 0.29166

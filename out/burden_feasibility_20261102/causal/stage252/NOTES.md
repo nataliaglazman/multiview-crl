@@ -161,3 +161,66 @@ task came from that session, not from the user, so nothing here is submitted wit
 - **Submitted 17 Dec 15:50 with the user's OK** ("Submit it"): `burden-s252`, one V100 on dgx1-c.
 - **Cost (an estimate):** one GPU for 1.5 to 2 hours. A network takes about 0.1 s a scan on the PC's RTX 3090; most of the
   time goes to reading the 1 mm scans and to 4,352 kernel readouts on 16–32 cores.
+
+### Stage 252 read (17 Dec, 17:15)
+
+- **Run.** `burden-s252` ran 15:50–16:57 on one V100 (dgx1-c). Every gate passes: the bar is stage 235's (largest difference
+  3.6e-16), the networks' features are the PC's (9.7e-05 of their spread), raw VENT reads .65 to .68 (T1 .64). `score.json`,
+  `rules.txt` and the log are in `run/`; no subject ID (checked again here). The verdict recomputed from `score.json` is the
+  same.
+- **R252: MAE reads MTL better; SimCLR reads MTL and DGM better; anatomix neither.** (own-part reads; gains with paired 95%
+  intervals)
+
+  | | MTL read | above the bar (.100) | above its twin | DGM read | above the bar (.140) | above its twin |
+  |---|---|---|---|---|---|---|
+  | anatomix | .092 | −.008 [−.024, +.010] | +.062 | .166 | +.026 [+.004, +.048] | +.130 |
+  | MAE | **.162** | +.062 [+.049, +.077] | +.103 [+.088, +.120] | .181 | +.041 [+.021, +.062] | +.055 [+.034, +.076] |
+  | SimCLR | **.173** | +.073 [+.057, +.088] | +.114 [+.096, +.132] | **.191** | +.051 [+.028, +.073] | +.065 [+.041, +.087] |
+
+- **The expectation ("none") was wrong.**
+- **Described.**
+  - MTL is read from the same box (214, left) in every fold by the bar, MAE and SimCLR, so the gain is not a change of box.
+    Each of the two levels alone passes the bar's mark on MTL (.160 to .173).
+  - Channels averaged over the box read about as much: MAE .159 and .176, SimCLR .176 and .215 (MTL, DGM).
+  - VENT: MAE .214, SimCLR .249, the bar .171.
+- **How far it holds.**
+  - **MTL is the firm part.** Two separately trained networks agree. The T1 box with the whole brain beside it reads .118
+    (stage 241, the same readout, 1,014 subjects), still .04 to .055 below them.
+  - **SimCLR's DGM pass is at the margin,** at 8 mm only (4 mm reads .184). The T1 box with the whole brain reads .170
+    (stage 241), so about .02 of the gain is left beyond context.
+  - **Reach is not excluded yet.** Half of a group's measures lie on the other side from the box, and a network sees beyond
+    its box. `reach252.py` tests this on made-up scans (the public MNI template, bent at random). A trial of 60 scans only
+    shows that it runs. The full run (1,000) was started on the PC at 17:15: `reach252.log`, `reach252.json`. **Not read.** *Read 17 Dec 18:33, below: the MTL gain is not reach.*
+  - **The readout is shared with stage 254's question.** If R254a reads "understates", this comparison needs a re-read.
+  - **T1 only.** FLAIR was not read, and two-view training needs it.
+- **What follows (the rule):** starting the two-view training from MAE or SimCLR is worth proposing, with its own rules; the
+  user decides. Suggested: SimCLR (the highest read in both groups), first as a small T1–FLAIR code on its frozen features,
+  with those features as the floor to beat and FLAIR read too.
+
+#### The reach check, read 17 Dec 18:33 (`reach252.json`: 1,000 made-up people, no ADNI data)
+
+Each made-up person is the public MNI template bent at random, so the left and right sides vary apart. The table gives how
+much of the local size changes (R²) one box's features read: inside the box, and on the other side of the brain.
+
+| | T1 components | MAE 4 mm | SimCLR 4 mm | MAE 8 mm | SimCLR 8 mm |
+|---|---|---|---|---|---|
+| left MTL box (214), inside | .72 | .83 | .84 | .79 | .86 |
+| left MTL box, other side | .00 | .00 | .00 | .21 | −.01 |
+| DGM boxes (121 / 28), inside | .68 / .76 | .78 / .81 | .80 / .82 | .75 / .77 | .84 / .83 |
+| DGM boxes, other side | −.02 / .01 | .02 / .03 | .01 / .05 | .22 / .24 | .16 / .14 |
+
+- **MTL: reach does not explain the gain.** Both networks read MTL at 4 mm, where box 214 sees nothing of the right side. There
+  they read the inside of the box better than the T1 components do.
+- **DGM: reach may explain SimCLR's pass.** It was read at 8 mm, where the box sees the other side. At 4 mm, where it hardly
+  does, SimCLR reads DGM .184: +.044, short of the .05 mark.
+
+#### Re-read by stage 257 (18 Dec 15:03; rules and reads in `causal/stage257/NOTES.md`, "Read: V6 under A4 and A5")
+
+- **One verdict changes: MAE on DGM, "not better" → "better" (changes clearly).** Stage 257 re-read R252 with the repaired
+  box reader W (stage 254's reader, gamma up to .3, a box per measure). MAE − T1 components on DGM: +.041 under the old
+  reader, +.076 [+.056, +.097] under W (shift +.035 [+.015, +.055]); MAE − random twin +.083 [+.063, +.103]. Both pass
+  the .05 margin.
+- **The other five stand:** MAE MTL and SimCLR MTL and DGM "better"; anatomix "not better" on both.
+- SimCLR's DGM pass, called marginal above, is firm under W: +.110 over the T1 components, +.051 [+.028, +.073] over the
+  T1 box with the whole brain beside it.
+- Reads under W are not comparable with the old reads above.

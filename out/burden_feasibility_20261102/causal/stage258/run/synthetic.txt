@@ -1,0 +1,36 @@
+stage 258 rules (2026-12-17 22:37, cuda, 6 threads)
+R258: None (no group cv)
+
+[synthetic] G0 passes
+  step: O | S (gauge noise S_b; drift S_T) | S90 | F62 F112 | ratio med q90 | reach med q90 | mean rank | swaps
+  ssl_uni_jitter_nopatch_restail_t104_causal_nofield_fixedpos_abl_codebatch_predict1_c10_20k_a100_s66
+   20000: 0.677 |    49 (  33;   –  ) |    92 | 0.71 0.95 | 1.078 1.205 |    94   170 |   26.5 | 19635
+    distance at rank 62 / 112 / 560 over the 31st (first checkpoint): 1.129 / 1.259 / 1.809
+  ssl_uni_jitter_nopatch_restail_t104_causal_nofield_fixedpos_abl_codebatch_predict1_c10_20k_a100_s67
+   20000: 0.484 |    68 (  33;   –  ) |   166 | 0.45 0.77 | 1.127 1.302 |   196   399 |   49.2 | 31365
+    distance at rank 62 / 112 / 560 over the 31st (first checkpoint): 1.113 / 1.226 / 1.715
+  ssl_uni_jitter_nopatch_restail_t104_causal_nofield_fixedpos_abl_codebatch_predict1_c10_20k_a100_s68
+   20000: 0.645 |    53 (  33;   –  ) |   107 | 0.63 0.91 | 1.097 1.249 |   112   197 |   29.6 | 21687
+    distance at rank 62 / 112 / 560 over the 31st (first checkpoint): 1.132 / 1.269 / 1.891
+  ssl_uni_jitter_nopatch_restail_t104_causal_nofield_fixedpos_abl_codebatch_predict1_c10_20k_a100_s69
+   20000: 0.677 |    51 (  32;   –  ) |   102 | 0.67 0.93 | 1.090 1.232 |   103   184 |   28.3 | 20612
+    distance at rank 62 / 112 / 560 over the 31st (first checkpoint): 1.135 / 1.273 / 1.840
+  ssl_uni_jitter_nopatch_restail_t104_causal_nofield_fixedpos_abl_codebatch_predict1_c10_20k_a100_s70
+   20000: 0.613 |    55 (  33;   –  ) |   116 | 0.60 0.89 | 1.104 1.263 |   124   224 |   32.8 | 23840
+    distance at rank 62 / 112 / 560 over the 31st (first checkpoint): 1.130 / 1.267 / 1.840
+  ssl_uni_jitter_nopatch_restail_t104_causal_nofield_fixedpos_abl_codebatch_predict1_c10_20k_a100_s71
+   20000: 0.581 |    59 (  33;   –  ) |   140 | 0.53 0.84 | 1.106 1.276 |   156   283 |   37.1 | 25265
+    distance at rank 62 / 112 / 560 over the 31st (first checkpoint): 1.115 / 1.231 / 1.715
+  ssl_uni_jitter_nopatch_restail_t104_causal_nofield_fixedpos_abl_codebatch_predict1_c10_20k_a100_s72
+   20000: 0.613 |    56 (  33;   –  ) |   127 | 0.58 0.87 | 1.107 1.284 |   137   275 |   33.0 | 23151
+    distance at rank 62 / 112 / 560 over the 31st (first checkpoint): 1.132 / 1.273 / 1.899
+  ssl_uni_jitter_nopatch_restail_t104_causal_nofield_fixedpos_abl_codebatch_predict1_c10_20k_a100_s73
+   20000: 0.581 |    58 (  33;   –  ) |   119 | 0.56 0.88 | 1.117 1.288 |   132   212 |   35.4 | 25874
+    distance at rank 62 / 112 / 560 over the 31st (first checkpoint): 1.136 / 1.281 / 1.942
+  ssl_uni_jitter_nopatch_restail_t104_causal_nofield_fixedpos_abl_codebatch_predict1_c10_20k_a100_s74
+   20000: 0.581 |    58 (  32;   –  ) |   127 | 0.55 0.86 | 1.103 1.253 |   141   250 |   37.0 | 26170
+    distance at rank 62 / 112 / 560 over the 31st (first checkpoint): 1.117 / 1.234 / 1.712
+  ssl_uni_jitter_nopatch_restail_t104_causal_nofield_fixedpos_abl_codebatch_predict1_c10_20k_a100_s75
+   20000: 0.581 |    61 (  33;   –  ) |   148 | 0.52 0.82 | 1.125 1.322 |   157   325 |   38.3 | 25999
+    distance at rank 62 / 112 / 560 over the 31st (first checkpoint): 1.132 / 1.270 / 1.889
+

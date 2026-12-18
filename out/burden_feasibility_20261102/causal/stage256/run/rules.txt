@@ -1,0 +1,90 @@
+== Stage 256, ADNI: a two-view (T1-FLAIR) code on SimCLR's frozen features, box by box (T1 side)
+-- G4: torch 2.3.1+cu121 here, 2.6.0+cu124 on the PC, Tesla V100-SXM2-32GB; SimCLR's difference from the PC 1.4e-05
+-- G3: alignment r T1 1.0000 (best one-voxel shift 0.9564), FLAIR 1.0000 (best one-voxel shift 0.9421)
+-- G2: T1 components, here / published: VENT 0.1712 / 0.1712, MTL 0.0999 / 0.0999, DGM 0.1401 / 0.1401
+-- G2: own s42, here / published: VENT 0.2287 / 0.2287, MTL 0.1137 / 0.1137, DGM 0.1154 / 0.1154
+-- G2: own s1, here / published: VENT 0.2087 / 0.2087, MTL 0.1170 / 0.1170, DGM 0.1019 / 0.1019
+-- G2: own s2, here / published: VENT 0.1886 / 0.1886, MTL 0.1138 / 0.1138, DGM 0.0989 / 0.0989
+-- G2: SimCLR features, here / published: VENT 0.2290 / 0.2290, MTL 0.1762 / 0.1762, DGM 0.2150 / 0.2150
+-- G5: raw VENT reads code s42 0.63, code s1 0.63, code s2 0.63
+-- heads, code s42: 5 trained on 1213-1214 people; stopped best at step 2700-3100; held-back loss 3.07, match rate 0.68 (chance 0.007)
+-- heads, code s1: 5 trained on 1213-1214 people; stopped best at step 2500-3000; held-back loss 2.99, match rate 0.69 (chance 0.007)
+-- heads, code s2: 5 trained on 1213-1214 people; stopped best at step 2200-2900; held-back loss 3.03, match rate 0.69 (chance 0.007)
+-- heads, voxel code s42: 5 trained on 1213-1214 people; stopped best at step 4600-7900; held-back loss 5.09, match rate 0.48 (chance 0.007)
+-- heads, voxel code s1: 5 trained on 1213-1214 people; stopped best at step 4800-7700; held-back loss 5.09, match rate 0.48 (chance 0.007)
+-- heads, voxel code s2: 5 trained on 1213-1214 people; stopped best at step 5600-8000; held-back loss 5.00, match rate 0.49 (chance 0.007)
+-- heads, same-split code s42: 1 trained on 1121-1121 people; stopped best at step 2400-2400; held-back loss 4.16, match rate 0.60 (chance 0.004)
+-- heads, same-split code s1: 1 trained on 1121-1121 people; stopped best at step 2400-2400; held-back loss 4.15, match rate 0.60 (chance 0.004)
+-- heads, same-split code s2: 1 trained on 1121-1121 people; stopped best at step 2700-2700; held-back loss 4.15, match rate 0.60 (chance 0.004)
+-- 1019 people; own-part reads    VENT     MTL     DGM
+   T1 components                     +0.171  +0.100  +0.140
+   own s42                           +0.229  +0.114  +0.115
+   own s1                            +0.209  +0.117  +0.102
+   own s2                            +0.189  +0.114  +0.099
+   SimCLR features                   +0.229  +0.176  +0.215
+   SimCLR features, FLAIR            +0.191  +0.093  +0.101
+   code s42                          +0.207  +0.183  +0.160
+   code s42, FLAIR                   +0.192  +0.107  +0.097
+   code s1                           +0.207  +0.181  +0.164
+   code s1, FLAIR                    +0.188  +0.108  +0.106
+   code s2                           +0.207  +0.179  +0.159
+   code s2, FLAIR                    +0.190  +0.104  +0.093
+   voxel code s42                    +0.169  +0.034  +0.083
+   voxel code s1                     +0.153  +0.038  +0.076
+   voxel code s2                     +0.161  +0.036  +0.083
+   same-split code s42               +0.216  +0.188  +0.169
+   untrained head s42                +0.184  +0.161  +0.097
+   same-split code s1                +0.202  +0.182  +0.158
+   untrained head s1                 +0.171  +0.159  +0.126
+   same-split code s2                +0.210  +0.185  +0.166
+   untrained head s2                 +0.182  +0.148  +0.094
+-- rule R256, MTL seed 42: +0.183; minus stage 218's code +0.069 [+0.050, +0.089]; minus the T1 components +0.083 [+0.062, +0.106] -> clears both
+-- rule R256, MTL seed 1: +0.181; minus stage 218's code +0.064 [+0.043, +0.085]; minus the T1 components +0.081 [+0.059, +0.101] -> clears both
+-- rule R256, MTL seed 2: +0.179; minus stage 218's code +0.065 [+0.047, +0.085]; minus the T1 components +0.079 [+0.057, +0.101] -> clears both
+-- rule R256, DGM seed 42: +0.160; minus stage 218's code +0.044 [+0.016, +0.070]; minus the T1 components +0.020 [-0.004, +0.046] -> no
+-- rule R256, DGM seed 1: +0.164; minus stage 218's code +0.062 [+0.037, +0.087]; minus the T1 components +0.024 [-0.001, +0.047] -> no
+-- rule R256, DGM seed 2: +0.159; minus stage 218's code +0.060 [+0.034, +0.087]; minus the T1 components +0.018 [-0.007, +0.045] -> no
+-- described, VENT seed 42: +0.207; minus stage 218's code -0.022 [-0.042, -0.003]; minus the T1 components +0.035 [+0.014, +0.054]
+-- described, VENT seed 1: +0.207; minus stage 218's code -0.002 [-0.019, +0.014]; minus the T1 components +0.036 [+0.013, +0.056]
+-- described, VENT seed 2: +0.207; minus stage 218's code +0.018 [+0.000, +0.036]; minus the T1 components +0.036 [+0.015, +0.055]
+-- described, code minus its input features, VENT: s42 -0.022 [-0.038, -0.007]; s1 -0.022 [-0.040, -0.005]; s2 -0.022 [-0.038, -0.008]
+-- described, code minus its input features, MTL: s42 +0.007 [-0.007, +0.020]; s1 +0.005 [-0.010, +0.018]; s2 +0.003 [-0.011, +0.017]
+-- described, code minus its input features, DGM: s42 -0.055 [-0.079, -0.031]; s1 -0.051 [-0.075, -0.028]; s2 -0.056 [-0.082, -0.030]
+-- described, code minus an untrained head's, VENT: s42 +0.022 [+0.002, +0.040]; s1 +0.036 [+0.016, +0.055]; s2 +0.025 [+0.006, +0.043]
+-- described, code minus an untrained head's, MTL: s42 +0.022 [+0.008, +0.036]; s1 +0.022 [+0.006, +0.038]; s2 +0.031 [+0.014, +0.046]
+-- described, code minus an untrained head's, DGM: s42 +0.063 [+0.036, +0.090]; s1 +0.038 [+0.013, +0.062]; s2 +0.065 [+0.039, +0.090]
+-- described, code minus the same training on voxels, VENT: s42 +0.037 [+0.016, +0.058]; s1 +0.054 [+0.032, +0.076]; s2 +0.045 [+0.024, +0.066]
+-- described, code minus the same training on voxels, MTL: s42 +0.149 [+0.126, +0.175]; s1 +0.143 [+0.120, +0.168]; s2 +0.143 [+0.119, +0.168]
+-- described, code minus the same training on voxels, DGM: s42 +0.077 [+0.053, +0.102]; s1 +0.088 [+0.062, +0.112]; s2 +0.076 [+0.049, +0.103]
+-- described, voxel code minus stage 218's, VENT: s42 -0.059 [-0.082, -0.035]; s1 -0.056 [-0.078, -0.033]; s2 -0.027 [-0.050, -0.005]
+-- described, voxel code minus stage 218's, MTL: s42 -0.080 [-0.105, -0.056]; s1 -0.079 [-0.100, -0.056]; s2 -0.077 [-0.099, -0.056]
+-- described, voxel code minus stage 218's, DGM: s42 -0.033 [-0.056, -0.008]; s1 -0.026 [-0.046, -0.003]; s2 -0.016 [-0.041, +0.010]
+-- described, same-split code minus the code, VENT: s42 +0.009 [-0.005, +0.024]; s1 -0.005 [-0.019, +0.009]; s2 +0.004 [-0.010, +0.017]
+-- described, same-split code minus the code, MTL: s42 +0.005 [-0.003, +0.014]; s1 +0.001 [-0.008, +0.011]; s2 +0.006 [-0.005, +0.016]
+-- described, same-split code minus the code, DGM: s42 +0.009 [-0.004, +0.022]; s1 -0.006 [-0.019, +0.009]; s2 +0.007 [-0.007, +0.022]
+-- described, FLAIR-side code minus SimCLR's FLAIR features, VENT: s42 +0.001 [-0.020, +0.020]; s1 -0.003 [-0.023, +0.016]; s2 -0.000 [-0.020, +0.020]
+-- described, FLAIR-side code minus SimCLR's FLAIR features, MTL: s42 +0.014 [+0.000, +0.028]; s1 +0.015 [+0.001, +0.030]; s2 +0.011 [-0.002, +0.026]
+-- described, FLAIR-side code minus SimCLR's FLAIR features, DGM: s42 -0.004 [-0.021, +0.013]; s1 +0.005 [-0.016, +0.023]; s2 -0.008 [-0.027, +0.011]
+-- chosen by T1 components: VENT GEO256_035 x2, GEO256_131 x3; MTL GEO256_214 x5; DGM GEO256_121 x4, GEO256_028 x1
+-- chosen by own s42: VENT GEO256_035 x5; MTL GEO256_214 x5; DGM GEO256_121 x5
+-- chosen by own s1: VENT GEO256_035 x2, GEO256_131 x3; MTL GEO256_214 x5; DGM GEO256_028 x3, GEO256_121 x2
+-- chosen by own s2: VENT GEO256_035 x2, GEO256_131 x3; MTL GEO256_214 x5; DGM GEO256_121 x5
+-- chosen by SimCLR features: VENT GEO256_035 x5; MTL GEO256_214 x5; DGM GEO256_121 x5
+-- chosen by SimCLR features, FLAIR: VENT GEO256_035 x5; MTL GEO256_214 x5; DGM GEO256_121 x1, GEO256_028 x4
+-- chosen by code s42: VENT GEO256_035 x3, GEO256_131 x2; MTL GEO256_214 x5; DGM GEO256_028 x5
+-- chosen by code s42, FLAIR: VENT GEO256_131 x3, GEO256_035 x2; MTL GEO256_214 x5; DGM GEO256_028 x5
+-- chosen by code s1: VENT GEO256_035 x2, GEO256_131 x3; MTL GEO256_214 x5; DGM GEO256_028 x4, GEO256_121 x1
+-- chosen by code s1, FLAIR: VENT GEO256_131 x3, GEO256_035 x2; MTL GEO256_214 x5; DGM GEO256_028 x4, GEO256_121 x1
+-- chosen by code s2: VENT GEO256_035 x3, GEO256_131 x2; MTL GEO256_214 x5; DGM GEO256_028 x5
+-- chosen by code s2, FLAIR: VENT GEO256_146 x1, GEO256_131 x3, GEO256_035 x1; MTL GEO256_214 x5; DGM GEO256_028 x4, GEO256_121 x1
+-- chosen by voxel code s42: VENT GEO256_131 x2, GEO256_146 x3; MTL GEO256_214 x2, GEO256_085 x3; DGM GEO256_121 x2, GEO256_028 x3
+-- chosen by voxel code s1: VENT GEO256_131 x2, GEO256_146 x3; MTL GEO256_085 x4, GEO256_214 x1; DGM GEO256_028 x3, GEO256_121 x2
+-- chosen by voxel code s2: VENT GEO256_131 x3, GEO256_146 x2; MTL GEO256_085 x1, GEO256_214 x4; DGM GEO256_028 x4, GEO256_121 x1
+-- chosen by same-split code s42: VENT GEO256_035 x5; MTL GEO256_214 x5; DGM GEO256_028 x5
+-- chosen by untrained head s42: VENT GEO256_035 x4, GEO256_146 x1; MTL GEO256_214 x5; DGM GEO256_121 x5
+-- chosen by same-split code s1: VENT GEO256_035 x2, GEO256_146 x2, GEO256_131 x1; MTL GEO256_214 x5; DGM GEO256_028 x4, GEO256_121 x1
+-- chosen by untrained head s1: VENT GEO256_035 x5; MTL GEO256_214 x5; DGM GEO256_028 x5
+-- chosen by same-split code s2: VENT GEO256_146 x1, GEO256_131 x3, GEO256_035 x1; MTL GEO256_214 x5; DGM GEO256_028 x5
+-- chosen by untrained head s2: VENT GEO256_035 x5; MTL GEO256_214 x5; DGM GEO256_028 x5
+-- 64 components keep: T1 components VENT 88%, MTL 80%, DGM 90%; SimCLR features VENT 98%, MTL 98%, DGM 99%; SimCLR features, FLAIR VENT 98%, MTL 98%, DGM 98%
+VERDICT R256 (margin 0.03): MTL kept (3 of 3 seeds); DGM not kept (0 of 3 seeds); what follows: the two-view code on SimCLR's features is proposed as the study's ADNI box code, and training SimCLR itself with the two-view loss can be proposed, with its own rules; the user decides

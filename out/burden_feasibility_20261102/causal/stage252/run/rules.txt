@@ -1,0 +1,59 @@
+== Stage 252, ADNI: frozen features of public pretrained 3D networks, read box by box (T1)
+-- G4: torch 2.3.1+cu121 here, 2.6.0+cu124 on the PC, Tesla V100-SXM2-32GB; difference from the PC anatomix 4.5e-05, anatomix_twin 4.8e-05, mae 9.7e-05, simclr 1.4e-05, resenc_twin 4.8e-05
+-- G3: alignment r T1 1.0000 (best one-voxel shift 0.9564), FLAIR 1.0000 (best one-voxel shift 0.9421)
+-- window [160, 192, 160] mm from [17, 0, 5]; 256 boxes; cells per box (least, median, most): {'2mm': [989, 1135, 1295], '4mm': [115, 152, 186], '8mm': [13, 21, 29]}
+-- G2: the bar against stage 235: VENT 0.1712 / 0.1712, MTL 0.0999 / 0.0999, DGM 0.1401 / 0.1401
+-- G5: raw VENT reads anatomix 0.65, mae 0.68, simclr 0.67, T1 0.64
+-- 1019 subjects; own-part reads    VENT     MTL     DGM
+   T1                                +0.171  +0.100  +0.140
+   anatomix 2mm                      +0.196  +0.092  +0.166
+   anatomix 2mm averaged             +0.137  +0.009  +0.049
+   anatomix                          +0.196  +0.092  +0.166
+   anatomix averaged                 +0.137  +0.009  +0.049
+   anatomix_twin 2mm                 +0.118  +0.030  +0.036
+   anatomix_twin 2mm averaged        +0.073  +0.021  -0.012
+   anatomix_twin                     +0.118  +0.030  +0.036
+   anatomix_twin averaged            +0.073  +0.021  -0.012
+   mae 4mm                           +0.181  +0.162  +0.181
+   mae 4mm averaged                  +0.193  +0.159  +0.183
+   mae 8mm                           +0.214  +0.160  +0.199
+   mae 8mm averaged                  +0.224  +0.148  +0.172
+   mae                               +0.214  +0.162  +0.181
+   mae averaged                      +0.224  +0.159  +0.176
+   simclr 4mm                        +0.185  +0.173  +0.184
+   simclr 4mm averaged               +0.229  +0.176  +0.215
+   simclr 8mm                        +0.249  +0.160  +0.191
+   simclr 8mm averaged               +0.255  +0.162  +0.189
+   simclr                            +0.249  +0.173  +0.191
+   simclr averaged                   +0.255  +0.176  +0.215
+   resenc_twin 4mm                   +0.185  +0.059  +0.126
+   resenc_twin 4mm averaged          +0.183  +0.019  +0.062
+   resenc_twin 8mm                   +0.169  +0.004  +0.019
+   resenc_twin 8mm averaged          +0.113  -0.004  +0.013
+   resenc_twin                       +0.185  +0.059  +0.126
+   resenc_twin averaged              +0.183  +0.019  +0.062
+-- described, anatomix VENT: +0.196; minus the bar +0.025 [+0.006, +0.043]; minus its twin +0.078 [+0.058, +0.099]
+-- rule R252, anatomix MTL: +0.092; minus the bar -0.008 [-0.024, +0.010]; minus its twin +0.062 [+0.045, +0.079] -> no
+-- rule R252, anatomix DGM: +0.166; minus the bar +0.026 [+0.004, +0.048]; minus its twin +0.130 [+0.108, +0.152] -> no
+-- described, mae VENT: +0.214; minus the bar +0.042 [+0.020, +0.063]; minus its twin +0.029 [+0.010, +0.049]
+-- rule R252, mae MTL: +0.162; minus the bar +0.062 [+0.049, +0.077]; minus its twin +0.103 [+0.088, +0.120] -> better
+-- rule R252, mae DGM: +0.181; minus the bar +0.041 [+0.021, +0.062]; minus its twin +0.055 [+0.034, +0.076] -> no
+-- described, simclr VENT: +0.249; minus the bar +0.077 [+0.058, +0.098]; minus its twin +0.064 [+0.046, +0.081]
+-- rule R252, simclr MTL: +0.173; minus the bar +0.073 [+0.057, +0.088]; minus its twin +0.114 [+0.096, +0.132] -> better
+-- rule R252, simclr DGM: +0.191; minus the bar +0.051 [+0.028, +0.073]; minus its twin +0.065 [+0.041, +0.087] -> better
+-- described, averaged channels, anatomix VENT: +0.137; minus the bar -0.034 [-0.066, -0.007]; minus its twin +0.064 [+0.030, +0.093]
+-- described, averaged channels, anatomix MTL: +0.009; minus the bar -0.091 [-0.112, -0.071]; minus its twin -0.012 [-0.029, +0.005] -> no
+-- described, averaged channels, anatomix DGM: +0.049; minus the bar -0.091 [-0.118, -0.066]; minus its twin +0.060 [+0.042, +0.078] -> no
+-- described, averaged channels, mae VENT: +0.224; minus the bar +0.053 [+0.030, +0.073]; minus its twin +0.041 [+0.020, +0.061]
+-- described, averaged channels, mae MTL: +0.159; minus the bar +0.059 [+0.040, +0.079]; minus its twin +0.140 [+0.119, +0.164] -> better
+-- described, averaged channels, mae DGM: +0.176; minus the bar +0.036 [+0.011, +0.060]; minus its twin +0.114 [+0.089, +0.140] -> no
+-- described, averaged channels, simclr VENT: +0.255; minus the bar +0.084 [+0.064, +0.105]; minus its twin +0.072 [+0.054, +0.089]
+-- described, averaged channels, simclr MTL: +0.176; minus the bar +0.076 [+0.056, +0.098]; minus its twin +0.157 [+0.134, +0.181] -> better
+-- described, averaged channels, simclr DGM: +0.215; minus the bar +0.075 [+0.049, +0.098]; minus its twin +0.153 [+0.129, +0.178] -> better
+-- chosen by T1: VENT GEO256_035 x2, GEO256_131 x3 (64 components keep 88%); MTL GEO256_214 x5 (64 components keep 80%); DGM GEO256_121 x4, GEO256_028 x1 (64 components keep 90%)
+-- chosen by anatomix: VENT 2mm|GEO256_131 x5 (64 components keep 92%); MTL 2mm|GEO256_214 x5 (64 components keep 81%); DGM 2mm|GEO256_028 x1, 2mm|GEO256_121 x4 (64 components keep 89%)
+-- chosen by anatomix_twin: VENT 2mm|GEO256_131 x3, 2mm|GEO256_146 x2 (64 components keep 46%); MTL 2mm|GEO256_214 x5 (64 components keep 36%); DGM 2mm|GEO256_121 x5 (64 components keep 41%)
+-- chosen by mae: VENT 8mm|GEO256_131 x1, 8mm|GEO256_146 x1, 8mm|GEO256_007 x3 (64 components keep 89%); MTL 4mm|GEO256_214 x5 (64 components keep 50%); DGM 4mm|GEO256_028 x4, 4mm|GEO256_121 x1 (64 components keep 53%)
+-- chosen by simclr: VENT 8mm|GEO256_035 x5 (64 components keep 80%); MTL 4mm|GEO256_214 x5 (64 components keep 66%); DGM 8mm|GEO256_028 x3, 8mm|GEO256_121 x2 (64 components keep 81%)
+-- chosen by resenc_twin: VENT 4mm|GEO256_146 x4, 4mm|GEO256_131 x1 (64 components keep 30%); MTL 4mm|GEO256_214 x5 (64 components keep 28%); DGM 4mm|GEO256_028 x2, 4mm|GEO256_121 x3 (64 components keep 28%)
+VERDICT R252 (margin 0.05): mae reads MTL better; simclr reads MTL and DGM better; what follows: starting the two-view training from mae or simclr is worth proposing, with its own rules; the user decides

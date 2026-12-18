@@ -1,0 +1,25 @@
+Stage 260, part X: the two seed comparisons on one test (rules in causal/stage260/NOTES.md)
+subjects: {'train': 1121, 'new': 431}; missing exports: none; seeds: {'E20': 3, 'E512': 3, 'C20': 3, 'c512': 3, 'ae20': 3, 'ae512': 3, 'CV': 3}
+a20: each seed's top 20 components predict each other seed's top 20 (K', five folds, views averaged, median of the ordered pairs); margin 0.03 (stage 184's null)
+
+gate T (three seeds per rule arm): E20 passes, E512 passes, C20 passes, c512 passes
+gate R_X (the old tests reproduce within 0.002): passes (E20 0.743810 (recorded 0.743810), C20 0.723885 (recorded 0.723885), E512 0.917144 (recorded 0.917144), c512 0.605422 (recorded 0.605422))
+
+RULE W_E: D = a20(E512) − a20(E20) = -0.0810 [-0.0899, -0.0758] → WIDER AGREES LESS (a20 E512 0.663, E20 0.744)
+RULE W_C: D = a20(c512) − a20(C20) = -0.3282 [-0.3360, -0.3236] → WIDER AGREES LESS (a20 c512 0.392, C20 0.720)
+RULE I: I = [a20(E512) − a20(c512)] − [a20(E20) − a20(C20)] = +0.2472 [+0.2380, +0.2564] → GROWS WITH WIDTH
+
+described:
+   a20 E20: 0.744 (0.730–0.774); P 0.747; least-reproduced direction 0.143
+   a20 E512: 0.663 (0.656–0.700); P 0.664; least-reproduced direction 0.005
+   a20 C20: 0.720 (0.699–0.782); P 0.722; least-reproduced direction 0.030
+   a20 c512: 0.392 (0.377–0.406); P 0.395; least-reproduced direction -0.004
+   a20 ae20: 0.886 (0.867–0.902); P 0.886; least-reproduced direction 0.135
+   a20 ae512: 0.836 (0.830–0.844); P 0.837; least-reproduced direction 0.250
+   a20 CV: 0.730 (0.720–0.750); P 0.731; least-reproduced direction 0.035
+   W_AE: a20(ae512) − a20(ae20) = -0.0497 [-0.0537, -0.0459] (wider agrees less)
+   E512-c512: a20(E512) − a20(c512) = +0.2707 [+0.2625, +0.2786]
+   E20-C20: a20(E20) − a20(C20) = +0.0235 [+0.0175, +0.0294]
+   CV-C20: a20(CV) − a20(C20) = +0.0096 [+0.0046, +0.0144]
+   old narrow test: a E20 0.743810, C20 0.723885; D +0.0199 [+0.0138, +0.0258]
+   old wide test: a E512 0.917144, c512 0.605422; D +0.3117 [+0.3090, +0.3195]

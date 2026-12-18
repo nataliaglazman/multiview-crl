@@ -1,0 +1,37 @@
+Stage 253: do code batches built in the gauge the exports use (arm G) change what the ADNI recipe learns? (rules in causal/stage253/NOTES.md)
+subjects {'train': 1121, 'new': 431, 'readout_train': 710, 'readout_heldout': 272}; loaded 9; missing none
+margins (stage 246's simulation): m_A 0.0685, m_s 0.0673, m_R 0.0857, m_M_whole 0.0100, m_M_own 0.0100 (m_s and m_R for scale)
+gate G (C's a_new, s and M against stages 219 and 240, within 0.002): passes ({"a_new": 0.6582623100363604, "s": 0.5656156988674129, "M_whole": 0.18615380548752494, "M_own": 0.09351959627767095})
+gate T (at least 2 G and CV seeds exported, same subjects): passes
+gate R (each G log recomputes the gauge over 1121 training subjects at all 40 rebuilds): passes ({"G_s1": {"lines": 40, "passes": true}, "G_s2": {"lines": 40, "passes": true}, "G_s42": {"lines": 40, "passes": true}})
+gate L (training InfoNCE at step 20,000 at most half its step-50 value): passes (G_s1 8.687 -> 0.021, G_s2 8.543 -> 0.02, G_s42 9.039 -> 0.024)
+
+RULE A: LEVEL (D_A = a_new(G) - a_new(CV) = +0.018 [+0.009, +0.027]; G 0.679, CV 0.661)
+RULE M (whole table): LEVEL (D_M = M(G) - M(CV) = -0.007 [-0.024, +0.008]; G 0.1750, CV 0.1825)
+RULE M (own parts): DESCRIBED (D_M = M(G) - M(CV) = -0.012 [-0.023, +0.000]; G 0.0813, CV 0.0934)
+READING: described
+
+described (new subjects; a_new same view, s across views and seeds, w across views within a seed, a_new - s scan-specific, s / w; directions another seed predicts at R2 >= .9 / >= .5):
+   G: a_new 0.679, s 0.575, w 0.743, a_new - s +0.105 [+0.097, +0.116], s / w 0.774 [0.752, 0.776]; P a_new 0.746, s 0.652; directions 5.0 / 15.2
+   CV: a_new 0.661, s 0.561, w 0.738, a_new - s +0.100 [+0.094, +0.109], s / w 0.760 [0.744, 0.766]; P a_new 0.770, s 0.685; directions 5.0 / 15.2
+   C: a_new 0.658, s 0.566, w 0.737, a_new - s +0.093 [+0.088, +0.102], s / w 0.768 [0.746, 0.770]; P a_new 0.772, s 0.695; directions 5.0 / 15.2
+   G - CV: D_A +0.018 [+0.009, +0.027], D_s +0.014 [+0.003, +0.023] (m_s 0.067), D_R +0.014 [-0.005, +0.023]
+   C - CV: D_A -0.003 [-0.013, +0.006], D_s +0.004 [-0.008, +0.013] (m_s 0.067), D_R +0.007 [-0.013, +0.018]
+   memorisation G (stage 188's own-part drop, ADNI training subjects): seed 42 own 0.571 -> 0.157 (drop +0.414); seed 1 own 0.640 -> 0.192 (drop +0.448); seed 2 own 0.611 -> 0.166 (drop +0.445)
+   memorisation CV (stage 188's own-part drop, ADNI training subjects): seed 42 own 0.585 -> 0.145 (drop +0.440); seed 1 own 0.582 -> 0.163 (drop +0.419); seed 2 own 0.622 -> 0.197 (drop +0.425)
+   M, whole (192 readable; held-out): G 0.1750, CV 0.1825, C 0.1862; Δ_M -0.007 [-0.024, +0.008], Δ_M_C +0.004 [-0.011, +0.016]
+   M, own (37 readable; held-out): G 0.0813, CV 0.0934, C 0.0935; Δ_M -0.012 [-0.023, +0.000], Δ_M_C +0.000 [-0.011, +0.010]
+   G's rebuilds (running statistics from the recomputed gauge, |mean shift| / SD per pooled feature; median over rebuilds of each rebuild's median, and the last rebuild's median / p90):
+      adni_n4_96_codebatch_predict1_c20_20k_j3_regauge_s42: T1 0.247 (last 0.302 / 0.872), FLAIR 0.214 (last 0.216 / 0.798)
+      adni_n4_96_codebatch_predict1_c20_20k_j3_regauge_s1: T1 0.242 (last 0.228 / 0.986), FLAIR 0.174 (last 0.135 / 0.647)
+      adni_n4_96_codebatch_predict1_c20_20k_j3_regauge_s2: T1 0.236 (last 0.167 / 0.807), FLAIR 0.220 (last 0.155 / 0.640)
+   log lines (top-1 among new / training subjects, stored gauge; held-out loss; training InfoNCE):
+      adni_n4_96_codebatch_predict1_c20_20k_j3_regauge_s1 step 20000: top-1 0.913 / 0.996, held-out 0.389, training 0.021
+      adni_n4_96_codebatch_predict1_c20_20k_j3_regauge_s2 step 20000: top-1 0.911 / 1.000, held-out 0.376, training 0.020
+      adni_n4_96_codebatch_predict1_c20_20k_j3_regauge_s42 step 20000: top-1 0.633 / 0.838, held-out 1.269, training 0.024
+      adni_n4_96_codebatch_predict1_c20_20k_j3_s1 step 20000: top-1 0.875 / 0.998, held-out 0.460, training 0.020
+      adni_n4_96_codebatch_predict1_c20_20k_j3_s2 step 20000: top-1 0.929 / 1.000, held-out 0.428, training 0.019
+      adni_n4_96_codebatch_predict1_c20_20k_j3_s42 step 20000: top-1 0.645 / 0.876, held-out 1.104, training 0.017
+      adni_n4_96_codebatch_predict1_c20_20k_j3_v100_s1 step 20000: top-1 0.740 / 0.953, held-out 0.832, training 0.022
+      adni_n4_96_codebatch_predict1_c20_20k_j3_v100_s2 step 20000: top-1 0.905 / 0.995, held-out 0.427, training 0.020
+      adni_n4_96_codebatch_predict1_c20_20k_j3_v100_s42 step 20000: top-1 0.916 / 1.000, held-out 0.421, training 0.020

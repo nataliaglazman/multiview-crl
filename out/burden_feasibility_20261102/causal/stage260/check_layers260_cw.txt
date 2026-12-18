@@ -1,0 +1,14 @@
+layers260.py 481e003fdb45; warm (cluster root) 69506dc92387; adni_width (cluster) 04369a9e05ec
+GATE E passes [{"units": 512, "constant_units": 0, "constant_recomputed_spread": 0.0, "min_corr": 1.0, "max_rms_over_sd": 0.0, "median_rms_over_sd": 0.0, "max_abs": 0.0}, {"units": 512, "constant_unit
+Cmap100: width 4096 -> 100, variance kept 1.000 / 1.000
+Cpool100: width 448 -> 100, variance kept 1.000 / 1.000
+Chidden100: width 100 -> 100, variance kept 1.000 / 1.000
+Ccode100: width 512 -> 100, variance kept 1.000 / 1.000
+LAYERS DONE C 42
+Cmap100: ok
+Cpool100: ok
+Chidden100: ok
+Ccode100: ok
+Cfull: ok
+C gate E passes min corr 1.0 max rms/sd 0.0
+CHECK LAYERS (CLUSTER WARM) PASSES

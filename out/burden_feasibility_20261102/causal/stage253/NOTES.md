@@ -15,8 +15,11 @@ the training arm that rebuilds batches in the recomputed gauge?", after stage 24
     running statistics. The exports use statistics recomputed over all training subjects' clean images (stage 73).
   - **Stage 248** (read 17 Dec 13:05) measured the batches this gives. At the nine rebuild checkpoints of CV's three
     seeds, the median subject's batch kept 22–25 of its 31 nearest in the recomputed code; the gauge's own noise keeps
-    29–30. The swapped-in subjects sat just beyond the 31 (median rank 16–19 against 16). R248a read "partly
-    different" and R248b "near". By the rules fixed then, the training arm is the user's choice.
+    29–30. ~~The swapped-in subjects sat just beyond the 31 (median rank 16–19 against 16).~~ R248a read "partly
+    different"~~ and R248b "near"~~. [withdrawn 17 Dec 22:28 by desktop session 25b1445a, before any result of this
+    stage: that median rank is set by the kept neighbours, so where the swapped-in subjects sat is unmeasured;
+    stage 248's correction 1, stage 258. Measured 17 Dec 23:39 by stage 258: "near", the swapped-in subjects at
+    median rank 41–48.] By the rules fixed then, the training arm is the user's choice.
   - Stage 248 measured which subjects trained together, not what the code learned from them. This stage trains the
     recipe with batches built in the recomputed gauge and reads what the ADNI stages read: seed agreement on new
     subjects and FreeSurfer anatomy.
@@ -111,7 +114,9 @@ the training arm that rebuilds batches in the recomputed gauge?", after stage 24
     percentile over pooled features of |stored mean − recomputed mean| / recomputed SD, per view). They still update in
     G but no longer choose the batches.
 - **Expectation (before results), low confidence:** all three level. Reasons: stage 248 found three quarters of each
-  batch were the same subjects and the rest the next few ranks; and stage 220 found the GPU, another small change to
+  batch were the same subjects~~ and the rest the next few ranks~~ [withdrawn 17 Dec 22:28, before any result of this
+  stage: stage 248's correction 1; stage 258 measured it "near", median rank 41–48, 23:39]; and stage 220 found the
+  GPU, another small change to
   training, moved nothing.
 - **To build.**
   - **Trainer:** a copy of stage 220's `warm.py` (f7e9b6412679, the one CV ran) with `--rebuild-gauge stored|recomputed`
@@ -143,3 +148,45 @@ the training arm that rebuilds batches in the recomputed gauge?", after stage 24
 - **Scorer.** `score253.py` prints stage 246's m_R 0.0857 beside D_R, for scale only (described, as m_s). Its margins
   are `sim/margins.json`'s to every digit; a test checks them against that file and against this section and the
   margins bullet above.
+- **Files** (sha256, first 12): `warm.py` 866b5c7e7498 (stage 220's copy f7e9b6412679 plus `--rebuild-gauge`, default
+  "stored"; the diff is the docstring, the argument, its refusal, `gauge_offsets` and the loop's three-line change),
+  `export253.py` 2c0df18047d2 (export220.py with only its docstring and its `/stage253/warm.py` check changed),
+  `score253.py` 1dc83f5f172d, `test_score253.py` 92869e130227, `check_copy253.py` 8f26bd200554,
+  `check_export253.sh` 0c73594e8c97, `job_train253.sh` bf0a8d8822ac, `job_s253_score.sh` c28d5d42b861,
+  `submit_s253.sh` 629405fdebde, `wait_s253.sh` 4d22922f7c02; stage 246's copies unchanged: `batches.py`
+  101e156ede24, `memorisation.py` ae0cecd5ed06, `seed_stability.py` daf32adad324, `recon_check.py` f96c11f2fbc5,
+  `core246.py` 44d532bd693c, `core240.py` 9ec7c87c020c. `job_train253.sh`'s flags are stage 220's CV job's plus
+  `--rebuild-gauge recomputed`; the score job's inputs are stage 246's.
+- **Tests.** `test_score253.py` passes (14 tests, ~100 s): readings, gates G/T/R/L, margins against stage 246's file
+  and this NOTES, finals parsing on stage 233's real lines, agreement equal to core246's, and end to end on stand-in
+  exports, where a planted noisier G reads lower in agreement and anatomy.
+- **Copy check** (`check_copy.txt`, 17 Dec, ended about 16:25 at PC load ~32): CHECK COPY PASSES. Default and
+  "stored" train identically to stage 220's copy (largest difference 0, report history equal, no rebuild-gauge line);
+  "recomputed" logs one line per rebuild, leaves torch's random state unchanged by every recompute, and its neighbours
+  equal the export procedure's (fresh bank, `recalibrated_pool`, `features`) in 64 of 64 rows at checkpoints 2 and 4,
+  the stored gauge's in 0 of 64; it refuses without `--code-batches` and with `--pool gap`; the run reloads for
+  export through code_audit.load_run.
+- **Export check** (`check_export.txt`): EXPORT PATH PASSES. Four 4-step stand-in exports (64 training rows): this
+  copy's default run exported by export253.py and by export220.py differ by 0.0, and from stage 220's copy's run by
+  0.0; G differs from it (3.44); G's rebuild-gauge line parses through `score253.finals_of` (step 1, 64 rows).
+- **Dry run** (`DRY=1 submit_s253.sh`, 17 Dec evening, read-only): every check passes (tests, both check files,
+  checksums, stage 246's check M, the cluster's adni_width.py and study modules, inputs, 1,121 training subjects, no
+  stage 253 run or job, Run:ai logged in). Nodes as stage 220's: the A100s and h1–h3 excluded, so V100s only; the job
+  also refuses any other GPU.
+- **Fixes during the build, none to a rule:** (1) the copy check's gap refusal drops `--content-units`, which the
+  trainer refuses first; (2) the submit script requires only stage 246's check M (its check R, rate .24, concerns
+  stage 246's rule R, which stage 253 does not use); (3) the export check's negated grep was an explicit `if` (`! cmd`
+  does not stop `set -e`), its neighbourhood-line count used a basic regex (`+` literal; now `grep -E`), its
+  finals-parsing step lacked stage 187 on the path, and `python -` put the working folder first, whose older
+  `recon_check.py` shadowed stage 253's (now `-P`, with a check of each module's file, as the score job does).
+- **Built; nothing submitted.** The three V100 jobs (burden-s253-g-s42, -s1, -s2) and the scoring job the watcher
+  submits need the user's OK.
+
+### Run (17 Dec 19:56, on the user's "Submit it" in this session)
+
+- `submit_s253.sh` (checks passed again) submitted burden-s253-g-s42, -s1, -s2; all three running on Tesla V100-SXM2-32GB
+  by 19:57, warm.py copy 866b5c7e7498 and export253 loaded from stage253/. `wait_s253.sh` watches (PID in `wait.pid`,
+  log `wait.log`) and submits burden-s253-score once at least two seeds are done.
+- First rebuild (step 1) in each run: recomputed over 1,121 training subjects; the running statistics sit a median
+  6.6–6.9 SD (T1) and 6.3–6.4 SD (FLAIR) from the recomputed gauge, p90 22–29 SD (BatchNorm's start, mean 0 and
+  variance 1, as in the copy check). Step 100 at ~2.6 s/step (s1 3.8 s at step 50): about 15 h to step 20,000.

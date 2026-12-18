@@ -1,0 +1,4 @@
+n2k_s6           linear last +0.62/+0.63 pair +0.64/+0.63 holds | kernel last +0.67/+0.67 pair +0.68/+0.68 holds
+at020k_s6        linear last -0.02/-0.02 pair -0.01/-0.01 fails | kernel last -0.05/-0.04 pair -0.04/-0.03 fails
+at040k_s6        linear last +0.13/+0.15 pair +0.15/+0.18 fails | kernel last +0.65/+0.67 pair +0.65/+0.67 holds
+n2k_s7           linear last -0.00/-0.00 pair +0.03/+0.03 fails | kernel last +0.11/+0.12 pair +0.14/+0.15 fails

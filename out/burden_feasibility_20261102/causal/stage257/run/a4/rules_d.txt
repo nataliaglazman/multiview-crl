@@ -1,0 +1,2 @@
+== Stage 257, nets: stopped: G2: W held to O's settings is not O (T1+whole: 3.7e-04)
+READING: 0 verdicts: 

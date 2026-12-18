@@ -1,1 +1,14 @@
 stand-in bank: 64 training rows, 32 validation and test rows
+rebuild-gauge lines over the 64 training rows: G 1, without the option 0
+step     1 rebuild gauge recomputed over 64 training subjects; running statistics from it: T1 mean shift median 2.496 p90 7.622 SD, FLAIR mean shift median 2.513 p90 7.919 SD
+step     1 code neighbourhoods rebuilt, spread {}
+export: codes for 64 training subjects; gauge recomputed
+finals: rebuild-gauge lines parsed at steps [1] over [64] rows; T1 {'median': 2.496, 'p90': 7.622} FLAIR {'median': 2.513, 'p90': 7.919}
+G step 4 run adni_n4_96_codebatch_predict1_c20_20k_j3_regauge_s42 {'code_train': (2, 64, 20), 'code_val': (2, 32, 20), 'code_test': (2, 32, 20)} finite True the bank's subjects True
+W253 step 4 run adni_n4_96_codebatch_predict1_c20_20k_j3_stored_s42 {'code_train': (2, 64, 20), 'code_val': (2, 32, 20), 'code_test': (2, 32, 20)} finite True the bank's subjects True
+W220 step 4 run adni_n4_96_codebatch_predict1_c20_20k_j3_stored_s42 {'code_train': (2, 64, 20), 'code_val': (2, 32, 20), 'code_test': (2, 32, 20)} finite True the bank's subjects True
+V220 step 4 run adni_n4_96_codebatch_predict1_c20_20k_j3_v100_s42 {'code_train': (2, 64, 20), 'code_val': (2, 32, 20), 'code_test': (2, 32, 20)} finite True the bank's subjects True
+the run without the option exported by export253.py and by export220.py differ by 0.0
+it and stage 220's copy's run (export220.py) differ by 0.0
+G and the run without the option differ by 3.4350154399871826
+EXPORT PATH PASSES

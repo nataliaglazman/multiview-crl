@@ -58,7 +58,7 @@ echo "rebuild-gauge lines over the 64 training rows: G $n, without the option $(
 grep -E '^step +[0-9]+ (rebuild gauge|code neighbourhoods)' "$T/$G.log" | cut -c1-200
 [ "$n" = 1 ]
 if grep -q 'rebuild gauge' "$T/$W.log" "$T/$V.log"; then echo "a run without the option logged a rebuild-gauge line"; exit 1; fi
-for r in $G $W $V; do [ "$(grep -c '^step +[0-9]* code neighbourhoods rebuilt' "$T/$r.log")" = 1 ]; done
+for r in $G $W $V; do [ "$(grep -cE '^step +[0-9]+ code neighbourhoods rebuilt' "$T/$r.log")" = 1 ]; done
 # the exports, as job_train253.sh makes G's and stage 220's job made CV's
 PYTHONPATH=$P253 "$PY" "$D/causal/stage253/export253.py" "$T/exports" "$T/runs/$G" > "$T/export_G.log" 2>&1
 PYTHONPATH=$P253 "$PY" "$D/causal/stage253/export253.py" "$T/exports_w253" "$T/runs/$W" > "$T/export_W253.log" 2>&1
@@ -76,9 +76,12 @@ print('export: codes for', d['code_train'].shape[1], 'training subjects; gauge r
 # job_s253_score.sh's lines from G's log, through score253.finals_of
 { grep -E '^step +(50|20000) |^step +[0-9]+ rebuild gauge recomputed ' "$T/$G.log" | grep -v 'neighbourhoods rebuilt' \
     || true; } | cut -c1-400 | sed "s/^/$G: /" > "$T/finals.txt"
-PYTHONPATH=$P253 "$PY" - "$T/finals.txt" "$G" <<'EOF'
+# -P: `python -` would put the working folder first, whose older recon_check.py shadows stage 253's copy
+PYTHONPATH=$P253:$D/causal/stage187 "$PY" -P - "$T/finals.txt" "$G" <<'EOF'  # score253 needs stage 187, as in job_s253_score.sh
 import math, sys
-import score253
+import score253, core246, recon_check
+for m in (score253, core246, recon_check):
+    assert m.__file__.endswith("/stage253/" + m.__name__ + ".py"), m.__file__
 rec = score253.finals_of(open(sys.argv[1]).read())[sys.argv[2]]
 rb = rec["rebuilds"]
 print("finals: rebuild-gauge lines parsed at steps", sorted(rb), "over", sorted({r["n"] for r in rb.values()}),

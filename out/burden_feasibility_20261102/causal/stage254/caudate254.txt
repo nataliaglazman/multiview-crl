@@ -1,0 +1,8 @@
+Left Caudate            257 voxels, 100% in the boxes; largest boxes 107 30%, 157 27%, 240 26%, 028 11%; largest 64-parcel 64%
+Right Caudate           269 voxels, 100% in the boxes; largest boxes 121 32%, 239 31%, 021 26%, 070 6%; largest 64-parcel 95%
+Left Pallidum           144 voxels, 100% in the boxes; largest boxes 028 95%, 057 5%; largest 64-parcel 95%
+Right Pallidum          139 voxels, 100% in the boxes; largest boxes 121 78%, 224 15%, 247 6%, 070 1%; largest 64-parcel 79%
+Left Thalamus Proper    853 voxels, 100% in the boxes; largest boxes 057 53%, 243 22%, 063 9%, 028 7%; largest 64-parcel 57%
+Right Thalamus Proper   819 voxels, 100% in the boxes; largest boxes 123 68%, 243 12%, 070 9%, 121 6%; largest 64-parcel 69%
+Left Putamen            446 voxels, 100% in the boxes; largest boxes 028 80%, 057 9%, 198 4%, 038 3%; largest 64-parcel 83%
+Right Putamen           434 voxels, 100% in the boxes; largest boxes 121 62%, 021 23%, 247 12%, 164 3%; largest 64-parcel 85%

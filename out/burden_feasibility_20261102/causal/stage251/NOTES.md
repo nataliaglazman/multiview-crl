@@ -195,3 +195,40 @@
   from .74 to .52–.58. Untrained, the codes already read top-1 .87–.92 among new subjects (logged, not a rule).
   `wait_s251.sh` (PID 2045863, log `causal/stage251/wait.log`) submits `burden-s251-score` when the six are done,
   copies the aggregates back and writes `rules.txt`.
+
+- **Read** (18 Dec 11:43, desktop session 6abc8f08, from the `rules.txt` that `wait_s251.sh` wrote at 00:23 after
+  `burden-s251-score`). All three gates pass:
+  - R: c512 and ae512 equal stage 187's M to every printed digit.
+  - T: three seeds per arm.
+  - L: E512's InfoNCE fell from 1.80–2.49 to .004–.005, and P512's reconstruction from .74–.75 to .17.
+  - **Reading: THE NETWORK** (held out):
+    - Δ_net carries on both tables, with every E512 seed above every c512 seed: whole +.0458 [+.0312, +.0598],
+      own +.0691 [+.0516, +.0848].
+    - Δ_loss is none on both: whole +.0037 [−.0065, +.0146], own +.0001 [−.0143, +.0117].
+    - Δ_pipe is none on both: whole +.0091 [−.0071, +.0232], own −.0030 [−.0132, +.0129].
+    - On the autoencoder's encoder, InfoNCE and reconstruction read held-out anatomy alike. The wide comparison of
+      stages 175 and 187 compared networks. The expectation (spread) was wrong.
+  - **What Δ_net holds.** C's network and C's prediction term (c512 trains with it; E512 cannot).
+    - Found on reading, not part of the rule: C's head is 448 → 100 → 512 (`warm.py`, `TailCode.head`, the hidden
+      width fixed at 100). c512's code is therefore an affine image of 100 numbers, at most 100 dimensions wide.
+    - Stage 187 fits this. Held out, whole: C reads .186, .200, .182 at 20, 64 and 512 units; the autoencoder .180,
+      .221, .240.
+    - The cap cannot explain the gap at 64 units (+.021 on both tables), which is under it.
+  - **Described (no rule):**
+    - All 982 subjects: Δ_loss +.021 whole and +.015 own, intervals above 0.
+    - Training subjects against held-out ones, whole table: E512 .231 against .228; P512 .253 against .231; ae512
+      .259 against .240; c512 .199 against .182.
+    - At step 20,000, E512 retrieves new subjects at top-1 .99–1.00; c512 at .72–.84.
+    - E512 at step 10,000 reads above its step 20,000 on the whole table: held out +.0087 [+.0026, +.0142]. Its
+      held-out InfoNCE rose from .10 to .18 between the two.
+    - P512's best-reconstruction checkpoint (step 8,000) reads the own parts .019 below its final.
+    - Training buys: E512 − U512 is +.157 whole and +.171 own; ae512 − its untrained twin is +.120 and +.141.
+  - **The readout's grid** is stage 187's (`panel_check.LooKernel`: gamma × width .25–1, alpha .01–1).
+    - The chosen settings were not saved, so whether they sit at the grid's end is unknown. Stage 254 found that
+      problem in the box readout.
+    - In stage 257's made-up worlds, the repair moved comparisons of different widths by .01–.03. Δ_net (.046, .069)
+      is larger, and these four codes have one width. Δ_loss's "none" is the fragile word.
+  - **Next, as the rule wrote it (not yet asked for):**
+    - The fix waits until E512's seed agreement and memorisation are read.
+    - Find where C's network drops the anatomy, without training.
+    - Measure the prediction term's share only if that does not settle it.

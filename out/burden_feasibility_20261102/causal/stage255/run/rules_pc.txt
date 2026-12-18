@@ -1,0 +1,55 @@
+Stage 255: is stage 240's joined-seed gain, or each C seed's own part, scanner content rather than anatomy? (rules in causal/stage255/NOTES.md)
+gates: G1 (stage 240's readout reproduced within 1e-06) pass (largest gap 0.0e+00; readable {'whole': 192, 'own': 37}); G2 (labels for at least 95% of readout subjects) pass (1.0000; 0 without)
+margins (stage 249, uncalibrated N0R): whole m_J' 0.0161, ratio 0.094, N0R M(W) range 0.155-0.192; own m_J' 0.0143, ratio 0.164, N0R M(W) range 0.061-0.119
+acquisition design: 52 columns; classes site 29, t1_protocol 6, flair_protocol 6, adni4_protocol 2, phase 2, field_strength 1; pooled shares site 0.274, t1_protocol 0.173, flair_protocol 0.047, adni4_protocol 0.000, phase 0.000, field_strength 0.000
+whole table, held-out subjects (C; readable 192):
+   A_none M(W) 0.1862 [0.1505, 0.2127], M(S) 0.1883, M(J) 0.2159; Delta_J +0.0297 [+0.0174, +0.0423], Delta_K +0.0022 [-0.0029, +0.0090]
+   A_fold M(W) 0.1901 [0.1549, 0.2155], M(S) 0.1922, M(J) 0.2200; Delta_J +0.0299 [+0.0175, +0.0423], Delta_K +0.0021 [-0.0030, +0.0090]
+   A_tgt  M(W) 0.1735 [0.1394, 0.1973], M(S) 0.1744, M(J) 0.1997; Delta_J +0.0262 [+0.0148, +0.0394], Delta_K +0.0009 [-0.0051, +0.0092]
+   A_both M(W) 0.1849 [0.1492, 0.2114], M(S) 0.1847, M(J) 0.2079; Delta_J +0.0230 [+0.0134, +0.0336], Delta_K -0.0002 [-0.0057, +0.0066]
+   rule S: M(W) 0.1849 is inside N0R's range, so the fixed margin: Delta_J +0.0230 [+0.0134, +0.0336] against 0.0161 -> stands
+   READING: stage 240's reading stands on this table with acquisition removed: the seeds joined read more anatomy than one, beyond what curved re-encoding (stage 249) and the scanner, site and protocol labels carry; with an uncalibrated null (stage 249's margin)
+own parts (k = 5), held-out subjects (C; readable 37):
+   A_none M(W) 0.0935 [0.0621, 0.1126], M(S) 0.0917, M(J) 0.1233; Delta_J +0.0298 [+0.0191, +0.0408], Delta_K -0.0018 [-0.0078, +0.0038]
+   A_fold M(W) 0.0960 [0.0631, 0.1167], M(S) 0.0936, M(J) 0.1266; Delta_J +0.0307 [+0.0194, +0.0410], Delta_K -0.0024 [-0.0085, +0.0029]
+   A_tgt  M(W) 0.0797 [0.0507, 0.0998], M(S) 0.0790, M(J) 0.1065; Delta_J +0.0267 [+0.0160, +0.0358], Delta_K -0.0008 [-0.0071, +0.0043]
+   A_both M(W) 0.0823 [0.0533, 0.1034], M(S) 0.0784, M(J) 0.1082; Delta_J +0.0259 [+0.0143, +0.0360], Delta_K -0.0040 [-0.0103, +0.0020]
+   rule S: M(W) 0.0823 is inside N0R's range, so the fixed margin: Delta_J +0.0259 [+0.0143, +0.0360] against 0.0143 -> stands
+   READING: stage 240's reading stands on this table with acquisition removed: the seeds joined read more anatomy than one, beyond what curved re-encoding (stage 249) and the scanner, site and protocol labels carry; with an uncalibrated null (stage 249's margin)
+rule A (stage 106's audit on each seed's own part O, all labelled split subjects; balanced accuracy T1 / FLAIR per seed against the 95th percentile of 100 label shuffles):
+   site (chance 0.023): s42 0.042 (0.029) / 0.044 (0.029); s1 0.039 (0.028) / 0.035 (0.030); s2 0.036 (0.029) / 0.033 (0.029) -> carried in ['T1', 'FLAIR']
+   t1_protocol (chance 0.167): s42 0.210 (0.178) / 0.226 (0.176); s1 0.188 (0.178) / 0.199 (0.177); s2 0.216 (0.178) / 0.198 (0.176) -> carried in ['T1', 'FLAIR']
+   adni4_protocol (chance 0.500): s42 0.574 (0.519) / 0.584 (0.516); s1 0.551 (0.520) / 0.580 (0.522); s2 0.577 (0.519) / 0.568 (0.519) -> carried in ['T1', 'FLAIR']
+   READING: O carries site (T1 and FLAIR), t1_protocol (T1 and FLAIR), adni4_protocol (T1 and FLAIR)
+described:
+   whole, held-out: Delta_J shift C A_tgt - A_fold -0.0037 [-0.0078, +0.0006]
+   whole, held-out: Delta_J shift C A_both - A_fold -0.0069 [-0.0114, -0.0014]
+   whole, held-out: Delta_J shift C A_fold - A_none +0.0001 [-0.0001, +0.0003]
+   whole, held-out: Delta_J shift CV A_tgt - A_fold -0.0076 [-0.0121, -0.0017]
+   whole, held-out: Delta_J shift CV A_both - A_fold -0.0067 [-0.0128, +0.0011]
+   whole, held-out: Delta_J shift CV A_fold - A_none +0.0001 [-0.0002, +0.0003]
+   whole, CV: A_none M(W) 0.1825 [0.1451, 0.2123], M(S) 0.1816, M(J) 0.2159; Delta_J +0.0334 [+0.0206, +0.0437], Delta_K -0.0010 [-0.0058, +0.0035]
+   whole, CV: A_fold M(W) 0.1866 [0.1498, 0.2158], M(S) 0.1857, M(J) 0.2200; Delta_J +0.0334 [+0.0206, +0.0438], Delta_K -0.0009 [-0.0057, +0.0035]
+   whole, CV: A_tgt  M(W) 0.1699 [0.1306, 0.1969], M(S) 0.1698, M(J) 0.1958; Delta_J +0.0259 [+0.0163, +0.0340], Delta_K -0.0001 [-0.0041, +0.0043]
+   whole, CV: A_both M(W) 0.1783 [0.1365, 0.2095], M(S) 0.1773, M(J) 0.2051; Delta_J +0.0268 [+0.0164, +0.0344], Delta_K -0.0011 [-0.0053, +0.0035]
+   whole, CV: rule S: M(W) 0.1783 is inside N0R's range, so the fixed margin: Delta_J +0.0268 [+0.0164, +0.0344] against 0.0161 -> stands
+   own, held-out: Delta_J shift C A_tgt - A_fold -0.0039 [-0.0097, +0.0009]
+   own, held-out: Delta_J shift C A_both - A_fold -0.0047 [-0.0115, +0.0017]
+   own, held-out: Delta_J shift C A_fold - A_none +0.0009 [-0.0014, +0.0027]
+   own, held-out: Delta_J shift CV A_tgt - A_fold -0.0088 [-0.0161, -0.0035]
+   own, held-out: Delta_J shift CV A_both - A_fold -0.0064 [-0.0138, +0.0012]
+   own, held-out: Delta_J shift CV A_fold - A_none +0.0024 [+0.0000, +0.0048]
+   own, CV: A_none M(W) 0.0934 [0.0666, 0.1114], M(S) 0.0873, M(J) 0.1240; Delta_J +0.0306 [+0.0190, +0.0426], Delta_K -0.0061 [-0.0117, +0.0012]
+   own, CV: A_fold M(W) 0.0939 [0.0661, 0.1129], M(S) 0.0877, M(J) 0.1269; Delta_J +0.0330 [+0.0215, +0.0453], Delta_K -0.0062 [-0.0120, +0.0013]
+   own, CV: A_tgt  M(W) 0.0774 [0.0515, 0.0962], M(S) 0.0758, M(J) 0.1016; Delta_J +0.0242 [+0.0130, +0.0336], Delta_K -0.0016 [-0.0069, +0.0041]
+   own, CV: A_both M(W) 0.0750 [0.0481, 0.0937], M(S) 0.0725, M(J) 0.1016; Delta_J +0.0267 [+0.0152, +0.0385], Delta_K -0.0025 [-0.0080, +0.0034]
+   own, CV: rule S: M(W) 0.0750 is inside N0R's range, so the fixed margin: Delta_J +0.0267 [+0.0152, +0.0385] against 0.0143 -> stands
+   rule A, O minus S (seeds' median) site: T1 -0.022, FLAIR -0.027
+   rule A, O minus S (seeds' median) t1_protocol: T1 -0.038, FLAIR -0.077
+   rule A, O minus S (seeds' median) flair_protocol: T1 -0.015, FLAIR -0.013
+   rule A, O minus S (seeds' median) adni4_protocol: T1 -0.037, FLAIR -0.019
+   rule A, O minus S (seeds' median) phase: T1 -0.028, FLAIR -0.017
+   rule A, all (1552 subjects), median accuracy O / S / W: site 0.038 / 0.064 / 0.066; t1_protocol 0.205 / 0.263 / 0.279; flair_protocol 0.193 / 0.207 / 0.214; adni4_protocol 0.576 / 0.604 / 0.615; phase 0.382 / 0.404 / 0.409
+   rule A, train (1121 subjects), median accuracy O / S / W: site 0.045 / 0.070 / 0.070; t1_protocol 0.199 / 0.254 / 0.279; flair_protocol 0.190 / 0.215 / 0.223; adni4_protocol 0.569 / 0.618 / 0.618; phase 0.385 / 0.406 / 0.408
+   rule A, new (431 subjects), median accuracy O / S / W: site 0.241 / 0.356 / 0.337; t1_protocol 0.192 / 0.221 / 0.233; flair_protocol 0.188 / 0.207 / 0.212; adni4_protocol 0.584 / 0.574 / 0.586; phase 0.383 / 0.376 / 0.388
+   acquisition design's share of each part (5-fold ridge R2, mean over units; T1 / FLAIR): s42 own 0.006 / 0.010, shared 0.019 / 0.020, whole 0.018 / 0.020; s1 own 0.001 / 0.001, shared 0.013 / 0.013, whole 0.015 / 0.014; s2 own 0.006 / 0.004, shared 0.019 / 0.019, whole 0.020 / 0.019

@@ -1,0 +1,63 @@
+Name:                               burden-s259-a
+ID:                                 2c5cc1e0-1caa-4978-a80b-dc919257eb6b
+Type:                               Training
+Phase:                              Running
+Created At:                         2026-12-18T09:44:07Z
+Updated At:                         2026-12-18T13:20:06Z
+Project:                            nglazman
+Department:                         neuro
+Submitted By:                       natalia.glazman@kcl.ac.uk
+Priority:                           low (40)
+Category:                           Train
+Preemptible:                        true
+Current Node Pool:                  default
+Requested Node Pool:                default
+Image:                              aicregistry:5000/nglazman:multiview-crl
+Labels:                             [run.ai/control-plane-managed:true,
+                                     kai.scheduler/preemptibility:preemptible,
+                                     run.ai/category:Train,
+                                     run.ai/converted-from-native:true,
+                                     workloadKind:Training,
+                                     run.ai/workload-id:2c5cc1e0-1caa-4978-a80b-dc919257eb6b,
+                                     release:burden-s259-a,
+                                     priorityClassName:low,
+                                     project:nglazman,
+                                     run.ai/project:4514575,
+                                     run.ai/top-owner-uid:2c5cc1e0-1caa-4978-a80b-dc919257eb6b,
+                                     workloadName:burden-s259-a,
+                                     run.ai/workload:true,
+                                     app:job,
+                                     createdBy:Job]
+Annotations:                        [workloadId:2c5cc1e0-1caa-4978-a80b-dc919257eb6b,
+                                     run.ai/submitted-by:natalia.glazman@kcl.ac.uk,
+                                     runai-submit-command:runai training standard submit burden-s259-a --project nglazman --image aicregistry:5000/nglazman:multiview-crl --run-as-user --large-shm --cpu-memory-request 64G --cpu-memory-limit 128G --host-path path=/nfs,mount=/nfs,readwrite --node-type A100 --gpu-devices-request 1 --cpu-core-request 16 --cpu-core-limit 32 --command -- bash -c 'cd /nfs/home/nglazman/crl-2/multiview-crl && bash out/burden_feasibility_20261102/stage259/job.sh 6 7 8 9 10 >> out/burden_feasibility_20261102/logs/stage259_a.log 2>&1']
+Environment Variables:              []
+
+
+Compute Resources
+
+ Resource              Requested   Limit       Allocated  
+──────────────────────────────────────────────────────────
+ GPU Compute           1.00        1.00        1.00       
+ CPU Cores             16.00       32.00       16.00      
+ GPU Memory                                    42949M     
+ CPU Memory            64G         128G        64G        
+
+
+Pods
+
+  Running Pods:                       1/1
+ Name                 Node             Phase            Completed At     Node Pool       
+─────────────────────────────────────────────────────────────────────────────────────────
+ burden-s259-a-pjxdt  dgxa100-c        Running                           default         
+
+
+Events
+
+ Date & Timestamp           Event            Event Issuer     Component            Details                                                                                                             
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ 2026-12-18T09:44:13Z       Bound            binder           burden-s259-a-pjxdt  Pod bound successfully to node dgxa100-c                                                                            
+ 2026-12-18T09:44:13Z       Scheduled        runai-scheduler  burden-s259-a-pjxdt  Successfully assigned pod runai-nglazman/burden-s259-a-pjxdt to node dgxa100-c at node-pool default                 
+ 2026-12-18T09:44:14Z       Started          kubelet          burden-s259-a-pjxdt  Container started                                                                                                   
+ 2026-12-18T09:44:14Z       Created          kubelet          burden-s259-a-pjxdt  Container created                                                                                                   
+ 2026-12-18T09:44:14Z       Pulled           kubelet          burden-s259-a-pjxdt  Container image "aicregistry:5000/nglazman:multiview-crl" already present on machine and can be accessed by the pod 

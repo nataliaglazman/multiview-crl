@@ -1,0 +1,24 @@
+14 runs, n = 1019
+MTL mean reads: O bar 0.132, N7 bar 0.144, N4 bar 0.145, O twin 0.134, N7 twin 0.148, O net_0 0.135, N7 net_0 0.148, O net_5 0.189, N7 net_5 0.197, O net_8 0.202, N7 net_8 0.210, O code_1 0.113, N7 code_1 0.113, N4 code_1 0.113, O code_2 0.127, N7 code_2 0.126, O code_3 0.127, N7 code_3 0.127
+   bar: N7 - N4 mean -0.0001 SD 0.0004, largest loss -0.0015
+   code_1: N7 - N4 mean -0.0004 SD 0.0005, largest loss -0.0015
+   O net_0 - bar: mean +0.0023, SD 0.0177, interval width 0.060
+   O code_1 - bar: mean -0.0195, SD 0.0176, interval width 0.059
+   N7 net_0 - bar: mean +0.0039, SD 0.0152, interval width 0.053
+   N7 code_1 - bar: mean -0.0316, SD 0.0168, interval width 0.053
+DGM mean reads: O bar 0.127, N7 bar 0.141, N4 bar 0.141, O twin 0.123, N7 twin 0.137, O net_0 0.131, N7 net_0 0.144, O net_5 0.180, N7 net_5 0.190, O net_8 0.199, N7 net_8 0.207, O code_1 0.122, N7 code_1 0.122, N4 code_1 0.122, O code_2 0.128, N7 code_2 0.127, O code_3 0.124, N7 code_3 0.123
+   bar: N7 - N4 mean +0.0000 SD 0.0000, largest loss +0.0000
+   code_1: N7 - N4 mean -0.0001 SD 0.0002, largest loss -0.0004
+   O net_0 - bar: mean +0.0042, SD 0.0166, interval width 0.066
+   O code_1 - bar: mean -0.0044, SD 0.0118, interval width 0.063
+   N7 net_0 - bar: mean +0.0032, SD 0.0136, interval width 0.058
+   N7 code_1 - bar: mean -0.0190, SD 0.0114, interval width 0.057
+O m 0.02: null network passes bar and twin 0.000; truly better passes net_5 (+0.055) 0.82, net_8 (+0.071) 0.93; codes that hold the same called above 0.000, below 0.071
+O m 0.03: null network passes bar and twin 0.000; truly better passes net_5 (+0.055) 0.82, net_8 (+0.071) 0.93; codes that hold the same called above 0.000, below 0.071
+O m 0.05: null network passes bar and twin 0.000; truly better passes net_5 (+0.055) 0.50, net_8 (+0.071) 0.75; codes that hold the same called above 0.000, below 0.000
+N7 m 0.02: null network passes bar and twin 0.000; truly better passes net_5 (+0.051) 0.86, net_8 (+0.066) 0.93; codes that hold the same called above 0.000, below 0.250
+N7 m 0.03: null network passes bar and twin 0.000; truly better passes net_5 (+0.051) 0.86, net_8 (+0.066) 0.93; codes that hold the same called above 0.000, below 0.179
+N7 m 0.05: null network passes bar and twin 0.000; truly better passes net_5 (+0.051) 0.29, net_8 (+0.066) 0.75; codes that hold the same called above 0.000, below 0.000
+bar N7 gammas: {0.0003: 0.025, 0.001: 0.532, 0.003: 0.375, 0.01: 0.067, 0.03: 0.001, 0.1: 0.0, 0.3: 0.0} alpha 100: 0.0 kept: 0.15
+code_1 N7 gammas: {0.0003: 0.187, 0.001: 0.425, 0.003: 0.195, 0.01: 0.168, 0.03: 0.025, 0.1: 0.0, 0.3: 0.0} alpha 100: 0.0 kept: 0.33
+0 s
