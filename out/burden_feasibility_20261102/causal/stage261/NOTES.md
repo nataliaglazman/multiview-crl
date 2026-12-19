@@ -312,3 +312,49 @@ noise261's read to 9e-16, and the extra people leave each box's own people untou
 people would cut the P and G charges by about 30%, but every margin would stay above .05. Part of Q's charge does not
 go away with more people at all. The decision stays with the user: close stage 261 as stopped, or amend it to read only
 what curvature cannot give (one-sided, m .025). The checks change neither option.
+
+#### Amendment A1 (19 Dec, written before any ADNI read): read only what curvature cannot produce
+
+Asked "Close stage 261 as stopped, or amend it to read only what curvature cannot give?", the user said "amend it". A1
+replaces the rules' margins and words. Everything else stands: the measures, the people, gates G1 to G4, the
+grid-limited rule (it still overrides) and the described items.
+
+- **Why.** In the noise check, curvature alone moves each measure one way only: a curved form of the same content reads
+  lower P (by up to .095), higher G (up to .08) and lower Q (up to .29) at 1,121 people. Neither a wider grid nor 2,686
+  fitting people removes that (the two checks above). So a shortfall of the codes cannot be told from their form, but an
+  advantage can, because curvature never produces one.
+- **One margin, m = .025, for all three rules, on the side curvature cannot reach.** It is the largest gap the noise
+  check found between two straight forms of the same content (the exact latents in linear form over CCA, P +.008 to
+  +.021), rounded up. The two straight forms A0 and B0 differ by at most .001 in P and .002 in Q (check 1's 36 boxes).
+- **R1:** **"the training adds"** if Δ1 ≥ .025 with its interval above zero, in two of three seeds. Otherwise **"not
+  decidable"**.
+- **R2:** **"complete"** if the whole interval of G is below .025, in two of three seeds. Otherwise **"not decidable"**.
+- **R3:** **"cleaner than CCA"** if Δ3 ≥ .025 with its interval above zero, in two of three seeds. Otherwise **"not
+  decidable"**.
+- **Withdrawn:** the words "CCA does better" and "no different" (R1), "incomplete" and "unresolved" (R2), and "less clean
+  than CCA" and "no different" (R3). Also withdrawn: "if any m comes out above .05, the stage stops there". Gate G0 now
+  checks that the margins file is the full noise check's, the one A1 rests on (margins.json 873f90862f66). Its margins
+  are reported, not used. Δ1, G and Δ3 are still reported for every seed, whatever the words.
+- **What follows** (replaces the list above; the user decides each).
+  - **R1 "the training adds":** two-view training catches shared content CCA misses at 32 units, even after paying for
+    its curvature. Region pairings can be built on trained codes.
+  - **R1 "not decidable":** no evidence that the training buys anything over CCA at 32 units. Region pairings can
+    start with CCA, the cheaper method, and a trained code would need another reason.
+  - **R2 "complete":** despite their curvature, the codes keep what their box tells about the other scan, within .025.
+    The theorem's first half holds in practice here. **"not decidable":** the codes may miss shared content, or may only
+    hold it in a curved form. No claim either way.
+  - **R3 "cleaner than CCA":** the other scan predicts the codes better than CCA's 32 variates. This says little about
+    the codes themselves. When a box shares fewer than 32 directions, CCA's later variates are each scan's own
+    directions (CCA's Q was .09 to .47 in the noise check and .225 in the sanity box). So the codes are cleaner than
+    CCA's full 32, not shown clean. **"not decidable":** no claim.
+- **Expectation** (before any result). R1 "not decidable": most of what two boxes share should be near linear, and both
+  of the old expected outcomes land here. R2 "not decidable": the shift tolerance should leave the codes short of
+  complete. R3 "cleaner than CCA", for the reason just given.
+- **Not decided here:** the submission (one CPU job as planned) needs the user's word.
+- **A1 in the code** (19 Dec 13:23 to 13:40). `core261.words_a1` gives the words, with m .025 (`ONE_SIDED`). Gate G0
+  now stops unless the margins file is the full plan's and is margins.json 873f90862f66. The submit script checks that
+  too, and that this section exists. Tests on the amended code (core261.py 44ecd924403f, score261.py ce7428511d70,
+  noise261.py a4f1a754d674): all four parts pass. The stand-in reads R1 and R2 grid-limited and R3 "cleaner than CCA".
+  G0 bites on the quick plan and on a full-plan file that is not the one A1 rests on; G1, G2 and G4 bite as before.
+  The cluster dry run is clean. Nothing submitted.
+- **Submitted** 19 Dec 14:26 (the user: "Submit it"): burden-s261, 32 CPU cores, on dgxa100-d. G1 and G4 passed at the start; `wait_s261.sh` (run/wait.pid) brings back the report and the rules text.

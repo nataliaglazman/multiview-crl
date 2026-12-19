@@ -1879,3 +1879,63 @@ Entries are in the order they stood, which is not strictly by date. New entries 
   out: TailCode reads none on E512, but its branch holds ≈.00002 of the code at step 20,000 (E left it idle); the
   prediction term costs (M whole −.049, own −.064, a .659 against .917, still memorised); the running gauge is
   preferred by the rules, weakly. Row 245, the oldest uncited, moved to `HANDOFF_verdicts.md` (HANDOFF past 80 KB).
+- **19 Dec, 09:01.** Stage 268 (desktop 01a28d74) joined the three E512 seeds per view at 10k and 20k.
+  One approved CPU scoring job, no retraining. The combined code improved held-out FreeSurfer R² by
+  .013–.014 in all four comparisons. See `causal/stage268/NOTES.md` and `rules.txt`.
+- **19 Dec, 09:11.** Stage 270 compared four readouts per frozen E512 seed at 10k and 20k.
+  Joint linear and RBF scored highest, +.0046 to +.0057 over the original two-stage reader.
+  No .010 gain. Against wider tuning every interval spans zero. See `causal/stage270/NOTES.md`.
+- **19 Dec, 09:12.** Stage 269 read the final E512 layer with direct Gaussian kernel ridge.
+  One approved CPU job used six exports. Direction retained 94–96% of raw R², while magnitude
+  alone showed no clear positive prediction. Raw led in all four paired comparisons, three
+  above the .010 margin. See `causal/stage269/NOTES.md` and `rules.txt`.
+- **19 Dec, 09:24.** Stage 267 (desktop 2861382a) built, not submitted: what drives E512's memorisation? Four levers,
+  each one change from E512: V VICReg in place of the InfoNCE, K early stopping (checkpoints every 1,000 steps, picked
+  by validation loss), W one encoder for both views, R the scan alone. Rules in `causal/stage267/NOTES.md` (stage
+  266's words, per lever); copy check, 31 tests and a dry run pass. Twelve V100 jobs and a CPU scoring job wait for
+  the user's OK. Rows 246–247, the oldest uncited, moved to `HANDOFF_verdicts.md` (HANDOFF would pass 80 KB with row
+  267).
+- **19 Dec, 09:38.** Stage 267 submitted (desktop 2861382a) after the user's "Submit it". The first try (09:33)
+  stopped at the Run:ai check, nothing copied: the head node's login had expired; the user logged in again ("Logged
+  in"). `submit_s267.sh` re-ran every check, copied the five files into the cluster's `stage267/` (checksums checked)
+  and submitted twelve V100 jobs `burden-s267-{v,k,w,r}-s{42,1,2}`; `wait_s267.sh` (PID 3265704) watches them and
+  submits `burden-s267-score`.
+- **19 Dec, 09:58:** stage 259 on CREATE (session 097eb1a4): 36 of 90 blocks at 09:45, 4.0–4.5 hours a block with ten
+  trainers on the one A100 (.73 s a step, Run:ai's pace with five; the 6-hour estimate of 01:18 was wrong), so the
+  training should end about 10:30 on 20 Dec, inside the first job. Interim scorings at 60,000 and 80,000 steps
+  (described; rule R259 unread): complete 6 of 10 at both, the same six as at 40,000 (s6, s7, s8, s10, s14, s15);
+  holds 5, then 4 (s14's linear reading fell). Seeds 9, 11, 12, 13 unmoved. Gates G1, G2, G4 pass on the 30 blocks
+  scored. The interim loop runs on.
+- 19 Dec 13:07 finding 9 and paper/CLAIMS.md A1 reworded (the user: "Reword them", after stage 262's checks B and R):
+  ADNI's held-out width at 2 mm is about 25 without the 3 near-twin pairs (raw TwoNN 22.8–24.2; W_0 24.7, band 20–31
+  across the curves' curvature conditions) and may be nearer 18 (few-direction worlds, 15–25); was "at most about 15
+  … may be nearer 10". Both keep a "Corrected 19 Dec" note; rows 242 and 244 point to the checks. The paper's .tex
+  drafts do not quote the width.
+- **19 Dec, 13:07.** Stage 267's watcher restarted (desktop 2861382a). The first one had marked 11 of the 12 jobs
+  failed at 09:44–09:55, because Run:ai's describe said "Failed" while each job's pod trained on; it would not have
+  scored. `wait_s267.sh` now reads a job as running while any pod of it runs and wants a terminal phase three polls in
+  a row. All twelve jobs train, none restarted; R should end about 14:15, W and V 17:50–19:05, K 19:00–20:00, the
+  rules about 21:00–22:00.
+- **19 Dec, 13:23:** stage 261 amended before any ADNI read (session 42dec8a5; asked "Close stage 261 as stopped, or amend it to read only what curvature cannot give?", the user said "amend it"). Amendment A1 in its NOTES.md: one margin, .025, on the side curvature cannot reach; R1 "the training adds", R2 "complete", R3 "cleaner than CCA", otherwise "not decidable". Gate G0 now checks the margins file A1 rests on. Code and tests changed; the submission still needs the user's word.
+- **19 Dec, 13:58:** stage 259 on CREATE (session 097eb1a4): 46 of 90 blocks, still 4.1–4.5 hours a block. Interim
+  scoring at 100,000 steps (described; rule R259 unread): complete 6 of 10, the same six since 40,000 steps; holds 2
+  of 10 (s8, s15), because the linear reading of all six complete codes falls from 60,000 steps on while their kernel
+  reading stays (.69–.81). Seed 13 is near the line for the first time (.38 / .43); seeds 9, 11, 12 unmoved.
+- **19 Dec, 14:26:** stage 261 submitted (session 42dec8a5; the user: "Submit it"): burden-s261, one CPU job (32 cores), under amendment A1; running on dgxa100-d, G1 and G4 passed and the voxels are loaded. wait_s261.sh fetches the report and the rules text.
+- **19 Dec, 16:52:** stage 271 (desktop session a2ff1eda; the user: "can you implement this from codex", Codex's
+  pairwise-intersection experiment on stage 171's parcel codes). Rules 16:05, before any bank result. Gate G271 on
+  oracle inputs: the heads (InfoNCE plus an alignment term) pass, 111 of 120 pairs; linear CCA fails, 92 of 120 (it
+  leaks a one-parcel factor at .10–.16 on curved inputs), so CCA is not read further. The C, P, n and m arms run on
+  the PC's GPU with 12 CPU workers (`causal/stage271/run_rest.sh`), until about midnight; heavy PC jobs will slow it.
+- **19 Dec, 20:44:** stage 259 on CREATE (session 097eb1a4): 56 of 90 blocks, 4.1–4.3 hours a block. Interim scoring
+  at 120,000 steps (described; rule R259 unread): complete 7 of 10 (seed 13 gained: .26, .38 / .43, .71 / .72 at
+  80,000, 100,000, 120,000; none lost), holds 1 of 10 (s15). The trainer's linear readouts of every factor fall from
+  60,000 steps on (lesion volume .79 to .67, temporal .95 to .68); the kernel reading of burden's parts stays
+  (.72–.80). Seeds 9, 11, 12 unmoved. That scoring took 2 h 43 min on the busy PC (11 min before).
+- **19 Dec, 22:11.** Stage 267 read (row 267; `causal/stage267/NOTES.md`, "Results"). Every gate passes. No lever
+  stops E512's memorisation alone. VICReg: no help (median drop .432 against .467) at large costs (held-out M −.11, a
+  .667): pushing people apart is not what drives it. Early stopping (5,000 / 2,000 / 5,000 steps): reduces it, not
+  enough (.206 against its own step 20,000's .384; M level, a more). Shared encoder: no help. Scan only (no residual):
+  reduces it, not enough (.305), and gains anatomy (held-out M .276 / .231) and seed agreement (.966). The E512 rerun
+  (K20) drops .384 against .467: one run's drop is about as noisy as rule B's margin. Rows 248, 249, the oldest
+  uncited, moved to `HANDOFF_verdicts.md` (HANDOFF would pass 80 KB).

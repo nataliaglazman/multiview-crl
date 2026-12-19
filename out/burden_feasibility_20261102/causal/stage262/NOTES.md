@@ -410,3 +410,17 @@ not affected: all 12 of its readings are in range. Two described numbers, no ver
     have D ≈ 18 (15–25 across conditions). So the width may be nearer 18, not 10. The no-noise reading overshoots
     them by about 6, as stage 244 found at D = 10–16.
   - Not redone: the pooled readings (W_pool,0, 19–21). They still hold all 5 pairs and need the codes on the cluster.
+
+## Applied: finding 9 and A1 reworded (19 Dec 13:07; the user: "Reword them")
+
+- **HANDOFF finding 9:**
+  - It now gives ADNI's held-out width at 2 mm as about 25, without one of each of the 3 near-twin pairs: raw TwoNN
+    22.8–24.2, and W_0 24.7 in a band of 20–31 across the curves' curvature conditions.
+  - It says the width may be nearer 18 where the disagreement is noise in few directions (15–25).
+  - Training subsets read 29–32 against 22.8–24.2 held out; the pooled 19–21 still holds all 5 pairs.
+  - Added: stage 244's disagreement readings were made with the near-twins in, and its worlds stop at 16 latents.
+  - A "Corrected 19 Dec" note keeps the old wording ("at most about 15 … may be nearer 10").
+- **paper/CLAIMS.md A1:** the claim, evidence and status columns say the same. It stays DESCRIBED, with a
+  "Corrected 19 Dec" note.
+- **Pointers:** HANDOFF rows 242 and 244 now point to checks B and R.
+- **Not changed:** the paper's .tex drafts, which do not quote the width.

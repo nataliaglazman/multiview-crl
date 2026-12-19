@@ -1,0 +1,22 @@
+Stage 268. Three E512 seeds per view, held-out anatomy R²
+All checks passed. 710 / 272 people. Paired 95% intervals over 1,000 resamples.
+
+whole (192 measures)
+10k single 0.23632 (s42 0.23440, s1 0.23544, s2 0.23868)
+    joined 0.24925, change +0.01293 [+0.00718, +0.01801]  gain
+    reduced to 512 0.14285, change -0.09347 [-0.11259, -0.07383]
+20k single 0.22764 (s42 0.22617, s1 0.23092, s2 0.22314)
+    joined 0.24170, change +0.01406 [+0.00613, +0.02271]  gain
+    reduced to 512 0.14372, change -0.08392 [-0.10001, -0.06762]
+Joined 10k minus joined 20k +0.00755 [+0.00101, +0.01427]
+
+own (37 measures)
+10k single 0.18930 (s42 0.17595, s1 0.19337, s2 0.19228)
+    joined 0.20255, change +0.01324 [+0.00812, +0.02111]  gain
+    reduced to 512 0.13938, change -0.04993 [-0.06941, -0.02923]
+20k single 0.18744 (s42 0.17495, s1 0.19539, s2 0.18795)
+    joined 0.20130, change +0.01385 [+0.00742, +0.02010]  gain
+    reduced to 512 0.13579, change -0.05165 [-0.07968, -0.01931]
+Joined 10k minus joined 20k +0.00125 [-0.00657, +0.00920]
+
+Consistent gain across both checkpoints and tables: yes

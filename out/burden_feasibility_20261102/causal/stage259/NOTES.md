@@ -482,9 +482,145 @@ saved as `logs/runai_describe_*.txt` and `logs/describe_{a,b}.txt`).** This repl
   .40 s a step; at step 500 the ten were at 1.34–1.39 s a step with the first rebuild counted in, 1.47 times
   Run:ai's .92 with five). Six seeds need 7 more blocks and four need 8. So 45 to 50 hours: late on 20 Dec or early
   on 21 Dec, with the last block of four seeds in the follow-up job. A second working A100 on CREATE would shorten
-  this; five seeds can move to one at a block end (the stop files).
+  this; five seeds can move to one at a block end (the stop files). (This estimate was too slow: see "The run's
+  speed on CREATE" below.)
 - **Watching.** `wait.sh` runs again since 01:13 (`wait.pid`; one poll every 10 minutes, now of CREATE), and so does
   `LOOP=1 interim.sh`. If the kept connection is lost and CREATE asks for a new approval, the polls fail and are
   skipped until someone logs in from the PC once (`ssh create`). At 01:07 a new login still worked without one.
+
+**The run's speed on CREATE (read 19 Dec 09:56; it replaces the estimate above).**
+
+- The first two rounds of ten blocks took 4 h 02 min to 4 h 28 min a block (started 01:06; ended 05:09–05:34, then
+  09:19–09:42), at .73 s a step over a whole block. That is what Run:ai's blocks took with five trainers on a GPU.
+- The estimate of 6 to 6.5 hours was wrong. It used the ratio of the first 500 steps, which hold the start-up and the
+  first rebuild of the neighbourhoods; after that ten trainers on this GPU keep Run:ai's pace.
+- At 09:45: 36 of 90 blocks (per seed 4 4 4 4 4 3 3 3 4 3), no traceback, no failed block, one job start.
+- At this pace the six seeds with five blocks left end about 06:30 on 20 Dec and the four with six left about 10:30,
+  inside the first job's 48 hours (it ends at 00:41 on 21 Dec). The follow-up job would then find nothing to do.
+- Moving five seeds to a second A100 would now save little. It is not planned.
+
+**Interim scorings 2 and 3: the blocks to 60,000 and 80,000 steps (scored 19 Dec 05:34–05:45 and 09:45–09:55;
+described; rule R259 is not read).**
+
+All ten seeds had finished the block to 60,000 steps by 05:33 and the block to 80,000 by 09:43. Each time the ten
+copied models matched the cluster's checksums. Gates on this part: G1 and G2 pass for every block scored (30 blocks;
+every first evaluation on CREATE repeats the block before, largest difference 1.1e-5), and G4 passes in both calls. Output:
+`interim/summary_to060k.txt`, `interim/summary_to080k.txt`.
+
+| | 20,000 | 40,000 | 60,000 | 80,000 steps |
+|---|---|---|---|---|
+| complete (non-linear; decides at 200,000) | 4 of 10 | 6 of 10 | 6 of 10 | 6 of 10: s6, s7, s8, s10, s14, s15 |
+| holds (linear; described) | 3 of 10 | 5 of 10 | 5 of 10 | 4 of 10: s7, s8, s10, s15 |
+
+The kernel reading's last own-part direction, T1 / FLAIR (complete needs .40 in both views on this number and on the
+ventricle–burden worst direction):
+
+| seed | 20,000 | 40,000 | 60,000 | 80,000 |
+|---|---|---|---|---|
+| 6 | −.05 / −.04 | .65 / .67 | .73 / .76 | .73 / .76 |
+| 15 | .08 / .13 | .73 / .75 | .76 / .77 | .78 / .79 |
+| 9 | .03 / .05 | .03 / .05 | .02 / .04 | .02 / .03 |
+| 11 | .08 / .12 | .09 / .11 | .08 / .09 | .07 / .07 |
+| 12 | −.07 / −.06 | −.04 / −.06 | −.05 / −.05 | −.10 / −.10 |
+| 13 | .25 / .23 | .22 / .25 | .29 / .27 | .26 / .26 |
+| 7 | .59 / .56 | .73 / .73 | .77 / .77 | .75 / .76 |
+| 8 | .66 / .68 | .75 / .77 | .76 / .78 | .78 / .80 |
+| 10 | .64 / .63 | .72 / .74 | .73 / .75 | .75 / .78 |
+| 14 | .63 / .66 | .75 / .76 | .74 / .77 | .77 / .78 |
+
+- The same six codes are complete at 40,000, 60,000 and 80,000 steps. None was gained or lost after 40,000.
+- Seeds 9, 11, 12 and 13 have not moved on the number that fails them: .02 to .26 at 80,000 steps, where they read
+  −.07 to .25 at 20,000.
+- Their other number, the ventricle–burden worst direction: seed 13's rose (.36 / .34 at 20,000 steps to .48 / .51),
+  seed 11's is at the line (.41 / .41 to .40 / .36), seed 9's is .32 / .33, seed 12's −.10 / −.09.
+- The linear reading fell between 60,000 and 80,000 steps in three complete codes, while their kernel reading stayed.
+  Last own-part direction: seed 14 .62 / .65 to .42 / .39 (it no longer holds), seed 7 .63 / .62 to .48 / .47, seed 10
+  .70 / .69 to .64 / .63.
+- The carried starts are seamless on both clusters. Prediction loss over a block's first 50 steps, as a multiple of
+  the last value of the block before: 1.00 in the median seed for block 2 (largest 1.05), 1.02 for block 3 (largest
+  1.09). The first block, with its fresh optimiser, had 1.39.
+- Evaluations over the last 2,000 steps: −.004 at 60,000 and −.006 at 80,000 (stage 250 at 20,000 steps: +.014).
+  Memorising: −.006 and −.004.
+- What this is not: the rule's reading. The rule's cut of 8 needs two more complete codes at 200,000 steps.
+
+**Interim scoring 4: the block to 100,000 steps (scored 19 Dec 13:47–13:57; described; rule R259 is not read).**
+
+All ten seeds had finished the block to 100,000 steps by 13:47 (46 of 90 blocks by 13:50; a block still takes 4 h 05
+min to 4 h 28 min; no traceback, no failed block, one job start). The ten copied models match the cluster's
+checksums. G1 and G2 pass for the 40 blocks scored, and G4 passes. Output: `interim/summary_to100k.txt`.
+
+| | 60,000 | 80,000 | 100,000 steps |
+|---|---|---|---|
+| complete (non-linear; decides at 200,000) | 6 of 10 | 6 of 10 | 6 of 10: s6, s7, s8, s10, s14, s15 |
+| holds (linear; described) | 5 of 10 | 4 of 10 | 2 of 10: s8, s15 |
+
+Last own-part direction, T1 / FLAIR, in both readings (.40 is the line):
+
+| seed | kernel, 60,000 | 80,000 | 100,000 | linear, 60,000 | 80,000 | 100,000 |
+|---|---|---|---|---|---|---|
+| 6 | .73 / .76 | .73 / .76 | .71 / .69 | .24 / .24 | .22 / .21 | .12 / .16 |
+| 15 | .76 / .77 | .78 / .79 | .78 / .79 | .65 / .68 | .64 / .67 | .61 / .61 |
+| 7 | .77 / .77 | .75 / .76 | .76 / .78 | .63 / .62 | .48 / .47 | .40 / .39 |
+| 8 | .76 / .78 | .78 / .80 | .80 / .81 | .69 / .70 | .67 / .68 | .53 / .52 |
+| 10 | .73 / .75 | .75 / .78 | .76 / .79 | .70 / .69 | .64 / .63 | .39 / .45 |
+| 14 | .74 / .77 | .77 / .78 | .76 / .80 | .62 / .65 | .42 / .39 | .27 / .28 |
+| 9 | .02 / .04 | .02 / .03 | .01 / .02 | −.01 / −.01 | −.00 / −.00 | −.01 / −.01 |
+| 11 | .08 / .09 | .07 / .07 | −.03 / −.02 | −.02 / −.02 | −.01 / −.01 | −.01 / −.02 |
+| 12 | −.05 / −.05 | −.10 / −.10 | −.11 / −.13 | −.03 / −.02 | −.03 / −.02 | −.02 / −.02 |
+| 13 | .29 / .27 | .26 / .26 | .38 / .43 | .02 / −.00 | .00 / .01 | .00 / −.01 |
+
+- The same six codes are complete, as at 40,000, 60,000 and 80,000 steps. Their kernel reading is .69 to .81.
+- Seed 13 is near the line for the first time: .38 / .43 on the last own-part direction (T1 is just under .40), and
+  .61 / .64 on the ventricle–burden worst direction (.48 / .51 at 80,000).
+- Seeds 9, 11 and 12 have not moved (seed 11 fell to −.03 / −.02, and its worst direction to .32 / .31).
+- The linear reading of the six complete codes falls from 60,000 steps on, in every one of them, while their kernel
+  reading stays. Seeds 7 and 10 no longer hold (.40 / .39 and .39 / .45), nor does seed 14 (.27 / .28). So burden's
+  own part stays in these codes and becomes less linear.
+- Carried starts, block 4: prediction loss over the first 50 steps .96 times the last value of the block before in
+  the median seed (largest 1.09). Evaluations over the last 2,000 steps: −.009. Memorising: −.002.
+- What this is not: the rule's reading. The linear count gets the same cut as the non-linear one, and the non-linear
+  one decides.
+
+**Interim scoring 5: the block to 120,000 steps (scored 19 Dec 17:58–20:41; described; rule R259 is not read).**
+
+All ten seeds had finished the block to 120,000 steps by 17:58 (56 of 90 blocks; this round took 4 h 03 min to 4 h 17
+min a block; no traceback, no failed block, one job start). The ten copied models match the cluster's checksums. G1
+and G2 pass for the 50 blocks scored, and G4 passes. Output: `interim/summary_to120k.txt`. The scoring took 2 h 43
+min, not 11: the PC was busy with another session's work (load 16–19 on 16 cores), and the tools run at low priority.
+
+| | 80,000 | 100,000 | 120,000 steps |
+|---|---|---|---|
+| complete (non-linear; decides at 200,000) | 6 of 10 | 6 of 10 | 7 of 10: s6, s7, s8, s10, s13, s14, s15 |
+| holds (linear; described) | 4 of 10 | 2 of 10 | 1 of 10: s15 |
+
+Last own-part direction, T1 / FLAIR, in both readings (.40 is the line):
+
+| seed | kernel, 80,000 | 100,000 | 120,000 | linear, 80,000 | 100,000 | 120,000 |
+|---|---|---|---|---|---|---|
+| 13 | .26 / .26 | .38 / .43 | .71 / .72 | .00 / .01 | .00 / −.01 | .01 / .02 |
+| 6 | .73 / .76 | .71 / .69 | .72 / .74 | .22 / .21 | .12 / .16 | .15 / .12 |
+| 15 | .78 / .79 | .78 / .79 | .76 / .78 | .64 / .67 | .61 / .61 | .49 / .47 |
+| 7 | .75 / .76 | .76 / .78 | .73 / .76 | .48 / .47 | .40 / .39 | .22 / .23 |
+| 8 | .78 / .80 | .80 / .81 | .77 / .80 | .67 / .68 | .53 / .52 | .29 / .34 |
+| 10 | .75 / .78 | .76 / .79 | .75 / .77 | .64 / .63 | .39 / .45 | .24 / .27 |
+| 14 | .77 / .78 | .76 / .80 | .77 / .80 | .42 / .39 | .27 / .28 | .08 / .09 |
+| 9 | .02 / .03 | .01 / .02 | −.01 / −.00 | −.00 / −.00 | −.01 / −.01 | −.01 / −.01 |
+| 11 | .07 / .07 | −.03 / −.02 | −.05 / −.05 | −.01 / −.01 | −.01 / −.02 | −.02 / −.01 |
+| 12 | −.10 / −.10 | −.11 / −.13 | −.13 / −.14 | −.03 / −.02 | −.02 / −.02 | −.02 / −.02 |
+
+- Seed 13 became complete: .71 / .72 on the last own-part direction and .74 / .75 on the ventricle–burden worst
+  direction. It never read linearly (.01 / .02). The six others stay complete (.72 to .80).
+- Seeds 9, 11 and 12 have not moved: −.14 to −.00. Their worst direction is .28 / .27, .29 / .29 and −.12 / −.13.
+- The linear reading keeps falling in the complete codes. Only seed 15 still holds (.49 / .47).
+- The trainer's own evaluations say the same of every factor. They are linear readouts from the 8-unit code on the
+  test subjects; mean of the ten seeds and both views at the block ends 40,000, 60,000, 80,000, 100,000, 120,000:
+  lesion volume .79, .79, .74, .69, .67; brain .94 to .83; ventricle .93 to .83; thickness .93 to .78; temporal .95
+  to .68; left–right .89 to .69; sulcal .82 to .73. Lesion volume read from the pooled features that feed the code
+  stays at .92–.94, and the two views' codes agree as before (r .99).
+- So from 60,000 steps on the code becomes less linear. For burden's parts the kernel reading stays. For the other
+  factors only these linear readings were looked at here.
+- Carried starts, block 5: .98 times the last value of the block before in the median seed (largest 1.03).
+  Evaluations over the last 2,000 steps: −.010. Memorising: +.004.
+- What this is not: the rule's reading. At 200,000 steps the rule calls 7 or fewer "C4 stands" and 8 "unresolved".
 
 (No result yet. Later block ends are scored by `LOOP=1 interim.sh`, one end per pass.)

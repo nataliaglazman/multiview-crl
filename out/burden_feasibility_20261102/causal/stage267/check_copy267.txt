@@ -1,0 +1,24 @@
+copy cee2a4d38d02 vicreg267 db2cf518f12b job_train.sh aa4b05b6f581 | stage 228's copy 9a37181e57fe export228 e39d2e2c8bc3 adni_width (cluster) 04369a9e05ec | stand-in training rows 64, steps 6 (V 50)
+job_train.sh: K's flags are E512's (EVERY 1000, the others 2000); V, W, R add one flag each: True
+arm flags: V --residual --vicreg | K --residual | W --residual --shared-encoder | R --cut-residual
+off (K's flags = E512's): largest difference from stage 228's copy 0; report history equal True (effective rank's largest relative gap 2.2e-07); no stage 267 lines True; the InfoNCE with gradient at 6 of 6 steps and VICReg never True; batches with [2] channels
+K: evaluated at every step against twice, largest difference at step 6 0 and at step 3 0; checkpoints kept 6 (model_00001.pt to model_00006.pt); curve script: 7 evaluations, steps 0 to 6, finite True (curve 7 evaluations, lowest held-out loss at step 6)
+V: objective: VICReg (stage 267 V), invariance 25, variance 25, covariance 1, eps 0.0001, on the code as output; the InfoNCE logged without gradient
+V: VICReg with gradient at 50 of 50 steps (without 0); the InfoNCE with gradient 0 times, without 53 (training steps, evaluations, rebuilds): True
+V: step 50 line read by stage 251's parser True: {"vicreg": 23.71, "inv": 0.032, "var": 0.9, "cov": 0.421, "global": 15.5}
+V: step 0's evaluation is E512's True (effective rank's largest relative gap 2.2e-07); largest difference from E512's weights after 50 steps 0.00826 (must move)
+W: both views' networks hold the same tensors at 6 of 6 checkpoints, moved from the start at 6; step 0's evaluation is E512's True (effective rank's largest relative gap 2.2e-07); shared-encoder line True; the InfoNCE with gradient at 6 of 6 steps
+R: input line present; the cut ran 1 time(s) and moved no global random state True; batches with [1] channel(s)
+R: the start's first convolution is E512's scan channel True; every other tensor E512's True; its codes on the scan against E512's untrained codes on [scan, 0]: largest difference 0
+refused: --vicreg without --backbone ae True; --shared-encoder without it True; --cut-residual with --residual True; --vicreg with --recon-only True
+export, V final: codes (2, 32, 512), finite True; equal to the trained encoders on clean scans True (largest difference 0); IDs in order True
+export, K final: codes (2, 32, 512), finite True; equal to the trained encoders on clean scans True (largest difference 0); IDs in order True
+export, W final: codes (2, 32, 512), finite True; equal to the trained encoders on clean scans True (largest difference 0); IDs in order True
+export, R final: codes (2, 32, 512), finite True; equal to the trained encoders on clean scans True (largest difference 0); IDs in order True
+export, K step 1: codes (2, 32, 512), finite True; equal to the trained encoders on clean scans True (largest difference 0); IDs in order True
+export, K step 2: codes (2, 32, 512), finite True; equal to the trained encoders on clean scans True (largest difference 0); IDs in order True
+export, K step 3: codes (2, 32, 512), finite True; equal to the trained encoders on clean scans True (largest difference 0); IDs in order True
+export, K step 4: codes (2, 32, 512), finite True; equal to the trained encoders on clean scans True (largest difference 0); IDs in order True
+export, K step 5: codes (2, 32, 512), finite True; equal to the trained encoders on clean scans True (largest difference 0); IDs in order True
+export, K step 6: codes (2, 32, 512), finite True; equal to the trained encoders on clean scans True (largest difference 0); IDs in order True
+CHECK COPY 267 PASSES

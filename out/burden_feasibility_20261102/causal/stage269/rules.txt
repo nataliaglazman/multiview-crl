@@ -1,0 +1,44 @@
+Stage 269. Direct Gaussian kernel ridge, held-out anatomy R²
+710 / 272 people. Paired 95% intervals over 1,000 subject resamples.
+
+whole (192 measures)
+10k    previous two-stage raw 0.23632
+    raw +0.24122 [+0.20537, +0.26429]  T1 0.23879  FLAIR 0.24295  s42 0.23757  s1 0.24209  s2 0.24387
+    direction +0.22582 [+0.19250, +0.24961]  T1 0.22305  FLAIR 0.22732  s42 0.22352  s1 0.22488  s2 0.22783
+    magnitude +0.02098 [-0.02111, +0.04854]  T1 0.01081  FLAIR 0.03057  s42 0.01674  s1 -0.05460  s2 0.02067
+    direction minus raw -0.01540 [-0.02476, -0.00583]  loss
+    magnitude minus raw -0.22024 [-0.25940, -0.18995]  loss
+    direction minus magnitude +0.20484 [+0.16753, +0.24947]  gain
+    Magnitude interval above zero no
+20k    previous two-stage raw 0.22764
+    raw +0.23041 [+0.19896, +0.25300]  T1 0.22820  FLAIR 0.23226  s42 0.22853  s1 0.23522  s2 0.22821
+    direction +0.21805 [+0.18590, +0.24157]  T1 0.21573  FLAIR 0.22016  s42 0.21723  s1 0.22157  s2 0.21366
+    magnitude +0.00455 [-0.04862, +0.03776]  T1 0.00855  FLAIR 0.00517  s42 0.00904  s1 -0.07361  s2 0.00139
+    direction minus raw -0.01236 [-0.01894, -0.00607]  loss
+    magnitude minus raw -0.22586 [-0.27801, -0.18774]  loss
+    direction minus magnitude +0.21350 [+0.17042, +0.27072]  gain
+    Magnitude interval above zero no
+10k minus 20k raw +0.01081 [+0.00417, +0.01531]  gain
+10k minus 20k direction +0.00777 [+0.00245, +0.01240]  unresolved
+10k minus 20k magnitude +0.01643 [+0.00122, +0.04161]  gain
+
+own (37 measures)
+10k    previous two-stage raw 0.18930
+    raw +0.19348 [+0.16190, +0.21500]  T1 0.19006  FLAIR 0.19415  s42 0.18079  s1 0.19566  s2 0.19852
+    direction +0.18100 [+0.14593, +0.20496]  T1 0.17756  FLAIR 0.18225  s42 0.16928  s1 0.18463  s2 0.18386
+    magnitude -0.00857 [-0.02292, -0.00185]  T1 -0.01077  FLAIR -0.00236  s42 -0.00972  s1 -0.01668  s2 -0.00572
+    direction minus raw -0.01248 [-0.01766, -0.00627]  loss
+    magnitude minus raw -0.20205 [-0.22497, -0.17357]  loss
+    direction minus magnitude +0.18957 [+0.15950, +0.21392]  gain
+    Magnitude interval above zero no
+20k    previous two-stage raw 0.18744
+    raw +0.19089 [+0.15647, +0.21453]  T1 0.18440  FLAIR 0.19310  s42 0.17883  s1 0.19872  s2 0.19013
+    direction +0.18299 [+0.14677, +0.20687]  T1 0.17601  FLAIR 0.18513  s42 0.17290  s1 0.18982  s2 0.18041
+    magnitude -0.02783 [-0.06335, -0.00842]  T1 -0.01214  FLAIR -0.03499  s42 -0.03438  s1 -0.13296  s2 -0.00901
+    direction minus raw -0.00789 [-0.01177, -0.00426]  unresolved
+    magnitude minus raw -0.21871 [-0.26001, -0.17456]  loss
+    direction minus magnitude +0.21082 [+0.16452, +0.25343]  gain
+    Magnitude interval above zero no
+10k minus 20k raw +0.00260 [-0.00498, +0.00888]  small change
+10k minus 20k direction -0.00199 [-0.00837, +0.00373]  small change
+10k minus 20k magnitude +0.01926 [-0.00133, +0.05032]  unresolved

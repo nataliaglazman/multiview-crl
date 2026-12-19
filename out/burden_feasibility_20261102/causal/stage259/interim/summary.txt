@@ -2,55 +2,64 @@
    complete: kernel readout, last own-part direction and ventricle-burden worst direction >= .40 in both views
    holds: the same two with a linear readout
 
-   steps (thousands)     20   40   60    at the last end: kernel last, linear last (T1/FLAIR)
-   s6   complete          -    +    +    0.73/0.76  +0.24/+0.24
-        holds             -    -    -
-   s7   complete          +    +    +    0.77/0.77  +0.63/+0.62
-        holds             -    +    +
-   s8   complete          +    +    +    0.76/0.78  +0.69/+0.70
-        holds             +    +    +
-   s9   complete          -    -    -    0.02/0.04  -0.01/-0.01
-        holds             -    -    -
-   s10  complete          +    +    +    0.73/0.75  +0.70/+0.69
-        holds             +    +    +
-   s11  complete          -    -    -    0.08/0.09  -0.02/-0.02
-        holds             -    -    -
-   s12  complete          -    -    -    -0.05/-0.05  -0.03/-0.02
-        holds             -    -    -
-   s13  complete          -    -    -    0.29/0.27  +0.02/-0.00
-        holds             -    -    -
-   s14  complete          +    +    +    0.74/0.77  +0.62/+0.65
-        holds             +    +    +
-   s15  complete          -    +    +    0.76/0.77  +0.65/+0.68
-        holds             -    +    +
-   complete, of 10        4    6    6
-   holds, of 10           3    5    5
+   steps (thousands)     20   40   60   80  100  120    at the last end: kernel last, linear last (T1/FLAIR)
+   s6   complete          -    +    +    +    +    +    0.72/0.74  +0.15/+0.12
+        holds             -    -    -    -    -    -
+   s7   complete          +    +    +    +    +    +    0.73/0.76  +0.22/+0.23
+        holds             -    +    +    +    -    -
+   s8   complete          +    +    +    +    +    +    0.77/0.80  +0.29/+0.34
+        holds             +    +    +    +    +    -
+   s9   complete          -    -    -    -    -    -    -0.01/-0.00  -0.01/-0.01
+        holds             -    -    -    -    -    -
+   s10  complete          +    +    +    +    +    +    0.75/0.77  +0.24/+0.27
+        holds             +    +    +    +    -    -
+   s11  complete          -    -    -    -    -    -    -0.05/-0.05  -0.02/-0.01
+        holds             -    -    -    -    -    -
+   s12  complete          -    -    -    -    -    -    -0.13/-0.14  -0.02/-0.02
+        holds             -    -    -    -    -    -
+   s13  complete          -    -    -    -    -    +    0.71/0.72  +0.01/+0.02
+        holds             -    -    -    -    -    -
+   s14  complete          +    +    +    +    +    +    0.77/0.80  +0.08/+0.09
+        holds             +    +    +    -    -    -
+   s15  complete          -    +    +    +    +    +    0.76/0.78  +0.49/+0.47
+        holds             -    +    +    +    +    +
+   complete, of 10        4    6    6    6    6    7
+   holds, of 10           3    5    5    4    2    1
 
 NOT READ (rule R259):
-   blocks scored so far end at 60,000 steps (2 of 9): rule R259 is read at 200,000
-G1, first evaluations that repeat the run before within 0.0001 but not exactly: 4
+   blocks scored so far end at 120,000 steps (5 of 9): rule R259 is read at 200,000
+G1, first evaluations that repeat the run before within 0.0001 but not exactly: 10
+   s6 block 3 (to 80,000): median difference 3.4e-09, largest 2e-08
+   s7 block 3 (to 80,000): median difference 7.3e-10, largest 1.1e-05
+   s8 block 3 (to 80,000): median difference 2.9e-09, largest 3.5e-07
+   s9 block 3 (to 80,000): median difference 3e-09, largest 3.5e-07
+   s10 block 3 (to 80,000): median difference 2.3e-09, largest 8.1e-09
    s11 block 2 (to 60,000): median difference 1.9e-09, largest 1.2e-06
    s12 block 2 (to 60,000): median difference 3.3e-09, largest 7.4e-07
    s13 block 2 (to 60,000): median difference 3.9e-09, largest 2.4e-08
+   s14 block 3 (to 80,000): median difference 3e-09, largest 1.6e-08
    s15 block 2 (to 60,000): median difference 2.5e-09, largest 9.2e-09
 
-paired by seed, 20,000 steps against 60,000 (described)
-   complete: gained [s6, s15], lost []
-   complete without a break since (thousand steps): s6 40, s7 20, s8 20, s10 20, s14 20, s15 40
-   holds: gained [s7, s15], lost []
-   holds without a break since (thousand steps): s7 40, s8 20, s10 20, s14 20, s15 40
+paired by seed, 20,000 steps against 120,000 (described)
+   complete: gained [s6, s13, s15], lost []
+   complete without a break since (thousand steps): s6 40, s7 20, s8 20, s10 20, s13 120, s14 20, s15 40
+   holds: gained [s15], lost [s8, s10, s14]
+   holds without a break since (thousand steps): s15 40
 
-settled? complete at the last three ends (20, 40, 60): 4, 6, 6
-change in the trainer's evaluations over the last 2,000 steps: -0.0037 (stage 250 at 20,000 steps +.014, the reference +.003)
+settled? complete at the last three ends (80, 100, 120): 6, 6, 7
+change in the trainer's evaluations over the last 2,000 steps: -0.0103 (stage 250 at 20,000 steps +.014, the reference +.003)
 
 the restarts (plain explanation 3; described)
    prediction loss over a block's first 50 steps, as a multiple of the last value of the run before
    (a carried start keeps it near 1; a plain restart about doubles it); median and largest of ten seeds:
       block 1: median 1.39, largest 1.53, at most 1.25 in 0 of 10
       block 2: median 1.00, largest 1.05, at most 1.25 in 10 of 10
-   change in the trainer's evaluations over 2,000 steps: a block's first +0.0028 (SD 0.0035, n 20), its others +0.0005 (SD 0.0053, n 180)
+      block 3: median 1.02, largest 1.09, at most 1.25 in 10 of 10
+      block 4: median 0.96, largest 1.09, at most 1.25 in 10 of 10
+      block 5: median 0.98, largest 1.03, at most 1.25 in 10 of 10
+   change in the trainer's evaluations over 2,000 steps: a block's first -0.0002 (SD 0.0137, n 50), its others -0.0026 (SD 0.0222, n 450)
    burden first read at .75 during this stage: 3 codes (s6 at 60,000, s13 at 24,000, s15 at 28,000); in a block's first 2,000 steps: 0 (none; 1 in 10 expected if restarts do nothing)
 
 memorising (plain explanation 5): top-1, training minus test subjects, mean of ten seeds (the reference +.073)
-   20k -0.003  40k -0.000  60k -0.006
+   20k -0.003  40k -0.000  60k -0.006  80k -0.004  100k -0.002  120k +0.004
 gate G3 (A100s only, every move reported) is read from the jobs' records: logs/runai_describe_*.txt (Run:ai, jobs a and b), create_sacct.txt (CREATE, job c)

@@ -1,0 +1,80 @@
+Stage 270. E512 anatomy prediction on 272 people unseen by the encoders.
+All eight reference scores reproduced. Paired 95% intervals from 1,000 resamples.
+Wide repeats the original two-stage method with a wider tuning grid.
+Individual views are descriptive. The main score averages views before taking the median.
+
+10k whole, 192 measures. Mean R² and change from original
+original  0.23632 (T1 0.23370 / FLAIR 0.23774)
+linear    0.23977 (T1 0.23714 / FLAIR 0.24150)  +0.00345 [-0.00123, +0.00877]  small change
+rbf       0.24122 (T1 0.23879 / FLAIR 0.24295)  +0.00490 [+0.00117, +0.00975]  small change
+joint     0.24133 (T1 0.23905 / FLAIR 0.24411)  +0.00501 [+0.00199, +0.00932]  small change
+wide      0.24011 (T1 0.23755 / FLAIR 0.24200)  +0.00380 [-0.00060, +0.00903]  small change
+linear minus wide -0.00035 [-0.00082, -0.00006]  small change
+rbf minus wide +0.00110 [-0.00116, +0.00369]  small change
+joint minus wide +0.00121 [-0.00141, +0.00438]  small change
+Wide minus linear +0.00035 [+0.00006, +0.00082]
+linear_alpha low 0.0%, high 0.0%
+wide_gamma low 0.0%, high 100.0%
+wide_alpha low 3.0%, high 90.3%
+rbf_gamma low 40.8%, high 0.0%
+rbf_alpha low 0.0%, high 0.0%
+joint_gamma low 9.0%, high 10.5%
+joint_alpha low 8.6%, high 0.0%
+joint_mix low 26.9%, high 50.7%
+
+20k whole, 192 measures. Mean R² and change from original
+original  0.22764 (T1 0.22554 / FLAIR 0.22807)
+linear    0.22771 (T1 0.22603 / FLAIR 0.22865)  +0.00007 [-0.00480, +0.00730]  small change
+rbf       0.23041 (T1 0.22820 / FLAIR 0.23226)  +0.00277 [-0.00077, +0.00854]  small change
+joint     0.23225 (T1 0.22941 / FLAIR 0.23381)  +0.00461 [+0.00108, +0.00975]  small change
+wide      0.22866 (T1 0.22702 / FLAIR 0.22946)  +0.00102 [-0.00387, +0.00807]  small change
+linear minus wide -0.00095 [-0.00160, -0.00036]  small change
+rbf minus wide +0.00175 [-0.00163, +0.00494]  small change
+joint minus wide +0.00359 [-0.00040, +0.00703]  small change
+Wide minus linear +0.00095 [+0.00036, +0.00160]
+linear_alpha low 0.0%, high 0.0%
+wide_gamma low 0.0%, high 100.0%
+wide_alpha low 3.7%, high 85.3%
+rbf_gamma low 17.0%, high 0.0%
+rbf_alpha low 0.0%, high 0.0%
+joint_gamma low 1.2%, high 7.2%
+joint_alpha low 3.8%, high 0.0%
+joint_mix low 9.6%, high 66.3%
+
+10k own, 37 measures. Mean R² and change from original
+original  0.18930 (T1 0.18579 / FLAIR 0.18994)
+linear    0.19289 (T1 0.18531 / FLAIR 0.19566)  +0.00358 [-0.00187, +0.00967]  small change
+rbf       0.19348 (T1 0.19006 / FLAIR 0.19415)  +0.00418 [-0.00058, +0.01060]  unresolved
+joint     0.19480 (T1 0.19079 / FLAIR 0.19619)  +0.00550 [+0.00117, +0.01178]  unresolved
+wide      0.19396 (T1 0.18701 / FLAIR 0.19615)  +0.00465 [-0.00051, +0.01050]  unresolved
+linear minus wide -0.00107 [-0.00188, -0.00043]  small change
+rbf minus wide -0.00047 [-0.00536, +0.00490]  small change
+joint minus wide +0.00085 [-0.00326, +0.00623]  small change
+Wide minus linear +0.00107 [+0.00043, +0.00188]
+linear_alpha low 0.0%, high 0.0%
+wide_gamma low 0.0%, high 99.8%
+wide_alpha low 4.5%, high 88.7%
+rbf_gamma low 37.4%, high 0.0%
+rbf_alpha low 0.0%, high 0.0%
+joint_gamma low 11.9%, high 6.6%
+joint_alpha low 5.4%, high 0.0%
+joint_mix low 25.5%, high 56.3%
+
+20k own, 37 measures. Mean R² and change from original
+original  0.18744 (T1 0.18190 / FLAIR 0.18952)
+linear    0.18999 (T1 0.18629 / FLAIR 0.19162)  +0.00255 [-0.00325, +0.00989]  small change
+rbf       0.19089 (T1 0.18440 / FLAIR 0.19310)  +0.00344 [-0.00248, +0.00958]  small change
+joint     0.19315 (T1 0.18633 / FLAIR 0.19529)  +0.00571 [+0.00058, +0.01176]  unresolved
+wide      0.19116 (T1 0.18786 / FLAIR 0.19222)  +0.00371 [-0.00206, +0.01079]  unresolved
+linear minus wide -0.00117 [-0.00194, -0.00051]  small change
+rbf minus wide -0.00027 [-0.00607, +0.00360]  small change
+joint minus wide +0.00200 [-0.00359, +0.00654]  small change
+Wide minus linear +0.00117 [+0.00051, +0.00194]
+linear_alpha low 0.0%, high 0.0%
+wide_gamma low 0.0%, high 100.0%
+wide_alpha low 5.9%, high 87.0%
+rbf_gamma low 20.8%, high 0.0%
+rbf_alpha low 0.0%, high 0.0%
+joint_gamma low 1.4%, high 9.0%
+joint_alpha low 2.3%, high 0.0%
+joint_mix low 6.3%, high 78.5%

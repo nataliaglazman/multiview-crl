@@ -1,0 +1,5 @@
+  n2k_s6           holds  last 0.62/0.63  worst 0.64/0.63  rho1 0.34 rho2 0.21
+  at020k_s6        fails  last -0.02/-0.02  worst -0.01/-0.01  rho1 0.45 rho2 0.19
+EXPORT ssl_uni_jitter_nopatch_restail_t104_causal_nofield_fixedpos_n20k_abl_codebatch_predict1_c8_20k_a100_to140k_s6.npz {'code_train': (2, 2000, 8), 'gap_train': (2, 2000, 64), 'code_test': (2, 1000, 8), 'gap_test': (2, 1000, 64), 'zc_test': (1000, 9)} step 20000
+  at140k_s6        fails  last 0.13/0.13  worst 0.24/0.23  rho1 0.80 rho2 0.82
+  n2k_s7           fails  last -0.00/-0.00  worst 0.03/0.03  rho1 0.68 rho2 0.50

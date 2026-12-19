@@ -20,6 +20,9 @@ WIDTH, K64 = 32, 64
 SEED, RESAMPLES = 261, 1000
 MARGIN_FLOOR, MARGIN_CEILING = 0.02, 0.05
 GRID_END, SEEN, MIN_FITS = 0.10, 0.02, 20  # stage 257's grid-end rule, amendment A1 included
+ONE_SIDED = 0.025  # stage 261's amendment A1 (19 Dec): one margin, on the side curvature cannot reach
+MARGINS_SHA = "873f90862f66"  # the full noise check's margins.json, which A1 rests on
+A1_WORDS = {"R1": "the training adds", "R2": "complete", "R3": "cleaner than CCA"}
 CCA_TOL = 1e-6
 
 
@@ -123,6 +126,12 @@ def words(rule, per_seed, m):
     up, down = n(lambda p, lo, hi: p >= m and lo > 0), n(lambda p, lo, hi: p <= -m and hi < 0)
     said = {"R1": ("the training adds", "CCA does better"), "R3": ("cleaner than CCA", "less clean than CCA")}[rule]
     return said[0] if up else said[1] if down else "no different"
+
+
+def words_a1(rule, per_seed, m=ONE_SIDED):
+    """Amendment A1: only the outcome curvature cannot produce, in two of three seeds; otherwise "not decidable"."""
+    n = sum(bool(hi < m) if rule == "R2" else bool(p >= m and lo > 0) for p, lo, hi in per_seed.values())
+    return A1_WORDS[rule] if n >= 2 else "not decidable"
 
 
 def grid_share(seen, ended):

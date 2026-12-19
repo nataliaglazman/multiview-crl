@@ -3,7 +3,7 @@
 #   bash submit_s261.sh        burden-s261   CPU, 32 cores, no GPU
 # Read-only checks first, every problem listed before it stops:
 #   here     all four parts of test_score261.py passed on this very code; the full noise check's margins.json exists,
-#            is the full plan, has every margin in [.02, .05], and NOTES.md records its margins and checksum;
+#            is the full plan and is the file amendment A1 rests on (873f90862f66), and NOTES.md records amendment A1;
 #   cluster  every module the job imports is the PC's (region_adni.py: the cluster's recorded copy, as for stages 190
 #            to 257); the three exports and the box map are the files stage 257 read (sha256); the bank's files exist;
 #            no job, log or result of this stage.
@@ -34,14 +34,16 @@ for part in basics sanity noise standin; do
 done
 M=$S/noise/margins.json
 if [ -s "$M" ]; then
-    $PY - "$M" <<'EOF' || bad "the margins file is not the full noise check's, or a margin is outside [.02, .05]"
+    $PY - "$M" <<'EOF' || bad "the margins file is not the full noise check's"
 import json, sys
 r = json.load(open(sys.argv[1]))
 p = r["plan"]
 assert r["quick"] is False and r["worlds"] == 18 and (p["n_fit"], p["n_read"], p["boxes"]) == (1121, 431, 8)
-assert r["stop"] is None and all(0.02 <= r["margins"][k] <= 0.05 for k in ("R1", "R2", "R3")), r["margins"]
+assert set(r["margins"]) == {"R1", "R2", "R3"}
 EOF
+    [ "$(sha "$M" | cut -c1-12)" = 873f90862f66 ] || bad "the margins file is not the one amendment A1 rests on (873f90862f66)"
     grep -q "margins.json $(sha "$M" | cut -c1-12)" "$S/NOTES.md" || bad "NOTES.md does not record this margins file"
+    grep -q "^#### Amendment A1 (19 Dec, written before any ADNI read)" "$S/NOTES.md" || bad "NOTES.md does not record amendment A1"
 else
     bad "no margins file from the full noise check ($M)"
 fi

@@ -1,0 +1,8 @@
+== Stage 261: 1121 fitting people, 431 read people; G0 noise-check margins (amendment A1: reported, not used) {'R1': 0.08250202291432379, 'R2': 0.07807414450744914, 'R3': 0.1670836419727128}; G1 the files stage 257 read; G2 8.4e-15; G3, G4 passed
+-- shared read P, both sides: own 0.411; cca 0.375; pca32 0.399; s42 0.374; s1 0.373; s2 0.372
+-- cleanliness Q, both sides: cca 0.288; pca32 0.275; s42 0.397; s1 0.404; s2 0.398
+-- completeness gap G: cca +0.026 [+0.025, +0.028]; pca32 +0.013 [+0.012, +0.014]; s42 +0.056 [+0.052, +0.061]; s1 +0.056 [+0.052, +0.061]; s2 +0.057 [+0.052, +0.062]
+rule R1: NOT DECIDABLE (A1, one-sided margin 0.025): s42 -0.002 [-0.006, +0.002], s1 -0.002 [-0.006, +0.001], s2 -0.003 [-0.007, +0.001]
+rule R2: NOT DECIDABLE (A1, one-sided margin 0.025): s42 +0.056 [+0.052, +0.061], s1 +0.056 [+0.052, +0.061], s2 +0.057 [+0.052, +0.062]
+rule R3: CLEANER THAN CCA (A1, one-sided margin 0.025): s42 +0.109 [+0.102, +0.117], s1 +0.116 [+0.109, +0.124], s2 +0.111 [+0.103, +0.119]
+-- seed agreement (described): +0.880 [+0.878, +0.881]; cross-scan agreement: s1|FLAIR 0.568; s1|T1 0.569; s2|FLAIR 0.566; s2|T1 0.566; s42|FLAIR 0.569; s42|T1 0.571

@@ -126,7 +126,16 @@ def test_words():
     assert K.words("R2", c((0.0, -0.01, 0.025), (0.005, -0.005, 0.019), up), 0.02) == "unresolved"
     assert K.words("R2", c((0.03, -0.001, 0.06), low, flat), 0.02) == "unresolved"  # interval touches zero
     assert K.grid_share(19, 19) is None and K.grid_share(20, 3) == 0.15
-    say("rule words: two of three seeds, the margin and the interval each matter")
+    assert K.words_a1("R1", c(up, up2, flat)) == "the training adds"
+    assert K.words_a1("R1", c(up, low, flat)) == "not decidable"
+    assert K.words_a1("R1", c(down, down2, up)) == "not decidable"  # a shortfall is never read under A1
+    assert K.words_a1("R1", c(up, (0.03, -0.001, 0.06), flat)) == "not decidable"  # interval touches zero
+    assert K.words_a1("R1", c((0.024, 0.01, 0.04), up, flat)) == "not decidable"  # under .025
+    assert K.words_a1("R3", c(up, flat, up2)) == "cleaner than CCA" and K.words_a1("R3", c(flat, down, down2)) == "not decidable"
+    assert K.words_a1("R2", c((0.0, -0.01, 0.024), (0.005, -0.005, 0.019), up)) == "complete"
+    assert K.words_a1("R2", c((0.0, -0.01, 0.026), (0.005, -0.005, 0.019), up)) == "not decidable"
+    assert K.words_a1("R2", c(up, up2, flat)) == "not decidable"  # an excess is never read as incomplete
+    say("rule words: two of three seeds, the margin and the interval each matter; A1 reads one side only")
 
 
 def fake_results(boxes=4, ends=0):
@@ -163,14 +172,15 @@ def test_summary():
     m = {"R1": 0.02, "R2": 0.02, "R3": 0.02}
     s = SC.summarise(fake_results(), m)
     words = {k: v["words"] for k, v in s["rules"].items()}
-    assert words == {"R1": "the training adds", "R2": "complete", "R3": "less clean than CCA"}, words
+    assert words == {"R1": "the training adds", "R2": "complete", "R3": "not decidable"}, words
+    assert all(v["margin"] == 0.025 and v["noise check margin (not used)"] == 0.02 for v in s["rules"].values())
     assert abs(s["rules"]["R1"]["seeds"]["s42"][0] - 0.03) < 0.003 and abs(s["rules"]["R2"]["seeds"]["s1"][0] - 0.01) < 0.003
     assert abs(s["completeness gap G per representation"]["cca"][0] - 0.05) < 0.003
     assert s["W's fits (reads above .02 at each end; every fit's settings)"]["P|s42"]["seen"] == 120
     limited = SC.summarise(fake_results(ends=4), m)  # 16 of 120 fits at the end: more than a tenth
     lw = {k: (v["words"], v["grid-limited by"]) for k, v in limited["rules"].items()}
     assert lw == {"R1": ("grid-limited", ["P s42"]), "R2": ("grid-limited", ["P s42"]),
-                  "R3": ("less clean than CCA", [])}, lw
+                  "R3": ("not decidable", [])}, lw
     assert SC.summarise(fake_results(ends=3), m)["rules"]["R1"]["words"] == "the training adds"  # 12 of 120: not
     tally = K.merge_tally([r["tally"] for r in fake_results()])
     assert tally["Q|cca"]["settings"]["gamma"]["0.01"] == 120 and tally["Q|cca"]["small end"] == 4
@@ -363,13 +373,10 @@ def standin(out):
     print(t.stdout, flush=True)
     say(f"stand-in read in {rep['seconds']} s: " + "; ".join(f"{k} {v['words']}" for k, v in rep["rules"].items()))
 
-    margins(d / "m_high.json", margins={"R1": 0.06, "R2": 0.03, "R3": 0.02})
-    stops(d, "g0_high", "G0", margins_file=d / "m_high.json")
     margins(d / "m_quick.json", quick=True)
     stops(d, "g0_quick", "G0", margins_file=d / "m_quick.json")
-    margins(d / "m_low.json", margins={"R1": 0.01, "R2": 0.03, "R3": 0.02})
-    stops(d, "g0_low", "G0", margins_file=d / "m_low.json")
-    stops(d, "g1_sha", "G1", stand_in=False)
+    stops(d, "g0_sha", "G0", stand_in=False)  # a full-plan file, but not the one amendment A1 rests on
+    stops(d, "g1_sha", "G1", stand_in=False, margins_file=HERE / "noise" / "margins.json")
     stops(d, "g1_order", "G1", exports=edited_exports(d, "e_order", lambda z: z.update(val_ids=z["val_ids"][::-1])))
 
     def nan(z):

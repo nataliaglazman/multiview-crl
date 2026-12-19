@@ -1,2 +1,2 @@
 39386046     CANCELLED+                None 2026-12-19T00:41:18   00:00:00                  None assigned 
-39386072        RUNNING 2026-12-19T00:41:48             Unknown   04:53:11                  arc-hpc-vm064 
+39386072        RUNNING 2026-12-19T00:41:48             Unknown   21:30:31                  arc-hpc-vm064 

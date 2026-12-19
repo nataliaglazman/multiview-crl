@@ -8,15 +8,16 @@ Per box, on the people the codes never saw, with everything fitted on their trai
     Q   cleanliness: the R2 of the representation's units predicted from the other scan's 64 components, averaged
 Representations, each scan's side: the code (seeds 42, 1, 2), CCA (32), PCA-32, and the own 64 components (P only).
 Rules, pooled over the 256 boxes and both sides, two of three seeds: R1 P(code) - P(CCA); R2 G(code); R3 Q(code) - Q(CCA).
-Margins come from the noise check (noise261.py's margins file). Gates, each stops the job with no reads: G0 the margins
-lie in [.02, .05]; G1 the inputs are the ones stage 257 read; G2 CCA's identities; G3 finite, stated widths; G4 the
+Amendment A1 (19 Dec, before any ADNI read): each rule reads only the outcome curvature cannot produce ("the training
+adds", "complete", "cleaner than CCA") at m .025, otherwise "not decidable". Gates, each stops the job with no reads: G0
+the margins file is the full noise check's (A1 rests on it; its margins are reported, not used); G1 the inputs are the ones stage 257 read; G2 CCA's identities; G3 finite, stated widths; G4 the
 fitting people are the training split and the read people val and test.
 
     python score261.py run OUT.json --bank BANK --parcels PARCELS212.NPZ --exports DIR --margins MARGINS.json [--jobs 30]
                                     [--stand-in]
     python score261.py rules OUT.json [--summary TXT]
 
---stand-in (the PC test only): the checksums and split sizes of G1 are not required. Everything written to OUT.json is an
+--stand-in (the PC test only): the checksums of G0 and G1 and the split sizes are not required. Everything written to OUT.json is an
 aggregate over people.
 """
 
@@ -115,9 +116,10 @@ def summarise(results, margins, seeds=SEEDS):
     for rule, uses in USES.items():
         limited = [f"{kind} {rep}" for kind, which in uses for rep in (codes if which == "code" else [which])
                    if (ends.get(f"{kind}|{rep}") or 0) > K.GRID_END]
-        said = K.words(rule, comps[rule], margins[rule])
+        said = K.words_a1(rule, comps[rule])
         rules[rule] = {"words": "grid-limited" if limited else said, "words if not grid-limited": said,
-                       "margin": margins[rule], "grid-limited by": limited, "seeds": comps[rule]}
+                       "margin": K.ONE_SIDED, "amendment": "A1, one-sided", "noise check margin (not used)": margins[rule],
+                       "grid-limited by": limited, "seeds": comps[rule]}
     side_alone = {side: {c: {"P - CCA": K.interval(pooled(results, "P", c, side) - pooled(results, "P", "cca", side)),
                              "Q - CCA": K.interval(pooled(results, "Q", c, side) - pooled(results, "Q", "cca", side))}
                          for c in codes} for side in SIDES}
@@ -184,7 +186,7 @@ class Job:
         print(f"{text} ({time.time() - self.t0:.0f} s)", flush=True)
 
     def margins(self):
-        """G0: the noise check's margins, each in [.02, .05]."""
+        """G0: the full noise check's margins file, the one amendment A1 rests on (its margins reported, not used)."""
         path = Path(self.a.margins)
         try:
             rep = json.loads(path.read_text())
@@ -196,9 +198,8 @@ class Job:
         if rep.get("quick") is not False or rep.get("worlds") != 18 or (plan.get("n_fit"), plan.get("n_read"),
                                                                           plan.get("boxes")) != (1121, 431, 8):
             self.stop("G0: the margins file is not the full noise check's (18 worlds of 1,121 and 431 people, 8 boxes)")
-        bad = [f"{r} {v}" for r, v in m.items() if not K.MARGIN_FLOOR - 1e-12 <= v <= K.MARGIN_CEILING + 1e-12]
-        if bad:
-            self.stop(f"G0: a margin outside [.02, .05] ({', '.join(bad)}): the stage goes back to the user")
+        if not self.a.stand_in and self.report["g0"]["file sha256"] != K.MARGINS_SHA:
+            self.stop(f"G0: the margins file is not the one amendment A1 rests on (sha256 {K.MARGINS_SHA})")
         return m
 
     def inputs(self):
@@ -308,7 +309,7 @@ def rules_text(path, summary=None):
     else:
         g = rep["g1"]
         lines = [f"== Stage {STAGE}: {rep['people']['fitting']} fitting people, {rep['people']['read']} read people; "
-                 f"G0 margins {rep['g0']['margins']}; G1 {'stand-in' if g['stand-in'] else 'the files stage 257 read'}; "
+                 f"G0 noise-check margins (amendment A1: reported, not used) {rep['g0']['margins']}; G1 {'stand-in' if g['stand-in'] else 'the files stage 257 read'}; "
                  f"G2 {rep['g2']['largest deviation']:.1e}; G3, G4 passed"]
         t = rep["pooled (point, low, high); 'None' = both sides"]
         for m, name in (("P", "shared read P"), ("Q", "cleanliness Q")):
@@ -316,7 +317,7 @@ def rules_text(path, summary=None):
         lines.append("-- completeness gap G: " + "; ".join(f"{r} {fmt(v)}" for r, v in
                                                             rep["completeness gap G per representation"].items()))
         for k, v in rep["rules"].items():
-            lines.append(f"rule {k}: {v['words'].upper()} (margin {v['margin']:.3f}): "
+            lines.append(f"rule {k}: {v['words'].upper()} (A1, one-sided margin {v['margin']:.3f}): "
                          + ", ".join(f"{s} {fmt(x)}" for s, x in v["seeds"].items())
                          + (f"; grid-limited by {v['grid-limited by']}" if v["grid-limited by"] else ""))
         sa = rep["seed agreement"]["all pairs"]
