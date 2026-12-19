@@ -1,0 +1,12 @@
+Stage 262, check O: AMIGO's ADNI rows against ADNI's own people (post hoc; definitions in causal/stage262/NOTES.md "Check O")
+
+O1 by roster number: 98 AMIGO ADNI rows (98 distinct); found in the bank's train 0, val 0, test 0
+O2 seed 42: check D's close pairs within ADNI by location: {'held-out+held-out': 3}
+O2 seed 1: check D's close pairs within ADNI by location: {'held-out+held-out': 3}
+O2 seed 2: check D's close pairs within ADNI by location: {'held-out+held-out': 3}
+O3 seed 42: 0 of 98 AMIGO ADNI rows are close (r2/r1 >= 2); their neighbours: none
+O3 seed 1: 0 of 98 AMIGO ADNI rows are close (r2/r1 >= 2); their neighbours: none
+O3 seed 2: 0 of 98 AMIGO ADNI rows are close (r2/r1 >= 2); their neighbours: none
+   close to a bank person in all three seeds: none
+
+READING: NO OVERLAP FOUND

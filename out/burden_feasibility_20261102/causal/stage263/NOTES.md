@@ -221,3 +221,49 @@ it stands, and the stage's row in section 8 of `HANDOFF.md` changes with it.
 - **Submitted 18 Dec 15:54 with the user's OK** ("Submit it"): `burden-s263` (16 cores, not on h1–h3); `score263.py`
   a3cffc96fee1 and `job_s263.sh` 5104f76ad4d3 copied to the cluster's `stage263/`; `wait_s263.sh` watches it from the PC
   (`run/wait.log`).
+
+#### Result (18 Dec 16:04; `run/score.json`, `run/rules.txt`, `run/logs/stage263.log`; `burden-s263` ran 15:54–16:02 on dgx1-a)
+
+- **Gates: G1–G4 pass.** Each seed's correlation matrix equals stage 232's exactly. Stage 237's graphs b0 and b give
+  its stored outcomes on its draws. The six exports hold the recorded steps (20,000 and 0) and 512 units, and every
+  cut block has rank 20 (smallest singular value .35–.59 of the largest). PC through the factory equals causal-learn's
+  own, without the image and with E512's image cut to one column. Of the 303, 210 were E512's training subjects, 93
+  held out.
+- **R263: "unresolved"** (Δ +.56 / +.50 / +.12 in seeds 42, 1, 2; one seed below .5). Seed 1 sits exactly on the
+  line: .01 less and two seeds would fall below .5, "training adds none".
+- **Per node (T1), as the rules read "unresolved":**
+  - **Cognition is the only disease node either block links to.** E512's block: 1.00 / .94 / 1.00 of subsamples
+    (robust). Its twin's: .47 / .47 / .94 (fragile). That difference is nearly all of Δ (+.53 / +.47 / +.06); the rest
+    is GFAP (+.03 / +.02 / +.06) and pTau217 (+.01 in seed 1).
+  - **No biomarker links to either block:** pTau217, Aβ42/40, NfL and tau PET in at most 1% of subsamples, GFAP in at
+    most 7% (E512, seed 2).
+  - **The full-sample graphs are the same for both arms in every seed:** image ← age, image ← sex, image → cognition,
+    and among the other nodes stage 237's graph b unchanged (tau PET → cognition included).
+  - Sex links to every block in every subsample (head size); age to E512's in .45 / .28 / .94, the twin's in .91 /
+    .99 / .30.
+- **How much each block reads** (adjusted partial R² given age, sex and APOE4; E512 against its twin, seeds 42 / 1 / 2):
+  - cognition .216 / .148 / .210 against .100 / .119 / .146;
+  - pTau217 .096 / .102 / .056 against .024 / .063 / .018; tau PET .095 / .068 / .061 against .027 / .070 / .037;
+  - GFAP .105 / .074 / .075 against −.016 / .010 / .023; NfL .043 / .039 / .041 against .002 / .027 / .008;
+  - Aβ42/40 about zero in both.
+  - So E512's block holds more of every biomarker but Aβ42/40, yet PC links none of them: cognition separates them,
+    as in the noise check's worlds and stage 232's post hoc. The twin reads cognition at one half to two thirds of
+    E512's R², not the third world A assumed, so Δ comes out below world A's (about .76).
+- **Described:**
+  - **Cognition as a sink:** Δ +.74 / +.56 / +.13. With cognition never conditioned on, E512's block links tau PET in
+    16% of seed 42's subsamples (3% and 0% in the others) and pTau217 in at most 4%: unscreened, biomarker links stay
+    rare.
+  - **FLAIR:** Δ +.15 / +.21 / +.75. E512's FLAIR block links cognition in 1.00 / .75 / 1.00, its twin's in .96 /
+    .55 / .25. The twin's link moves with seed and view; E512's does not.
+  - **Memorisation:** on the 93 held-out subjects E512's block reads cognition at least as well as on the 210 it
+    trained on (adjusted .272 / .216 / .312 against .176 / .126 / .181). Memorisation does not carry the link.
+  - **Acquisition:** every T1 block's acquisition R² is about zero (−.006 to .013).
+- **Plain explanations:** acquisition and memorisation do not carry the link (above); head size links sex, not a
+  disease node; cognition screens the biomarkers in both arms, and without it they still rarely link; noise: the null
+  world never put two seeds at .5 or more (E's smallest Δ: 95th percentile +.13).
+- **Expectation against result:** cognition linked to both arms, as expected; E512 added no NfL or tau PET link; Δ came
+  out below the expected .5–1.5.
+- **Reading:** training makes the image's link to cognition robust (every seed, every subsample, both views), where
+  the untrained twin's link comes and goes with seed and view; it adds no biomarker link. As a block-level result, the
+  ADNI causal reading on E512 names cognition only. The biomarker side stays with stage 237's tau PET–cognition edge,
+  which these graphs keep in every seed.

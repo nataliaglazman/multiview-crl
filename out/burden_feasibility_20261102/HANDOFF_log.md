@@ -1785,3 +1785,97 @@ Entries are in the order they stood, which is not strictly by date. New entries 
   `submit_s263.sh` passes; waiting for the user's OK to submit `burden-s263`.
 - 18 Dec 15:54 stage 263 submitted with the user's OK ("Submit it"): `burden-s263`, one CPU job (16 cores, not on
   h1–h3); `wait_s263.sh` watches it from the PC.
+- 18 Dec 15:55 stage 264 read (session b73a1a23; `causal/stage264/NOTES.md`, "Readings"): **training raises seed agreement (grid-limited)**. `burden-s264` ran 15:25–15:48 and every gate passed (G3: all 768 box-seeds
+  rebuild stage 221's shared parts; G4: its seed agreement to 2.2e-16 in 236 boxes). At matched width the trained codes agree .954, their untrained twins .616: d +.328, +.339, +.342, intervals about ±.01, every
+  box read rises by .05 or more. The flag: the twins' reads took W's largest gamma in 45% of fits; stage 221's reader, whose gammas scale with the part's width, reads them the same (.615; post hoc). The figure's own
+  measure: .755 against .580. Expectation wrong on the twins' first direction (.685, not above .8). HANDOFF.md passed 80 KB, so row 237 (the oldest uncited) moved to `HANDOFF_verdicts.md`.
+- 18 Dec 16:03 stage 264's figure redrawn (session b73a1a23; the user: "Redraw it"): `figures/box_identifiability/` puts the untrained networks beside the trained codes in all three columns
+  (first direction r .91 / .69, seed agreement at matched width .95 / .62, other-box share .08 / .39) and maps what training adds per box. A slip in the stage's readings is corrected in place.
+- 18 Dec 15:49 stage 260 part X read (desktop session 6abc8f08; `causal/stage260/rules_x.txt`, NOTES "Read: part X"): gates pass, both old tests
+  reproduce exactly. W_E: wider agrees less (a20 E512 .663 against E20 .744, −.081 [−.090, −.076]; I expected more, wrongly). W_C: wider agrees
+  less (c512 .392 against C20 .720, −.328 [−.336, −.324]). I +.247 [+.238, +.256]. Post hoc: a wide contrastive code's 20th direction is barely
+  reproduced (E512 .005, c512 −.004), so part S's .917 reflects the whole 512-unit code reaching the other seed's top 20.
+- 18 Dec 16:05 stage 260 parts L and W built (desktop session 6abc8f08): job, score job, watcher, `submit_s260.sh l`; the layer check also passes
+  with the cluster's root warm.py; dry run passes. Stage 262 built: `export262.py`, `score262.py` (16 tests; the copies match their originals
+  exactly; a stand-in of known width reads nearest its own worlds), the export check on stage 251's stand-in, dry run passes. Neither is
+  submitted: `burden-s260-l` (with `-l-score`) and `burden-s262` need the user's OK.
+- 18 Dec 16:04 stage 263 read (`burden-s263` ran 15:54–16:02 on dgx1-a; `causal/stage263/NOTES.md`, "Result"): gates
+  G1–G4 pass; **R263 "unresolved"** (Δ +.56 / +.50 / +.12; seed 1 exactly on the .5 line). Cognition is the only
+  disease node either block links to: E512's in 1.00 / .94 / 1.00 of subsamples, its untrained twin's in .47 / .47 /
+  .94. No biomarker links to either; E512's block reads more of each (adjusted partial R² .04–.10 against −.02–.07),
+  but cognition separates them, and with cognition as a sink they still rarely link. FLAIR: the twin's link moves with
+  seed and view, E512's does not. Memorisation and acquisition do not carry it.
+- 18 Dec 16:44 stage 259, interim scoring 1 (described; rule R259 is read only at 200,000 steps; session 097eb1a4): at 40,000 steps 6 of 10 codes are complete (s6, s7, s8, s10, s14, s15; at 20,000 steps 4: s7, s8, s10, s14) and 5 hold linearly (s7, s8, s10, s14, s15; before 3). Gained s6 (last own-part direction −.05/−.04 to .65/.67) and s15 (.08/.13 to .73/.75); none lost; s9, s11, s12, s13 unmoved (last direction ≤ .25). G1, G2 (block 1) and G4 pass. The trainer's burden value did not foretell it (s6 complete at .67; s13 past .75 and not complete). The pass took 72 minutes for 30 codes on the loaded PC, so `interim.sh` now scores one block end per call and `interim_join.py` joins them (a code reads the same to the last digit whatever else is in its call). `LOOP=1 interim.sh` runs in the background of this session.
+- 18 Dec 16:42 stage 260 parts L and W (`burden-s260-l`, V100) and stage 262 (`burden-s262`, CPU) submitted (desktop session 6abc8f08; the
+  user: "Submit both"). Both run on dgx1-a and passed their import checks. Part L's first network passes gate E. The watchers (`wait_s260_l.sh`,
+  which also submits `burden-s260-l-score`, and `wait_s262.sh`) copy the aggregates back and read the rules.
+- 18 Dec 17:01 stage 262 read (desktop session 6abc8f08; `causal/stage262/rules.txt`, NOTES "Read"): gates G, X and T pass; rule K: the cohorts do
+  not add (+1.71); gate C fails in both families (worlds of every width rise +1.3 to +2.6 from 500 to 1,961 people, so the rise cannot separate 15
+  from 30). **R262: unmeasured at this number of people.** Described: E512's TwoNN falls with n (27.7 → 5.5); SABRE 2.93, POPPY 1.54. Post hoc:
+  near-duplicate rows (the manifest has one session per subject; the codes are unchecked). HANDOFF.md needed room: row 238 (the oldest uncited)
+  moved to `HANDOFF_verdicts.md`.
+- 18 Dec 17:09 stage 246, interim read at step 40,000 submitted (desktop session 00ba4a85; the user: "Yes, step 40k"; described only,
+  verdicts stay with step 20,000; NOTES "Interim read at step 40,000", written 17:05 before any result): CPU job `burden-s246-interim40k`
+  (`job_interim246.sh` 00b70e323fa5) exports each B seed's `model_40000.pt` and runs `score246.py` unchanged with it in the step-50,000
+  slot, over links to this morning's frozen copies; writes only `adni/stage246/interim40k/` and `adni/runs/<B>_step40k/`. `interim246.sh`
+  on the PC (`causal/stage246/pre/interim.pid`, log `pre/interim.log`) waits, copies back, checks gate I and writes
+  `causal/stage246/interim40k/summary.txt`. `final246.sh` (tonight's step 50,000) is untouched.
+- 18 Dec 17:12 stage 262 check D (post hoc; the user: "Run the check"; definitions written 17:05, `burden-s262-d` ran 17:08–17:09 on dgx1-a;
+  `causal/stage262/dupcheck.txt`): **near-duplicates explain the fall.** 19 pairs, the same in all three seeds (5 byte-identical scans; SABRE 14,
+  ADNI 3, POPPY 2; image correlation .84–1.00 against .53 for typical neighbours), are 2% of the pool and carry 84% of TwoNN's sum. Without one row
+  of each, the curve rises like the worlds' (28.6 at 250 → 32.5 at 1,942, G +2.1), so R262's "unmeasured" stands. Post hoc: 32.5 sits in the
+  D = 20 worlds' range in both families. The extra bank needs one row per pair dropped in later use.
+- 18 Dec 17:24 stage 262 check O (post hoc; the user: "Run that check"; definitions written 17:15, `burden-s262-o` ran 17:17 on dgx1-a;
+  `causal/stage262/overlap.txt`): **no overlap found.** None of AMIGO's 98 ADNI roster numbers is in the bank, and no AMIGO ADNI row is close to a
+  bank person in code. Check D's 3 ADNI pairs lie inside ADNI's own held-out set (different subjects, near-identical scans): the 396 people stage
+  244 read its held-out width on. Whether they lowered that reading, and whether the training people hold more such pairs, is unchecked.
+  HANDOFF.md needed room again: row 240 (the oldest uncited) moved to `HANDOFF_verdicts.md`.
+- 18 Dec 17:36 stage 262 check B (post hoc; the user: "Run that check"; definitions written 17:29, `burden-s262-b` ran 17:32 on dgx1-a;
+  `causal/stage262/bank.txt`): gate passes (all 15 of stage 244's held-out t_m reproduced). **Width: the pairs moved stage 244's width.**
+  Without one person of each of the 3 held-out near-twin pairs, held-out TwoNN at 128, 512 and 1,024 units is 22.8, 24.2 and 23.2 (was 14.8, 15.4,
+  15.0); E512 33.9 (was 18.7). **Leak: 2 train–held-out near-twin pairs**, no train–train pairs; all 5 pairs are in every code and seed, with
+  scans correlating .84–.96 (none a byte copy). Finding 9 and A1 ("at most about 15") are flagged in HANDOFF section 4; rewording them is the
+  user's call.
+- 18 Dec 17:50 stage 262 check R (post hoc; the user: "Redo the calibration"; synthetic, on the PC; definitions written
+  17:40, run 17:42–17:46, post-hoc reading defined 17:48): stage 244's no-noise held-out W_0 without the 3 near-twins is
+  **24.7 over 128–1,024 units (was 15.4)**; curves at 393 people read ~0.4 lower. The defined few-direction table is not
+  usable (at D ≥ 20 it drops the high worlds). Post hoc: W_0 spans 20–31 across the curves' curvature conditions (was
+  12.5–18); the few-direction (F) worlds that read like ADNI have D ≈ 18 (15–25), H 19.1, S 25.8 (= W_0, a check).
+  Finding 9 flag updated; finding 9 and A1 unchanged (the user's call). Pooled readings not redone.
+- 18 Dec 17:53 stage 260 parts L and W read (`burden-s260-l-score` ran 16:55–17:48 on dgx1-a; gates E, R, T, O pass).
+  **L: the pooling**: TailCode's pooling drops anatomy C's map holds (Δ_pool whole +.053, own +.057, seeds separated);
+  Δ_rank carries (+.046, +.063), so not the cap; the hidden layer adds nothing; at 100 components C's map reads more than
+  E's (−.029, part; the cut keeps less of E's map). Fix by the rules: a readout keeping the map's layout, E's encoder one
+  (part S: goes ahead). **W: change, one word**: stage 251's whole-table loss none → part (+.010) under the wider grid;
+  Δ_net still carries. The wide grid's kernel still sits at its top gamma in every fit (described).
+- 18 Dec 19:09 stage 261 built (13:15; the user: "Build it" to "Build stage 261 and run its noise check on the PC?"): `core261.py`, `score261.py`, `noise261.py`, the tests (four parts pass on the final code; every gate bites on a made-up bank) and the cluster scripts (dry run: the cluster's exports, box map, modules and bank are the ones stage 257 read). The full noise check ran on the PC 13:10 to 19:05 (18 worlds, low priority): margins R1 .083, R2 .078, R3 .167, all above .05, so by the rules the stage stops and goes back to the user; nothing read on ADNI, nothing submitted. A more curved form of the same content always read lower P and Q and higher G (two forms at one curvature: P within .01), so curvature alone can give the three expected outcomes; the opposite readings it cannot give (`causal/stage261/NOTES.md`). Row 241, the oldest uncited row, moved verbatim to `HANDOFF_verdicts.md` at 19:09 (HANDOFF.md 79,310 bytes).
+- 18 Dec 20:50 stage 257, decision (session 28783079; the user: "Adopt it"): reader W (`core257.read`: stage 254's `read_chain` with gamma to .3) is the standard readout for box reads from now on. Recorded in stage 257's NOTES.md ("Decision"), row 257 and section 3's tools table. Old reads are never set beside W's.
+- **18 Dec, 21:17:** stage 265 submitted (session started by 9dc31f2d; the user: "Submit the jobs"): TailCode (T),
+  its gauge (Tr: running), the prediction term (P) and both (TP) put back on E512, 12 V100 jobs; amendment A1 before
+  any run (the user: "Scale to E's map") scales the tail features to E's untrained map, since at unit size the branch
+  collapsed the code on the stand-in. wait_s265.sh scores and reads the rules.
+- 18 Dec 22:45 stage 246 done: the end-of-training step-20k exports match the early copies (largest difference 1.5e-5, rule 1e-4; the early read stands). Final rules equal the early read's. Step 50k described: D_A +.078, M whole +.007, M own −.016 [−.029, −.000] (passes per person explain at most about a third of the own-part gap; post-hoc).
+- **19 Dec, 00:49:** stage 261's two checks after the stop are read (session 42dec8a5; the user, via session d5a01eb4: "Send them"; plan in its NOTES.md at 18 Dec 21:55, before any result; made-up data, on the PC, 21:51 to 00:43). W's grid is not the cause: under 2% of the curved forms' readable fits take the largest gamma, and adding smaller alphas moves no margin. With 2,686 fitting people (1,121 + AMIGO's 1,565) the margins fall only to R1 .065, R2 .059, R3 .189, so the stop stands. Back to the user: close it, or the one-sided amendment. To keep HANDOFF.md under 80 KB, row 243 moved to HANDOFF_verdicts.md.
+- **19 Dec, 01:18:** stage 259 moved from Run:ai to CREATE (session 097eb1a4; the user, about 00:14: "can you run the
+  synthetic dataset on the create cluster instead"). Run:ai had stopped the two jobs nine times in 15 hours (bin
+  packing four times, another project's workload three times, twice no reason; the project used 20 GPUs with a quota of
+  1), so 16 of 90 blocks were done. Copied to the user's CREATE scratch with equal sha256: the code, the 20,000-subject
+  bank (43 GB) and stage 250's runs. Tested in a preflight there: a Run:ai model is evaluated the same (median
+  difference 3e-9); ten trainers on one A100 80GB take .61 s a step (five: .38). Hand-over at 01:06: both Run:ai jobs
+  suspended (not deleted; do not resume), their 16 finished blocks copied, CREATE job 39386072 began the ten chains on
+  arc-hpc-vm064, each start repeating the block before (largest difference 1e-5). Follow-up job 39386215 for after its
+  48 hours. `wait.sh`, `interim.sh` and `progress.sh` now read `causal/stage259/cluster.env`; the watcher runs again.
+  About 50 hours (an estimate): early on 21 Dec. CREATE's node arc-hpc-comp202 has a GPU PyTorch cannot use; left out.
+  Recorded in stage 259's NOTES.md (a dated change before any result, and two readings).
+- **19 Dec, 08:10:** stage 266 read (a session started by 9dc31f2d, study 4; the user: "Check whether augmentations of
+  images are sufficient to prevent memorisation"). Six V100 jobs ran 18 Dec 20:49 to 19 Dec 07:28 on dgx1-a, one pod
+  each, no retries; scoring 07:33–07:48; every gate passes. **Augmentation is not sufficient.** Moderate (5 voxels, 8°,
+  gamma, brightness field, noise) cuts E512's own-part drop from .47 to .28 at no measurable cost to anatomy or seed
+  agreement. Strong (8 voxels, 15°, larger intensity changes, blur) cuts it to .13, still about five times d*, and
+  lowers held-out M (own −.020, interval below zero; unresolved against .03). Augmentation shrinks the seeds' own parts
+  and narrows the codes; what is left stays about 80% memorised. Moves and intensity were not separated. Recorded in
+  stage 266's NOTES.md and HANDOFF section 8.
+- **19 Dec, 08:00:** stage 265 read (row 265; `causal/stage265/NOTES.md`, "Results"). Every gate passes. Leave both
+  out: TailCode reads none on E512, but its branch holds ≈.00002 of the code at step 20,000 (E left it idle); the
+  prediction term costs (M whole −.049, own −.064, a .659 against .917, still memorised); the running gauge is
+  preferred by the rules, weakly. Row 245, the oldest uncited, moved to `HANDOFF_verdicts.md` (HANDOFF past 80 KB).

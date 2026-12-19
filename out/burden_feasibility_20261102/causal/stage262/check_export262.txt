@@ -1,0 +1,8 @@
+export262.py 772bdccdbd4d; warm (stage228) 9a37181e57fe; export228 e39d2e2c8bc3
+GATE X passes: smallest correlation 1.000000, largest RMS / SD 0.00000
+EXPORT DONE E512_s42.npz: {'train': 64, 'val': 32, 'test': 32, 'extra': 64} rows, 512 units, step 50, cpu
+a second call refuses
+shapes {'code_train': (2, 64, 512), 'code_val': (2, 32, 512), 'code_test': (2, 32, 512), 'code_extra': (2, 64, 512)}
+code_extra equals code_train: True
+largest difference from the stand-in export: 0; gate X passes: True
+CHECK EXPORT PASSES

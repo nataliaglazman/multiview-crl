@@ -174,3 +174,50 @@ untrained-code reference stage?", the user said "Write the rules".
   people, 256 boxes, six codes. The job's image has scikit-learn 1.9.0 (the PC's tests ran on 1.7.2); G3 and G4 check
   that stage 221's counts, first directions and seed agreement are rebuilt there. `wait_s264.sh` watches it (PID in
   `run/wait.pid`, its log `run/wait.log`).
+
+#### Readings (18 Dec 15:55; `burden-s264` ran 15:25–15:48; `run/score.json`, `run/rules.txt`)
+
+- **Gates: all pass.** G1: the six exports and stage 221's report are the pinned files; reader W's digest f574b3d24577.
+  G2: no constant unit. G3: all 768 box-seeds rebuild stage 221's kept counts and first directions (no near tie
+  needed). G4: stage 221's seed agreement rebuilds in 236 boxes (the other 20 were charted in some seed or sat at a
+  near tie), largest difference 2.2e-16. G5: no twin equals its trained code. The rebuild is exact under the job's
+  scikit-learn 1.9.0.
+- **Rule R264: "training raises seed agreement (grid-limited)".** d(s), the median over 228 boxes of matched
+  A(trained) − A(twin): s42 +.328 [+.323, +.341], s1 +.339 [+.331, +.350], s2 +.342 [+.334, +.352]. Each seed reads
+  "more" (at least .05, interval above zero). 28 boxes are left out, each because a twin keeps no shared direction
+  (fewer than 64, so the verdict needs no qualifier). Grid-limited by the twins: W took its largest gamma (.3) in 960
+  of the 2,142 twin fits the rule uses (45%). No trained fit did.
+- **Described:**
+  - matched A (median over the rule's boxes of the mean over target seeds, with its resampled interval): trained .954
+    [.952, .956], twins .616 [.606, .625] (corrected 16:03: first written as one value per seed). Training raises
+    matched A by at least .05 in all 228 boxes, and lowers it in none.
+    k is 0 in 28 boxes, 1 in 121, 2 in 89, 3 in 14 and 4 in 4 (median 1).
+  - the figure's own measure (whole shared parts, widths not matched): trained .755, twins .580; d +.163 [+.154,
+    +.174], +.184 [+.175, +.195], +.167 [+.162, +.182]. Kept directions, median: trained 25 (4–32), twins 2 (0–5).
+  - the left column: the first direction's held-out correlation between the scans, trained .914 (.79–.97), twins
+    .685 (.39–.91); shuffled pairs .094 for both.
+  - the right column: the share of a box's shared part that five components of the other boxes predict, trained
+    .077 (.03–.25), twins .388 (.05–.58, in the 228 boxes where every twin keeps a direction).
+  - stage 221's reader beside W: trained matched .954, whole .753; twins matched .615, whole .580. Its matched d:
+    +.329, +.339, +.342 (W: +.328, +.339, +.342).
+  - W's fits at the grid's ends: trained matched, 752 of 2,142 at the smallest alpha (.001) and none at the large
+    end; twins matched, 960 at gamma .3 and 957 at .1.
+- **Post hoc (not a rule reading): the flag.** W does not divide its gammas by the predictor's width, and a twin's
+  shared part has about 2 directions, so its distances are small and it needs a large gamma. Stage 221's reader
+  divides its gammas by the width (reaching .5 for a 2-direction part, 1.0 for one direction) and reads the twins the
+  same (.615 against .616). So the flag probably costs the twins little, but no read with a wider grid was made. The
+  twins would need to read about .90 for d to fall under .05. The trained reads sit at the small alpha end; a smaller
+  alpha could only raise them.
+- **Against the expectation:**
+  - the twins' first direction above .8: wrong (.685). It is still far above the shuffled .09, so random networks do
+    find content that both scans share;
+  - fewer kept directions and more global shared parts: right (2 against 25; other boxes predict .39 against .08);
+  - even odds between "raises" and "less than .05": "raises", by about .33;
+  - "on the whole shared parts the twins may agree as much": wrong (.580 against .755).
+- **What follows (the rules' "raises" branch):** the figure's middle column shows the twins beside the trained codes,
+  and the figure can say that other seeds find the same content, more than untrained networks do. The left and right
+  columns get their twins, and the figure cites stage 264. Done 16:03 (the user: "Redraw it"):
+  `figures/box_identifiability/` shows trained and untrained side by side in all three columns (the middle one at
+  matched width, read with W) and maps what training adds per box (+.16 to +.66; the 28 left-out boxes hatched). Its
+  trained values are stage 264's rebuild without charts, so the 20 boxes stage 221 charted differ from the first
+  version's.

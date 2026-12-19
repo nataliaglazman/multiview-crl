@@ -185,3 +185,130 @@ Asked "Build stage 261 and run its noise check on the PC?", the user said "Build
   stays as written.
 - **The quick noise plan** (300 and 100 people, 2 boxes, one world) gave margins R1 .082, R2 .062 and R3 .185. That plan
   only tests the code; its noise is far larger than the full check's.
+- **Tests on the final code** (core261.py 8131fa9698b4, score261.py 4cb6b34d405a, noise261.py a4f1a754d674): all
+  four parts pass (`test_*.log`); every gate bites in the stand-in.
+
+#### Noise check result (18 Dec 13:10 to 19:05; before any ADNI read): every margin is above .05, so the stage stops
+
+Full plan: 18 worlds, 1,121 and 431 people, 8 boxes, 12 workers at low priority (21,323 s). `noise/margins.json`
+(margins.json 873f90862f66), `noise/worlds.json`, `noise/calibration.json`, `noise/noise.log`.
+
+- **Calibration.** t met every level within .01 (P(own) .191 to .611). g* gave recovery .897 to .902 in all 18
+  worlds: about 5.5 for 4 shared latents, 2.5 for 8 and 1.7 for 16. At g*/2 the recovery was .970 to .981.
+- **Margins** (95th percentile over the worlds; the floor .02 does not bind): **R1 .083, R2 .078, R3 .167.** All three
+  are above .05, so by the rules the stage stops here and goes back to the user. Nothing was read on ADNI; the
+  submit script refuses these margins (G0 would too).
+- **Where they come from** (median, largest, by curvature pair; 0 none, 1 g*/2, 2 g*):
+
+  | pair | P: \|ΔP\| | Q: \|ΔQ\| | G (null b, by curvature) |
+  |---|---|---|---|
+  | same curvature (00, 11, 22) | ≤ .002, at most .010 | ≤ .004, at most .051 | 0: −.001; 1: +.012 (at most .030); 2: +.064 (at most .082) |
+  | none against g*/2 (01) | .022, at most .038 | .046, at most .150 | |
+  | g*/2 against g* (12) | .043, at most .071 | .069, at most .168 | |
+  | none against g* (02) | .069, at most .095 | .122, at most .289 | |
+
+- **Curvature moves each measure one way only.** In every world and every pair the more curved form of the same
+  content reads lower P (by .007 to .095) and lower Q (by .027 to .289), and its G is higher (every step up). So
+  curvature alone can produce "CCA does better", "incomplete" and "less clean than CCA", the three outcomes expected
+  above. It cannot produce their opposites.
+- **Described.** CCA read P .008 to .021 below the exact latents in linear form (same content), with G −.001 to +.004
+  (complete) and Q .09 to .47 (its 32 variates hold 4 to 16 shared directions). Power, against A0: missing a quarter
+  of the latents, ΔP −.106 (median; −.163 to −.051) and G +.100 (.046 to .158); three of a scan's own latents added,
+  ΔQ −.274 (−.453 to −.143). These pass the measured margins in 12, 12 and 13 of 18 worlds.
+- **What it means.** At 1,121 fitting people, W charges a representation for the form its content is held in by about
+  as much as for missing a quarter of that content. A trained code is a curved function of its box; CCA is linear. So
+  any shortfall of the codes against CCA, in shared read, completeness or cleanliness, can be form, not content, at
+  the planned margins. This is stage 249's lesson (a null needs curved re-encodings of the same content) measured on
+  these three statistics.
+- **Not decided here** (the user's choice). Close the stage as stopped; or amend it before any ADNI read to read only
+  the outcomes curvature cannot produce ("the training adds", "complete", "cleaner than CCA"), each at m = .025 (the
+  largest linear-form gap above, .021, rounded up), and call the other outcomes "not decidable". The expected outcomes
+  are the undecidable ones. And "cleaner than CCA" would mostly say that CCA's 32 variates include one scan's own
+  directions, not that the codes are clean.
+
+#### Two checks after the stop (plan written 18 Dec 21:55, before any of their results; made-up data only)
+
+The user asked in session d5a01eb4 ("Current running processes overview"): "is there anything else we can do? if cca is
+linear is there a non-linear alternative?" That session answered that kernel or deep CCA would not remove the stop
+(both sides would be curved, so the charge could fall on either side) and proposed two checks on made-up data.
+Asked whether to send them here, the user said "Send them". Only these two checks are approved. Encoding AMIGO's people,
+any ADNI read and any amendment of the rules stay the user's decisions. `check261.py`, on the PC; nothing is submitted.
+
+- **Shared set-up.** The noise check's own worlds, t and g* (`noise/calibration.json`), maps, flows and mixings. To
+  save time each box is read with the six A and B forms only (no CCA or power items): P of the six forms and of the own
+  components, Q of the six forms, and G of the four curved forms (G of the linear forms was −.001 in every world and is
+  not recomputed). Leaving the linear forms' G out of the pool can only raise R2's 95th percentile, so a fall under .05
+  still counts.
+- **Check 1, the reader's grid.** All 18 worlds, boxes 0 and 1 (36 boxes), read again at 1,121 fitting people with
+  W's choices kept. Recorded per measure (P, the two-block fit behind G, Q) and per curvature (none, g*/2, g*): the
+  share of fits at each end of the gamma grid (.0003, .3) and of the alpha grid (.001, 100), over all fits and over
+  those reading above .02.
+  - **Rule:** the fits counted are those reading above .02, at least 20 (stage 257's grid rule with amendment A1),
+    pooled over the curved forms (g*/2 and g*) of one measure. If more than a tenth of them take the largest gamma, the
+    36 boxes are read again with gammas 1, 3 and 10 added. If more than a tenth take the smallest alpha, alphas .0001
+    and .00001 are added. The null statistics on the 36 boxes are then compared, the standard grid against the wider one. Otherwise
+    the grid does not limit the curved forms, and nothing is read again.
+  - **Expectation:** mostly not at the top. For 16 or 8 shared latents a gamma of .3 is already very local on 32
+    standardized units. It may bind for k = 4, where the forms span only four directions.
+- **Check 2, the fitting size.** Worlds with k = 4, 8 and 16 at P(own) levels .2 and .6, draw 0, boxes 0 and 1 (12
+  boxes). The same 1,121 fitting and 431 reading people, plus 1,565 more fitting people drawn from the same maps
+  (2,686 = 1,121 + AMIGO's 1,565), all read on the same 431. The forms are the same: each world's g*, flows and
+  mixings, with the latents divided by the first 1,121 people's SDs. Components, CCA-free reads and every W fit use the
+  2,686.
+  - **Measures:** on the 12 boxes, the null statistics at both sizes (the 1,121 values from check 1's reads of the same
+    boxes): |ΔP| and |ΔQ| over the nine pairs and G of the curved forms, pooled over the two boxes and both sides. Also
+    the 95th percentile over the six worlds at each size, the ratio of each statistic between the sizes, and W's
+    recovery of the latents from the g* form at both sizes.
+  - **What counts:** the form charge "falls under .05" for a rule if the 95th percentile at 2,686 is under .05. This
+    is six worlds of two boxes, a check, not a margin. A fall would call for the full noise check at 2,686 before any
+    ADNI read; the user decides.
+  - **Expectation:** the charge shrinks but stays above .05 for R3 (now up to .29); R1 and R2 probably above .05 too.
+- **Cost:** check 1 about half an hour on 14 workers. Check 2 about 2 hours: each fit costs about 14 times as much,
+  roughly n³.
+
+#### Two checks: results (18 Dec 21:51 to 19 Dec 00:43, on the PC; nothing submitted)
+
+`check261.py` (sha 9584011c1b3e) ran through `run_check261.sh` on 14 workers at nice 10 and took 2 h 52 min. Report:
+`checks/check261.json` (8c31654496e0); log: `checks/check261.log`. Its plumbing test passes: a box read here equals
+noise261's read to 9e-16, and the extra people leave each box's own people untouched.
+
+**Check 1, the reader's grid: not the cause.**
+- Of the curved forms' fits reading above .02, few took the largest gamma (.3): P 1.8% (of 5,165), the two-block fit
+  behind G 0.5% (of 5,544), Q 0% (of 9,216). That is far under a tenth, so the rule called for no wider gamma grid.
+- The smallest alpha (.001) was taken by 10.75% of P's curved fits, just over a tenth. By the rule the 36 boxes were read
+  again with alphas .0001 and .00001 added. The margins did not move: R1 .0866, R2 .0825, R3 .1917 on both grids, to
+  four decimals. No by-pair median or maximum moved by more than .0007. On the wider grid only 1.2% and 1.5% of the curved
+  P fits took the new smallest alpha.
+- Counted over all fits, about half of P's fits take the largest gamma (47% for straight forms, 47–49% for curved ones).
+  Nearly all of those fits read nothing (R² ≤ .02): they are the other scan's minor components, which no setting reads,
+  so the setting picked there is arbitrary. Only fits that read something say anything about the grid. If stage 260's
+  part W and stage 264's twins counted their top-gamma shares over all fits, the same may hold there (not checked).
+- The straight forms' Q fits all take the smallest gamma, the most nearly linear setting. That is the expected end for a
+  straight target, and the grid rule does not count it.
+
+**Check 2, the fitting size: the charge shrinks, but no margin falls under .05.**
+- Margins on the 12 boxes (95th percentile over the six worlds), going from 1,121 to 2,686 fitting people, read on the
+  same 431: R1 .086 → .065, R2 .081 → .059, R3 .223 → .189.
+- Median ratio of each statistic at 2,686 to the same statistic at 1,121 (statistics above .01 at 1,121): |ΔP| .71
+  (36), G .71 (17), |ΔQ| .86 (43).
+- The straight forms read almost the same at both sizes (P up .001–.006, Q up .000–.005). Every curved form read better
+  at 2,686 in every world: P up .005–.037 and Q up .004–.056. G of the g* forms fell in all six worlds, by .002–.033. W
+  recovers the latents from the g* form at .81–.91 with 1,121 people and .89–.95 with 2,686.
+- A rough guess from two sizes: if the P and G charges keep falling at the rate seen here (about n^−0.33 and n^−0.36),
+  R2 would reach .05 at about 4,300 fitting people and R1 at about 6,000. R3's margin falls about n^−0.19, which would
+  need millions.
+- Why Q's charge falls so slowly. This is reasoning, not measured here. Q asks W to predict a curved function of the
+  latents from the other scan's components, and two things charge curvature.
+  - One is learning: a curved function of 64 inputs needs many people.
+  - The other stays even with unlimited people. When the other scan holds the latents with some noise, a curved
+    function of them is always harder to predict than a straight one. For normal latents, as in these worlds, this
+    follows from the Gaussian Poincaré inequality, with equality only for straight functions. So "less clean than CCA"
+    can come from curvature at any sample size.
+  - P and G have no such part. With unlimited people, any invertible form of the content predicts the other scan
+    exactly as well as the content does, and adds nothing beside the box's own components. Their charges come from
+    learning alone, which is why they shrink faster.
+
+**What it means.** The stop stands, and neither check removes its cause. W's grid is not it. Adding AMIGO's 1,565
+people would cut the P and G charges by about 30%, but every margin would stay above .05. Part of Q's charge does not
+go away with more people at all. The decision stays with the user: close stage 261 as stopped, or amend it to read only
+what curvature cannot give (one-sided, m .025). The checks change neither option.

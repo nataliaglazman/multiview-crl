@@ -1,0 +1,65 @@
+Stage 260, parts L and W: where C's network drops the anatomy, and stage 251's words under a wider grid (rules in causal/stage260/NOTES.md)
+subjects: {'train': 710, 'heldout': 272}; readable measures: whole 192, own 37; missing: none
+
+gate E C_s1: passes (smallest correlation 0.999999, largest RMS / SD 0.00171)
+gate E C_s2: passes (smallest correlation 0.999998, largest RMS / SD 0.00208)
+gate E C_s42: passes (smallest correlation 0.999998, largest RMS / SD 0.00204)
+gate E E_s1: passes (smallest correlation 1.000000, largest RMS / SD 0.00000)
+gate E E_s2: passes (smallest correlation 1.000000, largest RMS / SD 0.00000)
+gate E E_s42: passes (smallest correlation 1.000000, largest RMS / SD 0.00000)
+gate E: passes
+gate R (recomputed codes, old reader, within 0.002): passes {"whole": {"Cfull": 0.181836, "Efull": 0.227639}, "own": {"Cfull": 0.118361, "Efull": 0.187444}}
+gate T (three seeds per layer): Cmap100 passes, Cpool100 passes, Chidden100 passes, Ccode100 passes, Cfull passes, Emap100 passes, Ecode100 passes, Efull passes
+gate O (stage 251's M by the job's old reader, within 0.0005): passes {"whole": {"c512": 0.181832, "E512": 0.227639, "P512": 0.231348, "ae512": 0.240432}, "own": {"c512": 0.118369, "E512": 0.187444, "P512": 0.187568, "ae512": 0.184586}}
+
+PART L (held out, old reader; carries: Δ ≥ .03, interval above 0, seeds separated; none: |Δ| ≤ .01, interval within ±.03):
+   Δ_rank = M(Ecode100) − M(Ccode100), whole: +0.0461 [+0.0326, +0.0603] → CARRIES; seeds 0.2134 0.2119 0.2070 | 0.1635 0.1692 0.1633
+   Δ_rank = M(Ecode100) − M(Ccode100), own: +0.0627 [+0.0456, +0.0804] → CARRIES; seeds 0.1632 0.1770 0.1731 | 0.1166 0.1138 0.1019
+   the maps = M(Emap100) − M(Cmap100), whole: -0.0290 [-0.0389, -0.0182] → PART; seeds 0.1898 0.1894 0.1952 | 0.2246 0.2197 0.2187
+   the maps = M(Emap100) − M(Cmap100), own: -0.0293 [-0.0405, -0.0177] → PART; seeds 0.1380 0.1399 0.1396 | 0.1783 0.1614 0.1658
+   the pooling = M(Cmap100) − M(Cpool100), whole: +0.0526 [+0.0304, +0.0746] → CARRIES; seeds 0.2246 0.2197 0.2187 | 0.1736 0.1681 0.1626
+   the pooling = M(Cmap100) − M(Cpool100), own: +0.0573 [+0.0243, +0.0877] → CARRIES; seeds 0.1783 0.1614 0.1658 | 0.1192 0.1169 0.0956
+   the hidden layer = M(Cpool100) − M(Chidden100), whole: +0.0019 [-0.0190, +0.0283] → NONE; seeds 0.1736 0.1681 0.1626 | 0.1637 0.1693 0.1634
+   the hidden layer = M(Cpool100) − M(Chidden100), own: +0.0029 [-0.0249, +0.0322] → PART; seeds 0.1192 0.1169 0.0956 | 0.1168 0.1134 0.1024
+
+READING (part L): THE POOLING
+   the pooling: TailCode's whole-map and tail means drop anatomy that C's map holds. Fix: a readout of the map that keeps its layout; the autoencoder's encoder is one (part S decides whether it is adopted)
+
+PART W (stage 251's pieces, held out):
+   Δ_net = M(E512) − M(c512), whole: old +0.0458 [+0.0312, +0.0598] → carries; wide +0.0365 [+0.0241, +0.0472] → carries
+   Δ_net = M(E512) − M(c512), own: old +0.0691 [+0.0516, +0.0848] → carries; wide +0.0606 [+0.0462, +0.0751] → carries
+   Δ_loss = M(P512) − M(E512), whole: old +0.0037 [-0.0065, +0.0146] → none; wide +0.0101 [-0.0001, +0.0192] → part
+   Δ_loss = M(P512) − M(E512), own: old +0.0001 [-0.0143, +0.0117] → none; wide +0.0013 [-0.0109, +0.0107] → none
+   Δ_pipe = M(ae512) − M(P512), whole: old +0.0091 [-0.0071, +0.0232] → none; wide +0.0080 [-0.0061, +0.0210] → none
+   Δ_pipe = M(ae512) − M(P512), own: old -0.0030 [-0.0132, +0.0129] → none; wide -0.0030 [-0.0121, +0.0099] → none
+RULE W: CHANGE (loss on the whole table: none → part)
+
+described:
+   M held out, whole, old reader: Cmap100 0.2204, Cpool100 0.1678, Chidden100 0.1659, Ccode100 0.1658, Cfull 0.1818, Emap100 0.1914, Ecode100 0.2120, Efull 0.2276, c512 0.1818, E512 0.2276, P512 0.2313, ae512 0.2404
+   M held out, whole, wide reader: Cmap100 0.2229, Cpool100 0.1760, Chidden100 0.1723, Ccode100 0.1720, Cfull 0.1921, Emap100 0.1938, Ecode100 0.2141, Efull 0.2287, c512 0.1921, E512 0.2287, P512 0.2388, ae512 0.2468
+   M held out, own, old reader: Cmap100 0.1689, Cpool100 0.1116, Chidden100 0.1087, Ccode100 0.1085, Cfull 0.1184, Emap100 0.1396, Ecode100 0.1712, Efull 0.1874, c512 0.1184, E512 0.1874, P512 0.1876, ae512 0.1846
+   M held out, own, wide reader: Cmap100 0.1740, Cpool100 0.1185, Chidden100 0.1176, Ccode100 0.1176, Cfull 0.1306, Emap100 0.1463, Ecode100 0.1776, Efull 0.1912, c512 0.1306, E512 0.1912, P512 0.1925, ae512 0.1895
+   Eout, whole, old reader: held out +0.0205 [+0.0102, +0.0306]; all +0.0277 [+0.0206, +0.0355]
+   Cout, whole, old reader: held out +0.0001 [-0.0001, +0.0003]; all +0.0002 [+0.0001, +0.0003]
+   full-100 E, whole, old reader: held out +0.0157 [+0.0098, +0.0210]; all +0.0145 [+0.0112, +0.0167]
+   full-100 c, whole, old reader: held out +0.0160 [+0.0102, +0.0228]; all +0.0150 [+0.0124, +0.0182]
+   recomputed-export c, whole, old reader: held out +0.0000 [-0.0000, +0.0000]; all +0.0000 [-0.0000, +0.0000]
+   recomputed-export E, whole, old reader: held out +0.0000 [+0.0000, +0.0000]; all +0.0000 [+0.0000, +0.0000]
+   part L under the wide reader, whole: Δ_rank +0.0421 [+0.0300, +0.0541] (carries); the maps -0.0291 [-0.0374, -0.0205] (part); the pooling +0.0468 [+0.0224, +0.0722] (carries); the hidden layer +0.0037 [-0.0191, +0.0308] (part)
+   Eout, own, old reader: held out +0.0316 [+0.0184, +0.0457]; all +0.0420 [+0.0311, +0.0537]
+   Cout, own, old reader: held out +0.0002 [-0.0002, +0.0006]; all +0.0002 [-0.0001, +0.0004]
+   full-100 E, own, old reader: held out +0.0163 [+0.0111, +0.0199]; all +0.0161 [+0.0126, +0.0192]
+   full-100 c, own, old reader: held out +0.0099 [+0.0037, +0.0163]; all +0.0131 [+0.0091, +0.0164]
+   recomputed-export c, own, old reader: held out -0.0000 [-0.0000, +0.0000]; all -0.0000 [-0.0000, +0.0000]
+   recomputed-export E, own, old reader: held out +0.0000 [+0.0000, +0.0000]; all +0.0000 [+0.0000, +0.0000]
+   part L under the wide reader, own: Δ_rank +0.0601 [+0.0460, +0.0743] (carries); the maps -0.0277 [-0.0383, -0.0177] (part); the pooling +0.0556 [+0.0216, +0.0830] (carries); the hidden layer +0.0009 [-0.0230, +0.0292] (none)
+   old reader, whole: fits at the grid's ends: gamma low 0.02 high 0.98; alpha low 0.00 high 1.00; ridge stage low 0.00 high 0.56 (93610 fits)
+   old reader, own: fits at the grid's ends: gamma low 0.03 high 0.97; alpha low 0.00 high 1.00; ridge stage low 0.00 high 0.90 (93610 fits)
+   wide reader, whole: fits at the grid's ends: gamma low 0.00 high 1.00; alpha low 0.06 high 0.78; ridge stage low 0.00 high 0.00 (93610 fits)
+   wide reader, own: fits at the grid's ends: gamma low 0.00 high 1.00; alpha low 0.13 high 0.70; ridge stage low 0.00 high 0.01 (93610 fits)
+   variance kept by 100 components, C_s1: map 0.736/0.744, pool 0.900/0.896, hidden 1.000/1.000, code 1.000/1.000
+   variance kept by 100 components, C_s2: map 0.741/0.744, pool 0.886/0.893, hidden 1.000/1.000, code 1.000/1.000
+   variance kept by 100 components, C_s42: map 0.751/0.755, pool 0.902/0.905, hidden 1.000/1.000, code 1.000/1.000
+   variance kept by 100 components, E_s1: map 0.572/0.580, code 0.959/0.959
+   variance kept by 100 components, E_s2: map 0.566/0.571, code 0.958/0.958
+   variance kept by 100 components, E_s42: map 0.552/0.570, code 0.957/0.957

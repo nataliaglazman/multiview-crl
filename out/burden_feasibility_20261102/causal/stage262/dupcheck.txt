@@ -1,0 +1,20 @@
+Stage 262, check D: are near-duplicate rows behind E512's falling TwoNN curve? (post hoc; definitions in causal/stage262/NOTES.md "Check D")
+
+D1 exact copies (t1): 5 groups, 10 rows; by cohorts {'POPPY': 1, 'SABRE': 4}
+D1 exact copies (flair): 5 groups, 10 rows; by cohorts {'POPPY': 1, 'SABRE': 4}
+D1 exact copies (both): 5 groups, 10 rows; by cohorts {'POPPY': 1, 'SABRE': 4}
+D2 close rows (r2/r1 >= 2), seeds' median: 38 of 1961 (>= 10: 14; mutual 38), 83.5% of TwoNN's sum; no-duplicate worlds: sine 0 (0), tanh 0 (0)
+   seed 42: 38 close (14 at >= 10); per cohort ADNI 6/494, SABRE 28/722, EPAD 0/448, PREVENTAD 0/230, POPPY 4/67; pairs by cohorts {'ADNI': 6, 'POPPY': 4, 'SABRE': 28}
+   seed 1: 38 close (14 at >= 10); per cohort ADNI 6/494, SABRE 28/722, EPAD 0/448, PREVENTAD 0/230, POPPY 4/67; pairs by cohorts {'ADNI': 6, 'POPPY': 4, 'SABRE': 28}
+   seed 2: 38 close (14 at >= 10); per cohort ADNI 6/494, SABRE 28/722, EPAD 0/448, PREVENTAD 0/230, POPPY 4/67; pairs by cohorts {'ADNI': 6, 'POPPY': 4, 'SABRE': 28}
+   close pairs found in all three seeds: 19
+D3 close pairs, t1: n 19, median 0.9392 [0.8405, 1.0000], 5-95% [0.8749, 1.0000]
+D3 close pairs, flair: n 19, median 0.9416 [0.8307, 1.0000], 5-95% [0.8496, 1.0000]
+D3 random pairs, t1: n 300, median 0.5335 [0.2348, 1.0000], 5-95% [0.3816, 0.6357]
+D3 random pairs, flair: n 300, median 0.4044 [0.1541, 1.0000], 5-95% [0.2552, 0.5158]
+   close pairs above the random pairs' 95th percentile (T1): 19; at T1 correlation >= .999: 5
+D4 seed 42: removed 19 (1942 left): T 250 28.59, 500 30.41, 1000 32.25, all 32.54; G_D +2.13 (all rows: T 250 27.73, 500 23.73, 1000 9.63, all 5.51)
+D4 seed 1: removed 19 (1942 left): T 250 28.50, 500 30.12, 1000 31.74, all 32.66; G_D +2.54 (all rows: T 250 27.34, 500 23.56, 1000 9.59, all 6.44)
+D4 seed 2: removed 19 (1942 left): T 250 28.82, 500 30.92, 1000 32.63, all 32.92; G_D +2.00 (all rows: T 250 29.13, 500 23.60, 1000 9.25, all 5.54)
+
+READING: NEAR-DUPLICATES EXPLAIN THE FALL (G_D median +2.13 >= 0; close pairs' T1 correlation above the random pairs' 95th percentile)

@@ -1,0 +1,31 @@
+job_train265.sh dbf6b5db9444
+warm.py 04525d00c7fe
+export265.py 486e9dd29366
+tailshare265.py a77f3bce3b93
+finals265.sh 912971695cb1
+score265.py 247d65c40a04
+job_s265_score.sh 4def7ca57e14
+adni_width (cluster) 04369a9e05ec
+flags: --pool tail --t1key t1_04 --real --residual --jitter 3 --rotate 3 --patch-weight 0 --contrastive-loss-type infonce --content-units 512 --code-batches 500 --code-neighbours 31 --keep-checkpoints --backbone ae
+T: --predict-weight 0 --ae-tails -> adni_n4_96_codebatch_predict0_c512_20k_j3_aeenc_tail_s42
+Tr: --predict-weight 0 --ae-tails --gauge running -> adni_n4_96_codebatch_predict0_c512_20k_j3_aeenc_tailrun_s42
+P: --predict-weight 1 -> adni_n4_96_codebatch_predict1_c512_20k_j3_aeenc_s42
+TP: --predict-weight 1 --ae-tails -> adni_n4_96_codebatch_predict1_c512_20k_j3_aeenc_tail_s42
+exports/adni_n4_96_codebatch_predict0_c512_20k_j3_aeenc_tail_s42.npz: {'code_train': (2, 64, 512), 'code_val': (2, 32, 512), 'code_test': (2, 32, 512)} finite and 512 wide True
+exports_10k/adni_n4_96_codebatch_predict0_c512_20k_j3_aeenc_tail_s42_step10k.npz: {'code_train': (2, 64, 512), 'code_val': (2, 32, 512), 'code_test': (2, 32, 512)} finite and 512 wide True
+T: the export equals the reloaded run's recalibrated code True; step 25 differs by 0.0142; step 50; pool MapTailCode, gauge BatchNorm1d
+exports/adni_n4_96_codebatch_predict0_c512_20k_j3_aeenc_tailrun_s42.npz: {'code_train': (2, 64, 512), 'code_val': (2, 32, 512), 'code_test': (2, 32, 512)} finite and 512 wide True
+exports_10k/adni_n4_96_codebatch_predict0_c512_20k_j3_aeenc_tailrun_s42_step10k.npz: {'code_train': (2, 64, 512), 'code_val': (2, 32, 512), 'code_test': (2, 32, 512)} finite and 512 wide True
+Tr: the export equals the reloaded run's recalibrated code True; step 25 differs by 0.0183; step 50; pool MapTailCode, gauge RunningGauge
+exports/adni_n4_96_codebatch_predict1_c512_20k_j3_aeenc_s42.npz: {'code_train': (2, 64, 512), 'code_val': (2, 32, 512), 'code_test': (2, 32, 512)} finite and 512 wide True
+exports_10k/adni_n4_96_codebatch_predict1_c512_20k_j3_aeenc_s42_step10k.npz: {'code_train': (2, 64, 512), 'code_val': (2, 32, 512), 'code_test': (2, 32, 512)} finite and 512 wide True
+P: the export equals the reloaded run's recalibrated code True; step 25 differs by 0.0174; step 50; pool MapCode, gauge IdentityGauge
+exports/adni_n4_96_codebatch_predict1_c512_20k_j3_aeenc_tail_s42.npz: {'code_train': (2, 64, 512), 'code_val': (2, 32, 512), 'code_test': (2, 32, 512)} finite and 512 wide True
+exports_10k/adni_n4_96_codebatch_predict1_c512_20k_j3_aeenc_tail_s42_step10k.npz: {'code_train': (2, 64, 512), 'code_val': (2, 32, 512), 'code_test': (2, 32, 512)} finite and 512 wide True
+TP: the export equals the reloaded run's recalibrated code True; step 25 differs by 0.0131; step 50; pool MapTailCode, gauge BatchNorm1d
+the four arms' exports differ from one another True
+tail share T: T1 0.0309, FLAIR 0.0291 over 64 new subjects; finite and above 0 (the branch starts at zero) True
+tail share Tr: T1 0.0745, FLAIR 0.0149 over 64 new subjects; finite and above 0 (the branch starts at zero) True
+tail share TP: T1 0.0410, FLAIR 0.0249 over 64 new subjects; finite and above 0 (the branch starts at zero) True
+finals from the real logs: steps [0, 25, 50] with the arms' terms, prediction counts and gate K {'T': {'adni_n4_96_codebatch_predict0_c512_20k_j3_aeenc_tail_s42': True}, 'Tr': {'adni_n4_96_codebatch_predict0_c512_20k_j3_aeenc_tailrun_s42': True}, 'P': {'adni_n4_96_codebatch_predict1_c512_20k_j3_aeenc_s42': True}, 'TP': {'adni_n4_96_codebatch_predict1_c512_20k_j3_aeenc_tail_s42': True}}; parsed True
+EXPORT PATH PASSES

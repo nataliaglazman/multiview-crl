@@ -1,0 +1,19 @@
+copy 04525d00c7fe stage228 9a37181e57fe export265 486e9dd29366 job_train265.sh dbf6b5db9444
+job flags: --pool tail --t1key t1_04 --real --residual --jitter 3 --rotate 3 --patch-weight 0 --contrastive-loss-type infonce --content-units 512 --code-batches 500 --code-neighbours 31 --keep-checkpoints --backbone ae | E --predict-weight 0 | T --predict-weight 0 --ae-tails | Tr --predict-weight 0 --ae-tails --gauge running | P --predict-weight 1 | TP --predict-weight 1 --ae-tails
+flags as the rules name them True
+1. E512's flags: largest difference from stage 228's copy 0; reports equal
+1. P512's flags: largest difference from stage 228's copy 0; reports equal
+2. split network, no branch: largest difference from E512 0 (keys matched: True); reports equal apart from the GAP top-1 diagnostic (E512 | split: 0.734 | 0.484, 0.750 | 0.469, 0.766 | 0.438)
+3. arm T: logs its change True; starts from E512's untrained code True; draws E512's subjects True (51 calls); feature scale 0.004609 / 0.00462 (recomputed 0.004609 / 0.00462) True; encoders move (0.00457); tail maps 0.00364 (from 0); linear maps in the encoders True; trains True; gauge BatchNorm1d True; reloads with finite 512-unit codes True; codes equal the direct computation True; gauge recomputed over the training images True; target = GAP of E's map True; checks True
+3. arm Tr: logs its change True; starts from E512's untrained code True; draws E512's subjects True (51 calls); feature scale 0.004609 / 0.00462 (recomputed 0.004609 / 0.00462) True; encoders move (0.00472); tail maps 0.00367 (from 0); linear maps in the encoders True; trains True; gauge RunningGauge True; reloads with finite 512-unit codes True; codes equal the direct computation True; gauge recomputed over the training images True; target = GAP of E's map True; checks True
+3. arm P: logs its change True; starts from E512's untrained code True; draws E512's subjects True (52 calls); feature scale - True; encoders move (0.00463); tail maps -; linear maps in the encoders True; trains True; gauge IdentityGauge True; reloads with finite 512-unit codes True; codes equal the direct computation True; gauge recomputed over the training images True; target = GAP of E's map True; checks True
+3. arm TP: logs its change True; starts from E512's untrained code True; draws E512's subjects True (53 calls); feature scale 0.004609 / 0.00462 (recomputed 0.004609 / 0.00462) True; encoders move (0.00436); tail maps 0.00354 (from 0); linear maps in the encoders True; trains True; gauge BatchNorm1d True; reloads with finite 512-unit codes True; codes equal the direct computation True; gauge recomputed over the training images True; target = GAP of E's map True; checks True
+3. the prediction term acts: P's network differs from the split E's after 50 steps by 0.00264
+4. refuses --ae-tails without --backbone ae: True
+4. refuses --ae-tails with --recon-only: True
+4. refuses --gauge running without --ae-tails: True
+4. refuses prediction with an MLP: True
+4. refuses prediction with the grid target: True
+4. refuses prediction with uniform batches: True
+4. refuses --ae-tails with no interior cell (occupancy .9): True
+CHECK COPY 265 PASSES

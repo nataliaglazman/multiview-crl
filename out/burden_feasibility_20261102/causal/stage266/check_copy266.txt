@@ -1,0 +1,17 @@
+copy b5692ff4cf3c augment266 59a3c048bfe7 job_train.sh d9b08b318356 | stage 228's copy 9a37181e57fe export228 e39d2e2c8bc3 adni_width (cluster) 04369a9e05ec | stand-in training rows 64, steps 6
+this stage's COMMON is stage 251's E512 flags without their moves: True
+arm flags: M --jitter 5 --rotate 8 --aug-gamma 0.3 --aug-bias 0.1 --aug-noise 0.05 | S --jitter 8 --rotate 15 --aug-gamma 0.5 --aug-bias 0.2 --aug-blur 1 --aug-noise 0.1
+off, E512's flags: largest difference from stage 228's copy 0; report history equal True; no augmentation lines True
+off, the moderate arm's moves, no intensity: largest difference from stage 228's copy 0; report history equal True; no augmentation lines True
+on, arm M: residual recomputed from each augmented scan: population mask 40606 voxels; scales t1_04 0.204805, flair 0.242375; clean training rows against the stored residuals: worst t1_04 0.00388 (0.473 of the tolerance), flair 0.0039 (0.474 of the tolerance) PASSES
+on, arm M: augmentation per row: gamma exp(U(-0.3, 0.3)), brightness field SD 0.1 on a 4^3 grid, blur SD U(0, 0) voxels, noise 0.05 brain SDs; then z-scored
+on, arm M: augmenter calls 6 in 6 steps, each changing the scan True; jitter() moved the augmenter's output at 6 of 6 steps (jitter calls in all, evaluations included: 9); batches of 64 rows and 2 channels True; starts from E512's untrained network True; flags in the report True
+on, arm S: residual recomputed from each augmented scan: population mask 40606 voxels; scales t1_04 0.204805, flair 0.242375; clean training rows against the stored residuals: worst t1_04 0.00388 (0.473 of the tolerance), flair 0.0039 (0.474 of the tolerance) PASSES
+on, arm S: augmentation per row: gamma exp(U(-0.5, 0.5)), brightness field SD 0.2 on a 4^3 grid, blur SD U(0, 1) voxels, noise 0.1 brain SDs; then z-scored
+on, arm S: augmenter calls 6 in 6 steps, each changing the scan True; jitter() moved the augmenter's output at 6 of 6 steps (jitter calls in all, evaluations included: 9); batches of 64 rows and 2 channels True; starts from E512's untrained network True; flags in the report True
+on, arm M: largest difference from the same moves without intensity changes 0.00116 (must move)
+on, arm S: largest difference from the same moves without intensity changes 0.00118 (must move)
+refused: an --aug flag without --backbone ae True; a negative value True
+export, final: codes (2, 32, 512), finite True; equal to the trained encoders on clean scans True (largest difference 0); IDs in order True
+export, mid-run: codes (2, 32, 512), finite True; equal to the trained encoders on clean scans True (largest difference 0); IDs in order True
+CHECK COPY 266 PASSES

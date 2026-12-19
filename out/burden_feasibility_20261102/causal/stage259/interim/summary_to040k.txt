@@ -1,0 +1,48 @@
+== Stage 259: stage 250's 8-unit codes (20,000 subjects) trained on to 200,000 steps, in blocks of 20,000
+   complete: kernel readout, last own-part direction and ventricle-burden worst direction >= .40 in both views
+   holds: the same two with a linear readout
+
+   steps (thousands)     20   40    at the last end: kernel last, linear last (T1/FLAIR)
+   s6   complete          -    +    0.65/0.67  +0.13/+0.15
+        holds             -    -
+   s7   complete          +    +    0.73/0.73  +0.61/+0.63
+        holds             -    +
+   s8   complete          +    +    0.75/0.77  +0.66/+0.67
+        holds             +    +
+   s9   complete          -    -    0.03/0.05  -0.02/-0.02
+        holds             -    -
+   s10  complete          +    +    0.72/0.74  +0.69/+0.70
+        holds             +    +
+   s11  complete          -    -    0.09/0.11  -0.02/-0.02
+        holds             -    -
+   s12  complete          -    -    -0.04/-0.06  -0.03/-0.03
+        holds             -    -
+   s13  complete          -    -    0.22/0.25  +0.00/-0.00
+        holds             -    -
+   s14  complete          +    +    0.75/0.76  +0.69/+0.68
+        holds             +    +
+   s15  complete          -    +    0.73/0.75  +0.64/+0.66
+        holds             -    +
+   complete, of 10        4    6
+   holds, of 10           3    5
+
+NOT READ (rule R259):
+   blocks scored so far end at 40,000 steps (1 of 9): rule R259 is read at 200,000
+
+paired by seed, 20,000 steps against 40,000 (described)
+   complete: gained [s6, s15], lost []
+   complete without a break since (thousand steps): s6 40, s7 20, s8 20, s10 20, s14 20, s15 40
+   holds: gained [s7, s15], lost []
+   holds without a break since (thousand steps): s7 40, s8 20, s10 20, s14 20, s15 40
+change in the trainer's evaluations over the last 2,000 steps: +0.0007 (stage 250 at 20,000 steps +.014, the reference +.003)
+
+the restarts (plain explanation 3; described)
+   prediction loss over a block's first 50 steps, as a multiple of the last value of the run before
+   (a carried start keeps it near 1; a plain restart about doubles it); median and largest of ten seeds:
+      block 1: median 1.39, largest 1.53, at most 1.25 in 0 of 10
+   change in the trainer's evaluations over 2,000 steps: a block's first +0.0049 (SD 0.0028, n 10), its others +0.0023 (SD 0.0046, n 90)
+   burden first read at .75 during this stage: 2 codes (s13 at 24,000, s15 at 28,000); in a block's first 2,000 steps: 0 (none; 1 in 10 expected if restarts do nothing)
+
+memorising (plain explanation 5): top-1, training minus test subjects, mean of ten seeds (the reference +.073)
+   20k -0.003  40k -0.000
+gate G3 (A100s only, every move reported) is read from the jobs' pod tables: logs/describe_a.txt, describe_b.txt

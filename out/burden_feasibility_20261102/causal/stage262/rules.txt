@@ -1,0 +1,34 @@
+Stage 262: does E512's held-out TwoNN keep rising as new people are added? (rules in causal/stage262/NOTES.md)
+kept same-visit subjects 1412; new people 1961 (fitting rows 1016); draws 50 per point (seed 262); values are the seeds' medians
+
+gate G (stage 244's c512 held-out TwoNN within 1e-06): passes (s42 15.3622987 (stage 244 15.3622987), s1 16.4415492 (stage 244 16.4415492), s2 14.2625360 (stage 244 14.2625360))
+gate X (recomputed E512 against stage 251's exports): s42 passes, s1 passes, s2 passes
+gate T (all three seeds pass X): passes
+
+E512: T(n) = 250 27.73, 500 23.60, 1000 9.59, all 5.54; G = T(all) − T(500) = -18.06
+   noise: ν 0.2304, PR(e) 62.1; worlds' r: {'sine': 65, 'tanh': 64}
+RULE K: pooled T(200) 27.69 − the four cohorts' mean 25.98 = +1.71 → COHORTS DO NOT ADD (ADNI 27.91, SABRE 18.03, EPAD 28.77, PREVENTAD 29.22)
+gate C, sine: medians of T by D (10, 15, 20, 30, 45): 21.01, 26.09, 31.74, 42.43, 56.14 (in order); G 95% ranges D 15 [-0.34, +3.09], D 30 [-0.09, +3.20] (overlap) → FAILS
+gate C, tanh: medians of T by D (10, 15, 20, 30, 45): 22.66, 26.93, 30.68, 35.60, 39.94 (in order); G 95% ranges D 15 [+0.61, +2.48], D 30 [+1.44, +3.88] (overlap) → FAILS
+
+R262: UNMEASURED AT THIS NUMBER OF PEOPLE
+
+described:
+   ADNI (494 people): T(all) 19.72; ν 0.1858; PR(e) 71.0; curve 250 23.74
+   SABRE (722 people): T(all) 2.93; ν 0.2661; PR(e) 63.8; curve 250 16.33, 500 4.41
+   EPAD (448 people): T(all) 31.39; ν 0.2222; PR(e) 56.6
+   PREVENTAD (230 people): T(all) 29.06; ν 0.1959; PR(e) 58.3
+   POPPY (67 people): T(all) 1.54; ν 0.2058; PR(e) 28.9
+   seed 42: T 250 27.73, 500 23.73, 1000 9.63, all 5.51; ν 0.2299; PR(e) 63.2
+   seed 1: T 250 27.34, 500 23.56, 1000 9.59, all 6.44; ν 0.2304; PR(e) 59.5
+   seed 2: T 250 29.13, 500 23.60, 1000 9.25, all 5.54; ν 0.2330; PR(e) 62.1
+   worlds sine D 10: T(all) 21.01 [18.80, 22.81]; G +1.95; G_S +1.24; PR(e) 62.2; ν 0.2305
+   worlds sine D 15: T(all) 26.09 [23.58, 28.78]; G +1.39; G_S +1.24; PR(e) 62.4; ν 0.2305
+   worlds sine D 20: T(all) 31.74 [27.48, 36.42]; G +1.40; G_S +1.31; PR(e) 62.5; ν 0.2305
+   worlds sine D 30: T(all) 42.43 [34.79, 48.94]; G +1.29; G_S +1.81; PR(e) 62.5; ν 0.2305
+   worlds sine D 45: T(all) 56.14 [43.85, 68.03]; G +2.44; G_S +2.69; PR(e) 62.5; ν 0.2304
+   worlds tanh D 10: T(all) 22.66 [21.48, 23.69]; G +1.81; G_S +1.38; PR(e) 62.0; ν 0.2304
+   worlds tanh D 15: T(all) 26.93 [25.92, 28.99]; G +1.90; G_S +1.60; PR(e) 62.0; ν 0.2304
+   worlds tanh D 20: T(all) 30.68 [28.67, 33.83]; G +2.35; G_S +1.83; PR(e) 62.0; ν 0.2304
+   worlds tanh D 30: T(all) 35.60 [32.90, 40.07]; G +2.41; G_S +1.89; PR(e) 62.0; ν 0.2304
+   worlds tanh D 45: T(all) 39.94 [37.45, 43.58]; G +2.62; G_S +2.16; PR(e) 62.0; ν 0.2304

@@ -115,7 +115,8 @@ it stands, and the stage's row in section 8 of `HANDOFF.md` changes with it.
   block at most, because a finished block (its log ends in DONE) is skipped. Fixed blocks also give every seed the
   same training whatever the scheduler does.
 - **Jobs:** two A100 jobs of five seeds side by side, as in stage 250 (`burden-s259-a`, seeds 6–10; `burden-s259-b`,
-  seeds 11–15). A100s only, the reference's GPU type.
+  seeds 11–15). A100s only, the reference's GPU type. (From 19 Dec 01:06 the blocks run on CREATE, all ten seeds in
+  one A100 job: see the change of that date.)
 - A block that crashes is run again with the same seed and flags.
 
 #### Gates, before anything is read
@@ -195,9 +196,17 @@ to the recipe's reference folder, because the trainer reads its fixed settings b
 - `summary.py`: gates G1, G2 and G4, rule R259, and the described lists.
 - `progress.sh`, `progress.py` (added 18 Dec 12:46): a look while the jobs run. Fetches each block's `report.json`
   and prints the trainer's own evaluations per seed (`progress/progress.txt`, `.csv`, `.png`). Not the rule's reading.
-- `interim.sh` (added 18 Dec 12:46): one pass per block end. Copies the finished blocks back, compares each copied
-  model with the cluster's checksum, and runs `score.sh` on every finished end into `interim/`. Described only.
+- `interim.sh` (added 18 Dec 12:46, one end per call from 16:43): one pass per block end. Copies the finished blocks
+  back, compares each copied model with the cluster's checksum, runs `score.sh` on that end into `interim/toEEEk/`,
+  and joins the ends scored so far (`interim_join.py`) into `interim/summary.txt`. Described only.
 - `test_summary.py`, `test_job.py`, `tests.log`: 17 unit tests.
+- `cluster.env` (19 Dec): where the run is. `wait.sh`, `interim.sh` and `progress.sh` read it (CREATE now; Run:ai's
+  values are in its comment).
+- `create/` (19 Dec, the move to CREATE): `copy_bank.sh` (the bank, through the PC, with checksums), `job_create.sh`
+  (`job.sh` plus a stop file and a time guard), `preflight.sh` (the speed and evaluation test), `create_job.sbatch`
+  (the SLURM job: GPU test, preflight, a gate that waits for the hand-over, the chains), `handover.sh` (suspends the
+  Run:ai jobs, copies their finished blocks, opens the gate), `create_follow.sbatch` (goes on after the first job's
+  48 hours), `patch_watchers.py` (the change to the three scripts above).
 - `standin/`: the two stand-in tests on the PC's GPU and their logs.
 
 #### Built and tested (18 Dec 09:19–09:38, before any submission; nothing is on the cluster)
@@ -277,6 +286,41 @@ to the recipe's reference folder, because the trainer reads its fixed settings b
   - What the looks do not change: rule R259 is read once, at 200,000 steps, from all ten codes. No look stops, extends
     or changes a run. If a look ever leads to such a wish, that is the user's decision, and it is written here with
     its time before it is acted on.
+- **18 Dec 16:43, after the first interim scoring: `interim.sh` scores one block end per call.** Reason: the first
+  pass took 72 minutes for 30 codes on the loaded PC (the linear call 44, the kernel call 20), and scoring every end
+  again at each pass would grow to 100 codes. Each call still holds the 20 baseline codes, so gate G4 is checked
+  every time. `interim_join.py` joins the calls and refuses if a code reads differently in two of them. A code's
+  reading does not depend on the other codes in its call: the 20 baseline codes read the same to the last digit in
+  stage 250's 20-code call and in this 30-code call (200 kernel and 380 linear numbers, largest difference 0). The
+  joined files give the first pass's summary back, letter for letter. `score.sh` and `summary.py` are unchanged, and
+  the reading at 200,000 steps is still one call on all nine blocks.
+- **19 Dec 01:06, after the interim scoring at 40,000 steps and before any later one: the run moved from Run:ai to
+  CREATE** (the user, 19 Dec about 00:14: "can you run the synthetic dataset on the create cluster instead"). CREATE is
+  KCL's computing cluster. Its jobs wait in a queue (SLURM), run for up to 48 hours and are not evicted. Why it helps:
+  Run:ai stopped the two jobs nine times in 15 hours (see "Readings"), and 16 of 90 blocks were done. No reading led
+  to the move. The only scoring seen was the interim one at 40,000 steps, and rule R259 is unread.
+  - **Unchanged:** the recipe's flags, the seeds, the nine blocks and their names, the carried state, the wrapper, the
+    trainer copy (`warm.py`, same sha256), the bank (88 files, same sha256 on both clusters), the tracked code (the
+    Run:ai checkout's commit 3b83c41; 130 code files compared by sha256), and all scoring, which is on the PC.
+  - **The GPU.** CREATE's is `NVIDIA A100 80GB PCIe` (node arc-hpc-vm064). Run:ai's were A100-SXM4-40GB. Gate G3 says
+    A100s only, and that holds. All ten seeds now share that one GPU: only one working A100 was free. Ten trainers
+    side by side take .61 s a step each (five: .38 s), so a block takes longer. Nothing else follows from sharing.
+  - **The software.** CREATE's environment `multiview-env` has Python 3.10.20, scikit-learn 1.7.2 and SciPy 1.15.3.
+    Run:ai's image has 3.12.13, 1.9.0 and 1.17.1. PyTorch (2.3.1+cu121) and NumPy (1.26.4) are the same.
+  - **Checked before the hand-over** (a preflight inside the CREATE job: the real bank, trainer copy and flags, 200
+    steps). A model trained on Run:ai is evaluated on CREATE as on Run:ai. For stage 250's models of seeds 11–15 the
+    21 measures differ by a median of 2e-9 to 4e-9 (largest 3e-5). Gate G1 allows 1e-4.
+  - **The job script.** `create/job_create.sh` is `job.sh` plus 16 lines. Before it starts a block that is not
+    finished, it stops if a stop file is there, or if fewer than 7 hours of the job's 48 are left (so the time limit
+    cuts no block). `job.sh`'s four chain tests pass on it, and four more test the two additions.
+  - **Gate G3 on CREATE** is read from the scheduler's record (`logs/create_sacct.txt`) and from each job's own output
+    (`logs/stage259_create_JOB.out`: node and GPU).
+  - **What the move cannot do.** A block trained on another machine is not the same to the last digit. That was so
+    on Run:ai too, where blocks restarted on three nodes, and the rule never needed it. Seeds 11, 12, 13 and 15 have
+    blocks 2–9 on CREATE and the other six have blocks 3–9, so nothing the rule reads compares the two clusters.
+  - **The watcher and the looks** follow the run through `cluster.env`. On CREATE the watcher ends when no job named
+    `s259-c` runs or waits (two polls in a row), not on the 600-minute quiet rule. Tested on four stand-in cases
+    (a job runs; none is left; the queue cannot be read; a traceback) and on one real poll.
 
 #### Readings
 
@@ -343,4 +387,104 @@ burden's own part.
   thousand steps, at a different time per seed (10,000–18,000 steps for the four complete ones), so no rise yet says
   little about later.
 
-(No result yet. The first interim scoring comes when all ten seeds have finished their first block, about 15:15.)
+**Interim scoring 1: the block to 40,000 steps (scored 18 Dec 14:57–16:09; described; rule R259 is not read).**
+
+All ten first blocks finished by 14:57; the ten copied models match the cluster's checksums. Gates on this part: G1
+and G2 pass for block 1 of all ten seeds, and G4 passes (the reference re-reads 6 complete and 5 holding, stage 250's
+codes 4 and 3). Output: `interim/summary_to040k.txt`.
+
+| | 20,000 steps | 40,000 steps |
+|---|---|---|
+| complete (non-linear; the reading that decides at 200,000) | 4 of 10: s7, s8, s10, s14 | 6 of 10: s6, s7, s8, s10, s14, s15 |
+| holds (linear; described) | 3 of 10: s8, s10, s14 | 5 of 10: s7, s8, s10, s14, s15 |
+
+The kernel reading's two numbers per code, T1 / FLAIR (complete needs both at .40 or more in both views):
+
+| seed | last own-part direction, 20,000 | 40,000 | ventricle–burden worst direction, 20,000 | 40,000 |
+|---|---|---|---|---|
+| 6 | −.05 / −.04 | .65 / .67 | −.04 / −.03 | .65 / .67 |
+| 15 | .08 / .13 | .73 / .75 | .12 / .15 | .74 / .75 |
+| 9 | .03 / .05 | .03 / .05 | .19 / .23 | .31 / .34 |
+| 11 | .08 / .12 | .09 / .11 | .41 / .41 | .45 / .45 |
+| 12 | −.07 / −.06 | −.04 / −.06 | −.06 / −.05 | −.03 / −.04 |
+| 13 | .25 / .23 | .22 / .25 | .36 / .34 | .38 / .39 |
+| 7 | .59 / .56 | .73 / .73 | .59 / .57 | .73 / .73 |
+| 8 | .66 / .68 | .75 / .77 | .67 / .68 | .76 / .77 |
+| 10 | .64 / .63 | .72 / .74 | .65 / .64 | .72 / .74 |
+| 14 | .63 / .66 | .75 / .76 | .64 / .67 | .76 / .76 |
+
+- Two codes became complete (seeds 6 and 15) and none was lost. The four that were complete read higher (.56–.68 to
+  .72–.77).
+- Four codes have not moved on the first number: seeds 9, 11, 12 and 13.
+- The trainer's burden value did not foretell this. Seed 6 became complete at a trainer's value of only .67. Seed 13
+  passed .75 on the trainer's value at 24,000 steps and is not complete (it is back at .75 by 46,000 steps). So
+  look 1's ".8 or more has so far come with burden's own part" holds, and its reverse does not.
+- The first block's start, described (plain explanation 3): the prediction loss over the first 50 steps was 1.39
+  times the last value of stage 250's run in the median seed (largest 1.53): the known short bump of the fresh
+  optimiser. No code first passed .75 on the trainer's value within 2,000 steps of the start.
+- Evaluations rose by .0007 over the block's last 2,000 steps (stage 250 at 20,000 steps: .014).
+- Memorising: top-1 on training minus test subjects −.000 (20,000 steps: −.003).
+- What this is not: the rule's reading. Six of ten is also what the reference had (6 of 10 on 2,000 subjects), and the
+  rule's cuts are 8 and 9 at 200,000 steps.
+
+**Run:ai stopped the two jobs nine times in 15 hours (for gate G3; read 19 Dec 00:16 and 01:14 from the pod events,
+saved as `logs/runai_describe_*.txt` and `logs/describe_{a,b}.txt`).** This replaces "moved job b once" above.
+
+| job | stopped (18 Dec) | reason the scheduler gave | started again | node |
+|---|---|---|---|---|
+| a | 18:30:55 | bin packing (the scheduler packs jobs onto fewer nodes) | 18:31:31 | dgxa100-c to -b |
+| a | 21:22:23 | preempted by another project's workload | 21:34:00 | to -d |
+| a | 21:53:22 | preempted by another project's workload | 22:06:00 | to -b |
+| a | 22:06:05 | none (5 s after it started) | 22:24:14 | -b |
+| b | 10:09:24 | bin packing | 10:09:35 | dgxa100-c to -b |
+| b | 18:30:55 | bin packing | 18:31:31 | to -d |
+| b | 19:40:13 | bin packing | 19:40:56 | to -b |
+| b | 21:18:27 | preempted by another project's workload | 22:06:00 | -b |
+| b | 22:06:06 | none (6 s after it started) | 22:27:43 | -b |
+
+- All three nodes are A100 nodes. Each time the five unfinished blocks started again from their first step.
+- The scheduler's message at the preemptions: the project used 20 GPUs, with a quota of 1 and a fair share of 14–15
+  (stage 259's two jobs and 18 jobs of stages 265 and 266).
+- The cost: 16 of 90 blocks in 15 h 21 min. Undisturbed, each seed would have finished three or four blocks (a block
+  took 3.3–4.1 hours), 30 to 40 in all.
+
+**The move to CREATE (19 Dec 00:19–01:17; checks of the tools, not a result).**
+
+- **Access and space.** A login from the PC needs the user's approval at CREATE's portal (given about 00:18). One
+  connection is kept open and reused. The user's scratch folder had 62 GB free of 200; the stage's tree takes 46 GB
+  (`/scratch/users/k24058220/crl-2/multiview-crl`, laid out as the Run:ai checkout, so every path and run argument is
+  the same). The older checkout in the home folder there is another version and was not touched.
+- **One GPU there is faulty.** On node arc-hpc-comp202 the free A100 is listed by `nvidia-smi`, but PyTorch says "No
+  CUDA GPUs are available" (two probe jobs). Every job leaves that node out. Node arc-hpc-vm064 works (a third probe).
+- **Copies, each compared by sha256 on both sides:** the code (130 files), the bank (88 files, 43 GB in 9 min 25 s
+  through the PC), stage 250's ten runs and logs.
+- **The job.** Job 39386046 asked for 30 cores and could not be placed (that node keeps one of its 30 for the system);
+  it was cancelled and ran nothing. Job 39386072 (28 cores, 128 GB, 48 hours) started at 00:41:49 on arc-hpc-vm064.
+- **Preflight** (names `speedN_sSEED`, not part of the chain; 15 short runs, all ended DONE). Five trainers side by
+  side: .36–.41 s a step over steps 101–200 (Run:ai: .40). Ten: .59–.66 s. The evaluation check is in the change
+  entry above.
+- **Hand-over** (`create/handover.sh`, log `logs/create_handover.log`). 01:05:21: both Run:ai jobs suspended; by
+  01:05:49 both said Stopped, with no pod. 01:06:10: 16 finished blocks listed (per seed 2 2 2 2 2 1 1 1 2 1). 01:06:15:
+  their 64 files were on CREATE with equal sha256. 01:06:16: the CREATE job began the ten chains.
+- **Lost at the hand-over:** the ten blocks that were running. At 01:00 they were at steps 9,500–12,800 of 20,000.
+  They started again on CREATE from their first step.
+- **The ten starts on CREATE.** Every log says "carried from …: prediction maps, whitening, momentum copy, optimiser
+  at step [20000]" (or [40000]). Each first evaluation repeats the last one of the block before, trained on Run:ai:
+  median difference 7e-10 to 4e-9 over the 21 measures, largest 1e-5 (gate G1 allows 1e-4). Settings as designed:
+  seed s + 1000 b, the carry option on, 20,000 steps, evaluations every 2,000. At 01:17 the GPU was fully used
+  (100%, 32 of 80 GB), with .60 s a step.
+- **The Run:ai jobs are suspended, not deleted.** `runai training standard resume burden-s259-a --project nglazman`
+  would start one again from its own 16 blocks. Do not resume them while CREATE runs: the same blocks would be
+  trained twice.
+- **After 48 hours.** Job 39386215 (`create/create_follow.sbatch`) waits for job 39386072 to end and goes on from the
+  last finished blocks. It ends at once if another stage 259 job is running.
+- **Time (an estimate).** Ten side by side should take 6 to 6.5 hours a block (Run:ai's blocks took 3.3–4.1 hours at
+  .40 s a step; at step 500 the ten were at 1.34–1.39 s a step with the first rebuild counted in, 1.47 times
+  Run:ai's .92 with five). Six seeds need 7 more blocks and four need 8. So 45 to 50 hours: late on 20 Dec or early
+  on 21 Dec, with the last block of four seeds in the follow-up job. A second working A100 on CREATE would shorten
+  this; five seeds can move to one at a block end (the stop files).
+- **Watching.** `wait.sh` runs again since 01:13 (`wait.pid`; one poll every 10 minutes, now of CREATE), and so does
+  `LOOP=1 interim.sh`. If the kept connection is lost and CREATE asks for a new approval, the polls fail and are
+  skipped until someone logs in from the PC once (`ssh create`). At 01:07 a new login still worked without one.
+
+(No result yet. Later block ends are scored by `LOOP=1 interim.sh`, one end per pass.)

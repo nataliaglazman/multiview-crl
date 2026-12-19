@@ -1,0 +1,141 @@
+Stage 265: do TailCode, its BatchNorm gauge and the prediction term add anything put back on E512? (rules in causal/stage265/NOTES.md)
+subjects: anatomy {'train': 710, 'heldout': 272}, agreement {'train': 1121, 'new': 431}; readable measures: whole 192, own 37; missing exports: none
+seeds loaded: {'E512': 3, 'T': 3, 'Tr': 3, 'P': 3, 'TP': 3}
+
+gate R (E512's held-out M, old reader, stage 251's within 0.002): passes (whole 0.227639 (stage 251 0.227639), own 0.187444 (stage 251 0.187444))
+gate R_S (E512's a, part S's 0.917144 within 0.002): passes (0.917144)
+gate R_M (E512's own-part drops, part S's within 0.002): passes (s42 0.466824 (part S 0.466824), s1 0.489592 (part S 0.489592), s2 0.439119 (part S 0.439119))
+gate T (at least two seeds): E512 passes, T passes, Tr passes, P passes, TP passes
+gate L (training InfoNCE at step 20,000 at most half its step-50 value): T passes (s42 1.799 → 0.004, s1 2.494 → 0.004, s2 1.806 → 0.004); Tr passes (s42 1.801 → 0.004, s1 2.492 → 0.005, s2 1.815 → 0.004); P passes (s42 1.816 → 0.005, s1 2.510 → 0.005, s2 1.826 → 0.005); TP passes (s42 1.813 → 0.005, s1 2.510 → 0.005, s2 1.827 → 0.004)
+gate K (the change is in the run): T passes, Tr passes, P passes, TP passes
+
+COMPARISONS (held out; M: adds Δ ≥ .03, interval above 0, every seed of the first above every seed of the second; none |Δ| ≤ .01, interval within ±.03; costs the mirror; part otherwise. a: m .03):
+   TailCode (C_T = T − E512), M whole: +0.0028 [-0.0008, +0.0063] → NONE; seeds T 0.2280 0.2288 0.2322 | E512 0.2231 0.2262 0.2309
+   TailCode (C_T = T − E512), M own: -0.0044 [-0.0085, +0.0019] → NONE; seeds T 0.1762 0.1830 0.1932 | E512 0.1750 0.1880 0.1954
+   TailCode (C_T = T − E512), a: D -0.0015 [-0.0033, +0.0011] → NO DIFFERENT (a T 0.916, E512 0.917)
+   TailCode (C_T = T − E512): M VERDICT NONE
+   the prediction term (C_P = P − E512), M whole: -0.0487 [-0.0638, -0.0329] → COSTS; seeds P 0.1730 0.1789 0.1842 | E512 0.2231 0.2262 0.2309
+   the prediction term (C_P = P − E512), M own: -0.0644 [-0.0784, -0.0438] → COSTS; seeds P 0.1217 0.1290 0.1309 | E512 0.1750 0.1880 0.1954
+   the prediction term (C_P = P − E512), a: D -0.2585 [-0.2677, -0.2547] → AGREES LESS (a P 0.659, E512 0.917)
+   the prediction term (C_P = P − E512): M VERDICT COSTS
+   both (C_TP = TP − E512), M whole: -0.0478 [-0.0640, -0.0320] → COSTS; seeds TP 0.1719 0.1771 0.1856 | E512 0.2231 0.2262 0.2309
+   both (C_TP = TP − E512), M own: -0.0547 [-0.0727, -0.0380] → COSTS; seeds TP 0.1237 0.1328 0.1353 | E512 0.1750 0.1880 0.1954
+   both (C_TP = TP − E512), a: D -0.2667 [-0.2758, -0.2631] → AGREES LESS (a TP 0.650, E512 0.917)
+   both (C_TP = TP − E512): M VERDICT COSTS
+   the running gauge in place of the BatchNorm gauge (C_G = Tr − T), M whole: +0.0039 [-0.0014, +0.0102] → NONE; seeds Tr 0.2315 0.2349 0.2361 | T 0.2280 0.2288 0.2322
+   the running gauge in place of the BatchNorm gauge (C_G = Tr − T), M own: +0.0091 [+0.0005, +0.0129] → NONE; seeds Tr 0.1788 0.1919 0.1972 | T 0.1762 0.1830 0.1932
+   the running gauge in place of the BatchNorm gauge (C_G = Tr − T), a: D -0.0132 [-0.0193, -0.0046] → NO DIFFERENT (a Tr 0.902, T 0.916)
+   the running gauge in place of the BatchNorm gauge (C_G = Tr − T): M VERDICT NONE
+   memorisation, E512: MEMORISED; s42 own 0.564 → 0.097 (drop +0.467, share 0.83); s1 own 0.554 → 0.065 (drop +0.490, share 0.88); s2 own 0.552 → 0.113 (drop +0.439, share 0.80)
+   memorisation, T: MEMORISED; s42 own 0.533 → 0.097 (drop +0.436, share 0.82); s1 own 0.566 → 0.072 (drop +0.493, share 0.87); s2 own 0.525 → 0.095 (drop +0.429, share 0.82)
+   memorisation, Tr: MEMORISED; s42 own 0.458 → 0.080 (drop +0.378, share 0.82); s1 own 0.513 → 0.104 (drop +0.409, share 0.80); s2 own 0.554 → 0.102 (drop +0.453, share 0.82)
+   memorisation, P: MEMORISED; s42 own 0.348 → 0.008 (drop +0.340, share 0.98); s1 own 0.324 → 0.017 (drop +0.307, share 0.95); s2 own 0.359 → 0.024 (drop +0.334, share 0.93)
+   memorisation, TP: MEMORISED; s42 own 0.369 → 0.011 (drop +0.359, share 0.97); s1 own 0.315 → 0.009 (drop +0.306, share 0.97); s2 own 0.355 → 0.018 (drop +0.336, share 0.95)
+
+READING:
+   TailCode: LEAVE OUT (M none, a no different)
+   the prediction term: LEAVE OUT (M costs, a agrees less)
+   both: LEAVE OUT (M costs, a agrees less)
+   the gauge: THE RUNNING GAUGE IS PREFERRED WHEREVER TAILCODE IS USED (M none, a no different); TailCode is not put back, so this is described for the recipe C, where the BatchNorm gauge still sits
+
+described:
+   M (old reader), whole, held out | all: E512 0.2276 (0.191–0.252) | 0.2313; T 0.2305 (0.193–0.256) | 0.2332; Tr 0.2343 (0.196–0.260) | 0.2339; P 0.1789 (0.140–0.206) | 0.1554; TP 0.1798 (0.138–0.208) | 0.1523; E512_10k 0.2363 (0.197–0.262) | 0.2441; T_10k 0.2374 (0.198–0.262) | 0.2446; Tr_10k 0.2370 (0.198–0.263) | 0.2449; P_10k 0.1971 (0.157–0.225) | 0.1849; TP_10k 0.1921 (0.152–0.222) | 0.1817
+   differences (old reader), whole: T held out +0.0028 [-0.0008, +0.0063], all +0.0019 [-0.0005, +0.0048]; P held out -0.0487 [-0.0638, -0.0329], all -0.0759 [-0.0856, -0.0667]; TP held out -0.0478 [-0.0640, -0.0320], all -0.0791 [-0.0889, -0.0704]; G held out +0.0039 [-0.0014, +0.0102], all +0.0007 [-0.0054, +0.0055]; T|P held out +0.0009 [-0.0044, +0.0046], all -0.0031 [-0.0080, +0.0005]; P|T held out -0.0506 [-0.0653, -0.0360], all -0.0810 [-0.0904, -0.0736]; E512_10k-E512 held out +0.0087 [+0.0026, +0.0142], all +0.0128 [+0.0091, +0.0165]; T_10k-T held out +0.0070 [+0.0006, +0.0114], all +0.0114 [+0.0077, +0.0147]; Tr_10k-Tr held out +0.0027 [-0.0025, +0.0082], all +0.0110 [+0.0057, +0.0165]; P_10k-P held out +0.0182 [+0.0129, +0.0240], all +0.0295 [+0.0259, +0.0328]; TP_10k-TP held out +0.0122 [+0.0056, +0.0200], all +0.0294 [+0.0252, +0.0337]; interaction held out -0.0019 [-0.0075, +0.0026], all -0.0050 [-0.0109, -0.0007]
+   grid ends (old reader), whole: gamma low 0.01 high 0.99, alpha low 0.00 high 1.00, ridge (first) low 0.00 high 0.82
+   M (old reader), own, held out | all: E512 0.1874 (0.150–0.214) | 0.2161; T 0.1830 (0.149–0.210) | 0.2152; Tr 0.1921 (0.158–0.215) | 0.2192; P 0.1231 (0.100–0.144) | 0.1168; TP 0.1328 (0.105–0.149) | 0.1152; E512_10k 0.1893 (0.154–0.214) | 0.2243; T_10k 0.1878 (0.153–0.214) | 0.2250; Tr_10k 0.1901 (0.157–0.214) | 0.2259; P_10k 0.1452 (0.116–0.166) | 0.1508; TP_10k 0.1498 (0.120–0.169) | 0.1498
+   differences (old reader), own: T held out -0.0044 [-0.0085, +0.0019], all -0.0009 [-0.0045, +0.0018]; P held out -0.0644 [-0.0784, -0.0438], all -0.0994 [-0.1126, -0.0861]; TP held out -0.0547 [-0.0727, -0.0380], all -0.1010 [-0.1148, -0.0886]; G held out +0.0091 [+0.0005, +0.0129], all +0.0040 [-0.0027, +0.0086]; T|P held out +0.0097 [-0.0010, +0.0120], all -0.0016 [-0.0081, +0.0036]; P|T held out -0.0502 [-0.0691, -0.0364], all -0.1001 [-0.1138, -0.0871]; E512_10k-E512 held out +0.0019 [-0.0066, +0.0079], all +0.0081 [+0.0039, +0.0126]; T_10k-T held out +0.0048 [-0.0038, +0.0106], all +0.0097 [+0.0052, +0.0140]; Tr_10k-Tr held out -0.0020 [-0.0075, +0.0049], all +0.0067 [+0.0024, +0.0127]; P_10k-P held out +0.0221 [+0.0116, +0.0279], all +0.0340 [+0.0282, +0.0402]; TP_10k-TP held out +0.0171 [+0.0108, +0.0247], all +0.0346 [+0.0291, +0.0399]; interaction held out +0.0141 [+0.0012, +0.0173], all -0.0007 [-0.0072, +0.0058]
+   grid ends (old reader), own: gamma low 0.01 high 0.99, alpha low 0.00 high 1.00, ridge (first) low 0.00 high 0.95
+   each seed's M (old reader), whole, held out | all: E512_s42 0.2262 | 0.2299; E512_s1 0.2309 | 0.2321; E512_s2 0.2231 | 0.2313; T_s42 0.2322 | 0.2330; T_s1 0.2288 | 0.2347; T_s2 0.2280 | 0.2324; Tr_s42 0.2361 | 0.2322; Tr_s1 0.2315 | 0.2392; Tr_s2 0.2349 | 0.2301; P_s42 0.1842 | 0.1553; P_s1 0.1789 | 0.1610; P_s2 0.1730 | 0.1473; TP_s42 0.1856 | 0.1571; TP_s1 0.1771 | 0.1510; TP_s2 0.1719 | 0.1451; E512_10k_s42 0.2344 | 0.2417; E512_10k_s1 0.2354 | 0.2432; E512_10k_s2 0.2387 | 0.2469; T_10k_s42 0.2392 | 0.2437; T_10k_s1 0.2348 | 0.2439; T_10k_s2 0.2360 | 0.2462; Tr_10k_s42 0.2399 | 0.2422; Tr_10k_s1 0.2341 | 0.2453; Tr_10k_s2 0.2354 | 0.2458; P_10k_s42 0.1981 | 0.1801; P_10k_s1 0.2013 | 0.1923; P_10k_s2 0.1918 | 0.1796; TP_10k_s42 0.1924 | 0.1802; TP_10k_s1 0.1992 | 0.1883; TP_10k_s2 0.1850 | 0.1735
+   each seed's M (old reader), own, held out | all: E512_s42 0.1750 | 0.2109; E512_s1 0.1954 | 0.2195; E512_s2 0.1880 | 0.2179; T_s42 0.1762 | 0.2084; T_s1 0.1932 | 0.2195; T_s2 0.1830 | 0.2140; Tr_s42 0.1788 | 0.2087; Tr_s1 0.1919 | 0.2231; Tr_s2 0.1972 | 0.2206; P_s42 0.1217 | 0.1194; P_s1 0.1309 | 0.1255; P_s2 0.1290 | 0.1104; TP_s42 0.1237 | 0.1182; TP_s1 0.1353 | 0.1182; TP_s2 0.1328 | 0.1066; E512_10k_s42 0.1759 | 0.2186; E512_10k_s1 0.1934 | 0.2263; E512_10k_s2 0.1923 | 0.2276; T_10k_s42 0.1784 | 0.2176; T_10k_s1 0.1961 | 0.2272; T_10k_s2 0.1892 | 0.2259; Tr_10k_s42 0.1750 | 0.2163; Tr_10k_s1 0.1972 | 0.2305; Tr_10k_s2 0.1947 | 0.2301; P_10k_s42 0.1355 | 0.1489; P_10k_s1 0.1571 | 0.1622; P_10k_s2 0.1495 | 0.1476; TP_10k_s42 0.1402 | 0.1472; TP_10k_s1 0.1637 | 0.1595; TP_10k_s2 0.1482 | 0.1417
+   M (wide reader), whole, held out | all: E512 0.2287 (0.198–0.250) | 0.2349; T 0.2308 (0.198–0.253) | 0.2365; Tr 0.2338 (0.199–0.258) | 0.2369; P 0.1813 (0.153–0.201) | 0.1750; TP 0.1778 (0.150–0.196) | 0.1699; E512_10k 0.2401 (0.203–0.264) | 0.2474; T_10k 0.2407 (0.203–0.265) | 0.2477; Tr_10k 0.2401 (0.203–0.265) | 0.2475; P_10k 0.2010 (0.171–0.222) | 0.2010; TP_10k 0.1961 (0.167–0.218) | 0.1980
+   differences (wide reader), whole: T held out +0.0021 [-0.0016, +0.0051], all +0.0015 [-0.0006, +0.0043]; P held out -0.0474 [-0.0581, -0.0363], all -0.0599 [-0.0676, -0.0530]; TP held out -0.0508 [-0.0618, -0.0405], all -0.0650 [-0.0724, -0.0583]; G held out +0.0030 [-0.0021, +0.0089], all +0.0004 [-0.0056, +0.0047]; T|P held out -0.0034 [-0.0071, -0.0007], all -0.0051 [-0.0085, -0.0020]; P|T held out -0.0530 [-0.0632, -0.0426], all -0.0666 [-0.0744, -0.0598]; E512_10k-E512 held out +0.0115 [+0.0035, +0.0168], all +0.0124 [+0.0083, +0.0162]; T_10k-T held out +0.0099 [+0.0024, +0.0148], all +0.0112 [+0.0074, +0.0144]; Tr_10k-Tr held out +0.0063 [-0.0001, +0.0118], all +0.0106 [+0.0060, +0.0159]; P_10k-P held out +0.0197 [+0.0154, +0.0236], all +0.0259 [+0.0232, +0.0288]; TP_10k-TP held out +0.0183 [+0.0142, +0.0237], all +0.0281 [+0.0248, +0.0315]; interaction held out -0.0056 [-0.0111, -0.0006], all -0.0067 [-0.0116, -0.0026]
+   grid ends (wide reader), whole: gamma low 0.00 high 1.00, alpha low 0.07 high 0.78, ridge (first) low 0.00 high 0.00
+   M (wide reader), own, held out | all: E512 0.1912 (0.157–0.215) | 0.2186; T 0.1869 (0.156–0.210) | 0.2180; Tr 0.1943 (0.164–0.215) | 0.2205; P 0.1289 (0.106–0.145) | 0.1348; TP 0.1332 (0.109–0.147) | 0.1332; E512_10k 0.1940 (0.160–0.216) | 0.2251; T_10k 0.1929 (0.160–0.217) | 0.2250; Tr_10k 0.1928 (0.162–0.216) | 0.2265; P_10k 0.1519 (0.126–0.170) | 0.1655; TP_10k 0.1534 (0.128–0.170) | 0.1648
+   differences (wide reader), own: T held out -0.0042 [-0.0079, +0.0019], all -0.0006 [-0.0041, +0.0012]; P held out -0.0623 [-0.0746, -0.0466], all -0.0837 [-0.0933, -0.0733]; TP held out -0.0579 [-0.0720, -0.0446], all -0.0854 [-0.0956, -0.0758]; G held out +0.0074 [+0.0012, +0.0114], all +0.0025 [-0.0030, +0.0068]; T|P held out +0.0043 [-0.0026, +0.0070], all -0.0017 [-0.0063, +0.0022]; P|T held out -0.0537 [-0.0689, -0.0423], all -0.0849 [-0.0941, -0.0740]; E512_10k-E512 held out +0.0028 [-0.0056, +0.0077], all +0.0065 [+0.0022, +0.0099]; T_10k-T held out +0.0060 [-0.0021, +0.0113], all +0.0070 [+0.0032, +0.0114]; Tr_10k-Tr held out -0.0015 [-0.0074, +0.0047], all +0.0060 [+0.0018, +0.0110]; P_10k-P held out +0.0230 [+0.0164, +0.0285], all +0.0307 [+0.0259, +0.0355]; TP_10k-TP held out +0.0202 [+0.0156, +0.0266], all +0.0317 [+0.0273, +0.0356]; interaction held out +0.0086 [-0.0009, +0.0118], all -0.0011 [-0.0055, +0.0042]
+   grid ends (wide reader), own: gamma low 0.00 high 1.00, alpha low 0.11 high 0.73, ridge (first) low 0.00 high 0.01
+   the wide reader changes no comparison's word
+   a, T − E512: T 0.916, E512 0.917; D -0.0015 [-0.0033, +0.0011]; P 0.916 vs 0.917
+   a (a20, part X), T − E512: T 0.655, E512 0.663; D -0.0076 [-0.0138, -0.0013]; P 0.658 vs 0.664
+   a, P − E512: P 0.659, E512 0.917; D -0.2585 [-0.2677, -0.2547]; P 0.665 vs 0.917
+   a (a20, part X), P − E512: P 0.462, E512 0.663; D -0.2001 [-0.2121, -0.1915]; P 0.471 vs 0.664
+   a, TP − E512: TP 0.650, E512 0.917; D -0.2667 [-0.2758, -0.2631]; P 0.656 vs 0.917
+   a (a20, part X), TP − E512: TP 0.454, E512 0.663; D -0.2088 [-0.2201, -0.2006]; P 0.461 vs 0.664
+   a, Tr − T: Tr 0.902, T 0.916; D -0.0132 [-0.0193, -0.0046]; P 0.902 vs 0.916
+   a (a20, part X), Tr − T: Tr 0.668, T 0.655; D +0.0134 [+0.0013, +0.0249]; P 0.669 vs 0.658
+   participation ratio (views averaged): E512 74.2, 77.3, 80.8; T 74.4, 75.4, 83.6; Tr 70.9, 70.3, 67.6; P 140.6, 140.0, 141.1; TP 143.4, 140.4, 142.4
+   held-out TwoNN (raw, views' mean, 431 new subjects): E512 17.78, 19.98, 19.22; T 18.67, 20.00, 18.08; Tr 18.48, 19.23, 17.84; P 23.71, 21.27, 21.31; TP 22.69, 21.46, 22.83
+   memorisation, E512: whole s42 0.863 → 0.582, s1 0.891 → 0.599, s2 0.847 → 0.559; shared s42 0.868 → 0.615, s1 0.868 → 0.605, s2 0.847 → 0.588
+   memorisation, T: whole s42 0.856 → 0.575, s1 0.890 → 0.607, s2 0.824 → 0.553; shared s42 0.859 → 0.610, s1 0.878 → 0.601, s2 0.842 → 0.587
+   memorisation, Tr: whole s42 0.788 → 0.561, s1 0.851 → 0.593, s2 0.902 → 0.603; shared s42 0.853 → 0.618, s1 0.862 → 0.617, s2 0.885 → 0.633
+   memorisation, P: whole s42 0.656 → 0.334, s1 0.607 → 0.333, s2 0.652 → 0.343; shared s42 0.667 → 0.409, s1 0.677 → 0.407, s2 0.678 → 0.410
+   memorisation, TP: whole s42 0.667 → 0.327, s1 0.580 → 0.316, s2 0.649 → 0.327; shared s42 0.684 → 0.402, s1 0.662 → 0.398, s2 0.669 → 0.400
+   TailCode share of the code's variance on new subjects, adni_n4_96_codebatch_predict0_c512_20k_j3_aeenc_tail_s1: {"run": "adni_n4_96_codebatch_predict0_c512_20k_j3_aeenc_tail_s1", "step": 20000, "T1": {"branch_share": 1.3544668223378526e-05, "linear_share": 0.9986794952544388, "median_r": 0.15565199660007492, "subjects": 431}, "FLAIR": {"branch_share": 1.638900113181163e-05, "linear_share": 0.9985545609717692, "median_r": 0.15583074155322646, "subjects": 431}}
+   TailCode share of the code's variance on new subjects, adni_n4_96_codebatch_predict0_c512_20k_j3_aeenc_tail_s2: {"run": "adni_n4_96_codebatch_predict0_c512_20k_j3_aeenc_tail_s2", "step": 20000, "T1": {"branch_share": 2.2223277507724805e-05, "linear_share": 0.9983952081199932, "median_r": 0.15290330617665585, "subjects": 431}, "FLAIR": {"branch_share": 2.3257434463071806e-05, "linear_share": 0.998447480785706, "median_r": 0.14555133217734528, "subjects": 431}}
+   TailCode share of the code's variance on new subjects, adni_n4_96_codebatch_predict0_c512_20k_j3_aeenc_tail_s42: {"run": "adni_n4_96_codebatch_predict0_c512_20k_j3_aeenc_tail_s42", "step": 20000, "T1": {"branch_share": 2.0879206374244504e-05, "linear_share": 0.9983278977590925, "median_r": 0.15926381429605113, "subjects": 431}, "FLAIR": {"branch_share": 2.1897326532210193e-05, "linear_share": 0.9982526694651307, "median_r": 0.17482297262831184, "subjects": 431}}
+   TailCode share of the code's variance on new subjects, adni_n4_96_codebatch_predict0_c512_20k_j3_aeenc_tailrun_s1: {"run": "adni_n4_96_codebatch_predict0_c512_20k_j3_aeenc_tailrun_s1", "step": 20000, "T1": {"branch_share": 6.613895383027913e-06, "linear_share": 0.9991478206136012, "median_r": 0.14340441475367888, "subjects": 431}, "FLAIR": {"branch_share": 7.355555364981085e-06, "linear_share": 0.9991016242291989, "median_r": 0.15584108416383669, "subjects": 431}}
+   TailCode share of the code's variance on new subjects, adni_n4_96_codebatch_predict0_c512_20k_j3_aeenc_tailrun_s2: {"run": "adni_n4_96_codebatch_predict0_c512_20k_j3_aeenc_tailrun_s2", "step": 20000, "T1": {"branch_share": 1.0164649305562821e-05, "linear_share": 0.9989171387623931, "median_r": 0.15146653273274957, "subjects": 431}, "FLAIR": {"branch_share": 1.1384974055197169e-05, "linear_share": 0.9989577595622318, "median_r": 0.14492365084645356, "subjects": 431}}
+   TailCode share of the code's variance on new subjects, adni_n4_96_codebatch_predict0_c512_20k_j3_aeenc_tailrun_s42: {"run": "adni_n4_96_codebatch_predict0_c512_20k_j3_aeenc_tailrun_s42", "step": 20000, "T1": {"branch_share": 1.2349988021734361e-05, "linear_share": 0.998877017426752, "median_r": 0.14416570466475143, "subjects": 431}, "FLAIR": {"branch_share": 1.1874155603778182e-05, "linear_share": 0.998795275501633, "median_r": 0.16327011564397514, "subjects": 431}}
+   TailCode share of the code's variance on new subjects, adni_n4_96_codebatch_predict1_c512_20k_j3_aeenc_tail_s1: {"run": "adni_n4_96_codebatch_predict1_c512_20k_j3_aeenc_tail_s1", "step": 20000, "T1": {"branch_share": 0.00017171306659543074, "linear_share": 0.9936640252121025, "median_r": 0.22860648882323115, "subjects": 431}, "FLAIR": {"branch_share": 0.0001468638968275775, "linear_share": 0.9939630486928984, "median_r": 0.24077509061524383, "subjects": 431}}
+   TailCode share of the code's variance on new subjects, adni_n4_96_codebatch_predict1_c512_20k_j3_aeenc_tail_s2: {"run": "adni_n4_96_codebatch_predict1_c512_20k_j3_aeenc_tail_s2", "step": 20000, "T1": {"branch_share": 0.00021632166103956646, "linear_share": 0.9923157266152265, "median_r": 0.2536155547628002, "subjects": 431}, "FLAIR": {"branch_share": 0.000172458381026417, "linear_share": 0.9933682676039906, "median_r": 0.24486865591831886, "subjects": 431}}
+   TailCode share of the code's variance on new subjects, adni_n4_96_codebatch_predict1_c512_20k_j3_aeenc_tail_s42: {"run": "adni_n4_96_codebatch_predict1_c512_20k_j3_aeenc_tail_s42", "step": 20000, "T1": {"branch_share": 0.00022840219296775942, "linear_share": 0.9925162609412796, "median_r": 0.24492960503189626, "subjects": 431}, "FLAIR": {"branch_share": 0.00020736511840398572, "linear_share": 0.9926040199092309, "median_r": 0.24743007601296046, "subjects": 431}}
+   logs (step: top-1 new / training, held-out InfoNCE; training terms):
+      adni_n4_96_codebatch_predict0_c512_20k_j3_aeenc_tail_s42: gpu Tesla V100-SXM2-32GB, 32768 MiB
+      adni_n4_96_codebatch_predict0_c512_20k_j3_aeenc_tail_s42 step 0: top-1 0.916 / 0.931, held-out 1.774
+      adni_n4_96_codebatch_predict0_c512_20k_j3_aeenc_tail_s42 step 50: global 1.799
+      adni_n4_96_codebatch_predict0_c512_20k_j3_aeenc_tail_s42 step 10000: top-1 0.996 / 0.991, held-out 0.145; global 0.007
+      adni_n4_96_codebatch_predict0_c512_20k_j3_aeenc_tail_s42 step 20000: top-1 0.998 / 0.996, held-out 0.180; global 0.004
+      adni_n4_96_codebatch_predict0_c512_20k_j3_aeenc_tail_s1: gpu Tesla V100-SXM2-32GB, 32768 MiB
+      adni_n4_96_codebatch_predict0_c512_20k_j3_aeenc_tail_s1 step 0: top-1 0.871 / 0.913, held-out 1.908
+      adni_n4_96_codebatch_predict0_c512_20k_j3_aeenc_tail_s1 step 50: global 2.494
+      adni_n4_96_codebatch_predict0_c512_20k_j3_aeenc_tail_s1 step 10000: top-1 0.996 / 0.995, held-out 0.101; global 0.006
+      adni_n4_96_codebatch_predict0_c512_20k_j3_aeenc_tail_s1 step 20000: top-1 0.996 / 0.996, held-out 0.178; global 0.004
+      adni_n4_96_codebatch_predict0_c512_20k_j3_aeenc_tail_s2: gpu Tesla V100-SXM2-32GB, 32768 MiB
+      adni_n4_96_codebatch_predict0_c512_20k_j3_aeenc_tail_s2 step 0: top-1 0.895 / 0.913, held-out 1.722
+      adni_n4_96_codebatch_predict0_c512_20k_j3_aeenc_tail_s2 step 50: global 1.806
+      adni_n4_96_codebatch_predict0_c512_20k_j3_aeenc_tail_s2 step 10000: top-1 1.000 / 0.998, held-out 0.107; global 0.006
+      adni_n4_96_codebatch_predict0_c512_20k_j3_aeenc_tail_s2 step 20000: top-1 0.996 / 1.000, held-out 0.196; global 0.004
+      adni_n4_96_codebatch_predict0_c512_20k_j3_aeenc_tailrun_s42: gpu Tesla V100-SXM2-32GB, 32768 MiB
+      adni_n4_96_codebatch_predict0_c512_20k_j3_aeenc_tailrun_s42 step 0: top-1 0.916 / 0.931, held-out 1.774
+      adni_n4_96_codebatch_predict0_c512_20k_j3_aeenc_tailrun_s42 step 50: global 1.801
+      adni_n4_96_codebatch_predict0_c512_20k_j3_aeenc_tailrun_s42 step 10000: top-1 0.998 / 0.996, held-out 0.113; global 0.007
+      adni_n4_96_codebatch_predict0_c512_20k_j3_aeenc_tailrun_s42 step 20000: top-1 0.996 / 0.989, held-out 0.194; global 0.004
+      adni_n4_96_codebatch_predict0_c512_20k_j3_aeenc_tailrun_s1: gpu Tesla V100-SXM2-32GB, 32768 MiB
+      adni_n4_96_codebatch_predict0_c512_20k_j3_aeenc_tailrun_s1 step 0: top-1 0.871 / 0.913, held-out 1.908
+      adni_n4_96_codebatch_predict0_c512_20k_j3_aeenc_tailrun_s1 step 50: global 2.492
+      adni_n4_96_codebatch_predict0_c512_20k_j3_aeenc_tailrun_s1 step 10000: top-1 0.998 / 0.996, held-out 0.098; global 0.006
+      adni_n4_96_codebatch_predict0_c512_20k_j3_aeenc_tailrun_s1 step 20000: top-1 0.998 / 0.993, held-out 0.167; global 0.005
+      adni_n4_96_codebatch_predict0_c512_20k_j3_aeenc_tailrun_s2: gpu Tesla V100-SXM2-32GB, 32768 MiB
+      adni_n4_96_codebatch_predict0_c512_20k_j3_aeenc_tailrun_s2 step 0: top-1 0.895 / 0.913, held-out 1.722
+      adni_n4_96_codebatch_predict0_c512_20k_j3_aeenc_tailrun_s2 step 50: global 1.815
+      adni_n4_96_codebatch_predict0_c512_20k_j3_aeenc_tailrun_s2 step 10000: top-1 1.000 / 0.996, held-out 0.107; global 0.005
+      adni_n4_96_codebatch_predict0_c512_20k_j3_aeenc_tailrun_s2 step 20000: top-1 1.000 / 1.000, held-out 0.167; global 0.004
+      adni_n4_96_codebatch_predict1_c512_20k_j3_aeenc_s42: gpu Tesla V100-SXM2-32GB, 32768 MiB
+      adni_n4_96_codebatch_predict1_c512_20k_j3_aeenc_s42 step 0: top-1 0.916 / 0.931, held-out 1.774
+      adni_n4_96_codebatch_predict1_c512_20k_j3_aeenc_s42 step 50: global 1.816 predict 1.019
+      adni_n4_96_codebatch_predict1_c512_20k_j3_aeenc_s42 step 10000: top-1 0.967 / 1.000, held-out 0.649; global 0.007 predict 0.091
+      adni_n4_96_codebatch_predict1_c512_20k_j3_aeenc_s42 step 20000: top-1 0.905 / 1.000, held-out 1.287; global 0.005 predict 0.087
+      adni_n4_96_codebatch_predict1_c512_20k_j3_aeenc_s1: gpu Tesla V100-SXM2-32GB, 32768 MiB
+      adni_n4_96_codebatch_predict1_c512_20k_j3_aeenc_s1 step 0: top-1 0.871 / 0.913, held-out 1.908
+      adni_n4_96_codebatch_predict1_c512_20k_j3_aeenc_s1 step 50: global 2.510 predict 1.083
+      adni_n4_96_codebatch_predict1_c512_20k_j3_aeenc_s1 step 10000: top-1 0.962 / 0.996, held-out 0.718; global 0.007 predict 0.098
+      adni_n4_96_codebatch_predict1_c512_20k_j3_aeenc_s1 step 20000: top-1 0.882 / 1.000, held-out 1.418; global 0.005 predict 0.085
+      adni_n4_96_codebatch_predict1_c512_20k_j3_aeenc_s2: gpu Tesla V100-SXM2-32GB, 32768 MiB
+      adni_n4_96_codebatch_predict1_c512_20k_j3_aeenc_s2 step 0: top-1 0.895 / 0.913, held-out 1.722
+      adni_n4_96_codebatch_predict1_c512_20k_j3_aeenc_s2 step 50: global 1.826 predict 1.064
+      adni_n4_96_codebatch_predict1_c512_20k_j3_aeenc_s2 step 10000: top-1 0.969 / 1.000, held-out 0.653; global 0.007 predict 0.087
+      adni_n4_96_codebatch_predict1_c512_20k_j3_aeenc_s2 step 20000: top-1 0.931 / 1.000, held-out 1.258; global 0.005 predict 0.083
+      adni_n4_96_codebatch_predict1_c512_20k_j3_aeenc_tail_s42: gpu Tesla V100-SXM2-32GB, 32768 MiB
+      adni_n4_96_codebatch_predict1_c512_20k_j3_aeenc_tail_s42 step 0: top-1 0.916 / 0.931, held-out 1.774
+      adni_n4_96_codebatch_predict1_c512_20k_j3_aeenc_tail_s42 step 50: global 1.813 predict 1.018
+      adni_n4_96_codebatch_predict1_c512_20k_j3_aeenc_tail_s42 step 10000: top-1 0.973 / 0.996, held-out 0.656; global 0.006 predict 0.089
+      adni_n4_96_codebatch_predict1_c512_20k_j3_aeenc_tail_s42 step 20000: top-1 0.896 / 1.000, held-out 1.286; global 0.005 predict 0.086
+      adni_n4_96_codebatch_predict1_c512_20k_j3_aeenc_tail_s1: gpu Tesla V100-SXM2-32GB, 32768 MiB
+      adni_n4_96_codebatch_predict1_c512_20k_j3_aeenc_tail_s1 step 0: top-1 0.871 / 0.913, held-out 1.908
+      adni_n4_96_codebatch_predict1_c512_20k_j3_aeenc_tail_s1 step 50: global 2.510 predict 1.082
+      adni_n4_96_codebatch_predict1_c512_20k_j3_aeenc_tail_s1 step 10000: top-1 0.956 / 1.000, held-out 0.724; global 0.007 predict 0.096
+      adni_n4_96_codebatch_predict1_c512_20k_j3_aeenc_tail_s1 step 20000: top-1 0.893 / 1.000, held-out 1.448; global 0.005 predict 0.085
+      adni_n4_96_codebatch_predict1_c512_20k_j3_aeenc_tail_s2: gpu Tesla V100-SXM2-32GB, 32768 MiB
+      adni_n4_96_codebatch_predict1_c512_20k_j3_aeenc_tail_s2 step 0: top-1 0.895 / 0.913, held-out 1.722
+      adni_n4_96_codebatch_predict1_c512_20k_j3_aeenc_tail_s2 step 50: global 1.827 predict 1.063
+      adni_n4_96_codebatch_predict1_c512_20k_j3_aeenc_tail_s2 step 10000: top-1 0.965 / 0.998, held-out 0.695; global 0.007 predict 0.088
+      adni_n4_96_codebatch_predict1_c512_20k_j3_aeenc_tail_s2 step 20000: top-1 0.916 / 1.000, held-out 1.314; global 0.004 predict 0.080

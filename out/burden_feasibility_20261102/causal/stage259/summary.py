@@ -278,12 +278,12 @@ def read(folder, runs=D / "runs", logs=D / "logs", pool=D / "causal" / "pool"):
 
 def main(folder):
     print(read(folder)[1], end="")
-    for tag in "ab":
+    for tag in "abc":
         path = Path(folder) / "logs" / f"stage259_{tag}.log"
         if path.exists():
             starts = [line for line in path.read_text(errors="replace").splitlines() if "stage 259 job on" in line]
             print(f"job {tag} started {len(starts)} time(s): " + "; ".join(line[:19] + " on " + line.split(" on ")[1].split(":")[0] for line in starts))
-    print("gate G3 (A100s only, every move reported) is read from the jobs' pod tables: logs/describe_a.txt, describe_b.txt")
+    print("gate G3 (A100s only, every move reported) is read from the jobs' records: logs/runai_describe_*.txt (Run:ai, jobs a and b), create_sacct.txt (CREATE, job c)")
 
 
 if __name__ == "__main__":

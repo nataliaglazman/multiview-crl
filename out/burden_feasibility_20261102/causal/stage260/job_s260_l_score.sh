@@ -21,7 +21,7 @@ assert score260.__file__.endswith('/stage260/score260.py'), score260.__file__
 assert score251.__file__.endswith('/stage251/score251.py'), score251.__file__
 for m in (retrain, recross, width, adni_anchors, own_parts, shared_measures, code_to_code):
     assert m.__file__.endswith('/stage187/' + m.__name__ + '.py'), m.__file__
-assert panel_check.__file__.endswith('/burden_feasibility_20261102/panel_check.py'), panel_check.__file__
+assert panel_check.__file__.endswith('/stage90/panel_check.py'), panel_check.__file__  # the checkout keeps it in stage90/
 print('score260.py from stage260, score251.py from stage251; the readout from stage187')"
 python "$D/stage260/score260.py" score "$O/score_l.json" --adni "$A" --bank2 "$A/bank_n4_96" \
     --anchors "$A/stage105/anchors.csv" --freesurfer "$A/stage138/freesurfer.csv" \

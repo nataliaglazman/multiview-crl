@@ -1,0 +1,47 @@
+Stage 246: do about 2.5 times as many people (arm B) make the 2 mm 20-unit contrastive seeds agree more, keep more of what they carry in common and read more anatomy? (rules in causal/stage246/NOTES.md)
+subjects {'train': 1121, 'new': 431, 'readout_train': 710, 'readout_heldout': 272}; loaded 15; missing none
+margins (sim246.py's null): m_A 0.069, m_s 0.067, m_R 0.086, m_M_whole 0.010, m_M_own 0.010 (m_s and m_R for scale); rule J stage 240's (0.01)
+gate G (C's a_new, s and M against stages 219 and 240, within 0.002): passes ({"a_new": 0.6582623100363604, "s": 0.5656156988674129, "M_whole": 0.18615380548752494, "M_own": 0.09351959627767095})
+gate P (the route): passes ({"people": 19, "drawn": 20, "lost_chain": 0, "lost_qc": 1, "lost_qc_dice": [0.877], "t1": {"own_best": 19, "median_own": 0.9706, "min_own": 0.9366, "median_other": 0.5111}, "flair": {"own_best": 19, "median_own": 0.9774, "min_own": 0.5735, "median_other": 0.3999}, "pass": true, "built": true})
+gate E (each B log names the extra bank recorded before submission: {'rows': 1565, 'sha256': '6e02663d2a6286577d10883c8053316e8f1197414d304dcba6652208c975cf5d'}): passes ({"B_s1": true, "B_s2": true, "B_s42": true})
+gate T (at least 2 B and CV seeds exported, same subjects): passes
+gate L (training InfoNCE at step 20,000 at most half its step-50 value): passes (B_s1 9.276 -> 0.063, B_s2 9.387 -> 0.063, B_s42 9.171 -> 0.064)
+
+RULE A: MORE PEOPLE, MORE AGREEMENT (D_A = a_new(B) - a_new(CV) = +0.079 [+0.071, +0.090]; B 0.740, CV 0.661)
+R, described only (correction 3): D_R = s/w(B) - s/w(CV) = +0.030 [+0.015, +0.041]; B 0.791, CV 0.760 (m_R 0.086 for scale)
+READING: more people raise agreement on ADNI's new subjects (whether the share each seed holds alone moves with them is described: D_R)
+RULE M (whole table): LEVEL (D_M = M(B) - M(CV) = -0.003 [-0.012, +0.006]; B 0.1792, CV 0.1825)
+RULE J (whole): ADDS (gate S_J passes: read with J; Δ = +0.027 [+0.016, +0.035])
+RULE M (own parts): LESS (D_M = M(B) - M(CV) = -0.023 [-0.039, -0.008]; B 0.0708, CV 0.0934)
+RULE J (own): ADDS (gate S_J passes: read with J; Δ = +0.020 [+0.009, +0.030])
+STEP 50,000 (about CV's passes per person, read one way only): described (a_new(B at 50,000) - a_new(CV) = +0.078 [+0.068, +0.087])
+
+described (new subjects; a_new same view, s across views and seeds, w across views within a seed, a_new - s scan-specific, s / w; directions another seed predicts at R2 >= .9 / >= .5):
+   B: a_new 0.740, s 0.668, w 0.844, a_new - s +0.073 [+0.066, +0.082], s / w 0.791 [0.773, 0.793]; P a_new 0.850, s 0.792; directions 7.5 / 16.5
+   B50: a_new 0.739, s 0.672, w 0.844, a_new - s +0.067 [+0.063, +0.076], s / w 0.796 [0.778, 0.795]; P a_new 0.827, s 0.767; directions 6.5 / 17.2
+   CV: a_new 0.661, s 0.561, w 0.738, a_new - s +0.100 [+0.094, +0.109], s / w 0.760 [0.744, 0.766]; P a_new 0.770, s 0.685; directions 5.0 / 15.2
+   C: a_new 0.658, s 0.566, w 0.737, a_new - s +0.093 [+0.088, +0.102], s / w 0.768 [0.746, 0.770]; P a_new 0.772, s 0.695; directions 5.0 / 15.2
+   H: a_new 0.501, s 0.360, w 0.476, a_new - s +0.140 [+0.130, +0.152], s / w 0.756 [0.721, 0.766]; P a_new 0.560, s 0.416; directions 0.5 / 11.5
+   B - CV: D_A +0.079 [+0.071, +0.090], D_s +0.106 [+0.095, +0.119] (m_s 0.067), D_R +0.030 [+0.015, +0.041]
+   B50 - CV: D_A +0.078 [+0.068, +0.087], D_s +0.111 [+0.099, +0.120] (m_s 0.067), D_R +0.035 [+0.017, +0.045]
+   C - CV: D_A -0.003 [-0.013, +0.006], D_s +0.004 [-0.008, +0.013] (m_s 0.067), D_R +0.007 [-0.013, +0.018]
+   H - CV: D_A -0.160 [-0.175, -0.153], D_s -0.201 [-0.216, -0.190] (m_s 0.067), D_R -0.005 [-0.037, +0.013]
+   memorisation B (stage 188's own-part drop, ADNI training subjects): seed 42 own 0.366 -> 0.184 (drop +0.182); seed 1 own 0.388 -> 0.237 (drop +0.151); seed 2 own 0.383 -> 0.213 (drop +0.170)
+   memorisation CV (stage 188's own-part drop, ADNI training subjects): seed 42 own 0.585 -> 0.145 (drop +0.440); seed 1 own 0.582 -> 0.163 (drop +0.419); seed 2 own 0.622 -> 0.197 (drop +0.425)
+   M, whole (192 readable; held-out): B 0.1792, B50 0.1892, CV 0.1825, C 0.1862, H 0.1690; Δ_M -0.003 [-0.012, +0.006], Δ_M50 +0.007 [-0.003, +0.017], Δ_M_H -0.013 [-0.023, -0.003], Δ_M_C +0.004 [-0.011, +0.016], Δ_K -0.001 [-0.006, +0.003], Δ_J +0.027 [+0.016, +0.035], Δ_J20 +0.008 [-0.001, +0.016], Δ_J_vs_J20 +0.019 [+0.003, +0.032]
+   M, own (37 readable; held-out): B 0.0708, B50 0.0776, CV 0.0934, C 0.0935, H 0.0934; Δ_M -0.023 [-0.039, -0.008], Δ_M50 -0.016 [-0.029, -0.000], Δ_M_H +0.000 [-0.014, +0.014], Δ_M_C +0.000 [-0.011, +0.010], Δ_K +0.002 [-0.003, +0.006], Δ_J +0.020 [+0.009, +0.030], Δ_J20 -0.003 [-0.013, +0.008], Δ_J_vs_J20 +0.023 [+0.009, +0.035]
+   cohort readability (balanced accuracy over 5 sources, rows {'ADNI': 1219, 'SABRE': 722, 'EPAD': 448, 'PREVENTAD': 230, 'POPPY': 67}): B T1 0.559, FLAIR 0.545; CV T1 0.553, FLAIR 0.505 (chance .200; null means per seed in score.json)
+   the people added after QC: {"ADNI_MRI": {"finished": 99, "excluded": 1, "kept": 98}, "SABRE": {"finished": 769, "excluded": 47, "kept": 722}, "EPAD": {"finished": 456, "excluded": 8, "kept": 448}, "PREVENTAD": {"finished": 232, "excluded": 2, "kept": 230}, "POPPY": {"finished": 79, "excluded": 12, "kept": 67}}
+   log lines (top-1 among new / training subjects, held-out loss, training InfoNCE):
+      adni_n4_96_codebatch_predict1_c20_20k_j3_s1 step 20000: top-1 0.875 / 0.998, held-out 0.460, training 0.020
+      adni_n4_96_codebatch_predict1_c20_20k_j3_s2 step 20000: top-1 0.929 / 1.000, held-out 0.428, training 0.019
+      adni_n4_96_codebatch_predict1_c20_20k_j3_s42 step 20000: top-1 0.645 / 0.876, held-out 1.104, training 0.017
+      adni_n4_96_codebatch_predict1_c20_20k_j3_v100_s1 step 20000: top-1 0.740 / 0.953, held-out 0.832, training 0.022
+      adni_n4_96_codebatch_predict1_c20_20k_j3_v100_s2 step 20000: top-1 0.905 / 0.995, held-out 0.427, training 0.020
+      adni_n4_96_codebatch_predict1_c20_20k_j3_v100_s42 step 20000: top-1 0.916 / 1.000, held-out 0.421, training 0.020
+      adni_n4_96_codebatch_predict1_c20_50k_j3_amigo_s1 step 20000: top-1 0.856 / 0.960, held-out 0.535, training 0.063
+      adni_n4_96_codebatch_predict1_c20_50k_j3_amigo_s1 step 50000: top-1 0.436 / 0.580, held-out 1.697, training 0.039
+      adni_n4_96_codebatch_predict1_c20_50k_j3_amigo_s2 step 20000: top-1 0.389 / 0.424, held-out 1.738, training 0.063
+      adni_n4_96_codebatch_predict1_c20_50k_j3_amigo_s2 step 50000: top-1 0.585 / 0.704, held-out 1.241, training 0.037
+      adni_n4_96_codebatch_predict1_c20_50k_j3_amigo_s42 step 20000: top-1 0.807 / 0.895, held-out 0.589, training 0.064
+      adni_n4_96_codebatch_predict1_c20_50k_j3_amigo_s42 step 50000: top-1 0.878 / 0.978, held-out 0.538, training 0.035

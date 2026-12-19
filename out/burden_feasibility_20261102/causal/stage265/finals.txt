@@ -1,0 +1,162 @@
+adni_n4_96_codebatch_predict0_c512_20k_j3_aeenc_tail_s42: gpu Tesla V100-SXM2-32GB, 32768 MiB
+adni_n4_96_codebatch_predict0_c512_20k_j3_aeenc_tail_s42: step     0 val top-1 0.916 (train 0.931) top-1@32 0.971 | GAP top-1 0.435 | held-out loss 1.774 | rank T1 149.4 FLAIR 148.4 | unit r 0.35 | modality linear 0.93 rbf 0.94 centred 0.54 | {}
+adni_n4_96_codebatch_predict0_c512_20k_j3_aeenc_tail_s42: step     0 readouts: batch_clean @32 0.971 | batch_jittered @32 0.351 | running_jittered top-1 0.193 @32 0.305 centred 0.55 | recalibrated top-1 0.916 @32 0.971 centred 0.54
+adni_n4_96_codebatch_predict0_c512_20k_j3_aeenc_tail_s42: step    50 global 1.799 2.75s/step
+adni_n4_96_codebatch_predict0_c512_20k_j3_aeenc_tail_s42: step 10000 global 0.007 1.75s/step
+adni_n4_96_codebatch_predict0_c512_20k_j3_aeenc_tail_s42: step 10000 val top-1 0.996 (train 0.991) top-1@32 1.000 | GAP top-1 0.167 | held-out loss 0.145 | rank T1 40.1 FLAIR 40.9 | unit r 0.72 | modality linear 1.00 rbf 0.99 centred 0.68 | {'global': 0.0071
+adni_n4_96_codebatch_predict0_c512_20k_j3_aeenc_tail_s42: step 10000 readouts: batch_clean @32 1.000 | batch_jittered @32 0.999 | running_jittered top-1 0.998 @32 1.000 centred 0.65 | recalibrated top-1 0.996 @32 1.000 centred 0.68
+adni_n4_96_codebatch_predict0_c512_20k_j3_aeenc_tail_s42: step 20000 global 0.004 1.70s/step
+adni_n4_96_codebatch_predict0_c512_20k_j3_aeenc_tail_s42: step 20000 val top-1 0.998 (train 0.996) top-1@32 1.000 | GAP top-1 0.167 | held-out loss 0.180 | rank T1 54.0 FLAIR 53.8 | unit r 0.68 | modality linear 1.00 rbf 1.00 centred 0.63 | {'global': 0.0039
+adni_n4_96_codebatch_predict0_c512_20k_j3_aeenc_tail_s42: step 20000 readouts: batch_clean @32 1.000 | batch_jittered @32 1.000 | running_jittered top-1 1.000 @32 1.000 centred 0.61 | recalibrated top-1 0.998 @32 1.000 centred 0.63
+adni_n4_96_codebatch_predict0_c512_20k_j3_aeenc_tail_s42: stage 265: E's network split at its map (64 channels on 6 cubed cells); the pool applies each encoder's linear map
+adni_n4_96_codebatch_predict0_c512_20k_j3_aeenc_tail_s42: stage 265: TailCode branch beside the linear map: interior cells 23 tail thresholds (2.0, 3.0, 4.0) gauge batch features 448 starting at zero
+adni_n4_96_codebatch_predict0_c512_20k_j3_aeenc_tail_s42: stage 265: TailCode features scaled to E's untrained map, mean |activation| over the first 32 training subjects: T1 0.00513912 FLAIR 0.00520722
+adni_n4_96_codebatch_predict0_c512_20k_j3_aeenc_tail_s1: gpu Tesla V100-SXM2-32GB, 32768 MiB
+adni_n4_96_codebatch_predict0_c512_20k_j3_aeenc_tail_s1: step     0 val top-1 0.871 (train 0.913) top-1@32 0.959 | GAP top-1 0.478 | held-out loss 1.908 | rank T1 141.3 FLAIR 136.6 | unit r 0.34 | modality linear 0.96 rbf 0.96 centred 0.63 | {}
+adni_n4_96_codebatch_predict0_c512_20k_j3_aeenc_tail_s1: step     0 readouts: batch_clean @32 0.959 | batch_jittered @32 0.249 | running_jittered top-1 0.116 @32 0.217 centred 0.67 | recalibrated top-1 0.871 @32 0.959 centred 0.63
+adni_n4_96_codebatch_predict0_c512_20k_j3_aeenc_tail_s1: step    50 global 2.494 2.31s/step
+adni_n4_96_codebatch_predict0_c512_20k_j3_aeenc_tail_s1: step 10000 global 0.006 1.55s/step
+adni_n4_96_codebatch_predict0_c512_20k_j3_aeenc_tail_s1: step 10000 val top-1 0.996 (train 0.995) top-1@32 1.000 | GAP top-1 0.200 | held-out loss 0.101 | rank T1 40.7 FLAIR 40.6 | unit r 0.77 | modality linear 1.00 rbf 0.99 centred 0.62 | {'global': 0.0062
+adni_n4_96_codebatch_predict0_c512_20k_j3_aeenc_tail_s1: step 10000 readouts: batch_clean @32 1.000 | batch_jittered @32 1.000 | running_jittered top-1 0.998 @32 1.000 centred 0.61 | recalibrated top-1 0.996 @32 1.000 centred 0.62
+adni_n4_96_codebatch_predict0_c512_20k_j3_aeenc_tail_s1: step 20000 global 0.004 1.55s/step
+adni_n4_96_codebatch_predict0_c512_20k_j3_aeenc_tail_s1: step 20000 val top-1 0.996 (train 0.996) top-1@32 1.000 | GAP top-1 0.173 | held-out loss 0.178 | rank T1 54.8 FLAIR 54.6 | unit r 0.69 | modality linear 1.00 rbf 1.00 centred 0.65 | {'global': 0.0037
+adni_n4_96_codebatch_predict0_c512_20k_j3_aeenc_tail_s1: step 20000 readouts: batch_clean @32 1.000 | batch_jittered @32 1.000 | running_jittered top-1 0.995 @32 1.000 centred 0.60 | recalibrated top-1 0.996 @32 1.000 centred 0.65
+adni_n4_96_codebatch_predict0_c512_20k_j3_aeenc_tail_s1: stage 265: E's network split at its map (64 channels on 6 cubed cells); the pool applies each encoder's linear map
+adni_n4_96_codebatch_predict0_c512_20k_j3_aeenc_tail_s1: stage 265: TailCode branch beside the linear map: interior cells 23 tail thresholds (2.0, 3.0, 4.0) gauge batch features 448 starting at zero
+adni_n4_96_codebatch_predict0_c512_20k_j3_aeenc_tail_s1: stage 265: TailCode features scaled to E's untrained map, mean |activation| over the first 32 training subjects: T1 0.00422476 FLAIR 0.00427258
+adni_n4_96_codebatch_predict0_c512_20k_j3_aeenc_tail_s2: gpu Tesla V100-SXM2-32GB, 32768 MiB
+adni_n4_96_codebatch_predict0_c512_20k_j3_aeenc_tail_s2: step     0 val top-1 0.895 (train 0.913) top-1@32 0.959 | GAP top-1 0.449 | held-out loss 1.722 | rank T1 146.4 FLAIR 144.1 | unit r 0.36 | modality linear 0.97 rbf 0.96 centred 0.61 | {}
+adni_n4_96_codebatch_predict0_c512_20k_j3_aeenc_tail_s2: step     0 readouts: batch_clean @32 0.959 | batch_jittered @32 0.331 | running_jittered top-1 0.185 @32 0.301 centred 0.53 | recalibrated top-1 0.895 @32 0.959 centred 0.61
+adni_n4_96_codebatch_predict0_c512_20k_j3_aeenc_tail_s2: step    50 global 1.806 2.39s/step
+adni_n4_96_codebatch_predict0_c512_20k_j3_aeenc_tail_s2: step 10000 global 0.006 1.63s/step
+adni_n4_96_codebatch_predict0_c512_20k_j3_aeenc_tail_s2: step 10000 val top-1 1.000 (train 0.998) top-1@32 1.000 | GAP top-1 0.145 | held-out loss 0.107 | rank T1 42.0 FLAIR 42.3 | unit r 0.76 | modality linear 1.00 rbf 1.00 centred 0.59 | {'global': 0.0055
+adni_n4_96_codebatch_predict0_c512_20k_j3_aeenc_tail_s2: step 10000 readouts: batch_clean @32 1.000 | batch_jittered @32 1.000 | running_jittered top-1 1.000 @32 1.000 centred 0.58 | recalibrated top-1 1.000 @32 1.000 centred 0.59
+adni_n4_96_codebatch_predict0_c512_20k_j3_aeenc_tail_s2: step 20000 global 0.004 1.64s/step
+adni_n4_96_codebatch_predict0_c512_20k_j3_aeenc_tail_s2: step 20000 val top-1 0.996 (train 1.000) top-1@32 1.000 | GAP top-1 0.125 | held-out loss 0.196 | rank T1 58.1 FLAIR 57.4 | unit r 0.67 | modality linear 1.00 rbf 1.00 centred 0.62 | {'global': 0.0037
+adni_n4_96_codebatch_predict0_c512_20k_j3_aeenc_tail_s2: step 20000 readouts: batch_clean @32 1.000 | batch_jittered @32 1.000 | running_jittered top-1 1.000 @32 1.000 centred 0.60 | recalibrated top-1 0.996 @32 1.000 centred 0.62
+adni_n4_96_codebatch_predict0_c512_20k_j3_aeenc_tail_s2: stage 265: E's network split at its map (64 channels on 6 cubed cells); the pool applies each encoder's linear map
+adni_n4_96_codebatch_predict0_c512_20k_j3_aeenc_tail_s2: stage 265: TailCode branch beside the linear map: interior cells 23 tail thresholds (2.0, 3.0, 4.0) gauge batch features 448 starting at zero
+adni_n4_96_codebatch_predict0_c512_20k_j3_aeenc_tail_s2: stage 265: TailCode features scaled to E's untrained map, mean |activation| over the first 32 training subjects: T1 0.00521533 FLAIR 0.00526988
+adni_n4_96_codebatch_predict0_c512_20k_j3_aeenc_tailrun_s42: gpu Tesla V100-SXM2-32GB, 32768 MiB
+adni_n4_96_codebatch_predict0_c512_20k_j3_aeenc_tailrun_s42: step     0 val top-1 0.916 (train 0.931) top-1@32 0.971 | GAP top-1 0.435 | held-out loss 1.774 | rank T1 149.4 FLAIR 148.4 | unit r 0.35 | modality linear 0.93 rbf 0.94 centred 0.54 | {}
+adni_n4_96_codebatch_predict0_c512_20k_j3_aeenc_tailrun_s42: step     0 readouts: running_jittered top-1 0.193 @32 0.305 centred 0.55 | recalibrated top-1 0.916 @32 0.971 centred 0.54
+adni_n4_96_codebatch_predict0_c512_20k_j3_aeenc_tailrun_s42: step    50 global 1.801 2.32s/step
+adni_n4_96_codebatch_predict0_c512_20k_j3_aeenc_tailrun_s42: step 10000 global 0.007 1.50s/step
+adni_n4_96_codebatch_predict0_c512_20k_j3_aeenc_tailrun_s42: step 10000 val top-1 0.998 (train 0.996) top-1@32 1.000 | GAP top-1 0.185 | held-out loss 0.113 | rank T1 40.6 FLAIR 41.2 | unit r 0.75 | modality linear 1.00 rbf 0.99 centred 0.66 | {'global': 0.0074
+adni_n4_96_codebatch_predict0_c512_20k_j3_aeenc_tailrun_s42: step 10000 readouts: running_jittered top-1 0.998 @32 1.000 centred 0.68 | recalibrated top-1 0.998 @32 1.000 centred 0.66
+adni_n4_96_codebatch_predict0_c512_20k_j3_aeenc_tailrun_s42: step 20000 global 0.004 1.50s/step
+adni_n4_96_codebatch_predict0_c512_20k_j3_aeenc_tailrun_s42: step 20000 val top-1 0.996 (train 0.989) top-1@32 1.000 | GAP top-1 0.155 | held-out loss 0.194 | rank T1 53.0 FLAIR 51.8 | unit r 0.67 | modality linear 0.99 rbf 0.99 centred 0.64 | {'global': 0.0044
+adni_n4_96_codebatch_predict0_c512_20k_j3_aeenc_tailrun_s42: step 20000 readouts: running_jittered top-1 1.000 @32 1.000 centred 0.62 | recalibrated top-1 0.996 @32 1.000 centred 0.64
+adni_n4_96_codebatch_predict0_c512_20k_j3_aeenc_tailrun_s42: stage 265: E's network split at its map (64 channels on 6 cubed cells); the pool applies each encoder's linear map
+adni_n4_96_codebatch_predict0_c512_20k_j3_aeenc_tailrun_s42: stage 265: TailCode branch beside the linear map: interior cells 23 tail thresholds (2.0, 3.0, 4.0) gauge running features 448 starting at zero
+adni_n4_96_codebatch_predict0_c512_20k_j3_aeenc_tailrun_s42: stage 265: TailCode features scaled to E's untrained map, mean |activation| over the first 32 training subjects: T1 0.00513912 FLAIR 0.00520722
+adni_n4_96_codebatch_predict0_c512_20k_j3_aeenc_tailrun_s1: gpu Tesla V100-SXM2-32GB, 32768 MiB
+adni_n4_96_codebatch_predict0_c512_20k_j3_aeenc_tailrun_s1: step     0 val top-1 0.871 (train 0.913) top-1@32 0.959 | GAP top-1 0.478 | held-out loss 1.908 | rank T1 141.3 FLAIR 136.6 | unit r 0.34 | modality linear 0.96 rbf 0.96 centred 0.63 | {}
+adni_n4_96_codebatch_predict0_c512_20k_j3_aeenc_tailrun_s1: step     0 readouts: running_jittered top-1 0.116 @32 0.217 centred 0.67 | recalibrated top-1 0.871 @32 0.959 centred 0.63
+adni_n4_96_codebatch_predict0_c512_20k_j3_aeenc_tailrun_s1: step    50 global 2.492 2.34s/step
+adni_n4_96_codebatch_predict0_c512_20k_j3_aeenc_tailrun_s1: step 10000 global 0.006 1.58s/step
+adni_n4_96_codebatch_predict0_c512_20k_j3_aeenc_tailrun_s1: step 10000 val top-1 0.998 (train 0.996) top-1@32 1.000 | GAP top-1 0.185 | held-out loss 0.098 | rank T1 41.1 FLAIR 40.9 | unit r 0.77 | modality linear 1.00 rbf 1.00 centred 0.59 | {'global': 0.0058
+adni_n4_96_codebatch_predict0_c512_20k_j3_aeenc_tailrun_s1: step 10000 readouts: running_jittered top-1 0.996 @32 1.000 centred 0.58 | recalibrated top-1 0.998 @32 1.000 centred 0.59
+adni_n4_96_codebatch_predict0_c512_20k_j3_aeenc_tailrun_s1: step 20000 global 0.005 1.58s/step
+adni_n4_96_codebatch_predict0_c512_20k_j3_aeenc_tailrun_s1: step 20000 val top-1 0.998 (train 0.993) top-1@32 1.000 | GAP top-1 0.165 | held-out loss 0.167 | rank T1 52.0 FLAIR 51.9 | unit r 0.70 | modality linear 1.00 rbf 1.00 centred 0.65 | {'global': 0.0045
+adni_n4_96_codebatch_predict0_c512_20k_j3_aeenc_tailrun_s1: step 20000 readouts: running_jittered top-1 1.000 @32 1.000 centred 0.65 | recalibrated top-1 0.998 @32 1.000 centred 0.65
+adni_n4_96_codebatch_predict0_c512_20k_j3_aeenc_tailrun_s1: stage 265: E's network split at its map (64 channels on 6 cubed cells); the pool applies each encoder's linear map
+adni_n4_96_codebatch_predict0_c512_20k_j3_aeenc_tailrun_s1: stage 265: TailCode branch beside the linear map: interior cells 23 tail thresholds (2.0, 3.0, 4.0) gauge running features 448 starting at zero
+adni_n4_96_codebatch_predict0_c512_20k_j3_aeenc_tailrun_s1: stage 265: TailCode features scaled to E's untrained map, mean |activation| over the first 32 training subjects: T1 0.00422476 FLAIR 0.00427258
+adni_n4_96_codebatch_predict0_c512_20k_j3_aeenc_tailrun_s2: gpu Tesla V100-SXM2-32GB, 32768 MiB
+adni_n4_96_codebatch_predict0_c512_20k_j3_aeenc_tailrun_s2: step     0 val top-1 0.895 (train 0.913) top-1@32 0.959 | GAP top-1 0.449 | held-out loss 1.722 | rank T1 146.4 FLAIR 144.1 | unit r 0.36 | modality linear 0.97 rbf 0.96 centred 0.61 | {}
+adni_n4_96_codebatch_predict0_c512_20k_j3_aeenc_tailrun_s2: step     0 readouts: running_jittered top-1 0.185 @32 0.301 centred 0.53 | recalibrated top-1 0.895 @32 0.959 centred 0.61
+adni_n4_96_codebatch_predict0_c512_20k_j3_aeenc_tailrun_s2: step    50 global 1.815 2.19s/step
+adni_n4_96_codebatch_predict0_c512_20k_j3_aeenc_tailrun_s2: step 10000 global 0.005 1.43s/step
+adni_n4_96_codebatch_predict0_c512_20k_j3_aeenc_tailrun_s2: step 10000 val top-1 1.000 (train 0.996) top-1@32 1.000 | GAP top-1 0.133 | held-out loss 0.107 | rank T1 42.5 FLAIR 42.7 | unit r 0.75 | modality linear 1.00 rbf 1.00 centred 0.58 | {'global': 0.0052
+adni_n4_96_codebatch_predict0_c512_20k_j3_aeenc_tailrun_s2: step 10000 readouts: running_jittered top-1 1.000 @32 1.000 centred 0.59 | recalibrated top-1 1.000 @32 1.000 centred 0.58
+adni_n4_96_codebatch_predict0_c512_20k_j3_aeenc_tailrun_s2: step 20000 global 0.004 1.43s/step
+adni_n4_96_codebatch_predict0_c512_20k_j3_aeenc_tailrun_s2: step 20000 val top-1 1.000 (train 1.000) top-1@32 1.000 | GAP top-1 0.095 | held-out loss 0.167 | rank T1 51.9 FLAIR 52.3 | unit r 0.69 | modality linear 1.00 rbf 1.00 centred 0.63 | {'global': 0.0038
+adni_n4_96_codebatch_predict0_c512_20k_j3_aeenc_tailrun_s2: step 20000 readouts: running_jittered top-1 1.000 @32 1.000 centred 0.61 | recalibrated top-1 1.000 @32 1.000 centred 0.63
+adni_n4_96_codebatch_predict0_c512_20k_j3_aeenc_tailrun_s2: stage 265: E's network split at its map (64 channels on 6 cubed cells); the pool applies each encoder's linear map
+adni_n4_96_codebatch_predict0_c512_20k_j3_aeenc_tailrun_s2: stage 265: TailCode branch beside the linear map: interior cells 23 tail thresholds (2.0, 3.0, 4.0) gauge running features 448 starting at zero
+adni_n4_96_codebatch_predict0_c512_20k_j3_aeenc_tailrun_s2: stage 265: TailCode features scaled to E's untrained map, mean |activation| over the first 32 training subjects: T1 0.00521533 FLAIR 0.00526988
+adni_n4_96_codebatch_predict1_c512_20k_j3_aeenc_s42: gpu Tesla V100-SXM2-32GB, 32768 MiB
+adni_n4_96_codebatch_predict1_c512_20k_j3_aeenc_s42: step     0 val top-1 0.916 (train 0.931) top-1@32 0.971 | GAP top-1 0.435 | held-out loss 1.774 | rank T1 149.4 FLAIR 148.4 | unit r 0.35 | modality linear 0.93 rbf 0.94 centred 0.54 | {}
+adni_n4_96_codebatch_predict1_c512_20k_j3_aeenc_s42: step     0 readouts: running_jittered top-1 0.193 @32 0.305 centred 0.55 | recalibrated top-1 0.916 @32 0.971 centred 0.54
+adni_n4_96_codebatch_predict1_c512_20k_j3_aeenc_s42: step    50 global 1.816 predict 1.019 2.31s/step
+adni_n4_96_codebatch_predict1_c512_20k_j3_aeenc_s42: step 10000 global 0.007 predict 0.091 1.52s/step
+adni_n4_96_codebatch_predict1_c512_20k_j3_aeenc_s42: step 10000 val top-1 0.967 (train 1.000) top-1@32 0.993 | GAP top-1 0.195 | held-out loss 0.649 | rank T1 64.3 FLAIR 62.3 | unit r 0.52 | modality linear 1.00 rbf 1.00 centred 0.67 | {'global': 0.0065
+adni_n4_96_codebatch_predict1_c512_20k_j3_aeenc_s42: step 10000 readouts: running_jittered top-1 0.951 @32 0.991 centred 0.69 | recalibrated top-1 0.967 @32 0.993 centred 0.67
+adni_n4_96_codebatch_predict1_c512_20k_j3_aeenc_s42: step 20000 global 0.005 predict 0.087 1.52s/step
+adni_n4_96_codebatch_predict1_c512_20k_j3_aeenc_s42: step 20000 val top-1 0.905 (train 1.000) top-1@32 0.969 | GAP top-1 0.165 | held-out loss 1.287 | rank T1 74.4 FLAIR 73.7 | unit r 0.42 | modality linear 1.00 rbf 1.00 centred 0.63 | {'global': 0.0048
+adni_n4_96_codebatch_predict1_c512_20k_j3_aeenc_s42: step 20000 readouts: running_jittered top-1 0.885 @32 0.958 centred 0.64 | recalibrated top-1 0.905 @32 0.969 centred 0.63
+adni_n4_96_codebatch_predict1_c512_20k_j3_aeenc_s42: stage 265: E's network split at its map (64 channels on 6 cubed cells); the pool applies each encoder's linear map
+adni_n4_96_codebatch_predict1_c512_20k_j3_aeenc_s42: cross-view prediction weight 1.0 maps linear target gap momentum 0.996 whitening ridge 0.1 batches same initial target spread [30.87, 34.16]
+adni_n4_96_codebatch_predict1_c512_20k_j3_aeenc_s42: predict lines 400 finite 400
+adni_n4_96_codebatch_predict1_c512_20k_j3_aeenc_s1: gpu Tesla V100-SXM2-32GB, 32768 MiB
+adni_n4_96_codebatch_predict1_c512_20k_j3_aeenc_s1: step     0 val top-1 0.871 (train 0.913) top-1@32 0.959 | GAP top-1 0.478 | held-out loss 1.908 | rank T1 141.3 FLAIR 136.6 | unit r 0.34 | modality linear 0.96 rbf 0.96 centred 0.63 | {}
+adni_n4_96_codebatch_predict1_c512_20k_j3_aeenc_s1: step     0 readouts: running_jittered top-1 0.116 @32 0.217 centred 0.67 | recalibrated top-1 0.871 @32 0.959 centred 0.63
+adni_n4_96_codebatch_predict1_c512_20k_j3_aeenc_s1: step    50 global 2.510 predict 1.083 2.40s/step
+adni_n4_96_codebatch_predict1_c512_20k_j3_aeenc_s1: step 10000 global 0.007 predict 0.098 1.60s/step
+adni_n4_96_codebatch_predict1_c512_20k_j3_aeenc_s1: step 10000 val top-1 0.962 (train 0.996) top-1@32 0.988 | GAP top-1 0.136 | held-out loss 0.718 | rank T1 62.1 FLAIR 62.2 | unit r 0.52 | modality linear 1.00 rbf 1.00 centred 0.63 | {'global': 0.0070
+adni_n4_96_codebatch_predict1_c512_20k_j3_aeenc_s1: step 10000 readouts: running_jittered top-1 0.956 @32 0.988 centred 0.58 | recalibrated top-1 0.962 @32 0.988 centred 0.63
+adni_n4_96_codebatch_predict1_c512_20k_j3_aeenc_s1: step 20000 global 0.005 predict 0.085 1.60s/step
+adni_n4_96_codebatch_predict1_c512_20k_j3_aeenc_s1: step 20000 val top-1 0.882 (train 1.000) top-1@32 0.966 | GAP top-1 0.120 | held-out loss 1.418 | rank T1 73.4 FLAIR 73.8 | unit r 0.41 | modality linear 1.00 rbf 1.00 centred 0.66 | {'global': 0.0046
+adni_n4_96_codebatch_predict1_c512_20k_j3_aeenc_s1: step 20000 readouts: running_jittered top-1 0.896 @32 0.964 centred 0.55 | recalibrated top-1 0.882 @32 0.966 centred 0.66
+adni_n4_96_codebatch_predict1_c512_20k_j3_aeenc_s1: stage 265: E's network split at its map (64 channels on 6 cubed cells); the pool applies each encoder's linear map
+adni_n4_96_codebatch_predict1_c512_20k_j3_aeenc_s1: cross-view prediction weight 1.0 maps linear target gap momentum 0.996 whitening ridge 0.1 batches same initial target spread [37.13, 38.6]
+adni_n4_96_codebatch_predict1_c512_20k_j3_aeenc_s1: predict lines 400 finite 400
+adni_n4_96_codebatch_predict1_c512_20k_j3_aeenc_s2: gpu Tesla V100-SXM2-32GB, 32768 MiB
+adni_n4_96_codebatch_predict1_c512_20k_j3_aeenc_s2: step     0 val top-1 0.895 (train 0.913) top-1@32 0.959 | GAP top-1 0.449 | held-out loss 1.722 | rank T1 146.4 FLAIR 144.1 | unit r 0.36 | modality linear 0.97 rbf 0.96 centred 0.61 | {}
+adni_n4_96_codebatch_predict1_c512_20k_j3_aeenc_s2: step     0 readouts: running_jittered top-1 0.185 @32 0.301 centred 0.53 | recalibrated top-1 0.895 @32 0.959 centred 0.61
+adni_n4_96_codebatch_predict1_c512_20k_j3_aeenc_s2: step    50 global 1.826 predict 1.064 2.31s/step
+adni_n4_96_codebatch_predict1_c512_20k_j3_aeenc_s2: step 10000 global 0.007 predict 0.087 1.51s/step
+adni_n4_96_codebatch_predict1_c512_20k_j3_aeenc_s2: step 10000 val top-1 0.969 (train 1.000) top-1@32 0.995 | GAP top-1 0.169 | held-out loss 0.653 | rank T1 62.6 FLAIR 63.0 | unit r 0.52 | modality linear 1.00 rbf 1.00 centred 0.81 | {'global': 0.0065
+adni_n4_96_codebatch_predict1_c512_20k_j3_aeenc_s2: step 10000 readouts: running_jittered top-1 0.951 @32 0.995 centred 0.69 | recalibrated top-1 0.969 @32 0.995 centred 0.81
+adni_n4_96_codebatch_predict1_c512_20k_j3_aeenc_s2: step 20000 global 0.005 predict 0.083 1.52s/step
+adni_n4_96_codebatch_predict1_c512_20k_j3_aeenc_s2: step 20000 val top-1 0.931 (train 1.000) top-1@32 0.985 | GAP top-1 0.145 | held-out loss 1.258 | rank T1 74.8 FLAIR 74.8 | unit r 0.42 | modality linear 1.00 rbf 1.00 centred 0.84 | {'global': 0.0045
+adni_n4_96_codebatch_predict1_c512_20k_j3_aeenc_s2: step 20000 readouts: running_jittered top-1 0.898 @32 0.979 centred 0.76 | recalibrated top-1 0.931 @32 0.985 centred 0.84
+adni_n4_96_codebatch_predict1_c512_20k_j3_aeenc_s2: stage 265: E's network split at its map (64 channels on 6 cubed cells); the pool applies each encoder's linear map
+adni_n4_96_codebatch_predict1_c512_20k_j3_aeenc_s2: cross-view prediction weight 1.0 maps linear target gap momentum 0.996 whitening ridge 0.1 batches same initial target spread [38.52, 38.75]
+adni_n4_96_codebatch_predict1_c512_20k_j3_aeenc_s2: predict lines 400 finite 400
+adni_n4_96_codebatch_predict1_c512_20k_j3_aeenc_tail_s42: gpu Tesla V100-SXM2-32GB, 32768 MiB
+adni_n4_96_codebatch_predict1_c512_20k_j3_aeenc_tail_s42: step     0 val top-1 0.916 (train 0.931) top-1@32 0.971 | GAP top-1 0.435 | held-out loss 1.774 | rank T1 149.4 FLAIR 148.4 | unit r 0.35 | modality linear 0.93 rbf 0.94 centred 0.54 | {}
+adni_n4_96_codebatch_predict1_c512_20k_j3_aeenc_tail_s42: step     0 readouts: batch_clean @32 0.971 | batch_jittered @32 0.351 | running_jittered top-1 0.193 @32 0.305 centred 0.55 | recalibrated top-1 0.916 @32 0.971 centred 0.54
+adni_n4_96_codebatch_predict1_c512_20k_j3_aeenc_tail_s42: step    50 global 1.813 predict 1.018 2.21s/step
+adni_n4_96_codebatch_predict1_c512_20k_j3_aeenc_tail_s42: step 10000 global 0.006 predict 0.089 1.53s/step
+adni_n4_96_codebatch_predict1_c512_20k_j3_aeenc_tail_s42: step 10000 val top-1 0.973 (train 0.996) top-1@32 0.994 | GAP top-1 0.195 | held-out loss 0.656 | rank T1 64.5 FLAIR 62.3 | unit r 0.52 | modality linear 1.00 rbf 1.00 centred 0.60 | {'global': 0.0064
+adni_n4_96_codebatch_predict1_c512_20k_j3_aeenc_tail_s42: step 10000 readouts: batch_clean @32 0.994 | batch_jittered @32 0.989 | running_jittered top-1 0.958 @32 0.993 centred 0.63 | recalibrated top-1 0.971 @32 0.994 centred 0.60
+adni_n4_96_codebatch_predict1_c512_20k_j3_aeenc_tail_s42: step 20000 global 0.005 predict 0.086 1.55s/step
+adni_n4_96_codebatch_predict1_c512_20k_j3_aeenc_tail_s42: step 20000 val top-1 0.896 (train 1.000) top-1@32 0.972 | GAP top-1 0.165 | held-out loss 1.286 | rank T1 75.4 FLAIR 74.8 | unit r 0.42 | modality linear 1.00 rbf 1.00 centred 0.61 | {'global': 0.0047
+adni_n4_96_codebatch_predict1_c512_20k_j3_aeenc_tail_s42: step 20000 readouts: batch_clean @32 0.972 | batch_jittered @32 0.961 | running_jittered top-1 0.893 @32 0.966 centred 0.61 | recalibrated top-1 0.896 @32 0.972 centred 0.61
+adni_n4_96_codebatch_predict1_c512_20k_j3_aeenc_tail_s42: stage 265: E's network split at its map (64 channels on 6 cubed cells); the pool applies each encoder's linear map
+adni_n4_96_codebatch_predict1_c512_20k_j3_aeenc_tail_s42: stage 265: TailCode branch beside the linear map: interior cells 23 tail thresholds (2.0, 3.0, 4.0) gauge batch features 448 starting at zero
+adni_n4_96_codebatch_predict1_c512_20k_j3_aeenc_tail_s42: stage 265: TailCode features scaled to E's untrained map, mean |activation| over the first 32 training subjects: T1 0.00513912 FLAIR 0.00520722
+adni_n4_96_codebatch_predict1_c512_20k_j3_aeenc_tail_s42: cross-view prediction weight 1.0 maps linear target gap momentum 0.996 whitening ridge 0.1 batches same initial target spread [30.87, 34.16]
+adni_n4_96_codebatch_predict1_c512_20k_j3_aeenc_tail_s42: predict lines 400 finite 400
+adni_n4_96_codebatch_predict1_c512_20k_j3_aeenc_tail_s1: gpu Tesla V100-SXM2-32GB, 32768 MiB
+adni_n4_96_codebatch_predict1_c512_20k_j3_aeenc_tail_s1: step     0 val top-1 0.871 (train 0.913) top-1@32 0.959 | GAP top-1 0.478 | held-out loss 1.908 | rank T1 141.3 FLAIR 136.6 | unit r 0.34 | modality linear 0.96 rbf 0.96 centred 0.63 | {}
+adni_n4_96_codebatch_predict1_c512_20k_j3_aeenc_tail_s1: step     0 readouts: batch_clean @32 0.959 | batch_jittered @32 0.249 | running_jittered top-1 0.116 @32 0.217 centred 0.67 | recalibrated top-1 0.871 @32 0.959 centred 0.63
+adni_n4_96_codebatch_predict1_c512_20k_j3_aeenc_tail_s1: step    50 global 2.510 predict 1.082 2.18s/step
+adni_n4_96_codebatch_predict1_c512_20k_j3_aeenc_tail_s1: step 10000 global 0.007 predict 0.096 1.50s/step
+adni_n4_96_codebatch_predict1_c512_20k_j3_aeenc_tail_s1: step 10000 val top-1 0.956 (train 1.000) top-1@32 0.989 | GAP top-1 0.138 | held-out loss 0.724 | rank T1 62.9 FLAIR 62.6 | unit r 0.51 | modality linear 1.00 rbf 1.00 centred 0.71 | {'global': 0.0066
+adni_n4_96_codebatch_predict1_c512_20k_j3_aeenc_tail_s1: step 10000 readouts: batch_clean @32 0.989 | batch_jittered @32 0.993 | running_jittered top-1 0.956 @32 0.989 centred 0.67 | recalibrated top-1 0.956 @32 0.989 centred 0.72
+adni_n4_96_codebatch_predict1_c512_20k_j3_aeenc_tail_s1: step 20000 global 0.005 predict 0.085 1.51s/step
+adni_n4_96_codebatch_predict1_c512_20k_j3_aeenc_tail_s1: step 20000 val top-1 0.893 (train 1.000) top-1@32 0.968 | GAP top-1 0.116 | held-out loss 1.448 | rank T1 73.2 FLAIR 73.9 | unit r 0.41 | modality linear 1.00 rbf 1.00 centred 0.62 | {'global': 0.0045
+adni_n4_96_codebatch_predict1_c512_20k_j3_aeenc_tail_s1: step 20000 readouts: batch_clean @32 0.968 | batch_jittered @32 0.964 | running_jittered top-1 0.889 @32 0.959 centred 0.59 | recalibrated top-1 0.893 @32 0.968 centred 0.62
+adni_n4_96_codebatch_predict1_c512_20k_j3_aeenc_tail_s1: stage 265: E's network split at its map (64 channels on 6 cubed cells); the pool applies each encoder's linear map
+adni_n4_96_codebatch_predict1_c512_20k_j3_aeenc_tail_s1: stage 265: TailCode branch beside the linear map: interior cells 23 tail thresholds (2.0, 3.0, 4.0) gauge batch features 448 starting at zero
+adni_n4_96_codebatch_predict1_c512_20k_j3_aeenc_tail_s1: stage 265: TailCode features scaled to E's untrained map, mean |activation| over the first 32 training subjects: T1 0.00422476 FLAIR 0.00427258
+adni_n4_96_codebatch_predict1_c512_20k_j3_aeenc_tail_s1: cross-view prediction weight 1.0 maps linear target gap momentum 0.996 whitening ridge 0.1 batches same initial target spread [37.13, 38.6]
+adni_n4_96_codebatch_predict1_c512_20k_j3_aeenc_tail_s1: predict lines 400 finite 400
+adni_n4_96_codebatch_predict1_c512_20k_j3_aeenc_tail_s2: gpu Tesla V100-SXM2-32GB, 32768 MiB
+adni_n4_96_codebatch_predict1_c512_20k_j3_aeenc_tail_s2: step     0 val top-1 0.895 (train 0.913) top-1@32 0.959 | GAP top-1 0.449 | held-out loss 1.722 | rank T1 146.4 FLAIR 144.1 | unit r 0.36 | modality linear 0.97 rbf 0.96 centred 0.61 | {}
+adni_n4_96_codebatch_predict1_c512_20k_j3_aeenc_tail_s2: step     0 readouts: batch_clean @32 0.959 | batch_jittered @32 0.331 | running_jittered top-1 0.185 @32 0.301 centred 0.53 | recalibrated top-1 0.895 @32 0.959 centred 0.61
+adni_n4_96_codebatch_predict1_c512_20k_j3_aeenc_tail_s2: step    50 global 1.827 predict 1.063 2.14s/step
+adni_n4_96_codebatch_predict1_c512_20k_j3_aeenc_tail_s2: step 10000 global 0.007 predict 0.088 1.50s/step
+adni_n4_96_codebatch_predict1_c512_20k_j3_aeenc_tail_s2: step 10000 val top-1 0.965 (train 0.998) top-1@32 0.994 | GAP top-1 0.164 | held-out loss 0.695 | rank T1 64.0 FLAIR 63.6 | unit r 0.51 | modality linear 1.00 rbf 1.00 centred 0.86 | {'global': 0.0065
+adni_n4_96_codebatch_predict1_c512_20k_j3_aeenc_tail_s2: step 10000 readouts: batch_clean @32 0.994 | batch_jittered @32 0.991 | running_jittered top-1 0.951 @32 0.993 centred 0.77 | recalibrated top-1 0.965 @32 0.994 centred 0.86
+adni_n4_96_codebatch_predict1_c512_20k_j3_aeenc_tail_s2: step 20000 global 0.004 predict 0.080 1.51s/step
+adni_n4_96_codebatch_predict1_c512_20k_j3_aeenc_tail_s2: step 20000 val top-1 0.916 (train 1.000) top-1@32 0.986 | GAP top-1 0.124 | held-out loss 1.314 | rank T1 73.8 FLAIR 75.5 | unit r 0.42 | modality linear 1.00 rbf 1.00 centred 0.77 | {'global': 0.0044
+adni_n4_96_codebatch_predict1_c512_20k_j3_aeenc_tail_s2: step 20000 readouts: batch_clean @32 0.986 | batch_jittered @32 0.976 | running_jittered top-1 0.898 @32 0.979 centred 0.69 | recalibrated top-1 0.916 @32 0.986 centred 0.77
+adni_n4_96_codebatch_predict1_c512_20k_j3_aeenc_tail_s2: stage 265: E's network split at its map (64 channels on 6 cubed cells); the pool applies each encoder's linear map
+adni_n4_96_codebatch_predict1_c512_20k_j3_aeenc_tail_s2: stage 265: TailCode branch beside the linear map: interior cells 23 tail thresholds (2.0, 3.0, 4.0) gauge batch features 448 starting at zero
+adni_n4_96_codebatch_predict1_c512_20k_j3_aeenc_tail_s2: stage 265: TailCode features scaled to E's untrained map, mean |activation| over the first 32 training subjects: T1 0.00521533 FLAIR 0.00526988
+adni_n4_96_codebatch_predict1_c512_20k_j3_aeenc_tail_s2: cross-view prediction weight 1.0 maps linear target gap momentum 0.996 whitening ridge 0.1 batches same initial target spread [38.52, 38.75]
+adni_n4_96_codebatch_predict1_c512_20k_j3_aeenc_tail_s2: predict lines 400 finite 400

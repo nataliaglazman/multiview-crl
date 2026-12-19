@@ -538,3 +538,11 @@ ADNI's box reads. Asked "Write the rules for re-reading the affected verdicts wi
     (row 254).
   - **The reader:** no verdict is grid-limited, so **W is proposed as the standard readout for box reads.** Old and new
     reads are never compared with each other.
+
+#### Decision: W is the standard box reader (18 Dec 20:50; the user: "Adopt it")
+
+- From now on box reads use W: `core257.read(first, seconds, targets, splits)`, that is stage 254's `read_chain` (alpha
+  up to 100, one weighted kernel per block, a box per measure) with gamma up to .3. A new scorer saves the chosen settings
+  and flags both ends of every grid.
+- Old reads (`core235`, `score212`, `crop_gate.GRID`) are never set beside W's. A verdict that must be compared with an
+  old one is re-read with W on both sides, as here.

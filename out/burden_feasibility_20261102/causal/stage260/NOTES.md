@@ -361,3 +361,68 @@ The user, after part S: "can we also run the comparative test between the two se
     on both sides of the 20th direction, and their order can change between seeds.
   - ae512, which concentrates its variance (39–43), keeps its last direction (.250) but still reads below ae20.
   - The test compares a code with its leading part, as the rules' first plain explanation said.
+
+## Built: parts L and W (18 Dec 16:05; dry run passed, not submitted: needs the user's OK)
+
+- **Files:** `job_s260_l.sh` (bc19a08fc601; V100: layers for C and E, seeds 42, 1, 2), `job_s260_l_score.sh`
+  (11ad96a4ee1a; CPU: `score260.py score`), `wait_s260_l.sh` (ddbdcbb05a58; watches the layers, then submits
+  `burden-s260-l-score` and watches it, copies the aggregates back, reads the rules into `rules_l.txt`),
+  `submit_s260.sh l` (39af24d2e6e3). One OK covers both jobs (amendment A2). Both exclude h1–h3; the V100 job also
+  excludes dgxa100-a–d.
+- **Checks:**
+  - `test_score260.py` (87ec6ac5fd84): 13 tests. The old grid's predictor equals stage 187's `recross.predict_k`
+    exactly, and `read` equals `retrain.read` exactly with every fit counted. Verdict words follow stage 251's.
+  - The layer check passes with the PC's root `warm.py` and with the cluster's (69506dc92387; it adds options only):
+    `check_layers260.txt`, `check_layers260_cw.txt` (C gate E: correlation 1.0, RMS 0).
+  - The cluster's code is the PC's. Its `panel_check.py` and `pool_check.py` sit in `stage90/` (92e7c6423f08,
+    2f8b736fe7ea, the PC's root copies), so the score job's import check expects that path.
+
+## Submitted: parts L and W (18 Dec 16:41; the user: "Submit both")
+
+- `burden-s260-l` (V100) runs on dgx1-a, not an excluded node. Its import checks passed. The first network (C, seed 42)
+  finished at once, and its gate E passes (correlation .999998, RMS .002 of the SD).
+- `wait_s260_l.sh` (PID 2830930, log `wait_l.log`) submits `burden-s260-l-score` (CPU, not h1–h3) when the six
+  layer files are done. It then copies the aggregates back and reads the rules into `rules_l.txt`.
+
+## Read: parts L and W (18 Dec 17:53; `burden-s260-l-score` ran 16:55–17:48 on dgx1-a, and the watcher wrote `rules_l.txt` at 17:49)
+
+- **Gates pass.**
+  - E: C's recomputed codes match within RMS .0017–.0021 of each unit's SD (correlation ≥ .999998; Amendment A1's
+    gate), and E's exactly.
+  - R: c512 and E512 at full width reproduce stage 251's M within .002.
+  - T: three seeds of every representation.
+  - O: the job's old reader reproduces stage 251's M for the four codes within .0005.
+- **Part L: THE POOLING** (held out, old reader, as the rules read it).
+  - **Δ_rank carries on both tables:** whole +.046 [+.033, +.060], own +.063 [+.046, +.080], seeds separated. So it
+    is not the cap: at 100 components E512's code still reads more than c512's.
+  - **The pooling carries on both tables:** whole +.053 [+.030, +.075], own +.057 [+.024, +.088], seeds separated.
+    It is the only piece named.
+  - The hidden layer: none on the whole table (+.002 [−.019, +.028]), part on own (+.003 [−.025, +.032]).
+  - The maps: part on both tables, and negative: whole −.029 [−.039, −.018], own −.029 [−.041, −.018]. At 100
+    components C's map reads more than E's map.
+    - 100 components keep 74–76% of C's map's variance but only 55–58% of E's. So this says how the cut treats the
+      two maps, not that C's backbone holds more overall.
+    - Averaging C's map to 6³ could only lower it, so the averaging does not explain the sign.
+  - Described: Δ_Eout +.021 whole and +.032 own (E's linear map gathers anatomy that its map's top 100 components
+    miss); Δ_Cout +.000. The pieces add to Δ_rank exactly: .0205 − .0290 + .0526 + .0019 + .0001 = .0461.
+  - Under the wide reader the words are the same, except that the hidden layer reads part on the whole table and
+    none on own.
+  - **What follows (the rules):** TailCode's whole-map and tail means drop anatomy that C's map holds. The fix is a
+    readout of the map that keeps its layout. The autoencoder's encoder is one, and part S (read 12:22) said it goes
+    ahead.
+  - Expectation met: "the pooling named (Δ_pool about +.03 to +.05); Δ_rank carries; the maps none or part".
+- **Part W: RULE W CHANGE, one word.** Under the wide reader, stage 251's loss piece on the whole table moves from
+  none to part: +.010 [−.000, +.019] (old reader +.004 [−.007, +.015]).
+  - Every other word stands. Δ_net carries on both tables (wide: whole +.037, own +.061). Δ_loss on own stays none
+    (+.001). Δ_pipe stays none on both.
+  - So stage 251's headline holds: the network carries and the loss does not. Under the wider grid the loss may add
+    up to about .01 on the whole table.
+  - Expectation was "stand".
+- **Described: the grids.**
+  - Old reader: 98% of fits picked the top kernel gamma, 100% the top alpha, and 56% (whole) or 90% (own) the top
+    ridge penalty. Stage 187's grid stops early, as stage 254 found for the box reader.
+  - Wide reader: the ridge stage is off its ends (0–1%), but the kernel still picks the top gamma in every fit and
+    the top alpha in 70–78%. The kernel stage is being regularized toward nothing.
+  - M rises by .001–.012 under the wide reader.
+- M held out (whole, old reader): C's map .220, pool .168, hidden .166, code .166, full width .182; E's map .191,
+  code .212, full width .228; P512 .231; ae512 .240.

@@ -137,16 +137,22 @@ l)
     echo "the layer checks pass (the PC's and the cluster's root warm.py)"
     there=$(remote "sha256sum $R/warm.py" | cut -c1-12)
     [ "$there" = 69506dc92387 ] || { echo "the cluster's root warm.py is $there, not the checked 69506dc92387"; exit 1; }
-    for f in stage228/warm.py stage228/export228.py code_audit.py panel_check.py stage251/score251.py \
-        stage187/retrain.py stage187/recross.py stage187/width.py stage187/adni_anchors.py stage187/own_parts.py \
-        stage187/shared_measures.py stage187/code_to_code.py; do
-        local_f=$D/causal/$f
-        case "$f" in stage*) ;; *) local_f=$D/$f ;; esac
-        same "$local_f" "$R/$f"
+    # PC path (under the study folder) : cluster path (the checkout has no causal/ level; panel_check and pool_check
+    # sit in its stage90/)
+    for pair in causal/stage228/warm.py:stage228/warm.py causal/stage228/export228.py:stage228/export228.py \
+        code_audit.py:code_audit.py panel_check.py:stage90/panel_check.py pool_check.py:stage90/pool_check.py \
+        causal/stage251/score251.py:stage251/score251.py causal/stage187/retrain.py:stage187/retrain.py \
+        causal/stage187/recross.py:stage187/recross.py causal/stage187/width.py:stage187/width.py \
+        causal/stage187/adni_anchors.py:stage187/adni_anchors.py causal/stage187/own_parts.py:stage187/own_parts.py \
+        causal/stage187/shared_measures.py:stage187/shared_measures.py \
+        causal/stage187/code_to_code.py:stage187/code_to_code.py; do
+        same "$D/${pair%%:*}" "$R/${pair#*:}"
     done
     echo "the cluster's code is the PC's (and its root warm.py the checked one)"
     shadow=$(remote "cd $R/stage260 && ls warm.py code_audit.py export228.py score251.py retrain.py recross.py width.py \
-        adni_anchors.py own_parts.py shared_measures.py code_to_code.py panel_check.py 2> /dev/null || true")
+        adni_anchors.py own_parts.py shared_measures.py code_to_code.py panel_check.py pool_check.py 2> /dev/null || true")
+    shadow="$shadow$(remote "cd $R && ls stage251/panel_check.py stage251/pool_check.py stage187/panel_check.py stage187/pool_check.py \
+        2> /dev/null || true")"
     [ -z "$shadow" ] || { echo "stage260/ holds a copy that would be imported in place of the real one: $shadow"; exit 1; }
     need="bank_n4_96/train_ids.npy stage105/anchors.csv stage138/freesurfer.csv bank_n4_64/manifest.csv"
     for s in 42 1 2; do
