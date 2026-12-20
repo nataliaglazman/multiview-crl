@@ -1,0 +1,40 @@
+Stage 273, check P (post hoc; rules in causal/stage273/NOTES.md "Check P"): does removing stage 262's near-twin pairs move memorisation?
+gate Q (check B's pairs): passes: shared {'held-out–held-out': 3, 'train–held-out': 2}; per E512 seed {'42': {'held-out–held-out': 3, 'train–held-out': 3}, '1': {'held-out–held-out': 3, 'train–held-out': 2, 'train–train': 1}, '2': {'held-out–held-out': 3, 'train–held-out': 2}} (check B {'42': {'held-out–held-out': 3, 'train–held-out': 3}, '1': {'held-out–held-out': 3, 'train–held-out': 2, 'train–train': 1}, '2': {'held-out–held-out': 3, 'train–held-out': 2}}); same people True; removed 5 of 431 new people
+gate G (all 431 new people reproduce stage 273's score.json within 1e-06): passes (largest difference 1.85e-14)
+
+per side and seed: the own part's drop with all new people → without the pairs (Δd); the null's Δ at 5–95% (5 random new people in no pair removed, 200 draws); the pairs' drop's place among the draws
+   H s42: 0.2777 → 0.2780 (Δd +0.0003); null [-0.0027, +0.0047], median +0.0011; place 0.38
+   H s1: 0.2573 → 0.2602 (Δd +0.0029); null [-0.0012, +0.0053], median +0.0021; place 0.67
+   H s2: 0.2837 → 0.2836 (Δd -0.0001); null [-0.0067, +0.0021], median -0.0022; place 0.76
+   R s42: 0.2738 → 0.2710 (Δd -0.0028); null [-0.0082, +0.0011], median -0.0037; place 0.65
+   R s1: 0.3100 → 0.3196 (Δd +0.0096); null [-0.0011, +0.0078], median +0.0037; place 0.99
+   R s2: 0.3047 → 0.3093 (Δd +0.0046); null [+0.0010, +0.0094], median +0.0048; place 0.47
+   E512 s42: 0.4668 → 0.4699 (Δd +0.0031); null [-0.0018, +0.0039], median +0.0014; place 0.83
+   E512 s1: 0.4896 → 0.4885 (Δd -0.0011); null [-0.0041, +0.0032], median -0.0007; place 0.43
+   E512 s2: 0.4391 → 0.4365 (Δd -0.0027); null [-0.0058, +0.0024], median -0.0022; place 0.40
+   ae512 s42: 0.0172 → 0.0172 (Δd +0.0000); null [-0.0019, +0.0045], median +0.0013; place 0.23
+   ae512 s1: 0.0082 → 0.0077 (Δd -0.0005); null [-0.0012, +0.0032], median +0.0008; place 0.15
+   ae512 s2: 0.0061 → 0.0049 (Δd -0.0011); null [-0.0029, +0.0025], median -0.0000; place 0.28
+   H_10k s42: 0.2265 → 0.2198 (Δd -0.0067); null [-0.0054, +0.0031], median -0.0013; place 0.01
+   H_10k s1: 0.2964 → 0.2971 (Δd +0.0007); null [-0.0036, +0.0066], median +0.0020; place 0.30
+   H_10k s2: 0.2486 → 0.2496 (Δd +0.0010); null [-0.0029, +0.0058], median +0.0016; place 0.40
+   R_10k s42: 0.1230 → 0.1248 (Δd +0.0018); null [-0.0033, +0.0054], median +0.0013; place 0.60
+   R_10k s1: 0.1105 → 0.1124 (Δd +0.0019); null [-0.0063, +0.0020], median -0.0025; place 0.94
+   R_10k s2: 0.1317 → 0.1331 (Δd +0.0013); null [-0.0030, +0.0062], median +0.0010; place 0.52
+
+with the pairs: median drops H 0.2777, R 0.3047, E512 0.4668, ae512 0.0082, H_10k 0.2486, R_10k 0.1230
+   gate A passes; rule M: H memorised, R memorised, E512 memorised, ae512 not memorised, H_10k partly, R_10k memorised
+   rule B: H-R Δ_B +0.0270 no difference; R-E512 Δ_B +0.1621 less memorisation
+without the pairs: median drops H 0.2780, R 0.3093, E512 0.4699, ae512 0.0077, H_10k 0.2496, R_10k 0.1248
+   gate A passes; rule M: H memorised, R memorised, E512 memorised, ae512 not memorised, H_10k partly, R_10k memorised
+   rule B: H-R Δ_B +0.0313 no difference; R-E512 Δ_B +0.1606 less memorisation
+
+described, whole and shared parts (drop with → without):
+   H: s42 whole +0.1123 → +0.1138, shared +0.1025 → +0.1039; s1 whole +0.1066 → +0.1072, shared +0.1078 → +0.1111; s2 whole +0.1275 → +0.1319, shared +0.0948 → +0.0970
+   R: s42 whole +0.1583 → +0.1600, shared +0.1673 → +0.1694; s1 whole +0.1571 → +0.1594, shared +0.1564 → +0.1568; s2 whole +0.1786 → +0.1794, shared +0.1605 → +0.1621
+   E512: s42 whole +0.2812 → +0.2821, shared +0.2534 → +0.2534; s1 whole +0.2924 → +0.2971, shared +0.2621 → +0.2620; s2 whole +0.2878 → +0.2872, shared +0.2587 → +0.2605
+   ae512: s42 whole +0.0023 → -0.0050, shared +0.0091 → +0.0033; s1 whole -0.0034 → -0.0087, shared -0.0102 → -0.0136; s2 whole -0.0196 → -0.0236, shared -0.0135 → -0.0184
+   H_10k: s42 whole +0.0974 → +0.0988, shared +0.0995 → +0.1012; s1 whole +0.1031 → +0.1046, shared +0.0943 → +0.0948; s2 whole +0.1039 → +0.1043, shared +0.1026 → +0.1035
+   R_10k: s42 whole +0.1261 → +0.1255, shared +0.1210 → +0.1201; s1 whole +0.1083 → +0.1094, shared +0.1125 → +0.1133; s2 whole +0.1295 → +0.1287, shared +0.1161 → +0.1163
+
+RULE P: NOT MOVED (largest |Δd| 0.0096; words changed: none)

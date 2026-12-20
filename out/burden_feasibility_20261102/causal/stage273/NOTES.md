@@ -237,3 +237,88 @@ Described (no rule):
   - Fixed averaging and per-scan normalization: neither cost anatomy, and memorisation is unchanged.
   - The ReZero start: H at step 10,000 already reads as at step 20,000.
   - More compute at the same size: the gain is small. Whatever its size, it would not single out C's layers.
+
+## Check P: memorisation without the near-twin pairs (post hoc; definitions written 20 Dec 10:44, before any code or result of the check)
+
+The user: "Run the check". The question was whether stage 262's near-twins "could have an effect on memorisation".
+They had been told: check B's five ADNI near-twin pairs (two subject IDs, very similar scans) are still in the training
+data and in the memorisation scoring. Three pairs lie among the new people, two join a training and a new person, and
+none lies among the training people. They could move the drop by about .001 to .007 at most.
+
+- **Pairs, as stage 262's check B found them,** through its own code (`bank262.one`), in each E512 seed's code that
+  check B read (`adni/stage262/codes/E512_s{seed}.npz`):
+  - m is the views' mean, each view standardized on the kept training people;
+  - a person is close if r2/r1 ≥ 2, where r1 and r2 are the distances to their first and second nearest neighbours
+    among all 1,552 people;
+  - a close person and their nearest neighbour make a pair;
+  - the pairs found in all three seeds are kept.
+- **Gate Q:** 5 pairs, 3 new–new and 2 train–new, as check B counted (new = validation and test). The codes check B
+  read must also hold stage 273's people in stage 273's order. Otherwise nothing is read.
+- **Removed:** for each new–new pair, its member later in the bank's order; for each train–new pair, its new member.
+  That is 5 of the 431 new people (426 left). No training person is removed.
+- **The measure:** stage 273's memorisation (`score273.memorised`'s route: stage 222's `memorisation.py` on each code's
+  top 20 components, fitted on the training people; each seed's own part against its side's other seeds), on the
+  same six sides: H, R, E512, ae512, H_10k and R_10k.
+  - **Only the new agreement changes.** The shared-part fits use training people only, so every person's own part
+    stays as it was. The training agreement keeps stage 273's five random sets of 431 training people. (The measure
+    draws them as large as the new set; redrawing at 426 would add sampling noise unrelated to the pairs.)
+  - The new agreement is measured the same way on the 426 people left (5 folds within the set).
+- **Gate G:** with all 431 new people, this job reproduces stage 273's `score.json` within 1e-6 for every side and
+  seed: the own part's training agreement, new agreement and drop. Otherwise nothing is read.
+- **Rule P (do the near-twins move memorisation?).** For each side and seed, Δd = the own part's drop without the
+  near-twins − with all 431.
+  - **not moved:** every |Δd| < .01, and no rule word changes. The words are rule M on each of the six sides (gate A
+    is ae512's), rule B for H against R (stage 273) and rule B for R against E512 (stage 267's lever R).
+  - **moved:** any |Δd| ≥ .027 (d*), or any of those words changes.
+  - **slightly:** anything else.
+- **Described (no rule):**
+  - a null: 5 new people removed at random from the 423 new people in no pair (200 draws, seed 273, the same draws for
+    every side), measured the same way. For each side and seed it gives where the near-twin removal's drop falls
+    among the 200, and the null's 5–95% range;
+  - the whole and shared parts' drops; the memorised shares; the median drops and Δ_B with and without the
+    near-twins.
+- **Expectation:** every |Δd| < .005, most of them positive (memorisation reads a hair larger without the near-twins,
+  since the two new people whose twin was trained on are gone); each inside the null's 5–95% range; rule P "not
+  moved".
+- **Not done:** the anatomy readout without the near-twins; stage 267's arms V, K and W; stage 272's stopped R.
+- **Run:** one CPU job, `burden-s273-pairs` (8 cores, 32G; not h1–h3), aggregates only (`adni/stage273/pairs.json`).
+  It writes counts by location and agreements, never a person, a row or an ID. The user's "Run the check" covers it.
+
+### Built and run: check P (20 Dec 10:44–10:57)
+
+- **Files** (sha256, first 12 characters): `pairs273.py` 4dbdfe3dd1bc, `test_pairs273.py` 8b509e81676b (13 tests pass: the
+  removal and the null's pool; the rule words, a word change and gate A; gates G and Q; end to end on stage 262's
+  stand-in with five planted pairs, where check B's code finds exactly them, the "with" values equal
+  `score273.memorised`'s, and "without" and the null are the measure on the subsets; a failing gate Q measures
+  nothing; no ID-shaped text in any output), `job_s273_pairs.sh` 1447605ce73f, `submit_s273_pairs.sh` 3262ea4e2d68,
+  `wait_s273_pairs.sh` 2ba3bad5f1a2.
+- **Run:** dry run passed (10:51; Run:ai logged in). `burden-s273-pairs` (CPU) was submitted at 10:52 and ran
+  10:53–10:56 (about 28 s per side). The watcher copied back the aggregates and read the rules at 10:57
+  (`pairs.txt`, `pairs_rules.json`). No file holds a subject ID.
+
+## Read: check P (20 Dec 10:57; `pairs.txt`, `pairs_rules.json`, `pairs.json`)
+
+- **Gate Q passes.** The pairs in all three E512 seeds are 3 new–new and 2 train–new, as check B counted. Each
+  seed's own count also matches check B's. Check B's codes hold stage 273's people in its order. 5 of the 431 new
+  people were removed.
+- **Gate G passes.** With all 431 new people, the job reproduces stage 273's `score.json` (largest difference
+  1.9e-14).
+- **Rule P: not moved.** The largest |Δd| is .0096 (R seed 1), under .01. The next largest is −.0067 (H_10k seed 42);
+  the other 16 seeds are within ±.005. No rule word changes:
+  - rule M is unchanged on every side (H, R, E512 and R_10k memorised; H_10k partly; ae512 not memorised, so gate A
+    passes);
+  - rule B for H against R: Δ_B +.027 → +.031, no difference;
+  - rule B for R against E512: Δ_B +.162 → +.161, less memorisation.
+- **Median drops, with → without the pairs:** H .278 → .278, R .305 → .309, E512 .467 → .470, ae512 .008 → .008,
+  H_10k .249 → .250, R_10k .123 → .125.
+- **The null (described).** Removing 5 random new people who are in no pair moves each seed's drop by up to about
+  ±.009 (5–95% ranges). The near-twins' Δd lies inside that range in 16 of 18 seeds. R seed 1 lies above it (place
+  .99) and H_10k seed 42 below it (place .01). Two of 18 outside a 90% range is what chance gives (1.8 expected).
+- **Against the expectation:** rule P "not moved", as expected. But two seeds moved more than the expected .005,
+  and the changes are not mostly positive: 10 up, 7 down, 1 unchanged. Removing the two new people whose twin was
+  trained on did not visibly raise the drop. At this size the measure's own noise (dropping any 5 people) is as
+  large as the pairs' effect.
+- **Whole and shared parts (described):** they move by at most .007 (ae512's whole part), most by under .003.
+- **Answer to the user's question:** the near-twins do not drive or distort the memorisation measure. The training
+  people hold no pair, and removing the pairs from the new people changes the drops by under .01 (against drops of
+  .26–.49 at step 20,000, and .11–.13 for R at step 10,000), with no verdict changed.

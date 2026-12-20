@@ -1,0 +1,23 @@
+BUNDLE /home/ng24/projects/multiview-crl/out/burden_feasibility_20261102/causal/stage277/smoke/bundle.npz rows 1000 units 8 step 100 untrained False
+BUNDLE /home/ng24/projects/multiview-crl/out/burden_feasibility_20261102/causal/stage277/smoke/floor.npz rows 1000 units 8 step 0 untrained True
+trainer: /home/ng24/projects/multiview-crl/out/burden_feasibility_20261102/causal/stage267/warm.py flags: out/burden_feasibility_20261102/causal/stage277/smoke/run cold 100 50 --pool tail --t1key t1_04 --backbone ae --cut-residual --code-batches 500 --code-neighbours 31 --jitter 2 --rotate 3 --patch-weight 0 --contrastive-loss-type infonce --predict-weight 0 --content-units 8 --seed 6
+smoke run: exit 0, 30 s for 100 steps with evaluations at 0, 50, 100
+log lines: ["input: the scan alone; E512's untrained weights with the residual channel's removed", "backbone: stage 157's autoencoder encoder per view, edge 64 code units 8", 'step    50 global 10.235 0.21s/step', "step    50 code volume R2 T1 +0.456 FLAIR +0.396 | GAP +0.456 +0.396 | T1 brain 0.82 vent 0.77 thick 0.65 temp 0.52 | {'global': 10.234983644485476}"]
+training s/step (last logged): 0.19
+start keys: 25 moved per view: {'encoder.': True, 'encoder_v1.': True}
+bundle vs encoders max |difference| 1.49e-08; pool training codes 1.12e-08
+untrained bundle vs start network max |difference| 1.86e-09
+  trained: pass
+  rebuild_logged: pass
+  loss_line_50: pass
+  one_channel: pass
+  linear_4096_to_8: pass
+  checkpoint_step: pass
+  both_views_move: pass
+  bundle_equals_encoders: pass
+  bundle_finite_8_wide: pass
+  test_order: pass
+  pool_train_equals_encoders: pass
+  untrained_equals_start: pass
+  floor_bundle_equals_start: pass
+CHECK 277 PASSES

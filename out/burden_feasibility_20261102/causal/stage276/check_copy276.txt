@@ -1,0 +1,14 @@
+copy 7722db0a2a5e export276 1e1537ea7743 job_train.sh 1db742edb551 | stage 267's copy cee2a4d38d02 | stage 228's export228 e39d2e2c8bc3 adni_width (cluster) 04369a9e05ec | stand-in training rows 64, extra rows 32 (kept 29), steps 6
+arm flags: COMMON --pool tail --t1key t1_04 --real --jitter 3 --rotate 3 --patch-weight 0 --contrastive-loss-type infonce --predict-weight 0 --content-units 512 --code-batches 500 --code-neighbours 31 --keep-checkpoints --backbone ae --cut-residual --resume | A2 --extra-bank /tmp/claude-9972/-home-ng24-projects-multiview-crl/0343c0f4-4614-43d0-bc29-39f38b8531a7/scratchpad/check276/extra --extra-keep /tmp/claude-9972/-home-ng24-projects-multiview-crl/0343c0f4-4614-43d0-bc29-39f38b8531a7/scratchpad/check276/keep.npy | R1 --fifth-conv | A1 --fifth-conv --extra-bank /tmp/claude-9972/-home-ng24-projects-multiview-crl/0343c0f4-4614-43d0-bc29-39f38b8531a7/scratchpad/check276/extra --extra-keep /tmp/claude-9972/-home-ng24-projects-multiview-crl/0343c0f4-4614-43d0-bc29-39f38b8531a7/scratchpad/check276/keep.npy
+job_train.sh: COMMON is stage 267's R flags plus --resume: True
+off: R flags: largest difference from stage 267's copy 0, history equal True (rank gap 0), resume.pt False; COMMON: largest difference from stage 267's copy 0, history equal True (rank gap 0), resume.pt True -> True
+loader: Bank.images equal to stage 267's in 20 of 20 draws (cpu, cuda; with and without residuals); JoinedBank order and images equal to stage 246's in 11 of 11 -> True
+resume: the resumed run's line True; largest difference from the uninterrupted run at steps 2, 4, 6: 0, 0, 0; history equal True (rank gap 0); resume.pt at step 6 True -> True
+extra bank: the log names it as expected True; report kept 29; batches read 29 distinct kept extra rows (none dropped: True) and 564 main rows -> True
+refused: an unordered kept list, a residual run on a scan-only extra bank, --extra-keep alone, --resume without --backbone ae: True
+fifth convolution: at edge 64 net.8 (64, 64, 4, 4, 4) and a linear map of 512 inputs True; at edge 192 the map is (64, 6, 6, 6) and the linear map 13824 -> 512; refused without --backbone ae -> True
+export, A2 step 4: codes (2, 32, 512), finite True; largest difference from the trained encoders on clean scans 0; IDs in order True
+export, R1 step 4: codes (2, 32, 512), finite True; largest difference from the trained encoders on clean scans 0; IDs in order True
+export, A1 step 4: codes (2, 32, 512), finite True; largest difference from the trained encoders on clean scans 0; IDs in order True
+export: an R-flag run's codes through export276.py equal export228.py's: True -> True
+CHECK COPY 276 PASSES ()

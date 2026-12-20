@@ -136,3 +136,50 @@
   session's `score274.py` overwrote that scorer. The user then chose to keep this session's scorer and have its tests
   redone ("Keep yours, redo tests"). The other files were read, checked against this scorer and kept unchanged. A
   submission at 10:20 stopped at its first check (the tests) and submitted nothing (`submit.log`).
+
+#### Submitted (20 Dec 10:27, on the user's "Submit it")
+
+- `submit_s274.sh` passed its checks again and submitted `burden-s274-{g,s}-s{42,1,2}`. All six pods were running on
+  V100-SXM2-32GB by 10:28. Each log has its readout line (grid3 885,248 weights; shared 295,936). At about step 200
+  the steps took 1.39 s (G and S seed 42) or 0.86 s (S seeds 1 and 2), so 20,000 steps take about 5–8 hours.
+- The training InfoNCE near step 150–250 is .82–.95 for G and 4.2–5.3 for S. S's code starts nearly the same for
+  everyone (an average over cells of one network's output), so its loss starts high. Gate L reads each run against
+  its own step 50.
+- `wait_s274.sh` (PID 3854150, log `wait.log`) watches the jobs, submits the scoring job once every seed is done or
+  failed, copies back `score.json` and `finals.txt`, and writes `rules.txt` and `rules.json`.
+
+#### Results (20 Dec 18:11; `rules.txt`, `rules.json`, `score.json`, `finals.txt`; read by the rules above, unchanged)
+
+All six runs finished on V100s (seen done by the watcher: S seeds 1 and 2 at 15:11, G seed 2 at 17:11, S seed 42 at
+17:47, G seeds 42 and 1 at 17:52); the scoring job
+`burden-s274-score` ran 17:52–18:10. Every gate passes: L for all six seeds (training InfoNCE G 3.2–3.9 → .007,
+S 6.8–7.2 → .012), T (three seeds per arm), R_M, R_S, R_A and R_R reproduce stages 260, 251 and 267 exactly, and A
+(ae512 not memorised, median drop .008).
+
+| | median drop (seeds) | rule B against R (.305) | anatomy held out, whole / own (rule A) | seed agreement a (rule S) | reading |
+|---|---|---|---|---|---|
+| G (coarser grid) | .223 (.213, .231, .223) | +.082: less memorisation | +.001 level / +.002 level | .967 against .966: no different | **reduces it, not enough** |
+| S (shared readout) | .305 (.280, .305, .310) | .000: no difference | −.023 unresolved / −.043 costs anatomy | .921: agrees less (−.045) | **no help** (costs anatomy (own), seed agreement) |
+
+- **Answers:** "averaging to a coarser grid reduces it, not enough"; "sharing the readout across positions is no help".
+  Both arms still memorise by rule M in every seed (drops .21–.31 against d* .027).
+- **G passes rule B by .002.** Its Δ_B is +.082 against the .08 margin, and every G seed's drop sits below every R seed's
+  (.213–.231 against .274–.310). The plain explanation "rerun noise" (a rerun moved E512's median drop by .083) was
+  named before the results: G's reduction is about one rerun's size, so it is the smallest reduction the rules can see.
+- **Not slower learning, not a weaker code (G).** At step 10,000 G's median drop is .119 against R's .123, so G memorises
+  as early as R and parts from it only later. G's anatomy is level with R's and its seed agreement no different. Its
+  code is a little narrower (participation ratio 41–43 against R's 47–49). Its own part on training people is lower
+  (.29–.40 against .39–.45), while on new people it is about R's (median .139 against .118): G stores less about each
+  training person; it does not read new people better.
+- **S is worse than R, not better.** Same memorisation; a third less own anatomy than R (held-out own M .188, E512's
+  level, against R's .231); agreement between seeds falls to E512's level (.921 against .917). Its code is narrow
+  (participation ratio about 24). At step 10,000 S already drops .233, more than R's .123 then. Dropping position costs
+  anatomy, as the plain explanation said, and does not stop the memorisation; so the convolutions (427,184 weights
+  in every arm) or the objective, not the readout's size alone, carry it.
+- **Expectation:** G was expected no help or reduces it, not enough (it is the second, at the bottom of the .20–.30
+  range); S was expected to reduce it, not enough, at an anatomy cost (it pays the cost and does not reduce it).
+- **Held-out InfoNCE** (described): G ends at .042–.045 (R .056), S at .066–.077 (E512 .181). Held-out top-1 is .996–1.0
+  in every arm, so neither reads memorisation (R memorises with a flat held-out loss).
+- So shrinking the 13,824 → 512 map does not stop scan-only E512 memorising. Averaging to a coarser grid takes off
+  about a quarter of R's drop at no anatomy cost; sharing the readout across positions takes off nothing and costs
+  anatomy. Nothing in stages 267, 272, 273 or 274 has yet brought the drop near d*.

@@ -1992,3 +1992,43 @@ Entries are in the order they stood, which is not strictly by date. New entries 
   tests and a dry run of `submit_s274.sh` pass. A writer outside this session added scripts to the folder at 10:19; this
   session's scorer replaced theirs at 10:20; the user kept this session's scorer ("Keep yours, redo tests"), tests redone.
   Nothing submitted. Row 254, the oldest uncited, moved to `HANDOFF_verdicts.md` to keep HANDOFF under 80 KB.
+- 20 Dec 10:33: stage 274 submitted on the user's "Submit it": six V100 jobs `burden-s274-{g,s}-s{42,1,2}`, all
+  training by 10:28 (0.86–1.4 s per step); watcher `wait_s274.sh` PID 3854150 scores and reads the rules when they finish.
+- **20 Dec, 10:58.** Stage 273 check P (post hoc; the user: "Run the check", on whether the near-twins could affect
+  memorisation). Rules written 10:44 in `causal/stage273/NOTES.md`; one CPU job, `burden-s273-pairs`, 10:53–10:56; read
+  10:57. Gates pass (check B's 5 pairs found again: 3 new–new, 2 train–new; stage 273's values reproduced to 1.9e-14).
+  **Rule P: not moved.** With one person of each pair taken out of the 431 new people (5 removed), every seed's own-part
+  drop moves by under .01 (largest .0096, R seed 1); 16 of 18 seeds lie inside the range that removing 5 random new
+  people gives; no word of rules M or B changes. The changes go both ways (10 up, 7 down), so the two new people
+  whose twin was trained on did not visibly lower the drop. Not done: anatomy without the near-twins.
+- **20 Dec, 12:40:** stage 275 (desktop session a2ff1eda; the user: "yes drop the residual and retrain", after stage
+  271). Stage 171's untied parcel encoders retrained with `--no-residual` (the residual channel read as zeros, so each
+  encoder sees its parcel's scan alone, from stage 171's start). Rules 12:40 in `causal/stage275/NOTES.md`: R275a
+  (do the blocks hold only what their scans show; stage 171 has 10 extra entries per seed), R275b (stage 271's
+  pairwise heads on the new codes). PC smoke passes; five jobs on CREATE (`s275`, array 39417718), queued because
+  every A100 there was in use; `causal/stage275/wait.sh` copies back and scores on the PC. Row 255, the oldest
+  uncited, moved to `HANDOFF_verdicts.md`.
+- 20 Dec 17:10: stage 276 built (desktop session 0343c0f4): scan-only E512 (stage 267's R; E512 never used TailCode)
+  trained on ADNI plus stage 246's 3D-FLAIR AMIGO people, at 2 mm (A2) and at 1 mm with a fifth convolution (R1, A1).
+  The copy check (`check_copy276.txt`: off equals stage 267's copy, resume equals an unbroken run, the threaded loader
+  gives identical tensors, the fifth convolution gives 6³), 9 tests and dry runs of `submit_prep276.sh` and
+  `submit_s276.sh` pass. Nothing submitted: the prep job and nine V100 jobs wait for the user's OK.
+- 20 Dec 17:31: stage 276's prep submitted on the user's "Prep, then training": `burden-s276-prep` (CPU, Run:ai);
+  watcher `wait_prep276.sh` PID 4024747 (AUTO_TRAIN=1) submits the nine V100 jobs with `submit_s276.sh` if gates N
+  and O pass and the kept count gives equal passes at 48,000. 17:33: gate N passes, as stage 262's check D found:
+  16 within-extra pairs (SABRE 14, POPPY 2; 5 byte copies; T1 r .93–1.00), none with an ADNI person, nearest other
+  pair r .708; 1,549 of 1,565 kept. Row 258, the oldest uncited, moved to `HANDOFF_verdicts.md`.
+- 20 Dec 17:55: stage 277 (desktop session 3013c03b; the user: "can you train a model like e512 (without tailcode or
+  residual inputs) on the synthetic data to see if the architecture change would improve the outcomes as compared to
+  the old synthetic encoder?", then chose "8 and 10 units"). Stage 267 R's network (E's encoder on the scan alone, no
+  TailCode, no prediction term) trained with the frozen recipe's data pipeline on the main bank: E8 (8 units, seeds
+  6–15) against stage 76 B, E10 (10 units, seeds 66–75) against stages 85 and 97, read with stage 96's kernel rule.
+  Rules 17:42 in `causal/stage277/NOTES.md`; gate C (smoke run, bundle against the network) and 13 tests pass. Twenty
+  runs on the PC's 3090 from 17:48 (`train277.sh`, PID 4036062; about 5.5 h); `wait277.sh` (PID 4038725) runs
+  `score277.sh` when they end. No cluster.
+- **20 Dec, 18:20.** Stage 274 read (row 274; `causal/stage274/NOTES.md`, "Results"). All six V100 runs finished by
+  17:52; `burden-s274-score` ran 17:52–18:10; every gate passes. G (2 × 2 × 2 average, then one linear map): reduces it,
+  not enough (median drop .223 against R's .305, Δ_B +.082 against the .08 margin, about one rerun's size; anatomy
+  level, agreement no different). S (one small network at every cell, then the mean): no help (drop .305; costs own
+  anatomy −.043 and seed agreement, a .921). A smaller readout does not stop scan-only E512 memorising. Row 260 (the
+  oldest uncited) moved to `HANDOFF_verdicts.md`; HANDOFF.md 78,289 bytes. Nothing committed.
