@@ -207,6 +207,11 @@ to the recipe's reference folder, because the trainer reads its fixed settings b
   (the SLURM job: GPU test, preflight, a gate that waits for the hand-over, the chains), `handover.sh` (suspends the
   Run:ai jobs, copies their finished blocks, opens the gate), `create_follow.sbatch` (goes on after the first job's
   48 hours), `patch_watchers.py` (the change to the three scripts above).
+- `a.json`, `a.txt`, `detect.json`, `detect.txt`, `summary.txt` (20 Dec 09:34): the final scoring of all 110 codes
+  (the reference's ten, stage 250's ten and the 90 block ends), with the gates and rule R259.
+- `describe.py`, `describe.txt` (20 Dec, after the reading): stage 250's described checks on this stage's codes.
+- `final_figure.py`, `final.png`, `final.csv` (20 Dec, after the reading): one figure of the final scoring. It
+  re-scores nothing.
 - `standin/`: the two stand-in tests on the PC's GPU and their logs.
 
 #### Built and tested (18 Dec 09:19–09:38, before any submission; nothing is on the cluster)
@@ -623,4 +628,134 @@ Last own-part direction, T1 / FLAIR, in both readings (.40 is the line):
   Evaluations over the last 2,000 steps: −.010. Memorising: +.004.
 - What this is not: the rule's reading. At 200,000 steps the rule calls 7 or fewer "C4 stands" and 8 "unresolved".
 
-(No result yet. Later block ends are scored by `LOOP=1 interim.sh`, one end per pass.)
+**Interim scorings 6 and 7: the blocks to 140,000 and 160,000 steps (scored 19 Dec 22:12–23:58 and 20 Dec
+02:38–02:48; described; rule R259 is not read).**
+
+- 140,000 steps: complete 7 of 10 and holds 1 of 10 (s15), the same codes as at 120,000.
+- 160,000 steps: complete 7 of 10, the same seven. Holds 0 of 10: s15's linear last own-part direction fell to
+  .38 / .41.
+- The loop stopped there to report the change and was not started again. So the end at 180,000 steps was scored only
+  in the final scoring (complete 7, holds 1: s8, at .46 / .48).
+- The ten copied models matched the cluster's checksums each time. Output: `interim/summary_to140k.txt`,
+  `interim/summary_to160k.txt`.
+
+**The run's end (20 Dec 09:04) and the copies.**
+
+- All 90 blocks ended in DONE: 16 on Run:ai (18 Dec 09:44 to 19 Dec 01:05) and 74 on CREATE (19 Dec 01:06 to 20 Dec
+  09:04, 31 h 58 min). No traceback and no failed block.
+- On CREATE a block took 3.9 to 4.5 hours while ten trainers shared the A100 (70 blocks, median about 4.15 h). The
+  last block of seeds 11, 12, 13 and 15 ran four side by side and took 2.6 hours. The run ended an hour and a half
+  before the estimate of 19 Dec.
+- Job 39386072 ended by itself after 32 h 22 min (COMPLETED, one start). The follow-up job 39386215 started at
+  09:34:52, found every block done and ended 7 seconds later. It trained nothing.
+- The watcher saw 90 of 90 at 09:06, copied the blocks back and ran `score.sh` from 09:06 to 09:34 (28 minutes; the
+  PC was free).
+- Compared at 09:39: the 90 models, 90 reports and 90 block logs on the PC have CREATE's sha256 (270 files). So the
+  follow-up job changed none of them.
+- The Run:ai job logs on the PC equal Run:ai's own (sha256, 09:41). Run:ai's login had expired by then, so the state
+  of the two suspended jobs was not read again (last read 19 Dec 01:14: stopped, no pods).
+
+**Gates (read 20 Dec 09:34–09:41). All four pass.**
+
+- **G1.** 90 of 90 block logs end in DONE. Every block's first evaluation repeats the last one of the block before:
+  exactly in 80 blocks, and to within 1.1e-5 (medians at most 3.9e-9) in the ten blocks that were the first on CREATE.
+- **G2.** Each block's settings equal stage 250's but for the output folder, the seed, the starting model and the carry
+  option.
+- **G3.** A100s only. Run:ai: A100-SXM4-40GB on nodes dgxa100-b, -c and -d; job a started 5 times and job b 6 times
+  (the nine stops listed above). CREATE: one NVIDIA A100 80GB PCIe on arc-hpc-vm064, one start
+  (`logs/create_sacct.txt`, `logs/stage259_create_39386072.out`). Every move re-ran its unfinished blocks from their
+  first step: the nine on Run:ai, and the hand-over to CREATE.
+- **G4.** Scored again in the same calls, the reference reads 6 complete and 5 holding, and stage 250's codes 4 and 3.
+  The final scoring also repeats the seven interim scorings exactly (90 codes, largest difference 0).
+
+**The reading (20 Dec 09:34, once): rule R259 says C4 stands, with both controls (draft A).**
+
+- K = 7 of the ten codes are complete at 200,000 steps: s6, s7, s8, s10, s13, s14, s15. The rule asks for 9 or 10 to
+  reword C4 and calls 8 unresolved.
+- L = 0 of 10 hold linearly. The same cut gives the same reading, so the two readings agree.
+- The expectation written beforehand was 6 to 8, most likely 7.
+
+| steps (thousands) | 20 | 40 | 60 | 80 | 100 | 120 | 140 | 160 | 180 | 200 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| complete (non-linear; decides at 200) | 4 | 6 | 6 | 6 | 6 | 7 | 7 | 7 | 7 | 7 |
+| holds (linear; described) | 3 | 5 | 5 | 4 | 2 | 1 | 1 | 0 | 1 | 0 |
+
+At 200,000 steps, T1 / FLAIR (.40 is the line). "Last" is the last own-part direction and "worst" the ventricle–burden
+worst direction. "Lowest" is the smallest of the non-linear readout's four values, at 120,000 and at 200,000 steps.
+The last column is the same seed's verdict in the reference (2,000 subjects, 20,000 steps).
+
+| seed | non-linear, last | non-linear, worst | linear, last | linear, worst | lowest | at 200,000 | reference |
+|---|---|---|---|---|---|---|---|
+| 6 | .59 / .60 | .70 / .73 | .04 / .04 | .27 / .27 | .72, .59 | complete | complete |
+| 7 | .61 / .61 | .68 / .68 | .09 / .14 | .31 / .29 | .73, .61 | complete | not complete |
+| 8 | .66 / .67 | .79 / .81 | .32 / .37 | .56 / .54 | .77, .66 | complete | not complete |
+| 10 | .57 / .62 | .76 / .78 | .18 / .22 | .56 / .59 | .75, .57 | complete | complete |
+| 13 | .77 / .79 | .78 / .80 | .13 / .13 | .72 / .72 | .71, .77 | complete | complete |
+| 14 | .72 / .74 | .72 / .75 | .27 / .28 | .46 / .47 | .77, .72 | complete | not complete |
+| 15 | .54 / .58 | .59 / .63 | .01 / .03 | .36 / .42 | .76, .54 | complete | complete |
+| 9 | −.07 / −.06 | .18 / .22 | −.01 / −.01 | .17 / .19 | −.01, −.07 | not complete | not complete |
+| 11 | −.11 / −.09 | .20 / .21 | −.02 / −.02 | .20 / .23 | −.05, −.11 | not complete | complete |
+| 12 | −.13 / −.14 | −.12 / −.13 | −.02 / −.02 | −.01 / −.01 | −.14, −.14 | not complete | complete |
+
+**Described at 200,000 steps (decides nothing).** Output: `summary.txt`, `describe.txt` (from `describe.py`, written
+after the reading), and the figure `final.png` with its twin `final.csv`.
+
+- **Settled?** K at 160,000, 180,000 and 200,000 steps: 7, 7, 7, the same seven codes since 120,000. The trainer's
+  evaluations fell over the last 2,000 steps (−.018; stage 250 at its end +.014, the reference +.003).
+- **Paired by seed, against 20,000 steps.** Gained: s6 and s15 in the block to 40,000, s13 in the block to 120,000.
+  Lost: none. No complete code became incomplete at any block end.
+- **Against the reference** (the same seeds on 2,000 subjects). Gained s7, s8, s14; lost s11, s12; s9 fails in both.
+  7 against 6 is no difference (Fisher p = 1.00).
+- **What the three failures lack: burden's own part,** as in stage 250. Non-linear R², T1 / FLAIR, at 20,000 and at
+  200,000 steps: s9 .20 / .23 and .19 / .23; s11 .43 / .42 and .22 / .22; s12 −.05 / −.03 and −.12 / −.13. Ten times
+  the training moved none of them towards the line.
+- **The codes are past their best.** The seven keep burden's own part (.60 to .82 at 200,000 steps; mean .77 at
+  120,000 and .73 at 200,000). But from about 140,000 steps other factors' own parts wear down, in the non-linear
+  readout too. At 120,000 and at 200,000 steps: temporal in s6 (.76 / .79, .62 / .62) and s10 (.84 / .86, .65 / .69),
+  left–right in s8 (.97 / .97, .68 / .70) and s15 (.94 / .94, .72 / .75), brain in s7 (.99 / .99, .79 / .79). The
+  lowest of the rule's four values fell in six of the seven (table above). All seven are still .14 or more above
+  the line.
+- **Linear readability goes first.** The trainer's own linear readouts from the code, mean of the ten seeds and both
+  views, at 20,000, 60,000, 120,000 and 200,000 steps: lesion volume .72, .79, .67, .57; brain .94, .94, .83, .68;
+  ventricle .92, .92, .83, .69; thickness .92, .92, .78, .71; temporal .93, .90, .68, .60; left–right .89, .88, .69,
+  .64; sulcal .75, .79, .73, .74. The three failures end lower (lesion volume .27, brain .41). The pooled features
+  that feed the code read lesion volume at .93 to .94 from 40,000 steps on, and the two views' codes agree (r .99).
+  No code holds linearly at 200,000 steps, against 5 of 10 in the reference (Fisher p = .03).
+- **Plain explanations.**
+  1. Chance. 7 of 10 has an exact 95% interval of .35 to .93. A true rate of .9 gives 7 or fewer in 7.0% of cases,
+     .8 in 32% and .7 in 62%. So this count alone does not exclude a rate of .9 at the 5% level, as stage 250's 4 of
+     10 did (.015%). The rule's cut was set beforehand from C4's own use: 7 of 10 counts as not reliable there, and
+     reliable is 15 of 15.
+  2. Longer training alone. Against 20,000 steps the same ten runs gained three codes; that is the training length.
+     Against the reference the count is 7 against 6, which the rules said would not be seen as a rise. The
+     separating arm stays unrun: the rules say that at K ≤ 7 nothing more is trained.
+  3. The restarts. Blocks 2 to 9 start with the prediction loss at .96 to 1.03 times the last value of the block
+     before (median of ten seeds; largest 1.13). Block 1, which starts the optimiser and the momentum copy afresh:
+     1.39. The trainer's evaluations change by +.003 over a block's first 2,000 steps (SD .037, n 90) and by −.003
+     over its other intervals (SD .033, n 810). None of the three codes that first read burden at .75 in this stage
+     did so in a block's first 2,000 steps. The learning rate is constant, so no schedule restarts with a block. No
+     sign that the restarts matter.
+  4. Closer neighbours. Still not separated from the subject count.
+  5. Memorising. Training minus test subjects in finding the other view: −.006 to +.004 at every block end, +.003 at
+     200,000 steps (the reference +.073). With 320 passes over 20,000 subjects the codes do not memorise.
+- **Limits.** One bank, one larger size, one width, ten seeds, one length. The chain is blocks, not one unbroken run,
+  on two clusters (16 blocks on A100 40GB, 74 on an A100 80GB that ten trainers shared). The readings were falling
+  at the last step, so a longer run may lose codes. Nothing here is about ADNI scans.
+
+**Draft A with its numbers** (`paper/CLAIMS.md` is not edited by this stage; the wording is the one written before
+the run):
+
+- Claim: "No change to training makes the matched width reliable. Neither does ten times the training subjects, at
+  the recipe's length or with every subject seen as often as before."
+- Added evidence: "On 20,000 training subjects in place of 2,000, 4 of 10 are complete at 20,000 steps and 7 of 10
+  at 200,000 (linear 3 and 0 of 10), against 6 of 10 (5 of 10) at the same seeds and GPU type (stages 250, 259)."
+- Status: "FROZEN. One bank, 5–10 seeds per variant; one larger training set; the longer run was trained in blocks of
+  20,000 steps that carry their state over."
+- Two things the draft could not know, for whoever edits the claim (written after the result):
+  - "GPU type" holds as "A100": 74 of the 90 blocks ran on another cluster's A100 80GB.
+  - 7 of 10 on its own leaves a rate of .9 possible (7.0%). The claim rests on the rule's cut, on the three failures
+    that did not move in 180,000 more steps, and on stage 250's 4 of 10.
+
+**What follows.** By the rules, at K ≤ 7 nothing more is trained. Open, each for the user: deleting the two suspended
+Run:ai jobs (`burden-s259-a`, `-b`); clearing the stage's tree on CREATE's scratch (47 GB of a 200 GB quota; it
+includes 240 MB of preflight runs and the probe files); telling CREATE's support about arc-hpc-comp202's GPU.

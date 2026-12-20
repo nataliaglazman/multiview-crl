@@ -1,0 +1,158 @@
+  n2k_s6           holds  last 0.62/0.63  worst 0.64/0.63  rho1 0.34 rho2 0.21
+  at020k_s6        fails  last -0.02/-0.02  worst -0.01/-0.01  rho1 0.45 rho2 0.19
+  at040k_s6        fails  last 0.13/0.15  worst 0.15/0.18  rho1 0.55 rho2 0.30
+  at060k_s6        fails  last 0.24/0.24  worst 0.32/0.32  rho1 0.68 rho2 0.60
+  at080k_s6        fails  last 0.22/0.21  worst 0.30/0.30  rho1 0.76 rho2 0.70
+  at100k_s6        fails  last 0.12/0.16  worst 0.30/0.31  rho1 0.83 rho2 0.73
+  at120k_s6        fails  last 0.15/0.12  worst 0.27/0.28  rho1 0.83 rho2 0.76
+  at140k_s6        fails  last 0.13/0.13  worst 0.24/0.23  rho1 0.80 rho2 0.82
+  at160k_s6        fails  last 0.10/0.08  worst 0.26/0.27  rho1 0.88 rho2 0.80
+EXPORT ssl_uni_jitter_nopatch_restail_t104_causal_nofield_fixedpos_n20k_abl_codebatch_predict1_c8_20k_a100_to180k_s6.npz {'code_train': (2, 2000, 8), 'gap_train': (2, 2000, 64), 'code_test': (2, 1000, 8), 'gap_test': (2, 1000, 64), 'zc_test': (1000, 9)} step 20000
+  at180k_s6        fails  last 0.19/0.18  worst 0.27/0.29  rho1 0.84 rho2 0.80
+EXPORT ssl_uni_jitter_nopatch_restail_t104_causal_nofield_fixedpos_n20k_abl_codebatch_predict1_c8_20k_a100_to200k_s6.npz {'code_train': (2, 2000, 8), 'gap_train': (2, 2000, 64), 'code_test': (2, 1000, 8), 'gap_test': (2, 1000, 64), 'zc_test': (1000, 9)} step 20000
+  at200k_s6        fails  last 0.04/0.04  worst 0.27/0.27  rho1 0.90 rho2 0.85
+  n2k_s7           fails  last -0.00/-0.00  worst 0.03/0.03  rho1 0.68 rho2 0.50
+  at020k_s7        fails  last 0.29/0.27  worst 0.30/0.28  rho1 0.35 rho2 0.11
+  at040k_s7        holds  last 0.61/0.63  worst 0.62/0.63  rho1 0.54 rho2 0.38
+  at060k_s7        holds  last 0.63/0.62  worst 0.64/0.64  rho1 0.73 rho2 0.60
+  at080k_s7        holds  last 0.48/0.47  worst 0.51/0.49  rho1 0.84 rho2 0.76
+  at100k_s7        fails  last 0.40/0.39  worst 0.42/0.40  rho1 0.78 rho2 0.74
+  at120k_s7        fails  last 0.22/0.23  worst 0.24/0.24  rho1 0.79 rho2 0.78
+  at140k_s7        fails  last 0.11/0.11  worst 0.17/0.16  rho1 0.84 rho2 0.73
+  at160k_s7        fails  last 0.16/0.18  worst 0.29/0.27  rho1 0.77 rho2 0.59
+EXPORT ssl_uni_jitter_nopatch_restail_t104_causal_nofield_fixedpos_n20k_abl_codebatch_predict1_c8_20k_a100_to180k_s7.npz {'code_train': (2, 2000, 8), 'gap_train': (2, 2000, 64), 'code_test': (2, 1000, 8), 'gap_test': (2, 1000, 64), 'zc_test': (1000, 9)} step 20000
+  at180k_s7        fails  last 0.08/0.06  worst 0.30/0.30  rho1 0.79 rho2 0.76
+EXPORT ssl_uni_jitter_nopatch_restail_t104_causal_nofield_fixedpos_n20k_abl_codebatch_predict1_c8_20k_a100_to200k_s7.npz {'code_train': (2, 2000, 8), 'gap_train': (2, 2000, 64), 'code_test': (2, 1000, 8), 'gap_test': (2, 1000, 64), 'zc_test': (1000, 9)} step 20000
+  at200k_s7        fails  last 0.09/0.14  worst 0.31/0.29  rho1 0.75 rho2 0.73
+  n2k_s8           fails  last 0.03/0.01  worst 0.37/0.33  rho1 0.67 rho2 0.34
+  at020k_s8        holds  last 0.60/0.61  worst 0.61/0.63  rho1 0.22 rho2 0.18
+  at040k_s8        holds  last 0.66/0.67  worst 0.68/0.69  rho1 0.35 rho2 0.47
+  at060k_s8        holds  last 0.69/0.70  worst 0.71/0.71  rho1 0.45 rho2 0.45
+  at080k_s8        holds  last 0.67/0.68  worst 0.68/0.69  rho1 0.63 rho2 0.52
+  at100k_s8        holds  last 0.53/0.52  worst 0.57/0.57  rho1 0.73 rho2 0.65
+  at120k_s8        fails  last 0.29/0.34  worst 0.35/0.40  rho1 0.66 rho2 0.59
+  at140k_s8        fails  last 0.27/0.35  worst 0.48/0.50  rho1 0.81 rho2 0.66
+  at160k_s8        fails  last 0.28/0.37  worst 0.53/0.55  rho1 0.83 rho2 0.70
+EXPORT ssl_uni_jitter_nopatch_restail_t104_causal_nofield_fixedpos_n20k_abl_codebatch_predict1_c8_20k_a100_to180k_s8.npz {'code_train': (2, 2000, 8), 'gap_train': (2, 2000, 64), 'code_test': (2, 1000, 8), 'gap_test': (2, 1000, 64), 'zc_test': (1000, 9)} step 20000
+  at180k_s8        holds  last 0.46/0.48  worst 0.50/0.52  rho1 0.87 rho2 0.73
+EXPORT ssl_uni_jitter_nopatch_restail_t104_causal_nofield_fixedpos_n20k_abl_codebatch_predict1_c8_20k_a100_to200k_s8.npz {'code_train': (2, 2000, 8), 'gap_train': (2, 2000, 64), 'code_test': (2, 1000, 8), 'gap_test': (2, 1000, 64), 'zc_test': (1000, 9)} step 20000
+  at200k_s8        fails  last 0.32/0.37  worst 0.56/0.54  rho1 0.90 rho2 0.73
+  n2k_s9           fails  last -0.02/-0.02  worst 0.16/0.17  rho1 0.58 rho2 0.38
+  at020k_s9        fails  last -0.02/-0.01  worst 0.12/0.15  rho1 0.53 rho2 0.25
+  at040k_s9        fails  last -0.02/-0.02  worst 0.20/0.22  rho1 0.67 rho2 0.40
+  at060k_s9        fails  last -0.01/-0.01  worst 0.21/0.23  rho1 0.87 rho2 0.71
+  at080k_s9        fails  last -0.00/-0.00  worst 0.19/0.21  rho1 0.91 rho2 0.81
+  at100k_s9        fails  last -0.01/-0.01  worst 0.16/0.17  rho1 0.85 rho2 0.80
+  at120k_s9        fails  last -0.01/-0.01  worst 0.21/0.21  rho1 0.88 rho2 0.83
+  at140k_s9        fails  last -0.01/-0.01  worst 0.23/0.24  rho1 0.74 rho2 0.70
+  at160k_s9        fails  last -0.02/-0.01  worst 0.20/0.21  rho1 0.74 rho2 0.70
+EXPORT ssl_uni_jitter_nopatch_restail_t104_causal_nofield_fixedpos_n20k_abl_codebatch_predict1_c8_20k_a100_to180k_s9.npz {'code_train': (2, 2000, 8), 'gap_train': (2, 2000, 64), 'code_test': (2, 1000, 8), 'gap_test': (2, 1000, 64), 'zc_test': (1000, 9)} step 20000
+  at180k_s9        fails  last -0.01/-0.01  worst 0.19/0.17  rho1 0.83 rho2 0.79
+EXPORT ssl_uni_jitter_nopatch_restail_t104_causal_nofield_fixedpos_n20k_abl_codebatch_predict1_c8_20k_a100_to200k_s9.npz {'code_train': (2, 2000, 8), 'gap_train': (2, 2000, 64), 'code_test': (2, 1000, 8), 'gap_test': (2, 1000, 64), 'zc_test': (1000, 9)} step 20000
+  at200k_s9        fails  last -0.01/-0.01  worst 0.17/0.19  rho1 0.85 rho2 0.76
+  n2k_s10          holds  last 0.62/0.58  worst 0.62/0.59  rho1 0.36 rho2 0.19
+  at020k_s10       holds  last 0.49/0.41  worst 0.54/0.45  rho1 0.23 rho2 0.22
+  at040k_s10       holds  last 0.69/0.70  worst 0.70/0.71  rho1 0.43 rho2 0.28
+  at060k_s10       holds  last 0.70/0.69  worst 0.71/0.69  rho1 0.11 rho2 0.38
+  at080k_s10       holds  last 0.64/0.63  worst 0.67/0.65  rho1 0.62 rho2 0.53
+  at100k_s10       fails  last 0.39/0.45  worst 0.63/0.63  rho1 0.81 rho2 0.62
+  at120k_s10       fails  last 0.24/0.27  worst 0.64/0.64  rho1 0.75 rho2 0.57
+  at140k_s10       fails  last 0.17/0.21  worst 0.63/0.61  rho1 0.74 rho2 0.59
+  at160k_s10       fails  last 0.22/0.27  worst 0.64/0.64  rho1 0.81 rho2 0.64
+EXPORT ssl_uni_jitter_nopatch_restail_t104_causal_nofield_fixedpos_n20k_abl_codebatch_predict1_c8_20k_a100_to180k_s10.npz {'code_train': (2, 2000, 8), 'gap_train': (2, 2000, 64), 'code_test': (2, 1000, 8), 'gap_test': (2, 1000, 64), 'zc_test': (1000, 9)} step 20000
+  at180k_s10       fails  last 0.11/0.05  worst 0.59/0.59  rho1 0.91 rho2 0.82
+EXPORT ssl_uni_jitter_nopatch_restail_t104_causal_nofield_fixedpos_n20k_abl_codebatch_predict1_c8_20k_a100_to200k_s10.npz {'code_train': (2, 2000, 8), 'gap_train': (2, 2000, 64), 'code_test': (2, 1000, 8), 'gap_test': (2, 1000, 64), 'zc_test': (1000, 9)} step 20000
+  at200k_s10       fails  last 0.18/0.22  worst 0.56/0.59  rho1 0.87 rho2 0.74
+  n2k_s11          holds  last 0.56/0.54  worst 0.57/0.55  rho1 0.41 rho2 0.18
+  at020k_s11       fails  last -0.01/-0.01  worst 0.33/0.32  rho1 0.63 rho2 0.25
+  at040k_s11       fails  last -0.02/-0.02  worst 0.33/0.31  rho1 0.68 rho2 0.37
+  at060k_s11       fails  last -0.02/-0.02  worst 0.25/0.25  rho1 0.89 rho2 0.62
+  at080k_s11       fails  last -0.01/-0.01  worst 0.31/0.26  rho1 0.82 rho2 0.81
+  at100k_s11       fails  last -0.01/-0.02  worst 0.29/0.29  rho1 0.82 rho2 0.78
+  at120k_s11       fails  last -0.02/-0.01  worst 0.30/0.30  rho1 0.83 rho2 0.73
+  at140k_s11       fails  last -0.01/-0.01  worst 0.27/0.29  rho1 0.84 rho2 0.81
+  at160k_s11       fails  last -0.01/-0.01  worst 0.30/0.32  rho1 0.84 rho2 0.89
+EXPORT ssl_uni_jitter_nopatch_restail_t104_causal_nofield_fixedpos_n20k_abl_codebatch_predict1_c8_20k_a100_to180k_s11.npz {'code_train': (2, 2000, 8), 'gap_train': (2, 2000, 64), 'code_test': (2, 1000, 8), 'gap_test': (2, 1000, 64), 'zc_test': (1000, 9)} step 20000
+  at180k_s11       fails  last -0.01/-0.01  worst 0.19/0.23  rho1 0.70 rho2 0.72
+EXPORT ssl_uni_jitter_nopatch_restail_t104_causal_nofield_fixedpos_n20k_abl_codebatch_predict1_c8_20k_a100_to200k_s11.npz {'code_train': (2, 2000, 8), 'gap_train': (2, 2000, 64), 'code_test': (2, 1000, 8), 'gap_test': (2, 1000, 64), 'zc_test': (1000, 9)} step 20000
+  at200k_s11       fails  last -0.02/-0.02  worst 0.20/0.23  rho1 0.76 rho2 0.75
+  n2k_s12          holds  last 0.52/0.54  worst 0.53/0.55  rho1 0.44 rho2 0.36
+  at020k_s12       fails  last -0.02/-0.02  worst -0.01/-0.01  rho1 0.15 rho2 0.11
+  at040k_s12       fails  last -0.03/-0.03  worst -0.02/-0.02  rho1 0.13 rho2 0.18
+  at060k_s12       fails  last -0.03/-0.02  worst -0.02/-0.02  rho1 0.68 rho2 0.41
+  at080k_s12       fails  last -0.03/-0.02  worst -0.02/-0.01  rho1 0.79 rho2 0.80
+  at100k_s12       fails  last -0.02/-0.02  worst -0.02/-0.02  rho1 0.87 rho2 0.79
+  at120k_s12       fails  last -0.02/-0.02  worst -0.02/-0.01  rho1 0.78 rho2 0.70
+  at140k_s12       fails  last -0.02/-0.02  worst -0.01/-0.01  rho1 0.78 rho2 0.79
+  at160k_s12       fails  last -0.02/-0.02  worst -0.01/-0.00  rho1 0.95 rho2 0.92
+EXPORT ssl_uni_jitter_nopatch_restail_t104_causal_nofield_fixedpos_n20k_abl_codebatch_predict1_c8_20k_a100_to180k_s12.npz {'code_train': (2, 2000, 8), 'gap_train': (2, 2000, 64), 'code_test': (2, 1000, 8), 'gap_test': (2, 1000, 64), 'zc_test': (1000, 9)} step 20000
+  at180k_s12       fails  last -0.02/-0.02  worst -0.01/-0.01  rho1 0.96 rho2 0.95
+EXPORT ssl_uni_jitter_nopatch_restail_t104_causal_nofield_fixedpos_n20k_abl_codebatch_predict1_c8_20k_a100_to200k_s12.npz {'code_train': (2, 2000, 8), 'gap_train': (2, 2000, 64), 'code_test': (2, 1000, 8), 'gap_test': (2, 1000, 64), 'zc_test': (1000, 9)} step 20000
+  at200k_s12       fails  last -0.02/-0.02  worst -0.01/-0.01  rho1 0.95 rho2 0.95
+  n2k_s13          holds  last 0.46/0.49  worst 0.49/0.51  rho1 0.32 rho2 0.28
+  at020k_s13       fails  last 0.00/-0.02  worst 0.24/0.21  rho1 0.77 rho2 0.17
+  at040k_s13       fails  last 0.00/-0.00  worst 0.29/0.28  rho1 0.89 rho2 0.54
+  at060k_s13       fails  last 0.02/-0.00  worst 0.34/0.33  rho1 0.90 rho2 0.62
+  at080k_s13       fails  last 0.00/0.01  worst 0.41/0.42  rho1 0.92 rho2 0.69
+  at100k_s13       fails  last 0.00/-0.01  worst 0.50/0.50  rho1 0.92 rho2 0.72
+  at120k_s13       fails  last 0.01/0.02  worst 0.55/0.59  rho1 0.85 rho2 0.84
+  at140k_s13       fails  last 0.07/0.08  worst 0.64/0.68  rho1 0.84 rho2 0.84
+  at160k_s13       fails  last 0.08/0.08  worst 0.70/0.72  rho1 0.85 rho2 0.86
+EXPORT ssl_uni_jitter_nopatch_restail_t104_causal_nofield_fixedpos_n20k_abl_codebatch_predict1_c8_20k_a100_to180k_s13.npz {'code_train': (2, 2000, 8), 'gap_train': (2, 2000, 64), 'code_test': (2, 1000, 8), 'gap_test': (2, 1000, 64), 'zc_test': (1000, 9)} step 20000
+  at180k_s13       fails  last 0.11/0.10  worst 0.67/0.69  rho1 0.88 rho2 0.83
+EXPORT ssl_uni_jitter_nopatch_restail_t104_causal_nofield_fixedpos_n20k_abl_codebatch_predict1_c8_20k_a100_to200k_s13.npz {'code_train': (2, 2000, 8), 'gap_train': (2, 2000, 64), 'code_test': (2, 1000, 8), 'gap_test': (2, 1000, 64), 'zc_test': (1000, 9)} step 20000
+  at200k_s13       fails  last 0.13/0.13  worst 0.72/0.72  rho1 0.88 rho2 0.88
+  n2k_s14          fails  last -0.00/-0.01  worst 0.32/0.32  rho1 0.67 rho2 0.43
+  at020k_s14       holds  last 0.54/0.62  worst 0.55/0.62  rho1 0.37 rho2 0.17
+  at040k_s14       holds  last 0.69/0.68  worst 0.69/0.69  rho1 0.29 rho2 0.38
+  at060k_s14       holds  last 0.62/0.65  worst 0.66/0.66  rho1 0.67 rho2 0.55
+  at080k_s14       fails  last 0.42/0.39  worst 0.50/0.47  rho1 0.70 rho2 0.66
+  at100k_s14       fails  last 0.27/0.28  worst 0.40/0.42  rho1 0.74 rho2 0.58
+  at120k_s14       fails  last 0.08/0.09  worst 0.41/0.45  rho1 0.79 rho2 0.69
+  at140k_s14       fails  last 0.04/0.04  worst 0.41/0.40  rho1 0.84 rho2 0.75
+  at160k_s14       fails  last 0.14/0.14  worst 0.36/0.39  rho1 0.79 rho2 0.74
+EXPORT ssl_uni_jitter_nopatch_restail_t104_causal_nofield_fixedpos_n20k_abl_codebatch_predict1_c8_20k_a100_to180k_s14.npz {'code_train': (2, 2000, 8), 'gap_train': (2, 2000, 64), 'code_test': (2, 1000, 8), 'gap_test': (2, 1000, 64), 'zc_test': (1000, 9)} step 20000
+  at180k_s14       fails  last 0.30/0.32  worst 0.50/0.51  rho1 0.65 rho2 0.64
+EXPORT ssl_uni_jitter_nopatch_restail_t104_causal_nofield_fixedpos_n20k_abl_codebatch_predict1_c8_20k_a100_to200k_s14.npz {'code_train': (2, 2000, 8), 'gap_train': (2, 2000, 64), 'code_test': (2, 1000, 8), 'gap_test': (2, 1000, 64), 'zc_test': (1000, 9)} step 20000
+  at200k_s14       fails  last 0.27/0.28  worst 0.46/0.47  rho1 0.67 rho2 0.77
+  n2k_s15          fails  last 0.30/0.26  worst 0.39/0.33  rho1 0.46 rho2 0.35
+  at020k_s15       fails  last 0.04/0.03  worst 0.08/0.07  rho1 0.46 rho2 0.12
+  at040k_s15       holds  last 0.64/0.66  worst 0.67/0.69  rho1 0.25 rho2 0.13
+  at060k_s15       holds  last 0.65/0.68  worst 0.67/0.69  rho1 0.44 rho2 0.49
+  at080k_s15       holds  last 0.64/0.67  worst 0.65/0.68  rho1 0.79 rho2 0.64
+  at100k_s15       holds  last 0.61/0.61  worst 0.62/0.62  rho1 0.82 rho2 0.72
+  at120k_s15       holds  last 0.49/0.47  worst 0.52/0.51  rho1 0.76 rho2 0.73
+  at140k_s15       holds  last 0.44/0.45  worst 0.52/0.54  rho1 0.87 rho2 0.85
+  at160k_s15       fails  last 0.38/0.41  worst 0.50/0.49  rho1 0.88 rho2 0.87
+EXPORT ssl_uni_jitter_nopatch_restail_t104_causal_nofield_fixedpos_n20k_abl_codebatch_predict1_c8_20k_a100_to180k_s15.npz {'code_train': (2, 2000, 8), 'gap_train': (2, 2000, 64), 'code_test': (2, 1000, 8), 'gap_test': (2, 1000, 64), 'zc_test': (1000, 9)} step 20000
+  at180k_s15       fails  last 0.12/0.25  worst 0.43/0.43  rho1 0.83 rho2 0.82
+EXPORT ssl_uni_jitter_nopatch_restail_t104_causal_nofield_fixedpos_n20k_abl_codebatch_predict1_c8_20k_a100_to200k_s15.npz {'code_train': (2, 2000, 8), 'gap_train': (2, 2000, 64), 'code_test': (2, 1000, 8), 'gap_test': (2, 1000, 64), 'zc_test': (1000, 9)} step 20000
+  at200k_s15       fails  last 0.01/0.03  worst 0.36/0.42  rho1 0.89 rho2 0.87
+
+  at020k       rho1 by rank (h holds, f fails): 0.15f < 0.22h < 0.23h < 0.35f < 0.37h < 0.45f < 0.46f < 0.53f < 0.63f < 0.77f; pairs right 17/21
+               K = 3: 85 of 120 subsets have a holder; the lowest rho1 holds in 59 of them, a random pick in 36.0
+  at040k       rho1 by rank (h holds, f fails): 0.13f < 0.25h < 0.29h < 0.35h < 0.43h < 0.54h < 0.55f < 0.67f < 0.68f < 0.89f; pairs right 20/25
+               K = 3: 110 of 120 subsets have a holder; the lowest rho1 holds in 80 of them, a random pick in 60.0
+  at060k       rho1 by rank (h holds, f fails): 0.11h < 0.44h < 0.45h < 0.67h < 0.68f < 0.68f < 0.73h < 0.87f < 0.89f < 0.90f; pairs right 23/25
+               K = 3: 110 of 120 subsets have a holder; the lowest rho1 holds in 103 of them, a random pick in 60.0
+  at080k       rho1 by rank (h holds, f fails): 0.62h < 0.63h < 0.70f < 0.76f < 0.79h < 0.79f < 0.82f < 0.84h < 0.91f < 0.92f; pairs right 18/24
+               K = 3: 100 of 120 subsets have a holder; the lowest rho1 holds in 75 of them, a random pick in 48.0
+  at100k       rho1 by rank (h holds, f fails): 0.73h < 0.74f < 0.78f < 0.81f < 0.82f < 0.82h < 0.83f < 0.85f < 0.87f < 0.92f; pairs right 12/16
+               K = 3: 64 of 120 subsets have a holder; the lowest rho1 holds in 42 of them, a random pick in 24.0
+  at120k       rho1 by rank (h holds, f fails): 0.66f < 0.75f < 0.76h < 0.78f < 0.79f < 0.79f < 0.83f < 0.83f < 0.85f < 0.88f; pairs right 7/9
+               K = 3: 36 of 120 subsets have a holder; the lowest rho1 holds in 21 of them, a random pick in 12.0
+  at140k       rho1 by rank (h holds, f fails): 0.74f < 0.74f < 0.78f < 0.80f < 0.81f < 0.84f < 0.84f < 0.84f < 0.84f < 0.87h; pairs right 0/9
+               K = 3: 36 of 120 subsets have a holder; the lowest rho1 holds in 0 of them, a random pick in 12.0
+  at160k       rho1 by rank (h holds, f fails): 0.74f < 0.77f < 0.79f < 0.81f < 0.83f < 0.84f < 0.85f < 0.88f < 0.88f < 0.95f; pairs right 0/0
+               K = 3: 0 of 120 subsets have a holder; the lowest rho1 holds in 0 of them, a random pick in 0.0
+  at180k       rho1 by rank (h holds, f fails): 0.65f < 0.70f < 0.79f < 0.83f < 0.83f < 0.84f < 0.87h < 0.88f < 0.91f < 0.96f; pairs right 3/9
+               K = 3: 36 of 120 subsets have a holder; the lowest rho1 holds in 3 of them, a random pick in 12.0
+  at200k       rho1 by rank (h holds, f fails): 0.67f < 0.75f < 0.76f < 0.85f < 0.87f < 0.88f < 0.89f < 0.90f < 0.90f < 0.95f; pairs right 0/0
+               K = 3: 0 of 120 subsets have a holder; the lowest rho1 holds in 0 of them, a random pick in 0.0
+  n2k          rho1 by rank (h holds, f fails): 0.32h < 0.34h < 0.36h < 0.41h < 0.44h < 0.46f < 0.58f < 0.67f < 0.67f < 0.68f; pairs right 25/25
+               K = 3: 110 of 120 subsets have a holder; the lowest rho1 holds in 110 of them, a random pick in 60.0
+
+  DETECTOR: AUC 0.82 over 83 failures and 27 holders; within-cell pairs right 125/163 (needed 80%): unresolved
+  stage 75's ranges as a cut: holders at or under .56 16/27, failures at or over .45 79/83; a cut at .50 classifies 92/110
+
+Saved out/burden_feasibility_20261102/causal/stage259/detect.json

@@ -1,0 +1,14 @@
+copy df8a8a58ebc4 export273 acbec2fc5278 job_train.sh 81fd3633095e | stage 267's copy cee2a4d38d02, stage 228's copy 9a37181e57fe export228 e39d2e2c8bc3 adni_width (cluster) 04369a9e05ec | stand-in training rows 64, edge 64, steps 6
+job_train.sh: H's flags are stage 267 R's with --cut-residual replaced by --hybrid, EVERY 2000: True
+off (R's flags): largest difference from stage 267's copy 0; report history equal True (effective rank's largest relative gap 0.0e+00); no hybrid line True
+off (E512's flags): largest difference from stage 267's copy 0; report history equal True (effective rank's largest relative gap 0.0e+00); no hybrid line True
+H start: both views' backbones are C's untrained backbone for seed 42 True, one input channel True; the linear map (4096 -> 512) is the seed's draw in both views True; every other tensor the trainer's usual build True; no other tensors True
+H block average: map (64, 16, 16, 16) -> (64, 4, 4, 4); against nn.AvgPool3d largest difference in float64 0, in float32 1.4e-06 (3e-07 of the largest average 4.19: summation order); the network against avg_pool3d then the linear map 3.7e-07
+H line: backbone: C's map per view (the recipe's backbone, 465762 weights) averaged over 4 x 4 x 4 blocks, flatten, one linear map 4096 -> 512; edge 64 code units 512 (as expected True); at edge 96 the trainer prints 'backbone: C's map per view (the recipe's backbone, 465762 weights) averaged over 4 x 4 x 4 blocks, flatten, one linear map 13824 -> 512; edge 96 code units 512', which job_train.sh's pattern matches True
+H run: the build ran 1 time(s) and moved no global random state True; batches with [1] channel(s); the InfoNCE with gradient at 6 of 6 steps; the weights move between steps 3 and 6 True; step 0's held-out loss finite True
+refused: --hybrid without --backbone ae True; --hybrid with --residual True; --hybrid with --cut-residual True; --hybrid with --shared-encoder True; --hybrid with --vicreg True; --hybrid with --recon-only True
+export, H final: codes (2, 32, 512), finite True; equal to the trained encoders on clean scans True (largest difference 0); IDs in order True; the export names the hybrid True
+export, H step 3: codes (2, 32, 512), finite True; equal to the trained encoders on clean scans True (largest difference 0); IDs in order True; the export names the hybrid True
+export, R: export273.py's arrays equal stage 228's export228.py's True (code_test, code_train, code_val, gauge_recomputed_mean, gauge_recomputed_var, gauge_stored_mean, gauge_stored_var, ids_test, ids_train, ids_val)
+curve script: 3 evaluations at steps [0, 3, 6], finite True (curve 3 evaluations, lowest held-out loss at step 3)
+CHECK COPY 273 PASSES

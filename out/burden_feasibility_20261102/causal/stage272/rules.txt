@@ -1,0 +1,134 @@
+Stage 272: does scan-only E512 with early stopping stop memorising? (rules in causal/stage272/NOTES.md)
+people: {'train': 1121, 'new': 431, 'val': 275}; missing exports: none
+d* 0.027 (stage 188); rule B margin 0.08; rule S margin 0.03; rule A margins 0.03 / 0.01 (stage 187)
+
+gate P seed 42: rule's stopping point 8000, scored 8000; curve file equal True; log agrees True → passes
+gate P seed 1: rule's stopping point 16000, scored 16000; curve file equal True; log agrees True → passes
+gate P seed 2: rule's stopping point 8000, scored 8000; curve file equal True; log agrees True → passes
+gate T (a complete curve, all ten checkpoints exported at their steps, gate P; at least two seeds): R passes (seeds [42, 1, 2]), E512 passes (3)
+gate R_M (E512's own-part drops, stage 260 S, within 0.002): passes (s42 0.466824 (0.466824), s1 0.489592 (0.489592), s2 0.439119 (0.439119))
+gate R_S (E512's top-20 a, stage 260 S 0.917144): passes (0.917144)
+gate R_A (E512's held-out M, stage 251): passes (whole 0.227639 (0.227639), own 0.187444 (0.187444))
+gate R_R (the re-exports give stage 267's R and R_10k, within 0.002): passes (R20k drops s42 0.273788 (0.273788), s1 0.309992 (0.309993), s2 0.304695 (0.304695); R10k drops s42 0.122985 (0.122985), s1 0.110492 (0.110492), s2 0.131748 (0.131748); R20k M whole 0.276294 (0.276294), own 0.230751 (0.230751); R20k a 0.965500 (0.9655))
+gate A (ae512's own part drops by d* in at most one seed): passes
+
+READING 1 (the two levers together; Rstop against E512) stopping points s42 8000, s1 16000, s2 8000:
+   rule M: MEMORISED  (s42 own 0.320 → 0.140 (drop +0.180, share 0.56), whole 0.867 → 0.748; s1 own 0.335 → 0.100 (drop +0.235, share 0.70), whole 0.900 → 0.753; s2 own 0.209 → 0.096 (drop +0.113, share 0.54), whole 0.863 → 0.755)
+   rule B: Δ_B = 0.467 − 0.180 = +0.287 → LESS MEMORISATION
+   rule A (whole, held out): Δ_A = +0.0531 [+0.0411, +0.0657] → GAINS ANATOMY
+   rule A (own, held out): Δ_A = +0.0449 [+0.0245, +0.0651] → GAINS ANATOMY
+   rule S: D = a(Rstop) − a(E512) = +0.0516 [+0.0499, +0.0563] → AGREES MORE (a 0.969 against 0.917)
+   READING: REDUCES IT, NOT ENOUGH
+   ANSWER: SCAN ONLY WITH EARLY STOPPING REDUCES IT, NOT ENOUGH
+
+READING 2 (early stopping added to scan only; Rstop against R20k) stopping points s42 8000, s1 16000, s2 8000:
+   rule M: MEMORISED  (s42 own 0.320 → 0.140 (drop +0.180, share 0.56), whole 0.867 → 0.748; s1 own 0.335 → 0.100 (drop +0.235, share 0.70), whole 0.900 → 0.753; s2 own 0.209 → 0.096 (drop +0.113, share 0.54), whole 0.863 → 0.755)
+   rule B: Δ_B = 0.305 − 0.180 = +0.125 → LESS MEMORISATION
+   rule A (whole, held out): Δ_A = +0.0044 [-0.0022, +0.0112] → LEVEL
+   rule A (own, held out): Δ_A = +0.0016 [-0.0082, +0.0124] → LEVEL
+   rule S: D = a(Rstop) − a(R20k) = +0.0032 [+0.0025, +0.0039] → NO DIFFERENT (a 0.969 against 0.966)
+   READING: REDUCES IT, NOT ENOUGH
+   ANSWER: EARLY STOPPING ON SCAN ONLY REDUCES IT, NOT ENOUGH
+
+
+described:
+   memorisation E512 (memorised; median drop 0.467): s42 own 0.564 → 0.097 (drop +0.467, share 0.83), whole 0.863 → 0.582; s1 own 0.554 → 0.065 (drop +0.490, share 0.88), whole 0.891 → 0.599; s2 own 0.552 → 0.113 (drop +0.439, share 0.80), whole 0.847 → 0.559
+   memorisation Rstop (memorised; median drop 0.180): s42 own 0.320 → 0.140 (drop +0.180, share 0.56), whole 0.867 → 0.748; s1 own 0.335 → 0.100 (drop +0.235, share 0.70), whole 0.900 → 0.753; s2 own 0.209 → 0.096 (drop +0.113, share 0.54), whole 0.863 → 0.755
+   memorisation ae512 (not memorised; median drop 0.008): s42 own 0.025 → 0.008 (drop +0.017, share nan), whole 0.497 → 0.495; s1 own 0.009 → 0.001 (drop +0.008, share nan), whole 0.510 → 0.513; s2 own 0.011 → 0.005 (drop +0.006, share nan), whole 0.477 → 0.497
+   memorisation R2k (partly; median drop 0.047): s42 own 0.113 → 0.089 (drop +0.024, share 0.21), whole 0.858 → 0.771; s1 own 0.122 → 0.068 (drop +0.054, share 0.44), whole 0.831 → 0.738; s2 own 0.128 → 0.081 (drop +0.047, share 0.37), whole 0.860 → 0.768
+   memorisation R4k (partly; median drop 0.076): s42 own 0.136 → 0.074 (drop +0.062, share 0.46), whole 0.841 → 0.739; s1 own 0.134 → 0.057 (drop +0.076, share 0.57), whole 0.862 → 0.759; s2 own 0.133 → 0.055 (drop +0.078, share 0.59), whole 0.827 → 0.737
+   memorisation R6k (memorised; median drop 0.093): s42 own 0.136 → 0.044 (drop +0.093, share 0.68), whole 0.862 → 0.755; s1 own 0.142 → 0.061 (drop +0.081, share 0.57), whole 0.840 → 0.738; s2 own 0.159 → 0.050 (drop +0.109, share 0.69), whole 0.875 → 0.760
+   memorisation R8k (memorised; median drop 0.136): s42 own 0.206 → 0.057 (drop +0.149, share 0.72), whole 0.867 → 0.748; s1 own 0.176 → 0.042 (drop +0.134, share 0.76), whole 0.882 → 0.757; s2 own 0.192 → 0.056 (drop +0.136, share 0.71), whole 0.863 → 0.755
+   memorisation R10k (memorised; median drop 0.123): s42 own 0.201 → 0.078 (drop +0.123, share 0.61), whole 0.842 → 0.716; s1 own 0.188 → 0.077 (drop +0.110, share 0.59), whole 0.845 → 0.737; s2 own 0.190 → 0.058 (drop +0.132, share 0.69), whole 0.894 → 0.764
+   memorisation R12k (partly; median drop 0.106): s42 own 0.213 → 0.070 (drop +0.143, share 0.67), whole 0.891 → 0.759; s1 own 0.187 → 0.113 (drop +0.074, share 0.40), whole 0.759 → 0.659; s2 own 0.173 → 0.066 (drop +0.106, share 0.62), whole 0.903 → 0.767
+   memorisation R14k (memorised; median drop 0.213): s42 own 0.302 → 0.079 (drop +0.223, share 0.74), whole 0.897 → 0.758; s1 own 0.343 → 0.129 (drop +0.213, share 0.62), whole 0.873 → 0.734; s2 own 0.247 → 0.087 (drop +0.159, share 0.65), whole 0.885 → 0.751
+   memorisation R16k (memorised; median drop 0.198): s42 own 0.241 → 0.047 (drop +0.195, share 0.81), whole 0.881 → 0.752; s1 own 0.287 → 0.089 (drop +0.198, share 0.69), whole 0.900 → 0.753; s2 own 0.344 → 0.130 (drop +0.214, share 0.62), whole 0.866 → 0.745
+   memorisation R18k (memorised; median drop 0.305): s42 own 0.436 → 0.121 (drop +0.315, share 0.72), whole 0.893 → 0.735; s1 own 0.399 → 0.094 (drop +0.305, share 0.76), whole 0.859 → 0.709; s2 own 0.392 → 0.102 (drop +0.291, share 0.74), whole 0.930 → 0.759
+   memorisation R20k (memorised; median drop 0.305): s42 own 0.392 → 0.118 (drop +0.274, share 0.70), whole 0.891 → 0.733; s1 own 0.449 → 0.139 (drop +0.310, share 0.69), whole 0.883 → 0.726; s2 own 0.416 → 0.111 (drop +0.305, share 0.73), whole 0.910 → 0.732
+   memorisation E512, the 156 test people alone as new (no d* at that n): s42 own 0.546 → 0.072 (drop +0.473, share 0.87), whole 0.850 → 0.528; s1 own 0.524 → 0.043 (drop +0.481, share 0.92), whole 0.881 → 0.541; s2 own 0.524 → 0.062 (drop +0.462, share 0.88), whole 0.831 → 0.485
+   memorisation Rstop, the 156 test people alone as new (no d* at that n): s42 own 0.273 → 0.091 (drop +0.182, share 0.67), whole 0.851 → 0.702; s1 own 0.263 → 0.046 (drop +0.217, share 0.82), whole 0.887 → 0.705; s2 own 0.156 → 0.049 (drop +0.107, share 0.69), whole 0.837 → 0.714
+   memorisation R20k, the 156 test people alone as new (no d* at that n): s42 own 0.343 → 0.071 (drop +0.272, share 0.79), whole 0.884 → 0.687; s1 own 0.392 → 0.078 (drop +0.314, share 0.80), whole 0.870 → 0.678; s2 own 0.358 → 0.088 (drop +0.270, share 0.75), whole 0.903 → 0.693
+   R's trajectory (step: drops s42 / s1 / s2, median, rule M; held-out M whole / own; a; participation ratio):
+       2000: +0.024 / +0.054 / +0.047, 0.047, partly; M 0.2618 / 0.2034; a 0.986; PR 23.8
+       4000: +0.062 / +0.076 / +0.078, 0.076, partly; M 0.2755 / 0.2204; a 0.983; PR 29.6
+       6000: +0.093 / +0.081 / +0.109, 0.093, memorised; M 0.2777 / 0.2294; a 0.980; PR 32.4
+       8000: +0.149 / +0.134 / +0.136, 0.136, memorised; M 0.2821 / 0.2340; a 0.977; PR 36.0
+      10000: +0.123 / +0.110 / +0.132, 0.123, memorised; M 0.2785 / 0.2309; a 0.973; PR 38.0
+      12000: +0.143 / +0.074 / +0.106, 0.106, partly; M 0.2781 / 0.2285; a 0.971; PR 38.6
+      14000: +0.223 / +0.213 / +0.159, 0.213, memorised; M 0.2785 / 0.2296; a 0.970; PR 41.1
+      16000: +0.195 / +0.198 / +0.214, 0.198, memorised; M 0.2778 / 0.2279; a 0.969; PR 42.4
+      18000: +0.315 / +0.305 / +0.291, 0.305, memorised; M 0.2765 / 0.2307; a 0.967; PR 46.3
+      20000: +0.274 / +0.310 / +0.305, 0.305, memorised; M 0.2763 / 0.2308; a 0.966; PR 48.5
+   earliest step at which every seed's drop is under d*: none
+   R seed 42 validation curve (held-out InfoNCE): 0: 2.0423, 2000: 0.0754, 4000: 0.0600, 6000: 0.0563, 8000: 0.0506, 10000: 0.0575, 12000: 0.0510, 14000: 0.0518, 16000: 0.0509, 18000: 0.0575, 20000: 0.0551
+   R seed 1 validation curve (held-out InfoNCE): 0: 1.5728, 2000: 0.0780, 4000: 0.0547, 6000: 0.0579, 8000: 0.0520, 10000: 0.0589, 12000: 0.0992, 14000: 0.0592, 16000: 0.0515, 18000: 0.0555, 20000: 0.0573
+   R seed 2 validation curve (held-out InfoNCE): 0: 1.7656, 2000: 0.0713, 4000: 0.0562, 6000: 0.0544, 8000: 0.0470, 10000: 0.0490, 12000: 0.0524, 14000: 0.0498, 16000: 0.0551, 18000: 0.0542, 20000: 0.0564
+   export steps: R10k_s1 10000, R10k_s2 10000, R10k_s42 10000, R12k_s1 12000, R12k_s2 12000, R12k_s42 12000, R14k_s1 14000, R14k_s2 14000, R14k_s42 14000, R16k_s1 16000, R16k_s2 16000, R16k_s42 16000, R18k_s1 18000, R18k_s2 18000, R18k_s42 18000, R20k_s1 20000, R20k_s2 20000, R20k_s42 20000, R2k_s1 2000, R2k_s2 2000, R2k_s42 2000, R4k_s1 4000, R4k_s2 4000, R4k_s42 4000, R6k_s1 6000, R6k_s2 6000, R6k_s42 6000, R8k_s1 8000, R8k_s2 8000, R8k_s42 8000
+   re-export R20k_s42 against stage 267's: largest difference 2.18e-06 (largest code value 5.64); same IDs True
+   re-export R20k_s1 against stage 267's: largest difference 1.91e-06 (largest code value 4.17); same IDs True
+   re-export R20k_s2 against stage 267's: largest difference 2.09e-06 (largest code value 3.57); same IDs True
+   re-export R10k_s42 against stage 267's: largest difference 1.01e-06 (largest code value 2.27); same IDs True
+   re-export R10k_s1 against stage 267's: largest difference 1.12e-06 (largest code value 2.46); same IDs True
+   re-export R10k_s2 against stage 267's: largest difference 1.43e-06 (largest code value 2.53); same IDs True
+   agreement Rstop-E512: a Rstop 0.969, E512 0.917; D +0.0516 [+0.0499, +0.0563]
+   agreement Rstop-R20k: a Rstop 0.969, R20k 0.966; D +0.0032 [+0.0025, +0.0039]
+   agreement R20k-E512: a R20k 0.966, E512 0.917; D +0.0484 [+0.0466, +0.0529]
+   agreement R2k-R20k: a R2k 0.986, R20k 0.966; D +0.0204 [+0.0198, +0.0214]
+   agreement R4k-R20k: a R4k 0.983, R20k 0.966; D +0.0171 [+0.0166, +0.0181]
+   agreement R6k-R20k: a R6k 0.980, R20k 0.966; D +0.0141 [+0.0136, +0.0150]
+   agreement R8k-R20k: a R8k 0.977, R20k 0.966; D +0.0113 [+0.0107, +0.0121]
+   agreement R10k-R20k: a R10k 0.973, R20k 0.966; D +0.0080 [+0.0074, +0.0087]
+   agreement R12k-R20k: a R12k 0.971, R20k 0.966; D +0.0058 [+0.0053, +0.0065]
+   agreement R14k-R20k: a R14k 0.970, R20k 0.966; D +0.0049 [+0.0043, +0.0054]
+   agreement R16k-R20k: a R16k 0.969, R20k 0.966; D +0.0039 [+0.0032, +0.0044]
+   agreement R18k-R20k: a R18k 0.967, R20k 0.966; D +0.0016 [+0.0008, +0.0021]
+   cross-arm a, E512 → Rstop top 20: median 0.868 (0.856–0.874, 9 pairs)
+   cross-arm a, Rstop → E512 top 20: median 0.766 (0.761–0.768, 9 pairs)
+   participation ratio E512: 74.2, 77.3, 80.8
+   participation ratio Rstop: 36.0, 44.8, 35.9
+   participation ratio R2k: 23.9, 23.8, 23.6
+   participation ratio R4k: 29.1, 29.6, 29.6
+   participation ratio R6k: 32.5, 32.4, 32.1
+   participation ratio R8k: 36.0, 37.1, 35.9
+   participation ratio R10k: 38.5, 35.3, 38.0
+   participation ratio R12k: 40.4, 33.6, 38.6
+   participation ratio R14k: 41.4, 41.1, 39.1
+   participation ratio R16k: 42.4, 44.8, 40.3
+   participation ratio R18k: 46.3, 47.1, 45.0
+   participation ratio R20k: 47.3, 48.8, 48.5
+   M whole (192 measures), held out / all: E512 0.2276 / 0.2313; Rstop 0.2807 / 0.2836; R2k 0.2618 / 0.2659; R4k 0.2755 / 0.2763; R6k 0.2777 / 0.2802; R8k 0.2821 / 0.2827; R10k 0.2785 / 0.2835; R12k 0.2781 / 0.2827; R14k 0.2785 / 0.2833; R16k 0.2778 / 0.2831; R18k 0.2765 / 0.2824; R20k 0.2763 / 0.2823
+      per seed, held out: E512_s42 0.2262, E512_s1 0.2309, E512_s2 0.2231, Rstop_s42 0.2839, Rstop_s1 0.2731, Rstop_s2 0.2850, R2k_s42 0.2635, R2k_s1 0.2580, R2k_s2 0.2630, R4k_s42 0.2776, R4k_s1 0.2742, R4k_s2 0.2739, R6k_s42 0.2807, R6k_s1 0.2724, R6k_s2 0.2792, R8k_s42 0.2839, R8k_s1 0.2773, R8k_s2 0.2850, R10k_s42 0.2808, R10k_s1 0.2739, R10k_s2 0.2819, R12k_s42 0.2841, R12k_s1 0.2721, R12k_s2 0.2790, R14k_s42 0.2852, R14k_s1 0.2748, R14k_s2 0.2768, R16k_s42 0.2822, R16k_s1 0.2731, R16k_s2 0.2786, R18k_s42 0.2804, R18k_s1 0.2722, R18k_s2 0.2772, R20k_s42 0.2787, R20k_s1 0.2721, R20k_s2 0.2781
+      Rstop-E512: held out +0.0531 [+0.0411, +0.0657]; all +0.0523 [+0.0440, +0.0603]
+      Rstop-R20k: held out +0.0044 [-0.0022, +0.0112]; all +0.0014 [-0.0014, +0.0045]
+      R20k-E512: held out +0.0487 [+0.0357, +0.0624]; all +0.0509 [+0.0423, +0.0594]
+      R2k-R20k: held out -0.0145 [-0.0252, -0.0045]; all -0.0164 [-0.0214, -0.0110]
+      R4k-R20k: held out -0.0008 [-0.0132, +0.0124]; all -0.0059 [-0.0111, -0.0006]
+      R6k-R20k: held out +0.0014 [-0.0089, +0.0104]; all -0.0021 [-0.0066, +0.0024]
+      R8k-R20k: held out +0.0058 [-0.0036, +0.0145]; all +0.0004 [-0.0032, +0.0046]
+      R10k-R20k: held out +0.0022 [-0.0056, +0.0101]; all +0.0013 [-0.0019, +0.0045]
+      R12k-R20k: held out +0.0018 [-0.0047, +0.0085]; all +0.0004 [-0.0023, +0.0032]
+      R14k-R20k: held out +0.0022 [-0.0024, +0.0064]; all +0.0011 [-0.0013, +0.0032]
+      R16k-R20k: held out +0.0015 [-0.0019, +0.0047]; all +0.0008 [-0.0008, +0.0023]
+      R18k-R20k: held out +0.0002 [-0.0017, +0.0024]; all +0.0002 [-0.0009, +0.0013]
+   M own (37 measures), held out / all: E512 0.1874 / 0.2161; Rstop 0.2324 / 0.2650; R2k 0.2034 / 0.2359; R4k 0.2204 / 0.2480; R6k 0.2294 / 0.2562; R8k 0.2340 / 0.2636; R10k 0.2309 / 0.2631; R12k 0.2285 / 0.2652; R14k 0.2296 / 0.2631; R16k 0.2279 / 0.2645; R18k 0.2307 / 0.2632; R20k 0.2308 / 0.2639
+      per seed, held out: E512_s42 0.1750, E512_s1 0.1954, E512_s2 0.1880, Rstop_s42 0.2373, Rstop_s1 0.2217, Rstop_s2 0.2354, R2k_s42 0.2074, R2k_s1 0.1987, R2k_s2 0.2083, R4k_s42 0.2253, R4k_s1 0.2132, R4k_s2 0.2208, R6k_s42 0.2336, R6k_s1 0.2204, R6k_s2 0.2320, R8k_s42 0.2373, R8k_s1 0.2274, R8k_s2 0.2354, R10k_s42 0.2350, R10k_s1 0.2274, R10k_s2 0.2303, R12k_s42 0.2358, R12k_s1 0.2202, R12k_s2 0.2299, R14k_s42 0.2344, R14k_s1 0.2252, R14k_s2 0.2276, R16k_s42 0.2408, R16k_s1 0.2217, R16k_s2 0.2256, R18k_s42 0.2358, R18k_s1 0.2265, R18k_s2 0.2304, R20k_s42 0.2350, R20k_s1 0.2288, R20k_s2 0.2300
+      Rstop-E512: held out +0.0449 [+0.0245, +0.0651]; all +0.0488 [+0.0387, +0.0582]
+      Rstop-R20k: held out +0.0016 [-0.0082, +0.0124]; all +0.0010 [-0.0036, +0.0047]
+      R20k-E512: held out +0.0433 [+0.0157, +0.0668]; all +0.0478 [+0.0374, +0.0587]
+      R2k-R20k: held out -0.0274 [-0.0439, -0.0077]; all -0.0280 [-0.0354, -0.0208]
+      R4k-R20k: held out -0.0104 [-0.0256, +0.0062]; all -0.0159 [-0.0221, -0.0092]
+      R6k-R20k: held out -0.0013 [-0.0146, +0.0104]; all -0.0077 [-0.0132, -0.0027]
+      R8k-R20k: held out +0.0032 [-0.0080, +0.0144]; all -0.0003 [-0.0057, +0.0034]
+      R10k-R20k: held out +0.0001 [-0.0101, +0.0118]; all -0.0008 [-0.0054, +0.0026]
+      R12k-R20k: held out -0.0022 [-0.0106, +0.0068]; all +0.0013 [-0.0031, +0.0040]
+      R14k-R20k: held out -0.0012 [-0.0073, +0.0048]; all -0.0008 [-0.0037, +0.0022]
+      R16k-R20k: held out -0.0028 [-0.0075, +0.0035]; all +0.0006 [-0.0025, +0.0026]
+      R18k-R20k: held out -0.0001 [-0.0038, +0.0035]; all -0.0008 [-0.0029, +0.0011]
+   stage 267's K_stop (E512 stopped at 5,000 / 2,000 / 5,000 steps; another run, not re-scored): median drop 0.206 (s42 0.206, s1 0.093, s2 0.229), held-out M 0.2413 / 0.1901, a 0.951
+   adni_n4_96_codebatch_predict0_c512_20k_j3_aeenc_scanonly_s1 step 20000: training terms {"global": 0.006}, top-1 new 0.996 (training 0.996), held-out InfoNCE 0.057; gpu Tesla V100-SXM2-32GB, 32768 MiB
+   adni_n4_96_codebatch_predict0_c512_20k_j3_aeenc_scanonly_s2 step 20000: training terms {"global": 0.005}, top-1 new 1.0 (training 1.0), held-out InfoNCE 0.056; gpu Tesla V100-SXM2-32GB, 32768 MiB
+   adni_n4_96_codebatch_predict0_c512_20k_j3_aeenc_scanonly_s42 step 20000: training terms {"global": 0.006}, top-1 new 0.996 (training 1.0), held-out InfoNCE 0.055; gpu Tesla V100-SXM2-32GB, 32768 MiB
+
+ANSWERS:
+   1 (the two levers together): SCAN ONLY WITH EARLY STOPPING REDUCES IT, NOT ENOUGH
+   2 (early stopping added to scan only): EARLY STOPPING ON SCAN ONLY REDUCES IT, NOT ENOUGH

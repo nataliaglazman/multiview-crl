@@ -1,0 +1,64 @@
+Stage 273: does C's feature extractor improve the spatial encoder on the scan alone? (rules in causal/stage273/NOTES.md)
+people: {'train': 1121, 'new': 431}; missing exports: none
+d* 0.027 (stage 188); rule B margin 0.08; rule S margin 0.03; rule A margins 0.03 / 0.01 (stage 187)
+
+gate L H_s42: training InfoNCE 2.23 → 0.005 passes; gpu Tesla V100-SXM2-32GB, 32768 MiB
+gate L H_s1: training InfoNCE 2.322 → 0.007 passes; gpu Tesla V100-SXM2-32GB, 32768 MiB
+gate L H_s2: training InfoNCE 2.204 → 0.005 passes; gpu Tesla V100-SXM2-32GB, 32768 MiB
+gate T (at least two H seeds with gate L passed; R's three seeds): H passes (3), R passes (3)
+gate R_M (R's own-part drops, stage 267, within 0.002): passes (s42 0.273788 (0.273788), s1 0.309993 (0.309993), s2 0.304695 (0.304695))
+gate R_S (R's top-20 a, stage 267 0.9655): passes (0.965500)
+gate R_A (R's held-out M, stage 267): passes (whole 0.276294 (0.276294), own 0.230751 (0.230751))
+gate A (ae512's own part drops by d* in at most one seed): passes
+
+ARM H (C's map averaged to 6^3, the scan alone) against R (stage 267, E's encoder on the scan alone):
+   rule M: MEMORISED  (s42 own 0.471 → 0.193 (drop +0.278, share 0.59), whole 0.882 → 0.769; s1 own 0.454 → 0.196 (drop +0.257, share 0.57), whole 0.876 → 0.769; s2 own 0.488 → 0.204 (drop +0.284, share 0.58), whole 0.878 → 0.751)
+   rule B: Δ_B = 0.305 − 0.278 = +0.027 → NO DIFFERENCE
+   rule A (whole, held out): Δ_A = +0.0118 [+0.0007, +0.0229] → UNRESOLVED
+   rule A (own, held out): Δ_A = +0.0205 [+0.0043, +0.0386] → UNRESOLVED
+   rule S: D = a(H) − a(R) = -0.0035 [-0.0047, -0.0027] → NO DIFFERENT (a 0.962 against 0.966)
+   READING: UNRESOLVED
+   ANSWER: NOT DECIDED AT THREE SEEDS
+
+
+described:
+   memorisation H (memorised; median drop 0.278): s42 own 0.471 → 0.193 (drop +0.278, share 0.59), whole 0.882 → 0.769; s1 own 0.454 → 0.196 (drop +0.257, share 0.57), whole 0.876 → 0.769; s2 own 0.488 → 0.204 (drop +0.284, share 0.58), whole 0.878 → 0.751
+   memorisation R (memorised; median drop 0.305): s42 own 0.392 → 0.118 (drop +0.274, share 0.70), whole 0.891 → 0.733; s1 own 0.449 → 0.139 (drop +0.310, share 0.69), whole 0.883 → 0.726; s2 own 0.416 → 0.111 (drop +0.305, share 0.73), whole 0.910 → 0.732
+   memorisation E512 (memorised; median drop 0.467): s42 own 0.564 → 0.097 (drop +0.467, share 0.83), whole 0.863 → 0.582; s1 own 0.554 → 0.065 (drop +0.490, share 0.88), whole 0.891 → 0.599; s2 own 0.552 → 0.113 (drop +0.439, share 0.80), whole 0.847 → 0.559
+   memorisation ae512 (not memorised; median drop 0.008): s42 own 0.025 → 0.008 (drop +0.017, share nan), whole 0.497 → 0.495; s1 own 0.009 → 0.001 (drop +0.008, share nan), whole 0.510 → 0.513; s2 own 0.011 → 0.005 (drop +0.006, share nan), whole 0.477 → 0.497
+   memorisation H_10k (partly; median drop 0.249): s42 own 0.468 → 0.241 (drop +0.227, share 0.48), whole 0.893 → 0.796; s1 own 0.515 → 0.218 (drop +0.296, share 0.58), whole 0.910 → 0.807; s2 own 0.487 → 0.238 (drop +0.249, share 0.51), whole 0.920 → 0.816
+   memorisation R_10k (memorised; median drop 0.123): s42 own 0.201 → 0.078 (drop +0.123, share 0.61), whole 0.842 → 0.716; s1 own 0.188 → 0.077 (drop +0.110, share 0.59), whole 0.845 → 0.737; s2 own 0.190 → 0.058 (drop +0.132, share 0.69), whole 0.894 → 0.764
+   agreement H-R: a H 0.962, R 0.966; D -0.0035 [-0.0047, -0.0027]
+   agreement H-E512: a H 0.962, E512 0.917; D +0.0448 [+0.0430, +0.0492]
+   agreement R-E512: a R 0.966, E512 0.917; D +0.0484 [+0.0466, +0.0529]
+   cross-arm a, H → R top 20: median 0.930 (0.927–0.935, 9 pairs)
+   cross-arm a, R → H top 20: median 0.899 (0.889–0.904, 9 pairs)
+   participation ratio H: 61.5, 60.7, 63.3
+   participation ratio R: 47.3, 48.8, 48.5
+   participation ratio E512: 74.2, 77.3, 80.8
+   M whole (192 measures), held out / all: H 0.2881 / 0.2979; R 0.2763 / 0.2823; E512 0.2276 / 0.2313; H_10k 0.2859 / 0.2921; R_10k 0.2785 / 0.2835
+      per seed, held out: H_s42 0.2854, H_s1 0.2880, H_s2 0.2909, R_s42 0.2787, R_s1 0.2721, R_s2 0.2781, E512_s42 0.2262, E512_s1 0.2309, E512_s2 0.2231, H_10k_s42 0.2850, H_10k_s1 0.2807, H_10k_s2 0.2920, R_10k_s42 0.2808, R_10k_s1 0.2739, R_10k_s2 0.2819
+      H-R: held out +0.0118 [+0.0007, +0.0229]; all +0.0157 [+0.0104, +0.0214]
+      H-E512: held out +0.0605 [+0.0423, +0.0792]; all +0.0666 [+0.0579, +0.0760]
+      R-E512: held out +0.0487 [+0.0357, +0.0624]; all +0.0509 [+0.0423, +0.0594]
+      H_10k-R_10k: held out +0.0074 [-0.0104, +0.0228]; all +0.0085 [+0.0025, +0.0151]
+   M own (37 measures), held out / all: H 0.2512 / 0.2858; R 0.2308 / 0.2639; E512 0.1874 / 0.2161; H_10k 0.2482 / 0.2823; R_10k 0.2309 / 0.2631
+      per seed, held out: H_s42 0.2450, H_s1 0.2562, H_s2 0.2535, R_s42 0.2350, R_s1 0.2288, R_s2 0.2300, E512_s42 0.1750, E512_s1 0.1954, E512_s2 0.1880, H_10k_s42 0.2429, H_10k_s1 0.2506, H_10k_s2 0.2535, R_10k_s42 0.2350, R_10k_s1 0.2274, R_10k_s2 0.2303
+      H-R: held out +0.0205 [+0.0043, +0.0386]; all +0.0219 [+0.0136, +0.0298]
+      H-E512: held out +0.0638 [+0.0461, +0.0843]; all +0.0696 [+0.0602, +0.0796]
+      R-E512: held out +0.0433 [+0.0157, +0.0668]; all +0.0478 [+0.0374, +0.0587]
+      H_10k-R_10k: held out +0.0173 [+0.0028, +0.0334]; all +0.0191 [+0.0113, +0.0275]
+   adni_n4_96_codebatch_predict0_c512_20k_j3_aeenc_s1 step 20000: training terms {"global": 0.004}, top-1 new 0.991 (training 1.0), held-out InfoNCE 0.19; gpu None
+   adni_n4_96_codebatch_predict0_c512_20k_j3_aeenc_s2 step 20000: training terms {"global": 0.004}, top-1 new 1.0 (training 0.996), held-out InfoNCE 0.175; gpu None
+   adni_n4_96_codebatch_predict0_c512_20k_j3_aeenc_s42 step 20000: training terms {"global": 0.005}, top-1 new 0.996 (training 0.996), held-out InfoNCE 0.178; gpu None
+   adni_n4_96_codebatch_predict0_c512_20k_j3_aeenc_scanonly_s1 step 20000: training terms {"global": 0.006}, top-1 new 0.996 (training 0.996), held-out InfoNCE 0.057; gpu None
+   adni_n4_96_codebatch_predict0_c512_20k_j3_aeenc_scanonly_s2 step 20000: training terms {"global": 0.005}, top-1 new 1.0 (training 1.0), held-out InfoNCE 0.056; gpu None
+   adni_n4_96_codebatch_predict0_c512_20k_j3_aeenc_scanonly_s42 step 20000: training terms {"global": 0.006}, top-1 new 0.996 (training 1.0), held-out InfoNCE 0.055; gpu None
+   adni_n4_96_codebatch_predict0_c512_20k_j3_cmapenc_scanonly_s1 step 10000: training terms {"global": 0.007}, top-1 new 1.0 (training 0.998), held-out InfoNCE 0.031; gpu Tesla V100-SXM2-32GB, 32768 MiB
+   adni_n4_96_codebatch_predict0_c512_20k_j3_cmapenc_scanonly_s1 step 20000: training terms {"global": 0.007}, top-1 new 1.0 (training 0.993), held-out InfoNCE 0.03; gpu Tesla V100-SXM2-32GB, 32768 MiB
+   adni_n4_96_codebatch_predict0_c512_20k_j3_cmapenc_scanonly_s2 step 10000: training terms {"global": 0.007}, top-1 new 1.0 (training 0.996), held-out InfoNCE 0.031; gpu Tesla V100-SXM2-32GB, 32768 MiB
+   adni_n4_96_codebatch_predict0_c512_20k_j3_cmapenc_scanonly_s2 step 20000: training terms {"global": 0.005}, top-1 new 1.0 (training 1.0), held-out InfoNCE 0.033; gpu Tesla V100-SXM2-32GB, 32768 MiB
+   adni_n4_96_codebatch_predict0_c512_20k_j3_cmapenc_scanonly_s42 step 10000: training terms {"global": 0.01}, top-1 new 1.0 (training 0.996), held-out InfoNCE 0.035; gpu Tesla V100-SXM2-32GB, 32768 MiB
+   adni_n4_96_codebatch_predict0_c512_20k_j3_cmapenc_scanonly_s42 step 20000: training terms {"global": 0.005}, top-1 new 1.0 (training 0.996), held-out InfoNCE 0.03; gpu Tesla V100-SXM2-32GB, 32768 MiB
+
+ANSWER: NOT DECIDED AT THREE SEEDS

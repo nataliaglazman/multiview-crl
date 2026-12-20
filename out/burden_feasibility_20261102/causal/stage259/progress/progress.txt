@@ -1,33 +1,33 @@
-Stage 259, the trainer's own evaluations, read 19 Dec 20:42. Not the rule's reading: this decides nothing.
+Stage 259, the trainer's own evaluations, read 20 Dec 02:48. Not the rule's reading: this decides nothing.
 burden: linear R2 of lesion volume from the 8-unit code, test subjects, mean of T1 and FLAIR
 at 20,000 steps: complete or not by the rule's reading of stage 250's codes (kernel ridge, own parts)
 
 seed  at 20,000 steps   steps now   burden at 20,000   now    change   first at .75   weakest other factor: at 20,000 -> now
- s6   not complete      152,000         .598          .680    +.082   60,000         sulcal .809 -> temporal .391
- s7   complete          154,000         .836          .664    -.172   before         sulcal .808 -> brain .495
- s8   complete          152,000         .904          .841    -.064   before         sulcal .821 -> lr .491
- s9   not complete      152,000         .569          .278    -.292   -              sulcal .656 -> brain .187
- s10  complete          154,000         .904          .827    -.076   before         sulcal .736 -> temporal .517
- s11  not complete      134,000         .670          .245    -.424   -              sulcal .509 -> brain .245
- s12  not complete      132,000         .608          .441    -.167   -              sulcal .668 -> temporal .414
- s13  not complete      134,000         .719          .896    +.178   24,000         lr .643 -> lr .224
- s14  complete          154,000         .870          .765    -.105   before         sulcal .797 -> lr .571
- s15  not complete      132,000         .556          .710    +.154   28,000         sulcal .741 -> temporal .852
+ s6   not complete      182,000         .598          .652    +.054   60,000         sulcal .809 -> temporal .367
+ s7   complete          182,000         .836          .336    -.500   before         sulcal .808 -> brain .271
+ s8   complete          182,000         .904          .855    -.049   before         sulcal .821 -> lr .316
+ s9   not complete      182,000         .569          .194    -.375   -              sulcal .656 -> brain .191
+ s10  complete          182,000         .904          .781    -.123   before         sulcal .736 -> temporal .425
+ s11  not complete      164,000         .670          .272    -.397   -              sulcal .509 -> brain .111
+ s12  not complete      160,000         .608          .378    -.231   -              sulcal .668 -> temporal .294
+ s13  not complete      162,000         .719          .892    +.173   24,000         lr .643 -> lr .198
+ s14  complete          182,000         .870          .815    -.055   before         sulcal .797 -> brain .699
+ s15  not complete      162,000         .556          .706    +.150   28,000         sulcal .741 -> lr .488
 
-the 6 codes not complete at 20,000 steps: 1 now read burden at 0.75 or more; change since 20,000 steps s6 +.082, s9 -.292, s11 -.424, s12 -.167, s13 +.178, s15 +.154
-the 4 complete ones: change since 20,000 steps s7 -.172, s8 -.064, s10 -.076, s14 -.105
-yardstick: the complete codes' burden reading moves by 0.014 on average between two evaluations since 20,000 steps (largest 0.084, n 267)
+the 6 codes not complete at 20,000 steps: 1 now read burden at 0.75 or more; change since 20,000 steps s6 +.054, s9 -.375, s11 -.397, s12 -.231, s13 +.173, s15 +.150
+the 4 complete ones: change since 20,000 steps s7 -.500, s8 -.049, s10 -.123, s14 -.055
+yardstick: the complete codes' burden reading moves by 0.018 on average between two evaluations since 20,000 steps (largest 0.215, n 324)
 
 burden at each evaluation of the block that is running (2,000 steps apart), after the block ends reached
- s6   20k .598  40k .670  60k .762  80k .717  100k .674  120k .640 | .651 .637 .627 .652 .667 .680
- s7   20k .836  40k .916  60k .913  80k .837  100k .781  120k .709 | .684 .600 .639 .714 .679 .634 .664
- s8   20k .904  40k .921  60k .933  80k .914  100k .885  120k .764 | .839 .857 .826 .824 .828 .841
- s9   20k .569  40k .605  60k .586  80k .562  100k .574  120k .605 | .352 .426 .339 .465 .447 .278
- s10  20k .904  40k .935  60k .927  80k .892  100k .897  120k .871 | .886 .841 .828 .873 .840 .860 .827
- s11  20k .670  40k .689  60k .625  80k .643  100k .357  120k .369 | .201 .315 .216 .277 .292 .258 .245
- s12  20k .608  40k .570  60k .568  80k .422  100k .358  120k .437 | .469 .459 .453 .467 .419 .441
- s13  20k .719  40k .769  60k .781  80k .780  100k .806  120k .819 | .822 .823 .809 .839 .868 .874 .896
- s14  20k .870  40k .923  60k .893  80k .787  100k .722  120k .735 | .785 .780 .770 .797 .806 .779 .765
- s15  20k .556  40k .894  60k .888  80k .860  100k .809  120k .722 | .750 .704 .710 .671 .691 .710
+ s6   20k .598  40k .670  60k .762  80k .717  100k .674  120k .640  140k .633  160k .655 | .652
+ s7   20k .836  40k .916  60k .913  80k .837  100k .781  120k .709  140k .610  160k .548 | .336
+ s8   20k .904  40k .921  60k .933  80k .914  100k .885  120k .764  140k .846  160k .873 | .855
+ s9   20k .569  40k .605  60k .586  80k .562  100k .574  120k .605  140k .386  160k .433 | .194
+ s10  20k .904  40k .935  60k .927  80k .892  100k .897  120k .871  140k .879  160k .875 | .781
+ s11  20k .670  40k .689  60k .625  80k .643  100k .357  120k .369  140k .288  160k .238 | .345 .272
+ s12  20k .608  40k .570  60k .568  80k .422  100k .358  120k .437  140k .406 | .430 .400 .393 .380 .404 .429 .377 .424 .374 .378
+ s13  20k .719  40k .769  60k .781  80k .780  100k .806  120k .819  140k .881  160k .916 | .892
+ s14  20k .870  40k .923  60k .893  80k .787  100k .722  120k .735  140k .745  160k .784 | .815
+ s15  20k .556  40k .894  60k .888  80k .860  100k .809  120k .722  140k .719  160k .709 | .706
 
 written: out/burden_feasibility_20261102/causal/stage259/progress/progress.csv and progress.png

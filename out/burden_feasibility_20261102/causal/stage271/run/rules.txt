@@ -1,0 +1,44 @@
+stage 271: pairwise heads between parcels' frozen codes (rules: NOTES.md, 19 Dec 16:05)
+G271 H (oracle): 111 of 120 pairs recovered: passes its ceiling
+   described: with a .05 exclusion line 107 of 120
+   described: {"kinds": {"global": "5/7", "global+burden": "1/1", "global+temporal": "7/7", "global+thickness+sulcal": "77/84", "global+thickness+sulcal+temporal": "21/21"}, "missing": {"thickness": 6, "brain": 1}, "leaking": {"thickness": 2, "temporal": 1, "burden": 1}, "exclusion_reads": {"median": -0.0015192893243036742, "p90": 0.02737177514005786, "max": 0.18305218514115218, "share_at_or_above_.05": 0.058394160583941604, "share_at_or_above_.10": 0.029197080291970802}, "loss_median": 3.9632089138031006}
+G271 L (oracle): 92 of 120 pairs recovered: fails its ceiling
+   described: with a .05 exclusion line 49 of 120
+   described: {"kinds": {"global": "7/7", "global+burden": "1/1", "global+temporal": "7/7", "global+thickness+sulcal": "56/84", "global+thickness+sulcal+temporal": "21/21"}, "missing": {"thickness": 8, "brain": 2}, "leaking": {"temporal": 19, "burden": 4}, "exclusion_reads": {"median": 0.05645259894949772, "p90": 0.1253981610468457, "max": 0.1634853134822314, "share_at_or_above_.05": 0.6058394160583942, "share_at_or_above_.10": 0.1678832116788321}, "loss_median": null}
+   described O I: {"kinds": {"global": "0/7", "global+burden": "0/1", "global+temporal": "0/7", "global+thickness+sulcal": "51/84", "global+thickness+sulcal+temporal": "21/21"}, "missing": {"thickness": 5, "brain": 1}, "leaking": {"temporal": 25, "ventricle": 11, "sulcal": 12, "burden": 21, "thickness": 9}, "exclusion_reads": {"median": 0.12320726013807493, "p90": 0.30899437049173706, "max": 0.5299510713743569, "share_at_or_above_.05": 0.781021897810219, "share_at_or_above_.10": 0.5693430656934306}, "loss_median": 3.5633352994918823}
+   described O F: {"kinds": {"global": "0/7", "global+burden": "0/1", "global+temporal": "0/7", "global+thickness+sulcal": "8/84", "global+thickness+sulcal+temporal": "2/21"}, "missing": {"brain": 72, "thickness": 81, "temporal": 18, "sulcal": 31, "lr": 22, "burden": 1}, "leaking": {"temporal": 64, "ventricle": 15, "burden": 28, "thickness": 14, "sulcal": 15}, "exclusion_reads": {"median": 0.5243989170109712, "p90": 0.6905044884949587, "max": 0.7801180800080523, "share_at_or_above_.05": 1.0, "share_at_or_above_.10": 0.9927007299270073}, "loss_median": null}
+R271 H seed 166: a_all 0.575 (120 readable), a_U 0.071 (28 with U); described: 67 pairs with a .05 exclusion line
+   described I seed 166: a_all 0.600, a_U 0.000
+   described F seed 166: a_all 0.383, a_U 0.000
+R271 H seed 167: a_all 0.592 (120 readable), a_U 0.585 (41 with U); described: 62 pairs with a .05 exclusion line
+   described I seed 167: a_all 0.650, a_U 0.488
+   described F seed 167: a_all 0.267, a_U 0.000
+R271 H seed 168: a_all 0.550 (120 readable), a_U 0.250 (28 with U); described: 66 pairs with a .05 exclusion line
+   described I seed 168: a_all 0.625, a_U 0.286
+   described F seed 168: a_all 0.292, a_U 0.000
+R271 H seed 169: a_all 0.650 (120 readable), a_U 0.321 (28 with U); described: 78 pairs with a .05 exclusion line
+   described I seed 169: a_all 0.667, a_U 0.179
+   described F seed 169: a_all 0.217, a_U 0.000
+R271 H seed 170: a_all 0.550 (120 readable), a_U 0.500 (28 with U); described: 63 pairs with a .05 exclusion line
+   described I seed 170: a_all 0.500, a_U 0.393
+   described F seed 170: a_all 0.242, a_U 0.000
+R271 H: it does not
+   described C166 H: {"kinds": {"others": "69/91", "with g09": "2/15", "with g10": "0/14"}, "missing": {"sulcal": 35, "temporal": 3}, "leaking": {"ventricle": 11, "burden": 7}, "exclusion_reads": {"median": 0.09433130203800782, "p90": 0.12555735577827257, "max": 0.16709221924455686, "share_at_or_above_.05": 0.6904761904761905, "share_at_or_above_.10": 0.42857142857142855}, "loss_median": 4.065402030944824}
+   described C166 I: {"kinds": {"others": "71/91", "with g09": "1/15", "with g10": "0/14"}, "missing": {"sulcal": 33, "temporal": 1}, "leaking": {"ventricle": 14, "burden": 17}, "exclusion_reads": {"median": 0.18170478645052363, "p90": 0.23593152674710285, "max": 0.43729176196119046, "share_at_or_above_.05": 0.8333333333333334, "share_at_or_above_.10": 0.7380952380952381}, "loss_median": 3.383887529373169}
+   described C166 F: {"kinds": {"others": "46/91", "with g09": "0/15", "with g10": "0/14"}, "missing": {"sulcal": 68, "temporal": 22, "thickness": 18, "brain": 12, "lr": 1, "burden": 1}, "leaking": {"ventricle": 14, "burden": 28}, "exclusion_reads": {"median": 0.48111008454920623, "p90": 0.5619422712848785, "max": 0.5752718289202976, "share_at_or_above_.05": 1.0, "share_at_or_above_.10": 1.0}, "loss_median": null}
+R271p H: a_all 0.058 (120), a_U 0.064 (78): it does not
+   described: with a .05 exclusion line 7 of 120
+   described: {"kinds": {"global": "0/14", "global+burden": "0/1", "global+thickness+sulcal": "9/84", "global+thickness+sulcal+temporal": "0/21"}, "missing": {"brain": 55, "thickness": 88, "sulcal": 91, "temporal": 16, "lr": 24, "burden": 1}, "leaking": {"ventricle": 11, "burden": 2, "thickness": 1}, "exclusion_reads": {"median": 0.0023530175238967166, "p90": 0.10206087752689114, "max": 0.1478591100064861, "share_at_or_above_.05": 0.2421875, "share_at_or_above_.10": 0.109375}, "loss_median": 3.348940849304199}
+R271n H seed 166: a_all 0.583 (delta +0.008), a_U 0.036 (delta -0.036)
+R271n H seed 167: a_all 0.583 (delta -0.008), a_U 0.561 (delta -0.024)
+R271n H seed 168: a_all 0.583 (delta +0.033), a_U 0.321 (delta +0.071)
+R271n H seed 169: a_all 0.692 (delta +0.042), a_U 0.321 (delta +0.000)
+R271n H seed 170: a_all 0.575 (delta +0.025), a_U 0.429 (delta -0.071)
+R271n H: holds at ADNI's number of people (quoted with R271: it does not)
+R271m H seed 166: a_all 0.158 (delta -0.417), a_U 0.036 (delta -0.036)
+R271m H seed 167: a_all 0.425 (delta -0.167), a_U 0.317 (delta -0.268)
+R271m H seed 168: a_all 0.258 (delta -0.292), a_U 0.000 (delta -0.250)
+R271m H seed 169: a_all 0.325 (delta -0.325), a_U 0.143 (delta -0.179)
+R271m H seed 170: a_all 0.325 (delta -0.225), a_U 0.143 (delta -0.357)
+R271m H: does not (quoted with R271: it does not)
+R271 / R271p / R271n / R271m L: not read (L fails its ceiling)

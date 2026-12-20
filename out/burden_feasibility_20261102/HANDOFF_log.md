@@ -1939,3 +1939,56 @@ Entries are in the order they stood, which is not strictly by date. New entries 
   reduces it, not enough (.305), and gains anatomy (held-out M .276 / .231) and seed agreement (.966). The E512 rerun
   (K20) drops .384 against .467: one run's drop is about as noisy as rule B's margin. Rows 248, 249, the oldest
   uncited, moved to `HANDOFF_verdicts.md` (HANDOFF would pass 80 KB).
+- **19 Dec, 22:34.** Stage 272 claimed (22:13), rules written (about 22:20) and built (row 272;
+  `causal/stage272/NOTES.md`): stage 267's R runs (scan only) scored at their checkpoints every 2,000 steps and at the
+  step stage 267's early-stopping rule picks; no training. R's validation curve is flat from about 4,000 steps, so the
+  rule picks 8,000–16,000 steps, not 2,000–6,000 as it did for E512. 29 tests pass; the dry run passes. Not submitted:
+  one CPU job awaits the user's OK.
+- **19 Dec, 22:43.** Stage 272 submitted (the user: "Submit it"): `burden-s272`, one CPU job, running from 22:38. Seed
+  42's curve is lowest at step 8,000. Exports take about 85 s each, so the scoring should end about midnight;
+  `wait_s272.sh` (PID 3588822) copies back the aggregates and reads the rules.
+- **19 Dec, 23:02.** Stage 273 built (a desktop session forked from 2861382a; the user: "can you also test this", on a pasted
+  hybrid design: C's higher-resolution feature extractor on the scan alone, its map averaged to 6³, flatten, 512 units).
+  Rules 22:40, before any code. Arm H is stage 267 R's job with E's four convolutions replaced by C's backbone (465,762
+  weights against 427,184, but 7.8 times the multiply-adds); read against R with stage 267's rules. 17 tests pass, the copy
+  check passes (the flag off trains exactly as stage 267's copy; the export equals the trained network) and the dry run
+  passes. Three V100 jobs (`burden-s273-h-s{42,1,2}`, about 8–11 hours each) and one CPU scoring job wait for the user's OK.
+- **19 Dec, 23:58:** stage 271 read (desktop session a2ff1eda; rules 16:05, `causal/stage271/NOTES.md`). Gate: the
+  heads (InfoNCE plus 10 × alignment, \|S\| + 1 units) pass on oracle inputs, 111 of 120 pairs; CCA fails. R271: the
+  heads do not recover stage 171's codes' intersections (a_all .55–.65; a_U at most .50 in 4 of 5 seeds, seed 170
+  exactly on the line). They lose sulcal's weak own part and keep about .1 of g09's own ventricle and burden (post hoc:
+  neither borderline factors nor content the other blocks hold). R271p: nor the scan components' (7 of 120). R271n
+  holds at 1,121 subjects; R271m: does not survive remixing. Row 251, the oldest uncited, moved to
+  `HANDOFF_verdicts.md` (HANDOFF would pass 80 KB with row 271). Pairwise intersections on ADNI codes (Codex's
+  priority 4) would need their own rules and the user's OK. The PC's GPU and CPUs are free again.
+- **20 Dec, 00:10.** Stage 273 submitted (the user: "Submit it"). The first submission (19 Dec 23:53) was refused at
+  creation by Run:ai's admission webhook ("failed calling webhook anyworkload-controller.runai.svc … context deadline
+  exceeded"; pods 0/-, nothing ran), unlike 19 Dec's false "Failed" with a running pod. `resubmit_s273.sh` checked that
+  nothing ran, deleted only the three refused jobs and resubmitted them at 23:59. All three train on V100-32GB at 1.5 s a
+  step, each log naming the hybrid (465,762 weights, 13,824 → 512); done about 09:00, rules about 10:00 (`wait_s273.sh`, PID
+  3618195).
+- **20 Dec, 00:23.** Stage 272 read (row 272; `causal/stage272/NOTES.md`, "Results"). Every gate passes. Scan only
+  with early stopping still memorises: median drop .180 (stops at 8,000 / 16,000 / 8,000 steps) against E512's .467
+  and its own step 20,000's .305; it reduces it, not enough, with anatomy gains against E512 (held-out M .281 / .232)
+  and none lost against step 20,000. No checkpoint, even step 2,000 (.047), has every seed under d*.
+- **20 Dec, 09:49.** Stage 259 read (session 097eb1a4; row 259; `causal/stage259/NOTES.md`, "The reading"). All 90
+  blocks were done at 09:04 (74 on CREATE in 32 hours, one start; its follow-up job trained nothing). The watcher
+  scored 09:06–09:34; the 270 copied files have CREATE's sha256. Gates G1–G4 pass. **Rule R259: C4 stands, with both
+  controls. 7 of 10 complete at 200,000 steps on 20,000 subjects (linear 0 of 10),** against 4 of 10 at 20,000 steps
+  and the reference's 6 of 10. Described: the three failures lack burden's own part and never moved; the codes pass
+  their best (linear readouts fall from 60,000 steps, other factors' own parts from 140,000); no memorising; 7 of 10
+  leaves a rate of .9 possible (7.0%). Draft A of C4 is in the notes with its numbers; `paper/CLAIMS.md` is not
+  edited. By the rules nothing more is trained. The two Run:ai jobs stay suspended and the stage's tree stays on
+  CREATE's scratch (47 GB) until the user says. Run:ai's login on aicheadnode has expired (the user's to renew).
+- **20 Dec, 10:23.** Stage 273 read (row 273; `causal/stage273/NOTES.md`, "Results"). It finished at 07:48 (training
+  23:59 to 07:28, one pod each). Every gate passes. **Not decided at three seeds.** The hybrid (C's backbone averaged
+  to 6³, flatten, 512 units) on the scan alone memorises like R (median drop .278 against .305) and its seeds agree
+  like R's (a .962 against .966). It reads a little more anatomy (held-out M +.012 whole, +.020 own; both intervals
+  above 0, both under rule A's .03, so unresolved). As expected. Described: every H seed reads more than every R seed
+  on both tables; of H's gain over E512 (+.061 / +.064), dropping the residual channel gives +.049 / +.043. Row 253,
+  the oldest uncited, moved to `HANDOFF_verdicts.md` to keep HANDOFF under 80 KB.
+- 20 Dec 10:25: stage 274 built (desktop session 2861382a): scan-only E512 with a smaller readout, G (2 × 2 × 2 averages
+  to 3³, then one linear map) and S (one network shared by every cell, then the average). Copy check, check96, 17 scorer
+  tests and a dry run of `submit_s274.sh` pass. A writer outside this session added scripts to the folder at 10:19; this
+  session's scorer replaced theirs at 10:20; the user kept this session's scorer ("Keep yours, redo tests"), tests redone.
+  Nothing submitted. Row 254, the oldest uncited, moved to `HANDOFF_verdicts.md` to keep HANDOFF under 80 KB.

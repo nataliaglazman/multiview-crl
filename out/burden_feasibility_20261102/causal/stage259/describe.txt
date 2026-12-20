@@ -1,0 +1,98 @@
+== 1. What each code keeps: kernel readout of the seven own parts, R2 per own part (T1 / FLAIR),
+   then the directions below .40 of the own-parts spectrum in each view
+    20k s6     -     brain 0.99/0.99 ventr 0.91/0.86 burde -0.04/-0.02 thick 0.91/0.89 tempo 0.94/0.93 lr 0.96/0.94 sulca 0.81/0.84 | below .40: 1/1
+    20k s7  complete brain 0.99/0.98 ventr 0.89/0.86 burde 0.61/0.59 thick 0.89/0.86 tempo 0.93/0.92 lr 0.94/0.93 sulca 0.77/0.83 | below .40: 0/0
+    20k s8  complete brain 0.99/0.98 ventr 0.92/0.89 burde 0.67/0.68 thick 0.89/0.88 tempo 0.92/0.93 lr 0.94/0.93 sulca 0.83/0.79 | below .40: 0/0
+    20k s9     -     brain 0.98/0.98 ventr 0.88/0.86 burde 0.20/0.23 thick 0.87/0.88 tempo 0.90/0.91 lr 0.94/0.94 sulca 0.55/0.61 | below .40: 1/1
+    20k s10 complete brain 0.98/0.98 ventr 0.90/0.85 burde 0.66/0.66 thick 0.87/0.89 tempo 0.93/0.91 lr 0.95/0.94 sulca 0.78/0.81 | below .40: 0/0
+    20k s11    -     brain 0.99/0.98 ventr 0.84/0.83 burde 0.43/0.42 thick 0.86/0.83 tempo 0.92/0.89 lr 0.94/0.94 sulca 0.38/0.44 | below .40: 1/1
+    20k s12    -     brain 0.98/0.98 ventr 0.84/0.81 burde -0.05/-0.03 thick 0.85/0.85 tempo 0.89/0.91 lr 0.93/0.93 sulca 0.69/0.78 | below .40: 1/1
+    20k s13    -     brain 0.99/0.99 ventr 0.89/0.85 burde 0.37/0.35 thick 0.87/0.89 tempo 0.85/0.85 lr 0.86/0.86 sulca 0.81/0.84 | below .40: 1/1
+    20k s14 complete brain 0.99/0.99 ventr 0.90/0.87 burde 0.64/0.67 thick 0.90/0.87 tempo 0.93/0.92 lr 0.95/0.95 sulca 0.81/0.83 | below .40: 0/0
+    20k s15    -     brain 0.98/0.98 ventr 0.90/0.88 burde 0.12/0.15 thick 0.87/0.86 tempo 0.89/0.91 lr 0.94/0.94 sulca 0.72/0.77 | below .40: 1/1
+
+   120k s6  complete brain 0.99/0.99 ventr 0.92/0.93 burde 0.75/0.77 thick 0.94/0.94 tempo 0.76/0.79 lr 0.96/0.96 sulca 0.89/0.92 | below .40: 0/0
+   120k s7  complete brain 0.99/0.99 ventr 0.94/0.94 burde 0.74/0.76 thick 0.93/0.93 tempo 0.96/0.96 lr 0.97/0.97 sulca 0.91/0.93 | below .40: 0/0
+   120k s8  complete brain 0.98/0.98 ventr 0.94/0.94 burde 0.78/0.80 thick 0.93/0.93 tempo 0.96/0.96 lr 0.97/0.97 sulca 0.92/0.93 | below .40: 0/0
+   120k s9     -     brain 0.97/0.97 ventr 0.85/0.85 burde 0.29/0.28 thick 0.89/0.87 tempo 0.88/0.88 lr 0.88/0.89 sulca 0.42/0.46 | below .40: 1/1
+   120k s10 complete brain 0.99/0.99 ventr 0.93/0.93 burde 0.75/0.78 thick 0.95/0.95 tempo 0.84/0.86 lr 0.97/0.97 sulca 0.90/0.92 | below .40: 0/0
+   120k s11    -     brain 0.81/0.78 ventr 0.89/0.88 burde 0.30/0.30 thick 0.85/0.87 tempo 0.80/0.82 lr 0.92/0.92 sulca 0.40/0.41 | below .40: 1/1
+   120k s12    -     brain 0.95/0.93 ventr 0.86/0.85 burde -0.12/-0.13 thick 0.72/0.72 tempo 0.83/0.80 lr 0.78/0.77 sulca 0.86/0.89 | below .40: 1/1
+   120k s13 complete brain 0.99/0.99 ventr 0.95/0.94 burde 0.74/0.75 thick 0.94/0.94 tempo 0.96/0.96 lr 0.78/0.79 sulca 0.90/0.93 | below .40: 0/0
+   120k s14 complete brain 0.99/0.99 ventr 0.95/0.94 burde 0.77/0.80 thick 0.94/0.94 tempo 0.96/0.95 lr 0.92/0.93 sulca 0.89/0.93 | below .40: 0/0
+   120k s15 complete brain 0.99/0.99 ventr 0.94/0.93 burde 0.76/0.79 thick 0.92/0.94 tempo 0.96/0.95 lr 0.94/0.94 sulca 0.91/0.93 | below .40: 0/0
+
+   200k s6  complete brain 0.99/0.99 ventr 0.94/0.94 burde 0.70/0.73 thick 0.92/0.92 tempo 0.62/0.62 lr 0.95/0.96 sulca 0.85/0.88 | below .40: 0/0
+   200k s7  complete brain 0.79/0.79 ventr 0.91/0.92 burde 0.69/0.68 thick 0.91/0.90 tempo 0.92/0.93 lr 0.94/0.94 sulca 0.87/0.91 | below .40: 0/0
+   200k s8  complete brain 0.99/0.99 ventr 0.95/0.94 burde 0.79/0.82 thick 0.94/0.94 tempo 0.95/0.95 lr 0.68/0.70 sulca 0.93/0.94 | below .40: 0/0
+   200k s9     -     brain 0.79/0.80 ventr 0.75/0.75 burde 0.19/0.23 thick 0.85/0.86 tempo 0.64/0.64 lr 0.92/0.92 sulca 0.49/0.47 | below .40: 1/1
+   200k s10 complete brain 0.98/0.98 ventr 0.91/0.91 burde 0.76/0.79 thick 0.88/0.89 tempo 0.65/0.69 lr 0.96/0.96 sulca 0.91/0.92 | below .40: 0/0
+   200k s11    -     brain 0.80/0.80 ventr 0.88/0.88 burde 0.22/0.22 thick 0.83/0.84 tempo 0.68/0.72 lr 0.79/0.76 sulca 0.40/0.43 | below .40: 1/1
+   200k s12    -     brain 0.87/0.89 ventr 0.89/0.88 burde -0.12/-0.13 thick 0.91/0.91 tempo 0.75/0.76 lr 0.79/0.81 sulca 0.85/0.88 | below .40: 1/1
+   200k s13 complete brain 0.99/0.99 ventr 0.95/0.94 burde 0.78/0.81 thick 0.93/0.92 tempo 0.96/0.96 lr 0.80/0.81 sulca 0.93/0.93 | below .40: 0/0
+   200k s14 complete brain 0.92/0.92 ventr 0.94/0.94 burde 0.72/0.75 thick 0.92/0.92 tempo 0.96/0.96 lr 0.96/0.96 sulca 0.91/0.94 | below .40: 0/0
+   200k s15 complete brain 0.98/0.98 ventr 0.91/0.89 burde 0.60/0.64 thick 0.94/0.93 tempo 0.94/0.94 lr 0.72/0.75 sulca 0.90/0.90 | below .40: 0/0
+
+   the last direction of every spectrum repeats a.json within 1e-6
+    20k complete     n=4 mean R2 brain 0.99 ventr 0.89 burde 0.65 thick 0.88 tempo 0.93 lr 0.94 sulca 0.81
+    20k not complete n=6 mean R2 brain 0.99 ventr 0.86 burde 0.18 thick 0.87 tempo 0.90 lr 0.93 sulca 0.69 | weakest own part: burden, burden, sulcal, burden, burden, burden
+   120k complete     n=7 mean R2 brain 0.99 ventr 0.94 burde 0.77 thick 0.94 tempo 0.92 lr 0.93 sulca 0.91
+   120k not complete n=3 mean R2 brain 0.90 ventr 0.86 burde 0.15 thick 0.82 tempo 0.84 lr 0.86 sulca 0.58 | weakest own part: burden, burden, burden
+   200k complete     n=7 mean R2 brain 0.95 ventr 0.93 burde 0.73 thick 0.92 tempo 0.86 lr 0.86 sulca 0.91
+   200k not complete n=3 mean R2 brain 0.83 ventr 0.84 burde 0.10 thick 0.87 tempo 0.70 lr 0.83 sulca 0.59 | weakest own part: burden, burden, burden
+   the same seeds through training: the codes complete at 200,000 steps, then the others
+   complete at 200k     n=7 at  20k: brain 0.99 ventr 0.88 burde 0.44 thick 0.88 tempo 0.91 lr 0.93 sulca 0.80
+   complete at 200k     n=7 at 120k: brain 0.99 ventr 0.94 burde 0.77 thick 0.94 tempo 0.92 lr 0.93 sulca 0.91
+   complete at 200k     n=7 at 200k: brain 0.95 ventr 0.93 burde 0.73 thick 0.92 tempo 0.86 lr 0.86 sulca 0.91
+   not complete at 200k n=3 at  20k: brain 0.98 ventr 0.84 burde 0.20 thick 0.86 tempo 0.91 lr 0.94 sulca 0.57
+   not complete at 200k n=3 at 120k: brain 0.90 ventr 0.86 burde 0.15 thick 0.82 tempo 0.84 lr 0.86 sulca 0.58
+   not complete at 200k n=3 at 200k: brain 0.83 ventr 0.84 burde 0.10 thick 0.87 tempo 0.70 lr 0.83 sulca 0.59
+
+== 2. The trainer's own evaluations at each block end (linear readouts from the 8-unit code, test subjects,
+   mean of T1 and FLAIR). gap: burden read from the pooled features that feed the code. r: the two views' codes.
+   all ten seeds
+      steps      burden     brain ventricle thickness  temporal        lr    sulcal       gap         r
+       20k        0.723     0.941     0.918     0.922     0.930     0.887     0.754     0.872     0.989
+       40k        0.789     0.942     0.935     0.929     0.946     0.889     0.815     0.928     0.993
+       60k        0.787     0.943     0.923     0.925     0.903     0.884     0.791     0.935     0.994
+       80k        0.741     0.921     0.887     0.913     0.813     0.826     0.769     0.933     0.993
+      100k        0.686     0.849     0.843     0.820     0.749     0.738     0.730     0.934     0.992
+      120k        0.667     0.832     0.831     0.783     0.677     0.689     0.725     0.935     0.991
+      140k        0.639     0.737     0.765     0.731     0.635     0.698     0.725     0.936     0.990
+      160k        0.641     0.684     0.754     0.773     0.662     0.686     0.739     0.934     0.992
+      180k        0.591     0.672     0.689     0.731     0.643     0.691     0.737     0.936     0.992
+      200k        0.567     0.678     0.692     0.712     0.602     0.640     0.743     0.937     0.992
+   complete at 200k [6, 7, 8, 10, 13, 14, 15]
+      steps      burden     brain ventricle thickness  temporal        lr    sulcal       gap         r
+       20k        0.770     0.942     0.919     0.922     0.931     0.876     0.800     0.891     0.988
+       40k        0.861     0.943     0.938     0.932     0.946     0.875     0.871     0.958     0.993
+       60k        0.871     0.946     0.937     0.926     0.940     0.880     0.870     0.967     0.993
+       80k        0.827     0.944     0.934     0.927     0.899     0.868     0.845     0.970     0.996
+      100k        0.796     0.941     0.925     0.925     0.829     0.843     0.801     0.972     0.995
+      120k        0.751     0.928     0.905     0.917     0.750     0.759     0.781     0.972     0.995
+      140k        0.759     0.902     0.877     0.883     0.750     0.690     0.792     0.974     0.995
+      160k        0.766     0.820     0.860     0.881     0.770     0.676     0.809     0.975     0.995
+      180k        0.719     0.781     0.790     0.829     0.759     0.675     0.811     0.975     0.995
+      200k        0.695     0.793     0.807     0.799     0.706     0.626     0.804     0.975     0.995
+   not complete at 200k [9, 11, 12]
+      steps      burden     brain ventricle thickness  temporal        lr    sulcal       gap         r
+       20k        0.616     0.940     0.915     0.923     0.929     0.913     0.646     0.829     0.990
+       40k        0.622     0.941     0.926     0.922     0.948     0.921     0.686     0.857     0.994
+       60k        0.593     0.937     0.891     0.922     0.815     0.893     0.606     0.861     0.995
+       80k        0.542     0.868     0.778     0.881     0.614     0.729     0.592     0.846     0.986
+      100k        0.429     0.633     0.653     0.574     0.564     0.492     0.564     0.845     0.985
+      120k        0.470     0.606     0.658     0.469     0.507     0.525     0.595     0.847     0.982
+      140k        0.360     0.352     0.503     0.376     0.366     0.716     0.569     0.847     0.977
+      160k        0.350     0.368     0.508     0.522     0.411     0.709     0.575     0.840     0.985
+      180k        0.292     0.419     0.453     0.500     0.372     0.727     0.564     0.846     0.985
+      200k        0.269     0.412     0.424     0.509     0.362     0.672     0.599     0.848     0.985
+
+== 3. Chance (n2k: the reference, 2,000 subjects at 20,000 steps; the same seeds)
+   complete: 7 of 10 at 200,000 steps on 20,000 subjects, 6 of 10 in the reference; against the reference gained [7, 8, 14], lost [11, 12]
+      the two counts against each other: Fisher two-sided p = 1.00; paired sign test p = 1.00
+      exact 95% interval for the rate at 200,000 steps: 0.35 to 0.93
+      chance of this many or fewer if the true rate were .9: 0.0702; .8: 0.322; .7: 0.617
+   holds: 0 of 10 at 200,000 steps on 20,000 subjects, 5 of 10 in the reference; against the reference gained [], lost [6, 10, 11, 12, 13]
+      the two counts against each other: Fisher two-sided p = 0.03; paired sign test p = 0.06
+      exact 95% interval for the rate at 200,000 steps: 0.00 to 0.31
+      chance of this many or fewer if the true rate were .9: 0.0000; .8: 0.000; .7: 0.000

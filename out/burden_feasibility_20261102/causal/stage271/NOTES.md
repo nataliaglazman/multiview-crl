@@ -217,3 +217,19 @@ it stands, and the stage's row in section 8 of `HANDOFF.md` changes with it.
   - a_all / a_U per seed (Δ against 2,000 subjects): 166 .583 / .036 (+.008 / −.036), 167 .583 / .561 (−.008 /
     −.024), 168 .583 / .321 (+.033 / +.071), 169 .692 / .321 (+.042 / .000), 170 .575 / .429 (+.025 / −.071).
   - Every Δ is within ±.071, so fewer subjects change nothing. The heads do as badly at 1,121 subjects as at 2,000.
+- **R271m, the codes remixed by a flow (19 Dec 23:57; `run/Cm*_H_s*.json`): does not survive remixing, quoted with
+  R271's "does not".**
+  - a_all / a_U per seed (Δ against C): 166 .158 / .036 (−.417 / −.036), 167 .425 / .317 (−.167 / −.268), 168
+    .258 / .000 (−.292 / −.250), 169 .325 / .143 (−.325 / −.179), 170 .325 / .143 (−.225 / −.357). Every seed has a
+    Δ at or below −.20.
+  - Seed 166, head seed 0, against C: sulcal is missed in 78 pairs (35), temporal in 29 (3). Ventricle leaks in 14
+    pairs (11), burden in 21 (7). The exclusion reads' median is .134 (.094), and 83% are at .10 or more (43%).
+  - The remixed inputs also read less themselves: their weakest read of sulcal has median .27 (C .43), of temporal
+    .53 (.70). m is read on them, so the Δ is the heads' loss beyond the inputs' own.
+  - The expectation said H would survive: wrong.
+- **In one line (20 Dec 00:00).** Trained between two parcels' frozen inputs, the heads (InfoNCE plus an alignment
+  term) find Yao et al.'s intersection on clean curved inputs (the oracle gate). They do not find it on stage 171's
+  codes, on the parcels' scan components or on remixed codes. They keep the strongest shared directions, lose weak
+  shared parts (sulcal's own part) and keep about .1 of g09's own ventricle and burden, the same way in every seed.
+  CCA fails the gate, and InfoNCE alone leaks. Stage 171's blocks carry whole-brain content through their residual
+  channel, so most pairs share the same five factors and Codex's table holds for the scans, not the codes.

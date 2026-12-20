@@ -1,0 +1,14 @@
+copy e881358e74d9 export274 9be5c7821dcb job_train.sh 9dc5238864f6 | stage 267's copy cee2a4d38d02 export228 e39d2e2c8bc3 adni_width (cluster) 04369a9e05ec | stand-in training rows 64, steps 6
+job_train.sh: G and S are stage 267 R's flags plus --readout grid3 / shared: True
+flat (R's flags): largest difference from stage 267's copy 0; report history equal True (effective rank's largest relative gap 0.0e+00); no readout line True; batches with [1] channel(s); the InfoNCE with gradient at 6 of 6 steps
+G: the start's 16 convolution tensors are R's True; readout weights 262,656 (rules at edge 96: 885,248; here edge 64: 262,656); readout line readout: grid3, 262,656 weights; batches with [1] channel(s); the InfoNCE with gradient at 6 of 6 steps; convolutions moved True
+S: the start's 16 convolution tensors are R's True; readout weights 295,936 (rules at edge 96: 295,936; here edge 64: 295,936); readout line readout: shared, 295,936 weights; batches with [1] channel(s); the InfoNCE with gradient at 6 of 6 steps; convolutions moved True
+what the readout sees (largest code change: inside-block change with block means kept | cells shuffled): R 1.9 | 2.5; G 1.8e-07 | 1.1; S 0.15 | 3e-08
+refused: --readout grid3 without --backbone ae True; --readout shared without it True
+export, R final: codes (2, 32, 512), finite True; equal to the trained encoders on clean scans True (largest difference 0); IDs in order True
+export, G final: codes (2, 32, 512), finite True; equal to the trained encoders on clean scans True (largest difference 0); IDs in order True
+export, S final: codes (2, 32, 512), finite True; equal to the trained encoders on clean scans True (largest difference 0); IDs in order True
+export, G step 3: codes (2, 32, 512), finite True; equal to the trained encoders on clean scans True (largest difference 0); IDs in order True
+export, S step 3: codes (2, 32, 512), finite True; equal to the trained encoders on clean scans True (largest difference 0); IDs in order True
+export on R's run: export274 gives stage 228's export228 codes and IDs exactly True
+CHECK COPY 274 PASSES

@@ -124,3 +124,116 @@
 - Rule A level or unresolved on both tables (Δ_A between −.01 and +.03), so "no better" or "unresolved". A gain on one
   table would not surprise me; a cost would.
 - Rule M memorised or partly (median drop .20–.40); rule B no difference; rule S no different (a .94–.97).
+
+#### Runs as
+
+- Three V100-32GB training jobs (about 8–11 hours each: C's network took 10.5 hours on a V100 in stage 220, with the
+  prediction term's extra pass, which H does not have), then one CPU scoring job (about an hour). Only aggregates come
+  back. The submission needs the user's OK.
+
+#### Built (19 Dec, 23:02; nothing submitted)
+
+- **Files** (sha256, first 12 characters): `warm.py` df8a8a58ebc4 (stage 267's copy plus `--hybrid`; `diff` against
+  stage 267's shows only it), `export273.py` acbec2fc5278 (stage 228's export with this stage's `warm.py`, whose loader
+  rebuilds the hybrid and loads every weight strictly), `job_train.sh` 81fd3633095e (refuses any other `warm.py` or
+  `export273.py`; exports nothing unless the log names the hybrid at its sizes), `job_s273_score.sh` 72171ab1778c,
+  `score273.py` 9b47e4c37d69, `submit_s273.sh` ba60b0807c74, `wait_s273.sh` 4a395d04c3ed, `check_copy273.py`
+  5e09a0467281, `test_score273.py` dcfe77996854.
+- **Tests: 17 pass.** The rule words and the reading (every word); gate R_R's values against stage 267's
+  `score.json`; gate L; the paths against stages 251, 260 and 267 and the job script; end to end on stand-in exports
+  (the cluster's `score()` with a stand-in anatomy block, then the rules at the stand-in's own gates, the real gates
+  refusing the stand-in, gate T with one H seed, gate L dropping a seed, gate R_S's fallback).
+- **Copy check** (`check_copy273.txt`: CHECK COPY 273 PASSES; synthetic stand-in bank at 64³, 64 training rows, 6
+  steps):
+  - With R's flags and with E512's, this copy and stage 267's leave the same weights (difference 0) and the same
+    report history.
+  - H's start: both views' backbones are C's untrained backbone for the seed, with one input channel; the linear map
+    is the seed's draw; every other tensor is the trainer's usual build; the build moves no global random state.
+  - The block average equals `nn.AvgPool3d` exactly in float64; in float32 it differs by 1.4 × 10⁻⁶ (3 × 10⁻⁷ of the
+    largest average), from the order of summation. The first try compared float32 within 10⁻⁶ absolute and failed on
+    that line alone; the check now compares in float64, and float32 relative to the averages' size.
+  - The trainer's line names the network; at edge 96 it prints "465762 weights … 13824 -> 512", which the job's
+    pattern matches.
+  - Batches carry one channel; the InfoNCE trains at every step; the weights move.
+  - `--hybrid` is refused without `--backbone ae` and with `--residual`, `--cut-residual`, `--shared-encoder`,
+    `--vicreg` or `--recon-only`.
+  - H's final export and a checkpoint's equal the trained encoders on clean scans (difference 0), IDs in order. An R
+    run exported by `export273.py` equals its export by stage 228's `export228.py`, array for array. The curve script
+    writes every evaluation.
+- **Dry run** (`DRY=1 bash submit_s273.sh`, 23:00): every check passes (tests; checksums; the cluster's `warm.py`,
+  `adni_width.py`, the measures, `code_audit.py`, `stage187/`; R's, E512's and ae512's exports; no stage 273 run, folder
+  or job; Run:ai logged in). It would copy five files to the cluster's `stage273/`, submit `burden-s273-h-s{42,1,2}`
+  (V100, 8 cores each) and start `wait_s273.sh`.
+- **Choices made in the build, not in the rules above:**
+  - the 4 × 4 × 4 average is a reshape and a mean (equal to `nn.AvgPool3d`; its gradient sums in a fixed order);
+  - gate R_S reads R's a from the H–R cell, or from the R–E512 cell if H has fewer than two seeds;
+  - the watcher scores only if two H seeds are done (gate T).
+
+#### Submitted (19 Dec 23:53, again 23:59; the user: "Submit it")
+
+- **First try refused (23:53).** `submit_s273.sh` passed every check, copied the five files and submitted the three
+  jobs, but Run:ai's admission webhook refused all three at creation: "failed calling webhook
+  anyworkload-controller.runai.svc … context deadline exceeded" (phase Failed, pods 0/-, no pod, no log). Nothing ran.
+  This is the cluster's fault, not the job's; it differs from 19 Dec's false "Failed" (stage 267), where the pod ran
+  (Running Pods 1/1). The watcher (PID 3615388) was stopped after one poll (its log is `wait_first.log`).
+- **Resubmitted (23:59)** with `resubmit_s273.sh` (16b474b0bbbe; stage 205's resubmit, adapted): it checked that the
+  cluster's `stage273/` files are the PC's, that the old watcher was stopped, that the three jobs were the refused ones
+  and that nothing of stage 273 existed (no run folder, log or DONE file); deleted only those three; resubmitted the
+  same three commands; restarted `wait_s273.sh` (PID 3618195, log `wait.log`).
+- **First check (00:08):** all three run on V100-SXM2-32GB (one pod each) with `warm.py` df8a8a58ebc4. Each log has the
+  hybrid line gate N wants ("465762 weights … one linear map 13824 -> 512; edge 96 code units 512"). 1.5 s a step after
+  the first 50 (1.95), so about 8.5 hours of training: done about 08:30–09:00, the rules read about 10:00.
+- Described, from the logs: the untrained hybrid already matches the two views of a validation person at top-1
+  .81–.86 at step 0. The training InfoNCE is 2.20–2.32 at step 50 and .74–.76 at step 100.
+
+#### Results (read 20 Dec 07:48; `rules.txt`, `rules.json`, `score.json`)
+
+- **Run:** three V100-SXM2-32GB jobs, 23:59 to 07:28: one pod each, each log's single start at 23:59:54, steps never
+  went back. Speed: 1.95 s a step for the first 50, then 1.07–1.09 s (seed 1, done 06:02) or 1.33 s (seeds 42 and 2,
+  done 07:28), against R's 0.79–0.83 s in stage 267. That is 1.3–1.7 times slower, not the 7.8 times the multiply-adds
+  suggest. Scoring took one CPU job, 07:29–07:47. No file copied back holds a subject ID (the scoring job checks).
+- **Gates: all pass.**
+  - L: training InfoNCE 2.23 / 2.32 / 2.20 at step 50, .005 / .007 / .005 at step 20,000.
+  - T: three H seeds, three R seeds.
+  - N: each log names the hybrid (465,762 weights; 13,824 → 512) and each export loaded strictly.
+  - R_R exact: drops .273788 / .309993 / .304695, a .965500, held-out M .276294 / .230751.
+  - A: ae512 not memorised (median drop .008).
+- **Rule M: memorised.** Own part, training people → new people: .471 → .193, .454 → .196, .488 → .204. Drops .278 /
+  .257 / .284; memorised shares .59 / .57 / .58.
+- **Rule B: no difference.** Δ_B = .305 − .278 = +.027.
+- **Rule A: unresolved on both tables.**
+  - Whole table: Δ_A = +.0118 [+.0007, +.0229] (M .288 against .276).
+  - Own parts: Δ_A = +.0205 [+.0043, +.0386] (M .251 against .231).
+  - Both intervals sit above 0, but neither point reaches .03. The whole table misses "level" by .002.
+- **Rule S: no different.** D = −.0035 [−.0047, −.0027] (a .962 against .966).
+- **Reading: unresolved. Answer: not decided at three seeds.** As expected: Δ_A between −.01 and +.03 on both tables;
+  memorised at a median drop of .278 (expected .20–.40); B no difference; a .962 (expected .94–.97).
+
+Described (no rule):
+
+- **Per seed, held out.** Whole table: H .285 / .288 / .291, R .279 / .272 / .278. Own parts: H .245 / .256 / .254,
+  R .235 / .229 / .230. Every H seed reads more than every R seed on both tables. No rule counts this; it only says
+  the small gain does not come from one seed.
+- **Against E512 (scan plus residual channel).** H − E512 is +.061 [+.042, +.079] whole and +.064 [+.046, +.084] own.
+  R − E512 is +.049 / +.043 (stage 267's). The two parts add up exactly: of H's gain over E512, 80% (whole) and 68%
+  (own) come from dropping the residual channel (stage 267), and the rest from the network.
+- **Memorisation beyond rule M.** H's own part is larger on training people (.45–.49 against R's .39–.45) and keeps
+  more on new people (.19–.20 against .11–.14), so its memorised share is lower (.57–.59 against .69–.73). Its whole
+  code keeps more on new people (.876–.882 → .751–.769, against R's .883–.910 → .726–.733).
+- **Step 10,000.** H already reads as at step 20,000 (held-out M .286 / .248); so does R (.279 / .231). H_10k − R_10k
+  is +.007 [−.010, +.023] whole and +.017 [+.003, +.033] own. But H memorises earlier: its median drop at step 10,000
+  is .249 (partly; seed 42's share .48), against R's .123. From step 10,000 to 20,000, R's drop climbs to H's level and
+  H's hardly moves (.249 → .278).
+- **Seed agreement.** a: H .962, R .966, E512 .917. Cross-arm top-20 a: H → R .930, R → H .899.
+- **Participation ratio.** H 61–63, R 47–49, E512 74–81.
+- **Training.** Held-out InfoNCE at step 20,000: H .030 / .030 / .033, against R's .055–.057 and E512's .175–.190.
+  Top-1 among new people is 1.0. The lowest held-out loss falls at steps 16,000 / 18,000 / 18,000. At step 0, before
+  any training, the hybrid matched a validation person's two views at top-1 .81–.86.
+- **The plain explanations named before the results:**
+  - Rerun noise: the anatomy gains (+.012, +.021) are larger than an identical rerun's change (+.004, −.001) but
+    smaller than rule A's .03. Δ_B (+.027) is well inside the rerun's .083.
+  - "The code is simply fitted less" does not apply: H fits more, with a lower held-out InfoNCE and a higher
+    participation ratio than R.
+  - Fixed averaging and per-scan normalization: neither cost anatomy, and memorisation is unchanged.
+  - The ReZero start: H at step 10,000 already reads as at step 20,000.
+  - More compute at the same size: the gain is small. Whatever its size, it would not single out C's layers.

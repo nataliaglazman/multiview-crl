@@ -1,4 +1,4 @@
-### Stage 272: does scan-only E512 with early stopping stop memorising? (no training; claimed 19 Dec 22:13, rules written 19 Dec about 22:40, before this stage's code or any of its exports; desktop session 2861382a; the user's words: "Set it up", on the offer "Test scan-only input with early stopping, scoring its saved checkpoints (no retraining)?")
+### Stage 272: does scan-only E512 with early stopping stop memorising? (no training; claimed 19 Dec 22:13, rules written 19 Dec about 22:20, before this stage's code or any of its exports; desktop session 2861382a; the user's words: "Set it up", on the offer "Test scan-only input with early stopping, scoring its saved checkpoints (no retraining)?")
 
 - **Why.**
   - Stage 267 tried four changes to E512 one at a time (E512: stage 251's 512-unit InfoNCE on the autoencoder's
@@ -152,3 +152,80 @@
 - One CPU job (16 cores): thirty exports, then the scoring. Only aggregates come back. Writes `stage272/` (the code)
   and `adni/stage272/` (checkpoint folders whose `model.pt` links to the run's checkpoint, exports, curves, scores) on
   the cluster; stage 267's folders are only read. The submission needs the user's OK.
+
+#### Built (19 Dec, 22:34; nothing submitted)
+
+- **Files** (sha256, first 12 characters): `score272.py` acdae232158c (stage 267's scorer adapted: sides E512, R at each
+  checkpoint, R_stop and ae512; the two readings; gate R_R; the export-step check and the export comparison),
+  `test_score272.py` e47dbfb0f9e8, `job_s272.sh` 96e0fca8b260, `submit_s272.sh` f9248c1a5877, `wait_s272.sh`
+  0374d2ec02de.
+- **Tests: 29 pass** (about 80 s). The rule words and the reading equal stage 267's on a grid of inputs, and so do the
+  margins and gates R_M, R_S, R_A. The stopping rule (2,000-step checkpoints, the earlier on a tie, never step 0)
+  equals stage 267's on the same curves. The paths match stages 251, 260 and 267 and the job; the job names this
+  scorer's checksum. Gate R_R's constants equal stage 267's `score.json` to six decimals. Stage 267's copied-back R
+  logs, through the job's grep, give eleven evaluations per seed (seed 2's lowest at 8,000 steps). Gate P. End to end
+  on stand-in exports (curves, stopping points, export steps, the export comparison, memorisation, agreement; a
+  stand-in anatomy block): both readings at the stand-in's own gates; the real gates refuse the stand-in, and so does
+  gate R_R alone; one seed fails gate T; a wrong export step or a wrong pick drops that seed; a curve still falling at
+  20,000 reads "does not stop early" in reading 2 only.
+- **Dry run** (`DRY=1 bash submit_s272.sh`, 22:32): every check passes: the tests; the job names `score272.py`; the
+  cluster's stage 228 `warm.py` (9a37181e57fe) and `export228.py` (e39d2e2c8bc3), the root `warm.py`,
+  `adni_width.py`, the measures, `code_audit.py` and `stage187/` are the expected ones; R's thirty checkpoints,
+  reports and logs, stage 267's R exports and DONE files, E512's and ae512's exports, the bank and the anchors are on
+  the cluster; no stage 272 folder exists; Run:ai is logged in and no `burden-s272` job exists.
+- **Choices made in the build, not in the rules above:**
+  - Each checkpoint folder's `model.pt` is a link to the run's checkpoint, not a copy (stage 267 copied): the
+    cluster's disk is 98% full and thirty copies would take 1.8 GB. Stage 228's loader reads only `report.json` and
+    `model.pt`, and the export records the checkpoint's own step, which the job checks.
+  - A bad export (unreadable, or recording another step, as when a restart cuts its writing) is removed and made
+    again; a good one is reused (export228's own rule).
+  - Gate R_R needs all three seeds (each own part is read against the other two), so a seed whose checkpoints fail to
+    export stops the reading. Two seeds are read only if a seed fails gate P or the step check while its 10,000- and
+    20,000-step exports exist.
+  - The submit script submits the one job; the watcher only waits, copies back and reads the rules.
+- **Runs as:** one CPU job, `burden-s272` (16 cores requested, 32 at most, 64–128 GB), about 1.5–2.5 hours: thirty
+  exports of a few minutes each, then about 40 minutes of scoring (stage 267's took 84 minutes for about 2.5 times as
+  many codes).
+
+#### Submitted (19 Dec 22:38)
+
+- The user: "Submit it". `submit_s272.sh` passed every check again (the tests; the checksums; the inputs; no stage 272
+  folder; Run:ai logged in, no `burden-s272` job), copied `job_s272.sh` and `score272.py` (checksums equal) and
+  submitted `burden-s272` (CPU) at 22:38. The watcher `wait_s272.sh` runs under `setsid` (PID 3588822, in
+  `wait.pid`; log `wait.log`).
+- Stage 273 was claimed meanwhile (22:26) by a fork of this session: a new encoder trained on the scan alone, in its
+  own folders, reading stage 267's R. Nothing overlaps this job.
+- **First check (22:43):** running since 22:38:54 on CPU (one pod), with stage 228's `warm.py`. Seed 42's curve holds
+  all eleven evaluations, its lowest held-out loss at step 8,000. Exports take about 85 s each (seed 42's steps 2,000
+  and 4,000 done, each recording its step; `model.pt` links to the run's checkpoint). So the thirty exports should end
+  about 23:22 and the scoring about midnight.
+
+#### Results (read 19 Dec 23:57; `rules.txt`, `rules.json`, `score.json`)
+
+- **Run:** thirty exports (about 85 s each) and the scoring in one job, 22:38 to about 23:55; no subject ID in any file
+  copied back.
+- **Gates: all pass.** P: stopping points 8,000 / 16,000 / 8,000 (seeds 42 / 1 / 2), the rule's, re-derived on the PC.
+  T: three seeds, every export recording its step. R_M, R_S, R_A exact. R_R: the re-exports reproduce stage 267's R
+  and R_10k (drops within 1e-06, M and a exact); the codes differ from stage 267's GPU exports by at most 2.2e-06. A:
+  ae512 not memorised.
+- **Reading 1 (against E512): reduces it, not enough.** Rule M memorised (drops .180 / .235 / .113, shares .54–.70);
+  rule B less memorisation (Δ_B = .467 − .180 = +.287); rule A gains anatomy on both tables (+.053 [+.041, +.066]
+  whole, +.045 [+.025, +.065] own; M .281 / .232); rule S agrees more (a .969 against .917).
+- **Reading 2 (against R20): reduces it, not enough.** Rule B less memorisation (Δ_B = .305 − .180 = +.125); rule A
+  level on both tables (+.004, +.002); rule S no different (+.003).
+- **Answers:** scan only with early stopping reduces it, not enough; early stopping on scan only reduces it, not enough.
+  No cost anywhere. As expected (median drop .180, inside .10–.20).
+
+Described (no rule):
+
+- **R's trajectory** (median drop; rule M): 2,000 steps .047, partly (.024 / .054 / .047: seed 42 alone under d*);
+  4,000 .076, partly; 6,000 .093; 8,000 .136; 10,000 .123; 12,000 .106, partly; 14,000 .213; 16,000 .198; 18,000 .305;
+  20,000 .305. No step has every seed under d*. Held-out M is .262 / .203 at 2,000 steps, peaks at 8,000 (.282 / .234)
+  and is .276 / .231 at 20,000; a falls from .986 to .966; participation ratio rises from 24 to 49.
+- **The pick by noise:** seed 1 stopped at 16,000 by the fourth decimal (held-out loss .0515 against .0520 at
+  8,000); its drop .235 is twice seed 2's .113 at 8,000. A stop at 4,000–6,000 would have given about .08–.09 at no anatomy cost.
+- **Test people alone (156):** R_stop .182 / .217 / .107 against R20 .272 / .314 / .270: the same gap, so the pick's
+  use of validation people does not make it.
+- **Against stage 267's K_stop** (another run, not re-scored): R_stop's .180 against .206, with more anatomy (.281 /
+  .232 against .241 / .190) and agreement (.969 against .951).
+- Cross-arm a: E512 → R_stop .868, R_stop → E512 .766.
