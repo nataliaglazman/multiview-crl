@@ -1,12 +1,13 @@
 #!/bin/bash
 # Copy to stage291/ or stage292/ in the cluster checkout. Both jobs use the same inputs.
 set -euo pipefail
-n=${1:?stage number}
-case "$n" in 291|292) ;; *) exit 2 ;; esac
+tag=${1:?stage number}
+case "$tag" in 291|292|292-r1) ;; *) exit 2 ;; esac
+n=${tag%-r1}
 cd "$(dirname "$0")/../../.."
 D=out/burden_feasibility_20261102
-O=$D/adni/stage$n
-cd "$D/stage$n"
+O=$D/adni/stage$tag
+cd "$D/stage$tag"
 sha256sum -c files.sha256
 cd ../../..
 test ! -e "$O/DONE"
@@ -44,7 +45,7 @@ check $D/stage187/both_views.py e936a4107855
 check $D/stage187/verify.py 2a21e3adeca0
 check $D/stage187/measure_names.json f77dc4947c20
 # stage222/ goes last: its warm.py and memorisation.py must not shadow the checkout's and stage187's
-export PYTHONPATH=$D/stage$n:$D/stage287:$D/stage281:$D/stage260:$D/stage251:$D/stage187:$D/stage208:$D/stage90:$D:out/regional_pilot_20261028/shim:.:$D/stage222
+export PYTHONPATH=$D/stage$tag:$D/stage287:$D/stage281:$D/stage260:$D/stage251:$D/stage187:$D/stage208:$D/stage90:$D:out/regional_pilot_20261028/shim:.:$D/stage222
 export PYTHONUNBUFFERED=1 OMP_NUM_THREADS=16 OPENBLAS_NUM_THREADS=16 MKL_NUM_THREADS=16 THREADS=16
 python - <<'PYEOF'
 import importlib
@@ -63,7 +64,7 @@ for m, d in want.items():
 print("modules from", sorted(set(want.values())))
 PYEOF
 
-python "$D/stage$n/score$n.py" "$O" --adni "$D/adni" > "$O/score.log" 2>&1
+python "$D/stage$tag/score$n.py" "$O" --adni "$D/adni" > "$O/score.log" 2>&1
 grep -q '^SCORE ' "$O/score.log"
 test -s "$O/score.json"
 if grep -qE '[0-9]{3}_S_[0-9]{3,5}' "$O/score.json"; then exit 3; fi

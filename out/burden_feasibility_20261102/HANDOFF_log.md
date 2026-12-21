@@ -2244,3 +2244,69 @@ Entries are in the order they stood, which is not strictly by date. New entries 
   readings of 30 (≤ 3 allowed) and the missing-content worlds 20 of 20 "not a bend" (≥ 16 needed), so rule B will be
   read on ADNI. The user had said "Yes, submit then" (11:52) and renewed Run:ai's login (11:54, "Done"). burden-s289
   (CPU) submitted 13:28, running on dgxa100-d; wait_s289.sh watching. Row 289 updated. Nothing committed.
+- 21 Dec 13:39. User requested intermediate saves and resubmission of stage 292.
+  Seven tests passed locally and on the PC, including exact recovery after interruption.
+  Run:ai accepted burden-s292-r1, one CPU pod running. Checkpoints and the partial
+  anatomy report stay on the cluster. Original reached 633/661. Separate collectors
+  preserve both final reports. Rules unchanged.
+- 21 Dec 13:45: stage 289 read (desktop session 7cb2b6d1), every gate passes. **R_stop's lead over ae512 is not a
+  bend of this kind:** the bend of R_stop's own top 20 that gives the curved reader the real lead (γ* 1.85) gives the
+  straight reader +.178 against the real +.132 (Δ +.046, margin .015; the second flows agree). ADNI's Δ lies among
+  the simulated missing-content worlds, not the bend worlds. A bend this size spreads over as many directions as the
+  real lead, so stage 287's flat spectrum alone could not tell them apart. Only smooth bends are ruled out. Rows 289
+  and 287 updated. Nothing committed.
+- **21 Dec, 13:47:** stage 286, the network (desktop session a2ff1eda; the user: "what about the encoder
+  architecture? ... could it be something to do with that?"; no rule change). The parcel encoders are C's network:
+  the recipe's backbone, a TailCode per parcel, InfoNCE alone with no prediction term, and no residual since stage
+  275. On the whole brain that network loses burden's own part without the residual (stage 50, item 41). In the
+  parcels too: with the residual, stage 171's g09 and g10 blocks read burden's own part at .42–.56 in every seed;
+  without it, stage 275's read −.03 to .41. E10 is E's network and reads it from the scan alone. So stage 286's
+  R against G10 confounds network with region. Recorded in stage 286's NOTES and, as a consideration after the
+  rules, in stage 285's. HANDOFF.md 79,256 bytes. Nothing committed.
+- 21 Dec 13:46. Stage 292 retry saved and verified the first 253 features on the cluster. Original log reached 635. Both reports pending.
+- 21 Dec 13:56: stage 294 claimed (desktop session 7cb2b6d1; the user: "Labels from the lead"; 293 had just
+  gone to session a2ff1eda). Comparison 3 after stage 289: R_stop's whole code split into the part ae512's code
+  predicts (S, linear, cross-fitted) and the rest (U); stage 281's features re-read from each with stage 281's
+  reader. Rule A: does S keep more than half of R_stop's FreeSurfer lead ("layout") or less ("content")? Rules
+  in causal/stage294/NOTES.md. Row 273, the oldest uncited, moved to `HANDOFF_verdicts.md` (HANDOFF
+  77,617 bytes). Nothing committed.
+- **21 Dec, 14:12:** stage 293 claimed (13:53), its rules written (13:56) and built (desktop session a2ff1eda; asked
+  "Set up a pilot that trains the lesion parcels' blocks with E's network?", the user: "Set up the pilot"). Stage
+  277's E10 command, unchanged except for three things: a copy of the main bank masked to g10 or g09 (scan only),
+  8 units, and random batches for g09. Five seeds each, read by stage 275's block reader against C's blocks (stage
+  275's g10; stage 285's g09). Gate M passes, 7 tests pass, the smoke passes. `run293.sh` (PID in
+  `causal/stage293/run.pid`) waits for stage 286's runs, then trains on the PC and scores (about 21:30 to 03:30).
+  HANDOFF.md 78,597 bytes. Nothing committed.
+- 21 Dec 14:24. Stage 292 retry anatomy checkpoint verified. Mixed minus best −.0168 [−.0231, −.0099], worse by the fixed rule. Both full runs pending (648 and 633 of 661).
+- **21 Dec, 14:45:** stage 295 claimed (14:37) and its rules written (14:42–14:44; desktop session ba02715e; the
+  user, after asking for an evaluation of the last days' stages and a more general paper story: "Write the rules").
+  A feature-strength sweep: stage 279's sulcal bank at doses × 0.1, 0.2 and 0.4, between its × 0.05 (never learned,
+  0 of 20) and the main bank's × 1, the frozen recipe at 8 and 10 units, seeds 6–15 (60 runs on CREATE; one more dose
+  placed by a rule fixed now). R1 strength: at 10 units, when does sulcal's own part come in. R2 room: at doses where
+  the 10-unit codes are complete, is the 8-unit code complete less often. R3: which part the incomplete 8-unit codes
+  drop (sulcal's share of the lost direction). R4: "the loss is not burden's alone", "stays with burden" or not
+  decided. Chance figures computed first (`causal/stage295/chance295.py`): R2 finds a main-bank-sized width effect
+  in 43% of cases with one dose and 81% with two, so one dose alone reads "not decided". The two ends were counted
+  from existing score files (no new readout). Stage 283 was still being scored and is unread by this session.
+  Nothing built, copied, trained or submitted: each waits for the user's OK. Rules in `causal/stage295/NOTES.md`;
+  row 295 added; next free number 296. HANDOFF.md 79,598 bytes. Nothing committed.
+- 21 Dec 14:57: stage 288's watcher restarted (desktop session a9d51284; the user: "Restart the watcher"). PID 340728
+  had marked six of the nineteen jobs failed after three "workload not found" answers from describe (13:37–13:43),
+  though the list showed all running and their logs kept stepping; the scorer would have run without them. The
+  fixed `wait_s288.sh` reads status from the list and never counts a job gone while its log grows: PID 445299, all
+  19 running at 14:58. Details in `causal/stage288/NOTES.md`. Nothing else changed. Nothing committed.
+- **21 Dec, 15:13:** stage 296 claimed (15:04) and its rules written (15:10–15:11; desktop session ba02715e; the
+  user's story for the paper: "some factors get lost, and that can affect causal estimates for identifiability.
+  Smaller features can be recovered via regional learning", then "Write the rules"). Does a region learn a weak
+  local feature that the whole-brain code does not? Stage 283's weak-spot bank L, E's network (stage 277's
+  command), seeds 6–15: the whole brain at 9 and 11 units against the scan masked to parcel g09 at 8 units, with
+  31-neighbour and with random batches (40 PC runs). Sulcal × 0.05 was not used: it is spread over 15 of 16 parcels,
+  so a region shrinks it with everything else. Sizing before the rules (`causal/stage296/size296.py`, labels, no
+  code read): g09's scan shows the spot's own part at .77 / .79, g02's at .65 / .70, the whole scan .71 / .79
+  (stage 283's gate); g09 also shows burden (.65) and the ventricle (.52). Reading A needs the whole brain "not
+  learned" (0–2 of ten) at both widths and the same-command region arm "learned" (8–10); by chance at most 1 in
+  2,000. If E's network learns the spot on the whole brain at both widths the bank is not a test, and one weaker
+  spot (half the gain) is built by a rule fixed now. Stage 283's readings and stage 293's were not known (283's
+  scoring was running; its output unopened). Nothing built or trained; each waits for the user's OK, and the PC's
+  GPU is busy until about 03:30. Row 296 added; row 274, the oldest uncited, moved verbatim to
+  `HANDOFF_verdicts.md` at 15:12 (HANDOFF.md 79,420 bytes); next free number 297. Nothing committed.

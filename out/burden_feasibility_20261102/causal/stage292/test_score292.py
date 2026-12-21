@@ -1,5 +1,7 @@
 import json
 import unittest
+from pathlib import Path
+from tempfile import TemporaryDirectory
 from unittest.mock import patch
 
 import numpy as np
@@ -43,6 +45,51 @@ class TestMixed(unittest.TestCase):
             )
             self.assertEqual(len(result["features"]), 4)
             json.dumps(result, allow_nan=False)
+
+    @patch.object(s, "reference", return_value={})
+    def test_resume(self, reference):
+        codes, groups = world()
+        groups.append(base.Targets(np.arange(110), ["c"], ["clinical"], groups[0].y[:, :1].copy()))
+        clean = s.analyse(codes, groups, 70, None, width=4)
+        real = s.score_group
+
+        def interrupt(index, *args):
+            if index == 2:
+                raise InterruptedError
+            return real(index, *args)
+
+        with TemporaryDirectory() as folder:
+            output = Path(folder)
+
+            def run():
+                return s.analyse(codes, groups, 70, None, width=4, checkpoint_dir=output)
+
+            with patch.object(s, "score_group", side_effect=interrupt), self.assertRaises(InterruptedError):
+                run()
+            self.assertEqual(len(list(output.glob("group_*.json"))), 2)
+            self.assertEqual(json.loads((output / "anatomy.json").read_text())["primary"], clean["primary"])
+            with patch.object(s, "score_group", wraps=real) as compute:
+                self.assertEqual(run(), clean)
+                self.assertEqual([c.args[0] for c in compute.call_args_list], [2])
+            with patch.object(s, "score_group", side_effect=AssertionError):
+                self.assertEqual(run(), clean)
+            path = output / "group_001.json"
+            saved = json.loads(path.read_text())
+            saved["result"]["features"].pop()
+            path.write_text(json.dumps(saved))
+            with self.assertRaisesRegex(ValueError, "damaged checkpoint"):
+                run()
+            groups[-1].y[0, 0] += 1
+            with self.assertRaisesRegex(ValueError, "inputs changed"):
+                run()
+
+    def test_checkpoint_guards(self):
+        with TemporaryDirectory() as folder:
+            path = Path(folder) / "group_000.json"
+            for bad in ("000_S_0000", np.nan):
+                with self.assertRaises(ValueError):
+                    s.publish(path, dict(value=bad))
+            self.assertFalse(path.exists())
 
     def test_reference(self):
         codes, groups = world()

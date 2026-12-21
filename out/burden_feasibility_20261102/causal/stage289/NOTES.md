@@ -230,3 +230,49 @@
 - The dry run passed at 13:27 (tests, null check N recorded, checksums, inputs, no stage 289 folder or job, Run:ai
   logged in). burden-s289 was submitted at 13:28; its pod started on dgxa100-d at 13:29 and passed the module-origin
   check. wait_s289.sh (PID 386724) copies back score.json and the logs and reads the rules.
+
+#### Result (21 Dec, 13:39): not a bend of this kind
+
+- **The job.** burden-s289 ran 13:29 to 13:37 on dgxa100-d (481 s of scoring), one pod, exit 0, no retry.
+  `runai describe` said "Failed" while its pod had succeeded (the known misreport). Copied back: `score.json`,
+  `logs/` (no subject ID). The rules and the figure ran on the PC: `rules.txt`, `rules.json`, `bend.png`, `bend.csv`.
+- **Gates: all pass.** R: R_stop's median top-20 a over all people .968716 (stage 272: .968716); the recomputed real
+  leads are stage 287's (+.1287 curved, +.1321 straight). T: the exports are those at stage 272's stops (the
+  scorer's check). Z: 0. F: 1.7e-13. N: null check N passed and was recorded before the job. S: no subject ID.
+- **Rule B: γ\* = 1.854, Δ = +.0462 ≥ m_B (.0153), so "not a bend of this kind".**
+  - A bend of R_stop's own top 20 that costs the curved reader the real lead (+.129) costs the straight reader
+    +.178. The real straight lead is +.132.
+  - Put the other way: from ae512 the curved reader gets back .003 more of R_stop's top 20 than the straight reader.
+    From a bent copy with the same curved lead it gets back .050 more.
+  - ADNI's Δ (+.046) lies among the missing-content worlds (P: +.030 to +.050) and far from the bend worlds (N_B:
+    −.002 to +.016).
+- **Described.**
+  - The flows' draw: the second set of flows gives γ\* 1.836 and Δ +.0457. The curves move by at most .004.
+  - The curves (new people; all people within .01): see `rules.txt` and `bend.png`. The straight lead exceeds the
+    curved lead at every γ from .5 on (by .002 at .5, .011 at 1, .033 at 1.5, .056 at 2, .068 at 3).
+  - What the bend alone costs at γ\*: a (seed j → j) about .857 with the curved reader and .787 with the straight
+    reader. So the bend alone costs .14 of a, more than the .1 expected.
+  - Around the bend: each seed's code outside its top 20 reads another seed's top 20 at a .171 (straight .152),
+    below the .2 to .4 expected; its top 20 alone reads it at .792. The top 20 holds .57 to .67 of each code's
+    variance.
+  - The bend's directions: 11.5 over θ at γ 1.5 and 15.5 at γ 2 (R_stop's real lead: 16). Direction 1 leads +.22
+    and +.36 (real +.26 to +.33); direction 10 +.07 and +.11 (real about +.1). **A bend this size spreads over as many
+    directions as the real lead, with leads of the same size.** So stage 287's flat spectrum does not by itself tell
+    new content from a bend; the two readers' difference does.
+  - Against the expectation: γ\* (1.5 to 2) and the reading as expected; Δ a little above the expected +.01 to
+    +.04; the bend's cost above it; the rest of the code reads less than expected.
+- **What it means.** R_stop's lead over ae512 in its top 20 is not ae512's content seen through a smooth curve. It
+  behaves like content ae512's code lacks, or holds in a form no reader here gets back at 1,121 people.
+- **Limits** (the plain explanations named before the results):
+  - 1: only bends of this kind are ruled out (smooth, one to one, on the top 20). A bend that is not smooth, or that
+    tangles the shared content with ae512's own, could still hide from the curved reader. One too tangled for any
+    reader at this n looks exactly like missing content.
+  - 3: the bend worlds gave A three factors of its own so that m_B includes their effect. A's own lead in those
+    worlds was not recorded, so whether they hold as much own content as ae512 (G_A +.171) is not known.
+  - 2 (reading around the bend) limits how large a lead a bend can give; the rest reads a .171, so it did not stop
+    the bent copy from reaching the real lead (γ\* 1.85, well inside the grid).
+- **The figure, redrawn (21 Dec, 13:50; presentation only).** Two labels in `bend.png`'s left panel crossed the
+  curves. The real-lead label now sits on two lines at the left, and the γ\* label sits left of its point.
+  `rules.txt` and `bend.csv` are unchanged byte for byte; `rules.json` was restored as the watcher wrote it (the
+  redraw changed only its figure path). So the PC's `score289.py` is now 355c15206e46. The cluster's copy, which
+  ran `score`, stays 877a2ee0c9ab; only `figure` changed. The tests pass.

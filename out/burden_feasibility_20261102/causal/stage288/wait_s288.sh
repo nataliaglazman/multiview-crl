@@ -15,12 +15,26 @@ OUT=$D/causal/stage288
 PY=/home/ng24/miniconda3/envs/monai_env/bin/python
 WIDTHS="256 128 64 32 16 8"
 remote() { ssh -o BatchMode=yes "$HOST" "$@"; }
+# Restarted 21 Dec 14:56: describe said "workload not found" three polls in a row (13:25-13:43) for six jobs the list
+# showed Running 1/1, logs still stepping. Status now comes from the list (Unknown if the list did not come back), and
+# a job whose training log grew since the last poll is never counted as gone.
+listing() { remote "runai training standard list --project nglazman 2>&1"; }
 phase_of() {
-    local out
-    out=$(remote "runai training standard describe $1 --project nglazman 2>&1 \
-        | awk '/^Phase:/{p=\$2} /Running Pods:/{r=\$3} /workload not found/{p=\"NotFound\"} END{print p, r}'")
-    case "${out#* }" in [1-9]*) echo Running ;; *) echo "${out%% *}" ;; esac
+    local list="${2-}" row
+    [ -n "$list" ] || list=$(listing)
+    grep -q 'Workload' <<< "$list" || { echo Unknown; return; }
+    row=$(awk -v n="$1" '$1 == n {print $4, $7}' <<< "$list")
+    [ -n "$row" ] || { echo NotFound; return; }
+    case "${row#* }" in [1-9]*) echo Running; return ;; esac
+    echo "${row%% *}"
 }
+log_of() {
+    case "$1" in
+        ae) echo "$R/adni/logs/stage288_ae.log" ;;
+        *) echo "$R/adni/logs/adni_n4_96_codebatch_predict0_${1%_s*}_20k_j3_aeenc_scanonly_s${1#*_s}.log" ;;
+    esac
+}
+declare -A size
 JOBS="ae"
 for w in $WIDTHS; do for s in 42 1 2; do JOBS="$JOBS c${w}_s$s"; done; done
 declare -A gone state
@@ -29,14 +43,25 @@ job_name() { echo "burden-s288-${1/_/-}"; }
 BAD='Traceback|did not finish|missing export|REFUSED|no scan-only line|failed:|missing stage'
 while true; do
     pending=0
+    list=$(listing)
     for j in $JOBS; do
         [ "${state[$j]}" = running ] || continue
         if remote "test -f $R/adni/stage288/DONE_$j"; then state[$j]=done; echo "$(date '+%F %H:%M') $j done"; continue; fi
         bad=$(remote "grep -a -c -E '$BAD' $R/adni/logs/stage288_$j.log 2> /dev/null")
         if [ "${bad:-0}" -gt 0 ] 2> /dev/null; then state[$j]=failed; echo "$(date '+%F %H:%M') $j failed"; continue; fi
-        phase=$(phase_of "$(job_name $j)")
+        phase=$(phase_of "$(job_name $j)" "$list")
+        now=$(remote "stat -c %s $(log_of $j) 2> /dev/null")
+        grew=0
+        [ "${now:-0}" != "${size[$j]:-}" ] && grew=1
+        size[$j]=${now:-0}
         case "$phase" in
             Succeeded|Completed|Failed|Error|NotFound)
+                if [ "$grew" = 1 ]; then
+                    gone[$j]=0
+                    echo "$(date '+%F %H:%M') $j: Run:ai $phase but its log grew: still running"
+                    pending=$((pending + 1))
+                    continue
+                fi
                 gone[$j]=$((gone[$j] + 1))
                 if [ "${gone[$j]}" -ge 3 ]; then
                     sleep 60
@@ -45,6 +70,7 @@ while true; do
                 else
                     echo "$(date '+%F %H:%M') $j: Run:ai $phase with no pod running (poll ${gone[$j]} of 3)"
                 fi ;;
+            Unknown) ;;
             *) gone[$j]=0 ;;
         esac
         [ "${state[$j]}" = running ] && pending=$((pending + 1))

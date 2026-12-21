@@ -115,3 +115,71 @@ prediction and the real reference checks await the cluster run.
 
 All five tests passed on the PC. Run:ai accepted burden-s292, one CPU job.
 The pod started and the pinned modules passed their checks. Results pending.
+
+## Checkpoint retry, 21 Dec 2026
+
+The original job logged 632 of 661 features by 13:34 with no saved scores yet.
+The user requested intermediate saves and a resubmission. Leave the original
+run and collector intact. Use separate stage292-r1 code, log and output paths.
+This is a repeat on the same people with unchanged rules, seeds and comparisons.
+It is not an independent replicate. Keep both reports if the first also finishes.
+
+Save one aggregate JSON per completed group in adni/stage292-r1/checkpoints/.
+Each file is published by atomic rename. The first two include the table means
+for each bootstrap draw and the six mixed-pair means so the combined interval
+can be recovered. Publish a partial anatomy.json after both reference checks.
+A restart in the same output folder checks the scorer, inputs and group digest
+before reusing a group. Only a full 661-feature score.json can receive DONE.
+No subject rows or predictions are saved in the checkpoints.
+
+Seven local tests passed, including an interrupted and restored run matching
+the uninterrupted report, changed inputs, damaged data and privacy checks.
+From the PC use the shared launcher with 292-r1 submit, then 292-r1 collect.
+The retry report goes to causal/stage292/r1/score.json on the PC.
+
+## Resubmitted 21 Dec at 13:39 GMT
+
+Seven tests passed on the research PC. Run:ai accepted burden-s292-r1 at
+13:39:17. One of one pods was running and the module and file checks passed.
+The original log advanced to 633 of 661 even though Run:ai could no longer
+find the job. Neither report was complete at the time of the retry.
+Separate collectors on the PC check for completion every three minutes
+for up to six hours. The retry collector writes to r1/score.json.
+
+The submit command creates fresh directories. To resume after interruption
+use the same deployed job command in a new CPU allocation once the previous
+pod has stopped. From the cluster checkout this is
+`bash out/burden_feasibility_20261102/stage292-r1/job.sh 292-r1`.
+
+At 13:46 the first checkpoint passed its digest and identifier checks on the
+cluster. It held 253 features, six mixed-pair means and all five sets of 1,001
+values (observed plus resamples). The original log reached 635 features.
+A separate local simulation including clinical covariates gave byte-identical
+reports for the original code, the retry code and a fully restored run.
+
+## Anatomy result from the retry checkpoint, 21 Dec 14:24 GMT
+
+Neither full run had finished. The original logged 648 of 661 features and the
+retry 633. Both anatomy groups are complete in the retry. Verified their digests,
+matching inputs, reference checks and 253 measures each on 272 held-out people.
+Recomputed the primary comparison from the two sets of 1,000 paired resamples
+and the six mixed-pair means. The clinical comparisons remain pending.
+
+At 512 columns the mixed pair was **worse** by the written rule. Mean R² was
+.1563 for contrastive alone, .1361 for the autoencoder, .1430 for two contrastive
+runs, .1210 for two autoencoders and .1394 for the mixed pair. Mixed minus best
+was −.0168 (95% interval −.0231 to −.0099). None of six mixed pairs beat the best
+control mean. Mixed minus autoencoder alone was +.0033 (−.0032 to +.0092), so the
+expected improvement over the autoencoder was unclear. Mixed minus two contrastive
+runs was −.0036 (−.0071 to −.00007). No anatomy feature met the exploratory rule.
+
+Whole measures account for the gap. Mixed scored .2001 against .2346 for contrastive
+alone. After removing the five leading patterns of variation across measures,
+mixed scored .0787 against .0797 for two contrastive runs, a difference of −.0010
+(−.0044 to +.0018). These two tables are equally weighted.
+
+Stage 291 found strong cross-scan predictability for the leading contrastive
+components, little for the part left after predicting them from the autoencoder.
+Here giving the autoencoder half the space did not improve anatomy prediction.
+Compression may discard useful information. Neither test establishes that all
+useful anatomy is shared or that the scan-specific differences are memorisation.

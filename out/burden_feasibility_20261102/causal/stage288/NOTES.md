@@ -226,3 +226,13 @@
 - At 12:05 all eighteen training runs had printed the scan-alone line once and passed step 100, at .92–1.05 s a step
   (R took about .84), so about 6 hours each with the evaluations and exports, if none is moved; the autoencoder job
   was training its first (256 units, seed 42). No error in any log.
+- 21 Dec 14:57, watcher restarted (desktop session a9d51284, on the user's "Restart the watcher"). From 13:25 Run:ai's
+  describe said "workload not found" for 9 of the 19 jobs; six of them (`ae`, `c256_s42`, `c256_s2`, `c128_s42`,
+  `c128_s2`, `c64_s42`) got it three polls in a row and PID 340728 marked them failed at 13:37–13:43, while
+  `runai training standard list` showed all nineteen Running 1/1 and their logs kept stepping. It would have
+  submitted the scorer once the other thirteen were done, and `score288.py` scores whatever exports exist (listing
+  the rest as missing), so those runs could have been left out. `wait_s288.sh` now takes each job's status from the
+  list (Unknown, and not counted, when the list does not come back) and never counts a job as gone while its training
+  log is still growing; everything after the wait loop is unchanged. New checksum fb7e7c398c97 (was 8ebb31447af4).
+  Stopped 340728, started the fixed script from memory as before, appending to `wait.log`: PID 445299. Its first poll
+  (14:58) has all 19 running, trainers at 11,850–13,500 steps, the autoencoder job 12 of 15. No DONE file yet.

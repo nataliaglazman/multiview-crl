@@ -1,0 +1,28 @@
+Stage 289: is R_stop's lead over ae512 the same content, bent? (rules: causal/stage289/NOTES.md)
+
+Gates: R passes, T passes, Z passes, F passes, N passes, S passes
+  R: R_stop's median top-20 a over all people 0.968716 (stage 272: 0.968716); real leads +.1287 (curved) and +.1321 (straight), stage 287's +.1287 and +.1321
+  Z: 0.0e+00; F: 1.7e-13
+Null check N: m_B .0153; N_B 'not a bend' (false) in 2 of 30 draws (passes); P 'not a bend' in 20 of 20 (passes)
+
+Rule B
+  gamma* 1.854: the bend at which the bent copy's curved lead reaches the real +.1287
+  Delta +.0462: the bent copy's straight lead there minus the real +.1321 (margin m_B .0153)
+  Reading: **not a bend of this kind**
+
+Described: R_stop's lead over its bent copy at each strength (new people; all people in brackets)
+  gamma   curved   straight   straight - curved   the bend alone (a, seed j -> j)
+   0.0   +.0000 (+.000)   +.0000 (+.000)   +.0000   1 (the code)
+   0.5   +.0116 (+.011)   +.0133 (+.012)   +.0016   .989
+   1.0   +.0432 (+.044)   +.0543 (+.054)   +.0111   .956
+   1.5   +.0900 (+.093)   +.1233 (+.122)   +.0333   .904
+   2.0   +.1447 (+.152)   +.2011 (+.200)   +.0564   .837
+   2.5   +.2025 (+.212)   +.2685 (+.270)   +.0660   .761
+   3.0   +.2600 (+.271)   +.3276 (+.331)   +.0675   .687
+  real (ae512): curved +.1287, straight +.1321, straight - curved +.0034; R_stop's own median a .963
+  What reads around the bend (a on new people, K'): a seed's code outside its top 20 → another seed's top 20 .171; its top 20 alone .792
+  The top 20's share of each code's variance: .57–.67
+  The bend's directions at gamma 1.5: 11.5 over theta .05 (median of six cases); leads of directions 1 and 10 +.22, +.07 (R_stop's real: 16; +.26 to +.33; about +.1)
+  The bend's directions at gamma 2: 15.5 over theta .05 (median of six cases); leads of directions 1 and 10 +.36, +.11 (R_stop's real: 16; +.26 to +.33; about +.1)
+  Second set of flows at gamma 1.5: curved +.0886 (first set +.0900), straight +.1234 (+.1233)
+  Second set of flows at gamma 2: curved +.1482 (first set +.1447), straight +.2043 (+.2011)

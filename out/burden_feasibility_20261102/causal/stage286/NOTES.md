@@ -206,3 +206,29 @@ The user asked "why is burden so low?".
 - **Not explained.** In 4 of 5 seeds, the whole code reads more of the own part than g09 and g10 together (for
   example, seed 170: .24 against .01). Yet no other block reads it alone (all at or below −.02). Perhaps other
   blocks give the cause more precisely, which separating the own part needs. Not checked.
+
+## Considered after the early read: the network (21 Dec 13:45; no rule change)
+
+The user asked whether E's network, which improved on C's, has something to do with it. The plain explanations
+above missed this one.
+
+- **R is built from C's network, not E's.** Every parcel encoder (stages 145, 166, 171, 275, 285) is the frozen
+  recipe's network: its convolution backbone per view; a TailCode per parcel (averages and tail means over the
+  parcel's cells, so position inside the parcel is lost); a BatchNorm gauge; a head shared by the views. The crop
+  trainer's loss is InfoNCE alone, with no prediction term, and since stage 275 there is no residual channel. G10
+  and G128 are E's network: four convolutions, flatten, one linear map. So R and G10 differ in network as well as
+  in splitting the brain. G128 matches width, not network.
+- **What C's network needed on the whole brain** (the main bank, stage 50, item 41, 10 units): "Without [the
+  residual] burden's own part is 0 in code and backbone alike". Without the prediction term, burden .25. At 24
+  units on the drawn bank (stage 49, item 42), again "burden 0 in code and backbone" without the residual. E's
+  network reads burden's own part from the scan alone, with neither (stage 277; here .58–.68).
+- **The same in the parcels.** Burden's own part, lower view, seeds 166–170:
+  - With the residual (stage 171's blocks): g09 .50 .50 .52 .42 .49; g10 .51 .56 .55 .54 .52.
+  - Without it (stage 275's): g09 −.00 −.01 −.03 −.01 −.01; g10 .10 −.02 .41 .14 .02.
+  - Only the residual changed between the two (the stage 171 residual also carried whole-brain content: stage 271).
+- **Stage 251 on ADNI:** E's network, not the loss, carried the autoencoder's anatomy lead over C's (held out,
+  own parts +.069).
+- **So R's low burden is most simply C's network on the scan alone,** not the regional split. That network is known
+  to lose burden without the residual and the prediction term. g09's failed training adds to it. The test is a
+  regional code built from E's network (each parcel's masked scan through E's convolutions, flatten and a linear
+  map to 8 units), read against R and against E10 and G128. Not built.

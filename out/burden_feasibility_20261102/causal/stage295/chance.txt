@@ -1,0 +1,36 @@
+1. R1's word for one cell (ten codes), by the true rate of holding the part
+   rate   not learned   in some seeds   learned
+   0.00         1.000           0.000     0.000
+   0.02         0.999           0.001     0.000
+   0.05         0.988           0.012     0.000
+   0.10         0.930           0.070     0.000
+   0.20         0.678           0.322     0.000
+   0.30         0.383           0.616     0.002
+   0.50         0.055           0.891     0.055
+   0.70         0.002           0.616     0.383
+   0.80         0.000           0.322     0.678
+   0.90         0.000           0.070     0.930
+   0.95         0.000           0.012     0.988
+   0.98         0.000           0.001     0.999
+   1.00         0.000           0.000     1.000
+
+2. R2: P(the wider code is complete more often), Fisher one side p < .05
+   complete at 8 / 10 units     1 dose   2 doses   3 doses
+   0.60 / 0.60  no width effect    0.020    0.024    0.026
+   0.80 / 0.80  no width effect    0.015    0.023    0.023
+   0.95 / 0.95  no width effect    0.001    0.001    0.004
+   0.60 / 0.95  width effect       0.426    0.808    0.940
+   0.60 / 1.00  width effect       0.618    0.949    0.998
+   0.50 / 0.95  width effect       0.628    0.943    0.992
+   0.40 / 0.95  width effect       0.796    0.989    1.000
+   0.60 / 0.80  width effect       0.130    0.290    0.417
+   0.30 / 0.90  width effect       0.824    0.990    1.000
+   the main bank itself: 6 of 10 at 8 units against 15 of 15 at 10 units, p = 0.017
+   smallest gaps that pass with one dose (complete at 8 -> at 10): 4->9, 6->10
+
+3. R3 needs two incomplete 8-unit codes at a dose: P(at least two of ten incomplete)
+   complete rate 0.40: 0.998
+   complete rate 0.60: 0.954
+   complete rate 0.70: 0.851
+   complete rate 0.80: 0.624
+   complete rate 0.90: 0.264

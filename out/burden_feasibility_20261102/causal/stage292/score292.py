@@ -1,6 +1,10 @@
 """Test mixed-model complementarity against four width-matched controls."""
 
+import hashlib
+import json
 from itertools import combinations, permutations
+from pathlib import Path
+from tempfile import NamedTemporaryFile
 
 import numpy as np
 import paired_inputs as inputs
@@ -100,47 +104,116 @@ def family_summary(features):
     return out
 
 
-def analyse(codes, groups, train, image, width=512):
+def fingerprint(codes, groups, train, image, width):
+    """Bind checkpoints to the scorer, ordered inputs and split. Keep only a digest."""
+    digest = hashlib.sha256()
+    for source in (__file__, inputs.__file__, reader.__file__, labels.__file__):
+        digest.update(Path(source).read_bytes())
+
+    def add(value):
+        if isinstance(value, np.ndarray):
+            digest.update(str((value.dtype, value.shape)).encode())
+            digest.update(np.ascontiguousarray(value).tobytes())
+        else:
+            digest.update(json.dumps(value, allow_nan=False).encode())
+        digest.update(b"\0")
+
+    add([train, width, list(codes)])
+    for value in codes.values():
+        add(value)
+    for value in image or ():
+        add(value)
+    for g in groups:
+        for value in (g.rows, g.names, g.families, g.y, g.cov):
+            add(value)
+    return digest.hexdigest()
+
+
+def encode(data):
+    return json.dumps(data, allow_nan=False, separators=(",", ":"))
+
+
+def publish(path, data):
+    text = encode(data)
+    require(not labels.SUBJECT_ID.search(text), "subject ID in checkpoint")
+    with NamedTemporaryFile(mode="w", dir=path.parent, delete=False) as temp:
+        temp.write(text)
+    Path(temp.name).replace(path)
+
+
+def score_group(index, g, train, image, reps, arms):
     import score260
 
+    fs = index < 2
+    features = []
+    result = dict(features=features)
+    score260.RECORD.clear()
+    with np.errstate(divide="ignore", invalid="ignore"):
+        res = reader.read_group(
+            reps,
+            g.rows,
+            train,
+            g.y,
+            reader.predict_k("wide"),
+            cov=g.cov,
+            boot_seed=reader.BOOT_SEED_FS if fs else reader.BOOT_SEED,
+        )
+        scores, runs, views = summary(res, arms)
+    if fs:
+        result["reference"] = reference(labels.TABLES[index], image, g, train, scores)
+        result["scores"] = {k: v.mean(axis=1).tolist() for k, v in scores.items()}
+        result["mixed_runs"] = runs["RA"].mean(axis=1).tolist()
+    for j, (name, fam) in enumerate(zip(g.names, g.families)):
+        row = compare({k: x[:, j] for k, x in scores.items()}, runs["RA"][:, j])
+        features.append(
+            dict(
+                name=name,
+                family=fam,
+                held=res["held"],
+                runs={k: x[:, j].tolist() for k, x in runs.items()},
+                views={k: x[:, j].tolist() for k, x in views.items()},
+                **row,
+            )
+        )
+    return result
+
+
+def analyse(codes, groups, train, image, width=512, checkpoint_dir=None):
     reps, arms = combine(codes, train, width)
     table_scores, table_runs, features, checks, tables = [], [], [], {}, {}
+    if checkpoint_dir is not None:
+        checkpoint_dir.mkdir(parents=True, exist_ok=True)
+        signature = fingerprint(codes, groups, train, image, width)
     for index, g in enumerate(groups):
-        fs = index < 2
-        score260.RECORD.clear()
-        with np.errstate(divide="ignore", invalid="ignore"):
-            res = reader.read_group(
-                reps,
-                g.rows,
-                train,
-                g.y,
-                reader.predict_k("wide"),
-                cov=g.cov,
-                boot_seed=reader.BOOT_SEED_FS if fs else reader.BOOT_SEED,
-            )
-            scores, runs, views = summary(res, arms)
-        if fs:
+        path = checkpoint_dir / f"group_{index:03}.json" if checkpoint_dir is not None else None
+        restored = path is not None and path.exists()
+        if restored:
+            saved = json.loads(path.read_text())
+            require(saved["signature"] == signature and saved["index"] == index, "checkpoint inputs changed")
+            result = saved["result"]
+            require(hashlib.sha256(encode(result).encode()).hexdigest() == saved["digest"], "damaged checkpoint")
+        else:
+            result = score_group(index, g, train, image, reps, arms)
+        if index < 2:
             table = labels.TABLES[index]
-            checks[table] = reference(table, image, g, train, scores)
-            table_scores.append({k: v.mean(axis=1) for k, v in scores.items()})
-            table_runs.append(runs["RA"].mean(axis=1))
+            checks[table] = result["reference"]
+            table_scores.append({k: np.asarray(v) for k, v in result["scores"].items()})
+            table_runs.append(np.asarray(result["mixed_runs"]))
             tables[table] = compare(table_scores[-1], table_runs[-1], primary=True)
             tables[table].pop("verdict")
-        for j, (name, fam) in enumerate(zip(g.names, g.families)):
-            row = compare({k: x[:, j] for k, x in scores.items()}, runs["RA"][:, j])
-            features.append(
-                dict(
-                    name=name,
-                    family=fam,
-                    held=res["held"],
-                    runs={k: x[:, j].tolist() for k, x in runs.items()},
-                    views={k: x[:, j].tolist() for k, x in views.items()},
-                    **row
+        features.extend(result["features"])
+        if path is not None and not restored:
+            digest = hashlib.sha256(encode(result).encode()).hexdigest()
+            publish(path, dict(signature=signature, index=index, digest=digest, result=result))
+        if index == 1:
+            means = {k: (table_scores[0][k] + table_scores[1][k]) / 2 for k in arms}
+            primary = compare(means, np.mean(table_runs, axis=0), primary=True)
+            if checkpoint_dir is not None:
+                publish(
+                    checkpoint_dir / "anatomy.json",
+                    dict(partial=True, primary=primary, tables=tables, reference=checks),
                 )
-            )
-        print("features scored", len(features), flush=True)
-    means = {k: (table_scores[0][k] + table_scores[1][k]) / 2 for k in arms}
-    primary = compare(means, np.mean(table_runs, axis=0), primary=True)
+        print("features scored", len(features), "restored" if restored else "computed", flush=True)
     return dict(
         verdict=primary["verdict"],
         primary=primary,
@@ -156,4 +229,5 @@ def analyse(codes, groups, train, image, width=512):
 if __name__ == "__main__":
     args = inputs.arguments()
     codes, groups, _, image, meta = inputs.load(args, image=True)
-    inputs.save(args, meta, analyse(codes, groups, meta["subjects"]["train"], image))
+    report = analyse(codes, groups, meta["subjects"]["train"], image, checkpoint_dir=args.out / "checkpoints")
+    inputs.save(args, meta, report)

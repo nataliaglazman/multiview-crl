@@ -2,7 +2,9 @@
 # From the research PC. The default check is entirely offline.
 set -euo pipefail
 cd "$(dirname "$0")/../../../.."
-n=${1:?291 or 292}
+tag=${1:?291, 292 or 292-r1}
+case "$tag" in 291|292|292-r1) ;; *) exit 2 ;; esac
+n=${tag%-r1}
 mode=${2:-check}
 case "$n:$mode" in 29[12]:check|29[12]:submit|29[12]:collect) ;; *) exit 2 ;; esac
 D=out/burden_feasibility_20261102
@@ -10,26 +12,29 @@ common=$D/causal/stage291
 S=$D/causal/stage$n
 repo=/nfs/home/nglazman/crl-2/multiview-crl
 root=$repo/$D
-job=burden-s$n
+job=burden-s$tag
+dest=$S
+if [ "$tag" = 292-r1 ]; then dest=$S/r1; fi
 host=aicheadnode
 PY=${PY:-$HOME/miniconda3/envs/monai_env/bin/python}
 export PYTHONPATH=$S:$common:$D/causal/stage281:$D/causal/stage287:$D/causal/stage260:$D/causal/stage251:$D/causal/stage187:$D/causal/stage208:$D:out/regional_pilot_20261028/shim:.:$D/causal/stage222
 export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
 remote() { ssh -o BatchMode=yes -o ConnectTimeout=20 "$host" "$@"; }
 if [ "$mode" = collect ]; then
-    test ! -e "$S/score.json"
-    remote "cd $root/adni/stage$n && sha256sum -c DONE && python3 -" <<'PY'
+    mkdir -p "$dest"
+    test ! -e "$dest/score.json"
+    remote "cd $root/adni/stage$tag && sha256sum -c DONE && python3 -" <<'PY'
 import json, pathlib, re
 text = pathlib.Path("score.json").read_text()
 data = json.loads(text)
 if re.search(r"[0-9]{3}_S_[0-9]{3,5}", text) or len(data["features"]) != 661 or not data["verdict"]:
     raise SystemExit("aggregate check failed")
 PY
-    remote "cd $root/adni/stage$n && cat score.json" > "$S/score.tmp"
-    digest=$(remote "cd $root/adni/stage$n && cut -d' ' -f1 DONE")
-    test "$(sha256sum "$S/score.tmp" | cut -d' ' -f1)" = "$digest"
-    mv "$S/score.tmp" "$S/score.json"
-    "$PY" -c 'import json,sys; d=json.load(open(sys.argv[1])); print(d["verdict"],d.get("D",d.get("primary")))' "$S/score.json"
+    remote "cd $root/adni/stage$tag && cat score.json" > "$dest/score.tmp"
+    digest=$(remote "cd $root/adni/stage$tag && cut -d' ' -f1 DONE")
+    test "$(sha256sum "$dest/score.tmp" | cut -d' ' -f1)" = "$digest"
+    mv "$dest/score.tmp" "$dest/score.json"
+    "$PY" -c 'import json,sys; d=json.load(open(sys.argv[1])); print(d["verdict"],d.get("D",d.get("primary")))' "$dest/score.json"
     exit
 fi
 
@@ -40,7 +45,7 @@ bash -n "$common/run.sh"
 echo "stage $n checks passed. One CPU job $job using saved codes."
 if [ "$mode" = check ] || [ "${DRY:-0}" = 1 ]; then exit 0; fi
 
-remote "cd $root && test ! -e stage$n && test ! -e adni/stage$n && test ! -e adni/logs/stage$n.log"
+remote "cd $root && test ! -e stage$tag && test ! -e adni/stage$tag && test ! -e adni/logs/stage$tag.log"
 remote "cd $root/adni && bash -se" <<'CHECK'
 for file in stage272/score.json stage281/score.json stage105/anchors.csv stage138/freesurfer.csv bank_n4_64/manifest.csv \
  stage112b/{demographics,apoe}.csv stage115/{upenn_plasma,mmse}.csv stage146/tables stage173/tables \
@@ -55,11 +60,11 @@ CHECK
 jobs=$(remote "runai training standard list --project nglazman --page-size 200 2>&1")
 grep -qi 'Workload' <<< "$jobs" || { echo "Check Run:ai login"; exit 1; }
 if grep -qw "$job" <<< "$jobs"; then echo "$job exists"; exit 1; fi
-remote "cd $root && mkdir stage$n && mkdir -p adni/logs"
+remote "cd $root && mkdir stage$tag && mkdir -p adni/logs"
 files=("$common/job.sh" "$common/paired_inputs.py" "$S/score$n.py" "$S/NOTES.md")
-scp -q -o BatchMode=yes "${files[@]}" "$host:$root/stage$n/"
-sha256sum "${files[@]}" | sed 's|  .*/|  |' | remote "cd $root/stage$n && cat > files.sha256 && sha256sum -c files.sha256"
-cmd="cd $repo && bash $D/stage$n/job.sh $n > $D/adni/logs/stage$n.log 2>&1"
+scp -q -o BatchMode=yes "${files[@]}" "$host:$root/stage$tag/"
+sha256sum "${files[@]}" | sed 's|  .*/|  |' | remote "cd $root/stage$tag && cat > files.sha256 && sha256sum -c files.sha256"
+cmd="cd $repo && bash $D/stage$tag/job.sh $tag > $D/adni/logs/stage$tag.log 2>&1"
 remote "runai training standard submit $job --project nglazman \
  --image aicregistry:5000/nglazman:multiview-crl --run-as-user --large-shm \
  --exclude-node h1 --exclude-node h2 --exclude-node h3 \

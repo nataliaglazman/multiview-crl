@@ -1,0 +1,27 @@
+1. Reading 1 (the whole brain 'not learned' at both widths, the region 'learned'), by the true rates
+   whole / region   the same-command arm (Rn)   either region arm
+   0.50 / 0.50  no difference       0.0002              0.0003
+   0.30 / 0.30  no difference       0.0002              0.0005
+   0.70 / 0.70  no difference       0.0000              0.0000
+   0.20 / 0.60  the region more     0.0769              0.1409
+   0.05 / 0.90  the region more     0.9085              0.9723
+   0.10 / 0.90  the region more     0.8039              0.8603
+   0.00 / 1.00  the region more     1.0000              1.0000
+   0.20 / 0.80  the region more     0.3114              0.4117
+
+2. R2: P(one region arm beats W11, Fisher one side p < .025)
+   0.50 / 0.50  no difference     one arm  0.006   at most, either arm  0.013
+   0.20 / 0.20  no difference     one arm  0.004   at most, either arm  0.008
+   0.80 / 0.80  no difference     one arm  0.004   at most, either arm  0.008
+   0.50 / 0.90  the region more   one arm  0.295   at most, either arm  0.590
+   0.30 / 0.90  the region more   one arm  0.667   at most, either arm  1.000
+   0.10 / 0.90  the region more   one arm  0.958   at most, either arm  1.000
+   0.50 / 1.00  the region more   one arm  0.623   at most, either arm  1.000
+   smallest gaps that pass (held in W11 -> held in the region): 0->5, 1->7, 2->8, 3->9, 4->10, 5->10
+
+3. The control (brain's own part held in at least 8 of the arm's ten codes), by its true rate
+   0.50: passes 0.055
+   0.80: passes 0.678
+   0.90: passes 0.930
+   0.95: passes 0.988
+   1.00: passes 1.000

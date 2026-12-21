@@ -1,0 +1,47 @@
+Stage 283 (kernel readout, each bank's 1,000 test subjects; shares and R2 are the mean of the two views)
+
+== bank H, 11 units: 5 of 10 complete
+   mean R2      brain 0.98 ventr 0.66 burde 0.60 spot 0.85 thick 0.74 tempo 0.86 lr 0.91 sulca 0.69
+   h_c11_s6   incomplete; lost direction: brain 0.01 ventr 0.24 burde 0.09 spot 0.00 thick 0.17 tempo 0.08 lr 0.00 sulca 0.40
+   h_c11_s7   incomplete; lost direction: brain 0.00 ventr 0.63 burde 0.29 spot 0.02 thick 0.01 tempo 0.00 lr 0.01 sulca 0.04
+   h_c11_s10  incomplete; lost direction: brain 0.00 ventr 0.43 burde 0.51 spot 0.00 thick 0.00 tempo 0.00 lr 0.02 sulca 0.05
+   h_c11_s12  incomplete; lost direction: brain 0.02 ventr 0.02 burde 0.01 spot 0.02 thick 0.34 tempo 0.06 lr 0.01 sulca 0.54
+   h_c11_s14  incomplete; lost direction: brain 0.00 ventr 0.61 burde 0.35 spot 0.01 thick 0.01 tempo 0.00 lr 0.01 sulca 0.00
+== bank H, 9 units: 1 of 10 complete
+   mean R2      brain 0.97 ventr 0.57 burde 0.46 spot 0.84 thick 0.74 tempo 0.85 lr 0.91 sulca 0.64
+   mean deficit brain +0.00 ventr +0.21 burde +0.17 spot +0.01 thick +0.03 tempo +0.03 lr +0.01 sulca +0.10
+   h_c9_s6    incomplete; lost direction: brain 0.00 ventr 0.34 burde 0.63 spot 0.00 thick 0.00 tempo 0.00 lr 0.01 sulca 0.01
+   h_c9_s7    incomplete; lost direction: brain 0.00 ventr 0.34 burde 0.53 spot 0.00 thick 0.00 tempo 0.00 lr 0.01 sulca 0.12
+   h_c9_s9    incomplete; lost direction: brain 0.00 ventr 0.26 burde 0.41 spot 0.00 thick 0.00 tempo 0.01 lr 0.00 sulca 0.32
+   h_c9_s10   incomplete; lost direction: brain 0.00 ventr 0.57 burde 0.26 spot 0.00 thick 0.00 tempo 0.01 lr 0.00 sulca 0.16
+   h_c9_s11   incomplete; lost direction: brain 0.00 ventr 0.56 burde 0.39 spot 0.00 thick 0.02 tempo 0.00 lr 0.01 sulca 0.01
+   h_c9_s12   incomplete; lost direction: brain 0.00 ventr 0.54 burde 0.25 spot 0.02 thick 0.01 tempo 0.02 lr 0.01 sulca 0.14
+   h_c9_s13   incomplete; lost direction: brain 0.00 ventr 0.34 burde 0.51 spot 0.00 thick 0.00 tempo 0.00 lr 0.00 sulca 0.15
+   h_c9_s14   incomplete; lost direction: brain 0.01 ventr 0.07 burde 0.49 spot 0.01 thick 0.16 tempo 0.10 lr 0.01 sulca 0.14
+   h_c9_s15   incomplete; lost direction: brain 0.02 ventr 0.01 burde 0.35 spot 0.00 thick 0.20 tempo 0.10 lr 0.13 sulca 0.19
+== bank L, 11 units: 3 of 10 complete
+   mean R2      brain 0.98 ventr 0.77 burde 0.61 spot 0.42 thick 0.80 tempo 0.86 lr 0.92 sulca 0.76
+   l_c11_s6   incomplete; lost direction: brain 0.01 ventr 0.08 burde 0.18 spot 0.61 thick 0.01 tempo 0.04 lr 0.05 sulca 0.02
+   l_c11_s7   incomplete; lost direction: brain 0.00 ventr 0.03 burde 0.15 spot 0.80 thick 0.00 tempo 0.00 lr 0.01 sulca 0.01
+   l_c11_s9   incomplete; lost direction: brain 0.00 ventr 0.02 burde 0.13 spot 0.82 thick 0.00 tempo 0.01 lr 0.00 sulca 0.00
+   l_c11_s10  incomplete; lost direction: brain 0.00 ventr 0.27 burde 0.07 spot 0.60 thick 0.00 tempo 0.02 lr 0.01 sulca 0.02
+   l_c11_s12  incomplete; lost direction: brain 0.00 ventr 0.06 burde 0.12 spot 0.80 thick 0.00 tempo 0.00 lr 0.01 sulca 0.01
+   l_c11_s13  incomplete; lost direction: brain 0.00 ventr 0.00 burde 0.24 spot 0.75 thick 0.00 tempo 0.00 lr 0.01 sulca 0.00
+   l_c11_s14  incomplete; lost direction: brain 0.00 ventr 0.06 burde 0.14 spot 0.62 thick 0.00 tempo 0.06 lr 0.00 sulca 0.11
+== bank L, 9 units: 1 of 10 complete
+   mean R2      brain 0.98 ventr 0.68 burde 0.50 spot 0.28 thick 0.77 tempo 0.86 lr 0.90 sulca 0.74
+   mean deficit brain +0.00 ventr +0.09 burde +0.15 spot +0.33 thick +0.04 tempo +0.03 lr +0.03 sulca +0.03
+   l_c9_s6    incomplete; lost direction: brain 0.00 ventr 0.00 burde 0.21 spot 0.77 thick 0.00 tempo 0.00 lr 0.00 sulca 0.01
+   l_c9_s7    incomplete; lost direction: brain 0.00 ventr 0.09 burde 0.54 spot 0.34 thick 0.00 tempo 0.00 lr 0.00 sulca 0.03
+   l_c9_s8    incomplete; lost direction: brain 0.00 ventr 0.06 burde 0.20 spot 0.71 thick 0.02 tempo 0.00 lr 0.00 sulca 0.01
+   l_c9_s9    incomplete; lost direction: brain 0.00 ventr 0.03 burde 0.12 spot 0.84 thick 0.00 tempo 0.00 lr 0.00 sulca 0.00
+   l_c9_s10   incomplete; lost direction: brain 0.00 ventr 0.22 burde 0.24 spot 0.52 thick 0.01 tempo 0.00 lr 0.00 sulca 0.00
+   l_c9_s12   incomplete; lost direction: brain 0.00 ventr 0.09 burde 0.10 spot 0.77 thick 0.02 tempo 0.01 lr 0.00 sulca 0.01
+   l_c9_s13   incomplete; lost direction: brain 0.00 ventr 0.01 burde 0.23 spot 0.76 thick 0.00 tempo 0.00 lr 0.00 sulca 0.00
+   l_c9_s14   incomplete; lost direction: brain 0.00 ventr 0.03 burde 0.18 spot 0.70 thick 0.01 tempo 0.00 lr 0.08 sulca 0.00
+   l_c9_s15   incomplete; lost direction: brain 0.00 ventr 0.07 burde 0.06 spot 0.86 thick 0.00 tempo 0.00 lr 0.01 sulca 0.00
+
+R1, bank H (spot above burden): mixed (the spot's mean share 0.00, burden's 0.42, 9 incomplete codes)
+R1, bank L (spot below burden): the spot is the part lost (the spot's mean share 0.70, burden's 0.21, 9 incomplete codes)
+R2: not decided
+R3: the wider code is complete more often, as on the main bank (pooled 2 of 20 at 9 units against 8 of 20 at 11; p = 0.0324)

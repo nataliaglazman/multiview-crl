@@ -92,3 +92,12 @@ that reason alone. Described as well: R285b's shares over the 105 pairs without 
   minutes added to a run. (The g09 post hoc's slower steps came with other jobs on the PC's GPU.)
 - **Submitted 21 Dec 08:28** (job array `39443507`, `s285`, seeds 166–170). `wait.sh` (PID in `wait.pid`, log
   `logs/wait.log`) watches, copies back and scores into `run/rules.txt`.
+
+## Considered after the rules, before any result (21 Dec 13:45; no rule change)
+
+Stage 286's early read and its post hoc found that the parcel encoders are C's network (the recipe's backbone and a
+TailCode per parcel; InfoNCE alone, no prediction term), which on the whole brain loses burden's own part without
+the residual (stage 50, item 41). With the residual, stage 171's g09 and g10 blocks read burden's own part at
+.42–.56 in every seed; without it, stage 275's read −.03 to .41. Stage 285 keeps that network and has no residual.
+So if g09 now trains (R285g), its ventricle, brain and lr may return while burden's own part stays near 0. The
+rules and expectations above are unchanged; this is recorded so the reading can name it.

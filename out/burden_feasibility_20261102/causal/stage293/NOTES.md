@@ -1,0 +1,128 @@
+# Stage 293: the lesion parcels with E's network (rules written 21 Dec 13:56, before any code or result)
+
+Claimed 21 Dec 13:53 by desktop session a2ff1eda. The user, after stage 286's post hoc and its note on the network:
+"Set up the pilot" (asked: "Set up a pilot that trains the lesion parcels' blocks with E's network?").
+
+## Question
+
+Is the regional code's low burden (stage 286) the network? The parcel encoders are C's network: the recipe's
+convolutions, then a TailCode per parcel, which pools over the parcel's cells and so drops position. They train on
+InfoNCE alone, and since stage 275 with no residual channel. On the whole brain that network loses burden's own part
+without the residual (stage 50, item 41). E's network (four convolutions, flatten, one linear map) reads it from the
+scan alone (stage 277). Does E's network, given only a lesion parcel's scan, read burden's own part where C's did
+not?
+
+## Known before these rules
+
+- **The lesion** sits at a fixed site (`bank.py` `FIXED_CENTRE` (27, 22, 37)), in g10, 2.2 voxels from g09. A
+  full-size lesion has 171 voxels in g10 and 32 in g09. Stage 151's step A: burden's own part shows in g09's scan
+  (.56) and g10's (.36), nowhere else.
+- **C's blocks**, burden's own part, lower view, seeds 166–170 (stage 145's reader):
+  - Stage 275 (no residual, 31-neighbour batches): g09 −.00 −.01 −.03 −.01 −.01; g10 .10 −.02 .41 .14 .02.
+  - Stage 171 (with the residual): g09 .50 .50 .52 .42 .49; g10 .51 .56 .55 .54 .52.
+  - In stage 151's band (in at ≥ .13 in both views), stage 275's g10 has burden in 2 of 5 seeds, g09 in 0.
+- **g09's block** under-trains with 31-neighbour batches; alone with random batches it trains (cross-view r .96 by
+  5,000 steps; stage 275 post hoc). Stage 285 (C's network, random batches) is queued on CREATE.
+- **E's network on the whole brain** (stage 277's E10): burden's own part .58–.68 in 10 of 10 seeds.
+
+## Arms (E's network on one parcel's scan)
+
+Stage 277's E10 command, run by stage 267's `warm.py` (sha256 cee2a4d38d02, unchanged), with three changes: the
+bank, the width and, for g09, the batches.
+
+- **The bank:** a copy of `bank_causal_nofield_fixedpos` in which every scan (train, validation and test; T1 and
+  FLAIR) is zero outside the parcel and unchanged inside it (stage 151's `parcels.npz`, key `geometric`, label 9 or
+  10). The latents and the causal graph are linked unchanged. The residual files are left out, so nothing can read
+  them. The jitter moves the masked scan, as the parcel trainer cuts first and then jitters.
+- **Eg10:** g10's bank, 8 units, E's own 31-neighbour code batches (C's g10 block had its own 31-neighbour batches
+  too). Partner: stage 275's g10 block.
+- **Eg09:** g09's bank, 8 units, random batches (`--code-neighbours 1999`, as in stage 285), because 31-neighbour
+  batches stall a block on g09. Partner: stage 285's g09 block when it lands; stage 275's beside.
+- Seeds 166–170, 20,000 steps (E's recipe), records every 2,000. Ten runs on the PC, five side by side, after stage
+  286's G128 runs and scoring. Runs `ssl_aeenc_scanonly_t104_causal_nofield_fixedpos_g10_codebatch_predict0_c8_20k_s{seed}`
+  and `ssl_aeenc_scanonly_t104_causal_nofield_fixedpos_g09_nb1999_codebatch_predict0_c8_20k_s{seed}`.
+- Each run is bundled, trained and untrained, by stage 277's `bundle277.py`, unchanged; it reads the masked test
+  scans through the run's own record of its bank.
+
+## Reader
+
+Stage 145's per-block reader, as stage 275's blocks were read (`core271.kernel_r2_multi` on each view's 8 units,
+stage 151's targets, the 1,000 test subjects). So C's numbers are stage 275's `run/code_reads.json` (and stage
+285's) as they stand.
+
+## Rules
+
+- **Rule B (per arm):** in a seed, burden is **in** the block when its own part reads at least .13 in both views
+  (stage 151's line .10 plus its band .03, as R275a). k = the seeds with burden in.
+  - k ≥ 4: **E's network reads burden's own part in the parcel**;
+  - k ≤ 1: **it does not either**;
+  - otherwise **unresolved**.
+- **Rule N (E against C, per parcel):** burden's own part, each seed's lower view; Δ = E's median minus C's.
+  - Δ ≥ .05 and every E seed above every C seed: **E's network reads more** (chance 1 in 252);
+  - Δ ≤ −.05 and every C seed above every E seed: **C's network reads more**;
+  - |Δ| < .05: **level**; otherwise **unresolved**.
+  - g10 against stage 275's g10 block. g09 against stage 285's g09 block once all five are read; until then, N for
+    g09 is not read (stage 275's g09 is described beside).
+- **The answer, per parcel:**
+  - **"The network is why"** if rule B says E reads it and rule N says E reads more;
+  - **"The network is not why"** if rule B says it does not either;
+  - otherwise the words as they stand.
+
+## Gates (if one fails, nothing it covers is read)
+
+- **M (the banks):** every masked scan equals the main bank's inside the parcel and is zero outside it, in every split
+  and view; the linked latents are the main bank's files.
+- **W (the code):** stage 267's `warm.py` and stage 277's `bundle277.py` unchanged (sha256); each run's recorded
+  arguments equal stage 277's E10 command except bank, width, seed and, for Eg09, neighbours.
+- **T and L (training):** every log ends in DONE after step 20,000 (a crash is run once more); training InfoNCE at
+  step 20,000 is at most half its step-50 value (stage 222's L1, `summary277.log_gates`). A run failing L counts as
+  burden not in, and is named.
+- **X (rows):** each bundle's test rows match stage 151's targets.
+
+## Described
+
+- Each E block's reads of all seven own parts against C's block for the same parcel: what it keeps (g10's step-A
+  factors brain, thickness, lr, sulcal; g09's brain, ventricle, lr) and any factor it reads that its scan does not
+  show (stage 151's step A).
+- Burden's value (not its own part) from each block, as in stage 286's post hoc.
+- The untrained floors (`bundle277.py --untrained`).
+- **The swapped regional code:** stage 275's 128 units with the g09 and g10 blocks replaced by Eg09's and Eg10's (seed
+  by seed, the same seed numbers), read by stage 286's reader (stage 96's kernel readout): completeness and burden's
+  own part, against stage 286's R and E10.
+
+## Plain explanations, named first
+
+1. **The network** (the question).
+2. **Steps:** C's blocks trained 40,000 steps, E's 20,000. This favours C.
+3. **Batches:** matched for g10; random for g09, matched to stage 285.
+4. **Alone against together:** C's 16 parcels share one optimizer and one gradient clip; each E run trains alone.
+5. **The view of the parcel:** C's network reads the parcel's box with the mask as a channel; E's reads the whole
+   masked volume. The same voxels carry information.
+6. **Hardware and seeds:** C on CREATE's A100s, E on the PC's 3090; five seeds each.
+
+## Expectation (before any result)
+
+- Eg10: E's network reads burden's own part (moderate): it keeps position, and on the whole brain it reads burden
+  from the scan alone. Rule N for g10: E reads more (low to moderate: C's best seed, .41, makes the rank condition
+  hard).
+- Eg09: the block trains and reads ventricle (high); burden's own part in (moderate).
+- The swapped regional code reads burden's own part closer to E10's (moderate), but not complete in 4 of 5 (low).
+
+## Built (21 Dec 14:11)
+
+- `mask293.py` (sha256 72cc9b5a460f) wrote `bank_causal_nofield_fixedpos_g09` and `_g10` (13:57–13:59). **Gate M
+  passes:** in every split and view each scan equals the main bank's inside the parcel (largest difference 0) and is 0
+  outside it; the latents, lesion cells and graph are links to the main bank's files; no residual or basis file is
+  there.
+- `read293.py` (1fe9874140ae), `rules293.py` (cee9dccd1f10), `run293.sh` (7d2bb74f754a), `test_rules293.py`
+  (5f5d03d34a4b; 7 tests pass: rule B's cuts and a failed L counted as not in, rule N's words and its rank condition,
+  the answer, partner reads, stage 275's g10 values, gate M on the written banks).
+- **Smoke** (`smoke/`, not read as a result): 40 steps on each bank, seed 166, exit 0 and DONE; `bundle277.py`
+  wrote trained and untrained bundles (1,000 rows, 8 units); `read293.py` read the blocks and the swapped code. The
+  smoke runs' arguments differ from E10's only in bank, width, seed, steps and records, and for g09 neighbours. A dry
+  run of `rules293.py` on the smoke reads, copied to five seeds, prints every line.
+- The extra and missing entries described use stage 151's step A with its band, as stage 275's `score275.py` did
+  (g09: brain, ventricle, burden, lr in; temporal borderline).
+- **Started 14:11:** `run293.sh` (PID in `run.pid`, log `logs/run.log`) waits for stage 286's `run286.sh`
+  (training until about 17:00, then its scoring), then trains Eg10's five runs side by side, then Eg09's five, and
+  scores. At 0.3–0.8 s a step, each five takes 1.7–4.7 h, so results come about 21:30 to 03:30.

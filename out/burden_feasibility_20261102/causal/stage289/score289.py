@@ -257,13 +257,13 @@ def figure(sc, sim, out_dir):
     a1.plot(gam, cl, color=RED, lw=2, marker="o", ms=6, label="straight reader (ridge)")
     a1.plot(gam, ck, color=BLUE, lw=2, marker="o", ms=6, label="curved reader (K′)")
     a1.axhline(rk, color=MUTED, lw=1, ls="--")
-    a1.text(gam[0] + 0.05, rk, f"real lead over ae512: {fmt(rk, 3, True)} curved, {fmt(rl, 3, True)} straight",
+    a1.text(gam[0] + 0.05, rk + 0.004, f"real lead over ae512:\n{fmt(rk, 3, True)} curved, {fmt(rl, 3, True)} straight",
             color=INK, fontsize=9, va="bottom")
     if gs is not None:
         a1.axvline(gs, color=MUTED, lw=1, ls=":")
         a1.plot([gs], [rl + d], marker="o", ms=9, color=RED, mec="white", mew=1.5, zorder=5)
-        a1.text(gs + 0.06, rl + d, f"straight {fmt(rl + d, 3, True)} at γ* {fmt(gs, 2)}", color=INK, fontsize=9,
-                va="center")
+        a1.text(gs - 0.08, rl + d + 0.004, f"straight {fmt(rl + d, 3, True)} at γ* {fmt(gs, 2)}", color=INK,
+                fontsize=9, ha="right", va="bottom")
     a1.set_xlabel("bend strength γ (0 = R_stop's code itself)")
     a1.set_ylabel("R_stop's lead over its bent copy (431 new people)")
     a1.set_title("A bend costs both readers, but the curved one less", loc="left", fontsize=10.5)
