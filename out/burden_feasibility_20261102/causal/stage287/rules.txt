@@ -1,0 +1,57 @@
+== Stage 287: what R_stop's code holds that ae512's does not, and where (rules in NOTES.md)
+
+Gates: R passes; T passes; N passes; S passes (R: median top-20 a .968716 against 0.968716)
+m = .0300, θ = .0500 (null check N)
+
+Rule U, G_R = +.1287 [+.1277, +.1421] (6 own pairs, 9 cross pairs): holds. Yes: R_stop holds content ae512 does not predict.
+Rule D, n_C = 16 (counts per seed and view [16, 17, 16, 16, 15, 16]): R_stop holds 16 direction(s) ae512 does not predict.
+Rule U, G_A = +.1712 [+.1723, +.1859] (6 own pairs, 9 cross pairs): holds. Yes: ae512 holds content R_stop does not predict.
+Rule D, n_A = 15 (counts per seed and view [15, 15, 15, 15, 14, 13]): ae512 holds 15 direction(s) R_stop does not predict.
+
+Described:
+  G_R: all people +.1151; linear readout (new) +.1321; top 64 (new) +.2546 [+.2788, +.2994]
+  G_A: all people +.1730; linear readout (new) +.1735; top 64 (new) +.2654 [+.2893, +.3143]
+  a_new of R_stop's top 20: from its own seeds .963 (.956–.973); from ae512 .834 (.813–.844)
+  a_new of ae512's top 20: from its own seeds .961 (.953–.962); from R_stop .790 (.777–.806)
+
+R_stop's top three directions per view (matched across seeds; the part ae512 does not predict is mapped):
+  T1 d1: G_k +.277 (R² from its own seeds .950, from ae512 .673; joined .753, twin .179, image .270); counted in 3 of 3 seeds; seeds match |r| 1.000, .549, .598; acquisition R² -.008
+     map: peak r −.146 at MNI (2, -54, 10); edge share .116 (shell .154); spread .007; all vs new .469; seeds' maps r .603, .620, .202
+     names (held out): csf_ptau_abeta42 (fluids and PET) −.33; csf_abeta42_40 (fluids and PET) +.28; csf_abeta42 (fluids and PET) +.26; csf_ptau (fluids and PET) −.20; LeftSuperiorFrontal thick (FreeSurfer whole) +.19; RightCuneus vol (FreeSurfer own part) +.18; LeftSuperiorFrontal thick (FreeSurfer own part) +.18; LeftInferiorLateralVentricle (FreeSurfer own part) −.17; csf_tau (fluids and PET) −.17; RightCuneus thick (FreeSurfer own part) +.17
+  T1 d2: G_k +.242 (R² from its own seeds .955, from ae512 .714; joined .766, twin .190, image .322); counted in 3 of 3 seeds; seeds match |r| 1.000, .611, .772; acquisition R² -.006
+     map: peak r +.142 at MNI (0, -36, 44); edge share .128 (shell .154); spread .005; all vs new .400; seeds' maps r .585, .717, .597
+     names (held out): LeftVentralDC (FreeSurfer own part) +.23; RightVentralDC (FreeSurfer own part) +.18; LeftVentralDC (FreeSurfer whole) +.18; RightPostcentral thick (FreeSurfer whole) −.18; RightInferiorParietal thick (FreeSurfer whole) −.17; conversion (prognosis) −.17; LeftInferiorParietal thick (FreeSurfer whole) −.17; Brainstem (FreeSurfer own part) +.16; LeftRostralMiddleFrontal area (FreeSurfer whole) +.16; Brainstem (FreeSurfer whole) +.15
+  T1 d3: G_k +.262 (R² from its own seeds .947, from ae512 .685; joined .739, twin .199, image .313); counted in 3 of 3 seeds; seeds match |r| 1.000, .365, .285 (not one direction across seeds); acquisition R² -.014
+     map: peak r +.130 at MNI (-26, -64, 20); edge share .117 (shell .154); spread .009; all vs new .446; seeds' maps r .366, .324, .137
+     names (held out): LeftInferiorTemporal vol (FreeSurfer whole) −.24; RightInferiorTemporal vol (FreeSurfer whole) −.23; SupraTentorial (FreeSurfer whole) −.23; RightInsula vol (FreeSurfer whole) −.23; LeftInferiorTemporal area (FreeSurfer whole) −.22; tau_entorhinal (fluids and PET) +.21; RightAmygdala (FreeSurfer whole) −.21; LeftPrecentral vol (FreeSurfer whole) −.21; RightCorticalGM (FreeSurfer whole) −.21; RightPrecentral vol (FreeSurfer whole) −.21
+  FLAIR d1: G_k +.263 (R² from its own seeds .946, from ae512 .683; joined .751, twin .195, image .293); counted in 3 of 3 seeds; seeds match |r| 1.000, .663, .602; acquisition R² -.012
+     map: peak r −.136 at MNI (-6, -38, 60); edge share .107 (shell .154); spread .013; all vs new .463; seeds' maps r .660, .654, .681
+     names (held out): RightInsula area (FreeSurfer whole) −.25; md_cgh_l (white matter) +.25; md_unc_l (white matter) +.23; md_ml_r (white matter) +.21; RightInsula vol (FreeSurfer own part) −.21; md_ml_l (white matter) +.20; RightInsula area (FreeSurfer own part) −.20; fa_fxst_r (white matter) −.20; md_scp_r (white matter) +.20; RightInsula vol (FreeSurfer whole) −.20
+  FLAIR d2: G_k +.216 (R² from its own seeds .949, from ae512 .733; joined .772, twin .216, image .392); counted in 3 of 3 seeds; seeds match |r| 1.000, .400, .581 (not one direction across seeds); acquisition R² -.007
+     map: peak r −.157 at MNI (-8, -34, 4); edge share .104 (shell .154); spread .003; all vs new .462; seeds' maps r .480, .480, .225
+     names (held out): LeftSupramarginal vol (FreeSurfer whole) −.16; RightSuperiorParietal thick (FreeSurfer own part) +.15; LeftParsOrbitalis vol (FreeSurfer whole) −.15; adas13_slope (prognosis) −.15; csf_ptau_abeta42 (fluids and PET) +.15; LeftParacentral area (FreeSurfer own part) +.15; csf_ptau (fluids and PET) +.14; LeftSupramarginal vol (FreeSurfer own part) −.14; LeftParsOrbitalis thick (FreeSurfer whole) −.14; LeftCaudalMiddleFrontal vol (FreeSurfer own part) +.14
+  FLAIR d3: G_k +.259 (R² from its own seeds .944, from ae512 .685; joined .773, twin .163, image .287); counted in 3 of 3 seeds; seeds match |r| 1.000, .574, .713; acquisition R² -.010
+     map: peak r −.232 at MNI (4, -46, 4); edge share .104 (shell .154); spread .002; all vs new .536; seeds' maps r .620, .692, .663
+     names (held out): OpticChiasm (FreeSurfer whole) +.18; RightLateralOccipital thick (FreeSurfer own part) −.17; ab42_40 (fluids and PET) +.17; OpticChiasm (FreeSurfer own part) +.16; CorpusCallosumMidAnterior (FreeSurfer own part) −.16; RightLateralOccipital thick (FreeSurfer whole) −.16; LeftParsOrbitalis thick (FreeSurfer whole) −.15; Brainstem (FreeSurfer whole) +.15; md_acr_r (white matter) +.15; LeftVentralDC (FreeSurfer own part) +.15
+  T1–FLAIR agreement of the three directions (matched |r| of the consensus scores, new people): .574, .514, .444; of the parts: .251, .224, .235
+
+ae512's top three directions per view (matched across seeds; the part R_stop does not predict is mapped):
+  T1 d1: G_k +.509 (R² from its own seeds .958, from R_stop .448; joined .545, twin .649, image .885); counted in 3 of 3 seeds; seeds match |r| 1.000, .765, .591; acquisition R² -.007
+     map: peak r +.317 at MNI (-2, 2, 8); edge share .091 (shell .154); spread .034; all vs new .884; seeds' maps r .888, .714, .573
+     names (held out): LeftCaudalAnteriorCingulate thick (FreeSurfer whole) −.16; OpticChiasm (FreeSurfer whole) +.16; RightParsOrbitalis vol (FreeSurfer own part) −.15; LeftPrecuneus thick (FreeSurfer own part) −.15; LeftCaudalAnteriorCingulate thick (FreeSurfer own part) −.15; LeftPrecuneus thick (FreeSurfer whole) −.14; OpticChiasm (FreeSurfer own part) +.14; RightParsOpercularis thick (FreeSurfer whole) −.14; RightParsOrbitalis vol (FreeSurfer whole) −.14; csf_tau (fluids and PET) +.14
+  T1 d2: G_k +.513 (R² from its own seeds .945, from R_stop .432; joined .523, twin .573, image .854); counted in 3 of 3 seeds; seeds match |r| 1.000, .218, .703 (not one direction across seeds); acquisition R² -.003
+     map: peak r −.315 at MNI (-8, -32, -10); edge share .079 (shell .154); spread .016; all vs new .803; seeds' maps r .263, .771, .459
+     names (held out): gfap (fluids and PET) +.22; LeftLateralOccipital vol (FreeSurfer own part) +.20; md_ml_r (white matter) +.19; cdrsb_slope (prognosis) +.19; conversion (prognosis) +.18; md_ml_l (white matter) +.17; md_mcp (white matter) +.17; md_pct (white matter) +.17; LeftSuperiorParietal area (FreeSurfer own part) +.16; LeftPrecuneus thick (FreeSurfer own part) −.16
+  T1 d3: G_k +.428 (R² from its own seeds .973, from R_stop .545; joined .737, twin .787, image .932); counted in 3 of 3 seeds; seeds match |r| 1.000, .808, .758; acquisition R² .012
+     map: peak r −.429 at MNI (-4, -32, -2); edge share .102 (shell .154); spread .049; all vs new .935; seeds' maps r .943, .924, .875
+     names (held out): OpticChiasm (FreeSurfer whole) −.16; RightPericalcarine area (FreeSurfer own part) −.16; RightPrecuneus area (FreeSurfer whole) −.15; RightPrecuneus vol (FreeSurfer own part) −.15; RightPrecuneus vol (FreeSurfer whole) −.15; RightParacentral area (FreeSurfer own part) +.15; LeftCorticalWM (FreeSurfer own part) −.14; RightPericalcarine vol (FreeSurfer own part) −.14; LeftSuperiorTemporal area (FreeSurfer own part) +.14; LeftIsthmusCingulate thick (FreeSurfer own part) −.14
+  FLAIR d1: G_k +.822 (R² from its own seeds .958, from R_stop .137; joined .329, twin .581, image .886); counted in 3 of 3 seeds; seeds match |r| 1.000, .945, .872; acquisition R² -.008
+     map: peak r +.369 at MNI (-2, -52, 14); edge share .062 (shell .154); spread .014; all vs new .813; seeds' maps r .983, .952, .955
+     names (held out): RightIsthmusCingulate thick (FreeSurfer whole) −.15; LeftSuperiorParietal vol (FreeSurfer whole) +.15; LeftPostcentral thick (FreeSurfer own part) +.15; RightLateralOrbitofrontal thick (FreeSurfer whole) −.14; LeftSuperiorParietal vol (FreeSurfer own part) +.14; LeftRostralAnteriorCingulate area (FreeSurfer whole) +.13; RightIsthmusCingulate thick (FreeSurfer own part) −.13; LeftPostcentral thick (FreeSurfer whole) +.13; RightIsthmusCingulate vol (FreeSurfer own part) −.13; LeftInferiorParietal vol (FreeSurfer whole) +.13
+  FLAIR d2: G_k +.482 (R² from its own seeds .967, from R_stop .485; joined .660, twin .644, image .850); counted in 3 of 3 seeds; seeds match |r| 1.000, .908, .848; acquisition R² -.011
+     map: peak r −.339 at MNI (4, -14, -20); edge share .116 (shell .154); spread .011; all vs new .811; seeds' maps r .967, .962, .967
+     names (held out): fa_sfo_r (white matter) −.22; RightInsula thick (FreeSurfer whole) +.21; fa_scr_l (white matter) −.21; RightInsula thick (FreeSurfer own part) +.21; fa_alic_r (white matter) −.21; fa_scr_r (white matter) −.21; fa_ec_r (white matter) −.20; fa_slf_r (white matter) −.20; fa_plic_r (white matter) −.18; ashs_right_ba36 (hippocampal subfields) +.18
+  FLAIR d3: G_k +.369 (R² from its own seeds .983, from R_stop .615; joined .768, twin .815, image .916); counted in 3 of 3 seeds; seeds match |r| 1.000, .901, .941; acquisition R² -.006
+     map: peak r +.390 at MNI (0, -20, -4); edge share .120 (shell .154); spread .052; all vs new .898; seeds' maps r .963, .987, .972
+     names (held out): LeftPosteriorCingulate thick (FreeSurfer whole) −.17; conversion (prognosis) −.17; OpticChiasm (FreeSurfer whole) +.16; LeftPosteriorCingulate thick (FreeSurfer own part) −.15; LeftInferiorTemporal thick (FreeSurfer own part) +.15; ptau217 (fluids and PET) +.15; nfl (fluids and PET) +.15; LeftLateralOccipital area (FreeSurfer own part) −.15; LeftSupramarginal vol (FreeSurfer own part) −.15; RightLateralOccipital area (FreeSurfer own part) −.14
+  T1–FLAIR agreement of the three directions (matched |r| of the consensus scores, new people): .436, .192, .548; of the parts: .300, .145, .353

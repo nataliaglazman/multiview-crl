@@ -1,0 +1,178 @@
+### Stage 288: E512's best setup at narrower codes, beside the autoencoder at the same widths (training; claimed 21 Dec 10:58, rules written 21 Dec about 11:20, before this stage's code or any of its runs; desktop session 11a281fe; the user's words: "can we run a width comparison; find the best setup of e512 (no residual, early stopping etc) and run in at increasingly smaller widths of the dense code to see if the loss is optimised or any other metric improves. run an autoencoder comparison alongisde these")
+
+- **Why.**
+  - E512 is the contrastive model adopted after stage 260: the recipe's InfoNCE on the autoencoder's encoder (four
+    stride-2 convolutions to a 64-channel 6³ map, flatten, one linear map 13,824 → 512). The **dense code** is that
+    linear map's output, 512 units. It has only ever been trained at 512 units on ADNI.
+  - **The best setup so far is stage 272's R_stop:** the scan alone as input (stage 267's R: no residual channel) and
+    stage 267's early stopping (the checkpoint with the lowest held-out InfoNCE). It memorises least of the variants
+    that cost nothing (median own-part drop .180 against E512's .467), reads the most held-out anatomy (M .281 whole,
+    .232 own against .228 / .187) and agrees most across seeds (top-20 a .969 against .917). Nothing tried since beats
+    it: G's coarser grid adds nothing (stage 280), C's extractor is not decided and memorises earlier (stage 273),
+    strong augmentation costs anatomy (stage 266), VICReg costs, a shared encoder is no help (stage 267), TailCode and
+    the prediction term are left out (stage 265).
+  - Its code uses few of its 512 units: effective rank 30–37 on validation people at its stopping points, participation
+    ratio 24–49. ADNI's held-out shared width reads about 25 (finding 9). So the question is whether a code trained
+    narrower reaches a lower loss, or reads better on anything else, and whether the autoencoder changes with width
+    the same way.
+- **Known before these rules:** every result in HANDOFF and the stage notes by 21 Dec 10:58 (stages 272, 280, 281 and
+  287 included). Nothing of this stage. In particular, known now: R's validation curves (stage 272's table: flat at
+  .047–.060 from about 4,000 steps); stage 175's autoencoders' validation losses (512 units: T1 .2397–.2405, FLAIR
+  .2911–.2945; 64 units: T1 .2430–.2449, FLAIR .2924–.2986; every view stopped on patience after 94–122 epochs).
+
+#### Arms
+
+- **C_w, the contrastive ladder, w = 256, 128, 64, 32, 16, 8.** Stage 267's R job with one change, `--content-units w`
+  in place of 512: stage 267's trainer copy (`warm.py` cee2a4d38d02), `cold 20000 2000`, `--pool tail --t1key t1 --real
+  --jitter 3 --rotate 3 --patch-weight 0 --contrastive-loss-type infonce --predict-weight 0 --content-units w
+  --code-batches 500 --code-neighbours 31 --keep-checkpoints --backbone ae --cut-residual`. So: the scan alone, code
+  batches (an anchor and its 31 nearest people in the run's own code, rebuilt every 500 steps), each view moved on its
+  own by up to 3 voxels and 3°, AdamW at 1e-4, batches of 32, no prediction term, a checkpoint every 2,000 steps.
+  Seeds 42, 1, 2; 20,000 steps; V100-32GB, one run per job. Runs
+  `adni_n4_96_codebatch_predict0_c{w}_20k_j3_aeenc_scanonly_s{seed}`.
+  - Every checkpoint (2,000 to 20,000) is exported on clean scans with stage 228's export (`export228.py`
+    e39d2e2c8bc3), as stage 272 exported R's, and the run's validation curve is written.
+- **C_512 is stage 267's R,** not retrained: its runs, stage 272's exports of all ten checkpoints and its curves. The
+  ladder's only difference from it is the width.
+- **The stopping point** of every run (C_512's included): stage 267's rule, unchanged. Among checkpoints 2,000 to
+  20,000, the one with the lowest held-out loss in the trainer's evaluation (the training InfoNCE on consecutive
+  batches of 32 of the 275 validation people's clean codes), the earlier on a tie. **C_w** below means each seed's code
+  at its stopping point (C_512 = R_stop: 8,000 / 16,000 / 8,000 steps). **C_w,20** is its code at step 20,000
+  (described).
+- **A_w, the autoencoder ladder, w = 512, 256, 128, 64, 32, 16, 8.** Stage 175's `train_ae.py` (stage 157's,
+  d78e55d1917a), unchanged: `bank_n4_96 --edge 96 --units w --seed s`, one network per view (the same encoder layers as
+  E512, a mirrored decoder), AdamW at 1e-3, batches of 32, no moves. **Its own early stopping:** each view stops 50
+  epochs after its lowest validation reconstruction loss (cap 1,000 epochs) and keeps the weights of that epoch.
+  Seeds 42, 1, 2. A_512 and A_64 are stage 175's (the same trainer on a V100-SXM2-32GB); the other fifteen are trained
+  here in one V100 job, in turn.
+  - Each of the 21 autoencoders' reconstruction losses is recomputed from its saved weights on every split.
+
+#### Measures (each read on C_w and on A_w)
+
+- **Loss L, one number per seed, on the 156 test people** (they play no part in training, in the stopping point or in
+  the autoencoder's patience):
+  - **C:** the trainer's InfoNCE (each view standardised over the batch, cosine, the other view's codes as negatives,
+    both directions summed, temperature .1) on the test people's clean codes, the mean over 100 fixed random splits of
+    them into four batches of 32 (28 left out each time).
+  - **A:** the trainer's reconstruction loss (squared error weighted 1.1 inside the brain and .1 outside, averaged
+    within each person, then over people) on the test people, the mean of the two views.
+- **Anatomy M:** stage 187's FreeSurfer readout through stage 251's `anatomy()`, as stages 267 and 272 read it: the
+  seeds' median view-averaged kernel R², averaged over the measures the image reads (192 of the whole table; 37 own
+  parts), on the 272 held-out people; intervals from stage 181's shared subject resamples.
+- **Memorisation (w ≥ 32):** stage 188's measure (stage 222's `memorisation.py`, ae0cecd5ed06) on each code's top 20
+  principal components fitted on the training people (d* = .027), each seed's own part against the other seeds of its
+  own width and family. At 16 and 8 units the same measure on all of the code's components is described only: d* and
+  rule B's margin were set at 20 components.
+- **Seed agreement a (w ≥ 32):** stage 260 S's top-20 a (kernel; stage 222's `seed_stability.py`, daf32adad324). At 16
+  and 8 units, top-w a, described only (rule S's margin was set at 20 components).
+
+#### Rules, for each family (C, A) and each width w against 512 in the same family
+
+- **Rule L (loss):** **lower loss** if each of the three seeds at w is below each of the three at 512; **higher loss**
+  if each is above; otherwise **no clear difference**. With no effect of width the six runs are exchangeable, so either
+  word comes by chance with probability 1/20 at one width. It needs three seeds on both sides; with fewer, L is
+  described. Each word is given with the median relative change.
+- **Rule A (anatomy), each table (whole, own), held out:** stage 267's. Δ_A = M(w) − M(512), paired resamples.
+  **costs anatomy:** Δ_A ≤ −.03, interval below 0; **gains anatomy:** Δ_A ≥ .03, interval above 0; **level:**
+  |Δ_A| ≤ .01, interval inside ±.03; **unresolved:** anything else.
+- **Rule M (w ≥ 32, each width alone):** stage 188's words. **not memorised:** every seed's drop under d* (.027);
+  **memorised:** every seed's drop ≥ d* and memorised share (1 − new agreement / training agreement) ≥ .5; **partly:**
+  anything else.
+- **Rule B (w ≥ 32):** Δ_B = the median drop at 512 − the median drop at w; margin .08. **less memorisation:**
+  Δ_B ≥ .08; **no difference:** |Δ_B| < .08; **more memorisation:** Δ_B ≤ −.08.
+- **Rule S (w ≥ 32):** D = a(w) − a(512); margin .03. **agrees less:** D ≤ −.03, interval below 0; **agrees more:**
+  D ≥ .03, interval above 0; **no different:** |D| < .03; **unresolved:** anything else.
+- **Reading of each width.** Gains: rule L "lower loss", rule A "gains anatomy" on a table, rule B "less
+  memorisation", rule S "agrees more". Costs: rule L "higher loss", rule A "costs anatomy" on a table, rule B "more
+  memorisation", rule S "agrees less". **better:** a gain and no cost; **worse:** a cost and no gain; **mixed:** both
+  (named); **no different:** neither. At 16 and 8 units the reading uses rules L and A only, and says so.
+- **The answers, per family:**
+  1. **The loss:** **optimised at a narrower width** if rule L reads "lower loss" at some width (named); **not
+     optimised by narrowing** if no width reads "lower loss" and some read "higher loss"; **no width changes it
+     clearly** otherwise.
+  2. **Other measures:** the widths that read better, mixed and worse, with their words.
+- **Contrastive against autoencoder, at each of the seven widths:** rule A's words on D_w = M(C_w) − M(A_w), paired
+  resamples, each table: **the contrastive code reads more** (rule A's "gains"), **reads less** ("costs"), **level**,
+  **unresolved**. Memorisation, agreement and loss are not comparable across the families by rule; their numbers are
+  given side by side.
+
+#### Gates (if R fails, nothing is read)
+
+- **R (the references, from this stage's job):** C_512's stopping points re-derived from the curves are 8,000 / 16,000 /
+  8,000; R_stop's own-part drops equal stage 272's (.179809, .234971, .113000), its held-out M equals stage 272's
+  (.280704 whole, .232381 own) and its median top-20 a equals .968716; A_512's held-out M equals stage 251's (.240432,
+  .184586) and its drops stage 272's (.017227, .008160, .006073); each within .002.
+- **G_C (the contrastive loss code):** on the 275 validation people in the trainer's consecutive batches of 32, the
+  scorer's InfoNCE at every exported checkpoint of every run equals the loss the trainer logged there within 1e-4. If
+  it fails, rule L is not read for C.
+- **G_A (the autoencoder loss code):** each view's recomputed validation loss equals the value its `training.json`
+  records within 1e-4. If it fails, rule L is not read for A.
+- **T (trained):** a contrastive seed counts if its curve holds all eleven evaluations (0 to 20,000, finite) and all ten
+  checkpoints are exported, each holding E512's people in E512's order and recording its step. An autoencoder seed
+  counts if both views stopped on patience before the cap (stage 175's precondition C) and its export holds E512's
+  people in order. A width needs at least two seeds; with two, its reading says so.
+- **L (trained, C):** for every seed, the training InfoNCE's 50-step average at step 20,000 is at most half its step-50
+  value (stage 222's L1). A seed that fails is dropped and gate T reapplied.
+- **A (stage 188's):** A_512's own part drops by d* or more in at most one seed; otherwise rule M reads "unresolved".
+
+#### Plain explanations, named before the results
+
+- **The InfoNCE's floor rises in fewer dimensions.** In a narrow code two random people's codes lie closer by chance
+  (the cosine of random directions spreads as about 1/√w), so the negatives crowd the positive and the loss rises even
+  for a code that separates people as well. A "higher loss" at 8 or 16 units need not mean a worse code. Read with
+  anatomy, and with top-1 among the test people (described).
+- **Less room to memorise.** A narrower code has fewer directions to spend on each person's identity, so it may
+  memorise less for that reason alone. Rule A reads what it costs.
+- **The readout at small widths.** The kernel readout fits 1,121 people; a narrow code has fewer directions to overfit,
+  so it may read a little more for that reason. Stated, not measured.
+- **The stopping point picks by noise** where the curve is flat (stage 272: R's seed 1 stopped at 16,000 steps by the
+  fourth decimal). Every width uses the same rule on the same checkpoints.
+- **The 512-unit rung is another submission** (stage 267, 19 Dec). A rerun moves a median drop by about rule B's
+  margin (stage 267: K20 against E512, .083). Narrower rungs differ from it by that noise as well as by width.
+- **Six widths, six comparisons.** Each word at one width can come by chance (rule L: 1 in 20 per direction); a word
+  that stands alone between neighbours that read otherwise is weak evidence.
+- **The autoencoder is limited by its decoder,** which blurs (stage 175: 512 and 64 units differ by .004 in validation
+  loss). It may change little with width until the code is very narrow.
+- **The starts differ by width only in the linear map.** Each seed's convolutions start from the same draw; the linear
+  map's shape follows the width.
+
+#### Described (no rule)
+
+- Every seed's loss on test, validation and training people (the trainer's loss, the same random batches of 32 for
+  training people), and the gap between training and test; cross-view top-1 among the 156 test people; each width's
+  logged validation curve (held-out loss, top-1, effective rank) at every 2,000 steps, and its stopping points.
+- Memorisation and agreement at 16 and 8 units; each code's participation ratio; every seed's training and new
+  agreement, drop and memorised share.
+- **Early stopping at each width:** C_w,20 against C_w (drops, held-out M).
+- M on all 982 people with FreeSurfer anchors, both tables, every code.
+- Each autoencoder's stopping epoch and epochs run per view.
+
+#### Expectation (before results, low confidence)
+
+- **C, loss:** no width reads "lower loss". 256 and 128 no clear difference; 64 no clear difference or higher; 32, 16
+  and 8 higher (the floor above, and fewer directions than ADNI's shared content). So "not optimised by narrowing".
+- **C, other measures:** 256 and 128 no different; 64 and 32 less memorisation (median drop under .10) with anatomy
+  level or unresolved, so better or mixed; 16 and 8 cost anatomy, so worse. Agreement no different at 32–256 (R_stop's
+  a .969 is near its ceiling).
+- **A:** loss higher at 32 and below, no clear difference or higher at 64–256 (the decoder limits it); anatomy level
+  at 64–256, costs at 16 and 8; not memorised at any width.
+- **Contrastive against autoencoder:** the contrastive code reads more at 512 (R_stop .281 / .232 against ae512's
+  .240 / .185) and down to 64; unresolved or level at 32 and below.
+
+#### To build
+
+- `job_train.sh WIDTH SEED` (stage 267's, arm R only, with the width; all ten checkpoints exported through links, as
+  stage 272 did; the curve file), `job_ae.sh` (the fifteen autoencoders in turn, restart-safe, then the loss
+  recomputation for all 21), `ae_loss288.py`, `score288.py` (cluster scoring and PC rules; stage 272's scorer
+  adapted) and `test_score288.py`, `job_s288_score.sh`, `submit_s288.sh` (with `DRY=1`), `wait_s288.sh` (stage 267's
+  watcher: a job runs while a pod of it runs; three terminal polls in a row).
+- **Checked before submission:** the trainer copy at 8 and 16 units on the synthetic stand-in bank (`--real
+  --cut-residual`, a few steps), exported with `export228.py` (finite codes of the right width, equal to the trained
+  encoder on clean scans); gate G_C on that run; `train_ae.py` at 8 units for a few epochs on a stand-in and gate G_A;
+  the tests; a dry run of the submission.
+
+#### Runs as
+
+- Eighteen V100 jobs (8 cores each; R trained at about .84 s a step, so about 5–5.5 hours with the exports), one V100
+  autoencoder job (about 3.5–4 hours: stage 175 took about 14 minutes per autoencoder), then one CPU scoring job.
+  Only aggregates come back. Each submission needs the user's OK, and Run:ai's login had expired at 11:00.

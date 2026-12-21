@@ -2147,3 +2147,32 @@ Entries are in the order they stood, which is not strictly by date. New entries 
   `wait284.sh` (PID 208165) runs `score284.sh` when they end. No cluster. HANDOFF.md passed 80 KB with the new row:
   row 266, the oldest uncited, moved verbatim to the top of HANDOFF_verdicts.md (section 8 now keeps 267 on);
   HANDOFF.md 77,772 bytes. Nothing committed.
+- **21 Dec, 08:25:** stage 275 post hoc on g09 (`causal/stage275/posthoc/g09/`, PC, 15 min). g09 alone, 5,000 steps:
+  with stage 275's 31-neighbour batches it stalls (cross-view r .19); with near-random batches it learns ventricle
+  in both scans (cross-view r .96); with the residual and 31 neighbours it is as slow at 5,000. The brake is the
+  own-code hard-negative batching on a parcel with few factors.
+- **21 Dec, 08:45:** stage 285 (desktop session a2ff1eda; the user: "Set it up"). Stage 275 retrained with random
+  batches (`--code-neighbours 1999`), after stage 275's post hoc traced g09's stall to its 31-neighbour batches.
+  Rules 08:25 in `causal/stage285/NOTES.md` (R285g: does g09 train; R285a: local; R285b: the pairwise heads), amendment
+  1 at 08:40 (no rule change). Five jobs on CREATE (`s285`, array 39443507); `wait.sh` copies back and scores. Also a
+  correction in stage 275's notes: its 15 pairs with g09 were not readable, so R275b scored 105 pairs.
+- **21 Dec, 08:45:** stage 286 (desktop session a2ff1eda; the user: "can we run a comparison of the regional encoders
+  vs the general best encoder?"). The regional parcel codes (stage 275's; stage 285's added when they land) against
+  stage 277's E10 and E's network at 128 units (G128, the regional width; five PC runs after stage 284's training),
+  all read with stage 96's kernel readout. Rules 08:32 in `causal/stage286/NOTES.md`; gate G passes; `run286.sh`
+  trains and scores.
+- **21 Dec, 10:05:** stage 287 submitted (desktop session 7cb2b6d1; the user: "can we also test for any features that
+  the contrastive modle has that the autoencoder doesnt? iw ant to see where those features localise to as well",
+  and, for the submission, "submit this job without asking me"). Label-free: stage 219's G both ways between R_stop
+  (stage 272) and ae512 (stage 175), split into directions, the top three mapped onto the scans by voxel-wise r and
+  named by FreeSurfer and the clinical labels. Rules 08:50 in `causal/stage287/NOTES.md`. Null check N on the PC: m =
+  .03 and θ = .05 (both floors bind), P passes 20 of 20, N0 "no difference" 50 of 50. One CPU job `burden-s287` on
+  Run:ai; `wait_s287.sh` copies back the aggregates (`score.json`, `maps.npz`) and reads the rules.
+- **21 Dec, 10:20:** stage 287 read (desktop session 7cb2b6d1). `burden-s287` ran 10:06–10:11; gates pass. Both
+  ways yes: G_R = +.129 (R_stop holds content ae512 does not predict) and G_A = +.171 (ae512 holds more that R_stop
+  does not predict). n_C = 16 and n_A = 15 of 20, not the expected 1–4: R_stop's lead is spread thinly over most of
+  its top 20, ae512's sits in a few strong directions. R_stop's own part maps faintly (peak |r| .13–.23, most in the
+  midline fluid behind the third ventricle), is not acquisition, and labels name little of it (post hoc beyond
+  chance: left cingulum MD r +.25, inferior temporal volume −.24; a CSF amyloid r of −.33 on 76 people is chance).
+  ae512's own part is FLAIR cortex-against-white-matter brightness and where edges lie. The figures' label lines
+  rank by z (post hoc). Details in `causal/stage287/NOTES.md`.

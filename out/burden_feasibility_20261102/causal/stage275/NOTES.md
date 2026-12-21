@@ -112,3 +112,29 @@ it stands, and the stage's row in section 8 of `HANDOFF.md` changes with it.
 - **Plain reading:** dropping the residual makes the blocks local, as Codex's test assumes. On local blocks the
   pairwise heads do better than on stage 171's but still fail on about half the pairs with a one-parcel factor,
   by leaking temporal and missing sulcal. Removing the leak was necessary, not sufficient.
+
+## Post hoc: why g09 under-trains (21 Dec 08:25, after the readings; `posthoc/g09/`)
+
+- **Training record:** in stage 275 g09's loss stalls (about 7.1 at step 5,000, 6.4 at 40,000; other parcels' median
+  1.3). In stage 171 it reached 2.5 (others 1.0). g09 is the central parcel: the same size as the others (5,089
+  voxels), but the only one with no cortex, so it holds few factors (ventricle, weaker burden and brain).
+- **Test** (`posthoc/g09/run.sh`): g09 trained alone on the PC, seed 166, 5,000 steps, three arms. Loss values are not
+  comparable across batch arms; the records' test reads are.
+
+  | arm | ventricle T1/FLAIR at 5,000 | cross-view r at 1,000 / 3,000 / 5,000 |
+  |---|---|---|
+  | no residual, 31 code neighbours (stage 275) | .89 / .61 | .11 / .09 / .19 |
+  | no residual, 1,999 neighbours (near-random batches) | .90 / .89 | .26 / .87 / .96 |
+  | with the residual, 31 neighbours (stage 171) | .68 / .55 | .20 / .16 / .15 |
+
+- **Reading:** the brake is the batching, not the missing residual. Each batch is an anchor and its 31 nearest
+  subjects on g09's own code. Once that code holds ventricle, the batch's subjects share ventricle size, so it no
+  longer tells them apart and InfoNCE gets little signal from it. Parcels with many factors still differ within
+  their neighbourhoods; g09 has few. With the residual, g09 was just as slow at 5,000 steps but had whole-brain
+  content to escape with by 40,000; without it, it stays stuck.
+- **Limits:** one seed, 5,000 steps, g09 alone (so the gradient clip is not shared with 15 other parcels).
+- **Consequence:** g09's lost brain, burden and lr in R275a are a batching artefact, not part of the locality
+  verdict. The extra-entry count (0) is unaffected.
+- **Correction (21 Dec 08:40):** the line above first said R275b's 15 pairs with g09 used an under-trained block.
+  They were not scored: g09's block held only ventricle, which no other block holds, so those pairs share nothing
+  and are not readable (stage 271's rule). R275b's shares are over the other 105 pairs.

@@ -1,0 +1,32 @@
+Stage 276 rules (score score.json): gate G passes (R's drops s42 0.2738, s1 0.3100, s2 0.3047)
+  R: seeds kept [42, 1, 2] (gate T passes); s42 InfoNCE 4.37->0.006 resumes 0 Tesla V100-SXM2-32GB, 32768 MiB; s1 InfoNCE 3.379->0.006 resumes 0 Tesla V100-SXM2-32GB, 32768 MiB; s2 InfoNCE 4.148->0.005 resumes 0 Tesla V100-SXM2-32GB, 32768 MiB
+  A2_20k: seeds kept [] (gate T fails); s42 InfoNCE 4.569->0.01 resumes 0 Tesla V100-SXM2-32GB, 32768 MiB; s1 InfoNCE 3.622->0.009 resumes 0 Tesla V100-SXM2-32GB, 32768 MiB; s2 InfoNCE 4.508->0.009 resumes 0 Tesla V100-SXM2-32GB, 32768 MiB
+  A2_48k: seeds kept [] (gate T fails); s42 InfoNCE 4.569->0.006 resumes 0 Tesla V100-SXM2-32GB, 32768 MiB; s1 InfoNCE 3.622->0.028 resumes 0 Tesla V100-SXM2-32GB, 32768 MiB; s2 InfoNCE 4.508->0.005 resumes 0 Tesla V100-SXM2-32GB, 32768 MiB
+  R1: seeds kept [42, 1, 2] (gate T passes); s42 InfoNCE 1.59->0.006 resumes 0 Tesla V100-SXM2-32GB, 32768 MiB; s1 InfoNCE 1.269->0.005 resumes 0 Tesla V100-SXM2-32GB, 32768 MiB; s2 InfoNCE 1.386->0.005 resumes 0 Tesla V100-SXM2-32GB, 32768 MiB
+  A1_20k: seeds kept [] (gate T fails); s42 InfoNCE 1.892->0.006 resumes 0 Tesla V100-SXM2-32GB, 32768 MiB; s1 InfoNCE 1.406->0.005 resumes 0 Tesla V100-SXM2-32GB, 32768 MiB; s2 InfoNCE 1.769->0.007 resumes 0 Tesla V100-SXM2-32GB, 32768 MiB
+  A1_48k: seeds kept [] (gate T fails); s42 InfoNCE 1.892->0.004 resumes 0 Tesla V100-SXM2-32GB, 32768 MiB; s1 InfoNCE 1.406->0.004 resumes 0 Tesla V100-SXM2-32GB, 32768 MiB; s2 InfoNCE 1.769->0.004 resumes 0 Tesla V100-SXM2-32GB, 32768 MiB
+A2_20k against R: not read (gates)
+A2_48k against R: not read (gates)
+A1_20k against R1: not read (gates)
+A1_48k against R1: not read (gates)
+READING 2mm: not read (at equal passes, 48,000 steps); at equal steps (20,000): None
+READING 1mm: not read (at equal passes, 48,000 steps); at equal steps (20,000): None
+described, 2mm vs 1mm: median drops R 0.305, R1 0.345
+described, agreement A2_20k-R: D +0.003 [+0.001, +0.004]
+described, agreement A2_48k-R: D -0.007 [-0.008, -0.007]
+described, agreement A2_48k-A2_20k: D -0.010 [-0.011, -0.009]
+described, anatomy whole R: held-out M 0.276
+described, anatomy whole A2_20k: held-out M 0.278
+described, anatomy whole A2_48k: held-out M 0.274
+described, anatomy own R: held-out M 0.231
+described, anatomy own A2_20k: held-out M 0.243
+described, anatomy own A2_48k: held-out M 0.236
+described, agreement A1_20k-R1: D +0.002 [+0.001, +0.003]
+described, agreement A1_48k-R1: D -0.006 [-0.007, -0.005]
+described, agreement A1_48k-A1_20k: D -0.008 [-0.009, -0.007]
+described, anatomy whole R1: held-out M 0.309
+described, anatomy whole A1_20k: held-out M 0.316
+described, anatomy whole A1_48k: held-out M 0.320
+described, anatomy own R1: held-out M 0.267
+described, anatomy own A1_20k: held-out M 0.275
+described, anatomy own A1_48k: held-out M 0.283

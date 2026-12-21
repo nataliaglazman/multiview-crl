@@ -1,0 +1,94 @@
+# Stage 285: stage 275 with random batches (rules written 21 Dec 08:25, before any result)
+
+Claimed 21 Dec 08:24 by desktop session a2ff1eda; the user: "Set it up" (to: a new stage retraining with wider
+batches and rerunning the pairwise heads).
+
+## Question
+
+Stage 275 dropped the residual channel and the parcel blocks became local (R275a), but g09's block barely trained
+(ventricle .32, brain, burden and lr lost) and stage 271's pairwise heads came out unresolved (R275b). Stage 275's
+post hoc traced g09 to its batches: each batch was the anchor and its 31 nearest subjects on g09's own code, so once
+the code held ventricle size, nothing in the batch told the subjects apart. With random batches, g09 trained alone
+learned ventricle in both scans. Does random batching repair g09 in the full model, keep the blocks local, and do the
+pairwise heads then recover what pairs of parcels share?
+
+## Known before these rules
+
+- Stage 171 (with the residual, 31 neighbours): 10 extra entries per seed, 0–1 missing.
+- Stage 275 (no residual, 31 neighbours): 0 extra, 3–5 missing (g09 brain, burden, lr in all seeds; g00 temporal in
+  3; g10 burden in 2). R275b: a_all .80/.64/.71/.67/.62, a_U .70/.41/.55/.48/.41 (seeds 166–170), unresolved.
+- Stage 275 post hoc (g09 alone, seed 166, 5,000 steps): 31 neighbours, ventricle T1/FLAIR .89/.61, cross-view r .19;
+  1,999 neighbours .90/.89, .96; with the residual and 31 neighbours .68/.55, .15.
+
+## Arm
+
+Stage 275's runs exactly (its `parcel_warm.py`, sha256 22520b9ab5dd; `--untied --parcel-batches --no-residual`,
+GEO16, 8 units per parcel, 40,000 steps, records every 2,000, the step-20,000 model kept, seeds 166–170) with
+`--code-neighbours 1999` in place of 31. Each parcel's batch is then its anchor and 31 subjects drawn uniformly from
+the other 1,999 training subjects (`NeighbourhoodBatchSampler` draws uniformly from the pool): random batches, drawn
+per parcel. Runs `ssl_geo16pb_untied_nores_nb1999_t104_causal_nofield_fixedpos_codebatch_c8x16_40k_a100_s{seed}`.
+
+## Reads
+
+Stage 275's, unchanged: `export275.py` (trained and untrained), `reads275.py` (each block's seven factor own parts
+per view on the 1,000 test subjects, stage 145's C1 readout), statuses with stage 271's band (in at least .13 in both
+views, out below .07 in both, else borderline), against stage 151's step A.
+
+## Rules
+
+- **R285g (does g09's block train?):** g09's step-A entries that are in: brain, ventricle, burden, lr. Per seed,
+  **g09 missing** = how many of these four are out in g09's block (stage 275: 3 in every seed).
+  - At most 1 in at least 4 of 5 seeds: **g09's block trains with random batches**.
+  - At least 3 in at least 4 of 5 seeds: **it does not**.
+  - Otherwise **unresolved**.
+- **R285a (are the blocks local?):** R275a's rule. Extra (out in step A, in in the block) at most 2 in at least 4 of
+  5 seeds: **the blocks hold only what their scans show**; at least 6 in at least 4: **they hold more than their scans
+  show**; otherwise unresolved.
+- **R285b (the pairwise heads):** stage 271's method H unchanged (as R275b) on the new codes, with R271's rule and
+  words: a_all and a_U both at least .80 in at least 4 of 5 seeds: **the heads recover the codes' intersections**;
+  either at most .50 in at least 4 of 5: **they do not**; otherwise **unresolved**.
+
+## Described
+
+- Missing entries per seed against stages 275 and 171; each factor's reads per parcel against both.
+- Each block's cross-view r and loss from the training records, against stage 275's.
+- For R285b: shares per seed against stages 275 and 271; pair kinds; missing and leaking factors; exclusion reads;
+  I (InfoNCE alone) and F (untrained heads).
+
+## Expectation (before any result)
+
+- R285g: trains (moderate: the post hoc is one seed, 5,000 steps, g09 alone).
+- R285a: local (high: each encoder still sees only its parcel's scan).
+- Missing elsewhere may grow: the hard negatives may have pushed weak factors such as sulcal into the blocks (low).
+- R285b: unresolved (low: stage 275's heads failed mostly by leaking temporal and missing sulcal, which g09 does not
+  cause; g09 is in 15 of 120 pairs).
+
+## Run
+
+Five jobs on CREATE's `biomed_a100_gpu` (one A100 each, 12 cores, 48 GB; stage 275's took 4 h 14 min), the job
+script `create/job.sbatch` (stage 275's with the new name and `--code-neighbours 1999`), the trainer already
+there (stage 275's copy, same sha256). `wait.sh` polls, copies back, exports, reads, runs the heads and writes
+`run/rules.txt`, as in stage 275. Synthetic only.
+
+## Amendment 1 (21 Dec 08:40, before any result; no rule changes)
+
+A fact about the rules, found while checking `score285.py` on stage 275's results: a pair whose two blocks share no
+factor is not readable (stage 271), so stage 275's 15 pairs with g09 (a block holding only ventricle) were left out
+of R275b, which scored 105 pairs. If g09 trains here, those pairs become readable (brain, burden and lr are shared
+with other blocks) and all 15 have ventricle in U, which the heads must leave out. R285b's shares may then move for
+that reason alone. Described as well: R285b's shares over the 105 pairs without g09, beside the full shares.
+
+## Built (21 Dec 08:28)
+
+- `score285.py` (R285g, R285a, R285b and the described items; the heads run with stage 275's `score275.py heads`),
+  `test_score285.py` (6 tests pass: g09's step-A entries; stage 275's g09 misses 3 in every seed, stage 171's 0;
+  the words; the training record parses; amendment 1's shares equal the full ones on stage 275). On stage 275's own
+  results it gives stage 275's verdicts.
+- `create/job.sbatch` (stage 275's with the name and `--code-neighbours 1999`), `create/submit.sh` (copies the
+  job script, checks sha256 on CREATE: stage 275's trainer, the parcels, crop_warm.py, the job script), `wait.sh`.
+- No GPU smoke: the PC's GPU was in use by another session, and the flag changes only the batch pools. A CPU check at
+  full size: 16 pools of 1,999 neighbours build in 4.9 s, the samplers in 4.9 s, and batches have 32 distinct
+  subjects; the spread over 1,999-neighbourhoods costs .7 s a parcel. About 21 s a rebuild, 80 rebuilds: about 30
+  minutes added to a run. (The g09 post hoc's slower steps came with other jobs on the PC's GPU.)
+- **Submitted 21 Dec 08:28** (job array `39443507`, `s285`, seeds 166–170). `wait.sh` (PID in `wait.pid`, log
+  `logs/wait.log`) watches, copies back and scores into `run/rules.txt`.
