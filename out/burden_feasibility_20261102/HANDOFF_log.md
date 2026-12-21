@@ -2198,3 +2198,49 @@ Entries are in the order they stood, which is not strictly by date. New entries 
 - **21 Dec, 12:01:** stage 288 submitted after the user's Run:ai login ("Logged in, submit"): all checks passed again;
   nineteen V100 jobs (`burden-s288-c{256..8}-s{42,1,2}`, `burden-s288-ae`) each have a running pod; `wait_s288.sh`
   (PID 340728, started from memory) will submit the scoring job and read the rules. Nothing committed.
+- **21 Dec, 12:40:** stage 286's early read (desktop session a2ff1eda; the user: "check the stage 286 results").
+  G128's runs started at 12:20, four hours late (stage 284's training ran long), and go at 0.84 s a step, so they
+  end about 17:00. `early286.sh` read the arms already on disk with the same reader and rules (added to the stage's
+  NOTES before the read). Gate G passes again. **R (stage 275's regional codes) is not complete** (1 of 5; E10 10
+  of 10). **Each holds what the other misses:** E10 reads ventricle (−.07) and burden (−.40) more; the regional
+  code reads thickness more (+.08); the other four are level. G128 will say whether thickness's lead is width. R285
+  waits for stage 285 (seed 166 running on CREATE since 12:12). HANDOFF.md 79,430 bytes. Nothing committed.
+- 21 Dec 12:45: stage 290 submitted on the user's "Read early stopping" (desktop session 0343c0f4): stage 267's
+  stopping rule on stage 276's saved checkpoints, read against stage 272's R_stop (2 mm) and R1_stop (1 mm); no
+  training, one CPU job `burden-s290`, watcher `wait_s290.sh` PID 362178. Asked whether the 1 mm model used the best
+  recipe: stage 276 used scan only but neither early stopping nor G's coarser readout; stage 280 had already shown G
+  adds nothing to early stopping at 2 mm. Stops known before the job: R1 16k / 10k / 12k, A2 44k / 46k / 38k, A1 48k /
+  48k / 46k. Row 268, the oldest uncited, moved to `HANDOFF_verdicts.md`.
+
+- 21 Dec 12:53. Codex reserved stages 291 and 292 for cross-scan transfer and mixed-model anatomy. Mac numbers 290/291 conflicted with the PC's existing 290. Both submissions authorised.
+- 21 Dec 12:56. Codex, user authorised both submissions. PC tests 8 and 5 pass. Run:ai burden-s291 finished, rule X similar (residual cross-scan R² .017 vs .032, D −.0148, interval inside ±.03). Checked aggregate collected. burden-s292 submitted 12:55, running.
+- 21 Dec 12:58: stage 284 read (desktop session 3013c03b). Ten more 8-unit seeds (16–25) of stage 277's E8 trained on
+  the PC 08:05–12:13 (stage 275's job shared the GPU, 2.0–2.1 h per run), none rerun; `wait284.sh` scored 12:15–12:52.
+  Gates G, G2 (no value moved), T and L pass. Rule A2: 16 of 20 complete (8 of each ten; linear 16, the same codes),
+  rate .56–.94, against R8's 6 of 10 (Fisher p = .38): unresolved, and left so (no more seeds). C4 neither reworded
+  nor confirmed. Failures: s9, s11 and s17 lack burden's own part entirely; s16 misses in FLAIR only (.42 / .36).
+  Unplanned lead, not read: the four incomplete codes have the four highest training InfoNCE in the last 2,000 and
+  5,000 steps (not at mid-training). Row 284 updated, row 277 points to it; HANDOFF passed 80 KB, so row 271, the
+  oldest uncited, moved to `HANDOFF_verdicts.md` at 12:57 (HANDOFF 79,307 bytes). Nothing committed.
+- **21 Dec, 13:02:** stage 286 post hoc on burden (desktop session a2ff1eda; the user: "why is burden so low?";
+  described, no rule). The regional code reads burden's value nearly as E10 does (.75–.85 against .87–.90). Its
+  own part is 29% of burden; the rest follows from ventricle. The own part needs the lesion, which sits at a fixed
+  site in g10 at g09's edge. g09's block carries only the cause (value .65–.70, own part 0). g10's block carries
+  the lesion well in 1 of 5 seeds, and the whole code follows it. Corrected in the stage's NOTES: an earlier line
+  said the lesion moves between parcels. HANDOFF.md 79,561 bytes. Nothing committed.
+- 21 Dec 13:06: stage 284 amendment (desktop session 3013c03b). Offered "Test the late-loss lead on the recipe's ten
+  stored logs, with a rule written first?", the user: "Test it here". Stage 88 (27 Nov, rule O) had read the same logs
+  with the same measure, so no rule was written and no stage claimed: described only. With the kernel verdicts, R8's
+  late loss puts three of its incomplete codes (s9, s7, s14) highest and the fourth (s8) lowest of the ten in every
+  late window (last 2,000 steps: U 18 of 24, random order .11). Not a general check; it may hold for E's network only,
+  which only new E8 seeds could test (none run). Withdrew stage 284's sentence that R8's logs were unread; row 284
+  corrected (HANDOFF 79,756 bytes). Nothing committed.
+- 21 Dec 13:30: stage 290 read, every gate passes. **With scan only and early stopping, the AMIGO people give no help
+  at either resolution:** 2 mm A2_stop median drop .224 against R_stop's .180; 1 mm A1_stop .290 against R1_stop's
+  .294; all memorised. Early stopping barely moves the 1 mm codes (R1 .345 → .294, stopped at 10,000–16,000). At 1 mm
+  the AMIGO people add a little held-out anatomy (own M .282 against .258). Row 272, the oldest uncited, moved to
+  `HANDOFF_verdicts.md`.
+- 21 Dec 13:33: stage 289 (desktop session 7cb2b6d1). Null check N passes: m_B .0153; the bend worlds give 2 false
+  readings of 30 (≤ 3 allowed) and the missing-content worlds 20 of 20 "not a bend" (≥ 16 needed), so rule B will be
+  read on ADNI. The user had said "Yes, submit then" (11:52) and renewed Run:ai's login (11:54, "Done"). burden-s289
+  (CPU) submitted 13:28, running on dgxa100-d; wait_s289.sh watching. Row 289 updated. Nothing committed.

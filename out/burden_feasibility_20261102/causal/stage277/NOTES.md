@@ -286,3 +286,7 @@ user chose "8 and 10 units" (20 Dec about 17:38; the other options were 512 unit
   one of them. GPU: E trained on the 3090 and R on A100s; the recipe was not rerun on the 3090 (its 8-unit rate on the
   PC matched the A100s', stage 64). Ten seeds per arm.
 - **Not done.** More E8 seeds, with cuts fixed before they run, would settle rule A. Not run: the user's call.
+
+- **Later (21 Dec 12:58):** stage 284 trained ten more 8-unit seeds (16–25) of E8 and read all twenty by rule A2, written
+  first: 16 of 20 complete (8 of the new ten), rate .56–.94, "unresolved, and left so (no more seeds)". Its notes also
+  hold an unplanned lead: the incomplete codes have the highest late training InfoNCE.

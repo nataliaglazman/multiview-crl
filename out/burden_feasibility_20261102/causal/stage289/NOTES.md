@@ -204,3 +204,29 @@
 - Run:ai's login on the cluster had expired (seen 11:27 and 11:52: "the token has expired"). The submission needs the
   user to renew it (`runai login` on aicheadnode); the submit script refuses while it is expired.
 - The user renewed the login (11:54: "Done"; `runai training standard list` answers again).
+
+#### Null check N: result (21 Dec, 13:26; before any ADNI result)
+
+- **Null check N result: m_B = 0.0153** (written with its leading zero because submit_s289.sh checks this line). That
+  is the 95th percentile of |Δ| over the 30 N_B draws. It is above the .01 floor, so m_B = .0153.
+- **N_B (bend worlds: A's top 20 bent at γ_A = 2, A holds 3 own factors): passes.** Every draw found a γ* (30 of 30;
+  median 1.97, range 1.80 to 2.11). Δ median +.006 (range −.002 to +.016). 28 draws read "like a bend of this kind"
+  and 2 read "not a bend of this kind" (Δ +.0154 and +.0164). 2 false readings is within the ≤ 3 allowed.
+- **P (missing-content worlds: R holds 2 planted factors, A holds 3 own factors, no bend): passes.** 20 of 20 read
+  "not a bend of this kind" (≥ 16 needed). γ* median 1.88 (range 1.78 to 1.99). Δ median +.040 (range +.030 to
+  +.050), so every draw is at least twice m_B.
+- So rule B is read on ADNI (sim.json: readable true).
+- Described, written after this result (not a rule change): m_B is the 95th percentile of the same 30 draws, so about
+  1 or 2 of them sit above it by construction. The 2 false readings are those 2 draws. What the N_B check adds is that
+  no bend draw lacked a γ* and none fell below −m_B. A fresh set of bend draws would measure the false-reading rate
+  without this overlap; none is run.
+- Described: the two readers' leads in each world (medians, curved then straight, then straight − curved):
+  N_B .116, .151, +.035; P .109, .105, −.004. Stage 287's ADNI values (known before these rules) are .129, .132,
+  +.003. This is not rule B: rule B compares ADNI with ADNI's own bent copies, not with these simulated worlds.
+- Cost: 659 s per draw, 10 draws per process, 5 processes, 11:26 to 13:25.
+
+#### Submitted (21 Dec, 13:28)
+
+- The dry run passed at 13:27 (tests, null check N recorded, checksums, inputs, no stage 289 folder or job, Run:ai
+  logged in). burden-s289 was submitted at 13:28; its pod started on dgxa100-d at 13:29 and passed the module-origin
+  check. wait_s289.sh (PID 386724) copies back score.json and the logs and reads the rules.

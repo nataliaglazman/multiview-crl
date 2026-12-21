@@ -156,3 +156,110 @@ more seeds" (21 Dec, about 07:58).
   275 job (`parcel_warm.py`) shares the GPU, so the first steps ran at .31–.37 s per step, slower than stage 277's
   .25; about 3.5–4 hours for the ten. `wait284.sh` (PID 208165 in `wait.pid`, log `logs/wait.log`) runs `score284.sh`
   when `train284.sh` ends.
+
+#### Results (read 21 Dec 12:55; desktop session 3013c03b)
+
+- **Runs.** The ten new runs trained 08:05–12:13 on the PC's 3090, five side by side, 2.0–2.1 hours each (stage 277's
+  took 1.7; stage 275's job shared the GPU). None crashed and none was rerun. `wait284.sh` scored them 12:15–12:52
+  (`a20.txt`, `summary.txt`, `summary.json`, `describe.txt`). The seven files built at 08:05 and the four used
+  unchanged kept their checksums.
+- **Gates.**
+  - **G passes:** R8 reads 6 complete and 5 holding, each code with stage 116's verdict in both readings.
+  - **G2 passes:** stage 277's ten codes read with its verdicts in both readings. No value moved (largest change 0).
+  - **T passes:** each new run's log ends in `DONE` after step 20,000, and all ten bundled.
+  - **L passes:** every run's InfoNCE at step 20,000 is at most half its step-50 value (9.5–10.4 to .49–.65 in the
+    new ten).
+- **Rule A2: 16 of 20 complete** (8 of stage 277's ten and 8 of the new ten): **unresolved, and left so (no more
+  seeds).** E's rate on twenty is .56–.94 (exact 95% interval).
+  - Linear, beside: 16 of 20 hold, the same 16 codes. The same cut reads unresolved.
+  - The new ten alone, by rule A: 8 of 10, unresolved. The two readings agree, as built.
+- **The answer: unresolved, and left so.** Twenty seeds show neither that E's network makes the matched width reliable
+  nor that it does not. C4 is neither reworded nor confirmed for this network.
+- **Expectation check.** I expected no reliable change (K20 14–16). The count is the top of that range, which the rule
+  reads as unresolved, so the word was wrong. 16 was the single likeliest count from stage 277's 8 of 10 (.22). The
+  failure rate, 4 of 20, is the low end of the .2–.3 I guessed.
+
+##### Described (no rule)
+
+- **Chance.** 16 of 20 against R8's 6 of 10: Fisher two-sided p = .38 (linear, 16 against 5: p = .12). The halves:
+  8 of 10 against 8 of 10, p = 1. The new ten alone: .44–.97.
+- **The shared GPU changed nothing visible.** The halves count the same, and the new complete codes read burden's own
+  part as stage 277's did (.55–.68 against .58–.69).
+- **What the codes keep** (kernel R² of each own part, mean of both views):
+
+  | | brain | ventricle | burden | thickness | temporal | lr | sulcal |
+  |---|---|---|---|---|---|---|---|
+  | E8 complete (16) | .99 | .94 | .62 | .87 | .95 | .96 | .90 |
+  | E8 not complete (4) | .99 | .94 | .11 | .88 | .95 | .96 | .89 |
+  | R8 complete (6) | .98 | .86 | .65 | .86 | .92 | .94 | .79 |
+  | R8 not complete (4) | .98 | .72 | .41 | .80 | .90 | .86 | .67 |
+
+  - As in stage 277, E reads the larger own parts better and burden's own part no better.
+- **How codes fail.** In all four incomplete E8 codes, burden's own part is the weakest. Every other own part reads as
+  in the complete codes.
+  - Three lack burden's own part entirely: s9 −.01 / .00, s11 −.01 / .02, s17 .03 / .04.
+  - One misses narrowly, in FLAIR only: s16 .42 / .36 (the spectrum's last value .42 / .35).
+  - R8's four incomplete codes read burden's own part partly (.34–.52), with ventricle (.54–.85) and sulcal (.52–.83)
+    weaker too.
+- **When burden comes in.** This uses the trainer's `code_volume_r2`, which reads total burden (mean of the two views).
+  - Complete E8 codes first reach .75 at 12,000 steps (6 codes), 14,000 (5), 16,000 (2), 18,000 (2) and 20,000 (1).
+    The last is s21: .72 at 18,000 and .79 at 20,000. R8's codes reach .75 at 6,000–12,000.
+  - s9, s11 and s17 stay at .55–.58 from step 2,000 to the end, about burden's caused share. s16 stays at .57–.58
+    from 4,000 to 18,000 steps, then reads .62 at 20,000.
+  - So the count sits close to the step budget at both ends. s16 might complete with more steps, and s21 would have
+    failed with 2,000 fewer. Not tested.
+- **Finding the other view** (stage 250's top-1): E8 test .950 over twenty (the new ten .923–.971), training minus
+  test .028. R8: .733 and .073. Incomplete E8 codes find it almost as well (.933–.943; complete .923–.972).
+- **InfoNCE and wall time:** 9.1–10.6 at step 50 to .49–.65 at step 20,000, in all twenty. The new runs took
+  2.00–2.11 hours each.
+
+##### Unplanned, not read
+
+- **The late training loss picks out the four incomplete codes.** Ranked by training InfoNCE late in training, the four
+  incomplete codes are the four highest of the twenty in every late window tried:
+  - the step-20,000 window: .606–.648 against .494–.591;
+  - the mean over the last 2,000 steps: .627–.668 against .522–.591;
+  - the mean over the last 5,000 steps: .663–.716 against .565–.650.
+  - It does not hold at mid-training: steps 9,050–11,000 rank them 3, 12, 14 and 17.
+  - In a random order, four given codes are the top four in 1 of 4,845 cases. But I looked after the results and
+    tried three windows, so this is a lead, not a finding.
+  - A plain reason: the neighbour batches group subjects whose codes are alike. Telling them apart then needs what
+    the code lacks, so a code without burden's own part keeps a higher loss. In the complete codes the loss keeps
+    falling once burden comes in (12,000–20,000 steps).
+  - If it holds, the loss is a check that needs no labels: train a few seeds and keep the one with the lowest loss.
+    That would bear on C4, which is about training. ~~Neither R8's logs nor other stages' 8-unit runs have been
+    looked at for this, so they can test it with a rule written first.~~ (withdrawn 21 Dec 13:03: stage 88 had
+    read R8's logs and those of 30 other 8-unit runs for this, with the same last-2,000-step mean; see the amendment
+    below.)
+- **Limits.** Three changes at once (network, no residual, no prediction term), as in stage 277. E trained on the
+  3090, R8 on A100s. Twenty seeds cannot tell a rate of .8 from .9.
+
+##### Amendment (21 Dec 13:03, after the results): the lead in the recipe's logs (described; not a test)
+
+- **Asked.** Offered "Test the late-loss lead on the recipe's ten stored logs, with a rule written first?", the user
+  answered "Test it here".
+- **Not a test.** Before writing a rule I found stage 88 (27 Nov). Its rule O read the same ten R8 logs, and those of
+  30 other 8-unit runs in six more cells, with the same measure: the mean training InfoNCE over the last 2,000 steps,
+  against the linear verdicts. Holders had the lower loss in 47 of 59 holder–failure pairs (median gap .016, against
+  a seed spread of .027; "unresolved, one pair from contradicted"). And R8's s8, a failure, had the lowest loss of
+  all ten. The answer was known in part, so no rule was written.
+- **The ranks with the kernel verdicts** (incomplete: s7, s8, s9 and s14). U counts the pairs of one incomplete and
+  one complete code in which the incomplete code has the higher loss; "random order" is the share of the 210 ways to
+  pick four of ten with at least that U. My parser repeats stage 88's stored means (within .0006).
+
+  | window | ranks of the four incomplete codes (of 10) | U (of 24) | random order |
+  |---|---|---|---|
+  | step-20,000 window | 1, 2, 5, 10 | 16 | .22 |
+  | mean of the last 2,000 steps | 1, 2, 3, 10 | 18 | .11 |
+  | mean of the last 5,000 steps | 1, 2, 3, 10 | 18 | .13 |
+  | mean of steps 9,050–11,000 | 1, 3, 4, 9 | 17 | .18 |
+  | InfoNCE plus the prediction term, last 2,000 | 2, 3, 5, 10 | 14 | .38 |
+
+  - E's twenty, for comparison: U 64 of 64 in the last 2,000 and 5,000 steps (all four incomplete codes on top).
+- **Reading (described).** In the recipe the late loss leans the same way, but it does not pick out the failing codes.
+  s8 is incomplete (kernel last .28 / .27) and has the lowest late loss of the ten in every late window, so keeping
+  the lowest-loss seed would have picked it. The lead is not a general check.
+  - It may still hold for E's network. E's failures lack burden's own part entirely, while R8's read it partly (s8 .51
+    / .52) and lose some of other own parts (s8: lr .77 / .76, sulcal .71 / .73).
+  - Only new E8 seeds, with a rule written first, can test that. None are run.
+- The sentence withdrawn above said R8's logs had not been looked at for this. HANDOFF row 284 is corrected with it.

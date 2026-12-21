@@ -102,3 +102,107 @@ scoring `score286.sh` (bundles, the reads one call at a time, `rules286.py` → 
   bundle's factors). Not read yet.
 - **Started 08:40:** `run286.sh` (PID in `run.pid`, log `logs/run.log`): waits for stage 284's training,
   trains G128, then scores. R285 is added by running `run286.sh score` again once stage 285's exports exist.
+
+## Early read (added 21 Dec 12:34, before any arm was read; no rule changes)
+
+`early286.sh` (sha256 236f5243976c; its header's "12:45" was written ahead) started 12:33, PID in `early.pid`, log
+`logs/early.log`.
+
+
+- Stage 284's training ran until 12:20, so G128's five runs started four hours late. On the loaded PC they go at
+  0.84 s a step (stage 284's five ran at 0.30), so training ends about 17:00, not about 13:10 as planned.
+- The arms already on disk are read now, with the same reader and rules: R (stage 275's codes and their untrained
+  floor) and G10. `early286.sh`, run after stage 284's scoring, writes `run/reads_early.json` and
+  `run/rules_early.txt`. `rules286.py` runs without `--logs`, so G128 and rule F128 are absent there, and an
+  answer that needs the width says "width not read".
+- `run286.sh`'s score step later reads every arm again into `run/reads.json`. The readout is deterministic, so R's
+  and G10's numbers must come back the same (a check, recorded with the full read).
+
+## Early readings (21 Dec 12:40: R against G10; G128 not trained yet)
+
+Read 12:35–12:38 (`logs/reads_early.txt`, `run/reads_early.json`, `run/rules_early.txt`). **Gate G passes**
+again: the ten E10 codes come back equal to the 08:33 gate read (difference 0.0) and to `a10.json` within .01, every
+verdict the same. **Gate X passes:** every code's test rows matched the reference bundle's factors.
+
+- **Rule Q: R is not complete** (complete in 1 of 5: seed 168 at .46/.50; the other four .12–.36). G10 is complete
+  in 10 of 10 (.58–.71). In every R seed, burden's own part sets the limit: the spectrum's last value is within
+  .01 of burden's R².
+- **Rule F10** (each seed's weaker view; Δ = R's median minus G10's):
+
+  | own part | R, 5 seeds | G10, 10 seeds | Δ | word |
+  |---|---|---|---|---|
+  | brain | .987–.989 | .983–.989 | +.003 | level |
+  | ventricle | .827–.906 | .923–.936 | −.068 | the whole-brain code reads more |
+  | burden | .132–.467 | .580–.679 | −.402 | the whole-brain code reads more |
+  | thickness | .937–.944 | .841–.880 | +.082 | the regional code reads more |
+  | temporal | .947–.955 | .942–.958 | −.000 | level |
+  | lr | .963–.967 | .948–.959 | +.010 | level (every R seed above every G10 seed, but Δ under .05) |
+  | sulcal | .848–.861 | .851–.899 | −.030 | level |
+
+  The closest separations: ventricle, G10's lowest seed .017 above R's highest; thickness, R's lowest .056 above
+  G10's highest.
+- **The answer for R (stage 275's codes): each holds what the other misses.** The regional code reads thickness
+  more. The best whole-brain code reads ventricle and burden more. Under the rules, these words do not depend on
+  G128 (the width clause belongs only to "holds more"). G128 is still needed to say whether thickness's lead is
+  only the regional code's 128 units (F128 for thickness, described).
+- **Described:**
+  - R's untrained floor: complete 0 of 5. Medians: brain .64, lr .66, temporal .20, thickness .16, ventricle .13,
+    sulcal .03, burden −.14. Training buys every part.
+  - Stage 96's linear reading: R is complete in 1 of 5, G10 in 8 of 10. In 3 of R's 5 seeds (166, 167, 170),
+    the linear value is above the kernel value in both views (for example, seed 166 .29/.34 against .23/.26).
+    In those three seeds, the kernel readout gets less out of R's 128 units than a linear map does. That may be
+    a cost of width for the reader, and G128 meets the same reader at the same width.
+- **Against the expectations:**
+  - "R not complete" (moderate): it held.
+  - "Whole-brain reads more on ventricle and burden" (moderate): it held.
+  - "Level on the other five" (low): wrong on thickness, where the regional code reads more.
+  - "It holds less" (moderate): wrong, because of thickness.
+- **Plain explanations, not tested here:**
+  1. **Width.** Thickness changes the cortex in every parcel, so up to 16 blocks each carry a reading of it. G128
+     tests whether a whole-brain code at 128 units reads it as well.
+  2. **g09.** The ventricle gap (−.07) fits stage 275's under-trained g09 block, which read ventricle at .32 there.
+     R285 tests the repair.
+  3. **Burden is not only g09.** Stage 275 found burden's own part in no block above .10 (medians; g10's block
+     reads .41 in seed 168). The regional code reads .13–.47 only by combining blocks. (Corrected 13:00: this item
+     first said the lesion sits in a different parcel in each subject. It does not: the main bank fixes its site,
+     in g10 at g09's edge. See the post hoc below.)
+  4. **Training.** R trained 40,000 steps on A100s; G10 trained 20,000 on the PC's 3090.
+- **Still to come:**
+  - G128 (gates T and L, rule F128, G128 against G10): training ends about 17:00, then scoring.
+  - R285: added once stage 285's runs land (seed 166 started on CREATE at 12:12; seeds 167–170 wait for GPUs).
+
+## Post hoc: why burden's own part reads low in R (21 Dec 13:00; described, no rule)
+
+The user asked "why is burden so low?".
+
+- **Where the lesion is.** The main bank puts the lesion at a fixed site (`bank.py`, `FIXED_CENTRE` (27, 22, 37);
+  it moves only with the anatomy). That site is in parcel g10, 2.2 voxels from g09. A full-size lesion has 171
+  voxels in g10 and 32 in g09. Stage 151's step A: burden's own part shows in g09's scans (.56) and g10's (.36),
+  and in no other parcel.
+- **How big the own part is.** Burden's own part is 29% of burden's variance (corr² in the reference bundle). The
+  other 71% follows from ventricle size, its cause. (Ventricle 31%, thickness 31%, temporal 64%, sulcal 66%.)
+- **The check** (`posthoc/burden_total.py`, sha256 b67611cc47b8, run 12:52–12:58; `burden_total.txt`, `.json`).
+  Stage 96's kernel readout, one target at a time, reads burden's value and its own part. Weaker view:
+
+  | seed | g09 block: value / own | g10 block: value / own | g09 + g10: own | whole code: value / own |
+  |---|---|---|---|---|
+  | 166 | .69 / −.01 | .70 / .13 | .03 | .78 / .23 |
+  | 167 | .65 / −.01 | .59 / −.01 | −.01 | .75 / .13 |
+  | 168 | .70 / −.01 | .83 / .42 | .54 | .85 / .47 |
+  | 169 | .70 / −.01 | .68 / .19 | .03 | .82 / .36 |
+  | 170 | .70 / −.01 | .62 / .02 | .01 | .79 / .24 |
+  | E10, 10 seeds | | | | .87–.90 / .58–.67 |
+
+- **Reading.**
+  - g09's block reads burden's value at .65–.70 and its own part not at all. It carries the cause (ventricle),
+    not the lesion.
+  - g10's block is the only one that carries the lesion beyond what the anatomy predicts. It does so well in one
+    seed (168, .42), and the whole code follows it seed by seed.
+  - The regional code reads burden's value nearly as well as E10 (.75–.85 against .87–.90). The gap is the part
+    that only the lesion shows.
+  - So burden is low because the two parcels that see the lesion are the regional code's weakest. g09's block did
+    not train (stage 275 post hoc), and g10's 8 units learned the lesion in 1 of 5 seeds. The scans hold it (stage
+    151), so stage 285's random batches test the first cause.
+- **Not explained.** In 4 of 5 seeds, the whole code reads more of the own part than g09 and g10 together (for
+  example, seed 170: .24 against .01). Yet no other block reads it alone (all at or below −.02). Perhaps other
+  blocks give the cause more precisely, which separating the own part needs. Not checked.

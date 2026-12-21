@@ -202,3 +202,9 @@ convolution" (20 Dec about 16:28). The question on deleting files on CREATE was 
   - Held-out anatomy (M, whole / own): R .276 / .231, A2 at 20k .278 / .243, at 48k .274 / .236; R1 .309 / .267, A1 at
     20k .316 / .275, at 48k .320 / .283. The AMIGO people cost no anatomy. The 1 mm codes read more than the 2 mm ones
     (R1 .309 against R .276 whole).
+
+#### Later: early stopping on these runs (stage 290, 21 Dec 13:30)
+
+- Stage 267's stopping rule on this stage's saved checkpoints (stops: A2 44,000 / 46,000 / 38,000; R1 16,000 / 10,000 /
+  12,000; A1 48,000 / 48,000 / 46,000): **no help with early stopping at either resolution.** A2_stop median drop
+  .224 against stage 272's R_stop .180; A1_stop .290 against R1_stop .294; all memorised (`causal/stage290/NOTES.md`).

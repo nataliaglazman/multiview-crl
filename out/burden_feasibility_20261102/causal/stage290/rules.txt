@@ -1,0 +1,51 @@
+Stage 290 rules (score score.json): gate G passes (R_stop's drops s42 0.1798, s1 0.2350, s2 0.1130; R1's s42 0.3450, s1 0.3452, s2 0.3240); gate X passes (largest difference 4.09e-06 of the code's SD); gate S: stage 272's R stops reproduced
+  stopping points A2: s42 44000, s1 46000, s2 38000
+  stopping points R1: s42 16000, s1 10000, s2 12000
+  stopping points A1: s42 48000, s1 48000, s2 46000
+  Rstop: seeds kept [42, 1, 2] (gate T passes)
+  R1stop: seeds kept [42, 1, 2] (gate T passes)
+  A2stop: seeds kept [42, 1, 2] (gate T passes)
+  A1stop: seeds kept [42, 1, 2] (gate T passes)
+  R: seeds kept [42, 1, 2] (gate T passes)
+  A2_48k: seeds kept [42, 1, 2] (gate T passes)
+  R1: seeds kept [42, 1, 2] (gate T passes)
+  A1_48k: seeds kept [42, 1, 2] (gate T passes)
+A2stop against Rstop: rule M memorised (drops 0.222 / 0.224 / 0.236, shares 0.68 / 0.67 / 0.61); rule B no difference (median 0.224 against 0.180, Delta_B -0.044); Rstop rule M memorised
+A1stop against R1stop: rule M memorised (drops 0.290 / 0.329 / 0.270, shares 0.55 / 0.56 / 0.53); rule B no difference (median 0.290 against 0.294, Delta_B +0.005); R1stop rule M memorised
+READING 2mm: no help with early stopping (stops: A2stop 44000/46000/38000, Rstop 8000/16000/8000; R and R1 trained 20,000 steps, A2 and A1 48,000)
+READING 1mm: no help with early stopping (stops: A1stop 48000/48000/46000, R1stop 16000/10000/12000; R and R1 trained 20,000 steps, A2 and A1 48,000)
+described, early stopping: R1stop against R1: rule M memorised (drops 0.300 / 0.294 / 0.284, shares 0.55 / 0.55 / 0.55); rule B no difference (median 0.294 against 0.345, Delta_B +0.051); R1 rule M memorised
+described, early stopping: A2stop against A2_48k: rule M memorised (drops 0.222 / 0.224 / 0.236, shares 0.68 / 0.67 / 0.61); rule B no difference (median 0.224 against 0.209, Delta_B -0.015); A2_48k rule M partly
+described, early stopping: A1stop against A1_48k: rule M memorised (drops 0.290 / 0.329 / 0.270, shares 0.55 / 0.56 / 0.53); rule B no difference (median 0.290 against 0.295, Delta_B +0.005); A1_48k rule M memorised
+described, resolution: median drops Rstop 0.180, R1stop 0.294
+described, agreement A2stop-Rstop: D -0.006 [-0.007, -0.006]
+described, agreement A2stop-A2_48k: D +0.004 [+0.004, +0.005]
+described, anatomy whole Rstop: held-out M 0.281
+described, anatomy whole A2stop: held-out M 0.272
+described, anatomy whole R: held-out M 0.276
+described, anatomy whole A2_48k: held-out M 0.274
+described, anatomy whole A2stop-Rstop: held-out M difference -0.009 [-0.029, +0.010]
+described, anatomy whole A2stop-A2_48k: held-out M difference -0.002 [-0.004, +0.001]
+described, anatomy own Rstop: held-out M 0.232
+described, anatomy own A2stop: held-out M 0.240
+described, anatomy own R: held-out M 0.231
+described, anatomy own A2_48k: held-out M 0.236
+described, anatomy own A2stop-Rstop: held-out M difference +0.008 [-0.004, +0.018]
+described, anatomy own A2stop-A2_48k: held-out M difference +0.004 [-0.002, +0.006]
+described, agreement A1stop-R1stop: D -0.010 [-0.011, -0.009]
+described, agreement R1stop-R1: D +0.004 [+0.004, +0.005]
+described, agreement A1stop-A1_48k: D +0.000 [+0.000, +0.001]
+described, anatomy whole R1stop: held-out M 0.304
+described, anatomy whole A1stop: held-out M 0.320
+described, anatomy whole R1: held-out M 0.309
+described, anatomy whole A1_48k: held-out M 0.320
+described, anatomy whole A1stop-R1stop: held-out M difference +0.016 [+0.006, +0.028]
+described, anatomy whole R1stop-R1: held-out M difference -0.005 [-0.009, -0.003]
+described, anatomy whole A1stop-A1_48k: held-out M difference -0.000 [-0.001, +0.001]
+described, anatomy own R1stop: held-out M 0.258
+described, anatomy own A1stop: held-out M 0.282
+described, anatomy own R1: held-out M 0.267
+described, anatomy own A1_48k: held-out M 0.283
+described, anatomy own A1stop-R1stop: held-out M difference +0.024 [+0.012, +0.036]
+described, anatomy own R1stop-R1: held-out M difference -0.009 [-0.015, -0.003]
+described, anatomy own A1stop-A1_48k: held-out M difference -0.000 [-0.002, +0.002]
