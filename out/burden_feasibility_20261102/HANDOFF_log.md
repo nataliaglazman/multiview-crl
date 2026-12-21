@@ -2367,3 +2367,53 @@ Entries are in the order they stood, which is not strictly by date. New entries 
   × 0.2; V says 0–2 at × 0.1 and 3–7 at × 0.2 and × 0.4; E says 8–10 throughout. Stage 295's result decides between
   them or rejects both. Row 276 moved verbatim to `HANDOFF_verdicts.md`.
   HANDOFF.md 78,908 bytes. Nothing committed.
+- **21 Dec, 15:50:** stage 285's queued seeds (168–170) prepared to move from CREATE to Run:ai, at the user's request
+  ("same for stage 285", in another session). 166 and 167 keep running on CREATE. They go to A100s, so all five
+  seeds and stage 275 share one GPU type. The code (280 files) and the main bank (24 files) are the same on CREATE and
+  Run:ai. New files are `runai/job285.sh`, `runai/submit285.sh` and `wait2.sh` (replaces `wait.sh`; at the end it
+  adds R285 to stage 286). A 40-step mock passed, and the dry run passed. Cancelling CREATE tasks 39443507_168–170
+  and the Run:ai submission wait for the user's OK. Stage 286's 15:32 read is kept as `run/*_1532.*`.
+- **21 Dec, 15:55:** with the user's OK ("Approve both"), both moves to Run:ai were made at 15:48. Stage 293: ten
+  V100 jobs (`burden-s293-eg10/eg09-s166…170`), five started at once at 0.26–0.29 s a step, five wait for V100s;
+  `wait293.sh` copies back and scores on the PC. Stage 285: CREATE tasks 39443507_168–170 cancelled (166 and 167
+  still run there), three A100 jobs (`burden-s285-s168…170`) all started, `wait.sh` replaced by `wait2.sh`, which
+  also re-scores stage 286 with R285 at the end. HANDOFF rows 285 and 293 updated.
+- **21 Dec, 16:07 GMT, Codex.** Stage 298 launched on the PC at the user's request. Seven tests
+  passed on both machines. All 40 bundles and 100 task pairs passed. Sensitivity passed (true
+  spot omission gap +.09696 on, +.00068 off). Code estimates running with automatic reading
+  after completion. Commands and process IDs in `causal/stage298/NOTES.md`.
+- **21 Dec, 16:22 GMT, Codex.** Stage 298 complete. All 32,000 code fits and 800 controls present.
+  Extra bias from weakening the spot when it confounds treatment was +.0547 / +.0533 at 9 units,
+  +.0002 / +.0005 with the true spot supplied and +.0413 / +.0393 at 11. The off gap at 9 units
+  missed equivalence in FLAIR. The Mac reproduced the paired intervals by direct resampling.
+  Rules and readings in `causal/stage298/NOTES.md`. No training or commit.
+- **21 Dec, 16:40:** stage 295 built and submitted to Run:ai's A100 nodes (the user: "can we run this stage on
+  runai?", then "Build and submit", 15:47). Banks A10, A20, A40 (sulcal × 0.1, 0.2, 0.4; `build279.py` unchanged)
+  built on the PC 15:48–16:33; all pass gates B0–B3: no subject redrawn, burden's image effect 1.007–1.009 of the
+  main bank's, sulcal's 1.64, 3.31, 7.34 in T1 (1.8, 3.7, 8.2 times burden's), the supervised reader finds sulcal
+  at .65, .70, .74. Each is on the cluster with 25 checksums equal. Twelve jobs of five trainers
+  (`burden-s295-{a10,a20,a40}-{8,10}-{a,b}`), submitted 16:07, 16:26, 16:38. Two amendments before any run: Run:ai's
+  A100s in place of CREATE (no rule changed; gate G1 says "on an A100"), and A10's jobs out before A20 and A40 were
+  measured (B2's order read at 16:33, holds). State at 16:38: the three working A100 nodes full; one job
+  (`a10-8-a`) training since 16:09 at 0.74 s a step (about four hours a job); the rest waiting. **Run:ai misreports
+  today:** that training job is "workload not found" and absent from the list; A20's four are listed "Failed"
+  ("issues with your connection to the cluster") with a pod waiting; two A10 jobs are "not found" with no log yet
+  (waiting or lost). The watcher `causal/stage295/wait295.sh` goes by the logs, copies the runs back and starts
+  `score295.sh` (scorer and 13 rule tests written before any result). The PC's disk is at 95% (9.9 GB free) after
+  the three banks. Nothing committed.
+- **21 Dec, 16:41:** HANDOFF.md had passed 80 KB (80,006 bytes) with stage 295's row updated: row 277, the oldest
+  uncited row, moved verbatim to the top of `HANDOFF_verdicts.md`'s table (desktop session ba02715e).
+- **21 Dec, 16:42:** stage 296's whole-brain runs are training since 15:35, not queued until the evening: stage 286's
+  script had ended and stage 293's session moved its runs to Run:ai and ended its PC script, so
+  `run296.sh`'s wait saw both scripts gone and the GPU free. W9's seeds 6–10 were at step 9,600 at 16:41 (0.41 s a
+  step beside stage 295's bank builds). My estimate: the twenty runs end around midnight, then the bundles and the
+  read (`causal/stage296/run/read.txt`). The region arms are not started. Row 296 updated.
+- **21 Dec, 16:51:** stage 296's region arms chained behind the whole-brain read (the user: "Chain them", answering
+  "Start stage 296's region runs tonight if the whole-scan read calls for them?"). `causal/stage296/chain296.sh`
+  (PID in `chain.pid`, lines in `chain.log`) waits for `run296.sh train-w score` to end in a read, then starts
+  `run296.sh train-r score` only if every gate passes and R3 is "the region arms are to be trained". It stops on
+  reading C, a failed gate, an unread arm or a full disk, and starts nothing else. Tested on four stand-in reads
+  before it was started. W9's seeds 6–10 were at step 10,900 at 16:52. No rule changed. Rows 296 updated.
+- **21 Dec, 17:00:** stage 288: Run:ai moved `burden-s288-c256-s1` and `burden-s288-c128-s2` at 16:48, about 800
+  steps from the end (reported by desktop session f6b2d08a). Both retrain from step 0; their loss lines equal the
+  first runs' through step 750, so only time is lost. Seventeen jobs done or exporting; scoring expected about 22:00.

@@ -236,3 +236,34 @@
   log is still growing; everything after the wait loop is unchanged. New checksum fb7e7c398c97 (was 8ebb31447af4).
   Stopped 340728, started the fixed script from memory as before, appending to `wait.log`: PID 445299. Its first poll
   (14:58) has all 19 running, trainers at 11,850–13,500 steps, the autoencoder job 12 of 15. No DONE file yet.
+- 21 Dec 16:48, two runs moved (reported by desktop session f6b2d08a at the user's request; checked here at 17:00):
+  Run:ai stopped `burden-s288-c256-s1` at step about 19,200 and `burden-s288-c128-s2` at about 19,300 and started
+  each again on a new V100 pod. `job_train.sh` moved the partial runs to `adni/preempted/<run>_1221_164836`
+  (checkpoints 2,000–18,000, `model.pt`, `report.json`, the log) and trained from step 0 (stage 267's rule). The
+  retrains are the same computation: their loss lines equal the first runs' to every printed digit through step 750,
+  so the moves cost time only. At .82 s a step they should finish about 21:30–22:00; the watcher (PID 445299) then
+  submits the scorer. By 17:00 the other seventeen jobs were done (15 DONE files) or exporting at step 20,000
+  (`c256_s2`, `c128_s42`). No rule changed; nothing is read before all nineteen are in.
+
+#### Interim read (rules written 21 Dec about 17:20, before the interim scoring ran; the user: "Score the rest now")
+
+- **Why:** two contrastive runs (256 units seed 1, 128 units seed 2) were moved at 16:48 and finish about 22:00. The
+  user chose to score what is finished now rather than wait.
+- **What is scored:** the same scorer, unchanged (`score288.py` ad4a01d71ae4), on every export present when the job
+  starts: C512 (stage 272), C64, C32, C16 and C8 (three seeds each), the finished seeds of C256 and C128 (two each),
+  and all 21 autoencoders. One CPU job, `burden-s288-interim` (`job_s288_interim.sh`, a copy of the scoring job that
+  writes to `adni/stage288/interim/`; the final scoring job and its files are untouched).
+- **What is read:** the gates as written above, and the rules as written above at 64, 32, 16 and 8 units for the
+  contrastive code and at every width for the autoencoder; contrastive against autoencoder at 512, 64, 32, 16 and 8
+  units. **C256 and C128 are not read in the interim**, not even on their two finished seeds. Their third seeds are
+  only late, not failed, so a two-seed reading now would give those widths two verdicts. `interim288.py` drops them
+  from a copy of `score.json` before `score288.rules` reads it (codes, curves, losses, memorisation, agreement cells,
+  anatomy rows, and the cross comparisons at 256 and 128). The interim read goes to `causal/stage288/interim/rules.txt`.
+- **What the interim answers can say:** the autoencoder's answers are complete. The contrastive loss answer is
+  provisional. "Optimised at a narrower width" would stand if one of 64 to 8 units has a lower loss, but 256 or 128
+  could add to it. "Not optimised by narrowing" and "no width changes it clearly" can still change. The same holds for
+  the lists of better, worse and mixed widths.
+- **The final read replaces it.** The watcher's scoring job (all nineteen jobs) is read as planned. The autoencoder's
+  numbers, and the contrastive numbers at 512 and 64 to 8 units, should come out the same in both reads (the same
+  codes, folds and resamples). Any word that differs between the two is reported, and the final word counts.
+- No rule above changes.

@@ -154,3 +154,19 @@ stage 151's targets, the 1,000 test subjects). So C's numbers are stage 275's `r
   288. At 15:30 stage 288 held 19 of the 24 V100s until about 17:15, so about five start at once and five after that.
   At an estimated 1.5–2.5 h a run (not measured), results come about 19:30 to 21:00, plus about 40 minutes for the
   copy and the scoring.
+
+## Approved (21 Dec 15:46)
+
+The user, asked "Approve both moves: stage 293 on V100s, and stage 285's seeds 168–170 cancelled on CREATE and run
+on A100s?", answered "Approve both". `submit293.sh` runs now (log `logs/submit.log`).
+- **Submitted 15:48** (`logs/submit.log`, exit 0). Both masked banks were copied, and each scan, manifest and link
+  matched the PC's. Ten jobs were created. Eg10 s166–168 and Eg09 s166–167 started at once on Tesla V100s, at
+  0.26–0.29 s a step (about 1.5 h a run). The other five wait for V100s that stage 288 holds until about 17:00.
+  `wait293.sh` (PID in `wait.pid`, log `logs/wait.log`) watches, copies back and scores. Expected about 19:30–20:00.
+- **16:03, job states:** Run:ai's list and describe say `Failed` for all ten jobs, and for stage 285's three. The
+  Phase Message is "There are issues with your connection to the cluster", and the state has not been updated since
+  creation. Five jobs are training (steps 1,900–2,350 at 15:58). The other five each have a Pending pod with
+  "Unschedulable … GPUs" events; eg10 s169 is pipelined to dgx1-a. They are waiting for V100s, not failed, so they
+  are left as they are. `wait293.sh` only reports that column and waits for the ten DONE marks.
+- **16:48:** all ten are training. Eg10 s169–170 and Eg09 s168 were at steps 3,000–3,250; Eg09 s169–170 had just
+  started (step 100). The last runs should end about 18:20, with the scores about 19:00.

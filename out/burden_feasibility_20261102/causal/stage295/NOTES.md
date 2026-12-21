@@ -4,6 +4,8 @@ Rules written 21 Dec 2026, 14:42–14:44 (desktop session ba02715e), before any 
 any training. Claimed 14:37. The user, on the paper: "i want this paper to be as general as possible instead of
 trying to find a really specific failure mode", then "Write the rules" (answering "Shall I write the rules for the
 feature-strength sweep as the next stage?"). Building, copying to CREATE and training each need the user's OK.
+The user then asked "can we run this stage on runai?" and gave the OK at 15:47: "Build and submit" (answering
+"Build the three banks and submit stage 295's 60 runs to Run:ai's A100s?"). See "Built and submitted" below.
 
 ## Why
 
@@ -80,7 +82,8 @@ feature-strength sweep as the next stage?"). Building, copying to CREATE and tra
 - The frozen recipe (tracked `warm.py`, sha256 69506dc92387…) with stage 76 B's flags, changed only in the bank and
   in `--content-units`: **8 and 10**. Seeds 6–15, 20,000 steps, evaluations every 2,000.
 - Three banks are 60 runs: six A100 jobs of ten trainers on CREATE (stage 279's `job.sbatch`, about 3 h 20 min
-  each). The refinement below adds at most 20 runs.
+  each). The refinement below adds at most 20 runs. (Amended 21 Dec, before any run: Run:ai's A100 nodes, twelve
+  jobs of five trainers; see "Built and submitted".)
 - **G1.** Every run's log ends with DONE at step 20,000 on an A100. A run that does not is named, never scored.
 - **G2.** In the same scoring call, S1's twenty codes and the main bank's ten 8-unit codes are read again and give
   the table above. If not, nothing is read.
@@ -172,17 +175,58 @@ feature-strength sweep as the next stage?"). Building, copying to CREATE and tra
 - A local feature (stage 283's spot), plain batches (the negatives' side of the picture), other networks, longer
   training. Each would be its own stage or an amendment written before this stage's results.
 
-## To build (nothing is built yet)
+## Built and submitted (21 Dec, 15:48–16:38; no result of this stage exists yet)
 
-- `build295.sh`: the three banks and their residuals through `build279.py`; `gates295.sh` and `gates295.py`: B0–B3
-  through stage 278's `effect.py` and stage 279's `readable.py`.
-- `create/job.sbatch` and `submit.sh` from stage 279's (bank letters a10, a20, a40); `wait.sh`.
-- `score295.py`: bundles, stage 278's `tally.py`, gates G1 and G2, rules R1–R4 and the extra dose's rule; tests.
-- Disk: 20.4 GB on the PC (34 GB free at 14:41) and on CREATE scratch (about 170 of 200 GB used by my sum from
-  the log's 20 Dec figures, not measured today). Stage 279's and 283's banks on CREATE could go once those stages
-  are read; that is the user's choice.
+### Two amendments, both before any run
+
+- **Where it trains: Run:ai's A100 nodes, not CREATE** (the user's request). Twelve jobs of five trainers, one A100
+  each (`--node-type A100`), in place of six CREATE jobs of ten. The trainer on Run:ai is the recipe's (sha256
+  69506dc92387, checked), and the recipe is bit-identical between A100s on the two clusters (stage 279's arm M).
+  Gate G1 already says "on an A100"; `job.sh` refuses any other GPU. No rule changed.
+- **A10's jobs went out before A20 and A40 were measured** (16:07, to take a place in the queue). At that time A10
+  passed B0, B1, B3 and B2 against both ends (S1 and the main bank). B2's order over all doses was read at 16:33,
+  before any run had finished, and holds.
+
+### The banks' gates (`gates.txt`, `gates.json`; all three pass)
+
+| bank | dose | B1: redrawn subjects | B2: burden's E against the main bank's | B2: sulcal's E (T1 / FLAIR) | times burden's | B3: sulcal read from the scans |
+|---|---|---|---|---|---|---|
+| A10 | × 0.1 | 0 | 1.009 | 1.64 / 6.12 | 1.8 | .65 / .79 |
+| A20 | × 0.2 | 0 | 1.009 | 3.31 / 12.44 | 3.7 | .70 (lower view) |
+| A40 | × 0.4 | 0 | 1.007 | 7.34 / 28.07 | 8.2 | .74 (lower view) |
+
+- **B0 passes:** `build279.py` is the committed file (608bb24b5c58) and `test_build279.py` passes again.
+- Sulcal's E lies between S1's 0.83 and the main bank's 26.5 and rises with the dose.
+- Each bank took 12–13 minutes to build and 4 to measure on the PC (`gates295.sh`, `gates.log`).
+
+### On Run:ai
+
+- **Copies** (`runai/copy_banks.sh`, `copy.log`): each bank is on the cluster with all 25 files' checksums equal
+  (`READY295.json`).
+- **Jobs** (`submit295.sh`, `submit_a*.log`; `runai/job.sh` is the cluster's `stage295/job.sh`, 44fae4ed5762):
+  `burden-s295-{a10,a20,a40}-{8,10}-{a,b}`, seeds 6–10 (a) and 11–15 (b). A10's four at 16:07, A20's at 16:26,
+  A40's at 16:38.
+- **State at 16:38.** The three working A100 nodes were full (8 of 8 GPUs each; the fourth node is down).
+  - `burden-s295-a10-8-a` started at 16:09 on an A100 and trains (step 1,500 at 16:29, 0.74 s a step: about four
+    hours a job, slower than the 3.5 I had assumed).
+  - Run:ai's own reports are not to be trusted today. That running job is "workload not found" and absent from
+    the list. A20's four jobs are listed "Failed" with the message "There are issues with your connection to the
+    cluster", yet each has a pod waiting for a GPU. A10's 8-b and 10-b are also "not found" and have no log: they
+    are waiting or lost, and only a START line in their job log will tell.
+- **Watcher** (`wait295.sh`, PID in `wait.pid`, lines in `wait.log`): every 10 minutes it counts DONE logs and the
+  jobs' START lines. More than twelve START lines means the scheduler stopped a job and started it again; its
+  unfinished runs then begin at step 0 (finished ones are kept). When every run is DONE it copies the runs back,
+  compares checksums, saves each job's events and starts `score295.sh`.
+- **Scoring** is written before any result: `score295.py` (bundles, stage 278's `tally.py`, gates G1 and G2, rules
+  R1–R4, the extra dose's rule), `test_score295.py` (13 tests of the rules pass), `score295.sh`.
+- **Disk:** the three banks take 20.4 GB on the PC, which leaves 9.9 GB free (95% used, 16:37).
+- **Not done:** the kept-checkpoint reader for "when sulcal comes in" (described only; the trainer's log does not
+  read sulcal, as in stage 296).
 
 ## Files
 
 - `chance295.py`, `chance.txt` (the chance figures above).
 - `design295.py`, `design295.png` (a picture of the design, drawn 21 Dec 14:55 at the user's request; no result).
+- `gates295.sh`, `gates295.py`, `gates/`, `gates.json`, `gates.txt`, `gates.log`; `runai/job.sh`,
+  `runai/copy_banks.sh`, `copy.log`; `submit295.sh`, `submit_a*.log`; `wait295.sh`, `wait.pid`, `wait.log`;
+  `score295.py`, `score295.sh`, `test_score295.py`; later `logs/`, `run/scores.json`, `run/read.txt`.

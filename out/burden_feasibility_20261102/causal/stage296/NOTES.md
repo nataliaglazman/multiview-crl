@@ -202,14 +202,31 @@ training each need the user's OK. The user's OK for the build and for queueing t
 - **Queued, 15:30:** `run296.sh train-w score` (PID in `run.pid`, log `run.log`). It waits until stage 293's ten
   runs end in DONE (or its script and stage 286's have gone) and fewer than three programs hold the GPU. Then W9's
   ten runs, W11's ten, the bundles and the read (`run/read.txt`).
-  - Stage 286's training ended at 15:29, earlier than I had assumed; stage 293 trains next (about 3.5 hours).
-  - My estimate: the whole-brain runs start about 20:00 and take about 7 hours; the read early on 22 Dec.
+  - **Started 15:35, not about 20:00.** Stage 286's script ended, and stage 293's session moved its runs to
+    Run:ai's V100s and ended its PC script, so the GPU was free and the script's second condition held (both
+    scripts gone). W9's seeds 6–10 were at step 9,600 at 16:41 (0.41 s a step while stage 295's bank builds shared
+    the CPUs).
+  - My estimate now: the twenty whole-brain runs end around midnight, the read soon after.
 - **Not started:** the region arms (`run296.sh train-r score`, about 7 hours). They are trained after the
   whole-brain read unless it is reading C. The one more arm and the weaker spot are not built.
+- **Chained, 21 Dec 16:51** (the user: "Chain them", answering "Start stage 296's region runs tonight if the
+  whole-scan read calls for them?"). `chain296.sh` (ec87f7858aa1; PID in `chain.pid`, lines in `chain.log`) waits
+  for the whole-brain step to end in a read. It starts `run296.sh train-r score` only if every gate passes and R3
+  is the scorer's own sentence "the region arms are to be trained". No rule changed: this is the order the rules
+  already give, run without a pause.
+  - It stops, with its reason in `chain.log`, on reading C (the weaker spot needs the user's OK), on a failed
+    gate, on a whole-brain arm with fewer than ten codes, or with less than 3 GB free on the disk.
+  - It starts nothing else: not the one more arm, not the weaker spot.
+  - Tested before it was started on four stand-in reads (train, reading C, a failed gate, an unread arm): only
+    the first says train. The stand-ins are deleted.
+  - Disk: a run with its kept checkpoints takes about 40 MB, so forty runs take about 1.6 GB (9.9 GB free).
+  - If the region arms start around midnight, they end around 07:00 on 22 Dec, the full read soon after
+    (`run_r.log`, `run/read.txt`).
 
 ## Files
 
 - `size296.py`, `size_l.json` (the sizing above); `chance296.py`, `chance.txt` (the chance figures).
 - `mask296.py`, `gate_s.json`; `run296.sh`, `bundle296.py`, `score296.py`, `test_score296.py`; `smoke/`;
   `run.pid`, `run.log`; later `bundles/`, `joined/`, `run/scores.json`, `run/read.txt`.
+- `chain296.sh`, `chain.pid`, `chain.log`; later `run_r.log`.
 - `design296.py`, `design296.png` (a picture of the design, drawn 21 Dec at the user's request; no result).

@@ -1,0 +1,21 @@
+bank A10 (sulcal x 0.1): passes
+  B0 passes: build279.py is the committed file and its test passes again
+  B1 passes: redrawn subjects train 0, val 0, test 0
+  B2 passes: burden's E is 1.009 of the main bank's; sulcal's E 1.64 (S1 0.83, main bank 26.5; 1.8 times burden's); rises with the dose: True
+     E (T1 / FLAIR): burden 0.90 / 2.23, sulcal 1.64 / 6.12, ventricle 102.92 / 29.42, temporal 112.59 / 90.77, thickness 611.02 / 509.05, lr 1379.04 / 1633.73, brain 3339.18 / 3888.03
+  B3 passes: sulcal's own part read from the scans at 0.65 in the lower view (bar 0.52)
+     read (T1 / FLAIR): brain 0.97 / 0.97, ventricle 0.87 / 0.82, burden 0.62 / 0.71, thickness 0.73 / 0.73, temporal 0.82 / 0.87, lr 0.91 / 0.92, sulcal 0.65 / 0.79
+bank A20 (sulcal x 0.2): passes
+  B0 passes: build279.py is the committed file and its test passes again
+  B1 passes: redrawn subjects train 0, val 0, test 0
+  B2 passes: burden's E is 1.009 of the main bank's; sulcal's E 3.31 (S1 0.83, main bank 26.5; 3.7 times burden's); rises with the dose: True
+     E (T1 / FLAIR): burden 0.90 / 2.23, sulcal 3.31 / 12.44, ventricle 102.84 / 29.40, temporal 112.40 / 90.71, thickness 609.89 / 509.11, lr 1378.98 / 1634.73, brain 3337.84 / 3890.11
+  B3 passes: sulcal's own part read from the scans at 0.70 in the lower view (bar 0.52)
+     read (T1 / FLAIR): brain 0.97 / 0.97, ventricle 0.87 / 0.82, burden 0.62 / 0.71, thickness 0.72 / 0.73, temporal 0.82 / 0.87, lr 0.91 / 0.92, sulcal 0.70 / 0.81
+bank A40 (sulcal x 0.4): passes
+  B0 passes: build279.py is the committed file and its test passes again
+  B1 passes: redrawn subjects train 0, val 0, test 0
+  B2 passes: burden's E is 1.007 of the main bank's; sulcal's E 7.34 (S1 0.83, main bank 26.5; 8.2 times burden's); rises with the dose: True
+     E (T1 / FLAIR): burden 0.90 / 2.23, sulcal 7.34 / 28.07, ventricle 102.64 / 29.35, temporal 111.92 / 90.67, thickness 606.96 / 509.55, lr 1379.63 / 1637.24, brain 3333.87 / 3900.11
+  B3 passes: sulcal's own part read from the scans at 0.74 in the lower view (bar 0.52)
+     read (T1 / FLAIR): brain 0.97 / 0.97, ventricle 0.87 / 0.82, burden 0.62 / 0.70, thickness 0.72 / 0.71, temporal 0.82 / 0.87, lr 0.91 / 0.92, sulcal 0.74 / 0.83

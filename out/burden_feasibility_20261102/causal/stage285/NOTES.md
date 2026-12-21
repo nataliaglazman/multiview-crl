@@ -125,3 +125,20 @@ rules and expectations above are unchanged; this is recorded so the reading can 
 - **Waits for the user's OK** to cancel CREATE tasks 39443507_168–170 and submit three A100 jobs (`burden-s285-s168`
   to `s170`, 12 cores and 48 GB each). Run:ai's A100s had a 7-hour wait in stage 259. Cancelling gives up CREATE's
   queue place.
+- **More checks (15:40–15:46):**
+  - Stage145/ on Run:ai also holds `crop_masks.npz` and `job.sh`, which CREATE lacks. The parcel arm never reads
+    them (`parcel_masks` uses stage 145's crop masks only when `--parcels` names stage 145).
+  - A 40-step mock of the Run:ai layout on the PC (scratch folder) ran `job285.sh` for seed 168 from a partial run.
+    The partial run was moved aside, training finished with DONE, and the step-20 model was kept. Seed 166 was
+    refused.
+  - `DRY=1 submit285.sh` passes: 168–170 are still pending, the code (280 files) and the bank (24 files) are the same
+    on both clusters, and nothing of these names exists on Run:ai.
+
+## Approved (21 Dec 15:46)
+
+The user, asked "Approve both moves: stage 293 on V100s, and stage 285's seeds 168–170 cancelled on CREATE and run
+on A100s?", answered "Approve both". `runai/submit285.sh` runs now (log `logs/submit_runai.log`).
+- **Submitted 15:48** (`logs/submit_runai.log`, exit 0). CREATE tasks 39443507_168–170 were cancelled; 166 and 167
+  still run there. Stage 275's trainer, the parcels and `job285.sh` were copied, with checksums matched. All three
+  jobs (`burden-s285-s168` to `s170`) started at once on NVIDIA A100-SXM4-40GB. `wait.sh` (PID 223515) was stopped.
+  `wait2.sh` (PID in `wait.pid`, log `logs/wait2.log`) watches both clusters.
