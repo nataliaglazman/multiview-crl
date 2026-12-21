@@ -101,3 +101,27 @@ the residual (stage 50, item 41). With the residual, stage 171's g09 and g10 blo
 .42–.56 in every seed; without it, stage 275's read −.03 to .41. Stage 285 keeps that network and has no residual.
 So if g09 now trains (R285g), its ventricle, brain and lr may return while burden's own part stays near 0. The
 rules and expectations above are unchanged; this is recorded so the reading can name it.
+
+## Seeds 168–170 to move to Run:ai (21 Dec 15:58, before any result; no rule change)
+
+- **Why:** the user asked, in another session, "same for stage 285" (after asking to move stage 293 to Run:ai). At
+  15:35 seeds 166 and 167 were running on CREATE (3 h 25 min and 1 h 29 min in). Seeds 168–170 were pending
+  ("Resources"), with Slurm's guessed start at 22 Dec 01:31. Only the pending seeds move. Moving 166 and 167 would
+  restart them from step 0.
+- **What changes:** only where seeds 168–170 train: Run:ai's A100 nodes (A100-SXM4-40GB) instead of CREATE's A100
+  80GB PCIe. The command, the trainer, the rules and the scoring stay the same. All five seeds stay on A100s, as does
+  stage 275, this stage's reference. Stage 279 found the frozen recipe byte-identical on CREATE's and Run:ai's A100s.
+  The run names keep `a100`.
+- **Checked (15:40–15:50):**
+  - The code is the same on CREATE and in the Run:ai checkout: every `.py` under training/, data/, models/, utils/,
+    eval/ and the shim, the stage folder's `*.py`, `runai_warm.sh` and stage145/. Only stage275/ is missing on Run:ai.
+    `submit285.sh` copies stage 275's `parcel_warm.py` (22520b9ab5dd) and the parcels (51c60fb303c7) there, which are
+    CREATE's files by checksum.
+  - The main bank (all 24 files) is the same on CREATE and Run:ai.
+- **Files:** runai/job285.sh 564e813bcf5a (one seed: `create/job.sbatch`'s command unchanged through `runai_warm.sh`;
+  a restarted run is moved aside with its log, then trains from step 0), runai/submit285.sh c60acf9d90d0, wait2.sh
+  d152d844d9b5 (replaces `wait.sh`: polls CREATE for 166–167 and Run:ai for the moved seeds, copies back from both,
+  runs `wait.sh`'s PC part unchanged, then adds R285 to stage 286 with `run286.sh score`).
+- **Waits for the user's OK** to cancel CREATE tasks 39443507_168–170 and submit three A100 jobs (`burden-s285-s168`
+  to `s170`, 12 cores and 48 GB each). Run:ai's A100s had a 7-hour wait in stage 259. Cancelling gives up CREATE's
+  queue place.

@@ -227,6 +227,81 @@ H: burden is the part lost. L: the spot is the part lost, or the loss is shared.
 - **Watching:** `wait.sh` (pid in `wait.pid`, log `wait.log`) polls every 10 minutes; when no stage 283 job is
   left it copies the runs back and scores them. Stage 279's jobs are ahead in the queue (expected starts 23 Dec).
 
+## Readings (21 Dec; scored 15:11, written 15:15)
+
+`read.txt`, `scores.json`. Shares and reads are the mean of the two views unless given as T1 / FLAIR.
+
+**Gate G1 passes.** All 40 logs end with DONE at step 20,000. The four jobs ran on A100 cards with 80 GB
+(arc-hpc-vm062, vm064, comp204) between 08:09 and 14:07, 3 h 19 min each.
+
+| arm | complete | spot's own part read | burden's | ventricle's | the incomplete codes' lost direction |
+| --- | --- | --- | --- | --- | --- |
+| H, 9 units | 1 of 10 | .84 | .46 | .57 | burden .42, ventricle .34, sulcal .14, spot .00 |
+| H, 11 units | 5 of 10 | .85 | .60 | .66 | ventricle .38, burden .25, sulcal .21, thickness .11, spot .01 |
+| L, 9 units | 1 of 10 | .28 | .50 | .68 | spot .70, burden .21, ventricle .07 |
+| L, 11 units | 3 of 10 | .42 | .61 | .77 | spot .72, burden .15, ventricle .08 |
+
+### By the rules
+
+- **R1, bank H (the spot above burden): mixed.** Over nine incomplete 9-unit codes the spot's mean share is .00 and
+  burden's .42, below the .50 the rule asks for "burden is the part lost".
+- **R1, bank L (the spot below burden): the spot is the part lost.** Its mean share is .70 and burden's .21, over
+  nine incomplete codes.
+- **R2: not decided.** "The weaker local feature is the one lost" needed H to read "burden is the part lost".
+- **R3: the wider code is complete more often, as on the main bank** (2 of 20 at 9 units against 8 of 20 at 11;
+  p = .032). Neither bank reads "lost at either width" (5 and 3 of 10 at 11 units).
+- Against the expectation: L as expected; H was expected "burden is the part lost" and is "mixed".
+
+### What the readings say together
+
+- **A second local feature is lost when it is the weaker one.** In L the spot's share of the lost direction is .34
+  to .86 in every incomplete code. The code reads its own part at .28, where a supervised reader finds .71 / .79 in
+  the same scans.
+- **The same feature is never lost when it is the stronger one.** In H its share is .00 to .02 in every incomplete
+  code at either width, and all 20 codes read it at .81 to .88. The two banks' shares do not overlap (Mann–Whitney
+  p = .0004). The only difference between the banks is the spot's gain.
+- **Why H reads "mixed", not "burden".** In H the loss sits in burden and its parent, the ventricle: together .76 of
+  the lost direction (.35 to .97 over the nine codes). On the main bank that pair also holds .76 (burden .63,
+  ventricle .13; stage 278's primary set). My bar was on burden's share alone, so the rule reads "mixed". This is a
+  description after the fact, not a rule reading.
+- **Burden's share falls when the spot is the weaker.** .42 in H against .21 in L (p = .005). Its read is about the
+  same (.46 and .50), so the spot does not take burden's place; it becomes the larger of two losses.
+- **Image effect, not linear readability, goes with the loss between these two spots.** In L the spot changes the
+  scan less than burden does (0.43 times) and is easier for a supervised linear reader (.71 against .61). The code
+  loses the spot. One bank and one pair of features.
+- **With stage 279.** Between two features of one kind (two soft spots) the smaller image effect is the one lost.
+  Across kinds it is not: sulcal at burden's image effect was never learned (stage 279). So image effect ranks
+  features only within a kind.
+
+### Described
+
+- **With eight factors the matched width fails far more often.** 1 of 10 complete in each bank at 9 units, against
+  6 of 10 on the main bank at 8 units (2 of 20 against 6 of 10: Fisher, one-sided, p = .007). This holds in H,
+  where the added feature is strong and always kept.
+- **Two more units help and do not repair.** 8 of 20 at 11 units, against 15 of 15 on the main bank at 10 units
+  (stage 278's `main10` group; p = .0002). 11 units is the width the method trains at for eight factors (|C| + 3).
+  - Per bank the gain is 1 → 5 (H, p = .07) and 1 → 3 (L, p = .29); only the pooled count passes R3's test.
+  - In L at 11 units the ventricle–burden pair holds in all ten codes (.49 or more) and the seven incomplete codes
+    are short of the spot alone (share .60 to .82; its read .24 to .48).
+  - In H at 11 units the five incomplete codes lose different parts (the ventricle, burden, sulcal, thickness).
+- **The spot's own part held on its own count** (read at .40 or more in both views; added 15:16 because stage 296
+  uses that count on bank L with another network): L 1 of 10 at 9 units and 4 of 10 at 11; H 10 of 10 at both.
+  Burden's own part on the same count: L 7 and 10 of 10; H 7 and 10 of 10. So with the frozen recipe the
+  weak spot is learned in some seeds and more often in the wider code: it is not a feature that no width recovers.
+- **Not comparable seed by seed with the main bank:** another width means other initial weights.
+- **The method's pick was never tested like this.** On the main bank every 10-unit code was complete (stage 97:
+  "F2 works, not a test"). Here half or fewer of the wide codes are complete, so whether the label-free pick finds
+  a complete one is a real question. Not run.
+
+### What this does not show
+
+- R2 as written. The contrast in the spot's share (.00 against .70) is clear; the rule also asked where H's loss
+  goes, and that was split between burden and the ventricle.
+- Why eight factors fail more often: one more part to hold, or a second spot competing with the lesion for the
+  recipe's pooling. H and L cannot tell.
+- Whether a wider code (13 units or more) is complete. Not trained.
+- An independent sample: the recipe is deterministic (stage 279), so these are seeds 6–15 and no others.
+
 ## Files
 
 - `spot.py` (the spot on one renderer; `configure` points `bank.py` at it), `build283.py` (the banks, and what
@@ -238,3 +313,4 @@ H: burden is the part lost. L: the spot is the part lost, or the loss is shared.
 - `bundle283.py` (stage's bundle with eight factors), `score283.py` (rules R1–R3), `create/job.sbatch`,
   `create/copy_banks.sh`, `submit.sh`, `wait.sh` (stage 279's scripts with the names and widths changed).
 - `test_spot283.py`, `test_score283.py`, `tests.log`, `tests_score.log`.
+- `copy.log`, `submit_train.log`, `wait.log`, `read.txt`, `read.log`, `scores.json` (every run's rows), `logs/`.

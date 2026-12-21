@@ -126,3 +126,31 @@ stage 151's targets, the 1,000 test subjects). So C's numbers are stage 275's `r
 - **Started 14:11:** `run293.sh` (PID in `run.pid`, log `logs/run.log`) waits for stage 286's `run286.sh`
   (training until about 17:00, then its scoring), then trains Eg10's five runs side by side, then Eg09's five, and
   scores. At 0.3–0.8 s a step, each five takes 1.7–4.7 h, so results come about 21:30 to 03:30.
+
+## Moved to Run:ai (21 Dec 15:30, before any run; no rule change)
+
+- **Why:** the user asked, in another session, "why is 293 running on the PC? can we run it on runai?" and told that
+  session to ask this one. On the PC the ten runs would end about 21:30 to 03:30.
+- **Held on the PC:** `run293.sh` was stopped at 15:18, while it still waited for stage 286. Nothing had trained (no
+  run or log under the pilot's names). Its `run.pid` is now `run.pid.stopped`.
+- **What changes:** only where the runs train. Ten single-run jobs on Run:ai's V100s instead of the PC's 3090. The
+  rules, the command, the seeds, the reader and the scoring on the PC stay the same. The GPU was already a plain
+  explanation (item 6, hardware and seeds). C's blocks trained on CREATE's A100s, so the GPU differed before as well:
+  3090 against A100 then, V100 against A100 now. The two E arms share one GPU type.
+- **Files:** job293.sh c7476caf3b96 (one arm and seed; `run293.sh`'s train command, run from the cluster checkout's
+  root with the PC's relative paths, so the recorded arguments match the PC's; a restarted run is moved aside with its
+  log and trains again from step 0, as stage 288's job does), submit293.sh 845b352373e8, wait293.sh a4452c9e0900
+  (copies the runs back when all ten are done, compares checksums, then runs `run293.sh score` on the PC).
+- **Checks before submission:**
+  - Stage 267's `warm.py` on the cluster is cee2a4d38d02. The 36 repo files it imports have the PC's checksums at the
+    same paths.
+  - The cluster's main bank has the PC's latents, lesion cells and graph. The masked banks go over by rsync, and every
+    scan and manifest is compared by checksum with the PC's (gate M passed on the PC).
+  - A 40-step mock of the cluster layout on the PC (scratch folder) ran the job for eg10 s166 and eg09 s167. It
+    passed the done mark, a refused arm and a partial run moved aside. The mock runs' arguments differ from E10's only
+    in bank, out, width, seed and neighbours, plus steps and records (40 and 20 there).
+- **Submission:** waits for the user's OK. Ten V100 jobs, `burden-s293-eg10-s166` … `burden-s293-eg09-s170`, 8 CPU
+  cores and 16 GB each (a trainer uses about 4.6 GB on the PC). The A100 nodes and h1–h3 are excluded, as in stage
+  288. At 15:30 stage 288 held 19 of the 24 V100s until about 17:15, so about five start at once and five after that.
+  At an estimated 1.5–2.5 h a run (not measured), results come about 19:30 to 21:00, plus about 40 minutes for the
+  copy and the scoring.

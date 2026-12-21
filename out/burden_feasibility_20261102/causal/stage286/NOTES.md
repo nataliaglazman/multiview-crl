@@ -232,3 +232,49 @@ above missed this one.
   to lose burden without the residual and the prediction term. g09's failed training adds to it. The test is a
   regional code built from E's network (each parcel's masked scan through E's convolutions, flatten and a linear
   map to 8 units), read against R and against E10 and G128. Not built.
+
+## Readings (21 Dec 15:45: the full read, `run/rules.txt`, scored 15:32; R285 waits for stage 285)
+
+- **Gates:** G passes (E10 re-read as in `a10.json`). T passes: G128's five runs reached DONE at step 20,000, and
+  all five were bundled with 1,000 test subjects. L passes: InfoNCE fell from 7.5–7.8 to .44–.48. X passes: the
+  reader checked the rows.
+- **The full read reproduces the early read exactly** for the 20 codes both hold (largest difference 0, verdicts the
+  same; `check_early.py`).
+- **Rule Q:** G10 complete in 10 of 10, **G128 complete in 5 of 5**, R in 1 of 5 (not complete).
+- **Rule F10** is unchanged from the early read: the whole-brain code reads ventricle (−.068) and burden (−.402)
+  more; the regional code reads thickness more (+.082); the other four are level.
+- **Rule F128 (R against E's network at R's width of 128 units)**, own parts, each seed's weaker view:
+
+  | own part | R − G128 | words |
+  |---|---|---|
+  | brain | +.002 | level |
+  | ventricle | −.065 | the whole-brain code reads more |
+  | burden | −.448 | the whole-brain code reads more |
+  | thickness | +.056 | the regional code reads more (R .94 in every seed, G128 .87–.89) |
+  | temporal | −.005 | level |
+  | lr | +.013 | level |
+  | sulcal | −.046 | level (just inside .05) |
+
+- **ANSWER (R275): "each holds what the other misses (regional: thickness; whole brain: ventricle, burden)".** At
+  matched width F128 gives the same words for all three parts, so neither side's lead is only width. Thickness's
+  lead shrinks from .082 to .056, just above the .05 line.
+- **Described:**
+  - G128 − G10 (medians): burden +.046, thickness +.026, sulcal +.016, the rest within ±.005. Width changes E's
+    network little.
+  - Untrained floors (medians): G128 reads brain .96, lr .92, temporal .68, ventricle .66, thickness .54, sulcal
+    .52, burden −.10; R reads brain .64, lr .66, temporal .20, thickness .16, ventricle .13, sulcal .03, burden −.14.
+  - Linear completeness: G10 8 of 10, G128 5 of 5, R 1 of 5.
+- **Against the expectations:**
+  - R not complete: right (moderate).
+  - Whole brain reads more on ventricle and burden: right (moderate).
+  - Level on the other five: wrong on thickness (low).
+  - "It holds less": wrong (moderate); each holds what the other misses.
+  - G128 complete (high) and within .05 of G10 (moderate): both right (largest difference: burden +.046).
+- **Plain explanations:**
+  1. Width: ruled out for all three parts by F128.
+  2. Training (40,000 steps on A100s against 20,000 on the 3090): not tested.
+  3. g09: tested by R285, pending.
+  4. Seeds: every seed sits on one side in all three parts.
+  - Not in the rules but named at 13:45: R is C's network with no residual or prediction term, and G is E's. So this
+    compares C's network on 16 parcels with E's network on the whole brain, not region alone. Stage 293 tests the
+    network for the two lesion parcels.

@@ -239,3 +239,12 @@
   lowest against .34 at the highest). So on ADNI, a φ near .8 looks like these layout worlds and a φ near .3 like these
   content worlds; values between would be a mixture. This is a description of these worlds, not a rule.
 - Cost: 576–825 s per draw, six processes, 14:22 to 15:09.
+
+#### Submitted (21 Dec, 15:11)
+
+- Under the user's OK above ("Yes, submit then"), after null check N passed and its result was written here. Before
+  submitting, the tests, the checks and the dry run (15:09) all passed.
+- `burden-s294`, one CPU job (16 cores requested). The pod ran on dgxa100-d from 15:12. The module origins check
+  passed. `wait_s294.sh` (PID 457449) is watching.
+- First lines (described): for seed 2, S's held-out R² of R_stop's code is .812 (T1) / .805 (FLAIR), and S_AA's is
+  .903 / .918. These are higher than in null check N's worlds (.55–.58). The rules do not depend on this value.

@@ -1,0 +1,64 @@
+Stage 297: strength measures against how often the codes hold each own part
+(E total change, P peak, V change per voxel, R supervised linear read; each the smaller view)
+
+bank  part               E       P       V     R   held matched   held with room   read m / w
+main  brain        3331.46   0.750   0.465  0.96   10 of 10        15 of 15          0.98 / 0.98
+main  ventricle      29.15   0.232   0.201  0.81   10 of 10        15 of 15          0.80 / 0.85
+main  burden          0.89   0.082   0.065  0.62    7 of 10        15 of 15          0.55 / 0.65
+main  thickness     513.50   0.644   0.348  0.67   10 of 10        15 of 15          0.83 / 0.84
+main  temporal       90.94   0.585   0.278  0.82   10 of 10        15 of 15          0.91 / 0.91
+main  lr           1384.37   0.684   0.416  0.90   10 of 10        15 of 15          0.90 / 0.92
+main  sulcal         26.47   0.180   0.084  0.78   10 of 10        15 of 15          0.74 / 0.81
+S1    brain        3340.33   0.745   0.460  0.97   10 of 10        10 of 10          0.98 / 0.98
+S1    ventricle      29.44   0.234   0.202  0.82   10 of 10        10 of 10          0.84 / 0.85
+S1    burden          0.90   0.083   0.066  0.63   10 of 10        10 of 10          0.69 / 0.70
+S1    thickness     509.05   0.642   0.343  0.73   10 of 10        10 of 10          0.85 / 0.86
+S1    temporal       90.78   0.578   0.277  0.82   10 of 10        10 of 10          0.89 / 0.88
+S1    lr           1379.19   0.686   0.412  0.91   10 of 10        10 of 10          0.92 / 0.91
+S1    sulcal          0.83   0.060   0.035  0.56    0 of 10         0 of 10          -0.09 / -0.10
+H     brain        3333.35   0.750   0.465  0.96   10 of 10        10 of 10          0.97 / 0.98
+H     ventricle      35.18   0.309   0.236  0.82    9 of 10         9 of 10          0.57 / 0.66
+H     burden          0.89   0.082   0.065  0.61    7 of 10        10 of 10          0.46 / 0.60
+H     spot            2.77   0.215   0.143  0.81   10 of 10        10 of 10          0.84 / 0.85
+H     thickness     513.50   0.644   0.348  0.67   10 of 10        10 of 10          0.74 / 0.74
+H     temporal       91.05   0.585   0.278  0.82   10 of 10        10 of 10          0.85 / 0.86
+H     lr           1385.39   0.686   0.416  0.90   10 of 10        10 of 10          0.91 / 0.91
+H     sulcal         26.47   0.180   0.084  0.78   10 of 10        10 of 10          0.64 / 0.69
+L     brain        3333.48   0.750   0.465  0.96   10 of 10        10 of 10          0.98 / 0.98
+L     ventricle      35.35   0.351   0.232  0.82   10 of 10        10 of 10          0.68 / 0.77
+L     burden          0.89   0.082   0.065  0.61    7 of 10        10 of 10          0.50 / 0.61
+L     spot            0.38   0.071   0.054  0.71    1 of 10         4 of 10          0.28 / 0.42
+L     thickness     513.50   0.644   0.348  0.68   10 of 10        10 of 10          0.77 / 0.80
+L     temporal       91.39   0.585   0.279  0.82   10 of 10        10 of 10          0.86 / 0.86
+L     lr           1385.80   0.687   0.416  0.90   10 of 10        10 of 10          0.90 / 0.92
+L     sulcal         26.47   0.180   0.084  0.78   10 of 10        10 of 10          0.74 / 0.76
+
+E: M1 reversed (S1's sulcal 0.83, L's spot 0.383, burden 0.892; steps reversed, up)
+   M2 Spearman +0.64 over 30 points; smallest value is the part held least in 4 of 4 banks (main: burden / burden; S1: sulcal / sulcal; H: burden / burden; L: spot / spot)
+   M3 passes: 0 always-held parts at or below L's spot
+   M4 ruled out
+P: M1 tied (S1's sulcal 0.0602, L's spot 0.0707, burden 0.0825; steps tied, tied)
+   M2 Spearman +0.64 over 30 points; smallest value is the part held least in 4 of 4 banks (main: burden / burden; S1: sulcal / sulcal; H: burden / burden; L: spot / spot)
+   M3 passes: 0 always-held parts at or below L's spot
+   M4 ruled out
+V: M1 tied (S1's sulcal 0.0354, L's spot 0.0541, burden 0.0654; steps up, tied)
+   M2 Spearman +0.63 over 30 points; smallest value is the part held least in 4 of 4 banks (main: burden / burden; S1: sulcal / sulcal; H: burden / burden; L: spot / spot)
+   M3 passes: 0 always-held parts at or below L's spot
+   M4 ruled out
+R: M1 tied (S1's sulcal 0.56, L's spot 0.714, burden 0.612; steps up, tied)
+   M2 Spearman +0.55 over 30 points; smallest value is the part held least in 3 of 4 banks (main: burden / burden; S1: sulcal / sulcal; H: burden / burden; L: burden / spot)
+   M3 fails: 7 always-held parts at or below L's spot (main burden, main thickness, S1 burden, H burden, H thickness, L burden, L thickness)
+   M4 ruled out
+
+M5, sulcal's strength by dose and the zone each measure predicts at 10 units (held in ... codes)
+   cut points: E 0.564 and 0.585; P 0.0652 and 0.0764; V 0.0438 and 0.0595
+     dose    n        E       P       V   E says        P says        V says        source
+    0.040   60     0.71   0.057   0.035   8-10 of ten   0-2 of ten    0-2 of ten    stage 279 sizing
+    0.050  120     0.83   0.060   0.035   8-10 of ten   0-2 of ten    0-2 of ten    S1's gate run
+    0.050   60     0.91   0.058   0.036   8-10 of ten   0-2 of ten    0-2 of ten    stage 279 sizing
+    0.100  120     1.64   0.071   0.038   8-10 of ten   3-7 of ten    0-2 of ten    stage 297
+    0.180   60     3.11   0.086   0.044   8-10 of ten   8-10 of ten   0-2 of ten    stage 279 sizing
+    0.200  120     3.31   0.087   0.045   8-10 of ten   8-10 of ten   3-7 of ten    stage 297
+    0.250   60     4.46   0.099   0.047   8-10 of ten   8-10 of ten   3-7 of ten    stage 279 sizing
+    0.400  120     7.34   0.117   0.056   8-10 of ten   8-10 of ten   3-7 of ten    stage 297
+    1.000  120    26.47   0.180   0.084   8-10 of ten   8-10 of ten   8-10 of ten   main bank

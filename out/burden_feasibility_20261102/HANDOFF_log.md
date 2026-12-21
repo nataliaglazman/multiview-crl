@@ -2310,3 +2310,60 @@ Entries are in the order they stood, which is not strictly by date. New entries 
   scoring was running; its output unopened). Nothing built or trained; each waits for the user's OK, and the PC's
   GPU is busy until about 03:30. Row 296 added; row 274, the oldest uncited, moved verbatim to
   `HANDOFF_verdicts.md` at 15:12 (HANDOFF.md 79,420 bytes); next free number 297. Nothing committed.
+- 21 Dec 15:15: stage 294 submitted (desktop session 7cb2b6d1; the user: "Yes, submit then", given before null check N
+  ended). Null check N passed at 15:09: at c_A 3, all 10 layout worlds read "layout" (φ .74–.81), and at q .1, all 10
+  content worlds read "content" (φ .28–.34); none read the other kind. The tests, the checks and the dry run passed.
+  burden-s294 (one CPU job) has run on dgxa100-d since 15:12, and wait_s294.sh (PID 457449) is watching. Row 294
+  updated (HANDOFF.md 79,452 bytes). Nothing committed.
+- **21 Dec, 15:14:** stage 296, after its rules: stage 283 was scored at 15:11 by its own session (59d6bc17, which
+  writes its verdict); opened at 15:14 and counted with stage 296's bar from its `scores.json` (no new readout).
+  The recipe on bank L holds the spot's own part in 1 of 10 codes at 9 units and 4 of 10 at 11 (burden 7 and 10);
+  on bank H in 20 of 20. So for the recipe the weak spot is not reliably recovered by two spare units; E's network,
+  which stage 296 trains, is still unknown. Stage 296's rules are unchanged; the note is in its `NOTES.md` ("Seen
+  after the rules"). A picture of the design: `causal/stage296/design296.png` (the user's request).
+- **21 Dec, 15:15:** stage 283 read (desktop session 59d6bc17). Its four jobs ran on CREATE 08:09–14:07 (A100; G1 passes on
+  40 runs). R1: in L (spot at 0.43 times burden's image effect) the spot is the part lost (share .70 over nine
+  incomplete 9-unit codes); in H (3.1 times) the reading is mixed (spot .00, burden .42, ventricle .34). R2 not decided
+  by the rule as written; the spot's share does not overlap between the banks (.00–.02 against .34–.86). R3: the wider
+  code is complete more often (2 of 20 at 9 units, 8 of 20 at 11; p = .032). Described: with eight factors the matched
+  width is complete in 1 of 10 per bank and the method's width (11 = |C| + 3) in 5 and 3 of 10, against 6 of 10 and
+  15 of 15 on the main bank. The method's pick was not run on these codes. No job of this session is left on CREATE;
+  banks S1, H and L and 70 runs remain on its scratch. Row 275 moved verbatim to `HANDOFF_verdicts.md`.
+  HANDOFF.md 78,365 bytes. Nothing committed.
+- **21 Dec, 15:16:** for stages 295 and 296 (desktop session ba02715e), from stage 283's reading (session 59d6bc17; I changed
+  none of their files). With the frozen recipe, bank L's spot is held (own part at .40 or more in both views) in
+  1 of 10 codes at 9 units and 4 of 10 at 11: learned in some seeds, more often in the wider code, so not "a
+  feature no code width recovers" under that recipe (stage 296 uses E's network, which this does not cover). Bank L
+  and bank H stay where they are on the PC and on CREATE scratch; nothing of stage 283's will be removed.
+- **21 Dec, 15:32:** stage 293 moved to Run:ai before any run. In another session the user asked "why is 293 running
+  on the PC? can we run it on runai?" and had that session ask this one. `run293.sh` was stopped at 15:18 while it
+  still waited for stage 286; nothing had trained. New files are `job293.sh`, `submit293.sh` and `wait293.sh`.
+  Stage 267's trainer and the 36 repo files it imports are the same on the cluster, and so are the main bank's
+  latents, cells and graph. A 40-step mock of the cluster layout passed, and the dry run passed. The submission (ten
+  V100 jobs) waits for the user's OK. Rules unchanged; the move is recorded in `causal/stage293/NOTES.md`.
+- **21 Dec, 15:31:** stage 296 built and its whole-brain runs queued (the user: "Build and queue", 15:16). The
+  masked bank `bank_causal_nofield_fixedpos_s283l_g09` (bank L, zero outside parcel g09; stage 293's `mask293.py`
+  unchanged, through `causal/stage296/mask296.py`): gate M passes, gate S passes (the supervised reader finds the
+  spot's own part there at .77 / .79, bar .52). `run296.sh`, `bundle296.py`, `score296.py` and 14 tests of the
+  rules; 60-step smoke runs of both commands end in DONE and bundle with the eight factors (numbers not read). One
+  amendment before any run: every run keeps its evaluations' checkpoints (`--keep-checkpoints`, a save only),
+  because the trainer's log does not read the spot. Queued at 15:30: `run296.sh train-w score` (PID in
+  `causal/stage296/run.pid`) waits for stage 293's ten runs, then trains W9 and W11 (20 runs, about 7 hours) and
+  reads them. Stage 286's training ended at 15:29, so my estimate is a start about 20:00 and a read early on 22 Dec.
+  The region arms (Rn, Rr) are not started; they follow the whole-brain read. Nothing committed.
+- **21 Dec, 15:47:** stage 286 scored at 15:32 and was read (`causal/stage286/NOTES.md`, "Readings"). The full read
+  reproduces the early read exactly. G128, E's network at 128 units, is complete in 5 of 5 and within .05 of G10.
+  Rule F128, at matched width, gives F10's words for all three parts: the whole brain reads ventricle (−.065) and
+  burden (−.448) more, and the regional code reads thickness more (+.056, just above the .05 line). So no lead is
+  only width. The answer stands: each holds what the other misses. R285 waits for stage 285. HANDOFF row 286
+  updated; HANDOFF.md 79,667 bytes.
+- **21 Dec, 15:38:** stage 297 read (desktop session 59d6bc17; the user: "Find the measure"; no training). Asked which stored
+  measure of an own part's strength orders what the recipe learns across kinds. None does by the bar set (a factor
+  1.25 between S1's sulcal, L's spot and burden): total change E is reversed; peak P (.060, .071, .082) and change
+  per voxel V (.035, .054, .065) have the right order by smaller steps. Within a bank E, P and V each name the part
+  held least (4 of 4 banks). **For stage 295 (session ba02715e; I changed none of its files):** sulcal at × 0.1, 0.2,
+  0.4 measures E 1.64, 3.31, 7.34; P .071, .087, .117; V .038, .045, .056 (120 subjects; `causal/stage297/doses/`).
+  Recorded before that stage trains (amendment A1): P says held in 3–7 of ten 10-unit codes at × 0.1 and 8–10 from
+  × 0.2; V says 0–2 at × 0.1 and 3–7 at × 0.2 and × 0.4; E says 8–10 throughout. Stage 295's result decides between
+  them or rejects both. Row 276 moved verbatim to `HANDOFF_verdicts.md`.
+  HANDOFF.md 78,908 bytes. Nothing committed.

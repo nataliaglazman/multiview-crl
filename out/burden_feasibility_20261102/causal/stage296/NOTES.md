@@ -4,7 +4,8 @@ Rules written 21 Dec 2026, 15:10–15:11 (desktop session ba02715e), before any 
 and before any training. Claimed 15:04. The user's story for the paper: "some factors get lost, and that can affect
 causal estimates for identifiability. Smaller features can be recovered via regional learning"; then "Write the
 rules" (answering "Shall I write the rules for a regional test on a feature no code width recovers?"). Building and
-training each need the user's OK.
+training each need the user's OK. The user's OK for the build and for queueing the whole-brain runs: 21 Dec 15:16
+("Build and queue"). The region arms wait for the whole-brain reading.
 
 ## Why
 
@@ -68,7 +69,8 @@ training each need the user's OK.
 | Rn | g09 only | 8 | 31 neighbours | 10 |
 | Rr | g09 only | 8 | random (`--code-neighbours 1999`) | 10 |
 
-- Stage 277's E10 command, changed only in the bank, the width, the seed and, for Rr, the neighbours.
+- Stage 277's E10 command, changed only in the bank, the width, the seed and, for Rr, the neighbours (and
+  `--keep-checkpoints`; see the amendments).
 - **The region is g09:** the parcel whose scan shows the spot best in the sizing. g02 is not trained.
 - **Order:** W9 and W11 first. If both read "learned", the region arms are not trained on this bank (reading C).
   No rule depends on the order.
@@ -80,7 +82,7 @@ training each need the user's OK.
 - **S.** The supervised reader finds the spot's own part in the masked bank at .52 or more in the lower view (the
   sizing gave .77).
 - **C (the code).** Stage 267's `warm.py` is unchanged (sha256 cee2a4d38d02); each run's recorded arguments equal
-  stage 277's E10 command but for the bank, width, seed and neighbours.
+  stage 277's E10 command but for the bank, width, seed and neighbours (and kept checkpoints; see the amendments).
 - **T.** Every log ends in DONE after step 20,000 (a crash is run once more).
 - **G.** In the same scoring call, stage 277's ten E10 codes read complete in 10 of 10.
 - **The control, per region arm:** the block trained. Its training InfoNCE at step 20,000 is at most half its
@@ -119,10 +121,20 @@ training each need the user's OK.
 
 - Per arm: each of the eight own parts' median read; how many codes hold burden's own part; the spot at stage
   151's line (.13) beside .40; the untrained twins.
-- When the spot comes in: the trainer's own reading of it at each of a run's ten evaluations.
+- When the spot comes in: the spot's read at each of a run's ten evaluations (from kept checkpoints; see the
+  amendments).
 - **The join:** each W9 code with the same seed's region block beside it, read by stage 96's kernel rule over the
   eight own parts. Is the pair complete where W9 alone is not?
 - Stage 283's recipe codes on bank L, and stage 293's blocks, beside these once they are read.
+
+## Amendments (21 Dec, decided 15:20–15:25 while building, written 15:31; before any run of this stage)
+
+- **Kept checkpoints.** The trainer's log does not read the spot at its evaluations (it reads lesion volume, brain,
+  ventricle, thickness and temporal). So "when the spot comes in" cannot come from the logs. Every run is trained
+  with `--keep-checkpoints`, which saves each evaluation's weights and changes nothing else (one extra save in
+  stage 267's `warm.py`). Gate C allows this fifth difference from stage 277's E10 command. The reader for those
+  checkpoints is not written yet; it is described only.
+- No rule, gate bar or count changed.
 
 ## Chance, computed before the rules were fixed (`chance296.py`, `chance.txt`; exact sums, ten codes per arm)
 
@@ -154,18 +166,50 @@ training each need the user's OK.
 - R: Rr "learned" about 2 in 3; Rn about even (it may stall, as C's g09 block did).
 - Reading A or A′ on this bank: about 1 in 5.
 
+## Seen after the rules (21 Dec, 15:14); the rules above are unchanged
+
+- Stage 283 was scored at 15:11 by its own session (59d6bc17), which writes its verdict. I opened its `read.txt` and
+  `scores.json` at 15:14, after these rules were fixed, and counted with this stage's bar (no new readout).
+- **The recipe (C's network) on bank L:** the spot's own part is held in 1 of 10 codes at 9 units and 4 of 10 at
+  11 units (lower-view reads .05–.48 and .23–.70). Burden's is held in 7 and 10. On bank H the spot is held in 20
+  of 20.
+- **What it means here.** For the recipe, the weak spot is a feature that two spare units do not reliably recover:
+  in this stage's words "not learned" at 9 units and "learned in some seeds" at 11. E's network is still unknown.
+  - If E's network gives the same counts, R3 falls to "otherwise", and R2 needs the region at 10 of 10 against
+    W11's 4 (the smallest gap that passes from 4).
+  - Expectation, revised after seeing this (marked as after the rules): reading C about 1 in 4, down from 4 in 10.
+
 ## What this stage does not cover
 
 - The causal estimates (stage 95's benchmark on the joined code): the next stage if reading A or A′ comes up.
 - A feature at a place that varies between subjects, a spread-out feature (sulcal), all 16 parcels, C's network.
 
-## To build (nothing is built yet)
+## Built (21 Dec, 15:17–15:30; no result of this stage exists yet)
 
-- The masked bank through stage 293's `mask293.py` (g09 of bank L); gates M and S (`size296.py` on the masked bank).
-- `bundle296.py`: stage 277's `bundle277.py` with stage 283's eight factors; `score296.py`: stage 278's `tally.py`
-  per part, the gates, the control, R1–R3; tests; `run296.sh` (five runs side by side, as stage 277).
-- GPU: 40 runs, about 14 hours on the PC's 3090, which is busy until about 03:30 on 22 Dec (stages 286 and 293).
+- **The masked bank:** `bank_causal_nofield_fixedpos_s283l_g09` (3.5 GB), written by `mask296.py`, which runs stage
+  293's `mask293.py` unchanged (sha256 72cc9b5a460f) on bank L.
+  - **Gate M passes:** inside g09 every scan equals bank L's (largest difference 0), outside it is zero, in all six
+    arrays; the latents are links to bank L's files.
+  - **Gate S passes** (`gate_s.json`): the supervised reader finds the spot's own part in the masked bank at
+    .77 / .79 (bar .52). It equals the sizing read of g09 on bank L to 4e-06.
+- **Scripts:** `run296.sh` (steps `train-w`, `train-r`, `score`; five runs side by side, 3 CPU threads each; a run
+  that did not finish is run once more), `bundle296.py` (stage 277's `bundle277.py` with stage 283's eight factors),
+  `score296.py` (stage 278's `tally.py` per part, the gates, the control, R1–R3, the join), `test_score296.py`
+  (14 tests of the rules pass).
+- **Smoke runs** (`smoke/`; numbers not read): 60 steps of W9's command and of Rn's both end in DONE and keep their
+  checkpoints. Their bundles carry the eight factors, and the spot's own part equals latent column 3. `score296.py`
+  ran end to end on stand-in reads (random numbers in place of the readout).
+- **Queued, 15:30:** `run296.sh train-w score` (PID in `run.pid`, log `run.log`). It waits until stage 293's ten
+  runs end in DONE (or its script and stage 286's have gone) and fewer than three programs hold the GPU. Then W9's
+  ten runs, W11's ten, the bundles and the read (`run/read.txt`).
+  - Stage 286's training ended at 15:29, earlier than I had assumed; stage 293 trains next (about 3.5 hours).
+  - My estimate: the whole-brain runs start about 20:00 and take about 7 hours; the read early on 22 Dec.
+- **Not started:** the region arms (`run296.sh train-r score`, about 7 hours). They are trained after the
+  whole-brain read unless it is reading C. The one more arm and the weaker spot are not built.
 
 ## Files
 
 - `size296.py`, `size_l.json` (the sizing above); `chance296.py`, `chance.txt` (the chance figures).
+- `mask296.py`, `gate_s.json`; `run296.sh`, `bundle296.py`, `score296.py`, `test_score296.py`; `smoke/`;
+  `run.pid`, `run.log`; later `bundles/`, `joined/`, `run/scores.json`, `run/read.txt`.
+- `design296.py`, `design296.png` (a picture of the design, drawn 21 Dec at the user's request; no result).
