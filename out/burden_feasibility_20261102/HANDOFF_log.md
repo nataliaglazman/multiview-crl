@@ -2176,3 +2176,25 @@ Entries are in the order they stood, which is not strictly by date. New entries 
   chance: left cingulum MD r +.25, inferior temporal volume −.24; a CSF amyloid r of −.33 on 76 people is chance).
   ae512's own part is FLAIR cortex-against-white-matter brightness and where edges lie. The figures' label lines
   rank by z (post hoc). Details in `causal/stage287/NOTES.md`.
+- **21 Dec, 11:10:** stage 279 read (desktop session 59d6bc17). Its three jobs ran on CREATE 04:11–10:48 (A100, 3 h 18 min
+  each; G1 passes on 30 runs). R1 the loss moved to sulcal (share .99 in all ten 8-unit codes of S1); R2 lost at either
+  width (0 of 10 complete at 10 units; sulcal's own part reads −.10), so not the matched-width failure; R3 the share
+  rose (.16 → .99); R4 holds for the smooth feature only. At equal image effect and supervised readability the recipe
+  reads burden in 20 of 20 codes and sulcal in none. Post-hoc: burden reads .69 in S1 against .55 for the same seeds on
+  the main bank. **Arm M's ten checkpoints are byte-identical to stage 76 B's** (Run:ai, 26 Nov): the frozen recipe is
+  deterministic to the bit across the two clusters' A100s, so a same-seed reference arm on CREATE is a copy, not a
+  sample. Stage 283's four jobs are still pending. Row 267 moved verbatim to `HANDOFF_verdicts.md`.
+  HANDOFF.md 77,652 bytes. Nothing committed.
+- **21 Dec, 11:45:** stage 288 built (desktop session 11a281fe): E512's best setup (stage 272's R_stop) at 256 to 8
+  units beside the autoencoder at 512 to 8. Its check, 14 tests and a dry run pass; the dry run stops at Run:ai's
+  expired login. Nineteen V100 jobs wait for the user's OK. HANDOFF.md 77,760 bytes. Nothing committed.
+- **21 Dec, 11:27:** stage 289 claimed, its rules written and built (desktop session 7cb2b6d1; the user chose the bent-copy control after stage 287): R_stop's own codes bent by stage 249's flows on their top 20 and read by stage 287's measure. Rule B asks whether, at the bend that matches the real curved lead (+.129), the straight lead is clearly above its real +.132. 15 tests pass; the pilot sets the bend worlds' γ_A to 2; null check N (N_B 30, P 20) runs on the PC. The CPU job waits for it and the user's OK. HANDOFF.md 78,689 bytes. Nothing committed.
+- 21 Dec 11:57: stage 276 read. **2 mm: the AMIGO people reduce scan-only E512's memorisation, not enough** (A2 at
+  48,000 steps partly memorised, median own-part drop .209 against R's .305; at 20,000 .120). **1 mm: no help at
+  equal passes** (A1 at 48,000 memorised, .295 against R1's .345, Δ_B +.050; at 20,000 .151, less). Longer training
+  memorises more at both resolutions; anatomy costs nothing. The first rules output read nothing: the scoring job cut
+  log lines to 240 characters, which hid gate E's kept-list checksum. The rules were rerun on the full lines
+  (`rules_full.txt`; correction in the stage's NOTES).
+- **21 Dec, 12:01:** stage 288 submitted after the user's Run:ai login ("Logged in, submit"): all checks passed again;
+  nineteen V100 jobs (`burden-s288-c{256..8}-s{42,1,2}`, `burden-s288-ae`) each have a running pod; `wait_s288.sh`
+  (PID 340728, started from memory) will submit the scoring job and read the rules. Nothing committed.

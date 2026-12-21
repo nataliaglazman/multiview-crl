@@ -354,12 +354,85 @@ Written after the first bank's build was stopped and before any gate of the new 
 - `wait.sh` leaves the test run where it is: the scorer reads only the named arms and seeds, so the run whose name
   ends in `_smoke` is copied back with the others and never scored.
 
+## Readings (21 Dec; scored 11:03, written 11:10)
+
+`read.txt`, `scores.json`. Shares and R² are the mean of the two views unless given as T1 / FLAIR.
+
+**Gate G1 passes.** All 30 logs end with DONE at step 20,000. The three jobs ran on A100 cards with 80 GB
+(arc-hpc-vm062 and vm064), 3 h 18 min each.
+
+| arm | complete | sulcal's own part read | burden's own part read | the incomplete codes' lost direction |
+| --- | --- | --- | --- | --- |
+| M (main bank, 8 units) | 6 of 10 | .74 | .55 | burden .55, ventricle .19, sulcal .16 (four codes) |
+| S1, 8 units | 0 of 10 | −.09 | .69 | sulcal .99 in every code |
+| S1, 10 units | 0 of 10 | −.10 | .70 | sulcal .99 in every code |
+
+### By the rules
+
+- **R1 (S1, an equal bank): the loss moved to that part.** Sulcal's mean share is .99 and burden's .00 over ten
+  incomplete codes. An equal bank predicts "shared" or "moved", so S1 **follows the rule**.
+- **R2: no width effect shown** (0 of 10 complete at 8 units against 0 of 10 at 10; p = 1). S1 reads **lost at
+  either width**: by the rule's own words, the part was too weak for this recipe, which is not the matched-width
+  failure.
+- **R3 (A2): the share rose with the lowered effect** (sulcal's share .16 in M, .99 in S1).
+- **R4: it holds for the smooth feature only.** S1 follows the rule; neither V nor T passed its gates, so no local
+  bank was trained.
+- Against the expectation: R1 was expected "shared" and is "moved" in full; R2 was expected "wider is complete more
+  often" and is "lost at either width"; R3 and R4 as expected.
+
+### What the readings say together
+
+- **The loss is not tied to burden.** With only sulcal's amplitude changed, the part missing from the 8-unit code
+  goes from burden (4 of 10 seeds) to sulcal (10 of 10), and burden is read in every code.
+- **It is not the same failure.** On the main bank a wider code is complete (stage 278's `main10` group: 15 of 15 at
+  10 units). In S1 two more units do not bring sulcal back: its own part reads −.12 to −.07 in every 10-unit code.
+  Sulcal at this amplitude is not crowded out. The recipe does not learn it in 20,000 steps, at either width.
+- **Image effect alone does not say what the recipe learns.** S1 was built so that sulcal's and burden's own parts
+  change the scan equally (E 0.83 / 2.99 against 0.90 / 2.24), and a supervised linear reader finds them about
+  equally (.56 / .77 against .61 / .68). The recipe reads burden in 20 of 20 codes and sulcal in 0 of 20.
+  - Stage 278's rank correlation (−.96) was over seven parts of one bank, where burden was the lowest on every count.
+    Here two parts are equal on both counts and their fates are opposite.
+  - The plain explanation named beforehand fits: the recipe's residual channel and tail pooling were tuned on a small
+    spot, and sulcal's change is spread over the cortex. Not tested here.
+- So a feature can go missing in two ways. (1) It is learnable but dropped at the matched width in some seeds, and a
+  wider code keeps it: burden on the main bank. (2) It is below what the recipe learns at any width: sulcal in S1.
+  Where the line between them lies depends on the kind of feature, not only on the size of its image effect.
+
+### Described
+
+- **Arm M is an exact copy of stage 76 B, not a second sample.**
+  - All ten `model.pt` files are byte-identical to stage 76 B's (trained on Run:ai on 26 Nov; sha256 compared).
+    Seed 7's logged losses are the same at all 451 logged steps. The scores agree to twelve decimals.
+  - So the frozen recipe is deterministic to the bit across the two clusters' A100 cards.
+  - M's 6 of 10 is therefore stage 76 B's 6 of 10 (seeds 6, 10, 11, 12, 13, 15 complete; 7, 8, 9, 14 not). It adds
+    nothing about the rate. A2's reason for M (a seed might hold on one machine and fail on the other) does not arise.
+  - S1 and the main bank are compared seed by seed, with only sulcal's amplitude differing.
+  - One A100 job (3 h 18 min) went on what turned out to be a determinism check. A same-seed reference arm need not
+    be trained again; an independent sample needs new seeds.
+- **Post-hoc, not a rule (a lead): burden is kept once sulcal is out.**
+  - Burden's own part reads .59–.73 in S1's 8-unit codes (mean .69) against .36–.69 for the same seeds on the main
+    bank (mean .55). It rose in 9 of 10 seeds (Wilcoxon signed-rank, one-sided, p = .007).
+  - The four seeds that lose burden on the main bank (7, 8, 9, 14) go from .36, .52, .38, .40 to .71, .70, .69, .71.
+  - Apart from the one direction that is 99% sulcal, every direction of every S1 code reads .44 or more and the
+    ventricle–burden pair .46 or more (bar .40), at both widths.
+  - Seed 10 is the exception: burden .66 → .59, its weakest other direction .44.
+  - Two plain readings, not separated here. The code has room for burden once it holds no sulcal part (six learned
+    parts in eight units, as if trained wider). Or the scans vary less in the sulci, so the lesion is easier to find.
+
+### What this does not show
+
+- That the matched-width failure can move to another feature. For that a part must be lost at 8 units and held at
+  10. S1's dose is below what the recipe learns. No dose between × 0.05 and × 1 was trained.
+- Anything about a local feature. Stage 283 trains two banks with a second soft spot.
+- Whether longer training would learn sulcal in S1: one bank, one dose, ten seeds, 20,000 steps.
+
 ## Files
 
 - `build279.py` (the banks), `readable.py` (gate B3), `gates.sh` (build one bank and measure its gates), `gates.py`
   (read the gates), `gates.json`, `gates.txt`, `gates/` (per bank: build record, logs, image effects, positive
   control; the withdrawn first build), `size/` (the sizing sweeps, the main bank's positive control, the redraw
   count at radius 0.15).
+- `read.txt`, `read.log`, `scores.json` (the readings above; every run's rows), `logs/` (bundle logs).
 - `create/job.sbatch` (one A100, ten trainers), `create/copy_banks.sh`, `submit.sh` (`smoke` or `train`; `DRY=1`),
   `wait.sh`, `score279.py` (bundles, readout through stage 278's `tally.py`, rules R1–R4).
 - `test_build279.py`, `test_score279.py`, `tests.log`, `tests_score.log`.

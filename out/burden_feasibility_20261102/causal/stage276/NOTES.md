@@ -168,3 +168,37 @@ convolution" (20 Dec about 16:28). The question on deleting files on CREATE was 
 
 - burden-s276-prep's gates N and O pass; kept 1549 of 1565 extra rows (16 dropped); equal passes at step 48000.
 - Kept list sha256 `c1a0ce69af89e7b63f43b5f6a0599cb3c7e8c9b9be86e7a34a9aded404b4dbb4`; 2 mm extra bank digest `b8d3d5ece5211bb9d68121265340370f9d246d2755870f080c39b5ebf814e4d6` (1565 rows); 1 mm extra bank digest `5d08682919d91f37e6391e9fe6b58cb42c00ac2d5c397bef337540ef70397082` (1565 rows). recorded.env holds the same values.
+
+#### Read (21 Dec 11:57)
+
+- Training: all nine jobs ran once each, no restarts, all on V100-32GB. A2 done 20 Dec 20:55, R1 21 Dec 00:55–01:01,
+  A1 09:56–10:20. Scoring 10:24–10:35; `wait_s276.sh` read the rules at 10:37 (`rules.txt`).
+- **Correction to the scoring job, not to a rule:** `job_s276_score.sh` cut each copied log line to 240 characters.
+  The A arms' `extra bank:` line is 307–308 characters with its prefix, so the cut fell before the kept list's
+  checksum. Gate E as coded then failed every A seed, and `rules.txt` read nothing ("seeds kept []"). Each
+  `job_train.sh` had already checked the full line against `recorded.env` before writing DONE. The six full lines,
+  fetched from the run logs at 11:56 (checksums and paths only), name the recorded values: the kept list in all six,
+  the 2 mm digest in A2's three, the 1 mm digest in A1's three. `finals_full.txt` is `finals.txt` with those six lines
+  in full (each cut line is the start of its full line); `rules_full.txt` / `rules_full.json` are the rules rerun on
+  the same `score.json`. **They are the reading.** `rules.txt` is kept as the first, mistaken output.
+- Gates: G passes (R's drops .2738 / .3100 / .3047 reproduced); T, L and E pass for every arm and seed (InfoNCE at the
+  read step at most .028 against 1.3–4.6 at step 50).
+- **2 mm: "They reduce it, not enough"** at equal passes and at equal steps.
+  - A2 at 48,000: partly memorised (drops .209 / .159 / .259; shares .65 / .47 / .66); less memorisation than R
+    (median .209 against .305, Δ_B +.096).
+  - A2 at 20,000: memorised (drops .120 / .164 / .102; shares .63 / .54 / .55); less memorisation (median .120,
+    Δ_B +.185).
+- **1 mm: "No help at equal passes"**; at equal steps "they reduce it, not enough".
+  - A1 at 48,000: memorised (drops .295 / .310 / .266; shares .54 / .55 / .51); no difference from R1 (median .295
+    against .345, Δ_B +.050).
+  - A1 at 20,000: partly (drops .151 / .183 / .148; shares .39 / .39 / .38); less memorisation (median .151, Δ_B +.194).
+- Against the expectations: 2 mm as expected (A2 at 48,000 partly, median .209 inside .12–.22). R1 memorises more
+  than R (median .345 against .305, described). 1 mm was expected to follow A2's pattern but did not: at equal passes
+  the AMIGO people leave A1 within the margin of R1.
+- Described, no rule:
+  - Training longer memorises more in both resolutions. A2's median drop rises from .120 at 20,000 to .209 at 48,000,
+    A1's from .151 to .295, at the same people.
+  - Seed agreement moves by less than .011 everywhere.
+  - Held-out anatomy (M, whole / own): R .276 / .231, A2 at 20k .278 / .243, at 48k .274 / .236; R1 .309 / .267, A1 at
+    20k .316 / .275, at 48k .320 / .283. The AMIGO people cost no anatomy. The 1 mm codes read more than the 2 mm ones
+    (R1 .309 against R .276 whole).

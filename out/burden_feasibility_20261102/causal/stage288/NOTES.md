@@ -176,3 +176,53 @@
 - Eighteen V100 jobs (8 cores each; R trained at about .84 s a step, so about 5–5.5 hours with the exports), one V100
   autoencoder job (about 3.5–4 hours: stage 175 took about 14 minutes per autoencoder), then one CPU scoring job.
   Only aggregates come back. Each submission needs the user's OK, and Run:ai's login had expired at 11:00.
+
+#### Built (21 Dec, 11:00–11:45; no rule above changed)
+
+- Files (first 12 hex digits of sha256): `job_train.sh` b872623274ca, `job_ae.sh` 5fd8ab9e6e7f, `ae_loss288.py`
+  d6041bd4d067, `score288.py` ad4a01d71ae4 (named in `job_s288_score.sh` 449308f9f6d7), `submit_s288.sh` ecffafd4145f (a88cdcd30af1 at the dry run; it now starts the watcher from memory),
+  `wait_s288.sh` 8ebb31447af4, `check288.py` 8b5f3cbd3190, `test_score288.py` 2c8ed6b151fe. They use stage 267's trainer
+  copy (`stage267/warm.py` cee2a4d38d02), stage 228's export (e39d2e2c8bc3) and stage 175's `train_ae.py`
+  (d78e55d1917a), each checked on the PC and the cluster before submission.
+- **Check (`check288.py`, record `check288.txt`): passes.** On the synthetic stand-in bank
+  (`bank_causal_nofield_fixedpos`, 64 training and 64 validation people, its own T1 key `t1_04`; the jobs use `t1` as
+  stage 267 did) the trainer ran with the job's flags at 8, 16 and 512 units for 6 steps, checkpoints every 2: the
+  scan-only line printed; `report.json` records the width, `cut_residual` and the `ae` backbone; the curve file holds 4
+  evaluations with effective rank. Every checkpoint's export records its step and holds finite codes of the right
+  width, equal to the trained encoder's on clean scans (largest difference 0), in ID order. Gate G_C: the scorer's
+  held-out loss and the trainer's logged one differ by at most 1.5e-06. `train_ae.py` at 8 units (3 epochs, a 96³
+  stand-in) exits 0; gate G_A: `ae_loss288.py`'s recomputed validation loss equals `training.json`'s (gap 0, both
+  views); `trained.npz` holds 8-unit codes for all three splits with IDs.
+- **Tests (`test_score288.py`): the 9 word, loss and path tests pass** (the scorer's InfoNCE equals the trainer's torch
+  loss within 1e-5 at 8, 16 and 512 units; the stopping rule equals stage 272's; the job scripts write where the scorer
+  reads). The end-to-end test (stand-in exports, curves and autoencoder losses in the real layouts; anatomy faked)
+  failed once on the stand-in itself: a noise ramp left 256 units' lowest validation loss at 2,000 steps by chance, not
+  at the intended 6,000 (the scorer picked 2,000 correctly from that curve). The stand-in now places its draws by
+  validation loss; with that change all 14 tests pass (run by the dry run).
+- **Dry run (`DRY=1 bash submit_s288.sh`, 11:25): passes every check up to Run:ai's login**: the tests; `check288.txt`
+  for these files; the trainer copy, export, autoencoder trainer, `adni_width.py`, the measures, `code_audit.py` and
+  `stage187/` on the cluster are the expected ones; every input is on the cluster (stage 272's curves and 30
+  exports, stage 267's logs, stage 175's six autoencoders, the bank, anchors, FreeSurfer table and manifest); no
+  stage 288 run or folder exists. It stops at Run:ai: the login token has expired (since 11:00), so the user must
+  run `runai login` on aicheadnode before submitting.
+- Choices made in the build: the 512 rung reads stage 272's curves and checkpoint exports of stage 267's R runs;
+  autoencoders at 512 and 64 are stage 175's, their losses recomputed in the autoencoder job beside the 15 new ones
+  (gate G_A covers all 21); the 15 new autoencoders train one after another in one job, skipping any already finished;
+  a pre-empted training job moves its partial run to `adni/preempted/` and retrains from step 0 (stage 267's rule);
+  memorisation and agreement use the top min(20, w) components, so all components at 16 and 8 units (described only);
+  the scoring job is CPU only (16 cores, 32 limit).
+
+#### Submitted (21 Dec, 12:00–12:01; the user: "Logged in, submit")
+
+- The user's Run:ai login landed at 11:54 (from 11:52 the token file on aicheadnode was still yesterday's). The
+  submission (`submit.log`) passed every check again (tests, `check288.txt`, cluster checksums, inputs, free names),
+  copied `job_train.sh`, `job_ae.sh`, `ae_loss288.py`, `job_s288_score.sh` and `score288.py` to the checkout's
+  `stage288/` (checksums equal), and created nineteen jobs: `burden-s288-c{256,128,64,32,16,8}-s{42,1,2}` and
+  `burden-s288-ae`. By 12:03 every one had a running pod on a Tesla V100-SXM2-32GB and had logged its start
+  (Run:ai's list still said "Creating").
+- `wait_s288.sh` runs from memory (PID 340728, log `wait.log`): it polls every 5 minutes, submits
+  `burden-s288-score` (CPU) once all nineteen are done or gone, copies back the aggregates and reads the rules into
+  `rules.txt`. Its first poll (12:01) found `burden-s288-ae` not yet listed; that job had a pod a minute later.
+- At 12:05 all eighteen training runs had printed the scan-alone line once and passed step 100, at .92–1.05 s a step
+  (R took about .84), so about 6 hours each with the evaluations and exports, if none is moved; the autoencoder job
+  was training its first (256 units, seed 42). No error in any log.

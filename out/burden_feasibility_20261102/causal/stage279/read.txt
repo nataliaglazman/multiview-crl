@@ -1,0 +1,38 @@
+Stage 279 (kernel readout, each bank's 1,000 test subjects; shares and R2 are the mean of the two views)
+
+== bank M, 8 units: 6 of 10 complete
+   mean R2      brain 0.98 ventr 0.80 burde 0.55 thick 0.83 tempo 0.91 lr 0.90 sulca 0.74
+   m_c8_s7    incomplete; lost direction: brain 0.00 ventr 0.35 burde 0.61 thick 0.00 tempo 0.02 lr 0.02 sulca 0.00
+   m_c8_s8    incomplete; lost direction: brain 0.00 ventr 0.11 burde 0.48 thick 0.08 tempo 0.00 lr 0.20 sulca 0.12
+   m_c8_s9    incomplete; lost direction: brain 0.00 ventr 0.22 burde 0.49 thick 0.00 tempo 0.00 lr 0.00 sulca 0.28
+   m_c8_s14   incomplete; lost direction: brain 0.00 ventr 0.07 burde 0.60 thick 0.03 tempo 0.01 lr 0.07 sulca 0.22
+== bank S1, 10 units: 0 of 10 complete
+   mean R2      brain 0.98 ventr 0.85 burde 0.70 thick 0.86 tempo 0.88 lr 0.91 sulca -0.10
+   s1_c10_s6  incomplete; lost direction: brain 0.00 ventr 0.00 burde 0.00 thick 0.00 tempo 0.00 lr 0.00 sulca 0.99
+   s1_c10_s7  incomplete; lost direction: brain 0.00 ventr 0.00 burde 0.00 thick 0.00 tempo 0.00 lr 0.00 sulca 0.99
+   s1_c10_s8  incomplete; lost direction: brain 0.00 ventr 0.00 burde 0.00 thick 0.00 tempo 0.00 lr 0.00 sulca 0.99
+   s1_c10_s9  incomplete; lost direction: brain 0.00 ventr 0.00 burde 0.00 thick 0.00 tempo 0.00 lr 0.00 sulca 0.99
+   s1_c10_s10 incomplete; lost direction: brain 0.00 ventr 0.00 burde 0.00 thick 0.00 tempo 0.00 lr 0.00 sulca 0.99
+   s1_c10_s11 incomplete; lost direction: brain 0.00 ventr 0.00 burde 0.00 thick 0.00 tempo 0.00 lr 0.00 sulca 0.99
+   s1_c10_s12 incomplete; lost direction: brain 0.00 ventr 0.00 burde 0.00 thick 0.00 tempo 0.00 lr 0.00 sulca 0.99
+   s1_c10_s13 incomplete; lost direction: brain 0.00 ventr 0.00 burde 0.00 thick 0.00 tempo 0.00 lr 0.00 sulca 0.99
+   s1_c10_s14 incomplete; lost direction: brain 0.00 ventr 0.00 burde 0.00 thick 0.00 tempo 0.00 lr 0.00 sulca 0.99
+   s1_c10_s15 incomplete; lost direction: brain 0.00 ventr 0.00 burde 0.00 thick 0.00 tempo 0.00 lr 0.00 sulca 0.99
+== bank S1, 8 units: 0 of 10 complete
+   mean R2      brain 0.98 ventr 0.84 burde 0.69 thick 0.85 tempo 0.89 lr 0.92 sulca -0.09
+   s1_c8_s6   incomplete; lost direction: brain 0.00 ventr 0.00 burde 0.00 thick 0.00 tempo 0.00 lr 0.00 sulca 0.99
+   s1_c8_s7   incomplete; lost direction: brain 0.00 ventr 0.00 burde 0.00 thick 0.00 tempo 0.00 lr 0.00 sulca 0.99
+   s1_c8_s8   incomplete; lost direction: brain 0.00 ventr 0.00 burde 0.00 thick 0.00 tempo 0.00 lr 0.00 sulca 0.99
+   s1_c8_s9   incomplete; lost direction: brain 0.00 ventr 0.00 burde 0.00 thick 0.00 tempo 0.00 lr 0.00 sulca 0.99
+   s1_c8_s10  incomplete; lost direction: brain 0.00 ventr 0.00 burde 0.00 thick 0.00 tempo 0.00 lr 0.00 sulca 0.99
+   s1_c8_s11  incomplete; lost direction: brain 0.00 ventr 0.00 burde 0.00 thick 0.00 tempo 0.00 lr 0.00 sulca 0.99
+   s1_c8_s12  incomplete; lost direction: brain 0.00 ventr 0.00 burde 0.00 thick 0.00 tempo 0.00 lr 0.00 sulca 0.99
+   s1_c8_s13  incomplete; lost direction: brain 0.00 ventr 0.00 burde 0.00 thick 0.00 tempo 0.00 lr 0.00 sulca 0.99
+   s1_c8_s14  incomplete; lost direction: brain 0.00 ventr 0.00 burde 0.00 thick 0.00 tempo 0.00 lr 0.00 sulca 0.99
+   s1_c8_s15  incomplete; lost direction: brain 0.00 ventr 0.00 burde 0.00 thick 0.00 tempo 0.00 lr 0.00 sulca 0.99
+
+R1, bank S1 (sulcal, equal): the loss moved to it (sulcal's mean share 0.99, burden's 0.00, 10 incomplete codes); follows the rule
+R2: no width effect shown (pooled 0 of 10 at 8 units against 0 of 10 at 10; p = 1.0000)
+    bank S1: lost at either width (0 of 10 at 10 units)
+R3 (sulcal's share in M, then in S1): the share rose with the lowered effect (0.16, 0.99)
+R4: it holds for the smooth feature only
