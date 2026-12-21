@@ -2032,3 +2032,118 @@ Entries are in the order they stood, which is not strictly by date. New entries 
   level, agreement no different). S (one small network at every cell, then the mean): no help (drop .305; costs own
   anatomy −.043 and seed agreement, a .921). A smaller readout does not stop scan-only E512 memorising. Row 260 (the
   oldest uncited) moved to `HANDOFF_verdicts.md`; HANDOFF.md 78,289 bytes. Nothing committed.
+- **20 Dec, 18:33:** stage 280 claimed (18:21), rules (18:24) and built (desktop session 2861382a; the user: "let's run
+  scan-only, G's grid and early stopping on the adni dataset"). No training: stage 274's G runs kept every 2,000-step
+  checkpoint, so the job exports all thirty and scores G_stop (stage 267's stopping rule) against E512, stage 272's
+  R_stop and G's own step 20,000. G's validation loss keeps falling, so the rule picks 20,000 / 16,000 / 18,000
+  (known before the rules); expected G_stop .18–.23, about R_stop's .180. 27 tests and a dry run pass; not submitted.
+- **20 Dec, 18:39:** stage 280 submitted at 18:35 on the user's "Submit it": `burden-s280` (one CPU job) running from
+  18:36; the first export took 107 s; `wait_s280.sh` (PID 4065419) copies back and reads the rules, about 20:15.
+
+- Stage 282 reserved on the PC for Codex's scan-only E512 freezing experiment; renumbered from the Mac's stage 280 to avoid the collision. User authorised submission.
+- **20 Dec, 19:15:** stage 281 claimed (18:32), rules (18:37), amendment A1 (18:45) and built (desktop session
+  7cb2b6d1; the user: "can we find the best model over the last 2-3 days (e512 with early stoppping and scan only
+  etc) and run a thorough readout comparison on it to an autoencoder? i want to see if any of the features that
+  failed ont he autoencoder were in the contrastive model"). No training: stage 272's R_stop (scan-only E512 at its
+  early-stopping steps) against stage 175's ae512, per feature, on every ADNI label we hold (FreeSurfer whole and own
+  parts; stages 142, 146, 173 and 208's clinical labels, adjusted for acquisition), by stage 187's reader with stage
+  260 W's wide grids, held out. Noise check N on the PC (three made-up worlds at ADNI's numbers, 18:45–19:13): false
+  counts [0, 0, 0, 0, 0, 0], n95 = 0. 22 tests and a dry run pass; not submitted. Row 261
+  (the oldest uncited) moved to `HANDOFF_verdicts.md`; HANDOFF.md 79017 bytes. Nothing committed.
+- **20 Dec, 19:22:** stage 281 submitted at 19:18 on the user's "Submit it": `burden-s281` (one CPU job) running
+  from 19:19; its checks pass and the ten codes load (1,121 / 431 people). `wait_s281.sh` (PID 4088387) copies back
+  and reads the rules, in about 1.5–4 h.
+- **20 Dec, 20:21:** stages 278 and 279 (desktop session 59d6bc17; the user: "let's do both. i want to find a more general rule for when
+  these features disappear and show that it can happen to any localised feature"). **278** (no training; rules 18:15,
+  read 18:33): stage 96's kernel readout kept per own part for 124 existing codes. Not one factor (T1: 6 of the 16 primary
+  incomplete codes do not lose mainly burden), but three: over all 70 incomplete codes the lost direction's largest share is
+  burden's in 41, sulcal's in 19, the ventricle's in 10, never another part's. Those are the three parts whose own noise
+  changes the scan least (image effect E: burden 0.89 / 2.21, sulcal 26.5 / 102, ventricle 102 / 29; the others 91 and up);
+  rank correlation of E with the mean loss −.96 over the seven parts (T2b: loss follows image effect), against −.75 for
+  the extent in voxels. **279** (rules 18:58): the first design (raise burden, lower another part) failed its own gate:
+  lesion radius 0.15 redraws 36% of subjects. Amendment A1 (19:13): leave burden, lower one other part to burden's E.
+  Five banks built on the PC and gated (19:14–20:20): only S1 passes (sulcal × 0.05; E 0.83 / 2.99; own part read from
+  the scans at .56 / .77). Sulcal at a third of burden's E reads .25; temporal .18–.19 and the ventricle .35 at burden's
+  E (hard edges: a few voxel flips), and lowering a parent hides its child's own part (burden's read falls to .52 when
+  the ventricle is lowered). The failed banks' folders were removed (records in `causal/stage279/gates/`). A2 (20:09):
+  the main bank at 8 units on CREATE as a same-cluster reference. Built: job, copy, submit, wait and scoring scripts;
+  14 tests, a 20-step PC run through bundle and readout, and a dry run pass. 30 runs (three A100 jobs on CREATE) wait
+  for the user's OK; nothing copied to CREATE, nothing submitted. Rows 257 and 263 (the oldest uncited) moved to
+  `HANDOFF_verdicts.md`; HANDOFF.md 78,391 bytes. Nothing committed.
+- **20 Dec, 20:45:** stage 280 read (row 280; `causal/stage280/NOTES.md`, "Repair" and "Results"). The job ran
+  18:36–20:32 and every gate passes. Scan only, G's coarser grid and early stopping together reduce E512's
+  memorisation, not enough: median drop .231 against E512's .467, no better than stage 272's R_stop (.180; the grid is
+  no help) or G's own step 20,000 (.223; early stopping is no help, since the rule stops at 16,000–20,000). G's drop is
+  .041 at 2,000 steps and rises from there. At 18:37 a Codex deploy from the Mac (its stage 282, numbered 280 then)
+  overwrote `NOTES.md`, `score280.py`, `submit_s280.sh` and `wait_s280.sh` in `causal/stage280/` on the PC. The cluster
+  job was unaffected, but the watcher stopped at its end (20:33) before copying back. The four files were rebuilt from
+  the session transcript and the cluster's copy (checksums as built); Codex's copies are kept in
+  `causal/stage280/codex_copy_1837/`; the watcher was run again, and the rules read at 20:42. Nothing committed.
+- **20 Dec, 20:52:** stage 281 read (row 281; `causal/stage281/NOTES.md`, "Results"). `burden-s281` ran 19:19–20:44 and
+  exited 0 once; every gate passes (R exact to six places; n95 = 0). Rule F over 661 features: contrastive only 6,
+  autoencoder only 1, both read 341, neither 264, unresolved 49, so "yes" both ways. R_stop reads, and ae512 fails: the
+  left SLF's FA (.185 vs .098), the right temporal pole's thickness (.154 vs .076) and four own parts (mid-anterior
+  corpus callosum, right lateral occipital volume, right thalamus, left paracentral thickness; .12–.14 vs .05–.07).
+  ae512 reads, and R_stop fails: the right insula's volume as an own part (.136 vs .085). Described: ae512 fails 309
+  features, R_stop reads 45 of them at .10 or more; R_stop reads more on 73% of features, most on ones both read (fourth
+  ventricle .721 vs .479); the kernel step takes its sharpest, most shrunk setting in every fit, so the reads are the
+  ridge reads. FreeSurfer's table has 253 measures, not the rules' 254 (a slip in the text). HANDOFF.md 79,723 bytes.
+  Nothing committed.
+- **20 Dec, 21:20:** stage 279 submitted and stage 283 claimed (desktop session 59d6bc17). **279:** the user's OK at 20:33 ("Submit them"). Bank S1
+  (6.8 GB) and the main bank's two missing training residual arrays went to CREATE scratch, sha256 identical on both sides
+  (20:34–20:38). Test job 39426545 (20:39) and training jobs 39427197–39427199 (21:01) are queued on `biomed_a100_gpu`. The
+  queue is long: 72 jobs pending there at 20:57 and the test job's expected start is 23 Dec 22:20. `sprio` shows priority
+  is the partition's constant plus waiting time (fair share under 10 of 10,000), so I queued the training jobs at once
+  instead of after the test job; if the test fails they are cancelled. The other GPU partitions are busier (`gpu`: 376
+  pending). **283** (claimed 20:41, rules 21:06): a second local feature for 279's question. The main bank plus a second
+  lesion-like spot driven by latent column 3, which the bank's sampler drew and the renderer never used; nothing else
+  changes, so the bank is checked voxel by voxel against the main bank. Two doses: spot above burden (H) and below (L).
+  Tried first and dropped: drawing the left–right factor as the spot (the changed anatomy lets the generator accept a
+  candidate it rejected, so latents differ). Spot radius 0.09, because at 0.1 seven subjects have no room. Sizing on 60
+  subjects: gain 1.0 gives 3.5 times burden's image effect, 0.25 gives 0.38. Banks H and L are being built and gated on the
+  PC. Nothing of 283 is trained or copied. Rows 264, 265 moved to `HANDOFF_verdicts.md`; HANDOFF.md 77,167 bytes. Nothing committed.
+- **20 Dec, 22:04:** stage 283's gates (desktop session 59d6bc17; nothing trained). Banks H (spot gain 1.0) and L (gain 0.275)
+  were built on the PC (21:16–21:52) and both pass K1–K3. K1: every subject's latents and lesion records equal the main
+  bank's, none redrawn, and the only voxels that differ lie within 4.9 voxels of the spot. K2: the spot's image effect is
+  2.77 / 7.03 in H (ρ 3.10, above) and 0.38 / 0.97 in L (ρ 0.43, below); burden's is the main bank's 0.89 / 2.21. K3: the
+  spot's own part reads .81 / .84 in H and .71 / .79 in L; burden's .61 / .68. Written before training: in L the spot
+  is the weaker by image effect but the easier to read, so L tells "smallest image effect" from "hardest to read".
+  Scripts for CREATE are derived from stage 279's (9 and 11 units, eight factors); 19 tests, a 20-step PC run through
+  bundle and readout, and a dry run pass. **CREATE's scratch is at 197.3 of 200 GB** (22:03): the two banks (14.4 GB)
+  do not fit until something is removed there, which is the user's choice (the 20,000-subject bank's copy is 42.3 GB).
+  Stage 279's four jobs are still pending (30 runs need about 0.5 GB). Waiting for the user's OK for 283's 40 runs.
+  HANDOFF.md 77,664 bytes. Nothing committed.
+- **20 Dec, 22:52:** stage 283 submitted (desktop session 59d6bc17). The user's OK at 22:43 ("Delete it, train") covered three
+  things. (1) **Deleted on CREATE scratch at 22:45: `bank_causal_nofield_fixedpos_n20k`** (42.3 GB, the copy stage 259
+  trained on; stage 259's notes left clearing it to the user). Before deleting: the original on Run:ai
+  (`/nfs/home/nglazman/crl-2/…`) has the same names and sizes, and the sha256 of its small files and of the first and
+  last 64 MB of each large array equal the copy's; no queued or running job read the copy (stage 279's four, and two
+  of stage 275 on the main bank). A stage that needs the 20,000-subject bank on CREATE again must copy it from Run:ai.
+  Scratch use 197.3 → 155.0 GB. (2) Banks H and L copied to CREATE, sha256 identical (22:45–22:50). (3) Jobs
+  39430462–39430465 queued at 22:51: H and L at 9 and 11 units, seeds 6–15. Queue estimates at 22:51: stage 279's
+  training jobs 23 Dec 09:40–21:40; 283's not yet estimated. Both stages' `wait.sh` are running on the PC.
+  HANDOFF.md 77,905 bytes. Nothing committed.
+- 21 Dec 00:50: stage 277 read (desktop session 3013c03b). The twenty PC runs ended 00:18 (none rerun) and
+  `wait277.sh` scored them 00:19–00:34. Gates G, T, L pass. Rule A unresolved: 8 of 10 E8 codes complete (linear 8)
+  against the recipe's 6 of 10. Rule B wide codes stay complete: 10 of 10 E10 (linear 8 of 10). The answer as it
+  stands; C4 untouched. Results in `causal/stage277/NOTES.md`, row 277 in section 8. HANDOFF.md 78,795 bytes. Nothing
+  committed.
+- **21 Dec, 02:19:** stage 279's test job passed (desktop session 59d6bc17). Job 39426545 ran 02:14:52–02:16:59 on
+  arc-hpc-comp204 (A100 80 GB): bank S1, 8 units, seed 6, 200 steps, DONE. Its run was copied into the scratchpad and
+  bundled and read on the PC (same `model.pt` checksum, 1,000 rows, 8-unit code, seven factors; incomplete at 200
+  steps, as it should be). It started 5.6 h after it was queued, against an estimate of 23 Dec: short small jobs fill
+  gaps. The seven training jobs stand, all pending: stage 279's 39427197–39427199 (expected 23 Dec 05:30–09:40) and
+  stage 283's 39430462–39430465 (expected 23 Dec 17:30–22:40). Nothing is scored yet.
+  HANDOFF.md 78,835 bytes. Nothing committed.
+- **21 Dec, 08:05:** stage 275 read (desktop session a2ff1eda). Five CREATE runs finished 18:19–02:47; `wait.sh`
+  scored them by 05:18. R275a: the blocks hold only what their scans show (0 extra entries per seed, stage 171 10).
+  R275b: unresolved (a_U ≤ .50 in 3 of 5 seeds). g09's block is under-trained (ventricle .32 only). Readings in
+  `causal/stage275/NOTES.md`; row 275 updated.
+- 21 Dec 08:10: stage 284 (desktop session 3013c03b; offered "Run ten more 8-unit seeds on the PC to settle rule A?"
+  after stage 277's reading, the user answered "Run ten more seeds"). Claimed 08:00, rules 08:01 in
+  `causal/stage284/NOTES.md`: seeds 16–25 of stage 277's E8 command, read with its ten by rule A2 (17–20 of twenty
+  reliable, 16 unresolved and left so, ≤ 15 no reliable change). Gate C (`check284.sh`) and 15 tests pass. Ten runs
+  on the PC's 3090 from 08:05 (`train284.sh`, PID 207898), sharing the GPU with another session's stage 275 job;
+  `wait284.sh` (PID 208165) runs `score284.sh` when they end. No cluster. HANDOFF.md passed 80 KB with the new row:
+  row 266, the oldest uncited, moved verbatim to the top of HANDOFF_verdicts.md (section 8 now keeps 267 on);
+  HANDOFF.md 77,772 bytes. Nothing committed.

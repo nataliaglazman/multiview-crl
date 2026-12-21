@@ -1,0 +1,6 @@
+spot: gain 1, full radius 0.09
+settings: {"brain": 1.0, "ventricle": 1.0, "burden": 1.0, "thickness": 1.0, "temporal": 1.0, "lr": 1.0, "sulcal": 1.0} radius None T1 value 0.4; 60 test subjects
+G2: a move of zero changes the scan by at most 0.0e+00; fewest subjects kept 60
+part        E T1      E FLAIR   E (smaller)   N T1    N FLAIR   peak T1 / FLAIR   kept
+burden          0.88      2.12        0.88      220      219     0.08 / 0.12      60
+spot            3.06      7.14        3.06      144      144     0.22 / 0.34      60

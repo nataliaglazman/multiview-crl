@@ -1,0 +1,6 @@
+burden_r015_t00 burden --radius 0.15 --t1-value 0.0
+ventricle_a0073 ventricle --amp ventricle=0.073
+ventricle_a0055 ventricle --amp ventricle=0.055
+sulcal_a005 sulcal --amp sulcal=0.05
+sulcal_a004 sulcal --amp sulcal=0.04
+temporal_a0014 temporal --amp temporal=0.014

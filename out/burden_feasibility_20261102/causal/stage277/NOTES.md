@@ -218,3 +218,71 @@ user chose "8 and 10 units" (20 Dec about 17:38; the other options were 512 unit
 - **Running:** `train277.sh` started 17:48 (PID 4036062 in `train.pid`, log `logs/train.log`), five runs side by side
   at about .25 s per step with the GPU at 93% busy, so about 85 minutes per five and about 5.5 hours for the twenty.
   `wait277.sh` (PID in `wait.pid`, log `logs/wait.log`) runs `score277.sh` when `train277.sh` ends.
+
+#### Results (read 21 Dec 00:45; desktop session 3013c03b)
+
+- **The runs.** All twenty trained on the PC's 3090 from 17:48 to 00:18, five at a time (1.4–1.7 h each). None
+  crashed, so nothing was rerun. `score277.sh` ran 00:19–00:34 (`summary.txt`, `describe.txt`, `a8.txt`, `a10.txt`,
+  `floors.txt`).
+- **Gates pass.**
+  - G: in the same calls R8 reads 6 complete and 5 holding, and R10 15 and 15, every code with stage 116's verdict in
+    both readings.
+  - T: every run's log ends in `DONE` after step 20,000, and every run bundled the 1,000 test subjects.
+  - L: training InfoNCE fell from 9.0–10.6 at step 50 to .43–.62 at step 20,000 in every run.
+- **Rule A (8 units): unresolved. 8 of 10 E8 codes are complete** (all but s9 and s11), against R8's 6 of 10. The
+  linear reading, beside: 8 of 10 hold, against R8's 5 of 10 (the same word).
+- **Rule B (10 units): wide codes stay complete. 10 of 10 E10 codes are complete**, as R10's 15 of 15. The linear
+  reading, beside: 8 of 10 hold (s71 and s74 just under the bar: .38 / .40 and .40 / .37), against 15 of 15, which
+  reads "unresolved". The readings disagree; the kernel decides.
+- **The answer: as it stands, with both words: rule A unresolved, rule B wide codes stay complete.** E's network is
+  not shown to make the matched width reliable, and it keeps the wide code complete. C4 is neither reworded nor
+  confirmed for this network.
+- **Against the expectation.** Rule A was expected at 2–6 of 10 and read 8; rule B at 7–10 and read 10; the answer was
+  expected to be "no better". The reason given, that the recipe needed the residual and the prediction term on this
+  bank (items 41, 42, 44), does not carry over: without either, E's network is complete in 10 of 10 at 10 units and 8
+  of 10 at 8. The linear count is below the kernel one at 10 units (8 against 10), as expected, and equal at 8.
+
+##### Described (no rule)
+
+- **Chance.** 8 of 10 against 6 of 10: Fisher two-sided p = .63, and E8's rate could be anywhere from .44 to .97 (exact
+  95% interval). 10 of 10 against 15 of 15: p = 1; E10's rate .69 to 1. The linear 8 of 10 against 15 of 15 at 10
+  units: p = .15.
+- **What the codes keep.** Kernel R² of each own part, mean of both views over the complete codes (`describe.txt`
+  section 1):
+
+  | codes | brain | ventricle | burden | thickness | temporal | left–right | sulcal |
+  |---|---|---|---|---|---|---|---|
+  | E8 (8 complete) | .99 | .94 | .63 | .87 | .95 | .96 | .89 |
+  | R8 (6 complete) | .98 | .86 | .65 | .86 | .92 | .94 | .79 |
+  | E10 (10) | .99 | .94 | .66 | .87 | .95 | .96 | .89 |
+  | R10 (15) | .98 | .85 | .65 | .84 | .91 | .92 | .81 |
+
+  E's network reads the larger own parts as well or better (ventricle by .08–.09, sulcal by .08–.10). Burden's own
+  part, the one with by far the smallest effect on the scan (stage 278), it reads the same.
+- **How the codes fail.** E8's two failures lack burden's own part entirely (R² −.01 / .00 and −.01 / .02); their
+  other six own parts read as in the complete codes. R8's four failures read burden's own part partly (.34–.52), with
+  other parts weaker too (ventricle .54–.85, sulcal .52–.83). E's failures look like the recipe's on 20,000 subjects
+  (stages 250 and 259: they lack burden's own part and never moved).
+- **When burden comes in.** The trainer's own reading of lesion volume from the code (test subjects, mean of the views)
+  reaches about .56 by step 2,000 in every E run. That is about the share burden's causes explain: the failures stop
+  there with an own-part R² of 0, and .56 plus .63 of the rest is close to the complete codes' final .80–.89. It stays near
+  .56–.61 until burden's own part comes in. At 8 units the eight complete codes first read .75 at 12,000–18,000 steps
+  (R8's ten codes: 6,000–12,000); s9 and s11 stay at .55–.57 from step 2,000 to 20,000. At 10 units: 8,000–14,000
+  (R10: 8,000–10,000). So E's network takes burden's own part later. Longer training is untried for it (stage 259's
+  recipe codes that were flat this long never moved).
+- **The untrained twins** (each E run's network at its own start): 0 of 20 complete or holding; the worst direction
+  reads −.08 to −.04 (burden's own part absent). At step 0 E's untrained network already reads more of the larger
+  factors than the recipe's untrained network (the trainer's evaluations at 8 units, mean of the views: ventricle .53
+  against .26, brain .63 against .50), as stage 251 found on ADNI. The completeness comes from training.
+- **Finding the other view** (stage 250's top-1 among 1,000 subjects; amendment A1): E's codes .95 on test subjects at
+  both widths, against .73 (R8) and .69 (R10). Training minus test: .027 at both widths, against .073 and .080. E's
+  codes match the two views far more often and memorise less by this measure, though so near the ceiling the gap has
+  less room.
+- **Unplanned, not read.** E8's failures are seeds 9 and 11. The recipe's codes at seeds 9, 11 and 12 still lacked
+  burden's own part after 200,000 steps on 20,000 subjects (stage 259), and R8's s9 failed too. The networks differ,
+  and so does stage 259's bank; by chance two failures among ten fall inside a given three in 3 of 45 cases (7%). By
+  these rules a seed pairs nothing.
+- **Limits.** Three changes at once (the network, the scan alone, no prediction term), so no difference can be given to
+  one of them. GPU: E trained on the 3090 and R on A100s; the recipe was not rerun on the 3090 (its 8-unit rate on the
+  PC matched the A100s', stage 64). Ten seeds per arm.
+- **Not done.** More E8 seeds, with cuts fixed before they run, would settle rule A. Not run: the user's call.

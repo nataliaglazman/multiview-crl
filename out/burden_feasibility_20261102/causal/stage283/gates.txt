@@ -1,0 +1,12 @@
+bank H (spot gain 1, radius 0.09): passes
+  K1 passes: the whole bank; redrawn subjects 0; records that differ from the main bank's: none; farthest changed voxel 4.9 from its subject's centre of change (bar 6); 0 subject-views unchanged
+  K2 passes: the spot's E is 3.10 of burden's: above (designed above); burden's E is 1.00 of the main bank's; smallest other part 26.5
+     E (T1 / FLAIR): burden 0.89 / 2.21, spot 2.77 / 7.03, sulcal 26.47 / 102.01, ventricle 103.61 / 35.18, temporal 110.35 / 91.05, thickness 598.45 / 513.50, lr 1385.39 / 1651.82, brain 3333.35 / 3946.21
+  K3 passes: read from the scans in the lower view: spot 0.81, burden 0.61 (bar 0.52)
+     read (T1 / FLAIR): brain 0.97 / 0.96, ventricle 0.87 / 0.82, burden 0.61 / 0.68, spot 0.81 / 0.84, thickness 0.69 / 0.67, temporal 0.82 / 0.86, lr 0.90 / 0.91, sulcal 0.78 / 0.84
+bank L (spot gain 0.275, radius 0.09): passes
+  K1 passes: the whole bank; redrawn subjects 0; records that differ from the main bank's: none; farthest changed voxel 4.8 from its subject's centre of change (bar 6); 0 subject-views unchanged
+  K2 passes: the spot's E is 0.43 of burden's: below (designed below); burden's E is 1.00 of the main bank's; smallest other part 26.5
+     E (T1 / FLAIR): spot 0.38 / 0.97, burden 0.89 / 2.21, sulcal 26.47 / 102.01, ventricle 103.73 / 35.35, temporal 110.49 / 91.39, thickness 598.45 / 513.50, lr 1385.80 / 1652.27, brain 3333.48 / 3946.60
+  K3 passes: read from the scans in the lower view: spot 0.71, burden 0.61 (bar 0.52)
+     read (T1 / FLAIR): brain 0.97 / 0.96, ventricle 0.87 / 0.82, burden 0.61 / 0.68, spot 0.71 / 0.79, thickness 0.69 / 0.68, temporal 0.82 / 0.87, lr 0.90 / 0.91, sulcal 0.78 / 0.85

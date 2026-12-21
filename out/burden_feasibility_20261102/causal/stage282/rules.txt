@@ -1,0 +1,139 @@
+Stage 282: reference and freeze gates pass.
+Either group alone can acquire further memorisation.
+Median drops and paired growth from R6k (seed order 42, 1, 2):
+  R6k: drop 0.093; growth +0.000; [0.0, 0.0, 0.0]; memorised
+    held-out whole anatomy 0.2777
+    held-out own anatomy 0.2294
+  R10k: drop 0.123; growth +0.029; [0.0304, 0.0292, 0.0225]; memorised
+    held-out whole anatomy 0.2785
+    held-out own anatomy 0.2309
+  R20k: drop 0.305; growth +0.195; [0.1812, 0.2287, 0.1955]; memorised
+    held-out whole anatomy 0.2763
+    held-out own anatomy 0.2308
+  H10k: drop 0.137; growth +0.045; [0.0448, 0.0716, 0.0181]; memorised
+    held-out whole anatomy 0.2820
+    held-out own anatomy 0.2332
+  C10k: drop 0.163; growth +0.070; [0.0701, 0.0874, 0.0396]; memorised
+    held-out whole anatomy 0.2804
+    held-out own anatomy 0.2317
+  F10k: drop 0.155; growth +0.046; [0.0343, 0.0954, 0.0462]; memorised
+    held-out whole anatomy 0.2807
+    held-out own anatomy 0.2308
+  H20k: drop 0.192; growth +0.111; [0.0951, 0.1108, 0.1168]; memorised
+    held-out whole anatomy 0.2821
+    held-out own anatomy 0.2286
+  C20k: drop 0.222; growth +0.129; [0.1294, 0.1466, 0.0935]; memorised
+    held-out whole anatomy 0.2804
+    held-out own anatomy 0.2350
+  F20k: drop 0.319; growth +0.212; [0.2115, 0.2373, 0.2102]; memorised
+    held-out whole anatomy 0.2764
+    held-out own anatomy 0.2280
+H20k vs F20k: less memorisation (difference +0.126)
+  vs F20k whole: level (+0.0057 [-0.0009, +0.0119])
+  vs F20k own: level (+0.0006 [-0.0083, +0.0062])
+  vs R6k whole: level (+0.0044 [-0.0014, +0.0112])
+  vs R6k own: level (-0.0008 [-0.0105, +0.0108])
+  agreement vs F20k: no different (+0.0150 [+0.0142, +0.0167])
+C20k vs F20k: less memorisation (difference +0.097)
+  vs F20k whole: level (+0.0040 [-0.0068, +0.0152])
+  vs F20k own: level (+0.0070 [-0.0063, +0.0179])
+  vs R6k whole: level (+0.0027 [-0.0012, +0.0062])
+  vs R6k own: level (+0.0056 [+0.0005, +0.0124])
+  agreement vs F20k: no different (+0.0139 [+0.0130, +0.0157])
+F20k vs original R20k: median drop difference +0.014
+  F20k vs R6k whole: level (-0.0013 [-0.0108, +0.0097])
+  F20k vs R20k whole: level (+0.0001 [-0.0028, +0.0025])
+  F20k vs R6k own: level (-0.0014 [-0.0116, +0.0131])
+  F20k vs R20k own: level (-0.0027 [-0.0064, +0.0030])
+Seed agreement and participation ratios (descriptive):
+  H10k-R10k: 0.979 vs 0.973; +0.0053 [+0.0049, +0.0058]
+  H20k-R20k: 0.977 vs 0.966; +0.0118 [+0.0113, +0.0125]
+  C10k-R10k: 0.979 vs 0.973; +0.0052 [+0.0048, +0.0058]
+  C20k-R20k: 0.976 vs 0.966; +0.0107 [+0.0102, +0.0114]
+  F10k-R10k: 0.973 vs 0.973; -0.0009 [-0.0014, -0.0005]
+  F20k-R20k: 0.962 vs 0.966; -0.0031 [-0.0046, -0.0024]
+  H10k-F10k: 0.979 vs 0.973; +0.0061 [+0.0058, +0.0068]
+  H20k-F20k: 0.977 vs 0.962; +0.0150 [+0.0142, +0.0167]
+  C10k-F10k: 0.979 vs 0.973; +0.0061 [+0.0057, +0.0068]
+  C20k-F20k: 0.976 vs 0.962; +0.0139 [+0.0130, +0.0157]
+  H20k-R6k: 0.977 vs 0.980; -0.0023 [-0.0029, -0.0020]
+  C20k-R6k: 0.976 vs 0.980; -0.0034 [-0.0039, -0.0032]
+  F20k-R6k: 0.962 vs 0.980; -0.0172 [-0.0192, -0.0165]
+  R6k-R20k: 0.980 vs 0.966; +0.0141 [+0.0136, +0.0150]
+  R6k_s42 participation ratio: [32.42454204291222, 32.49066452948195]
+  R6k_s1 participation ratio: [32.16287361437788, 32.557800605692364]
+  R6k_s2 participation ratio: [32.023654920078876, 32.13074490878183]
+  R10k_s42 participation ratio: [38.15083298702, 38.876078965182]
+  R10k_s1 participation ratio: [35.16879670050794, 35.42434124064052]
+  R10k_s2 participation ratio: [37.8102918452339, 38.24631408952063]
+  R20k_s42 participation ratio: [47.07189340232598, 47.4886461785605]
+  R20k_s1 participation ratio: [48.681076437713116, 48.97979475549313]
+  R20k_s2 participation ratio: [48.40599621304211, 48.56864395440252]
+  H10k_s42 participation ratio: [38.39964708645237, 38.699712074582735]
+  H10k_s1 participation ratio: [39.59716946531713, 39.362313710378984]
+  H10k_s2 participation ratio: [38.012739263523144, 38.199198768952776]
+  H20k_s42 participation ratio: [44.47793981640866, 45.11130568514319]
+  H20k_s1 participation ratio: [44.66850381352805, 44.80594837588002]
+  H20k_s2 participation ratio: [45.24440225073919, 45.33942757205419]
+  C10k_s42 participation ratio: [34.193287328076046, 34.32124105313145]
+  C10k_s1 participation ratio: [35.06718923886867, 35.31805371499597]
+  C10k_s2 participation ratio: [34.060780027620176, 34.12733344975092]
+  C20k_s42 participation ratio: [35.52950166746017, 35.720441360289236]
+  C20k_s1 participation ratio: [36.30419472772764, 36.45632920488765]
+  C20k_s2 participation ratio: [35.98105331762696, 36.034874058599655]
+  F10k_s42 participation ratio: [37.8864531882461, 38.1840733867834]
+  F10k_s1 participation ratio: [40.00372827587371, 40.31252621420812]
+  F10k_s2 participation ratio: [39.22946408314887, 39.497906599253405]
+  F20k_s42 participation ratio: [47.79527008681083, 48.061705697203855]
+  F20k_s1 participation ratio: [51.51866252651908, 51.336790889159836]
+  F20k_s2 participation ratio: [49.2432075113399, 49.7561328021051]
+  R6k test-only drops: s42 +0.054, s1 +0.073, s2 +0.098
+  R20k test-only drops: s42 +0.272, s1 +0.314, s2 +0.270
+  H20k test-only drops: s42 +0.165, s1 +0.162, s2 +0.188
+  C20k test-only drops: s42 +0.192, s1 +0.184, s2 +0.179
+  F20k test-only drops: s42 +0.295, s1 +0.279, s2 +0.297
+  stage282_H_s42: training losses {'6000': None, '10000': 0.009186882600188254, '20000': 0.006541830338537695}; validation losses {'6000': 0.05628774035722017, '10000': 0.05161387054249644, '20000': 0.05179486167617142}
+  stage282_C_s42: training losses {'6000': None, '10000': 0.01066907310858369, '20000': 0.008710009595379233}; validation losses {'6000': 0.05628774035722017, '10000': 0.049317394848912954, '20000': 0.046215959591791034}
+  stage282_F_s42: training losses {'6000': None, '10000': 0.011306945979595183, '20000': 0.0054250052757561186}; validation losses {'6000': 0.05628774035722017, '10000': 0.053630249574780464, '20000': 0.0579011021181941}
+  stage282_H_s1: training losses {'6000': None, '10000': 0.009741897173225881, '20000': 0.006543983817100523}; validation losses {'6000': 0.05785878677852452, '10000': 0.053539710119366646, '20000': 0.050969474483281374}
+  stage282_C_s1: training losses {'6000': None, '10000': 0.011598159447312356, '20000': 0.008659232668578626}; validation losses {'6000': 0.05785878677852452, '10000': 0.052215364295989275, '20000': 0.05040048179216683}
+  stage282_F_s1: training losses {'6000': None, '10000': 0.008501166077330707, '20000': 0.004888315014541149}; validation losses {'6000': 0.05785878677852452, '10000': 0.0527465483173728, '20000': 0.06010242085903883}
+  stage282_H_s2: training losses {'6000': None, '10000': 0.009281875956803558, '20000': 0.006678253216668965}; validation losses {'6000': 0.05438854731619358, '10000': 0.051164872013032436, '20000': 0.05175262736156583}
+  stage282_C_s2: training losses {'6000': None, '10000': 0.010480992551892993, '20000': 0.008801851794123648}; validation losses {'6000': 0.05438854731619358, '10000': 0.05165544128976762, '20000': 0.04954539076425135}
+  stage282_F_s2: training losses {'6000': None, '10000': 0.008103698715567586, '20000': 0.005248473482206464}; validation losses {'6000': 0.05438854731619358, '10000': 0.049374086083844304, '20000': 0.05968043394386768}
+R6k: per-seed train/new agreement (own, shared, whole)
+  s42: own 0.136 -> 0.044 (drop +0.093); shared 0.861 -> 0.751 (drop +0.110); whole 0.862 -> 0.755 (drop +0.107)
+  s1: own 0.142 -> 0.061 (drop +0.081); shared 0.834 -> 0.737 (drop +0.097); whole 0.840 -> 0.738 (drop +0.101)
+  s2: own 0.159 -> 0.050 (drop +0.109); shared 0.877 -> 0.764 (drop +0.113); whole 0.875 -> 0.760 (drop +0.115)
+R10k: per-seed train/new agreement (own, shared, whole)
+  s42: own 0.201 -> 0.078 (drop +0.123); shared 0.839 -> 0.718 (drop +0.121); whole 0.842 -> 0.716 (drop +0.126)
+  s1: own 0.188 -> 0.077 (drop +0.110); shared 0.862 -> 0.749 (drop +0.113); whole 0.845 -> 0.737 (drop +0.108)
+  s2: own 0.190 -> 0.058 (drop +0.132); shared 0.871 -> 0.755 (drop +0.116); whole 0.894 -> 0.764 (drop +0.129)
+R20k: per-seed train/new agreement (own, shared, whole)
+  s42: own 0.392 -> 0.118 (drop +0.274); shared 0.925 -> 0.758 (drop +0.167); whole 0.891 -> 0.733 (drop +0.158)
+  s1: own 0.449 -> 0.139 (drop +0.310); shared 0.906 -> 0.750 (drop +0.156); whole 0.883 -> 0.726 (drop +0.157)
+  s2: own 0.416 -> 0.111 (drop +0.305); shared 0.917 -> 0.757 (drop +0.160); whole 0.910 -> 0.732 (drop +0.179)
+H10k: per-seed train/new agreement (own, shared, whole)
+  s42: own 0.189 -> 0.052 (drop +0.137); shared 0.858 -> 0.735 (drop +0.123); whole 0.865 -> 0.740 (drop +0.125)
+  s1: own 0.227 -> 0.074 (drop +0.153); shared 0.864 -> 0.744 (drop +0.120); whole 0.870 -> 0.744 (drop +0.127)
+  s2: own 0.197 -> 0.070 (drop +0.127); shared 0.866 -> 0.745 (drop +0.122); whole 0.873 -> 0.752 (drop +0.121)
+C10k: per-seed train/new agreement (own, shared, whole)
+  s42: own 0.226 -> 0.063 (drop +0.163); shared 0.889 -> 0.761 (drop +0.128); whole 0.885 -> 0.760 (drop +0.125)
+  s1: own 0.230 -> 0.061 (drop +0.169); shared 0.885 -> 0.764 (drop +0.120); whole 0.883 -> 0.761 (drop +0.122)
+  s2: own 0.204 -> 0.055 (drop +0.149); shared 0.895 -> 0.774 (drop +0.121); whole 0.890 -> 0.763 (drop +0.127)
+F10k: per-seed train/new agreement (own, shared, whole)
+  s42: own 0.179 -> 0.052 (drop +0.127); shared 0.873 -> 0.742 (drop +0.131); whole 0.844 -> 0.722 (drop +0.122)
+  s1: own 0.246 -> 0.069 (drop +0.177); shared 0.877 -> 0.744 (drop +0.132); whole 0.887 -> 0.743 (drop +0.144)
+  s2: own 0.217 -> 0.061 (drop +0.155); shared 0.868 -> 0.741 (drop +0.127); whole 0.880 -> 0.749 (drop +0.131)
+H20k: per-seed train/new agreement (own, shared, whole)
+  s42: own 0.239 -> 0.052 (drop +0.188); shared 0.870 -> 0.733 (drop +0.137); whole 0.877 -> 0.743 (drop +0.134)
+  s1: own 0.277 -> 0.085 (drop +0.192); shared 0.878 -> 0.741 (drop +0.136); whole 0.888 -> 0.743 (drop +0.144)
+  s2: own 0.305 -> 0.079 (drop +0.226); shared 0.885 -> 0.747 (drop +0.138); whole 0.886 -> 0.746 (drop +0.140)
+C20k: per-seed train/new agreement (own, shared, whole)
+  s42: own 0.302 -> 0.080 (drop +0.222); shared 0.924 -> 0.781 (drop +0.144); whole 0.928 -> 0.786 (drop +0.143)
+  s1: own 0.298 -> 0.070 (drop +0.228); shared 0.912 -> 0.771 (drop +0.141); whole 0.923 -> 0.778 (drop +0.145)
+  s2: own 0.277 -> 0.074 (drop +0.203); shared 0.898 -> 0.769 (drop +0.129); whole 0.900 -> 0.760 (drop +0.140)
+F20k: per-seed train/new agreement (own, shared, whole)
+  s42: own 0.416 -> 0.112 (drop +0.304); shared 0.916 -> 0.740 (drop +0.176); whole 0.906 -> 0.731 (drop +0.174)
+  s1: own 0.480 -> 0.161 (drop +0.319); shared 0.908 -> 0.745 (drop +0.163); whole 0.890 -> 0.719 (drop +0.171)
+  s2: own 0.468 -> 0.149 (drop +0.319); shared 0.907 -> 0.738 (drop +0.170); whole 0.886 -> 0.706 (drop +0.179)

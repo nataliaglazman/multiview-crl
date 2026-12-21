@@ -1,0 +1,61 @@
+== Stage 281: does R_stop (stage 272) read features that ae512 (stage 175) fails to read?
+   people: 1121 trained on, 431 held out; FreeSurfer 710 + 272
+-- gates
+   R (whole): R_stop 0.280704 (expected 0.280704); ae512 0.240432 (expected 0.240432) -> pass
+   R (own): R_stop 0.232381 (expected 0.232381); ae512 0.184586 (expected 0.184586) -> pass
+   T: {"steps": true, "seeds": true, "stops": true} -> pass
+   L: stage 142 equal; stage 146 equal; stage 173 equal; stage 208 equal -> pass
+   N: {"ok": true, "false_counts": [0, 0, 0, 0, 0, 0], "n95": 0, "mean": 0.0, "margin": 0.05, "same_rule": true} -> pass
+   S: 0 subject IDs in the score -> pass
+-- rule F (held out; features with at least 50 held-out people)
+   665 features read, 661 in the rules; cells {"contrastive only": 6, "autoencoder only": 1, "both read": 341, "neither": 264, "unresolved": 49}
+   noise check N: false counts [0, 0, 0, 0, 0, 0], n95 = 0
+   N_C = 6 contrastive only -> yes: R_stop reads features that ae512 fails to read
+   N_A = 1 autoencoder only -> yes: ae512 reads features that R_stop fails to read
+   described: ae512 fails 309 features (below .10); R_stop reads 45 of them at .10 or more, 6 with rule F's margin, interval and seeds
+   described: R_stop fails 275 features (below .10); ae512 reads 11 of them at .10 or more, 1 with rule F's margin, interval and seeds
+-- contrastive only (R_stop reads, ae512 fails): 6
+   - ST119TA (RightTemporalPole thick) [FreeSurfer whole; 272 held out]: R_stop 0.154 (seeds 0.14/0.15/0.16; T1 / FLAIR 0.149 / 0.159), ae512 0.076 (seeds 0.09/0.07/0.08; 0.084 / 0.059); Δ 0.078 [0.016, 0.129]; ridge 0.154 / 0.076; all people 0.156 / 0.130; twin 0.047; image 0.055. the untrained network does not read it; contrastive training put it in [grid end: R_stop: gamma_high, alpha_high; ae512: gamma_high, alpha_high]
+   - ST4SV (CorpusCallosumMidAnterior) [FreeSurfer own parts; 272 held out]: R_stop 0.122 (seeds 0.12/0.11/0.12; T1 / FLAIR 0.139 / 0.106), ae512 0.047 (seeds 0.05/0.04/0.06; 0.059 / 0.044); Δ 0.074 [0.040, 0.106]; ridge 0.118 / 0.048; all people 0.068 / 0.037; twin -0.003; image 0.043. the untrained network does not read it; contrastive training put it in [grid end: R_stop: gamma_high; ae512: gamma_high]
+   - ST94CV (RightLateralOccipital vol) [FreeSurfer own parts; 272 held out]: R_stop 0.133 (seeds 0.13/0.11/0.16; T1 / FLAIR 0.164 / 0.103), ae512 0.063 (seeds 0.06/0.06/0.07; 0.079 / 0.042); Δ 0.070 [0.005, 0.124]; ridge 0.133 / 0.063; all people 0.113 / 0.065; twin 0.008; image 0.024. the untrained network does not read it; contrastive training put it in [grid end: R_stop: gamma_high, alpha_high; ae512: gamma_high, alpha_high]
+   - ST120SV (RightThalamus) [FreeSurfer own parts; 272 held out]: R_stop 0.143 (seeds 0.14/0.12/0.15; T1 / FLAIR 0.152 / 0.125), ae512 0.074 (seeds 0.07/0.06/0.09; 0.122 / 0.026); Δ 0.069 [0.002, 0.117]; ridge 0.143 / 0.074; all people 0.156 / 0.098; twin 0.042; image 0.099. the untrained network does not read it; contrastive training put it in [grid end: R_stop: gamma_high, alpha_high; ae512: gamma_high, alpha_high]
+   - ST43TA (LeftParacentral thick) [FreeSurfer own parts; 272 held out]: R_stop 0.124 (seeds 0.11/0.12/0.13; T1 / FLAIR 0.112 / 0.129), ae512 0.073 (seeds 0.07/0.06/0.08; 0.071 / 0.071); Δ 0.051 [0.010, 0.087]; ridge 0.124 / 0.072; all people 0.105 / 0.071; twin 0.034; image 0.054. the untrained network does not read it; contrastive training put it in [grid end: R_stop: gamma_high, alpha_high; ae512: gamma_high, alpha_high]
+   - fa_slf_l [white matter; 346 held out]: R_stop 0.185 (seeds 0.20/0.19/0.17; T1 / FLAIR 0.197 / 0.176), ae512 0.098 (seeds 0.09/0.10/0.10; 0.045 / 0.134); Δ 0.087 [0.039, 0.138]; ridge 0.185 / 0.098; all people 0.194 / 0.124; twin 0.070; image 0.067. the untrained network does not read it; contrastive training put it in [grid end: R_stop: gamma_high, alpha_high; ae512: gamma_high, alpha_high]
+-- autoencoder only (ae512 reads, R_stop fails): 1
+   - ST130CV (RightInsula vol) [FreeSurfer own parts; 272 held out]: R_stop 0.085 (seeds 0.09/0.09/0.08; T1 / FLAIR 0.105 / 0.067), ae512 0.136 (seeds 0.12/0.14/0.14; 0.186 / 0.087); Δ -0.051 [-0.094, -0.002]; ridge 0.085 / 0.136; all people 0.074 / 0.108; twin 0.037; image 0.070. the untrained network does not read it; the autoencoder's training put it in [grid end: R_stop: gamma_high, alpha_high; ae512: gamma_high, alpha_high]
+-- described: per family (features in the rules)
+   FreeSurfer whole: 253 of 253; ae512 fails 59, R_stop fails 52; cells {"contrastive only": 1, "autoencoder only": 0, "both read": 186, "neither": 44, "unresolved": 22}; mean read R_stop 0.235, ae512 0.203; median Δ where both read 0.037
+   FreeSurfer own parts: 253 of 253; ae512 fails 204, R_stop fails 185; cells {"contrastive only": 4, "autoencoder only": 1, "both read": 47, "neither": 183, "unresolved": 18}; mean read R_stop 0.078, ae512 0.069; median Δ where both read 0.017
+   cognition and diagnosis: 12 of 12; ae512 fails 1, R_stop fails 1; cells {"contrastive only": 0, "autoencoder only": 0, "both read": 11, "neither": 1, "unresolved": 0}; mean read R_stop 0.201, ae512 0.160; median Δ where both read 0.040
+   prognosis: 3 of 3; ae512 fails 3, R_stop fails 3; cells {"contrastive only": 0, "autoencoder only": 0, "both read": 0, "neither": 3, "unresolved": 0}; mean read R_stop 0.007, ae512 0.005; median Δ where both read –
+   fluids and PET: 13 of 13; ae512 fails 9, R_stop fails 8; cells {"contrastive only": 0, "autoencoder only": 0, "both read": 4, "neither": 8, "unresolved": 1}; mean read R_stop 0.104, ae512 0.078; median Δ where both read 0.032
+   white matter: 101 of 101; ae512 fails 20, R_stop fails 15; cells {"contrastive only": 1, "autoencoder only": 0, "both read": 80, "neither": 14, "unresolved": 6}; mean read R_stop 0.276, ae512 0.232; median Δ where both read 0.046
+   vascular and person: 12 of 16; ae512 fails 9, R_stop fails 9; cells {"contrastive only": 0, "autoencoder only": 0, "both read": 3, "neither": 9, "unresolved": 0}; mean read R_stop 0.117, ae512 0.109; median Δ where both read 0.038
+   hippocampal subfields: 14 of 14; ae512 fails 4, R_stop fails 2; cells {"contrastive only": 0, "autoencoder only": 0, "both read": 10, "neither": 2, "unresolved": 2}; mean read R_stop 0.138, ae512 0.121; median Δ where both read 0.020
+-- described: unresolved (one side at or above .10, the other below, rule F's other conditions not met): 49; the largest ten by |Δ|
+   - ST153SV (SubcorticalGM) [FreeSurfer own parts; 272 held out]: R_stop 0.126 (seeds 0.13/0.09/0.14; T1 / FLAIR 0.108 / 0.144), ae512 0.077 (seeds 0.08/0.04/0.08; 0.080 / 0.073); Δ 0.050 [-0.016, 0.108]; ridge 0.126 / 0.076; all people 0.185 / 0.148; twin 0.035; image 0.075.  [grid end: R_stop: gamma_high, alpha_high; ae512: gamma_high, alpha_high]
+   - ST129TA (LeftInsula thick) [FreeSurfer whole; 272 held out]: R_stop 0.142 (seeds 0.13/0.15/0.14; T1 / FLAIR 0.166 / 0.119), ae512 0.095 (seeds 0.10/0.09/0.10; 0.112 / 0.080); Δ 0.047 [-0.018, 0.105]; ridge 0.143 / 0.097; all people 0.113 / 0.107; twin 0.049; image 0.076.  [grid end: R_stop: gamma_high; ae512: gamma_high]
+   - fa_rlic_r [white matter; 346 held out]: R_stop 0.135 (seeds 0.14/0.14/0.12; T1 / FLAIR 0.109 / 0.157), ae512 0.089 (seeds 0.08/0.09/0.10; 0.084 / 0.094); Δ 0.046 [0.003, 0.084]; ridge 0.135 / 0.089; all people 0.151 / 0.129; twin 0.052; image 0.082.  [grid end: R_stop: gamma_high, alpha_high; ae512: gamma_high, alpha_high]
+   - ST52SA (LeftPrecuneus area) [FreeSurfer own parts; 272 held out]: R_stop 0.128 (seeds 0.12/0.13/0.13; T1 / FLAIR 0.143 / 0.120), ae512 0.083 (seeds 0.09/0.08/0.07; 0.128 / 0.044); Δ 0.045 [-0.016, 0.100]; ridge 0.128 / 0.083; all people 0.147 / 0.104; twin 0.006; image 0.018.  [grid end: R_stop: gamma_high, alpha_high; ae512: gamma_high, alpha_high]
+   - md_unc_r [white matter; 346 held out]: R_stop 0.130 (seeds 0.14/0.11/0.13; T1 / FLAIR 0.116 / 0.147), ae512 0.086 (seeds 0.09/0.09/0.08; 0.066 / 0.108); Δ 0.044 [0.007, 0.070]; ridge 0.129 / 0.086; all people 0.142 / 0.124; twin 0.054; image 0.054.  [grid end: R_stop: gamma_high; ae512: gamma_high, alpha_high]
+   - ST39TA (LeftMedialOrbitofrontal thick) [FreeSurfer own parts; 272 held out]: R_stop 0.109 (seeds 0.11/0.10/0.11; T1 / FLAIR 0.100 / 0.118), ae512 0.065 (seeds 0.06/0.07/0.07; 0.060 / 0.065); Δ 0.044 [0.002, 0.082]; ridge 0.086 / 0.058; all people 0.082 / 0.047; twin 0.031; image 0.036.  [grid end: R_stop: gamma_high; ae512: gamma_high]
+   - ST43CV (LeftParacentral vol) [FreeSurfer whole; 272 held out]: R_stop 0.138 (seeds 0.14/0.12/0.14; T1 / FLAIR 0.091 / 0.166), ae512 0.093 (seeds 0.08/0.09/0.12; 0.105 / 0.082); Δ 0.044 [-0.017, 0.093]; ridge 0.138 / 0.092; all people 0.091 / 0.069; twin 0.079; image 0.036.  [grid end: R_stop: gamma_high, alpha_high; ae512: gamma_high, alpha_high]
+   - ST72TA (RightBankssts thick) [FreeSurfer whole; 272 held out]: R_stop 0.117 (seeds 0.12/0.08/0.12; T1 / FLAIR 0.118 / 0.106), ae512 0.073 (seeds 0.09/0.07/0.07; 0.073 / 0.083); Δ 0.043 [-0.021, 0.083]; ridge 0.118 / 0.076; all people 0.149 / 0.128; twin 0.063; image 0.065.  [grid end: R_stop: gamma_high, alpha_high; ae512: gamma_high, alpha_high]
+   - ST3SV (CorpusCallosumCentral) [FreeSurfer own parts; 272 held out]: R_stop 0.130 (seeds 0.14/0.13/0.13; T1 / FLAIR 0.132 / 0.129), ae512 0.087 (seeds 0.09/0.07/0.09; 0.098 / 0.075); Δ 0.043 [0.007, 0.092]; ridge 0.121 / 0.090; all people 0.108 / 0.063; twin 0.049; image 0.077.  [grid end: R_stop: gamma_high; ae512: gamma_high]
+   - ST116CV (RightSuperiorParietal vol) [FreeSurfer own parts; 272 held out]: R_stop 0.137 (seeds 0.16/0.14/0.12; T1 / FLAIR 0.170 / 0.113), ae512 0.096 (seeds 0.10/0.10/0.09; 0.136 / 0.055); Δ 0.042 [-0.027, 0.101]; ridge 0.137 / 0.096; all people 0.126 / 0.073; twin 0.010; image 0.040.  [grid end: R_stop: gamma_high, alpha_high; ae512: gamma_high, alpha_high]
+-- described: grid ends (share of fits; wide reader), per code
+   FreeSurfer whole, R_stop: gamma_low 0.00, gamma_high 1.00, alpha_low 0.02, alpha_high 0.86, first_low 0.00, first_high 0.01, linear_low 0.00, linear_high 0.01
+   FreeSurfer whole, ae512: gamma_low 0.00, gamma_high 1.00, alpha_low 0.04, alpha_high 0.80, first_low 0.00, first_high 0.00, linear_low 0.00, linear_high 0.00
+   FreeSurfer whole, twin: gamma_low 0.00, gamma_high 0.99, alpha_low 0.26, alpha_high 0.69, first_low 0.00, first_high 0.01, linear_low 0.00, linear_high 0.01
+   FreeSurfer whole, image: gamma_low 0.00, gamma_high 1.00, alpha_low 0.08, alpha_high 0.59, first_low 0.00, first_high 0.00, linear_low 0.00, linear_high 0.00
+   FreeSurfer own, R_stop: gamma_low 0.00, gamma_high 1.00, alpha_low 0.04, alpha_high 0.79, first_low 0.00, first_high 0.01, linear_low 0.00, linear_high 0.01
+   FreeSurfer own, ae512: gamma_low 0.00, gamma_high 1.00, alpha_low 0.05, alpha_high 0.74, first_low 0.00, first_high 0.01, linear_low 0.00, linear_high 0.01
+   FreeSurfer own, twin: gamma_low 0.00, gamma_high 1.00, alpha_low 0.27, alpha_high 0.70, first_low 0.00, first_high 0.06, linear_low 0.00, linear_high 0.06
+   FreeSurfer own, image: gamma_low 0.00, gamma_high 1.00, alpha_low 0.11, alpha_high 0.53, first_low 0.00, first_high 0.01, linear_low 0.00, linear_high 0.01
+   clinical, R_stop: gamma_low 0.00, gamma_high 1.00, alpha_low 0.01, alpha_high 0.88, first_low 0.00, first_high 0.03, linear_low 0.00, linear_high 0.03
+   clinical, ae512: gamma_low 0.00, gamma_high 1.00, alpha_low 0.02, alpha_high 0.87, first_low 0.00, first_high 0.04, linear_low 0.00, linear_high 0.04
+   clinical, twin: gamma_low 0.00, gamma_high 0.98, alpha_low 0.13, alpha_high 0.82, first_low 0.00, first_high 0.04, linear_low 0.00, linear_high 0.04
+   clinical, image: gamma_low 0.00, gamma_high 1.00, alpha_low 0.03, alpha_high 0.75, first_low 0.00, first_high 0.04, linear_low 0.00, linear_high 0.04
+   features with more than half of one code's fits at a grid end: 661 of 661
+   labels read but with fewer than 50 held out (described only): ['mh_alcohol', 'mh_cardiac', 'mh_endocrine', 'mh_smoking']
+   figure: out/burden_feasibility_20261102/causal/stage281/features.png (CSV twin beside it)

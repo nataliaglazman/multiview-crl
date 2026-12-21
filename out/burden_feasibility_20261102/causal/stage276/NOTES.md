@@ -163,3 +163,8 @@ convolution" (20 Dec about 16:28). The question on deleting files on CREATE was 
   r .85–1.00; 5 byte copies), all in separate groups of two; no extra row near any ADNI bank person; the nearest r of
   every other extra row: median .631, 95th percentile .676, largest .708. Kept 1,549 of 1,565 (ADNI 98, SABRE 708,
   EPAD 448, PREVENT-AD 230, POPPY 65); equal passes at 48,000, as expected.
+
+#### Recorded before any training job (gate E; wait_prep276.sh, 20 Dec 18:42)
+
+- burden-s276-prep's gates N and O pass; kept 1549 of 1565 extra rows (16 dropped); equal passes at step 48000.
+- Kept list sha256 `c1a0ce69af89e7b63f43b5f6a0599cb3c7e8c9b9be86e7a34a9aded404b4dbb4`; 2 mm extra bank digest `b8d3d5ece5211bb9d68121265340370f9d246d2755870f080c39b5ebf814e4d6` (1565 rows); 1 mm extra bank digest `5d08682919d91f37e6391e9fe6b58cb42c00ac2d5c397bef337540ef70397082` (1565 rows). recorded.env holds the same values.

@@ -1,0 +1,30 @@
+bank S1 (sulcal x 0.05): passes
+  B1 passes: redrawn subjects train 0, val 0, test 0
+  B2 passes: sulcal's E is 0.92 of burden's: equal (designed equal); burden's E is 1.01 of the main bank's; smallest other part 29.4
+     E (T1 / FLAIR): sulcal 0.83 / 2.99, burden 0.90 / 2.24, ventricle 102.97 / 29.44, temporal 112.75 / 90.78, thickness 611.73 / 509.05, lr 1379.19 / 1633.55, brain 3340.33 / 3886.93
+  B3 passes: sulcal's own part read from the scans at 0.56 in the lower view (bar 0.52)
+     read (T1 / FLAIR): brain 0.97 / 0.97, ventricle 0.87 / 0.82, burden 0.63 / 0.71, thickness 0.73 / 0.73, temporal 0.82 / 0.87, lr 0.91 / 0.92, sulcal 0.56 / 0.77
+bank S2 (sulcal x 0.0165): FAILS
+  B1 passes: redrawn subjects train 0, val 0, test 0
+  B2 passes: sulcal's E is 0.26 of burden's: below (designed below); burden's E is 1.01 of the main bank's; smallest other part 29.4
+     E (T1 / FLAIR): sulcal 0.24 / 0.84, burden 0.90 / 2.24, ventricle 102.99 / 29.44, temporal 112.82 / 90.79, thickness 612.11 / 509.01, lr 1379.08 / 1633.17, brain 3340.87 / 3885.41
+  B3 FAILS: sulcal's own part read from the scans at 0.25 in the lower view (bar 0.52)
+     read (T1 / FLAIR): brain 0.97 / 0.97, ventricle 0.86 / 0.82, burden 0.63 / 0.71, thickness 0.73 / 0.74, temporal 0.82 / 0.87, lr 0.91 / 0.92, sulcal 0.25 / 0.61
+bank T_A0014 (temporal x 0.014): FAILS
+  B1 FAILS: redrawn subjects train 6, val 0, test 1
+  B2 passes: temporal's E is 0.99 of burden's: equal (designed equal); burden's E is 1.00 of the main bank's; smallest other part 26.6
+     E (T1 / FLAIR): temporal 1.28 / 0.89, burden 0.90 / 2.22, sulcal 26.58 / 102.36, ventricle 105.42 / 30.85, thickness 603.41 / 516.20, lr 1401.04 / 1661.12, brain 3369.10 / 3964.37
+  B3 FAILS: temporal's own part read from the scans at 0.18 in the lower view (bar 0.52)
+     read (T1 / FLAIR): brain 0.97 / 0.96, ventricle 0.87 / 0.81, burden 0.63 / 0.69, thickness 0.70 / 0.67, temporal 0.18 / 0.22, lr 0.90 / 0.91, sulcal 0.58 / 0.66
+bank T_A0021 (temporal x 0.021): FAILS
+  B1 FAILS: redrawn subjects train 5, val 0, test 1
+  B2 passes: temporal's E is 1.45 of burden's: equal (designed equal); burden's E is 1.00 of the main bank's; smallest other part 26.6
+     E (T1 / FLAIR): burden 0.90 / 2.22, temporal 1.87 / 1.30, sulcal 26.57 / 102.32, ventricle 105.37 / 30.84, thickness 602.92 / 515.96, lr 1400.21 / 1660.73, brain 3367.32 / 3963.00
+  B3 FAILS: temporal's own part read from the scans at 0.19 in the lower view (bar 0.52)
+     read (T1 / FLAIR): brain 0.97 / 0.96, ventricle 0.87 / 0.81, burden 0.62 / 0.69, thickness 0.70 / 0.67, temporal 0.19 / 0.22, lr 0.90 / 0.91, sulcal 0.59 / 0.67
+bank V_A0073 (ventricle x 0.073): FAILS
+  B1 FAILS: redrawn subjects train 18, val 6, test 13
+  B2 passes: ventricle's E is 0.39 of burden's: below (designed below); burden's E is 1.00 of the main bank's; smallest other part 26.6
+     E (T1 / FLAIR): ventricle 2.06 / 0.35, burden 0.90 / 2.22, sulcal 26.55 / 102.53, temporal 113.11 / 91.70, thickness 615.67 / 508.66, lr 1415.27 / 1662.45, brain 3357.35 / 3797.58
+  B3 FAILS: ventricle's own part read from the scans at 0.35 in the lower view (bar 0.52)
+     read (T1 / FLAIR): brain 0.97 / 0.97, ventricle 0.45 / 0.35, burden 0.52 / 0.48, thickness 0.72 / 0.68, temporal 0.82 / 0.87, lr 0.91 / 0.91, sulcal 0.78 / 0.84

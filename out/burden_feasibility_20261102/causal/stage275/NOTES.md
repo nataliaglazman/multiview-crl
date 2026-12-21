@@ -85,3 +85,30 @@ it stands, and the stage's row in section 8 of `HANDOFF.md` changes with it.
   whose smoke passed. Each run's step-0 record will be compared with the smoke's. `wait.sh` (PID in `wait.pid`,
   log `logs/wait.log`) polls every 10 minutes, stops on a traceback, and then copies back, exports, reads and scores
   into `run/rules.txt`.
+
+## Readings (21 Dec 08:05; `run/rules.txt`, `run/rules.json`, written by `wait.sh` at 05:18)
+
+- **Training:** five runs on CREATE (array 39417718), 4 h 14 min each, all reached step 40,000 and wrote DONE. Seed
+  166's step-0 record equals the PC smoke's.
+- **R275a: the blocks hold only what their scans show.** Extra entries 0 in every seed (stage 171: 10 per seed).
+  - Missing (described): 3–5 per seed (stage 171: 0–1). g09 loses brain, burden and lr in all five seeds; g00 loses
+    temporal in 3 (step A reads it in, the block .06); g10 loses burden in 2.
+  - g09 (the ventricle parcel) is the one block that changed in kind: it reads ventricle at .32 (stage 171 .62) and
+    nothing else above .00, and its cross-view correlation at step 40,000 is .54–.63 (all other blocks .96–1.00).
+    Its own scan shows brain, ventricle, burden and lr in step A, so this block is under-trained, not local.
+  - Temporal, the residual's main leak, is gone from the 9 parcels step A reads it out of (stage 171 .48–.73 there,
+    now ≤ .06). Where step A reads it in, the blocks keep it (.44–.82).
+  - Elsewhere the reads are close to stage 171's; brain, thickness and lr fall in g02, g12 and g15 (lr .51–.53 vs
+    .75–.81); why those three is not checked.
+- **R275b: unresolved.** a_all / a_U per seed (stage 271 in brackets): 166 .800 / .704 (.575 / .071), 167 .638 /
+  .407 (.592 / .585), 168 .714 / .554 (.550 / .250), 169 .667 / .482 (.650 / .321), 170 .619 / .407 (.550 / .500).
+  - Neither share reaches .80 in 4 seeds; a_U is at most .50 in 3 seeds (167, 169, 170), one short of "does not".
+  - a_all rises in every seed (+.02 to +.23); a_U in 3 of 5.
+  - Failures (head seed 0) are both kinds: sulcal missed in 7–18 pairs (as in stage 271); temporal kept where only
+    one side holds it in 12–28 pairs. Exclusion reads: median .004–.12, 22–52% at .10 or more.
+  - I (InfoNCE alone) .44–.56 / .11–.27; F (untrained) .24–.31 / .00–.09: the alignment term still matters.
+- **Against the expectation:** R275a as expected; missing grew, but in g09's collapse, not sulcal or thickness;
+  R275b unresolved, not "does not".
+- **Plain reading:** dropping the residual makes the blocks local, as Codex's test assumes. On local blocks the
+  pairwise heads do better than on stage 171's but still fail on about half the pairs with a one-parcel factor,
+  by leaking temporal and missing sulcal. Removing the leak was necessary, not sufficient.

@@ -1,0 +1,12 @@
+ok    out/burden_feasibility_20261102/causal/stage267/warm.py is cee2a4d38d02
+ok    out/burden_feasibility_20261102/causal/stage277/bundle277.py is 5d61926d4a48
+ok    out/burden_feasibility_20261102/causal/stage96/nonlinear_complete.py is 741910a29996
+ok    out/burden_feasibility_20261102/causal/stage277/summary277.py is ebec44cd05b6
+ok    out/burden_feasibility_20261102/causal/stage277/describe277.py is 818a8b6fc3bc
+info  gate G2's reference out/burden_feasibility_20261102/causal/stage277/a8.json is 922259c0a0ba
+ok    train284.sh's ten commands are train277.sh's E8 command with only the seed and the name changed
+ok    seeds 16 17 18 19 20 21 22 23 24 25 
+ok    none of the ten runs, logs or bundles exists yet
+the trainer's command:
+/home/ng24/miniconda3/envs/monai_env/bin/python out/burden_feasibility_20261102/causal/stage267/warm.py out/burden_feasibility_20261102/bank_causal_nofield_fixedpos out/burden_feasibility_20261102/runs/ssl_aeenc_scanonly_t104_causal_nofield_fixedpos_codebatch_predict0_c8_20k_s16 cold 20000 2000 --pool tail --t1key t1_04 --backbone ae --cut-residual --code-batches 500 --code-neighbours 31 --jitter 2 --rotate 3 --patch-weight 0 --contrastive-loss-type infonce --predict-weight 0 --content-units 8 --seed 16
+GATE C PASSES

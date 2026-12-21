@@ -1,0 +1,145 @@
+Stage 278, part A: what each incomplete code lost (kernel readout, 1,000 test subjects; shares and R2 are the
+mean of the two views; deficit = the reference group's complete codes' mean R2 minus this code's)
+
+== main8recipe: 10 codes, 4 incomplete
+   main8recipe_s7       loses mainly burden                              shares: brain 0.00 ventr 0.35 burde 0.61 thick 0.00 tempo 0.02 lr 0.02 sulca 0.00 | below .40: 1/1 | deficits: ventricle +0.31, burden +0.29, thickness +0.05
+   main8recipe_s8       loses a mix (burden)                             shares: brain 0.00 ventr 0.11 burde 0.48 thick 0.08 tempo 0.00 lr 0.20 sulca 0.12 | below .40: 1/1 | deficits: lr +0.17, burden +0.13, thickness +0.10
+   main8recipe_s9       loses a mix (burden, sulcal)                     shares: brain 0.00 ventr 0.22 burde 0.49 thick 0.00 tempo 0.00 lr 0.00 sulca 0.28 | below .40: 1/1 | deficits: burden +0.26, sulcal +0.25, ventricle +0.17
+   main8recipe_s14      loses mainly burden                              shares: brain 0.00 ventr 0.07 burde 0.60 thick 0.03 tempo 0.01 lr 0.07 sulca 0.22 | below .40: 1/1 | deficits: burden +0.25, sulcal +0.19, lr +0.14
+   mean share   brain 0.00 ventr 0.19 burde 0.55 thick 0.03 tempo 0.01 lr 0.07 sulca 0.16
+   mean deficit brain +0.00 ventr +0.14 burde +0.23 thick +0.05 tempo +0.01 lr +0.08 sulca +0.13
+   counts: burden 2, mix 2
+
+== main8aninfonce: 10 codes, 3 incomplete
+   main8aninfonce_s9    loses mainly burden                              shares: brain 0.00 ventr 0.17 burde 0.74 thick 0.01 tempo 0.00 lr 0.00 sulca 0.08 | below .40: 1/0 | deficits: burden +0.15, sulcal +0.11, ventricle +0.09
+   main8aninfonce_s14   loses a mix (burden)                             shares: brain 0.01 ventr 0.07 burde 0.47 thick 0.12 tempo 0.06 lr 0.02 sulca 0.25 | below .40: 1/1 | deficits: sulcal +0.24, burden +0.21, thickness +0.17
+   main8aninfonce_s15   loses a mix (burden, ventricle)                  shares: brain 0.00 ventr 0.44 burde 0.49 thick 0.00 tempo 0.00 lr 0.00 sulca 0.06 | below .40: 1/1 | deficits: ventricle +0.34, burden +0.19, sulcal +0.08
+   mean share   brain 0.00 ventr 0.23 burde 0.57 thick 0.04 tempo 0.02 lr 0.01 sulca 0.13
+   mean deficit brain +0.00 ventr +0.18 burde +0.18 thick +0.08 tempo +0.06 lr +0.00 sulca +0.14
+   counts: mix 2, burden 1
+
+== main8euc: 10 codes, 3 incomplete
+   main8euc_s9          loses mainly burden                              shares: brain 0.00 ventr 0.19 burde 0.70 thick 0.02 tempo 0.00 lr 0.00 sulca 0.09 | below .40: 0/1 | deficits: burden +0.16, sulcal +0.10, ventricle +0.10
+   main8euc_s10         loses a mix (sulcal)                             shares: brain 0.01 ventr 0.01 burde 0.13 thick 0.19 tempo 0.17 lr 0.05 sulca 0.44 | below .40: 1/1 | deficits: sulcal +0.24, temporal +0.18, thickness +0.16
+   main8euc_s15         loses mainly burden                              shares: brain 0.00 ventr 0.36 burde 0.51 thick 0.00 tempo 0.00 lr 0.01 sulca 0.12 | below .40: 1/1 | deficits: ventricle +0.29, burden +0.23, sulcal +0.18
+   mean share   brain 0.00 ventr 0.19 burde 0.45 thick 0.07 tempo 0.06 lr 0.02 sulca 0.22
+   mean deficit brain +0.00 ventr +0.14 burde +0.15 thick +0.07 tempo +0.09 lr +0.03 sulca +0.17
+   counts: burden 2, mix 1
+
+== main8plain: 10 codes, 10 incomplete
+   main8plain_s6        loses a mix (sulcal, burden)                     shares: brain 0.00 ventr 0.12 burde 0.33 thick 0.00 tempo 0.04 lr 0.00 sulca 0.50 | below .40: 1/1 | deficits: sulcal +0.37, thickness +0.23, burden +0.17
+   main8plain_s7        loses mainly burden                              shares: brain 0.00 ventr 0.37 burde 0.61 thick 0.01 tempo 0.00 lr 0.00 sulca 0.01 | below .40: 2/2 | deficits: ventricle +0.37, sulcal +0.36, burden +0.34
+   main8plain_s8        loses a mix (ventricle, burden, sulcal)          shares: brain 0.00 ventr 0.40 burde 0.33 thick 0.01 tempo 0.00 lr 0.01 sulca 0.25 | below .40: 1/1 | deficits: ventricle +0.37, sulcal +0.34, thickness +0.24
+   main8plain_s9        loses mainly burden                              shares: brain 0.00 ventr 0.26 burde 0.58 thick 0.00 tempo 0.00 lr 0.00 sulca 0.16 | below .40: 1/1 | deficits: burden +0.31, sulcal +0.28, ventricle +0.27
+   main8plain_s10       loses mainly burden                              shares: brain 0.00 ventr 0.33 burde 0.61 thick 0.00 tempo 0.01 lr 0.01 sulca 0.04 | below .40: 1/1 | deficits: burden +0.33, ventricle +0.33, sulcal +0.22
+   main8plain_s11       loses mainly burden                              shares: brain 0.00 ventr 0.28 burde 0.69 thick 0.02 tempo 0.00 lr 0.00 sulca 0.00 | below .40: 2/2 | deficits: sulcal +0.41, burden +0.37, ventricle +0.29
+   main8plain_s12       loses a mix (ventricle, burden)                  shares: brain 0.00 ventr 0.41 burde 0.36 thick 0.00 tempo 0.00 lr 0.00 sulca 0.23 | below .40: 1/1 | deficits: ventricle +0.41, thickness +0.27, sulcal +0.22
+   main8plain_s13       loses a mix (burden, sulcal)                     shares: brain 0.00 ventr 0.24 burde 0.38 thick 0.02 tempo 0.01 lr 0.00 sulca 0.34 | below .40: 1/1 | deficits: sulcal +0.35, thickness +0.30, ventricle +0.30
+   main8plain_s14       loses mainly burden                              shares: brain 0.00 ventr 0.21 burde 0.52 thick 0.00 tempo 0.01 lr 0.00 sulca 0.26 | below .40: 1/1 | deficits: sulcal +0.38, burden +0.33, thickness +0.26
+   main8plain_s15       loses a mix (ventricle, burden)                  shares: brain 0.00 ventr 0.45 burde 0.45 thick 0.00 tempo 0.00 lr 0.00 sulca 0.09 | below .40: 2/1 | deficits: ventricle +0.44, sulcal +0.31, burden +0.26
+   mean share   brain 0.00 ventr 0.31 burde 0.48 thick 0.01 tempo 0.01 lr 0.00 sulca 0.19
+   mean deficit brain +0.10 ventr +0.32 burde +0.27 thick +0.25 tempo +0.08 lr +0.04 sulca +0.33
+   counts: mix 5, burden 5
+
+== main8plaineuc: 10 codes, 10 incomplete
+   main8plaineuc_s6     loses mainly burden                              shares: brain 0.00 ventr 0.26 burde 0.61 thick 0.01 tempo 0.00 lr 0.00 sulca 0.12 | below .40: 2/2 | deficits: sulcal +0.40, burden +0.39, thickness +0.30
+   main8plaineuc_s7     loses mainly burden                              shares: brain 0.00 ventr 0.37 burde 0.58 thick 0.00 tempo 0.00 lr 0.00 sulca 0.04 | below .40: 2/2 | deficits: ventricle +0.43, sulcal +0.37, burden +0.37
+   main8plaineuc_s8     loses a mix (sulcal, burden)                     shares: brain 0.01 ventr 0.20 burde 0.31 thick 0.03 tempo 0.01 lr 0.00 sulca 0.44 | below .40: 1/1 | deficits: sulcal +0.40, thickness +0.27, burden +0.23
+   main8plaineuc_s9     loses a mix (ventricle, burden)                  shares: brain 0.00 ventr 0.43 burde 0.37 thick 0.00 tempo 0.01 lr 0.00 sulca 0.19 | below .40: 1/1 | deficits: ventricle +0.47, sulcal +0.33, burden +0.29
+   main8plaineuc_s10    loses a mix (ventricle, burden)                  shares: brain 0.00 ventr 0.49 burde 0.38 thick 0.00 tempo 0.01 lr 0.01 sulca 0.11 | below .40: 1/1 | deficits: ventricle +0.47, sulcal +0.29, burden +0.25
+   main8plaineuc_s11    loses mainly ventricle                           shares: brain 0.00 ventr 0.52 burde 0.43 thick 0.01 tempo 0.00 lr 0.00 sulca 0.03 | below .40: 2/1 | deficits: ventricle +0.45, sulcal +0.33, thickness +0.25
+   main8plaineuc_s12    loses a mix (ventricle, burden)                  shares: brain 0.00 ventr 0.49 burde 0.38 thick 0.01 tempo 0.01 lr 0.00 sulca 0.12 | below .40: 1/1 | deficits: ventricle +0.48, burden +0.25, sulcal +0.22
+   main8plaineuc_s13    loses a mix (burden, ventricle)                  shares: brain 0.00 ventr 0.31 burde 0.44 thick 0.00 tempo 0.02 lr 0.00 sulca 0.23 | below .40: 1/1 | deficits: sulcal +0.34, ventricle +0.32, burden +0.27
+   main8plaineuc_s14    loses a mix (ventricle, burden)                  shares: brain 0.00 ventr 0.49 burde 0.45 thick 0.00 tempo 0.00 lr 0.00 sulca 0.05 | below .40: 1/1 | deficits: ventricle +0.44, thickness +0.25, burden +0.22
+   main8plaineuc_s15    loses a mix (ventricle, burden)                  shares: brain 0.01 ventr 0.47 burde 0.42 thick 0.02 tempo 0.01 lr 0.00 sulca 0.07 | below .40: 2/2 | deficits: ventricle +0.48, sulcal +0.41, thickness +0.30
+   mean share   brain 0.00 ventr 0.40 burde 0.44 thick 0.01 tempo 0.01 lr 0.00 sulca 0.14
+   mean deficit brain +0.12 ventr +0.40 burde +0.27 thick +0.25 tempo +0.08 lr +0.04 sulca +0.33
+   counts: mix 7, burden 2, ventricle 1
+
+== n20k: 10 codes, 6 incomplete
+   n20k_s6              loses mainly burden                              shares: brain 0.00 ventr 0.01 burde 0.98 thick 0.01 tempo 0.00 lr 0.00 sulca 0.01 | below .40: 1/1 | deficits: burden +0.68, brain -0.00, lr -0.01
+   n20k_s9              loses mainly burden                              shares: brain 0.00 ventr 0.02 burde 0.74 thick 0.00 tempo 0.00 lr 0.00 sulca 0.24 | below .40: 1/1 | deficits: burden +0.43, sulcal +0.21, temporal +0.01
+   n20k_s11             loses mainly sulcal                              shares: brain 0.00 ventr 0.06 burde 0.42 thick 0.02 tempo 0.00 lr 0.00 sulca 0.50 | below .40: 1/1 | deficits: sulcal +0.38, burden +0.22, ventricle +0.02
+   n20k_s12             loses mainly burden                              shares: brain 0.00 ventr 0.02 burde 0.97 thick 0.01 tempo 0.00 lr 0.00 sulca 0.01 | below .40: 1/1 | deficits: burden +0.69, sulcal +0.06, ventricle +0.04
+   n20k_s13             loses mainly burden                              shares: brain 0.00 ventr 0.03 burde 0.78 thick 0.05 tempo 0.06 lr 0.08 sulca 0.00 | below .40: 1/1 | deficits: burden +0.29, lr +0.08, temporal +0.07
+   n20k_s15             loses mainly burden                              shares: brain 0.00 ventr 0.00 burde 0.96 thick 0.00 tempo 0.00 lr 0.00 sulca 0.04 | below .40: 1/1 | deficits: burden +0.51, sulcal +0.05, temporal +0.02
+   mean share   brain 0.00 ventr 0.02 burde 0.81 thick 0.01 tempo 0.01 lr 0.01 sulca 0.13
+   mean deficit brain -0.00 ventr -0.00 burde +0.47 thick -0.01 tempo +0.02 lr +0.01 sulca +0.11
+   counts: burden 5, sulcal 1
+
+== main10: 15 codes, 0 incomplete
+
+== mainuni10: 5 codes, 5 incomplete
+   mainuni10_s36        loses a mix (burden, sulcal)                     shares: brain 0.01 ventr 0.24 burde 0.46 thick 0.02 tempo 0.01 lr 0.01 sulca 0.26 | below .40: 1/1 | deficits: sulcal +0.25, ventricle +0.22, burden +0.21
+   mainuni10_s37        loses a mix (burden, ventricle)                  shares: brain 0.00 ventr 0.38 burde 0.48 thick 0.02 tempo 0.01 lr 0.01 sulca 0.11 | below .40: 1/1 | deficits: ventricle +0.33, burden +0.21, thickness +0.19
+   mainuni10_s38        loses a mix (ventricle, burden)                  shares: brain 0.00 ventr 0.38 burde 0.36 thick 0.02 tempo 0.02 lr 0.00 sulca 0.22 | below .40: 1/1 | deficits: ventricle +0.27, sulcal +0.17, thickness +0.15
+   mainuni10_s39        loses a mix (burden, sulcal, ventricle)          shares: brain 0.00 ventr 0.26 burde 0.33 thick 0.06 tempo 0.02 lr 0.01 sulca 0.31 | below .40: 1/0 | deficits: thickness +0.17, sulcal +0.16, ventricle +0.16
+   mainuni10_s40        loses a mix (burden, ventricle)                  shares: brain 0.00 ventr 0.33 burde 0.41 thick 0.04 tempo 0.02 lr 0.00 sulca 0.20 | below .40: 1/1 | deficits: ventricle +0.26, sulcal +0.18, thickness +0.17
+   mean share   brain 0.00 ventr 0.32 burde 0.41 thick 0.03 tempo 0.02 lr 0.00 sulca 0.22
+   mean deficit brain +0.08 ventr +0.25 burde +0.14 thick +0.17 tempo +0.03 lr +0.02 sulca +0.18
+   counts: mix 5
+
+== quarter8: 5 codes, 5 incomplete
+   quarter8_s56         loses mainly burden                              shares: brain 0.00 ventr 0.29 burde 0.59 thick 0.01 tempo 0.00 lr 0.00 sulca 0.11 | below .40: 1/1 | deficits: ventricle +0.22, burden +0.19, sulcal +0.12
+   quarter8_s57         loses mainly burden                              shares: brain 0.00 ventr 0.38 burde 0.55 thick 0.02 tempo 0.00 lr 0.04 sulca 0.01 | below .40: 1/1 | deficits: ventricle +0.25, sulcal +0.10, burden +0.09
+   quarter8_s58         loses mainly burden                              shares: brain 0.00 ventr 0.25 burde 0.57 thick 0.02 tempo 0.00 lr 0.00 sulca 0.16 | below .40: 1/1 | deficits: burden +0.21, ventricle +0.18, sulcal +0.14
+   quarter8_s59         loses mainly sulcal                              shares: brain 0.01 ventr 0.06 burde 0.01 thick 0.13 tempo 0.11 lr 0.00 sulca 0.69 | below .40: 1/1 | deficits: sulcal +0.39, thickness +0.14, temporal +0.10
+   quarter8_s60         loses mainly burden                              shares: brain 0.00 ventr 0.24 burde 0.72 thick 0.01 tempo 0.01 lr 0.01 sulca 0.00 | below .40: 1/1 | deficits: burden +0.29, ventricle +0.19, thickness +0.15
+   mean share   brain 0.00 ventr 0.24 burde 0.49 thick 0.04 tempo 0.03 lr 0.01 sulca 0.19
+   mean deficit brain +0.00 ventr +0.17 burde +0.17 thick +0.08 tempo +0.03 lr +0.03 sulca +0.15
+   counts: burden 4, sulcal 1
+
+== quarter10: 10 codes, 2 incomplete
+   quarter10_s59        loses mainly burden                              shares: brain 0.00 ventr 0.12 burde 0.74 thick 0.03 tempo 0.00 lr 0.00 sulca 0.10 | below .40: 1/1 | deficits: burden +0.17, sulcal +0.07, ventricle +0.05
+   quarter10_s62        loses mainly burden                              shares: brain 0.01 ventr 0.11 burde 0.53 thick 0.14 tempo 0.01 lr 0.05 sulca 0.14 | below .40: 0/1 | deficits: thickness +0.10, lr +0.07, sulcal +0.07
+   mean share   brain 0.01 ventr 0.12 burde 0.64 thick 0.09 tempo 0.00 lr 0.02 sulca 0.12
+   mean deficit brain +0.00 ventr +0.06 burde +0.11 thick +0.06 tempo -0.02 lr +0.02 sulca +0.07
+   counts: burden 2
+
+== quarter11: 10 codes, 3 incomplete
+   quarter11_s56        loses mainly burden                              shares: brain 0.02 ventr 0.00 burde 0.62 thick 0.15 tempo 0.12 lr 0.02 sulca 0.06 | below .40: 1/1 | deficits: temporal +0.14, thickness +0.10, burden +0.09
+   quarter11_s62        loses mainly burden                              shares: brain 0.01 ventr 0.08 burde 0.81 thick 0.06 tempo 0.00 lr 0.01 sulca 0.03 | below .40: 0/1 | deficits: burden +0.09, ventricle +0.05, thickness +0.05
+   quarter11_s65        loses a mix (burden)                             shares: brain 0.02 ventr 0.03 burde 0.49 thick 0.17 tempo 0.18 lr 0.00 sulca 0.11 | below .40: 1/1 | deficits: temporal +0.18, thickness +0.08, burden +0.06
+   mean share   brain 0.01 ventr 0.04 burde 0.64 thick 0.13 tempo 0.10 lr 0.01 sulca 0.07
+   mean deficit brain +0.01 ventr +0.01 burde +0.08 thick +0.08 tempo +0.11 lr +0.02 sulca +0.02
+   counts: burden 2, mix 1
+
+== drawn12: 3 codes, 3 incomplete (no reference: shares only)
+   drawn12_s42          loses mainly sulcal                              shares: brain 0.00 ventr 0.00 burde 0.27 thick 0.01 tempo 0.04 lr 0.00 sulca 0.68 | below .40: 2/2
+   drawn12_s3           loses mainly sulcal                              shares: brain 0.00 ventr 0.04 burde 0.12 thick 0.05 tempo 0.04 lr 0.00 sulca 0.75 | below .40: 2/2
+   drawn12_s4           loses mainly sulcal                              shares: brain 0.00 ventr 0.00 burde 0.31 thick 0.04 tempo 0.03 lr 0.00 sulca 0.61 | below .40: 2/2
+   mean share   brain 0.00 ventr 0.02 burde 0.23 thick 0.03 tempo 0.03 lr 0.00 sulca 0.68
+   counts: sulcal 3
+
+== drawn13: 10 codes, 10 incomplete (no reference: shares only)
+   drawn13_s46          loses mainly sulcal                              shares: brain 0.01 ventr 0.01 burde 0.25 thick 0.08 tempo 0.04 lr 0.00 sulca 0.61 | below .40: 1/2
+   drawn13_s47          loses mainly sulcal                              shares: brain 0.01 ventr 0.02 burde 0.12 thick 0.10 tempo 0.03 lr 0.00 sulca 0.72 | below .40: 2/2
+   drawn13_s48          loses mainly sulcal                              shares: brain 0.01 ventr 0.00 burde 0.22 thick 0.13 tempo 0.03 lr 0.00 sulca 0.61 | below .40: 2/2
+   drawn13_s49          loses mainly sulcal                              shares: brain 0.00 ventr 0.00 burde 0.40 thick 0.05 tempo 0.02 lr 0.00 sulca 0.53 | below .40: 1/2
+   drawn13_s50          loses a mix (burden, ventricle)                  shares: brain 0.00 ventr 0.37 burde 0.45 thick 0.01 tempo 0.00 lr 0.01 sulca 0.16 | below .40: 2/2
+   drawn13_s51          loses a mix (sulcal, ventricle)                  shares: brain 0.01 ventr 0.25 burde 0.22 thick 0.14 tempo 0.02 lr 0.00 sulca 0.35 | below .40: 1/1
+   drawn13_s52          loses mainly sulcal                              shares: brain 0.00 ventr 0.03 burde 0.24 thick 0.01 tempo 0.03 lr 0.00 sulca 0.68 | below .40: 2/2
+   drawn13_s53          loses a mix (burden, ventricle)                  shares: brain 0.01 ventr 0.30 burde 0.36 thick 0.14 tempo 0.01 lr 0.00 sulca 0.17 | below .40: 1/1
+   drawn13_s54          loses a mix (sulcal, burden)                     shares: brain 0.01 ventr 0.05 burde 0.31 thick 0.16 tempo 0.02 lr 0.00 sulca 0.45 | below .40: 2/2
+   drawn13_s55          loses a mix (burden, sulcal)                     shares: brain 0.00 ventr 0.01 burde 0.49 thick 0.01 tempo 0.03 lr 0.00 sulca 0.46 | below .40: 2/2
+   mean share   brain 0.01 ventr 0.10 burde 0.31 thick 0.08 tempo 0.02 lr 0.00 sulca 0.48
+   counts: sulcal 5, mix 5
+
+== drawn14: 3 codes, 3 incomplete (no reference: shares only)
+   drawn14_s42          loses mainly sulcal                              shares: brain 0.00 ventr 0.03 burde 0.18 thick 0.03 tempo 0.03 lr 0.00 sulca 0.73 | below .40: 1/1
+   drawn14_s3           loses mainly burden                              shares: brain 0.00 ventr 0.01 burde 0.53 thick 0.02 tempo 0.01 lr 0.00 sulca 0.44 | below .40: 1/2
+   drawn14_s4           loses mainly sulcal                              shares: brain 0.00 ventr 0.02 burde 0.32 thick 0.06 tempo 0.04 lr 0.00 sulca 0.55 | below .40: 2/2
+   mean share   brain 0.00 ventr 0.02 burde 0.35 thick 0.03 tempo 0.03 lr 0.00 sulca 0.57
+   counts: sulcal 2, burden 1
+
+== drawn16: 3 codes, 3 incomplete (no reference: shares only)
+   drawn16_s42          loses mainly sulcal                              shares: brain 0.01 ventr 0.01 burde 0.31 thick 0.11 tempo 0.03 lr 0.00 sulca 0.52 | below .40: 1/1
+   drawn16_s3           loses mainly burden                              shares: brain 0.00 ventr 0.02 burde 0.75 thick 0.06 tempo 0.00 lr 0.00 sulca 0.17 | below .40: 1/1
+   drawn16_s4           loses mainly sulcal                              shares: brain 0.02 ventr 0.00 burde 0.02 thick 0.30 tempo 0.05 lr 0.00 sulca 0.60 | below .40: 1/1
+   mean share   brain 0.01 ventr 0.01 burde 0.36 thick 0.16 tempo 0.03 lr 0.00 sulca 0.43
+   counts: sulcal 2, burden 1
+
+Rule T1 (primary set: main8recipe, main8aninfonce, main8euc, n20k): 6 of 16 incomplete codes do not lose mainly burden: not one factor
+   primary set, mean share   brain 0.00 ventr 0.13 burde 0.63 thick 0.03 tempo 0.02 lr 0.03 sulca 0.15
+   primary set, mean deficit brain +0.00 ventr +0.09 burde +0.30 thick +0.04 tempo +0.04 lr +0.03 sulca +0.13
+   main8recipe's complete codes, mean R2 brain 0.98 ventr 0.86 burde 0.65 thick 0.86 tempo 0.92 lr 0.94 sulca 0.79

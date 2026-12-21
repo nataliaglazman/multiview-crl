@@ -1,0 +1,10 @@
+settings: {"brain": 1.0, "ventricle": 0.073, "burden": 1.0, "thickness": 1.0, "temporal": 1.0, "lr": 1.0, "sulcal": 1.0} radius None T1 value 0.4; 120 test subjects
+G2: a move of zero changes the scan by at most 0.0e+00; fewest subjects kept 119
+part        E T1      E FLAIR   E (smaller)   N T1    N FLAIR   peak T1 / FLAIR   kept
+ventricle       2.06      0.35        0.35        0        0     0.00 / 0.00      120
+burden          0.90      2.22        0.90      208      208     0.08 / 0.14      120
+sulcal         26.55    102.53       26.55     3685     3909     0.18 / 0.35      120
+temporal      113.11     91.70       91.70      735     1159     0.63 / 0.59      120
+thickness     615.67    508.66      508.66     3468     4194     0.65 / 0.65      120
+lr           1415.27   1662.45     1415.27     8110     7206     0.69 / 0.73      120
+brain        3357.35   3797.58     3357.35    15270    14026     0.76 / 0.83      119

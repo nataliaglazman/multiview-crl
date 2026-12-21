@@ -1,6 +1,6 @@
 # Stage 278: which own part does an incomplete code lose, and does it follow the part's image effect?
 
-Rules written 20 Dec 2026 about 18:30, before any of this stage's results (desktop session 59d6bc17). No training.
+Rules written 20 Dec 2026 at 18:15, before any of this stage's results (desktop session 59d6bc17). No training.
 The user: "let's do both. i want to find a more general rule for when these features disappear and show that it can
 happen to any localised feature". "Both" is this tally and stage 279's new banks.
 
@@ -96,6 +96,65 @@ happen to any localised feature". "Both" is this tally and stage 279's new banks
 - A mix can be one direction lost that happens to lie between two parts, not two parts lost.
 - Seven parts in one generator stay seven points. Part B can only say whether the image effect is a usable measure
   for stage 279, not prove a rule.
+
+## Readings (20 Dec, 18:33; the tally ran 18:16–18:24, the image effect 18:28–18:30; the rules above were not changed)
+
+### Part A: what the incomplete codes lost
+
+- **Gate G1 passes.** All 124 codes repeat their stored last and pair values (largest gap 1.8e-12) and verdicts.
+- **Rule T1: not one factor**, as expected and as narrowly: 6 of the 16 primary incomplete codes do not lose mainly
+  burden's own part.
+  - Read plainly, burden is still in almost every one. It takes the largest share of the lost direction in 14 of 16
+    and at least .42 in 15 of 16. Four of the six are mixes with burden at .47–.49.
+  - Two codes lose mainly something else, both sulcal's own part: `n20k_s11` (sulcal .50, burden .42) and
+    `main8euc_s10` (sulcal .44, thickness .19, temporal .17, burden .13), the one code that fails without burden.
+  - Mean share over the 16: burden .63, sulcal .15, ventricle .13, every other part .03 or less.
+  - Mean deficit: burden .30, sulcal .13, ventricle .09, thickness .04, temporal .04, left–right .03, brain .00.
+- **Three parts are ever lost, not one and not seven** (described; all 70 incomplete codes, every bank and recipe).
+  - The largest share is burden's in 41 codes, sulcal's in 19 and the ventricle's in 10. It is never brain's,
+    thickness's, temporal's or left–right's.
+  - The largest share each part takes in any code: burden .98, sulcal .75, ventricle .52; thickness .30,
+    left–right .20, temporal .18, brain .02.
+- **Which of the three depends on the setting** (described).
+  - Plain InfoNCE without code batches, 8 units (20 codes, all incomplete): the ventricle's mean share is .31–.40
+    beside burden's .44–.48; 12 mixes, 7 mainly burden, 1 mainly ventricle.
+  - Drawn bank, where the lesion's place is drawn per subject (19 codes, all incomplete): mainly sulcal in 12,
+    mainly burden in 2, a mix in 5.
+  - 20,000 training subjects: the cleanest loss. Burden's share is .74–.98 in five of six, and no other part has a
+    deficit except sulcal (.11).
+
+### Part B: image effect
+
+- **Gate G2 passes.** A move of zero changes no voxel. 117–120 of 120 subjects kept per part (three redrawn under
+  brain's and the ventricle's moves, one under left–right's).
+  - A first try on four subjects dropped one subject for every part: the dataset remembers a redraw, so one part's
+    redraw carried over to the next. `effect.py` now restores the remembered draw before every move. This was fixed
+    before the 120-subject run.
+- **E per own part (T1 / FLAIR; the part's value is the smaller):** burden 0.89 / 2.21, sulcal 26.5 / 102.0,
+  ventricle 102.0 / 29.2, temporal 110.3 / 90.9, thickness 598 / 514, left–right 1,384 / 1,649, brain 3,331 / 3,941.
+- **Rule T2a: burden is the weakest by image effect**, 30 times below the next part (expected "several times").
+- **Rule T2b: loss follows image effect.** Rank correlation between E and the mean deficit −.96 (seven points).
+  The order by E is burden, sulcal, ventricle, temporal, thickness, left–right, brain; the order by deficit is the
+  same but for a tie between temporal and thickness.
+- **Described.**
+  - The three parts that ever take the largest share of a lost direction are the three with the smallest E.
+  - Complete codes read the small-effect parts worse too: E against their mean R² per part, rank correlation +.89.
+  - Extent N in voxels (smaller view): burden 208, ventricle 720, temporal 751, thickness 3,490, sulcal 3,734,
+    left–right 7,287, brain 14,232. Its rank correlation with the deficit is −.75, weaker than E's. The two parts
+    that separate the measures: sulcal is spread over 3,700 voxels and is the second most lost; temporal covers 750
+    voxels and is held. So the expectation that the temporal region would be among the least extended was right, and
+    it does not matter.
+
+### What the stage says
+
+- The loss is not specific to burden: the sulcal part and the ventricle's part are lost too, and which one depends
+  on the bank and the recipe.
+- A candidate rule, for stage 279 to test: **at the matched width the part left out is the one whose own noise
+  changes the scan least (smallest E). How local the feature is does not decide it.** Local features are lost because
+  a small region usually means a small change.
+- What this stage cannot say. It is seven points in one generator, and E was not varied: burden differs from the
+  other parts in more than E (one small sphere inside white matter, darker than it in T1 and brighter in FLAIR). Stage 279 varies E on other
+  parts with the latents and the graph unchanged.
 
 ## Files
 
