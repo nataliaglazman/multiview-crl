@@ -4,6 +4,9 @@ Started 6 Dec 2026 (session multiview-crl-e0) as the first step of "freeze the c
 number is `out/burden_feasibility_20261102/HANDOFF.md` (sections 1, 4–6, by stage). This file is a list to agree on,
 not the paper text. `paper/EVIDENCE.md` is the ledger of the older draft (`draft.tex`, a different framing).
 
+Updated 24 Dec 2026 from the stages committed on this branch, which end at 298: C4 extended, C6, C7 and L5 added, a new
+"Waiting for a committed source" section. In those rows "the recipe" is the encoder used for C1–M7, trained for 20,000 steps.
+
 **Status:** FROZEN = the evidence is in and the claim can be written now. PENDING = waits on a running or proposed
 stage. LIMIT = stated in the paper as a limit. DESCRIBED = reported as a description, because its rule was unresolved
 or written after the values were seen. NOT CLAIMED = kept out of the paper's claims.
@@ -27,8 +30,11 @@ or written after the values were seen. NOT CLAIMED = kept out of the paper's cla
 | C1 | At the matched width the recipe is complete in only about half of runs, and which seeds succeed is a lottery that the GPU type changes. | Non-linear: 6 of 10 (9 of 15 over all codes; stage 116). Linear: 3 of 5 (PC, stage 64) and 5 of 10 (A100, stage 76 B). Items 50, 51, 58, 61. | FROZEN |
 | C2 | A failure costs the causal outputs. | Effect bias .115 / .113 for failures against .067 / .057 for complete codes (rbf learner; tabular covariates alone .60). Image–tabular discovery F1 .09–.11 lower (stage 95, 15 codes). | FROZEN |
 | C3 | What a failing code loses, and to what: one factor's own direction (usually in the ventricle–burden plane), with that unit spent on a curve, a non-linear function of factors the code already holds. Wider codes put every extra unit into curves, never style. Standard collapse checks cannot see the failure. | Items 46, 56, 58, 63, 64. TwoNN of 16-unit codes 6.36 against the factors' 6.37. No style at any width (items 23, 63). Complete and failing codes have the same covariance spectra (stage 135). | FROZEN |
-| C4 | No change to training makes the matched width reliable. | Code-batch variants, prediction weight, a compressed start, a harmonic penalty, temperature, projector heads, a sufficiency term, a frozen backbone (items 49–69). AnInfoNCE and a Euclidean loss 7 of 10 each, non-linear (stages 100, 111). Without code batches, plain InfoNCE and the Euclidean loss are 0 of 10 each (stages 110, 111). Longer training repaired one of two seeds; the other still fails at 20× the recipe, where its creep has stopped (stages 86, 86b, 93, 103). | FROZEN. One bank, 5–10 seeds per variant: say so |
+| C4 | No change to training makes the matched width reliable. | Code-batch variants, prediction weight, a compressed start, a harmonic penalty, temperature, projector heads, a sufficiency term, a frozen backbone (items 49–69). AnInfoNCE and a Euclidean loss 7 of 10 each, non-linear (stages 100, 111). Without code batches, plain InfoNCE and the Euclidean loss are 0 of 10 each (stages 110, 111). Longer training repaired one of two seeds; the other still fails at 20× the recipe, where its creep has stopped (stages 86, 86b, 93, 103). Ten times the training subjects: 4 of 10 at 20,000 steps, 7 of 10 at 200,000 (stages 250, 259). A different, plainer network on the scan alone: 16 of 20, unresolved by its rule and not clearly above the recipe's 6 of 10 (p = .38; stages 277, 284). | FROZEN for the recipe. One bank, 5–10 seeds per variant: say so. The plainer network is UNRESOLVED: neither reliable nor shown to be unreliable |
 | C5 | A failure detector at the matched width only (ρ1). | Failures read higher in 69 of 69 pairs at 8 units; 7 of 10 at 9–10 units. Training on ρ1 lowers it without fixing the code (items 59–61, 65, 67). | FROZEN as a minor tool, with its limits |
+
+| C6 | With the recipe, a shared factor drawn weakly enough is lost at the matched width and with two spare units, although the scans still show it. | Sulcal width at × 0.05: its own part is held in 0 of 10 codes at 8 units and 0 of 10 at 10, while a supervised reader finds it in the scans at .56 / .77. Burden, with an equal image effect, is held in 20 of 20 (stage 279). A second, weak spot is only partly lost: held in 1 of 10 at 9 units and 4 of 10 at 11, against 10 of 10 at both widths when drawn strongly (stage 283). | FROZEN for the recipe at 20,000 steps only. LIMIT: name the network and the training length wherever this is quoted. Do not write it as a property of contrastive training, or as true of every faint factor (see "Waiting for a committed source") |
+| C7 | Weakening a factor raises the effect bias more when the factor is a confounder than when it is irrelevant, and supplying its true value removes the extra bias. | Stage 283's spot, 9 units, weak against strong: extra bias +.055 [.045, .064] / +.053 [.043, .064]; with the true spot supplied +.0002 / +.0005. At 11 units +.041 / +.039. When the spot is irrelevant the gap is −.005 / −.006, but its FLAIR interval crosses the ±.02 band, so "no cost" is not shown (stage 298). | FROZEN. The spot is linked to no other factor; a linked factor is a separate test (stage 303, below) |
 
 ## Construction: identify wide, chart narrow
 
@@ -78,14 +84,33 @@ or written after the values were seen. NOT CLAIMED = kept out of the paper's cla
   crop leaks brain size (R² .53) and the ventricle crop leaks brain (.16).
 - **L4. ADNI has no factors,** so there is no completeness count on real data; only anchors (A1–A3).
 
+- **L5. Spare width helps less once an eighth, independent factor is added.** Codes are complete in 2 of 20 at 9 units and 8 of 20 at
+  11 (p = .032), against 6 of 10 and 15 of 15 with seven factors (stage 283).
+
 ## Not claimed
 
+- That contrastive training always loses faint factors. C6 is about one recipe at 20,000 steps.
 - The Gaussian spectral ranking account of failures (S1: every code complete).
 - The linear hold rule as a headline (described only).
 - The protocol-path confounding task (stage 128: its calibration failed, so it was a design failure).
 - Training at 2 mm (stages 130–131): no gain on thickness or the hippocampus (rule T unresolved by the letter: FLAIR hippocampus −.05, every 2 mm seed below every 3 mm seed); WMH rises +.06 / +.08, described only; 4× the compute. Rule K keeps; the replica of stage 105 is exact. On own parts (stage 140) the 2 mm codes gain +.024 [+.011, +.037] (unresolved; every seed apart; the 2 mm image reads no more than the 3 mm one), and wmh's own part from T1 rises only to .05 (unresolved), so 2 mm does not make the lesion's own part shared. The user chose a 2 mm autoencoder anyway (stage 144): at 2 mm it misses no more of the contrastive content (code-to-code gap +.140 at 3 mm, +.069 at 2 mm, because the 2 mm seeds agree less; what other seeds add beyond it is .16 at both), does not fall behind on own parts (D −.008), and the joint clinical readout stays near 0; every subject's FLAIR is 3D. The gate proposes no 1 mm.
 - Plasma-marker links as evidence for contrastive training (A6).
 - That contrastive training keeps real anatomy's own parts better than reconstruction (A3d: parity on ADNI).
+
+## Waiting for a committed source
+
+These bear on the claims above, but their notes and results are not committed here. No outcome is given, and none should be
+quoted as a claim until its source is committed.
+
+| Stage | Question | What it touches |
+|---|---|---|
+| 295 | As sulcal width is dimmed in steps, when does the recipe stop learning it? (Its rules are committed, its results are not.) | C6: the strength at which the loss begins |
+| 326, pilots | Does the plainer network also lose dimmed sulcal width (40%, 20%, 10% strength), and does longer training matter? | C6: whether the loss belongs to one network and one training length |
+| 326, main test | Do 16 regions fixed in advance bring back a faint factor? **Still running.** | Any claim that training on regions helps |
+| 302 | Does a region placed on a faint spot bring it back? | The same |
+| 303 | Does losing a factor that is linked to others cost the bias that a simple rule predicts? | C2, C7 |
+| 331 | On ADNI, which code gives the better causal graph: contrastive, autoencoder or 16 regions? Treatment and outcome are simulated. | A4 |
+| 330 | Do 1 mm regional networks read more than 2 mm ones, and why? | The ADNI section (no row yet) |
 
 ## Open before writing
 
