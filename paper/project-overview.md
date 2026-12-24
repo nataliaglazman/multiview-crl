@@ -18,8 +18,9 @@ Where it stands:
 1. At the matched width (8 units for 7 factors) the code keeps all seven factors in 6 of 10 runs. No change to the
    loss, the schedule or the amount of data makes this reliable.
 2. Two spare units do make it reliable (15 of 15 at 10 units). An autoencoder never keeps all seven (0 of 10).
-3. Only three factors are ever lost: lesion burden, sulcal width and the ventricle. A feature made weak enough is lost
-   at any width.
+3. On the main bank only three factors are ever lost: lesion burden, sulcal width and the ventricle. With the recipe
+   encoder, sulcal width drawn at × 0.05 is lost at both widths tested. Whether another network or longer training loses
+   it too is a separate question (see `CLAIMS.md`, C6).
 4. Losing a factor raises the bias of a downstream treatment-effect estimate from .067 / .057 to .115 / .113.
 5. Being tested now: whether an encoder trained on one brain region recovers a weak local feature that the whole-brain
    encoder drops.
@@ -251,7 +252,9 @@ All numbers are on the main synthetic bank unless stated.
   sulcal width in 19 and on the ventricle in 10, never on another factor.
 - Among the seven factors, loss follows image effect (rank correlation −.96).
 
-### 3. Weak features are lost at any width
+### 3. The recipe encoder loses weak features, even with spare units
+
+All rows are the recipe encoder at 20,000 steps.
 
 | Bank | Weak feature | Held at the matched width | Held with two spare units |
 |---|---|---|---|
@@ -273,6 +276,8 @@ All numbers are on the main synthetic bank unless stated.
 - Discovery F1 on image–tabular edges is .09 to .11 lower for incomplete codes.
 - The autoencoder is worse on both: bias .19 to .21 against .07 to .09, and F1 .59 to .62 against .92 to .95. The gap
   is missing content, not style: given the true factors the two match, and burden alone explains .55 to .59 of it.
+- Weakening the second spot costs more when the spot is a confounder than when it is not: +.055 / +.053 of extra bias at
+  9 units. Supplying the true spot removes it (stage 298).
 
 ### 5. A complete wide code can be brought down to the number of factors
 
@@ -333,7 +338,7 @@ Two experiments carry the next claim: whole-brain codes lose weak features, and 
   does contain it. A region arm counts as trained only if it also holds brain size in at least 8 of 10 codes.
 - **Known so far.** The recipe encoder on the same bank holds the spot in 1 of 10 codes at 9 units and 4 of 10 at 11.
 
-### Feature-strength sweep (designed, not started)
+### Feature-strength sweep (stage 295; results not committed here)
 
 - **Question.** As a feature grows from too weak to learn to full strength, when does the code start to hold it, does
   spare width help, and which factor does the matched-width code drop?
@@ -345,8 +350,6 @@ Two experiments carry the next claim: whole-brain codes lose weak features, and 
 
 ### Also running
 
-- **Causal cost of a weak feature.** Does weakening the spot raise the bias of a treatment-effect estimate more when
-  the spot is a confounder than when it is not?
 - **Network control for the regional comparison.** The two lesion parcels retrained with the plain encoder, to
   separate the effect of the region from the effect of the network.
 - **ADNI width comparison.** The 512-unit contrastive model retrained at 256 down to 8 units, beside the autoencoder
