@@ -1,0 +1,199 @@
+aa1 HOLDS (1 mm holds, 2 mm holds)
+aa2 HOLDS: codes, one scan says the other's side: 1 mm +0.034 [+0.026, +0.042] (+0.031, +0.030, +0.022, +0.040, +0.054, +0.024); 2 mm +0.046 [+0.038, +0.055] (+0.046, +0.047, +0.046)
+aa3 HOLDS: inside, both scans, mean of the sides, 2 mm: +0.101 [+0.090, +0.113] (+0.105, +0.111, +0.087)
+aa4 HOLDS: inside, one scan says the other's side, 2 mm: +0.051 [+0.045, +0.058] (+0.052, +0.055, +0.047)
+known numbers, nothing taken out, usual reader, 272 people: the layer's readings come out again within 4.0e-05
+
+READING 1: 792 people with every column, 60 columns; scored on 219 of the 272. R2 of the 253 measures: nothing taken out | scanner in the model (repaired reader): T1, FLAIR, both; each copy, both scans
+1 mm, contrastive, code: 0.238, 0.234, 0.236 | 0.159, 0.160, 0.154; 0.158 0.143 0.161 0.163 0.153 0.147
+1 mm, autoencoder, code: 0.193, 0.205, 0.228 | 0.120, 0.136, 0.148; 0.152 0.139 0.152 0.148 0.148 0.149
+1 mm, untrained, code: 0.095, 0.094, 0.119 | 0.041, 0.038, 0.052; 0.037 0.061 0.045 0.065 0.059 0.045
+1 mm, contrastive, inside: 0.287, 0.258, 0.294 | 0.206, 0.182, 0.212; 0.217 0.206 0.208 0.217 0.224 0.199
+1 mm, autoencoder, inside: 0.226, 0.212, 0.249 | 0.154, 0.147, 0.172; 0.180 0.165 0.165 0.176 0.181 0.162
+1 mm, untrained, inside: 0.219, 0.195, 0.237 | 0.143, 0.131, 0.162; 0.154 0.157 0.163 0.167 0.175 0.157
+2 mm, contrastive, code: 0.240, 0.228, 0.241 | 0.156, 0.152, 0.155; 0.154 0.159 0.152
+2 mm, autoencoder, code: 0.189, 0.201, 0.225 | 0.118, 0.135, 0.148; 0.153 0.145 0.146
+2 mm, untrained, code: 0.095, 0.097, 0.118 | 0.041, 0.042, 0.053; 0.040 0.068 0.051
+2 mm, contrastive, inside: 0.274, 0.240, 0.280 | 0.194, 0.167, 0.200; 0.202 0.201 0.196
+2 mm, autoencoder, inside: 0.206, 0.204, 0.231 | 0.136, 0.143, 0.156; 0.160 0.153 0.156
+2 mm, untrained, inside: 0.213, 0.190, 0.232 | 0.133, 0.124, 0.155; 0.149 0.154 0.161
+  1 mm, inside, contrastive minus autoencoder, T1: nothing taken out +0.060 [+0.049, +0.074]; scanner in the model +0.052 [+0.037, +0.071], pairs +0.050, +0.054, +0.046, +0.054, +0.066, +0.045
+  1 mm, inside, contrastive minus autoencoder, FLAIR: nothing taken out +0.046 [+0.037, +0.056]; scanner in the model +0.035 [+0.025, +0.046], pairs +0.031, +0.037, +0.042, +0.035, +0.031, +0.035
+  1 mm, inside, contrastive minus autoencoder, both scans: nothing taken out +0.044 [+0.032, +0.057]; scanner in the model +0.040 [+0.027, +0.055], pairs +0.036, +0.041, +0.043, +0.041, +0.043, +0.037
+  1 mm, inside, contrastive minus untrained, T1: nothing taken out +0.068 [+0.053, +0.080]; scanner in the model +0.063 [+0.050, +0.074], pairs +0.080, +0.060, +0.061, +0.063, +0.068, +0.048
+  1 mm, inside, contrastive minus untrained, FLAIR: nothing taken out +0.062 [+0.047, +0.076]; scanner in the model +0.051 [+0.036, +0.064], pairs +0.063, +0.045, +0.053, +0.050, +0.052, +0.046
+  1 mm, inside, contrastive minus untrained, both scans: nothing taken out +0.057 [+0.042, +0.069]; scanner in the model +0.049 [+0.036, +0.061], pairs +0.062, +0.049, +0.045, +0.049, +0.049, +0.043
+  1 mm, code, contrastive minus autoencoder, T1: nothing taken out +0.046 [+0.031, +0.059]; scanner in the model +0.039 [+0.025, +0.052], pairs +0.047, +0.032, +0.041, +0.045, +0.042, +0.029
+  1 mm, code, contrastive minus autoencoder, FLAIR: nothing taken out +0.028 [+0.020, +0.038]; scanner in the model +0.024 [+0.014, +0.034], pairs +0.019, +0.020, +0.028, +0.029, +0.028, +0.020
+  1 mm, code, contrastive minus autoencoder, both scans: nothing taken out +0.008 [-0.001, +0.016]; scanner in the model +0.006 [-0.004, +0.016], pairs +0.006, +0.004, +0.010, +0.015, +0.005, -0.002
+  1 mm, code, contrastive minus untrained, T1: nothing taken out +0.144 [+0.127, +0.157]; scanner in the model +0.118 [+0.102, +0.131], pairs +0.144, +0.099, +0.126, +0.111, +0.108, +0.121
+  1 mm, code, contrastive minus untrained, FLAIR: nothing taken out +0.140 [+0.123, +0.155]; scanner in the model +0.122 [+0.105, +0.136], pairs +0.131, +0.102, +0.137, +0.120, +0.132, +0.110
+  1 mm, code, contrastive minus untrained, both scans: nothing taken out +0.117 [+0.103, +0.129]; scanner in the model +0.102 [+0.087, +0.114], pairs +0.121, +0.083, +0.116, +0.098, +0.095, +0.101
+  2 mm, inside, contrastive minus autoencoder, T1: nothing taken out +0.069 [+0.058, +0.083]; scanner in the model +0.058 [+0.044, +0.076], pairs +0.056, +0.062, +0.055
+  2 mm, inside, contrastive minus autoencoder, FLAIR: nothing taken out +0.037 [+0.024, +0.051]; scanner in the model +0.025 [+0.012, +0.040], pairs +0.025, +0.029, +0.020
+  2 mm, inside, contrastive minus autoencoder, both scans: nothing taken out +0.049 [+0.040, +0.061]; scanner in the model +0.043 [+0.031, +0.061], pairs +0.041, +0.048, +0.041
+  2 mm, inside, contrastive minus untrained, T1: nothing taken out +0.062 [+0.049, +0.074]; scanner in the model +0.061 [+0.048, +0.073], pairs +0.068, +0.061, +0.054
+  2 mm, inside, contrastive minus untrained, FLAIR: nothing taken out +0.050 [+0.036, +0.062]; scanner in the model +0.043 [+0.028, +0.056], pairs +0.050, +0.042, +0.038
+  2 mm, inside, contrastive minus untrained, both scans: nothing taken out +0.048 [+0.036, +0.058]; scanner in the model +0.045 [+0.032, +0.056], pairs +0.052, +0.047, +0.036
+  2 mm, code, contrastive minus autoencoder, T1: nothing taken out +0.052 [+0.035, +0.066]; scanner in the model +0.038 [+0.024, +0.051], pairs +0.037, +0.048, +0.030
+  2 mm, code, contrastive minus autoencoder, FLAIR: nothing taken out +0.027 [+0.018, +0.036]; scanner in the model +0.017 [+0.007, +0.027], pairs +0.013, +0.018, +0.019
+  2 mm, code, contrastive minus autoencoder, both scans: nothing taken out +0.016 [+0.005, +0.027]; scanner in the model +0.007 [-0.004, +0.018], pairs +0.001, +0.014, +0.007
+  2 mm, code, contrastive minus untrained, T1: nothing taken out +0.146 [+0.127, +0.164]; scanner in the model +0.115 [+0.097, +0.129], pairs +0.126, +0.108, +0.110
+  2 mm, code, contrastive minus untrained, FLAIR: nothing taken out +0.131 [+0.112, +0.148]; scanner in the model +0.110 [+0.094, +0.123], pairs +0.121, +0.094, +0.115
+  2 mm, code, contrastive minus untrained, both scans: nothing taken out +0.123 [+0.107, +0.139]; scanner in the model +0.102 [+0.087, +0.115], pairs +0.114, +0.091, +0.102
+smallest penalty wins, share of targets (all sets, mean and highest): nothing taken out: 0.002, 0.057; scanner in the model: 0.000, 0.002; smallest 1 - share - leverage -0.0000
+scrambled people, mean R2, both scans: 2 mm inside: nothing taken out -0.008, scanner in the model -0.021; 2 mm code: nothing taken out -0.007, scanner in the model -0.010; 1 mm code: nothing taken out -0.007, scanner in the model -0.014; 1 mm inside: nothing taken out -0.009, scanner in the model -0.022
+
+READING 2: 431 people; 2 of them from a site without training people. Groups: agreement above .8 | .6 to .8 | .4 to .6 | .2 to .4 | below .2
+share of the spread that site and protocol explain, T1's side: training people 0.100 | 0.120 | 0.102 | 0.093 | 0.085; new people -0.021 | -0.008 | -0.036 | -0.054 | -0.046
+share of the spread that site and protocol explain, FLAIR's side: training people 0.085 | 0.104 | 0.080 | 0.074 | 0.066; new people -0.013 | -0.013 | -0.027 | -0.041 | -0.036
+straight-line agreement of the two sides, new people, nothing taken out: 0.923 | 0.790 | 0.654 | 0.481 | 0.182
+straight-line agreement of the two sides, new people, site and protocol out: 0.920 | 0.784 | 0.653 | 0.491 | 0.185
+known numbers, nothing taken out: parts R and Y come out again within 0.0005
+OTHER, 1 mm, contrastive, code, nothing taken out: 0.769 | 0.424 | 0.128 | 0.019 | 0.003; 0.133, 0.127, 0.125, 0.129, 0.135, 0.121
+OTHER, 1 mm, contrastive, code, site and protocol out: 0.710 | 0.361 | 0.102 | 0.016 | 0.001; 0.106, 0.100, 0.099, 0.102, 0.106, 0.097
+OTHER, 1 mm, autoencoder, code, nothing taken out: 0.743 | 0.355 | 0.092 | 0.011 | 0.005; 0.099, 0.095, 0.102, 0.086, 0.074, 0.096
+OTHER, 1 mm, autoencoder, code, site and protocol out: 0.686 | 0.303 | 0.068 | 0.007 | 0.003; 0.074, 0.071, 0.077, 0.062, 0.052, 0.073
+OTHER, 1 mm, untrained, code, nothing taken out: 0.362 | 0.075 | 0.027 | 0.014 | 0.023; 0.018, 0.036, 0.023, 0.031, 0.021, 0.036
+OTHER, 1 mm, untrained, code, site and protocol out: 0.326 | 0.063 | 0.019 | 0.011 | 0.020; 0.012, 0.027, 0.016, 0.020, 0.014, 0.027
+OTHER, 1 mm, contrastive, inside, nothing taken out: 0.771 | 0.391 | 0.124 | 0.021 | 0.007; 0.126, 0.125, 0.122, 0.121, 0.125, 0.122
+OTHER, 1 mm, contrastive, inside, site and protocol out: 0.714 | 0.331 | 0.093 | 0.014 | 0.005; 0.095, 0.095, 0.093, 0.090, 0.093, 0.093
+OTHER, 1 mm, autoencoder, inside, nothing taken out: 0.729 | 0.310 | 0.081 | 0.006 | 0.003; 0.093, 0.079, 0.082, 0.084, 0.074, 0.077
+OTHER, 1 mm, autoencoder, inside, site and protocol out: 0.670 | 0.259 | 0.058 | 0.001 | 0.001; 0.068, 0.055, 0.057, 0.060, 0.051, 0.055
+OTHER, 1 mm, untrained, inside, nothing taken out: 0.695 | 0.310 | 0.112 | 0.028 | 0.029; 0.094, 0.117, 0.107, 0.120, 0.109, 0.124
+OTHER, 1 mm, untrained, inside, site and protocol out: 0.644 | 0.267 | 0.088 | 0.021 | 0.025; 0.074, 0.092, 0.085, 0.095, 0.085, 0.099
+OTHER, 2 mm, contrastive, code, nothing taken out: 0.767 | 0.424 | 0.140 | 0.022 | 0.004; 0.142, 0.138, 0.141
+OTHER, 2 mm, contrastive, code, site and protocol out: 0.710 | 0.359 | 0.111 | 0.018 | 0.002; 0.113, 0.108, 0.112
+OTHER, 2 mm, autoencoder, code, nothing taken out: 0.728 | 0.338 | 0.086 | 0.013 | 0.004; 0.089, 0.082, 0.089
+OTHER, 2 mm, autoencoder, code, site and protocol out: 0.672 | 0.287 | 0.064 | 0.009 | 0.003; 0.067, 0.060, 0.066
+OTHER, 2 mm, untrained, code, nothing taken out: 0.374 | 0.078 | 0.028 | 0.018 | 0.029; 0.022, 0.031, 0.030
+OTHER, 2 mm, untrained, code, site and protocol out: 0.339 | 0.066 | 0.020 | 0.014 | 0.025; 0.016, 0.022, 0.022
+OTHER, 2 mm, contrastive, inside, nothing taken out: 0.771 | 0.388 | 0.131 | 0.024 | 0.010; 0.134, 0.135, 0.125
+OTHER, 2 mm, contrastive, inside, site and protocol out: 0.713 | 0.328 | 0.101 | 0.016 | 0.007; 0.103, 0.105, 0.097
+OTHER, 2 mm, autoencoder, inside, nothing taken out: 0.718 | 0.290 | 0.072 | 0.003 | 0.002; 0.073, 0.071, 0.072
+OTHER, 2 mm, autoencoder, inside, site and protocol out: 0.662 | 0.245 | 0.050 | -0.001 | -0.000; 0.051, 0.050, 0.050
+OTHER, 2 mm, untrained, inside, nothing taken out: 0.694 | 0.302 | 0.105 | 0.030 | 0.033; 0.103, 0.113, 0.100
+OTHER, 2 mm, untrained, inside, site and protocol out: 0.642 | 0.259 | 0.083 | 0.023 | 0.029; 0.081, 0.090, 0.080
+T1 to FLAIR, 1 mm, contrastive, code, nothing taken out: 0.767 | 0.419 | 0.134 | 0.020 | 0.003; 0.135, 0.130, 0.133, 0.133, 0.143, 0.129
+T1 to FLAIR, 1 mm, contrastive, code, site and protocol out: 0.710 | 0.352 | 0.110 | 0.017 | 0.001; 0.111, 0.108, 0.108, 0.109, 0.118, 0.107
+T1 to FLAIR, 1 mm, autoencoder, code, nothing taken out: 0.730 | 0.345 | 0.081 | 0.011 | 0.004; 0.084, 0.083, 0.090, 0.072, 0.067, 0.088
+T1 to FLAIR, 1 mm, autoencoder, code, site and protocol out: 0.674 | 0.290 | 0.061 | 0.007 | 0.003; 0.064, 0.063, 0.071, 0.052, 0.047, 0.066
+T1 to FLAIR, 1 mm, untrained, code, nothing taken out: 0.368 | 0.074 | 0.027 | 0.017 | 0.022; 0.017, 0.034, 0.026, 0.032, 0.020, 0.034
+T1 to FLAIR, 1 mm, untrained, code, site and protocol out: 0.333 | 0.063 | 0.020 | 0.014 | 0.019; 0.012, 0.027, 0.021, 0.023, 0.012, 0.028
+T1 to FLAIR, 1 mm, contrastive, inside, nothing taken out: 0.769 | 0.389 | 0.119 | 0.021 | 0.008; 0.123, 0.119, 0.118, 0.117, 0.122, 0.114
+T1 to FLAIR, 1 mm, contrastive, inside, site and protocol out: 0.711 | 0.326 | 0.093 | 0.014 | 0.005; 0.097, 0.094, 0.094, 0.090, 0.093, 0.092
+T1 to FLAIR, 1 mm, autoencoder, inside, nothing taken out: 0.732 | 0.315 | 0.077 | 0.005 | 0.003; 0.099, 0.073, 0.082, 0.072, 0.069, 0.070
+T1 to FLAIR, 1 mm, autoencoder, inside, site and protocol out: 0.675 | 0.261 | 0.058 | 0.001 | 0.000; 0.077, 0.054, 0.061, 0.053, 0.049, 0.052
+T1 to FLAIR, 1 mm, untrained, inside, nothing taken out: 0.702 | 0.317 | 0.111 | 0.031 | 0.029; 0.093, 0.113, 0.108, 0.117, 0.114, 0.118
+T1 to FLAIR, 1 mm, untrained, inside, site and protocol out: 0.652 | 0.269 | 0.090 | 0.023 | 0.025; 0.075, 0.092, 0.087, 0.096, 0.092, 0.096
+T1 to FLAIR, 2 mm, contrastive, code, nothing taken out: 0.772 | 0.418 | 0.143 | 0.024 | 0.004; 0.145, 0.140, 0.145
+T1 to FLAIR, 2 mm, contrastive, code, site and protocol out: 0.714 | 0.353 | 0.117 | 0.020 | 0.003; 0.119, 0.114, 0.118
+T1 to FLAIR, 2 mm, autoencoder, code, nothing taken out: 0.721 | 0.323 | 0.076 | 0.013 | 0.004; 0.081, 0.069, 0.078
+T1 to FLAIR, 2 mm, autoencoder, code, site and protocol out: 0.666 | 0.273 | 0.057 | 0.009 | 0.002; 0.062, 0.052, 0.058
+T1 to FLAIR, 2 mm, untrained, code, nothing taken out: 0.382 | 0.075 | 0.028 | 0.019 | 0.027; 0.023, 0.031, 0.029
+T1 to FLAIR, 2 mm, untrained, code, site and protocol out: 0.347 | 0.066 | 0.021 | 0.015 | 0.024; 0.017, 0.024, 0.023
+T1 to FLAIR, 2 mm, contrastive, inside, nothing taken out: 0.772 | 0.392 | 0.126 | 0.026 | 0.011; 0.128, 0.130, 0.121
+T1 to FLAIR, 2 mm, contrastive, inside, site and protocol out: 0.713 | 0.329 | 0.102 | 0.018 | 0.008; 0.103, 0.105, 0.098
+T1 to FLAIR, 2 mm, autoencoder, inside, nothing taken out: 0.717 | 0.285 | 0.062 | 0.002 | 0.001; 0.065, 0.061, 0.061
+T1 to FLAIR, 2 mm, autoencoder, inside, site and protocol out: 0.662 | 0.236 | 0.045 | -0.002 | -0.000; 0.047, 0.044, 0.043
+T1 to FLAIR, 2 mm, untrained, inside, nothing taken out: 0.704 | 0.311 | 0.107 | 0.033 | 0.033; 0.106, 0.112, 0.102
+T1 to FLAIR, 2 mm, untrained, inside, site and protocol out: 0.651 | 0.265 | 0.088 | 0.026 | 0.029; 0.086, 0.092, 0.085
+FLAIR to T1, 1 mm, contrastive, code, nothing taken out: 0.770 | 0.430 | 0.123 | 0.017 | 0.003; 0.131, 0.124, 0.117, 0.125, 0.127, 0.113
+FLAIR to T1, 1 mm, contrastive, code, site and protocol out: 0.711 | 0.370 | 0.093 | 0.014 | 0.001; 0.100, 0.092, 0.090, 0.094, 0.094, 0.086
+FLAIR to T1, 1 mm, autoencoder, code, nothing taken out: 0.755 | 0.364 | 0.103 | 0.011 | 0.006; 0.113, 0.107, 0.113, 0.100, 0.081, 0.105
+FLAIR to T1, 1 mm, autoencoder, code, site and protocol out: 0.698 | 0.316 | 0.075 | 0.008 | 0.003; 0.084, 0.078, 0.082, 0.071, 0.056, 0.080
+FLAIR to T1, 1 mm, untrained, code, nothing taken out: 0.356 | 0.075 | 0.028 | 0.011 | 0.024; 0.018, 0.038, 0.020, 0.030, 0.022, 0.037
+FLAIR to T1, 1 mm, untrained, code, site and protocol out: 0.320 | 0.062 | 0.018 | 0.008 | 0.021; 0.013, 0.027, 0.012, 0.018, 0.015, 0.025
+FLAIR to T1, 1 mm, contrastive, inside, nothing taken out: 0.773 | 0.392 | 0.128 | 0.021 | 0.006; 0.128, 0.132, 0.126, 0.125, 0.129, 0.129
+FLAIR to T1, 1 mm, contrastive, inside, site and protocol out: 0.716 | 0.336 | 0.093 | 0.013 | 0.004; 0.093, 0.097, 0.092, 0.090, 0.094, 0.094
+FLAIR to T1, 1 mm, autoencoder, inside, nothing taken out: 0.727 | 0.306 | 0.086 | 0.007 | 0.003; 0.088, 0.086, 0.082, 0.095, 0.080, 0.084
+FLAIR to T1, 1 mm, autoencoder, inside, site and protocol out: 0.666 | 0.258 | 0.058 | 0.001 | 0.001; 0.058, 0.056, 0.053, 0.066, 0.053, 0.059
+FLAIR to T1, 1 mm, untrained, inside, nothing taken out: 0.687 | 0.304 | 0.114 | 0.026 | 0.029; 0.096, 0.122, 0.107, 0.123, 0.105, 0.129
+FLAIR to T1, 1 mm, untrained, inside, site and protocol out: 0.636 | 0.265 | 0.087 | 0.020 | 0.025; 0.074, 0.091, 0.082, 0.094, 0.078, 0.101
+FLAIR to T1, 2 mm, contrastive, code, nothing taken out: 0.763 | 0.431 | 0.138 | 0.021 | 0.003; 0.139, 0.136, 0.138
+FLAIR to T1, 2 mm, contrastive, code, site and protocol out: 0.705 | 0.366 | 0.105 | 0.017 | 0.001; 0.106, 0.101, 0.107
+FLAIR to T1, 2 mm, autoencoder, code, nothing taken out: 0.735 | 0.352 | 0.097 | 0.012 | 0.005; 0.096, 0.095, 0.099
+FLAIR to T1, 2 mm, autoencoder, code, site and protocol out: 0.678 | 0.302 | 0.072 | 0.009 | 0.003; 0.072, 0.068, 0.074
+FLAIR to T1, 2 mm, untrained, code, nothing taken out: 0.367 | 0.080 | 0.027 | 0.016 | 0.030; 0.020, 0.031, 0.031
+FLAIR to T1, 2 mm, untrained, code, site and protocol out: 0.332 | 0.067 | 0.019 | 0.013 | 0.027; 0.014, 0.020, 0.021
+FLAIR to T1, 2 mm, contrastive, inside, nothing taken out: 0.770 | 0.383 | 0.136 | 0.022 | 0.009; 0.140, 0.140, 0.129
+FLAIR to T1, 2 mm, contrastive, inside, site and protocol out: 0.713 | 0.328 | 0.101 | 0.014 | 0.006; 0.103, 0.105, 0.095
+FLAIR to T1, 2 mm, autoencoder, inside, nothing taken out: 0.719 | 0.294 | 0.081 | 0.005 | 0.003; 0.081, 0.080, 0.082
+FLAIR to T1, 2 mm, autoencoder, inside, site and protocol out: 0.662 | 0.253 | 0.056 | -0.000 | 0.000; 0.055, 0.055, 0.058
+FLAIR to T1, 2 mm, untrained, inside, nothing taken out: 0.684 | 0.293 | 0.104 | 0.027 | 0.033; 0.100, 0.115, 0.099
+FLAIR to T1, 2 mm, untrained, inside, site and protocol out: 0.632 | 0.253 | 0.079 | 0.021 | 0.028; 0.075, 0.088, 0.075
+MEAN, 1 mm, contrastive, code, nothing taken out: 0.871 | 0.616 | 0.258 | 0.047 | 0.009; 0.264, 0.262, 0.254, 0.253, 0.270, 0.245
+MEAN, 1 mm, contrastive, code, site and protocol out: 0.805 | 0.521 | 0.205 | 0.037 | 0.007; 0.213, 0.206, 0.202, 0.200, 0.214, 0.194
+MEAN, 1 mm, autoencoder, code, nothing taken out: 0.879 | 0.616 | 0.279 | 0.073 | 0.021; 0.290, 0.295, 0.295, 0.271, 0.243, 0.281
+MEAN, 1 mm, autoencoder, code, site and protocol out: 0.811 | 0.518 | 0.212 | 0.050 | 0.015; 0.221, 0.225, 0.225, 0.206, 0.182, 0.216
+MEAN, 1 mm, untrained, code, nothing taken out: 0.498 | 0.184 | 0.105 | 0.072 | 0.094; 0.073, 0.128, 0.092, 0.118, 0.087, 0.129
+MEAN, 1 mm, untrained, code, site and protocol out: 0.448 | 0.151 | 0.081 | 0.058 | 0.084; 0.057, 0.095, 0.073, 0.090, 0.068, 0.102
+MEAN, 1 mm, contrastive, inside, nothing taken out: 0.882 | 0.617 | 0.333 | 0.124 | 0.044; 0.336, 0.340, 0.332, 0.325, 0.335, 0.329
+MEAN, 1 mm, contrastive, inside, site and protocol out: 0.819 | 0.527 | 0.258 | 0.089 | 0.033; 0.261, 0.265, 0.257, 0.251, 0.259, 0.256
+MEAN, 1 mm, autoencoder, inside, nothing taken out: 0.871 | 0.564 | 0.271 | 0.086 | 0.030; 0.294, 0.266, 0.266, 0.279, 0.258, 0.260
+MEAN, 1 mm, autoencoder, inside, site and protocol out: 0.801 | 0.469 | 0.202 | 0.055 | 0.022; 0.224, 0.197, 0.199, 0.209, 0.192, 0.193
+MEAN, 1 mm, untrained, inside, nothing taken out: 0.800 | 0.489 | 0.283 | 0.152 | 0.124; 0.235, 0.312, 0.268, 0.298, 0.272, 0.315
+MEAN, 1 mm, untrained, inside, site and protocol out: 0.745 | 0.422 | 0.232 | 0.121 | 0.108; 0.191, 0.254, 0.220, 0.245, 0.222, 0.258
+MEAN, 2 mm, contrastive, code, nothing taken out: 0.878 | 0.626 | 0.279 | 0.060 | 0.012; 0.285, 0.276, 0.277
+MEAN, 2 mm, contrastive, code, site and protocol out: 0.811 | 0.528 | 0.221 | 0.046 | 0.009; 0.225, 0.219, 0.220
+MEAN, 2 mm, autoencoder, code, nothing taken out: 0.866 | 0.593 | 0.261 | 0.073 | 0.021; 0.269, 0.255, 0.259
+MEAN, 2 mm, autoencoder, code, site and protocol out: 0.799 | 0.497 | 0.200 | 0.052 | 0.015; 0.208, 0.195, 0.198
+MEAN, 2 mm, untrained, code, nothing taken out: 0.507 | 0.188 | 0.099 | 0.079 | 0.109; 0.084, 0.109, 0.105
+MEAN, 2 mm, untrained, code, site and protocol out: 0.459 | 0.155 | 0.078 | 0.064 | 0.098; 0.067, 0.085, 0.081
+MEAN, 2 mm, contrastive, inside, nothing taken out: 0.888 | 0.630 | 0.358 | 0.142 | 0.055; 0.364, 0.365, 0.344
+MEAN, 2 mm, contrastive, inside, site and protocol out: 0.824 | 0.540 | 0.282 | 0.105 | 0.044; 0.287, 0.290, 0.269
+MEAN, 2 mm, autoencoder, inside, nothing taken out: 0.861 | 0.532 | 0.246 | 0.071 | 0.027; 0.247, 0.245, 0.247
+MEAN, 2 mm, autoencoder, inside, site and protocol out: 0.793 | 0.443 | 0.181 | 0.044 | 0.019; 0.182, 0.179, 0.182
+MEAN, 2 mm, untrained, inside, nothing taken out: 0.803 | 0.492 | 0.283 | 0.156 | 0.131; 0.267, 0.308, 0.274
+MEAN, 2 mm, untrained, inside, site and protocol out: 0.747 | 0.425 | 0.232 | 0.124 | 0.115; 0.220, 0.253, 0.225
+DIFF, 1 mm, contrastive, code, nothing taken out: -0.002 | -0.005 | -0.008 | 0.002 | 0.001; -0.007, -0.009, -0.008, -0.006, -0.009, -0.010
+DIFF, 1 mm, contrastive, code, site and protocol out: -0.001 | -0.006 | -0.008 | 0.000 | -0.001; -0.008, -0.009, -0.008, -0.008, -0.009, -0.009
+DIFF, 1 mm, autoencoder, code, nothing taken out: 0.039 | 0.041 | 0.012 | 0.015 | 0.010; 0.015, 0.010, 0.010, 0.013, 0.009, 0.013
+DIFF, 1 mm, autoencoder, code, site and protocol out: 0.026 | 0.026 | 0.005 | 0.009 | 0.006; 0.006, 0.004, 0.004, 0.005, 0.003, 0.008
+DIFF, 1 mm, untrained, code, nothing taken out: 0.008 | 0.005 | 0.005 | 0.024 | 0.065; 0.001, 0.011, 0.002, 0.004, 0.003, 0.012
+DIFF, 1 mm, untrained, code, site and protocol out: 0.005 | 0.003 | 0.003 | 0.020 | 0.059; -0.000, 0.007, 0.000, 0.002, 0.001, 0.010
+DIFF, 1 mm, contrastive, inside, nothing taken out: 0.096 | 0.047 | 0.014 | 0.023 | 0.020; 0.015, 0.016, 0.017, 0.014, 0.012, 0.012
+DIFF, 1 mm, contrastive, inside, site and protocol out: 0.061 | 0.031 | 0.008 | 0.014 | 0.014; 0.008, 0.009, 0.010, 0.008, 0.006, 0.007
+DIFF, 1 mm, autoencoder, inside, nothing taken out: 0.085 | 0.038 | 0.016 | 0.016 | 0.013; 0.020, 0.013, 0.013, 0.019, 0.014, 0.014
+DIFF, 1 mm, autoencoder, inside, site and protocol out: 0.053 | 0.024 | 0.008 | 0.008 | 0.008; 0.012, 0.006, 0.007, 0.010, 0.007, 0.007
+DIFF, 1 mm, untrained, inside, nothing taken out: 0.111 | 0.068 | 0.048 | 0.056 | 0.079; 0.049, 0.048, 0.047, 0.052, 0.042, 0.046
+DIFF, 1 mm, untrained, inside, site and protocol out: 0.081 | 0.050 | 0.035 | 0.044 | 0.068; 0.038, 0.033, 0.036, 0.039, 0.031, 0.034
+DIFF, 2 mm, contrastive, code, nothing taken out: -0.001 | -0.003 | -0.006 | 0.002 | 0.002; -0.003, -0.007, -0.007
+DIFF, 2 mm, contrastive, code, site and protocol out: 0.001 | -0.004 | -0.006 | 0.001 | -0.000; -0.005, -0.006, -0.007
+DIFF, 2 mm, autoencoder, code, nothing taken out: 0.029 | 0.031 | 0.011 | 0.014 | 0.009; 0.013, 0.009, 0.011
+DIFF, 2 mm, autoencoder, code, site and protocol out: 0.019 | 0.019 | 0.005 | 0.009 | 0.006; 0.007, 0.005, 0.005
+DIFF, 2 mm, untrained, code, nothing taken out: 0.005 | 0.008 | 0.011 | 0.028 | 0.077; 0.007, 0.017, 0.011
+DIFF, 2 mm, untrained, code, site and protocol out: 0.002 | 0.006 | 0.008 | 0.024 | 0.070; 0.003, 0.014, 0.008
+DIFF, 2 mm, contrastive, inside, nothing taken out: 0.107 | 0.055 | 0.022 | 0.028 | 0.027; 0.023, 0.025, 0.019
+DIFF, 2 mm, contrastive, inside, site and protocol out: 0.066 | 0.036 | 0.014 | 0.019 | 0.020; 0.014, 0.016, 0.011
+DIFF, 2 mm, autoencoder, inside, nothing taken out: 0.070 | 0.028 | 0.010 | 0.012 | 0.010; 0.009, 0.010, 0.012
+DIFF, 2 mm, autoencoder, inside, site and protocol out: 0.041 | 0.016 | 0.004 | 0.005 | 0.007; 0.002, 0.004, 0.004
+DIFF, 2 mm, untrained, inside, nothing taken out: 0.099 | 0.062 | 0.046 | 0.056 | 0.087; 0.044, 0.046, 0.047
+DIFF, 2 mm, untrained, inside, site and protocol out: 0.070 | 0.045 | 0.034 | 0.045 | 0.075; 0.034, 0.033, 0.036
+contrastive minus the other network, group .4 to .6
+  OTHER, 1 mm, code, minus autoencoder: nothing taken out: +0.036 [+0.028, +0.045] (+0.034, +0.032, +0.023, +0.043, +0.061, +0.025); site and protocol out: +0.034 [+0.026, +0.042] (+0.031, +0.030, +0.022, +0.040, +0.054, +0.024)
+  OTHER, 1 mm, code, minus untrained: nothing taken out: +0.101 [+0.088, +0.112] (+0.115, +0.091, +0.102, +0.098, +0.114, +0.085); site and protocol out: +0.082 [+0.070, +0.093] (+0.093, +0.074, +0.083, +0.081, +0.092, +0.070)
+  OTHER, 1 mm, inside, minus autoencoder: nothing taken out: +0.042 [+0.037, +0.048] (+0.032, +0.046, +0.040, +0.038, +0.051, +0.045); site and protocol out: +0.036 [+0.031, +0.041] (+0.027, +0.040, +0.036, +0.031, +0.042, +0.038)
+  OTHER, 1 mm, inside, minus untrained: nothing taken out: +0.012 [+0.004, +0.019] (+0.031, +0.008, +0.015, +0.001, +0.016, -0.002); site and protocol out: +0.005 [-0.002, +0.011] (+0.020, +0.004, +0.008, -0.005, +0.008, -0.006)
+  OTHER, 2 mm, code, minus autoencoder: nothing taken out: +0.054 [+0.045, +0.063] (+0.054, +0.056, +0.052); site and protocol out: +0.046 [+0.038, +0.055] (+0.046, +0.047, +0.046)
+  OTHER, 2 mm, code, minus untrained: nothing taken out: +0.113 [+0.100, +0.125] (+0.121, +0.107, +0.111); site and protocol out: +0.091 [+0.079, +0.102] (+0.097, +0.085, +0.090)
+  OTHER, 2 mm, inside, minus autoencoder: nothing taken out: +0.060 [+0.053, +0.067] (+0.061, +0.064, +0.054); site and protocol out: +0.051 [+0.045, +0.058] (+0.052, +0.055, +0.047)
+  OTHER, 2 mm, inside, minus untrained: nothing taken out: +0.026 [+0.018, +0.033] (+0.031, +0.021, +0.025); site and protocol out: +0.018 [+0.010, +0.025] (+0.022, +0.015, +0.017)
+  MEAN, 1 mm, code, minus autoencoder: nothing taken out: -0.021 [-0.033, -0.008] (-0.026, -0.033, -0.041, -0.018, +0.027, -0.036); site and protocol out: -0.008 [-0.020, +0.005] (-0.009, -0.018, -0.023, -0.005, +0.032, -0.022)
+  MEAN, 1 mm, code, minus untrained: nothing taken out: +0.153 [+0.135, +0.171] (+0.191, +0.134, +0.161, +0.135, +0.183, +0.116); site and protocol out: +0.124 [+0.107, +0.141] (+0.156, +0.112, +0.129, +0.110, +0.146, +0.092)
+  MEAN, 1 mm, inside, minus autoencoder: nothing taken out: +0.062 [+0.055, +0.071] (+0.042, +0.075, +0.066, +0.045, +0.077, +0.069); site and protocol out: +0.056 [+0.048, +0.064] (+0.036, +0.068, +0.059, +0.042, +0.067, +0.063)
+  MEAN, 1 mm, inside, minus untrained: nothing taken out: +0.050 [+0.038, +0.059] (+0.100, +0.029, +0.064, +0.027, +0.063, +0.014); site and protocol out: +0.027 [+0.015, +0.036] (+0.069, +0.011, +0.038, +0.006, +0.038, -0.003)
+  MEAN, 2 mm, code, minus autoencoder: nothing taken out: +0.018 [+0.005, +0.033] (+0.016, +0.021, +0.018); site and protocol out: +0.021 [+0.008, +0.035] (+0.016, +0.024, +0.023)
+  MEAN, 2 mm, code, minus untrained: nothing taken out: +0.180 [+0.163, +0.198] (+0.202, +0.167, +0.172); site and protocol out: +0.144 [+0.126, +0.160] (+0.157, +0.134, +0.140)
+  MEAN, 2 mm, inside, minus autoencoder: nothing taken out: +0.112 [+0.101, +0.125] (+0.117, +0.120, +0.098); site and protocol out: +0.101 [+0.090, +0.113] (+0.105, +0.111, +0.087)
+  MEAN, 2 mm, inside, minus untrained: nothing taken out: +0.075 [+0.064, +0.084] (+0.097, +0.057, +0.070); site and protocol out: +0.049 [+0.039, +0.058] (+0.067, +0.038, +0.044)
+  DIFF, 1 mm, code, minus autoencoder: nothing taken out: -0.020 [-0.026, -0.014] (-0.022, -0.019, -0.018, -0.019, -0.018, -0.024); site and protocol out: -0.013 [-0.019, -0.008] (-0.014, -0.013, -0.012, -0.014, -0.011, -0.016)
+  DIFF, 1 mm, code, minus untrained: nothing taken out: -0.014 [-0.019, -0.009] (-0.008, -0.020, -0.009, -0.010, -0.012, -0.022); site and protocol out: -0.012 [-0.016, -0.007] (-0.008, -0.016, -0.008, -0.010, -0.010, -0.019)
+  DIFF, 1 mm, inside, minus autoencoder: nothing taken out: -0.001 [-0.006, +0.004] (-0.005, +0.002, +0.003, -0.005, -0.002, -0.002); site and protocol out: -0.000 [-0.004, +0.004] (-0.004, +0.003, +0.003, -0.002, -0.001, -0.000)
+  DIFF, 1 mm, inside, minus untrained: nothing taken out: -0.033 [-0.039, -0.028] (-0.034, -0.033, -0.031, -0.039, -0.030, -0.034); site and protocol out: -0.027 [-0.032, -0.022] (-0.030, -0.024, -0.026, -0.030, -0.025, -0.027)
+  DIFF, 2 mm, code, minus autoencoder: nothing taken out: -0.017 [-0.023, -0.010] (-0.016, -0.016, -0.018); site and protocol out: -0.012 [-0.017, -0.006] (-0.012, -0.011, -0.012)
+  DIFF, 2 mm, code, minus untrained: nothing taken out: -0.017 [-0.023, -0.011] (-0.010, -0.024, -0.018); site and protocol out: -0.014 [-0.020, -0.009] (-0.009, -0.020, -0.015)
+  DIFF, 2 mm, inside, minus autoencoder: nothing taken out: +0.012 [+0.006, +0.019] (+0.014, +0.015, +0.007); site and protocol out: +0.010 [+0.005, +0.016] (+0.011, +0.012, +0.007)
+  DIFF, 2 mm, inside, minus untrained: nothing taken out: -0.023 [-0.030, -0.017] (-0.021, -0.021, -0.028); site and protocol out: -0.021 [-0.026, -0.015] (-0.020, -0.017, -0.025)
+smallest penalty wins, share of targets (all sets, mean and highest): nothing taken out: 0.037, 0.413; site and protocol out: 0.030, 0.365
+scrambled people, mean R2 of the 300: 2 mm inside: nothing taken out, T1 to FLAIR -0.013, nothing taken out, FLAIR to T1 -0.013, nothing taken out, MEAN -0.013, nothing taken out, DIFF -0.013, site and protocol out, T1 to FLAIR -0.013, site and protocol out, FLAIR to T1 -0.013, site and protocol out, MEAN -0.013, site and protocol out, DIFF -0.013; 2 mm code: nothing taken out, T1 to FLAIR -0.012, nothing taken out, FLAIR to T1 -0.011, nothing taken out, MEAN -0.012, nothing taken out, DIFF -0.012, site and protocol out, T1 to FLAIR -0.012, site and protocol out, FLAIR to T1 -0.011, site and protocol out, MEAN -0.012, site and protocol out, DIFF -0.012; 1 mm code: nothing taken out, T1 to FLAIR -0.012, nothing taken out, FLAIR to T1 -0.011, nothing taken out, MEAN -0.012, nothing taken out, DIFF -0.011, site and protocol out, T1 to FLAIR -0.012, site and protocol out, FLAIR to T1 -0.011, site and protocol out, MEAN -0.012, site and protocol out, DIFF -0.011; 1 mm inside: nothing taken out, T1 to FLAIR -0.013, nothing taken out, FLAIR to T1 -0.013, nothing taken out, MEAN -0.013, nothing taken out, DIFF -0.013, site and protocol out, T1 to FLAIR -0.013, site and protocol out, FLAIR to T1 -0.013, site and protocol out, MEAN -0.013, site and protocol out, DIFF -0.013

@@ -1,0 +1,17 @@
+penalty chosen inside: left out; nothing adjusted 0.6563
+bias, 8 mm layer; contrastive; gentler: +0.3160 [+0.3085, +0.3238]; copies +0.3130 +0.3214 +0.3136
+bias, 8 mm layer; contrastive; usual: +0.4199 [+0.4124, +0.4279]; copies +0.4175 +0.4241 +0.4181
+bias, 8 mm layer; autoencoder; gentler: +0.3472 [+0.3370, +0.3567]; copies +0.3384 +0.3533 +0.3498
+bias, 8 mm layer; autoencoder; usual: +0.4485 [+0.4399, +0.4571]; copies +0.4434 +0.4525 +0.4496
+bias, 8 mm layer; untrained; gentler: +0.4030 [+0.3941, +0.4142]; copies +0.4119 +0.3964 +0.4008
+bias, 8 mm layer; untrained; usual: +0.4731 [+0.4655, +0.4821]; copies +0.4774 +0.4712 +0.4708
+bias, codes; contrastive; gentler: +0.3996 [+0.3917, +0.4077]; copies +0.4007 +0.4030 +0.3951
+bias, codes; contrastive; usual: +0.4561 [+0.4480, +0.4648]; copies +0.4560 +0.4599 +0.4524
+bias, codes; autoencoder; gentler: +0.4037 [+0.3976, +0.4108]; copies +0.4034 +0.4051 +0.4027
+bias, codes; autoencoder; usual: +0.4701 [+0.4630, +0.4781]; copies +0.4694 +0.4713 +0.4697
+less bias, 8 mm layer; contrastive against autoencoder; gentler: +0.0311 [+0.0259, +0.0364]; copies +0.0254 +0.0319 +0.0362
+less bias, 8 mm layer; contrastive against autoencoder; usual: +0.0286 [+0.0259, +0.0316]; copies +0.0260 +0.0284 +0.0314
+less bias, 8 mm layer; contrastive against untrained; gentler: +0.0870 [+0.0755, +0.0983]; copies +0.0988 +0.0749 +0.0872
+less bias, 8 mm layer; contrastive against untrained; usual: +0.0532 [+0.0473, +0.0599]; copies +0.0599 +0.0471 +0.0527
+less bias, codes; contrastive against autoencoder; gentler: +0.0041 [-0.0002, +0.0086]; copies +0.0027 +0.0021 +0.0075
+less bias, codes; contrastive against autoencoder; usual: +0.0140 [+0.0105, +0.0180]; copies +0.0134 +0.0113 +0.0173

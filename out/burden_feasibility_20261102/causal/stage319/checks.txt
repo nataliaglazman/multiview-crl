@@ -1,0 +1,3 @@
+CHECKED pair319.py fe702f957ab8 curve319.py 57eb170707e5 score319.py 897218e37968 job_train.sh fb916b69be16 job_score.sh ac3da455b52b
+CHECKED pair319.py d8373d9b4870 curve319.py 57eb170707e5 score319.py d53c3f518c26 job_train.sh 6e105f6f2290 job_score.sh fd3882511171
+CHECKED pair319.py d8373d9b4870 curve319.py 57eb170707e5 score319.py d53c3f518c26 job_train.sh 01178ed5de8f job_score.sh fd3882511171

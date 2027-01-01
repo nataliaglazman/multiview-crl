@@ -1,0 +1,11 @@
+84 measures, 100 simulated studies per measure, paired 95% intervals
+people only
+  C side, C average, AE side [0.3287, 0.32527, 0.34162]
+  Initial bias lead +0.01292 [+0.00265, +0.01934]
+  Final bias lead +0.01635 [+0.00795, +0.02294]
+  Fall in contrastive bias / change in lead +0.00343 [-0.00062, +0.01114]
+people and runs
+  C side, C average, AE side [0.3287, 0.32527, 0.34162]
+  Initial bias lead +0.01292 [-0.00448, +0.02100]
+  Final bias lead +0.01635 [-0.00084, +0.02440]
+  Fall in contrastive bias / change in lead +0.00343 [-0.00168, +0.01108]

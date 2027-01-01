@@ -1,0 +1,34 @@
+Stage 295 (kernel readout, 1,000 test subjects; a read is the lower of the two views; held = .40 or more)
+
+gate G1: passes (38 job starts, 0 not on an A100)
+gate G2: passes (S1's twenty codes and the main bank's ten 8-unit codes give the rules' table)
+gate G3: passes (5 runs finished under the copy; 5 compared with an earlier log by the cluster's trainer, up to step 9100; pairs that differ: 0; 0 continued from a save)
+
+dose   units  sulcal held  burden held  complete  word                    s     b     sulcal's median read
+x 0.05     8    0 of 10     10 of 10      0 of 10  not learned             0.99  0.00  -0.08
+x 0.05    10    0 of 10     10 of 10      0 of 10  not learned             0.99  0.00  -0.10
+x 0.1      8    0 of 10     10 of 10      0 of 10  not learned             0.99  0.00  -0.07
+x 0.1     10    0 of 10     10 of 10      0 of 10  not learned             0.99  0.00  -0.10
+x 0.2      8    0 of 10     10 of 10      0 of 10  not learned             0.99  0.00  -0.08
+x 0.2     10    0 of 10     10 of 10      0 of 10  not learned             0.99  0.00  -0.10
+x 0.4      8    0 of 10     10 of 10      0 of 10  not learned             0.92  0.05  0.06
+x 0.4     10    0 of 10     10 of 10      0 of 10  not learned             0.91  0.05  0.06
+x 1        8   10 of 10      7 of 10      6 of 10  learned                 0.16  0.55  0.76
+
+Described:
+   x 0.05, 8 units: sulcal held at 0.3 0, at 0.4 0, at 0.5 0; reads -0.13 -0.11 -0.11 -0.10 -0.09 -0.08 -0.08 -0.07 -0.07 -0.07 | burden's read where sulcal is held -, where it is not 0.69
+   x 0.05, 10 units: sulcal held at 0.3 0, at 0.4 0, at 0.5 0; reads -0.12 -0.11 -0.11 -0.11 -0.10 -0.10 -0.10 -0.09 -0.09 -0.09 | burden's read where sulcal is held -, where it is not 0.69
+   x 0.1, 8 units: sulcal held at 0.3 0, at 0.4 0, at 0.5 0; reads -0.12 -0.11 -0.08 -0.07 -0.07 -0.07 -0.07 -0.07 -0.06 -0.06 | burden's read where sulcal is held -, where it is not 0.67
+   x 0.1, 10 units: sulcal held at 0.3 0, at 0.4 0, at 0.5 0; reads -0.16 -0.11 -0.11 -0.11 -0.11 -0.10 -0.10 -0.09 -0.09 -0.06 | burden's read where sulcal is held -, where it is not 0.70
+   x 0.2, 8 units: sulcal held at 0.3 0, at 0.4 0, at 0.5 0; reads -0.12 -0.12 -0.09 -0.08 -0.08 -0.07 -0.06 -0.05 -0.04 -0.04 | burden's read where sulcal is held -, where it is not 0.63
+   x 0.2, 10 units: sulcal held at 0.3 0, at 0.4 0, at 0.5 0; reads -0.11 -0.11 -0.11 -0.11 -0.10 -0.10 -0.09 -0.08 -0.08 -0.06 | burden's read where sulcal is held -, where it is not 0.68
+   x 0.4, 8 units: sulcal held at 0.3 0, at 0.4 0, at 0.5 0; reads 0.01 0.01 0.02 0.02 0.06 0.06 0.06 0.07 0.08 0.11 | burden's read where sulcal is held -, where it is not 0.64
+   x 0.4, 10 units: sulcal held at 0.3 0, at 0.4 0, at 0.5 0; reads -0.01 0.02 0.04 0.05 0.05 0.06 0.06 0.07 0.09 0.10 | burden's read where sulcal is held -, where it is not 0.64
+   x 1, 8 units: sulcal held at 0.3 10, at 0.4 10, at 0.5 10; reads 0.52 0.59 0.71 0.71 0.76 0.77 0.78 0.79 0.79 0.79 | burden's read where sulcal is held 0.55, where it is not -
+   the supervised reader's sulcal read from the scans (gate B3): x 0.1 0.65, x 0.2 0.70, x 0.4 0.74
+
+R1, the words at 10 units by dose: x 0.05 not learned, x 0.1 not learned, x 0.2 not learned, x 0.4 not learned, x 1.0 learned (in order)
+doses that qualify (10-unit cell learned, 8 or more complete): none
+R2: not read: no new dose qualifies
+The rule places one more dose: x 0.632 (not built; needs the user's OK)
+R4: not decided (no new dose qualifies)

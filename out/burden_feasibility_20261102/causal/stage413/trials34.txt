@@ -1,0 +1,10 @@
+0.01263 1e-3 still
+0.01432 1e-3 moved
+0.01476 3e-4 still
+0.01593 3e-4 moved
+recipe for 512: 1e-3 still
+0.01329 1e-3 still
+0.01565 3e-4 still
+0.01577 1e-3 moved
+0.01676 3e-4 moved
+recipe for 128: 1e-3 still

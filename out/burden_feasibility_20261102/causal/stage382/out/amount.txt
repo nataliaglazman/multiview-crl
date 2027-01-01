@@ -1,0 +1,50 @@
+STAGE 382, THE DRAWN AMOUNT (R2 of its own part, brain volume given; new people; step 20,000)
+Gates 2, 4 and 5 pass (stage 364's one-scan reads again within 4.4e-16).
+
+QUESTION 1, both scans, swap - con: CANNOT TELL. -0.070 [-0.176, +0.036] (seeds -0.051, -0.062, -0.098; SE people 0.052, seeds 0.014, df 223.8)
+QUESTION 3, both scans, swap - ae: CANNOT TELL. +0.036 [-0.045, +0.117] (seeds +0.026, +0.042, +0.040; SE people 0.041, seeds 0.005, df 421.7)
+beside, both scans, con - ae: CANNOT TELL. +0.106 [-0.003, +0.215] (seeds +0.077, +0.103, +0.138; SE people 0.052, seeds 0.018, df 139.6)
+
+Described only
+  swap - con; T1: +0.092 [+0.005, +0.179] (seeds +0.096, +0.061, +0.120; SE people 0.040, seeds 0.017, df 74.1)
+  swap - con; FLAIR: -0.253 [-0.517, +0.011] (seeds -0.382, -0.121, -0.255; SE people 0.036, seeds 0.075, df 3.0)
+  swap - con; average: -0.214 [-0.280, -0.147] (seeds -0.213, -0.185, -0.243; SE people 0.028, seeds 0.017, df 27.2)
+  swap - ae; T1: -0.001 [-0.006, +0.005] (seeds -0.000, +0.000, -0.002; SE people 0.003, seeds 0.001, df 333.0)
+  swap - ae; FLAIR: +0.046 [-0.126, +0.218] (seeds -0.039, +0.143, +0.033; SE people 0.040, seeds 0.053, df 4.9)
+  con - ae; T1: -0.093 [-0.180, -0.005] (seeds -0.096, -0.061, -0.121; SE people 0.040, seeds 0.018, df 68.1)
+  con - ae; FLAIR: +0.299 [+0.216, +0.381] (seeds +0.343, +0.265, +0.288; SE people 0.031, seeds 0.023, df 15.5)
+
+Mean of three seeds at step 20,000 | T1 | FLAIR | side by side | averaged (per seed, side by side)
+  contrastive with swaps | -0.006 | 0.050 | 0.026 | -0.042 (0.001, 0.029, 0.047)
+  contrastive | -0.098 | 0.303 | 0.096 | 0.172 (0.052, 0.090, 0.145)
+  autoencoder | -0.006 | 0.005 | -0.010 | - (-0.025, -0.013, 0.007)
+
+Every saved step, both scans side by side
+  swap_32_s1: 0k -0.00  2k -0.05  4k -0.08  6k -0.03  8k -0.02  10k -0.05  12k -0.03  14k -0.04  16k 0.00  18k -0.01  20k 0.00
+  con_32_s1: 0k -0.00  2k -0.00  4k -0.01  6k -0.03  8k -0.00  10k 0.04  12k 0.07  14k 0.07  16k 0.11  18k 0.12  20k 0.05
+  ae_32_s1: 0k -0.00  2k -0.00  4k -0.01  6k -0.01  8k -0.01  10k -0.01  12k -0.02  14k -0.02  16k -0.01  18k -0.02  20k -0.02
+  swap_32_s2: 0k 0.03  2k -0.00  4k -0.04  6k -0.02  8k -0.04  10k -0.00  12k -0.02  14k -0.02  16k 0.03  18k 0.01  20k 0.03
+  con_32_s2: 0k 0.03  2k 0.06  4k 0.12  6k 0.10  8k 0.19  10k 0.15  12k 0.16  14k 0.16  16k 0.11  18k 0.11  20k 0.09
+  ae_32_s2: 0k 0.03  2k -0.00  4k -0.01  6k -0.01  8k -0.02  10k -0.02  12k -0.02  14k -0.03  16k -0.02  18k -0.02  20k -0.01
+  swap_32_s3: 0k 0.12  2k -0.05  4k -0.05  6k -0.02  8k 0.04  10k 0.07  12k 0.02  14k 0.10  16k 0.01  18k -0.00  20k 0.05
+  con_32_s3: 0k 0.12  2k 0.01  4k 0.01  6k 0.10  8k 0.11  10k 0.15  12k 0.16  14k 0.10  16k 0.12  18k 0.11  20k 0.14
+  ae_32_s3: 0k 0.12  2k -0.02  4k -0.01  6k -0.00  8k -0.00  10k -0.00  12k 0.01  14k 0.01  16k 0.00  18k 0.00  20k 0.01
+
+Matching of swapped cubes in new people (chance 0.25), by cube side in voxels of 2 mm
+  s1 swap : 8 0.295  12 0.416  16 0.555  24 0.841  all 0.518
+  s1 plain: 8 0.278  12 0.369  16 0.497  24 0.795  all 0.477
+  s2 swap : 8 0.294  12 0.412  16 0.561  24 0.818  all 0.513
+  s2 plain: 8 0.276  12 0.370  16 0.499  24 0.784  all 0.475
+  s3 swap : 8 0.305  12 0.416  16 0.561  24 0.833  all 0.520
+  s3 plain: 8 0.293  12 0.352  16 0.501  24 0.785  all 0.475
+
+Matching of whole scans in new people, top-1 at every saved step
+  swap_32_s1: 0.856 0.987 0.991 0.998 0.993 0.998 1.000 0.998 0.998 0.998 0.998
+    partner: 0.856 1.000 1.000 1.000 1.000 1.000 1.000 1.000 1.000 1.000 1.000
+    training loss 2.819 at step 50, 1.019 at the end; allowed places 8: 146912, 12: 132974, 16: 118412, 24: 89402
+  swap_32_s2: 0.856 0.993 0.995 1.000 0.993 0.998 1.000 1.000 1.000 1.000 1.000
+    partner: 0.856 1.000 1.000 1.000 1.000 1.000 1.000 1.000 0.998 1.000 1.000
+    training loss 3.126 at step 50, 0.992 at the end; allowed places 8: 146912, 12: 132974, 16: 118412, 24: 89402
+  swap_32_s3: 0.862 0.991 0.995 0.996 0.996 0.996 1.000 1.000 1.000 1.000 1.000
+    partner: 0.862 0.998 0.998 1.000 1.000 1.000 1.000 1.000 1.000 1.000 1.000
+    training loss 2.876 at step 50, 0.985 at the end; allowed places 8: 146912, 12: 132974, 16: 118412, 24: 89402

@@ -1,0 +1,15 @@
+1. Brain volume read from the codes, the mean of five runs (lowest), T1 and FLAIR; untrained
+  alike, sharp: T1 0.76 (0.74), FLAIR 0.74 (0.74); untrained 0.47, 0.39
+  alike, blurred: T1 0.77 (0.74), FLAIR 0.75 (0.73); untrained 0.50, 0.41
+  random, sharp: T1 0.72 (0.66), FLAIR 0.71 (0.65); untrained 0.47, 0.39
+  random, blurred: T1 0.70 (0.67), FLAIR 0.68 (0.63); untrained 0.50, 0.41
+2. Seed 42, with and without the spots: the movement as a share of the differences between people | read of the amount from the movement alone | read of the amount if the movement were 1, 2, 4, 8, 16, 32, 64 times larger
+  sharp_alike_s42 t1: 0.0006 | 0.92 | -0.00 -0.00 -0.00 -0.00 -0.00 -0.00 0.01
+  sharp_alike_s42 flair: 0.0027 | 0.85 | -0.01 -0.01 -0.01 -0.01 -0.01 0.00 0.09
+  sharp_random_s42 t1: 0.0005 | 0.94 | -0.00 -0.00 -0.00 -0.00 -0.00 -0.00 0.01
+  sharp_random_s42 flair: 0.0025 | 0.88 | -0.01 -0.01 -0.01 -0.01 -0.00 0.01 0.09
+  blurred_alike_s42 t1: 0.0007 | 0.91 | -0.01 -0.01 -0.01 -0.01 -0.00 -0.00 -0.00
+  blurred_alike_s42 flair: 0.0032 | 0.87 | -0.01 -0.01 -0.01 -0.01 -0.01 0.03 0.19
+  blurred_random_s42 t1: 0.0007 | 0.93 | -0.00 -0.00 -0.00 -0.00 -0.00 -0.01 0.01
+  blurred_random_s42 flair: 0.0028 | 0.82 | -0.01 -0.01 -0.01 -0.01 -0.00 0.01 0.08
+CONTROL READ

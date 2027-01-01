@@ -1,0 +1,14 @@
+places 39994 | left out: no age, sex or head size 6 | more than a tenth of the mask missing 5 | both 0 | people 1541
+no missing numbers in the scans
+mean T1 against its mirror image, best plane within 2 mm: left-right 0.985 | back-front 0.476 | down-up 0.301 | at the centre plane, and the best plane in mm [(0.934, 1.0), (0.464, -1.5), (0.279, 0.5)]
+same
+same
+same
+same
+same
+ventricle area (darkest 6% of the middle of the mean T1, 500 places): age against its T1 brightness, r = -0.198 (expected below 0)
+shapes {'T1': (1541, 39994), 'FL': (1541, 39994), 'mm': (39994, 3), 'scanner': (1541,), 'cov': (1541, 4), 'cov_names': (4,), 'markers': (1541, 7), 'marker_names': (7,), 'main': (4,), 'extra': (1541, 5), 'extra_names': (5,), 'measures': (1541, 197), 'group': (1541,)}
+groups {'train': 1114, 'other': 251, 'unseen177': 176}
+markers: all / among the unseen177 {'NfL': (688, 176), 'p-tau217': (902, 176), 'Abeta42/40': (902, 176), 'cognition': (993, 176), 'APOE4 count': (1260, 176), 'amyloid PET': (953, 166), 'tau PET': (649, 141)} | all four 611
+scanner groups 191 smallest, median, largest 1 4.0 58 | people in groups of 5 or more 1339
+PACK DONE

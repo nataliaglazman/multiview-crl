@@ -1,0 +1,9 @@
+134 people, 20 patterns, 3 runs an arm, both scan types; 200 made-up data sets each
+true 0.85 against 0.85: measured -0.000 (sd 0.004), half-width 0.008; steadier 0%, no difference 100%, less steady 0%, unresolved 0%
+true 0.86 against 0.85: measured +0.010 (sd 0.004), half-width 0.008; steadier 0%, no difference 100%, less steady 0%, unresolved 0%
+true 0.87 against 0.85: measured +0.020 (sd 0.004), half-width 0.008; steadier 1%, no difference 68%, less steady 0%, unresolved 30%
+true 0.88 against 0.85: measured +0.030 (sd 0.004), half-width 0.008; steadier 51%, no difference 2%, less steady 0%, unresolved 48%
+true 0.90 against 0.85: measured +0.050 (sd 0.004), half-width 0.007; steadier 100%, no difference 0%, less steady 0%, unresolved 0%
+true 0.70 against 0.70: measured -0.000 (sd 0.008), half-width 0.015; steadier 0%, no difference 93%, less steady 0%, unresolved 7%
+true 0.75 against 0.70: measured +0.050 (sd 0.007), half-width 0.014; steadier 100%, no difference 0%, less steady 0%, unresolved 0%
+27 s

@@ -1,0 +1,23 @@
+  similar_full               loss at the end / at first at most 0.499 ok
+  similar_disc02             loss at the end / at first at most 0.617 FAIL
+  similar_stripes02          loss at the end / at first at most 0.641 FAIL
+  wide_full                  loss at the end / at first at most 0.032 ok
+  wide_disc10                loss at the end / at first at most 0.032 ok
+  quarter_labels_disc02      loss at the end / at first at most 0.565 ok
+  quarter_match_disc02       loss at the end / at first at most 0.387 ok
+  quarter_rebuild_disc10     loss at the end / at first at most 0.010 ok
+  long_match_disc02          loss at the end / at first at most 0.117 ok
+  long_match_stripes02       loss at the end / at first at most 0.123 ok
+  long_rebuild_disc10        loss at the end / at first at most 0.010 ok
+  long_rebuild_stripes10     loss at the end / at first at most 0.006 ok
+A. similar batches, full strength, all eight held: True (hill 10, sun 10, house 10, tree 10, cloud 10, boat 10, disc 10, stripes 10)
+   disc x 0.02: missed (0 runs hold it, 50000 steps; median -0.01) -> missed even with similar batches
+   stripes x 0.02: missed (0 runs hold it, 50000 steps; median -0.00) -> missed even with similar batches
+B. wider autoencoder, disc: full held (5 runs hold it, 50000 steps; median 0.83); x 0.1 missed (0 runs hold it, 50000 steps; median -0.01) -> with more room it keeps a clear disc and misses a faint one: faintness is the reason
+   stripes, full strength: held (4 runs hold it, 50000 steps; median 0.62)
+C. one quarter, contrastive, disc x 0.02: no word (10 runs hold it, 50000 steps; median 0.52) -> no word
+C. one quarter, autoencoder, disc x 0.1: no word (0 runs hold it, 50000 steps; median -0.01) -> no word
+D. match_disc02: late; hold it at 300,000: 0 of 5, at 600,000: 5; the median passes .40 first at 375000; course 50k -0.01 100k -0.00 200k -0.01 300k 0.04 350k 0.28 400k 0.55 450k 0.60 500k 0.62 550k 0.66 600k 0.70
+D. match_stripes02: lost, as far as we can see; hold it at 300,000: 0 of 5, at 600,000: 1; the median passes .40 first at None; course 50k -0.00 100k -0.00 200k -0.00 300k -0.00 350k -0.00 400k 0.01 450k 0.02 500k 0.04 550k 0.06 600k 0.07
+D. rebuild_disc10: lost, as far as we can see; hold it at 300,000: 0 of 5, at 600,000: 0; the median passes .40 first at None; course 50k -0.00 100k -0.00 200k -0.00 300k 0.01 350k 0.01 400k 0.01 450k 0.00 500k 0.00 550k 0.00 600k 0.00
+D. rebuild_stripes10: lost, as far as we can see; hold it at 300,000: 0 of 5, at 600,000: 0; the median passes .40 first at None; course 50k -0.00 100k -0.00 200k -0.00 300k -0.00 350k -0.00 400k -0.00 450k -0.00 500k -0.00 550k -0.00 600k -0.00

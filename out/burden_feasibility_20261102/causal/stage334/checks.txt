@@ -1,0 +1,19 @@
+Stage 334, checks on made-up scans and codes, 24 Dec 08:54 (no real person; nothing on the cluster).
+
+test_whole334.py (4 tests): the trainer draws as many random numbers for every size of shift, H's shifts are half of S's draw by draw, and without shifts the turns
+    are still there; another name, size or wrapper is refused; the curve and gate P's numbers are read correctly and a wrong report is refused.
+mock334.sh train H and Z: S trained for 500 steps by stage 333's wrapper, then job_train.sh, stopped by force and started again (deterministic algorithms):
+    H: steps at which the new run's loss is not S's: 50
+       H stops at 500 losses [19.827, 0.007, 0.006, 0.005, 0.005, 0.005] training loss {'first': 1.625, 'last': 0.003}
+       MOCK TRAIN H PASSES
+    Z: steps at which the new run's loss is not S's: 50
+       Z stops at 500 losses [19.827, 0.008, 0.007, 0.006, 0.006, 0.005] training loss {'first': 1.58, 'last': 0.003}
+       MOCK TRAIN Z PASSES
+    So the repeat equals S in every printed loss and every weight, and a stopped and continued run equals an unbroken one by the trainer alone, in both arms.
+test_score334.py units: UNITS PASS
+test_score334.py whole (files to verdict; H made to read more, Z to read less and to memorise): WHOLE PASSES
+mock334.sh score (stopped while it read, started again; one of stage 333's reads swapped for another copy's, which the reader noticed):
+    reads done: 12 made, 19 kept; SAME: 1674 numbers; MOCK SCORE PASSES
+mock334.sh wait: MOCK WAIT PASSES; started again: nothing submitted twice; MOCK WAIT failure PASSES
+
+CHECKED whole334.py abec483d460c score334.py ab7a027a04a7 job_train.sh e51ba62e44f1 job_score.sh 0427ec96b2bb

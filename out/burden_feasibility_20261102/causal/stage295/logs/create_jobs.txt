@@ -1,0 +1,7 @@
+       JobID        JobName              Submit               Start    Elapsed        State         NodeList 
+    39468070     s295-a10-8 2026-12-21T22:38:57 2026-12-21T23:30:16   03:00:26    COMPLETED  arc-hpc-comp204 
+    39468071    s295-a10-10 2026-12-21T22:38:57 2026-12-21T23:30:50   01:12:51    COMPLETED  arc-hpc-comp204 
+    39468072     s295-a20-8 2026-12-21T22:38:58 2026-12-22T00:03:42   03:18:21    COMPLETED  arc-hpc-comp204 
+    39468073    s295-a20-10 2026-12-21T22:38:58 2026-12-22T11:53:48   01:44:03    COMPLETED  arc-hpc-comp204 
+    39468074     s295-a40-8 2026-12-21T22:38:58 2026-12-22T11:56:46   00:00:02    COMPLETED  arc-hpc-comp204 
+    39468075    s295-a40-10 2026-12-21T22:38:58 2026-12-22T11:57:21   00:00:02    COMPLETED  arc-hpc-comp204 

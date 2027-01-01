@@ -1,0 +1,4 @@
+ER  15 parcels without g09   agreement by component 1.00 0.99 0.97 0.94 0.89 0.86 0.77 0.71 | share of variance 0.81 0.13 0.03 0.01 0.00 0.00 0.00 0.00 | weighted by variance 0.994
+ER  g09                      agreement by component 0.99 0.99 0.99 0.99 0.99 0.98 0.94 0.87 | share of variance 0.26 0.22 0.19 0.14 0.11 0.07 0.00 0.00 | weighted by variance 0.991
+R   15 parcels without g09   agreement by component 1.00 1.00 0.99 0.99 0.98 0.97 0.96 0.93 | share of variance 0.53 0.31 0.07 0.03 0.02 0.01 0.01 0.00 | weighted by variance 0.997
+R   g09                      agreement by component 0.99 0.94 0.93 0.75 0.66 0.42 0.22 0.42 | share of variance 0.70 0.20 0.07 0.01 0.00 0.00 0.00 0.00 | weighted by variance 0.973

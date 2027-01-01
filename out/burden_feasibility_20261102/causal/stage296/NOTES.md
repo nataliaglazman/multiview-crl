@@ -7,6 +7,10 @@ rules" (answering "Shall I write the rules for a regional test on a feature no c
 training each need the user's OK. The user's OK for the build and for queueing the whole-brain runs: 21 Dec 15:16
 ("Build and queue"). The region arms wait for the whole-brain reading.
 
+**Verdict (read 22 Dec 10:29, recorded 12:08): R3 is "not decided".** Every gate passes. The spot's own part is
+held by W9 in 2 of 10 codes, W11 in 7, Rr in 10; Rn (8 of 10) fails its control and takes no part. Rr against W11
+does not pass R2 (p = .105). The numbers are under "The full read".
+
 ## Why
 
 - The story's third part says a region recovers weak local features. On images nothing shows it yet.
@@ -157,6 +161,30 @@ training each need the user's OK. The user's OK for the build and for queueing t
 5. **The masked input.** E's network sees zeros outside g09, an input unlike the whole scan.
 6. **g09 holds the lesion too.** The block may keep burden and drop the spot, as a whole-brain code would.
 7. **Twenty thousand steps, ten seeds, one network, one bank.**
+8. **The region's border cuts through the spot** (added 21 Dec 23:07, after the whole-brain read and before any
+   region run has finished or been read; found while drawing `scans296.png` for the user).
+   - Measured on the first 200 training subjects, as the share of the spot's summed FLAIR change: **47% lies inside
+     g09** on average, 50% in g02, the rest in g01 and g04. Per subject the share inside g09 runs from 13% to 97%,
+     because the spot's centre moves a little with each subject's anatomy while the parcels are fixed.
+   - The parcel's border runs through the spot's target voxel (40, 32, 37): g09 ends at x = 40 and at z = 37 there.
+   - So the region arms see about half the spot, and how much they see changes from person to person for a reason
+     that is not the spot's size. The spot's latent correlates .41 with the change inside g09 and .76 with the
+     whole change.
+   - Gate S still stands (a supervised reader finds the spot's own part in the masked scans at .77 / .79), so the
+     part inside g09 does carry the size. The sizing table above already showed g02 reading the spot at .65 / .70.
+   - **What it changes:** a region arm that reads "not learned" has this as a plain explanation beside "a region
+     does not help". Reading D would say only that this parcel, cut this way, does not learn it.
+   - A cleaner test needs the spot wholly inside one parcel. Nothing is changed in this stage's runs.
+9. **The spot stands alone in the graph** (added 21 Dec 23:09; the user: "is it causally related to any other
+   factors? because that probably has an effect, no?"). It has no parents and no children (stage 283's notes;
+   checked on this bank: its column of `causal_adj.npy` and its row are empty, and its latent correlates at most
+   .021 with any other on 2,000 subjects, chance about .022).
+   - Nothing else carries it: its own part is the whole factor. Burden's latent correlates .84 with ventricle's,
+     so a code that holds ventricle already holds most of burden.
+   - For the paper's causal claim it is the mildest loss: a code that drops an isolated factor leaves the graph
+     among the others as it was. A lost mediator (burden, between ventricle and temporal) or common cause changes
+     the edges among the factors that are kept.
+   - So this stage tests a weak signal, not a weak node of the graph. A follow-up bank should link the spot.
 
 ## Expectation (mine, before any result; low confidence throughout)
 
@@ -178,6 +206,144 @@ training each need the user's OK. The user's OK for the build and for queueing t
   - If E's network gives the same counts, R3 falls to "otherwise", and R2 needs the region at 10 of 10 against
     W11's 4 (the smallest gap that passes from 4).
   - Expectation, revised after seeing this (marked as after the rules): reading C about 1 in 4, down from 4 in 10.
+
+## Seen while the stage runs (21 Dec, 19:17); the rules above are unchanged
+
+- **An interim look at W9's first five codes (seeds 6–10), by another session** (desktop session f6b2d08a, at the
+  user's request: "can we do some interim scoring of this stage?"). It reported to this session at about 19:15.
+  I have not re-run it. It used `bundle296.py` unchanged and this stage's scorer functions, and wrote only to its
+  own scratch folder; nothing under `causal/stage296/` was written.
+  - The spot's own part, T1 / FLAIR: s6 .61 / .65 (held, and the code is complete); s7 −.07 / −.09; s8 −.08 / −.06;
+    s9 −.08 / −.05; s10 −.06 / −.04. Held in 1 of 5. Untrained codes: −.04.
+  - Every other own part is held in 5 of 5 (medians: brain .98, ventricle .92, burden .60, thickness .86,
+    temporal .94, lr .93, sulcal .89).
+  - Gate C passes for the five. I checked the five logs myself: each ends in DONE after step 20,000 (17:53–17:54).
+- **Not a rule reading.** R1's words are per ten codes. The stage's own read makes its own bundles of all ten and
+  reads them.
+- **What it already fixes:** W9 can end at 1 to 6 of ten, so "learned" (8 or more) is out for W9, and with it
+  reading C. Unless a gate fails, `chain296.sh` starts the region arms after the whole-brain read.
+- **Beside the recipe (described, not a rule):** the recipe held the spot in 1 of 10 codes at 9 units (stage 283);
+  E's network holds it in 1 of its first 5. No sign so far that E learns the weak spot more often at this width.
+- The same session will read all ten W9 codes once seeds 11–15 finish and report again.
+- **All ten W9 codes, the same session's second look** (reported about 22:10, recorded 22:16; again in its scratch
+  folder, not re-run by me; I read its table `interim296/w9_n10.txt` and checked that the ten logs end in DONE,
+  the last at 19:42).
+  - The spot's own part, T1 / FLAIR: s6 .61 / .65 and s14 .59 / .59 (held, both codes complete); s12 .34 / .25
+    (below .40, not held); the other seven −.04 to −.09, the untrained level.
+  - **Held in 2 of 10: R1's word would be "not learned".** Complete 2 of 10. Gate C passes for all ten.
+  - Every other own part is held in 10 of 10 (medians: brain .98, ventricle .93, burden .60, thickness .86,
+    temporal .94, lr .94, sulcal .88).
+  - Still not the rule reading: the stage's own read makes its own bundles. Its W9 numbers should equal these;
+    a difference would itself need explaining.
+  - Beside the recipe (described): 2 of 10 against the recipe's 1 of 10 at 9 units. E's network does not learn
+    the weak spot more often at this width. W11 (recipe 4 of 10) is still training.
+  - With W9 "not learned", W11 decides which readings stay open: "not learned" keeps A and B; "learned in some
+    seeds" keeps A′ and D. (The readings also need the region arms.) **Wrong, corrected at the read below:** A and
+    A′ need W11 "not learned", B needs W11 "learned".
+- **Timing, 22:13:** W11's seeds 6–10 are done (21:06); seeds 11–15 were at step 14,500 at 0.28 s a step, done
+  about 22:40. Then the bundles and the read, and the chain starts the region arms, before midnight by my estimate.
+- **From here on,** anything added to this stage or to stage 295 is written knowing these five reads. An E arm of
+  stage 295's sweep was under discussion with the user (question open since about 17:00).
+- **Timing.** W9's seeds 11–15 were at step 14,000 at 19:16 (0.35 s a step): done about 19:50. W11's ten then take
+  about 3 h 55 min: done about 23:45, the read around midnight (my "nearer 01:00" of 17:00 was at the slower speed
+  the runs had beside stage 295's bank builds).
+
+## The whole-brain read (21 Dec, 22:43; `run/read.txt`, `run/scores.json`; recorded 22:44)
+
+All five gates pass: C (20 of 20 runs' arguments), T (20 runs end in DONE after step 20,000), G (stage 277's E10
+codes read complete in 10 of 10), S (.77), M.
+
+| arm | the spot's own part held | R1's word | complete | median read | each code, lower view |
+|---|---|---|---|---|---|
+| W9 (9 units) | 2 of 10 | not learned | 2 of 10 | −.07 | −.09 −.09 −.08 −.08 −.07 −.06 −.06 .25 .59 .61 |
+| W11 (11 units) | 7 of 10 | learned in some seeds | 7 of 10 | .69 | −.07 .18 .34 .67 .68 .69 .72 .76 .78 .78 |
+
+- Every other own part is held in 10 of 10 codes at both widths. Untrained codes read the spot at −.04 and −.06.
+- **R3 for now: "the region arms are to be trained".** `chain296.sh` starts them.
+- W9's ten reads equal session f6b2d08a's interim table, code for code.
+- **What the region arms can still give, by the rules as written:**
+  - A and A′ need W11 "not learned", B needs W11 "learned", C needs both "learned": all four are out.
+  - R2 (a region arm against W11, Fisher, one side, p below .025) cannot pass against 7 of 10: ten of ten gives
+    p = 0.105. (`chance.txt`: W11 at 5 of 10 was the last count a region arm could beat.)
+  - So the reading will be **D** (every region arm that passes its control reads "not learned") or **not decided**.
+    No count in the region arms gives "a region learns what the whole brain does not" on this bank.
+- **Described, no verdict:**
+  - E's network at 11 against 9 units: 7 against 2 of 10 (Fisher, one side, p = .035). Two spare units do most of
+    the work.
+  - Beside the recipe on this bank (stage 283): 2 against 1 of 10 at 9 units (p = .50), 7 against 4 of 10 at 11
+    units (p = .18). E's network is not shown to learn the weak spot more often.
+  - Once the region arms are read, a region arm at 8 units against W9 can be described. It is not a rule: R2 was
+    set against W11 so that width could not explain a lead.
+- My expectation (A or A′ about 1 in 5) is already out.
+- **The region arms started 22:51:25** (`chain.log`: "the whole-brain read: TRAIN"; `run_r.log`: gate M passes, Rn's
+  seeds 6–10 on the GPU). My estimate: Rn and Rr end between 05:30 and 06:30 on 22 Dec, the read of all four
+  arms soon after (`run/read.txt` is then written again).
+
+## The full read (22 Dec, 10:29; `run/read.txt`, `run/scores.json`; recorded 12:08)
+
+Session f6b2d08a told this session at about 12:03 that the read was written. I opened `run/read.txt` and
+`run/scores.json` myself and took each run's loss from its own log.
+
+- **The region arms trained 21 Dec 22:51 to 22 Dec 10:21** (`run_r.log`), about four hours later than my estimate.
+  Rn's two sets of five took 2 h 19 min and 2 h 27 min; Rr's took 5 h 3 min and 1 h 41 min. I have not traced
+  why one set was slow. No run was trained twice (`run.log` and `run_r.log` have no "once more" line).
+- **All five gates pass:** C (40 of 40 runs' arguments), T (40 runs end in DONE after step 20,000), G (stage 277's
+  E10 codes read complete in 10 of 10), S (.77), M.
+
+| arm | the spot's own part held | R1's word | control | median read | each code, lower view |
+|---|---|---|---|---|---|
+| W9 (whole brain, 9 units) | 2 of 10 | not learned | – | −.07 | −.09 −.09 −.08 −.08 −.07 −.06 −.06 .25 .59 .61 |
+| W11 (whole brain, 11 units) | 7 of 10 | learned in some seeds | – | .69 | −.07 .18 .34 .67 .68 .69 .72 .76 .78 .78 |
+| Rn (g09, 8 units, 31 neighbours) | 8 of 10 | **not trained** | fails | .55 | .02 .40 .52 .53 .54 .56 .59 .60 .62 .63 |
+| Rr (g09, 8 units, random batches) | 10 of 10 | learned | passes | .64 | .59 .60 .61 .63 .63 .64 .64 .64 .65 .65 |
+
+- **The control.**
+  - Rr passes: its loss at step 20,000 is .14–.20 of its step-50 value in all ten runs, and brain's own part is
+    held in 10 of 10.
+  - Rn fails on the loss, in every run: the loss ends at .51–.62 of its step-50 value (the bar is one half). It
+    was still falling (5.6–6.2 at step 10,000, 4.9–5.7 at step 20,000). Brain's own part is held in 10 of 10.
+    By the rule the arm is named "not trained" and takes no part in the reading.
+- **R2.** Rr against W11: 10 against 7 of 10, p = .105, does not pass (bar .025). As written at the whole-brain
+  read, no region count could pass against 7 of 10.
+- **R3: not decided.** Readings A, A′, B and C are out (W11 is "learned in some seeds"). Reading D needs every
+  region arm that passed its control to read "not learned"; Rr reads "learned". So the "otherwise" line applies,
+  and no region arm passes R2.
+- **In plain words:** on this bank the stage does not show that a region learns what the whole brain does not.
+  The whole-brain code with two spare units already learned the spot in 7 of 10 seeds, so there was too little
+  left for a region to win back.
+
+**Described, no verdict:**
+
+- **The region with random batches holds the spot in every seed,** with reads close together (.59–.65), though
+  the parcel's border leaves it about half the spot (plain explanation 8). W11's codes that hold it read .67–.78.
+- **Against the whole brain at 9 units** (not a rule: R2 was set against W11 so that width could not explain a
+  lead): Rr 10 against 2 of 10 (Fisher, one side, p = .0004); Rn 8 against 2 (p = .012). At about the same width
+  the region code holds the weak spot far more often.
+- **The join** (a W9 code with the same seed's region block beside it; stage 96's rule over the eight own parts):
+  W9 alone is complete in 2 of 10; with Rr's block in 10 of 10; with Rn's in 9 of 10. A joined code has 17 units.
+  Against W11 alone (complete in 7 of 10, 11 units) that is again 10 against 7, p = .105.
+- **Rn learned the spot although the rule names it "not trained".** It holds the spot in 8 of 10 and brain in 10
+  of 10. The control's bar was set from whole-brain runs, whose loss falls to .04–.06 of its start. With
+  31-neighbour batches on one parcel the other subjects in a batch are the code's near neighbours, and the loss
+  stays high. The rule stands as written; the bar was a poor measure of training for this arm.
+- **The block keeps the spot, not burden** (plain explanation 6 feared the opposite). Burden's own part is held
+  in 0 of 10 region codes in both arms (median .23 for Rn, .31 for Rr). The region codes hold brain and
+  ventricle (10 of 10) and nothing of thickness, temporal, lr or sulcal, which g09 does not show; so no region
+  code is complete alone, as expected.
+- Untrained region codes read the spot at .03.
+- **My expectation:** Rr "learned" about 2 in 3 (it came up); Rn about even, "it may stall" (it holds the spot
+  but fails the control); reading A or A′ about 1 in 5 (out since the whole-brain read).
+
+**What it leaves open (my reading, not a rule).** The direction fits the user's story: a region code holds a
+weak local feature in every seed where the whole-brain code of about the same width holds it in 2 of 10. The
+rule compared against the roomier whole-brain code and did not pass, because this spot is not weak enough: two
+spare units recover it in most seeds. Stage 302 is the test on a spot the whole-brain code misses at 11 units
+(its pilot: 0 of 5).
+
+**Not done, and not called for by the rules:** the one more arm (only after A′) and the weaker spot (only after
+C). The reader for the kept checkpoints ("when the spot comes in") is not written. The masked bank
+`bank_causal_nofield_fixedpos_s283l_g09` (3.5 GB) is needed by no rule now; it stays until the user says to
+remove it.
 
 ## What this stage does not cover
 
@@ -223,10 +389,20 @@ training each need the user's OK. The user's OK for the build and for queueing t
   - If the region arms start around midnight, they end around 07:00 on 22 Dec, the full read soon after
     (`run_r.log`, `run/read.txt`).
 
+## A run trained again is another draw, not a copy (22 Dec, from stage 301; no rule changed)
+
+Stage 301 found that E's command is not deterministic run to run on the PC's RTX 3090: two runs of the same
+command and seed differ from about step 50. Gate T's "a crash is run once more" therefore gives another draw of
+the same training, not the run that crashed. No rule here needs a copy: gate C checks the trainer's checksum and
+each run's arguments, never a rerun against a stored run. Up to 22 Dec 01:20 no run of this stage was trained
+twice (`run.log` has no "once more" line).
+
 ## Files
 
 - `size296.py`, `size_l.json` (the sizing above); `chance296.py`, `chance.txt` (the chance figures).
 - `mask296.py`, `gate_s.json`; `run296.sh`, `bundle296.py`, `score296.py`, `test_score296.py`; `smoke/`;
   `run.pid`, `run.log`; later `bundles/`, `joined/`, `run/scores.json`, `run/read.txt`.
 - `chain296.sh`, `chain.pid`, `chain.log`; later `run_r.log`.
+- `scans296.py`, `scans296.png` (a picture of the training scans, drawn 21 Dec at the user's request: "can you show
+  me the images that were used in the faint training"; no result).
 - `design296.py`, `design296.png` (a picture of the design, drawn 21 Dec at the user's request; no result).

@@ -1,0 +1,4 @@
+own {'content layer T1': True, 'content layer FLAIR': True, 'early layers T1': True, 'early layers FLAIR': True, 'style layer T1': True, 'style layer FLAIR': True, 'decoder T1': True, 'decoder FLAIR': True}
+swap {'content layer T1': True, 'content layer FLAIR': True, 'early layers T1': True, 'early layers FLAIR': True, 'style layer T1': True, 'style layer FLAIR': True, 'decoder T1': True, 'decoder FLAIR': True}
+cs {'content layer T1': True, 'content layer FLAIR': True, 'early layers T1': True, 'early layers FLAIR': True, 'style layer T1': True, 'style layer FLAIR': True, 'decoder T1': False, 'decoder FLAIR': False}
+ss {'content layer T1': False, 'content layer FLAIR': False, 'early layers T1': True, 'early layers FLAIR': True, 'style layer T1': True, 'style layer FLAIR': True, 'decoder T1': False, 'decoder FLAIR': False}

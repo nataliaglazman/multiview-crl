@@ -1,0 +1,7 @@
+off, R1's flags: c313 against c276, largest difference in any weight at steps 2, 4, 6: [0.0, 0.0, 0.0]; in any logged loss: 0.0 -> True
+off, --recon-only: p313 against p276, largest difference in any weight at steps 2, 4, 6: [0.0, 0.0, 0.0]; in any logged loss: 0.0 -> True
+in turn: t313 against p313, largest difference in any weight at steps 2, 4, 6: [0.0, 0.0, 0.0]; in any logged loss: 0.0 -> True
+resume: t313_stopped against t313, largest difference in any weight at steps 2, 4, 6: [0.0, 0.0, 0.0]; in any logged loss: 0.0 -> True
+stage 276's copy stopped at step 4 and continued, against never stopped: [0.0, 0.0, 0.0004927255213260651] (the fault, shown)
+P1's held-out rebuilding loss at steps 0, 2, 4, 6: [0.0939, 0.0938, 0.0938, 0.0938]
+CHECK COPY 313 PASSES

@@ -1,0 +1,11 @@
+lesion voxel: mean [27.8 22.6 36.6], range [22 22 28]..[40 29 37]
+radius 0.09: sphere reach 3.33 voxels, centre at least 4.7 voxels inside the parcel
+   subjects with room, of 300: g00 65, g01 73, g02 61, g03 64, g04 68, g05 71, g06 62, g07 73, g08 77, g09 0, g10 11, g11 77, g12 78, g13 64, g14 73, g15 72
+radius 0.06: sphere reach 2.39 voxels, centre at least 3.8 voxels inside the parcel
+   subjects with room, of 300: g00 170, g01 172, g02 133, g03 163, g04 152, g05 165, g06 148, g07 147, g08 161, g09 48, g10 109, g11 155, g12 163, g13 167, g14 140, g15 141
+radius 0.05: sphere reach 2.08 voxels, centre at least 3.5 voxels inside the parcel
+   subjects with room, of 300: g00 195, g01 205, g02 168, g03 193, g04 202, g05 206, g06 190, g07 200, g08 204, g09 120, g10 177, g11 200, g12 169, g13 190, g14 181, g15 163
+radius 0.04: sphere reach 1.76 voxels, centre at least 3.2 voxels inside the parcel
+   subjects with room, of 300: g00 214, g01 232, g02 209, g03 209, g04 220, g05 218, g06 209, g07 227, g08 233, g09 172, g10 177, g11 219, g12 206, g13 212, g14 201, g15 202
+radius 0.03: sphere reach 1.45 voxels, centre at least 2.8 voxels inside the parcel
+   subjects with room, of 300: g00 246, g01 256, g02 213, g03 239, g04 225, g05 241, g06 233, g07 233, g08 244, g09 197, g10 221, g11 234, g12 241, g13 240, g14 204, g15 215

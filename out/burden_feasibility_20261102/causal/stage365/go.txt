@@ -1,0 +1,2 @@
+Natalia, 27 Dec 2026 08:21 GMT (project thread): "Sure". According to the project's assistant this answered "can I run the short five-measure bias check? It needs no training".
+The project's assistant, 27 Dec 2026 08:40 GMT, after reviewing the scripts: "PART 2: GO", one CPU job burden-s365.

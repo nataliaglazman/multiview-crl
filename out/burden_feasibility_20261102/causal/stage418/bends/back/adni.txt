@@ -1,0 +1,62 @@
+1,121 training people, 431 no network saw; described part: 710 and 272 people; variance of the 10 loud patterns: 19.5% of the scans'
+MAIN READING (fitted on the 1,121 training people)
+  usual contrastive: loud 0.500 | bends -0.062 (-0.075, -0.076, -0.036), median bend -0.002
+  contrastive + task: loud 0.947 | bends +0.212 (+0.211, +0.214, +0.211), median bend +0.190
+  autoencoder: loud 0.689 | bends +0.115 (+0.121, +0.112, +0.113), median bend +0.079
+  autoencoder + task: loud 0.954 | bends +0.223 (+0.224, +0.223, +0.223), median bend +0.206
+  contrastive + task, step 2,500: loud 0.940 | bends +0.200 (+0.200, +0.201, +0.199), median bend +0.190
+  contrastive + task, step 7,500: loud 0.947 | bends +0.209 (+0.210, +0.209, +0.208), median bend +0.196
+  attempt 24: loud 0.702 | bends +0.118 (+0.118), median bend +0.071
+  attempt 25: loud 0.946 | bends +0.203 (+0.203), median bend +0.193
+  usual contrastive, step 2,000: loud 0.805 | bends +0.049 (+0.050, +0.047, +0.051), median bend +0.004
+  usual contrastive, step 8,000: loud 0.694 | bends +0.009 (+0.009, +0.011, +0.007), median bend +0.000
+  untrained: loud 0.920 | bends +0.151 (+0.150, +0.156, +0.149), median bend +0.113
+  512 loudest patterns of each scan: loud 1.000 | bends +0.292 (+0.292), median bend +0.253
+  shuffled: loud -0.003 | bends -0.007 (-0.007), median bend -0.003
+  (a) usual contrastive above autoencoder: -0.177 [-0.196, -0.162], pairs -0.195, -0.188, -0.149: FAILS
+  (b) usual contrastive above contrastive + task: -0.274 [-0.294, -0.258], pairs -0.286, -0.290, -0.247: FAILS
+  (c) usual contrastive, step 20,000 above 2,000: -0.112 [-0.128, -0.099], pairs -0.124, -0.124, -0.087: FAILS
+  described: contrastive + task above autoencoder + task: -0.011 [-0.015, -0.008], pairs -0.012, -0.009, -0.012
+  VERDICT: the idea DOES NOT HOLD on ADNI
+FAIR READING (halves of the 431)
+  usual contrastive: loud 0.524 | bends +0.005 (+0.005, +0.006, +0.005), median bend -0.005
+  contrastive + task: loud 0.741 | bends +0.045 (+0.045, +0.045, +0.044), median bend +0.014
+  autoencoder: loud 0.616 | bends +0.022 (+0.021, +0.022, +0.022), median bend -0.002
+  autoencoder + task: loud 0.787 | bends +0.068 (+0.067, +0.069, +0.067), median bend +0.043
+  contrastive + task, step 2,500: loud 0.755 | bends +0.057 (+0.057, +0.058, +0.057), median bend +0.038
+  contrastive + task, step 7,500: loud 0.750 | bends +0.048 (+0.048, +0.048, +0.047), median bend +0.017
+  attempt 24: loud 0.600 | bends +0.035 (+0.035), median bend +0.014
+  attempt 25: loud 0.747 | bends +0.044 (+0.044), median bend +0.015
+  usual contrastive, step 2,000: loud 0.564 | bends -0.004 (-0.005, -0.005, -0.003), median bend -0.009
+  usual contrastive, step 8,000: loud 0.527 | bends +0.002 (+0.001, +0.002, +0.002), median bend -0.005
+  untrained: loud 0.855 | bends +0.051 (+0.050, +0.052, +0.052), median bend +0.019
+  512 loudest patterns of each scan: loud 0.508 | bends +0.098 (+0.098), median bend +0.073
+  shuffled: loud -0.010 | bends -0.011 (-0.011), median bend -0.010
+  (a) usual contrastive above autoencoder: -0.017 [-0.022, -0.011], pairs -0.016, -0.017, -0.017: FAILS
+  (b) usual contrastive above contrastive + task: -0.040 [-0.046, -0.033], pairs -0.040, -0.039, -0.040: FAILS
+  (c) usual contrastive, step 20,000 above 2,000: +0.009 [+0.007, +0.012], pairs +0.009, +0.011, +0.008: HOLDS
+  described: contrastive + task above autoencoder + task: -0.023 [-0.025, -0.020], pairs -0.022, -0.024, -0.022
+  the same line by the fair reading: the idea DOES NOT HOLD on ADNI
+DESCRIBED: the 253 measures' 10 main patterns as loud things
+  usual contrastive: loud 0.292 | bends +0.017 (+0.017, +0.016, +0.019), median bend -0.000
+  contrastive + task: loud 0.416 | bends +0.019 (+0.020, +0.019, +0.020), median bend +0.000
+  autoencoder: loud 0.289 | bends +0.019 (+0.019, +0.020, +0.018), median bend -0.001
+  autoencoder + task: loud 0.411 | bends +0.020 (+0.020, +0.019, +0.020), median bend -0.000
+  contrastive + task, step 2,500: loud 0.381 | bends +0.021 (+0.020, +0.021, +0.022), median bend +0.000
+  contrastive + task, step 7,500: loud 0.403 | bends +0.021 (+0.022, +0.021, +0.021), median bend +0.000
+  attempt 24: loud 0.371 | bends +0.017 (+0.017), median bend +0.001
+  attempt 25: loud 0.413 | bends +0.020 (+0.020), median bend +0.000
+  usual contrastive, step 2,000: loud 0.292 | bends +0.017 (+0.017, +0.017, +0.016), median bend -0.001
+  usual contrastive, step 8,000: loud 0.293 | bends +0.017 (+0.017, +0.016, +0.018), median bend -0.001
+  untrained: loud 0.176 | bends +0.012 (+0.017, +0.011, +0.010), median bend -0.001
+  512 loudest patterns of each scan: loud 0.257 | bends +0.006 (+0.006), median bend -0.000
+  shuffled: loud -0.008 | bends -0.010 (-0.010), median bend -0.005
+  (a) usual contrastive above autoencoder: -0.002 [-0.009, +0.004], pairs -0.002, -0.004, +0.001: FAILS
+  (b) usual contrastive above contrastive + task: -0.002 [-0.011, +0.003], pairs -0.003, -0.003, -0.001: FAILS
+  (c) usual contrastive, step 20,000 above 2,000: +0.000 [-0.004, +0.004], pairs +0.000, -0.001, +0.002: FAILS
+  described: contrastive + task above autoencoder + task: -0.000 [-0.003, +0.003], pairs +0.000, -0.000, -0.000
+C1 300 patterns a scan: ten highest 0.991 0.973 0.965 0.963 0.948 0.945 0.928 0.920 0.892 0.886; above 0.95: 4, above 0.9: 8, above 0.8: 22, above 0.7: 49; square of the highest 0.982
+C1 (described) 100 patterns a scan: ten highest 0.990 0.976 0.968 0.962 0.943 0.931 0.928 0.902 0.899 0.893; above 0.95: 4, above 0.9: 8, above 0.8: 19, above 0.7: 34; square of the highest 0.981
+C1 (described) 512 patterns a scan: ten highest 0.981 0.947 0.917 0.908 0.875 0.870 0.848 0.835 0.821 0.818; above 0.95: 1, above 0.9: 4, above 0.8: 11, above 0.7: 53; square of the highest 0.962
+C2 own parts: agreement quartiles 0.569 0.620 0.664, highest 0.893; above 0.982: 0 of 253; middle R2 T1 0.089 FLAIR 0.055: PREDICTION HOLDS
+C2 whole measures: agreement quartiles 0.686 0.738 0.765, highest 0.944; above 0.982: 0 of 253; middle R2 T1 0.264 FLAIR 0.208

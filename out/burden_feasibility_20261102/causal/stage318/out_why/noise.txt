@@ -1,0 +1,22 @@
+What noisy learning costs each code: bias as found minus bias learned without noise
+  mean of 84 measures, both scans, regional    +0.030 [+0.020, +0.040], seeds [0.03  0.029 0.029], a cost in 83 of 84; one measure -0.012 to +0.085, SD 0.015
+      average distance to the cost rule, one measure at a time: as found +0.032 [+0.025, +0.040], without noise +0.013 [+0.010, +0.022]
+  mean of 84 measures, both scans, whole-brain +0.009 [-0.001, +0.021], seeds [0.012 0.012 0.009], a cost in 65 of 84; one measure -0.030 to +0.067, SD 0.016
+      average distance to the cost rule, one measure at a time: as found +0.020 [+0.020, +0.032], without noise +0.014 [+0.011, +0.022]
+  the regional code pays more in 78 of 84 measures
+  lesion load, one   regional    +0.012 [-0.019, +0.041], seeds [0.02  0.012 0.012]; as found minus adjusting for one number +0.039 [+0.015, +0.059]
+  lesion load, one   whole-brain -0.027 [-0.051, +0.003], seeds [-0.02  -0.014 -0.028]; as found minus adjusting for one number -0.004 [-0.027, +0.019]
+  lesion load, both  regional    +0.034 [-0.003, +0.066], seeds [0.042 0.03  0.032]; as found minus adjusting for one number +0.064 [+0.041, +0.090]
+  lesion load, both  whole-brain +0.018 [-0.024, +0.055], seeds [0.023 0.003 0.014]; as found minus adjusting for one number +0.035 [-0.002, +0.071]
+  lesion load, T1    regional    +0.016 [-0.002, +0.041], seeds [0.029 0.021 0.016]; as found minus adjusting for one number +0.031 [+0.009, +0.055]
+  lesion load, T1    whole-brain -0.032 [-0.056, +0.008], seeds [-0.023 -0.018 -0.032]; as found minus adjusting for one number -0.020 [-0.044, +0.016]
+  lesion load, FLAIR regional    +0.012 [-0.037, +0.043], seeds [0.012 0.002 0.008]; as found minus adjusting for one number +0.039 [+0.016, +0.066]
+  lesion load, FLAIR whole-brain -0.020 [-0.060, +0.017], seeds [-0.016 -0.01  -0.024]; as found minus adjusting for one number +0.012 [-0.018, +0.034]
+  right ventricle, one   regional    +0.036 [+0.016, +0.054], seeds [0.04  0.035 0.03 ]; as found minus adjusting for one number +0.045 [+0.029, +0.062]
+  right ventricle, one   whole-brain +0.023 [+0.008, +0.035], seeds [0.025 0.024 0.019]; as found minus adjusting for one number +0.024 [+0.009, +0.038]
+  right ventricle, both  regional    +0.043 [+0.028, +0.060], seeds [0.047 0.043 0.04 ]; as found minus adjusting for one number +0.047 [+0.033, +0.064]
+  right ventricle, both  whole-brain +0.015 [-0.002, +0.034], seeds [0.018 0.02  0.015]; as found minus adjusting for one number +0.024 [+0.008, +0.039]
+  right ventricle, T1    regional    +0.032 [+0.012, +0.051], seeds [0.032 0.033 0.029]; as found minus adjusting for one number +0.043 [+0.026, +0.061]
+  right ventricle, T1    whole-brain +0.018 [-0.001, +0.034], seeds [0.02  0.021 0.012]; as found minus adjusting for one number +0.021 [+0.000, +0.039]
+  right ventricle, FLAIR regional    +0.038 [+0.016, +0.058], seeds [0.049 0.037 0.03 ]; as found minus adjusting for one number +0.046 [+0.026, +0.062]
+  right ventricle, FLAIR whole-brain +0.027 [+0.008, +0.043], seeds [0.029 0.027 0.025]; as found minus adjusting for one number +0.026 [+0.010, +0.041]

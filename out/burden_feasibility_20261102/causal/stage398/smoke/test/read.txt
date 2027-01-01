@@ -1,0 +1,21 @@
+check, stage 302's readings of the five old codes again: passes (0.0)
+check, untrained networks hold the spot in none: passes (0)
+check, every run ends in DONE after step 20,000: passes (5)
+check, loss at least halved from step 50: passes ([(6.359, 0.189), (6.248, 0.229), (5.839, 0.19), (6.735, 0.193), (6.638, 0.223)])
+check, arguments: passes ([])
+THE ANSWER: the spot is held in 0 of 5: doesn't come back; as scanned (stage 302, same seeds) 0 of 5
+new   the lower scan, median (codes holding): brain 0.88 (5), ventricle 0.87 (5), burden 0.54 (5), spot -0.10 (0), thickness 0.69 (5), temporal 0.89 (5), lr 0.88 (5), sulcal 0.85 (5); the spot, each: -0.12 -0.10 -0.10 -0.10 -0.10
+floor the lower scan, median (codes holding): brain 0.85 (5), ventricle 0.08 (0), burden -0.07 (0), spot -0.06 (0), thickness 0.12 (0), temporal 0.18 (0), lr 0.69 (5), sulcal 0.05 (0); the spot, each: -0.07 -0.07 -0.06 -0.04 -0.03
+old   the lower scan, median (codes holding): brain 0.88 (5), ventricle 0.87 (5), burden 0.54 (5), spot -0.10 (0), thickness 0.69 (5), temporal 0.89 (5), lr 0.88 (5), sulcal 0.85 (5); the spot, each: -0.12 -0.10 -0.10 -0.10 -0.10
+new   agreement, training people 0.922, agreement, new people 0.923, loss, training people 0.106, held-out loss 0.094, right of 32, training people 0.989, right of 32, new people 0.998
+old   agreement, training people 0.922, agreement, new people 0.923, loss, training people 0.106, held-out loss 0.094, right of 32, training people 0.989, right of 32, new people 0.998
+step 2000: the spot -0.10 -0.12 -0.10 -0.10 -0.10; medians: agreement, training people 0.922, agreement, new people 0.923, loss, training people 0.106, held-out loss 0.094, right of 32, training people 0.989, right of 32, new people 0.998
+step 4000: the spot -0.10 -0.12 -0.10 -0.10 -0.10; medians: agreement, training people 0.922, agreement, new people 0.923, loss, training people 0.106, held-out loss 0.094, right of 32, training people 0.989, right of 32, new people 0.998
+step 6000: the spot -0.10 -0.12 -0.10 -0.10 -0.10; medians: agreement, training people 0.922, agreement, new people 0.923, loss, training people 0.106, held-out loss 0.094, right of 32, training people 0.989, right of 32, new people 0.998
+step 8000: the spot -0.10 -0.12 -0.10 -0.10 -0.10; medians: agreement, training people 0.922, agreement, new people 0.923, loss, training people 0.106, held-out loss 0.094, right of 32, training people 0.989, right of 32, new people 0.998
+step 10000: the spot -0.10 -0.12 -0.10 -0.10 -0.10; medians: agreement, training people 0.922, agreement, new people 0.923, loss, training people 0.106, held-out loss 0.094, right of 32, training people 0.989, right of 32, new people 0.998
+step 12000: the spot -0.10 -0.12 -0.10 -0.10 -0.10; medians: agreement, training people 0.922, agreement, new people 0.923, loss, training people 0.106, held-out loss 0.094, right of 32, training people 0.989, right of 32, new people 0.998
+step 14000: the spot -0.10 -0.12 -0.10 -0.10 -0.10; medians: agreement, training people 0.922, agreement, new people 0.923, loss, training people 0.106, held-out loss 0.094, right of 32, training people 0.989, right of 32, new people 0.998
+step 16000: the spot -0.10 -0.12 -0.10 -0.10 -0.10; medians: agreement, training people 0.922, agreement, new people 0.923, loss, training people 0.106, held-out loss 0.094, right of 32, training people 0.989, right of 32, new people 0.998
+step 18000: the spot -0.10 -0.12 -0.10 -0.10 -0.10; medians: agreement, training people 0.922, agreement, new people 0.923, loss, training people 0.106, held-out loss 0.094, right of 32, training people 0.989, right of 32, new people 0.998
+step 20000: the spot -0.10 -0.12 -0.10 -0.10 -0.10; medians: agreement, training people 0.922, agreement, new people 0.923, loss, training people 0.106, held-out loss 0.094, right of 32, training people 0.989, right of 32, new people 0.998

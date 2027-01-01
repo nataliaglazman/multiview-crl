@@ -1,0 +1,330 @@
+REGIONS Ap: 16 regions, 512 numbers a scan
+REGIONS Ao: 16 regions, 512 numbers a scan
+REGIONS Ae: 16 regions, 512 numbers a scan
+REGIONS Ap: 16 regions, 512 numbers a scan
+refused: adni_n4_192_F16_g03_codebatch_predict0_c32_20k_j3_aerecon_scanonly_s42_step08000.npz records step 20000, run runs/adni_n
+REGIONS Ap: 16 regions, 512 numbers a scan
+REGIONS Ao: 16 regions, 512 numbers a scan
+REGIONS Ae: 16 regions, 512 numbers a scan
+PART bias R1 side 0/6: 2 measures, 3 runs, 170 new people, 0 s
+PART bias P1t T1 0/6: 2 measures, 3 runs, 170 new people, 0 s
+PART bias F16 side 0/6: 2 measures, 3 runs, 170 new people, 0 s
+PART both true: 1 codes, 157 measures read, 390 people, 170 held out; reading 0 s, graphs 0 s
+PART both F16: 3 codes, 157 measures read, 390 people, 170 held out; reading 0 s, graphs 1 s
+PART bias Ap T1 0/6: 2 measures, 1 runs, 170 new people, 0 s
+PART bias Ap T1 1/6: 2 measures, 1 runs, 170 new people, 0 s
+PART bias Ap T1 2/6: 2 measures, 1 runs, 170 new people, 0 s
+PART bias Ap T1 3/6: 2 measures, 1 runs, 170 new people, 0 s
+PART bias Ap T1 4/6: 2 measures, 1 runs, 170 new people, 0 s
+PART bias Ap T1 5/6: 1 measures, 1 runs, 170 new people, 0 s
+PART bias Ap FLAIR 0/6: 2 measures, 1 runs, 170 new people, 0 s
+PART bias Ap FLAIR 1/6: 2 measures, 1 runs, 170 new people, 0 s
+PART bias Ap FLAIR 2/6: 2 measures, 1 runs, 170 new people, 0 s
+PART bias Ap FLAIR 3/6: 2 measures, 1 runs, 170 new people, 0 s
+PART bias Ap FLAIR 4/6: 2 measures, 1 runs, 170 new people, 0 s
+PART bias Ap FLAIR 5/6: 1 measures, 1 runs, 170 new people, 0 s
+PART bias Ap side 0/6: 2 measures, 1 runs, 170 new people, 0 s
+PART bias Ap side 1/6: 2 measures, 1 runs, 170 new people, 0 s
+PART bias Ap side 2/6: 2 measures, 1 runs, 170 new people, 0 s
+PART bias Ap side 3/6: 2 measures, 1 runs, 170 new people, 0 s
+PART bias Ap side 4/6: 2 measures, 1 runs, 170 new people, 0 s
+PART bias Ap side 5/6: 1 measures, 1 runs, 170 new people, 0 s
+PART bias Ao T1 0/6: 2 measures, 1 runs, 170 new people, 0 s
+PART bias Ao T1 1/6: 2 measures, 1 runs, 170 new people, 0 s
+PART bias Ao T1 2/6: 2 measures, 1 runs, 170 new people, 0 s
+PART bias Ao T1 3/6: 2 measures, 1 runs, 170 new people, 0 s
+PART bias Ao T1 4/6: 2 measures, 1 runs, 170 new people, 0 s
+PART bias Ao T1 5/6: 1 measures, 1 runs, 170 new people, 0 s
+PART bias Ao FLAIR 0/6: 2 measures, 1 runs, 170 new people, 0 s
+PART bias Ao FLAIR 1/6: 2 measures, 1 runs, 170 new people, 0 s
+PART bias Ao FLAIR 2/6: 2 measures, 1 runs, 170 new people, 0 s
+PART bias Ao FLAIR 3/6: 2 measures, 1 runs, 170 new people, 0 s
+PART bias Ao FLAIR 4/6: 2 measures, 1 runs, 170 new people, 0 s
+PART bias Ao FLAIR 5/6: 1 measures, 1 runs, 170 new people, 0 s
+PART bias Ao side 0/6: 2 measures, 1 runs, 170 new people, 0 s
+PART bias Ao side 1/6: 2 measures, 1 runs, 170 new people, 0 s
+PART bias Ao side 2/6: 2 measures, 1 runs, 170 new people, 0 s
+PART bias Ao side 3/6: 2 measures, 1 runs, 170 new people, 0 s
+PART bias Ao side 4/6: 2 measures, 1 runs, 170 new people, 0 s
+PART bias Ao side 5/6: 1 measures, 1 runs, 170 new people, 0 s
+PART bias Ae T1 0/6: 2 measures, 1 runs, 170 new people, 0 s
+PART bias Ae T1 1/6: 2 measures, 1 runs, 170 new people, 0 s
+PART bias Ae T1 2/6: 2 measures, 1 runs, 170 new people, 0 s
+PART bias Ae T1 3/6: 2 measures, 1 runs, 170 new people, 0 s
+PART bias Ae T1 4/6: 2 measures, 1 runs, 170 new people, 0 s
+PART bias Ae T1 5/6: 1 measures, 1 runs, 170 new people, 0 s
+PART bias Ae FLAIR 0/6: 2 measures, 1 runs, 170 new people, 0 s
+PART bias Ae FLAIR 1/6: 2 measures, 1 runs, 170 new people, 0 s
+PART bias Ae FLAIR 2/6: 2 measures, 1 runs, 170 new people, 0 s
+PART bias Ae FLAIR 3/6: 2 measures, 1 runs, 170 new people, 0 s
+PART bias Ae FLAIR 4/6: 2 measures, 1 runs, 170 new people, 0 s
+PART bias Ae FLAIR 5/6: 1 measures, 1 runs, 170 new people, 0 s
+PART bias Ae side 0/6: 2 measures, 1 runs, 170 new people, 0 s
+PART bias Ae side 1/6: 2 measures, 1 runs, 170 new people, 0 s
+PART bias Ae side 2/6: 2 measures, 1 runs, 170 new people, 0 s
+PART bias Ae side 3/6: 2 measures, 1 runs, 170 new people, 0 s
+PART bias Ae side 4/6: 2 measures, 1 runs, 170 new people, 0 s
+PART bias Ae side 5/6: 1 measures, 1 runs, 170 new people, 0 s
+PART bias XA side 0/6: 2 measures, 1 runs, 170 new people, 0 s
+PART bias XA side 1/6: 2 measures, 1 runs, 170 new people, 0 s
+PART bias XA side 2/6: 2 measures, 1 runs, 170 new people, 0 s
+PART bias XA side 3/6: 2 measures, 1 runs, 170 new people, 0 s
+PART bias XA side 4/6: 2 measures, 1 runs, 170 new people, 0 s
+PART bias XA side 5/6: 1 measures, 1 runs, 170 new people, 0 s
+PART bias XA T1 0/6: 2 measures, 1 runs, 170 new people, 0 s
+PART bias XA T1 1/6: 2 measures, 1 runs, 170 new people, 0 s
+PART bias XA T1 2/6: 2 measures, 1 runs, 170 new people, 0 s
+PART bias XA T1 3/6: 2 measures, 1 runs, 170 new people, 0 s
+PART bias XA T1 4/6: 2 measures, 1 runs, 170 new people, 0 s
+PART bias XA T1 5/6: 1 measures, 1 runs, 170 new people, 0 s
+PART both Ap: 1 codes, 157 measures read, 390 people, 170 held out; reading 0 s, graphs 0 s
+PART T1 Ap: 1 codes, 157 measures read, 390 people, 170 held out; reading 0 s, graphs 0 s
+PART FLAIR Ap: 1 codes, 157 measures read, 390 people, 170 held out; reading 0 s, graphs 0 s
+PART both Ao: 1 codes, 157 measures read, 390 people, 170 held out; reading 0 s, graphs 0 s
+PART T1 Ao: 1 codes, 157 measures read, 390 people, 170 held out; reading 0 s, graphs 0 s
+PART FLAIR Ao: 1 codes, 157 measures read, 390 people, 170 held out; reading 0 s, graphs 0 s
+PART both Ae: 1 codes, 157 measures read, 390 people, 170 held out; reading 0 s, graphs 1 s
+PART T1 Ae: 1 codes, 157 measures read, 390 people, 170 held out; reading 0 s, graphs 0 s
+PART FLAIR Ae: 1 codes, 157 measures read, 390 people, 170 held out; reading 0 s, graphs 0 s
+PART both X: 1 codes, 157 measures read, 390 people, 170 held out; reading 0 s, graphs 0 s
+PART bias F16 T1 0/6: 2 measures, 3 runs, 170 new people, 1 s
+PART bias F16 T1 1/6: 2 measures, 3 runs, 170 new people, 1 s
+PART bias F16 T1 2/6: 2 measures, 3 runs, 170 new people, 1 s
+PART bias F16 T1 3/6: 2 measures, 3 runs, 170 new people, 1 s
+PART bias F16 T1 4/6: 2 measures, 3 runs, 170 new people, 0 s
+PART bias F16 T1 5/6: 1 measures, 3 runs, 170 new people, 1 s
+PART bias F16 FLAIR 0/6: 2 measures, 3 runs, 170 new people, 1 s
+PART bias F16 FLAIR 1/6: 2 measures, 3 runs, 170 new people, 1 s
+PART bias F16 FLAIR 2/6: 2 measures, 3 runs, 170 new people, 1 s
+PART bias F16 FLAIR 3/6: 2 measures, 3 runs, 170 new people, 1 s
+PART bias F16 FLAIR 4/6: 2 measures, 3 runs, 170 new people, 1 s
+PART bias F16 FLAIR 5/6: 1 measures, 3 runs, 170 new people, 1 s
+PART bias F16 side 0/6: 2 measures, 3 runs, 170 new people, 1 s
+PART bias F16 side 1/6: 2 measures, 3 runs, 170 new people, 1 s
+PART bias F16 side 2/6: 2 measures, 3 runs, 170 new people, 1 s
+PART bias F16 side 3/6: 2 measures, 3 runs, 170 new people, 1 s
+PART bias F16 side 4/6: 2 measures, 3 runs, 170 new people, 1 s
+PART bias F16 side 5/6: 1 measures, 3 runs, 170 new people, 1 s
+PART both F16: 3 codes, 157 measures read, 390 people, 170 held out; reading 1 s, graphs 1 s
+PART T1 F16: 3 codes, 157 measures read, 390 people, 170 held out; reading 1 s, graphs 1 s
+PART FLAIR F16: 3 codes, 157 measures read, 390 people, 170 held out; reading 1 s, graphs 1 s
+PART bias R1 T1 0/6: 2 measures, 3 runs, 170 new people, 0 s
+PART bias R1 T1 1/6: 2 measures, 3 runs, 170 new people, 0 s
+PART bias R1 T1 2/6: 2 measures, 3 runs, 170 new people, 0 s
+PART bias R1 T1 3/6: 2 measures, 3 runs, 170 new people, 0 s
+PART bias R1 T1 4/6: 2 measures, 3 runs, 170 new people, 0 s
+PART bias R1 T1 5/6: 1 measures, 3 runs, 170 new people, 0 s
+PART bias R1 FLAIR 0/6: 2 measures, 3 runs, 170 new people, 0 s
+PART bias R1 FLAIR 1/6: 2 measures, 3 runs, 170 new people, 0 s
+PART bias R1 FLAIR 2/6: 2 measures, 3 runs, 170 new people, 1 s
+PART bias R1 FLAIR 3/6: 2 measures, 3 runs, 170 new people, 1 s
+PART bias R1 FLAIR 4/6: 2 measures, 3 runs, 170 new people, 1 s
+PART bias R1 FLAIR 5/6: 1 measures, 3 runs, 170 new people, 1 s
+PART bias R1 side 0/6: 2 measures, 3 runs, 170 new people, 0 s
+PART bias R1 side 1/6: 2 measures, 3 runs, 170 new people, 1 s
+PART bias R1 side 2/6: 2 measures, 3 runs, 170 new people, 0 s
+PART bias R1 side 3/6: 2 measures, 3 runs, 170 new people, 0 s
+PART bias R1 side 4/6: 2 measures, 3 runs, 170 new people, 1 s
+PART bias R1 side 5/6: 1 measures, 3 runs, 170 new people, 1 s
+PART both R1: 3 codes, 157 measures read, 390 people, 170 held out; reading 1 s, graphs 2 s
+PART T1 R1: 3 codes, 157 measures read, 390 people, 170 held out; reading 0 s, graphs 1 s
+PART FLAIR R1: 3 codes, 157 measures read, 390 people, 170 held out; reading 0 s, graphs 1 s
+PART bias P1t T1 0/6: 2 measures, 3 runs, 170 new people, 0 s
+PART bias P1t T1 1/6: 2 measures, 3 runs, 170 new people, 0 s
+PART bias P1t T1 2/6: 2 measures, 3 runs, 170 new people, 0 s
+PART bias P1t T1 3/6: 2 measures, 3 runs, 170 new people, 0 s
+PART bias P1t T1 4/6: 2 measures, 3 runs, 170 new people, 0 s
+PART bias P1t T1 5/6: 1 measures, 3 runs, 170 new people, 0 s
+PART bias P1t FLAIR 0/6: 2 measures, 3 runs, 170 new people, 0 s
+PART bias P1t FLAIR 1/6: 2 measures, 3 runs, 170 new people, 0 s
+PART bias P1t FLAIR 2/6: 2 measures, 3 runs, 170 new people, 0 s
+PART bias P1t FLAIR 3/6: 2 measures, 3 runs, 170 new people, 0 s
+PART bias P1t FLAIR 4/6: 2 measures, 3 runs, 170 new people, 0 s
+PART bias P1t FLAIR 5/6: 1 measures, 3 runs, 170 new people, 0 s
+PART bias P1t side 0/6: 2 measures, 3 runs, 170 new people, 0 s
+PART bias P1t side 1/6: 2 measures, 3 runs, 170 new people, 0 s
+PART bias P1t side 2/6: 2 measures, 3 runs, 170 new people, 0 s
+PART bias P1t side 3/6: 2 measures, 3 runs, 170 new people, 0 s
+PART bias P1t side 4/6: 2 measures, 3 runs, 170 new people, 0 s
+PART bias P1t side 5/6: 1 measures, 3 runs, 170 new people, 0 s
+PART both P1t: 3 codes, 157 measures read, 390 people, 170 held out; reading 0 s, graphs 1 s
+PART T1 P1t: 3 codes, 157 measures read, 390 people, 170 held out; reading 0 s, graphs 0 s
+PART FLAIR P1t: 3 codes, 157 measures read, 390 people, 170 held out; reading 0 s, graphs 1 s
+PART bias P1 T1 0/6: 2 measures, 3 runs, 170 new people, 0 s
+PART bias P1 T1 1/6: 2 measures, 3 runs, 170 new people, 0 s
+PART bias P1 T1 2/6: 2 measures, 3 runs, 170 new people, 0 s
+PART bias P1 T1 3/6: 2 measures, 3 runs, 170 new people, 0 s
+PART bias P1 T1 4/6: 2 measures, 3 runs, 170 new people, 0 s
+PART bias P1 T1 5/6: 1 measures, 3 runs, 170 new people, 0 s
+PART bias P1 FLAIR 0/6: 2 measures, 3 runs, 170 new people, 0 s
+PART bias P1 FLAIR 1/6: 2 measures, 3 runs, 170 new people, 0 s
+PART bias P1 FLAIR 2/6: 2 measures, 3 runs, 170 new people, 0 s
+PART bias P1 FLAIR 3/6: 2 measures, 3 runs, 170 new people, 0 s
+PART bias P1 FLAIR 4/6: 2 measures, 3 runs, 170 new people, 0 s
+PART bias P1 FLAIR 5/6: 1 measures, 3 runs, 170 new people, 0 s
+PART bias P1 side 0/6: 2 measures, 3 runs, 170 new people, 0 s
+PART bias P1 side 1/6: 2 measures, 3 runs, 170 new people, 0 s
+PART bias P1 side 2/6: 2 measures, 3 runs, 170 new people, 0 s
+PART bias P1 side 3/6: 2 measures, 3 runs, 170 new people, 0 s
+PART bias P1 side 4/6: 2 measures, 3 runs, 170 new people, 0 s
+PART bias P1 side 5/6: 1 measures, 3 runs, 170 new people, 0 s
+PART both P1: 3 codes, 157 measures read, 390 people, 170 held out; reading 0 s, graphs 1 s
+PART T1 P1: 3 codes, 157 measures read, 390 people, 170 held out; reading 0 s, graphs 1 s
+PART FLAIR P1: 3 codes, 157 measures read, 390 people, 170 held out; reading 0 s, graphs 1 s
+PART bias P1e T1 0/6: 2 measures, 3 runs, 170 new people, 0 s
+PART bias P1e T1 1/6: 2 measures, 3 runs, 170 new people, 0 s
+PART bias P1e T1 2/6: 2 measures, 3 runs, 170 new people, 0 s
+PART bias P1e T1 3/6: 2 measures, 3 runs, 170 new people, 0 s
+PART bias P1e T1 4/6: 2 measures, 3 runs, 170 new people, 0 s
+PART bias P1e T1 5/6: 1 measures, 3 runs, 170 new people, 0 s
+PART bias P1e FLAIR 0/6: 2 measures, 3 runs, 170 new people, 0 s
+PART bias P1e FLAIR 1/6: 2 measures, 3 runs, 170 new people, 0 s
+PART bias P1e FLAIR 2/6: 2 measures, 3 runs, 170 new people, 0 s
+PART bias P1e FLAIR 3/6: 2 measures, 3 runs, 170 new people, 0 s
+PART bias P1e FLAIR 4/6: 2 measures, 3 runs, 170 new people, 0 s
+PART bias P1e FLAIR 5/6: 1 measures, 3 runs, 170 new people, 0 s
+PART bias P1e side 0/6: 2 measures, 3 runs, 170 new people, 0 s
+PART bias P1e side 1/6: 2 measures, 3 runs, 170 new people, 0 s
+PART bias P1e side 2/6: 2 measures, 3 runs, 170 new people, 0 s
+PART bias P1e side 3/6: 2 measures, 3 runs, 170 new people, 0 s
+PART bias P1e side 4/6: 2 measures, 3 runs, 170 new people, 0 s
+PART bias P1e side 5/6: 1 measures, 3 runs, 170 new people, 0 s
+PART both P1e: 3 codes, 157 measures read, 390 people, 170 held out; reading 0 s, graphs 1 s
+PART T1 P1e: 3 codes, 157 measures read, 390 people, 170 held out; reading 0 s, graphs 1 s
+PART FLAIR P1e: 3 codes, 157 measures read, 390 people, 170 held out; reading 0 s, graphs 1 s
+JOINED {'bias R1 side': 0.0, 'bias P1t T1': 0.0, 'bias F16 side': 0.0, 'graph true both': 0.0, 'graph F16 both': 0.0, 'nothing adjusted': 0.0}
+GATES
+  largest distance to the saved numbers: bias R1 side 0.0e+00, bias P1t T1 0.0e+00, bias F16 side 0.0e+00, graph true both 0.0e+00, graph F16 both 0.0e+00, nothing adjusted 0.0e+00
+  control: nothing adjusted 0.656, side 0.683, T1 0.694, graph 0.000
+  saved numbers repeat: passes
+  shuffled code leaves the bias: passes
+  shuffled code gives no graph: passes
+  every run is its partner but for the loss, from the same start: passes
+
+TRAINING of the 16 region autoencoders: still improving at step 20,000 in 0
+  g00: held-out rebuilding error 0.400 at the start, 0.300 at its best (step 2000), 0.400 at 20,000; partner's step 12000
+  g01: held-out rebuilding error 0.400 at the start, 0.300 at its best (step 4000), 0.400 at 20,000; partner's step 14000
+  g02: held-out rebuilding error 0.400 at the start, 0.300 at its best (step 6000), 0.400 at 20,000; partner's step 16000
+  g03: held-out rebuilding error 0.400 at the start, 0.300 at its best (step 8000), 0.400 at 20,000; partner's step 18000
+  g04: held-out rebuilding error 0.400 at the start, 0.300 at its best (step 10000), 0.400 at 20,000; partner's step 12000
+  g05: held-out rebuilding error 0.400 at the start, 0.300 at its best (step 2000), 0.400 at 20,000; partner's step 14000
+  g06: held-out rebuilding error 0.400 at the start, 0.300 at its best (step 4000), 0.400 at 20,000; partner's step 16000
+  g07: held-out rebuilding error 0.400 at the start, 0.300 at its best (step 6000), 0.400 at 20,000; partner's step 18000
+  g08: held-out rebuilding error 0.400 at the start, 0.300 at its best (step 8000), 0.400 at 20,000; partner's step 12000
+  g09: held-out rebuilding error 0.400 at the start, 0.300 at its best (step 10000), 0.400 at 20,000; partner's step 14000
+  g10: held-out rebuilding error 0.400 at the start, 0.300 at its best (step 2000), 0.400 at 20,000; partner's step 16000
+  g11: held-out rebuilding error 0.400 at the start, 0.300 at its best (step 4000), 0.400 at 20,000; partner's step 18000
+  g12: held-out rebuilding error 0.400 at the start, 0.300 at its best (step 6000), 0.400 at 20,000; partner's step 12000
+  g13: held-out rebuilding error 0.400 at the start, 0.300 at its best (step 8000), 0.400 at 20,000; partner's step 14000
+  g14: held-out rebuilding error 0.400 at the start, 0.300 at its best (step 10000), 0.400 at 20,000; partner's step 16000
+  g15: held-out rebuilding error 0.400 at the start, 0.300 at its best (step 2000), 0.400 at 20,000; partner's step 18000
+
+MAIN: BIAS LEFT, 84 measures, gentler adjustment. Above 0: yes
+  (a) regions help an autoencoder
+     bias, one scan: COUNTS
+        partner's step +0.286 [+0.245, +0.324]; own best step +0.295 [+0.257, +0.334]; step 20,000 +0.277 [+0.237, +0.315]
+     bias, both scans: COUNTS
+        partner's step +0.200 [+0.159, +0.240]; own best step +0.227 [+0.188, +0.266]; step 20,000 +0.197 [+0.158, +0.235]
+  (b) contrastive is better on regions
+     bias, one scan: THE STEPS DISAGREE: NO CLAIM (no difference, unclear, unclear)
+        partner's step -0.000 [-0.000, +0.000]; own best step -0.009 [-0.039, +0.020]; step 20,000 +0.009 [-0.020, +0.037]
+     bias, both scans: THE STEPS DISAGREE: NO CLAIM (no difference, unclear, unclear)
+        partner's step -0.000 [-0.000, +0.000]; own best step -0.027 [-0.058, +0.004]; step 20,000 +0.004 [-0.026, +0.032]
+  (c) regions help contrastive more than an autoencoder
+     bias, one scan: COUNTS, THE OTHER WAY
+        partner's step -0.215 [-0.255, -0.178]; own best step -0.224 [-0.271, -0.180]; step 20,000 -0.206 [-0.253, -0.159]
+     bias, both scans: COUNTS, THE OTHER WAY
+        partner's step -0.167 [-0.217, -0.115]; own best step -0.194 [-0.251, -0.139]; step 20,000 -0.163 [-0.220, -0.109]
+
+BESIDE IT: reading (R2 of the same measures) and causal graph. Above 0: yes
+  (a) regions help an autoencoder
+     reading, one scan: COUNTS
+        partner's step +0.354 [+0.319, +0.400]; own best step +0.373 [+0.337, +0.417]; step 20,000 +0.354 [+0.322, +0.397]
+     reading, both scans: COUNTS
+        partner's step +0.306 [+0.264, +0.352]; own best step +0.317 [+0.279, +0.364]; step 20,000 +0.313 [+0.277, +0.359]
+     graph, both scans: COUNTS
+        partner's step +0.338 [+0.156, +0.519]; own best step +0.338 [+0.169, +0.506]; step 20,000 +0.329 [+0.151, +0.507]
+  (b) contrastive is better on regions
+     reading, one scan: THE STEPS DISAGREE: NO CLAIM (no difference, unclear, unclear)
+        partner's step +0.000 [+0.000, +0.000]; own best step -0.019 [-0.039, +0.001]; step 20,000 +0.000 [-0.023, +0.022]
+     reading, both scans: THE STEPS DISAGREE: NO CLAIM (no difference, unclear, unclear)
+        partner's step +0.000 [+0.000, +0.000]; own best step -0.012 [-0.032, +0.009]; step 20,000 -0.007 [-0.030, +0.013]
+     graph, both scans: THE STEPS DISAGREE: NO CLAIM (no difference, unclear, unclear)
+        partner's step +0.000 [+0.000, +0.000]; own best step +0.000 [-0.111, +0.111]; step 20,000 +0.008 [-0.111, +0.127]
+  (c) regions help contrastive more than an autoencoder
+     reading, one scan: COUNTS, THE OTHER WAY
+        partner's step -0.295 [-0.342, -0.258]; own best step -0.314 [-0.365, -0.273]; step 20,000 -0.295 [-0.346, -0.255]
+     reading, both scans: COUNTS, THE OTHER WAY
+        partner's step -0.255 [-0.305, -0.214]; own best step -0.267 [-0.322, -0.220]; step 20,000 -0.262 [-0.317, -0.218]
+     graph, both scans: COUNTS, THE OTHER WAY
+        partner's step -0.292 [-0.468, -0.115]; own best step -0.292 [-0.467, -0.116]; step 20,000 -0.283 [-0.478, -0.088]
+
+Shown only: the graph with one scan. Above 0: yes
+  (a) regions help an autoencoder
+     graph, one scan: COUNTS
+        partner's step +0.425 [+0.258, +0.592]; own best step +0.450 [+0.306, +0.593]; step 20,000 +0.437 [+0.272, +0.602]
+  (b) contrastive is better on regions
+     graph, one scan: THE STEPS DISAGREE: NO CLAIM (no difference, unclear, unclear)
+        partner's step +0.000 [+0.000, +0.000]; own best step -0.025 [-0.166, +0.117]; step 20,000 -0.012 [-0.131, +0.107]
+  (c) regions help contrastive more than an autoencoder
+     graph, one scan: COUNTS, THE OTHER WAY
+        partner's step -0.360 [-0.467, -0.253]; own best step -0.385 [-0.547, -0.223]; step 20,000 -0.372 [-0.545, -0.200]
+
+The same for the saved codes, one copy
+  regions help contrastive, bias, one scan: +0.071 [+0.040, +0.100]
+  regions help contrastive, bias, both scans: +0.033 [-0.002, +0.067]
+  regions help contrastive, reading, one scan: +0.059 [+0.033, +0.084]
+  regions help contrastive, reading, both scans: +0.051 [+0.025, +0.078]
+  regions help contrastive, graph, one scan: +0.065 [-0.073, +0.203]
+  regions help contrastive, graph, both scans: +0.046 [-0.079, +0.170]
+  contrastive is better on the whole brain, bias, one scan: +0.215 [+0.178, +0.255]
+  contrastive is better on the whole brain, bias, both scans: +0.167 [+0.115, +0.217]
+  contrastive is better on the whole brain, reading, one scan: +0.295 [+0.258, +0.342]
+  contrastive is better on the whole brain, reading, both scans: +0.255 [+0.214, +0.305]
+  contrastive is better on the whole brain, graph, one scan: +0.360 [+0.253, +0.467]
+  contrastive is better on the whole brain, graph, both scans: +0.292 [+0.115, +0.468]
+
+Each code, seed 42: bias one scan, both; reading one scan, both; graph both scans
+  region autoencoder, partner's step         0.148 [0.113, 0.184]; 0.151 [0.111, 0.192]; 0.664 [0.639, 0.682]; 0.718 [0.695, 0.735]; 0.613 [0.498, 0.727]
+  region autoencoder, own best step          0.139 [0.103, 0.174]; 0.124 [0.086, 0.163]; 0.683 [0.659, 0.700]; 0.730 [0.704, 0.749]; 0.613 [0.507, 0.718]
+  region autoencoder, step 20,000            0.157 [0.125, 0.191]; 0.154 [0.115, 0.193]; 0.664 [0.640, 0.679]; 0.725 [0.704, 0.741]; 0.604 [0.499, 0.709]
+  region contrastive                         0.148 [0.113, 0.184]; 0.151 [0.111, 0.192]; 0.664 [0.639, 0.682]; 0.718 [0.695, 0.735]; 0.613 [0.498, 0.727]
+  whole-brain contrastive                    0.219 [0.178, 0.259]; 0.184 [0.141, 0.226]; 0.605 [0.573, 0.631]; 0.667 [0.637, 0.691]; 0.567 [0.436, 0.698]
+  whole-brain autoencoder, partner's step    0.435 [0.381, 0.486]; 0.351 [0.298, 0.401]; 0.310 [0.263, 0.341]; 0.412 [0.363, 0.448]; 0.275 [0.132, 0.418]
+  whole-brain autoencoder, own best step     0.435 [0.381, 0.486]; 0.351 [0.298, 0.401]; 0.310 [0.263, 0.341]; 0.412 [0.363, 0.448]; 0.275 [0.132, 0.418]
+  whole-brain autoencoder, step 20,000       0.435 [0.381, 0.486]; 0.351 [0.298, 0.401]; 0.310 [0.263, 0.341]; 0.412 [0.363, 0.448]; 0.275 [0.132, 0.418]
+One copy of each code: the intervals cover the choice of people, not training luck.
+GATES
+  largest distance to the saved numbers: bias R1 side 1.0e-03, bias P1t T1 0.0e+00, bias F16 side 0.0e+00, graph true both 0.0e+00, graph F16 both 0.0e+00, nothing adjusted 0.0e+00
+  control: nothing adjusted 0.656, side 0.683, T1 0.694, graph 0.000
+  saved numbers repeat: FAILS
+  shuffled code leaves the bias: passes
+  shuffled code gives no graph: passes
+  every run is its partner but for the loss, from the same start: passes
+A GATE FAILS: NOTHING IS READ
+GATES
+  largest distance to the saved numbers: bias R1 side 0.0e+00, bias P1t T1 0.0e+00, bias F16 side 0.0e+00, graph true both 0.0e+00, graph F16 both 0.0e+00, nothing adjusted 0.0e+00
+  control: nothing adjusted 0.656, side 0.000, T1 0.694, graph 0.000
+  saved numbers repeat: passes
+  shuffled code leaves the bias: FAILS
+  shuffled code gives no graph: passes
+  every run is its partner but for the loss, from the same start: passes
+A GATE FAILS: NOTHING IS READ
+GATES
+  largest distance to the saved numbers: bias R1 side 0.0e+00, bias P1t T1 0.0e+00, bias F16 side 0.0e+00, graph true both 0.0e+00, graph F16 both 0.0e+00, nothing adjusted 0.0e+00
+  control: nothing adjusted 0.656, side 0.683, T1 0.694, graph 0.500
+  saved numbers repeat: passes
+  shuffled code leaves the bias: passes
+  shuffled code gives no graph: FAILS
+  every run is its partner but for the loss, from the same start: passes
+A GATE FAILS: NOTHING IS READ
+GATES
+  largest distance to the saved numbers: bias R1 side 0.0e+00, bias P1t T1 0.0e+00, bias F16 side 0.0e+00, graph true both 0.0e+00, graph F16 both 0.0e+00, nothing adjusted 0.0e+00
+  control: nothing adjusted 0.656, side 0.683, T1 0.694, graph 0.000
+  saved numbers repeat: passes
+  shuffled code leaves the bias: passes
+  shuffled code gives no graph: passes
+  every run is its partner but for the loss, from the same start: FAILS
+A GATE FAILS: NOTHING IS READ
+REHEARSAL DONE
+exit 0

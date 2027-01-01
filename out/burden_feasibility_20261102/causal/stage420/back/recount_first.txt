@@ -1,0 +1,3 @@
+the usual code, more than a second copy of stage 415's adds to it [-0.0089, -0.014, -0.0037]
+stage 415's code, more than a second copy of the usual adds to it [0.0367, 0.0293, 0.044]
+COUNTED AGAIN: agrees (largest distance 2.5e-16)

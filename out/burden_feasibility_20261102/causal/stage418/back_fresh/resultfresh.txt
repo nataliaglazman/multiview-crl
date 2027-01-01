@@ -1,0 +1,48 @@
+FRESH DRAW 8 mm balls; with labels T1 0.523, FLAIR 0.793; {"t1": {"voxels changed": 2781, "largest change": 0.3226710259914398}, "flair": {"voxels changed": 2781, "largest change": 1.0960785150527954}, "new places within 5 mm of an old one": 19, "old and new amounts, correlation of the own parts": -0.002634223120328581}
+  A: NOT CONFIRMED (IN PART); T1 +0.240 [+0.183, +0.292], FLAIR +0.831 [+0.805, +0.855]
+  C: NOT CONFIRMED (IN PART); T1 +0.333 [+0.267, +0.392], FLAIR +0.811 [+0.781, +0.836]
+  D1: CONFIRMED; T1 +0.470 [+0.415, +0.521], FLAIR +0.838 [+0.812, +0.861]
+  D2: CONFIRMED; T1 +0.521 [+0.459, +0.577], FLAIR +0.827 [+0.800, +0.851]
+     as drawn patterns 128: T1 -0.013, FLAIR 0.054
+     as drawn patterns 512: T1 -0.011, FLAIR 0.377
+     equal patterns 128: T1 -0.001, FLAIR 0.822
+     equal patterns 512: T1 0.240, FLAIR 0.831
+     predict other 128: T1 0.244, FLAIR 0.666
+     predict other 512: T1 0.333, FLAIR 0.811
+     scan: T1 0.523, FLAIR 0.793
+     three levels, loudest 128: T1 0.059, FLAIR 0.806
+     three levels, loudest 512: T1 0.470, FLAIR 0.838
+     three levels, predict other 128: T1 0.406, FLAIR 0.764
+     three levels, predict other 512: T1 0.521, FLAIR 0.827
+described: 5 mm balls; with labels T1 0.124, FLAIR 0.428 -> THIS DRAW CANNOT TELL; {"t1": {"voxels changed": 832, "largest change": 0.3297855854034424}, "flair": {"voxels changed": 832, "largest change": 1.1118539571762085}, "new places within 5 mm of an old one": 17, "old and new amounts, correlation of the own parts": 0.006101917041974626}
+  A: can't tell; T1 -0.010 [-0.035, +0.007], FLAIR +0.367 [+0.315, +0.415]
+  C: can't tell; T1 -0.014 [-0.064, +0.032], FLAIR +0.291 [+0.249, +0.330]
+  D1: can't tell; T1 +0.002 [-0.038, +0.037], FLAIR +0.405 [+0.353, +0.452]
+  D2: can't tell; T1 +0.038 [-0.025, +0.096], FLAIR +0.344 [+0.298, +0.385]
+     as drawn patterns 128: T1 -0.004, FLAIR -0.002
+     as drawn patterns 512: T1 -0.004, FLAIR 0.021
+     equal patterns 128: T1 -0.006, FLAIR 0.048
+     equal patterns 512: T1 -0.010, FLAIR 0.367
+     predict other 128: T1 -0.020, FLAIR 0.045
+     predict other 512: T1 -0.014, FLAIR 0.291
+     scan: T1 0.124, FLAIR 0.428
+     three levels, loudest 128: T1 -0.004, FLAIR 0.018
+     three levels, loudest 512: T1 0.002, FLAIR 0.405
+     three levels, predict other 128: T1 -0.023, FLAIR 0.042
+     three levels, predict other 512: T1 0.038, FLAIR 0.344
+described: 10 mm balls; with labels T1 0.645, FLAIR 0.811; {"t1": {"voxels changed": 4209, "largest change": 0.3231756091117859}, "flair": {"voxels changed": 4209, "largest change": 1.0978416204452515}, "new places within 5 mm of an old one": 22, "old and new amounts, correlation of the own parts": -0.030327218036296247}
+  A: HOLDS; T1 +0.468 [+0.419, +0.511], FLAIR +0.823 [+0.790, +0.853]
+  C: HOLDS; T1 +0.521 [+0.477, +0.561], FLAIR +0.812 [+0.776, +0.844]
+  D1: HOLDS; T1 +0.639 [+0.595, +0.678], FLAIR +0.830 [+0.799, +0.859]
+  D2: HOLDS; T1 +0.662 [+0.620, +0.699], FLAIR +0.818 [+0.785, +0.849]
+     as drawn patterns 128: T1 -0.021, FLAIR 0.570
+     as drawn patterns 512: T1 -0.023, FLAIR 0.679
+     equal patterns 128: T1 0.227, FLAIR 0.835
+     equal patterns 512: T1 0.468, FLAIR 0.823
+     predict other 128: T1 0.520, FLAIR 0.810
+     predict other 512: T1 0.521, FLAIR 0.812
+     scan: T1 0.645, FLAIR 0.811
+     three levels, loudest 128: T1 0.475, FLAIR 0.832
+     three levels, loudest 512: T1 0.639, FLAIR 0.830
+     three levels, predict other 128: T1 0.641, FLAIR 0.827
+     three levels, predict other 512: T1 0.662, FLAIR 0.818

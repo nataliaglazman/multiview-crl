@@ -1,0 +1,6 @@
+true 0.85 against 0.85: measured -0.000 (sd 0.005), half-width 0.008; says 'steadier' (.03 or more, interval above 0) in 0%
+true 0.88 against 0.85: measured +0.030 (sd 0.004), half-width 0.007; says 'steadier' (.03 or more, interval above 0) in 48%
+true 0.90 against 0.85: measured +0.050 (sd 0.004), half-width 0.007; says 'steadier' (.03 or more, interval above 0) in 100%
+true 0.70 against 0.65: measured +0.050 (sd 0.009), half-width 0.015; says 'steadier' (.03 or more, interval above 0) in 99%
+true 0.65 against 0.65: measured -0.000 (sd 0.009), half-width 0.015; says 'steadier' (.03 or more, interval above 0) in 0%
+1 s

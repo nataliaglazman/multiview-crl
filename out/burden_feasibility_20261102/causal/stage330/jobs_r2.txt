@@ -1,0 +1,8 @@
+burden-s330-f16-s1-00 F16 1 g00 g01 g02 g03
+burden-s330-f16-s1-01 F16 1 g04 g05 g06 g07
+burden-s330-f16-s1-02 F16 1 g08 g09 g10 g11
+burden-s330-f16-s1-03 F16 1 g12 g13 g14 g15
+burden-s330-f16-s2-00 F16 2 g00 g01 g02 g03
+burden-s330-f16-s2-01 F16 2 g04 g05 g06 g07
+burden-s330-f16-s2-02 F16 2 g08 g09 g10 g11
+burden-s330-f16-s2-03 F16 2 g12 g13 g14 g15

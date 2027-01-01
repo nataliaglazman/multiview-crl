@@ -1,0 +1,77 @@
+  stage 384's readings of A, A + C1, A + C2 again: passes (1.1e-15)
+  counted again: passes (3.7e-13)
+D = (A + P) - mean of (A + C1), (A + C2); both scans; 253, families alike: -0.0183 [-0.0277, -0.0100]: NO BETTER THAN A SECOND COPY
+DESCRIBED ONLY
+  D; both scans; without thickness: -0.0195 [-0.0294, -0.0111]
+  D; both scans; volumes inside the brain: -0.0180 [-0.0311, -0.0059]
+  D; both scans; cortical area: -0.0180 [-0.0306, -0.0074]
+  D; both scans; cortical volume: -0.0224 [-0.0313, -0.0141]
+  D; both scans; cortical thickness: -0.0147 [-0.0289, -0.0009]
+  D; both scans; 253, plain mean: -0.0183 [-0.0275, -0.0102]
+  D; both scans; the 84: -0.0233 [-0.0357, -0.0132]
+  D; both scans; the other 169: -0.0158 [-0.0247, -0.0075]
+  D; both scans; 12 medial temporal measures: -0.0033 [-0.0236, +0.0159]
+  D; both scans; hippocampus volume, left and right: -0.0210 [-0.0563, +0.0153]
+  D; both scans; ventricles: -0.0232 [-0.0455, -0.0000]
+  D; both scans; lesion load: -0.0288 [-0.0558, -0.0046]
+  D; one scan; 253, families alike: -0.0221 [-0.0318, -0.0139]
+  D; one scan; without thickness: -0.0233 [-0.0343, -0.0144]
+  D; one scan; volumes inside the brain: -0.0233 [-0.0372, -0.0112]
+  D; one scan; cortical area: -0.0201 [-0.0333, -0.0089]
+  D; one scan; cortical volume: -0.0266 [-0.0363, -0.0182]
+  D; one scan; cortical thickness: -0.0183 [-0.0309, -0.0071]
+  D; one scan; 253, plain mean: -0.0220 [-0.0313, -0.0139]
+  D; one scan; the 84: -0.0257 [-0.0401, -0.0141]
+  D; one scan; the other 169: -0.0201 [-0.0279, -0.0124]
+  D; one scan; 12 medial temporal measures: -0.0105 [-0.0281, +0.0068]
+  D; one scan; hippocampus volume, left and right: -0.0241 [-0.0506, +0.0025]
+  D; one scan; ventricles: -0.0354 [-0.0560, -0.0137]
+  D; one scan; lesion load: -0.0283 [-0.0553, -0.0040]
+  A+P - A; both scans; 253, families alike: -0.0141 [-0.0244, -0.0052]
+  A+C - A; both scans; 253, families alike: +0.0042 [+0.0009, +0.0077]
+  P - C; both scans; 253, families alike: -0.1578 [-0.1739, -0.1441]
+  A+C1+P - A+C+C; both scans; 253, families alike: -0.0054 [-0.0126, +0.0014]
+  A+P - A; one scan; 253, families alike: -0.0164 [-0.0266, -0.0077]
+  A+C - A; one scan; 253, families alike: +0.0057 [+0.0028, +0.0081]
+  P - C; one scan; 253, families alike: -0.1711 [-0.1863, -0.1577]
+  A+C1+P - A+C+C; one scan; 253, families alike: -0.0075 [-0.0145, -0.0012]
+  R2 A; both scans: 0.318
+  R2 A+C; both scans: 0.323 0.322
+  R2 A+P; both scans: 0.304
+  R2 P; both scans: 0.156
+  R2 C; both scans: 0.316 0.311
+  R2 A+C+C; both scans: 0.325
+  R2 A+C1+P; both scans: 0.320
+  R2 A; one scan: 0.304
+  R2 A+C; one scan: 0.310 0.308
+  R2 A+P; one scan: 0.287
+  R2 P; one scan: 0.128
+  R2 C; one scan: 0.301 0.298
+  R2 A+C+C; one scan: 0.311
+  R2 A+C1+P; one scan: 0.303
+  the first code predicts: {"P": [0.07815536502731453, 0.0777402362201499], "C1": [0.7517058949646979, 0.7479561395929526]}
+  match between the scans: {"P": {"new people": 0.6497727272727273, "training people": 0.9850000000000001, "held-out loss by region": [1.132, 1.465, 1.187, 2.651, 1.098, 2.298, 1.11, 1.266, 1.536, 1.335, 1.494, 1.38, 1.573, 1.618, 1.621, 1.315], "stops": [2000, 2000, 4000, 4000, 2000, 2000, 2000, 2000, 2000, 2000, 2000, 2000, 2000, 4000, 2000, 2000]}, "C1": {"new people": 0.9718181818181818, "training people": 0.9972727272727273, "held-out loss by region": [0.146, 0.183, 0.07, 0.477, 0.136, 0.486, 0.115, 0.182, 0.192, 0.145, 0.157, 0.163, 0.152, 0.244, 0.133, 0.196], "stops": [12000, 18000, 12000, 18000, 16000, 12000, 18000, 8000, 12000, 16000, 18000, 10000, 12000, 18000, 18000, 18000]}}
+  bias: {"stage 376's A + C again, largest distance": 2.3211887967278244e-09, "counts": true, "less left by A + P; both scans; bias": [-0.0030241967379569523, -0.0096219058032808, 0.00376196830429056], "less left by A + P; both scans; usual": [-0.011298215767473918, -0.013699950287942039, -0.008845619106339115], "less left by A + P; one scan; bias": [-0.004235636847551905, -0.010118507464714646, 0.0021040489732754965], "less left by A + P; one scan; usual": [-0.01690920145863095, -0.019433447644832052, -0.014336377319978427]}
+  own parts: {"stage 375 again, largest distance": 2.1094237467877974e-15, "37 own parts": {"A+P": 0.2871416447014924, "A+C": 0.31072232285185075, "gain": [-0.02358067815035836, -0.04082345293751298, -0.004666582942660372]}, "12 medial temporal own parts": {"A+P": 0.07669411744698329, "A+C": 0.09468721703611974, "gain": [-0.017993099589136446, -0.03158093294403021, -0.005354044470142037]}, "hippocampus own part, mean of left and right": {"A+P": 0.10093217346949401, "A+C": 0.12279623645174996, "gain": [-0.021864062982255947, -0.051117407101392426, 0.00969044218900284]}}
+  chosen after looking, ten that gain most (measure, gain, R2 of A + P, mean R2 of A + C1 and A + C2):
+    ST109SA                                  +0.045 0.295 0.250
+    ST109CV                                  +0.037 0.291 0.253
+    ST84CV                                   +0.036 0.088 0.052
+    ST84SA                                   +0.034 0.122 0.089
+    ST24CV                                   +0.033 0.234 0.201
+    ST47SA                                   +0.030 0.355 0.325
+    ST23TA                                   +0.027 0.143 0.116
+    ST49TA                                   +0.027 0.237 0.210
+    ST102SA                                  +0.027 0.318 0.291
+    ST103TA                                  +0.027 0.193 0.166
+  chosen after looking, ten that lose most (measure, gain, R2 of A + P, mean R2 of A + C1 and A + C2):
+    ST107CV                                  -0.069 0.369 0.439
+    ST31SA                                   -0.069 0.318 0.386
+    ST48SA                                   -0.068 0.369 0.437
+    ST31CV                                   -0.067 0.359 0.427
+    ST93SA                                   -0.062 0.097 0.159
+    ST121CV                                  -0.062 0.187 0.249
+    ST77SV                                   -0.060 0.364 0.423
+    ST121SA                                  -0.059 0.305 0.364
+    ST9SV                                    -0.058 0.719 0.778
+    ST40CV                                   -0.057 0.404 0.461

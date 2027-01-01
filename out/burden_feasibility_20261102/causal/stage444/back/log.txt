@@ -1,0 +1,2 @@
+    2 s products of Ap42
+RESULT {"stage 433's shares again within": 0.0, "stage 433's readings again within": 0.0, "stage 352's region autoencoder again within": {"side": {"readings": 4.629630012686903e-14, "graph score": 0.0}, "T1": {"readings": 5.062616992290714e-14, "graph score": 0.0}, "FLAIR": {"readings": 4.451994328746878e-14, "graph score": 0.0}}, "shuffled marker, mean share of links": 0.0065, "ok": true}

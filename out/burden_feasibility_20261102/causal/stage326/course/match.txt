@@ -1,0 +1,8 @@
+scans at 20%, 5 runs (seeds 16 17 18 19 20); matching loss, median (lowest to highest)
+  new people      10k 0.87 (0.82 to 0.98)  20k 0.64 (0.63 to 0.66)  30k 0.56 (0.55 to 0.59)  40k 0.47 (0.46 to 0.51)  50k 0.43 (0.41 to 0.48)
+  training people 10k 0.77 (0.76 to 0.90)  20k 0.52 (0.50 to 0.53)  30k 0.37 (0.36 to 0.39)  40k 0.23 (0.21 to 0.25)  50k 0.16 (0.15 to 0.17)
+  lowest on new people at step 50,000 50,000 50,000 50,000 50,000
+scans at 10%, 5 runs (seeds 16 17 18 19 20); matching loss, median (lowest to highest)
+  new people      10k 0.85 (0.81 to 1.02)  20k 0.64 (0.62 to 0.65)  30k 0.59 (0.57 to 0.61)  40k 0.51 (0.49 to 0.53)  50k 0.50 (0.46 to 0.54)
+  training people 10k 0.79 (0.75 to 0.94)  20k 0.51 (0.51 to 0.56)  30k 0.40 (0.36 to 0.44)  40k 0.25 (0.23 to 0.32)  50k 0.20 (0.15 to 0.21)
+  lowest on new people at step 50,000 50,000 40,000 50,000 50,000

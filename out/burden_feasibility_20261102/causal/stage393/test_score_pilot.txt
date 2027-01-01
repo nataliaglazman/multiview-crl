@@ -1,0 +1,153 @@
+F16 seed 42: 16 of 16 regions; missing nothing
+JOINED 2 codes of 300 training people
+JOINED
+ok   join: today's 512 numbers, then the arm's 64
+read today_s42
+read plus_usual_last_s1
+read plus_leftright_last_s2
+read alone_leftright_last_s42
+read plus_usual_lowest_s1
+read plus_leftright_lowest_s2
+read alone_leftright_lowest_s42
+READ 0/4
+read today_s1
+read plus_usual_last_s2
+read alone_usual_last_s42
+read alone_leftright_last_s1
+read plus_usual_lowest_s2
+read alone_usual_lowest_s42
+read alone_leftright_lowest_s1
+READ 1/4
+read today_s2
+read plus_leftright_last_s42
+read alone_usual_last_s1
+read alone_leftright_last_s2
+read plus_leftright_lowest_s42
+read alone_usual_lowest_s1
+read alone_leftright_lowest_s2
+READ 2/4
+read plus_usual_last_s42
+read plus_leftright_last_s1
+read alone_usual_last_s2
+read plus_usual_lowest_s42
+read plus_leftright_lowest_s1
+read alone_usual_lowest_s2
+READ 3/4
+SCORE /data/natalia/parcel_ideas_28dec/pilot/work/tmpyp9mo2m4/score.json
+ok   main number counted again: +0.026 [+0.019, +0.035]; the cleaner code reads more alone: +0.388 [+0.351, +0.425]
+== Left-right pilot, region g09 on both sides, three seeds, step 20,000
+gate: stage 330's saved codes read within 0.0e+00 of their saved numbers; {'train': 240, 'heldout': 80}
+PILOT PASSES: today + left-right minus today + usual, 12 medial temporal own parts: +0.026 [+0.019, +0.035] (needs at least 0.015 and an interval above 0); and minus today's alone +0.010 [+0.005, +0.017] (needs to be above 0)
+everything below is described only
+-- 12 medial temporal own parts (12): R2 on the held-out people
+   +0.542 [+0.497, +0.564]  today; seeds 0.545, 0.542, 0.541
+   +0.526 [+0.480, +0.547]  plus usual last; seeds 0.528, 0.527, 0.522
+   +0.525 [+0.479, +0.546]  plus usual lowest; seeds 0.534, 0.522, 0.519
+   +0.553 [+0.508, +0.572]  plus leftright last; seeds 0.555, 0.551, 0.552
+   +0.552 [+0.508, +0.571]  plus leftright lowest; seeds 0.555, 0.550, 0.550
+   +0.001 [-0.036, +0.007]  alone usual last; seeds -0.007, 0.011, -0.001
+   -0.018 [-0.052, -0.016]  alone usual lowest; seeds -0.025, -0.014, -0.016
+   +0.239 [+0.192, +0.258]  alone leftright last; seeds 0.240, 0.238, 0.239
+   +0.238 [+0.189, +0.258]  alone leftright lowest; seeds 0.240, 0.238, 0.237
+   +0.026 [+0.019, +0.035]  left-right minus usual: plus last
+   +0.027 [+0.019, +0.036]  left-right minus usual: plus lowest
+   +0.238 [+0.212, +0.266]  left-right minus usual: alone last
+   +0.256 [+0.225, +0.286]  left-right minus usual: alone lowest
+   -0.016 [-0.022, -0.011]  plus usual last, minus today's alone
+   -0.017 [-0.024, -0.011]  plus usual lowest, minus today's alone
+   +0.010 [+0.005, +0.017]  plus leftright last, minus today's alone
+   +0.009 [+0.004, +0.017]  plus leftright lowest, minus today's alone
+-- hippocampus own part, mean of left and right (2): R2 on the held-out people
+   +0.585 [+0.500, +0.642]  today; seeds 0.591, 0.581, 0.584
+   +0.564 [+0.482, +0.620]  plus usual last; seeds 0.561, 0.562, 0.568
+   +0.572 [+0.488, +0.629]  plus usual lowest; seeds 0.562, 0.573, 0.581
+   +0.634 [+0.559, +0.684]  plus leftright last; seeds 0.638, 0.631, 0.632
+   +0.632 [+0.558, +0.682]  plus leftright lowest; seeds 0.642, 0.628, 0.627
+   +0.058 [-0.011, +0.088]  alone usual last; seeds 0.057, 0.072, 0.043
+   +0.007 [-0.053, +0.018]  alone usual lowest; seeds 0.000, 0.020, 0.002
+   +0.593 [+0.525, +0.637]  alone leftright last; seeds 0.595, 0.591, 0.593
+   +0.590 [+0.523, +0.633]  alone leftright lowest; seeds 0.597, 0.594, 0.580
+   +0.070 [+0.052, +0.090]  left-right minus usual: plus last
+   +0.060 [+0.045, +0.080]  left-right minus usual: plus lowest
+   +0.535 [+0.484, +0.597]  left-right minus usual: alone last
+   +0.583 [+0.524, +0.647]  left-right minus usual: alone lowest
+   -0.021 [-0.034, -0.010]  plus usual last, minus today's alone
+   -0.013 [-0.028, -0.001]  plus usual lowest, minus today's alone
+   +0.049 [+0.034, +0.067]  plus leftright last, minus today's alone
+   +0.047 [+0.033, +0.065]  plus leftright lowest, minus today's alone
+-- whole hippocampus (2): R2 on the held-out people
+   +0.754 [+0.679, +0.806]  today; seeds 0.759, 0.752, 0.753
+   +0.746 [+0.671, +0.795]  plus usual last; seeds 0.735, 0.746, 0.757
+   +0.751 [+0.674, +0.800]  plus usual lowest; seeds 0.748, 0.756, 0.749
+   +0.791 [+0.727, +0.835]  plus leftright last; seeds 0.794, 0.788, 0.790
+   +0.791 [+0.726, +0.834]  plus leftright lowest; seeds 0.796, 0.790, 0.786
+   +0.044 [-0.037, +0.076]  alone usual last; seeds 0.057, 0.038, 0.038
+   -0.003 [-0.068, +0.017]  alone usual lowest; seeds -0.014, 0.016, -0.011
+   +0.717 [+0.661, +0.756]  alone leftright last; seeds 0.716, 0.721, 0.715
+   +0.714 [+0.657, +0.754]  alone leftright lowest; seeds 0.724, 0.716, 0.702
+   +0.045 [+0.033, +0.062]  left-right minus usual: plus last
+   +0.040 [+0.028, +0.056]  left-right minus usual: plus lowest
+   +0.673 [+0.630, +0.738]  left-right minus usual: alone last
+   +0.717 [+0.673, +0.772]  left-right minus usual: alone lowest
+   -0.009 [-0.016, -0.002]  plus usual last, minus today's alone
+   -0.004 [-0.010, +0.003]  plus usual lowest, minus today's alone
+   +0.036 [+0.026, +0.050]  plus leftright last, minus today's alone
+   +0.036 [+0.026, +0.051]  plus leftright lowest, minus today's alone
+-- 16 memory measures, whole (16): R2 on the held-out people
+   +0.701 [+0.666, +0.719]  today; seeds 0.703, 0.701, 0.700
+   +0.692 [+0.656, +0.711]  plus usual last; seeds 0.693, 0.693, 0.690
+   +0.694 [+0.659, +0.712]  plus usual lowest; seeds 0.697, 0.694, 0.692
+   +0.702 [+0.667, +0.720]  plus leftright last; seeds 0.705, 0.701, 0.701
+   +0.703 [+0.668, +0.720]  plus leftright lowest; seeds 0.705, 0.702, 0.701
+   +0.009 [-0.031, +0.014]  alone usual last; seeds 0.025, 0.006, -0.005
+   -0.033 [-0.073, -0.027]  alone usual lowest; seeds -0.040, -0.026, -0.033
+   +0.396 [+0.343, +0.421]  alone leftright last; seeds 0.397, 0.399, 0.394
+   +0.395 [+0.341, +0.420]  alone leftright lowest; seeds 0.397, 0.396, 0.392
+   +0.010 [+0.006, +0.015]  left-right minus usual: plus last
+   +0.008 [+0.003, +0.014]  left-right minus usual: plus lowest
+   +0.388 [+0.351, +0.425]  left-right minus usual: alone last
+   +0.428 [+0.389, +0.471]  left-right minus usual: alone lowest
+   -0.009 [-0.013, -0.006]  plus usual last, minus today's alone
+   -0.007 [-0.011, -0.002]  plus usual lowest, minus today's alone
+   +0.001 [-0.003, +0.005]  plus leftright last, minus today's alone
+   +0.001 [-0.002, +0.005]  plus leftright lowest, minus today's alone
+-- 16 memory measures, own parts (16): R2 on the held-out people
+   +0.538 [+0.493, +0.559]  today; seeds 0.541, 0.537, 0.536
+   +0.522 [+0.479, +0.542]  plus usual last; seeds 0.525, 0.526, 0.517
+   +0.523 [+0.478, +0.543]  plus usual lowest; seeds 0.528, 0.522, 0.518
+   +0.541 [+0.496, +0.559]  plus leftright last; seeds 0.544, 0.539, 0.539
+   +0.540 [+0.496, +0.559]  plus leftright lowest; seeds 0.544, 0.539, 0.538
+   -0.003 [-0.038, -0.000]  alone usual last; seeds -0.012, 0.006, -0.004
+   -0.019 [-0.050, -0.017]  alone usual lowest; seeds -0.024, -0.016, -0.015
+   +0.204 [+0.163, +0.218]  alone leftright last; seeds 0.206, 0.203, 0.204
+   +0.204 [+0.162, +0.217]  alone leftright lowest; seeds 0.205, 0.203, 0.203
+   +0.018 [+0.011, +0.025]  left-right minus usual: plus last
+   +0.018 [+0.011, +0.025]  left-right minus usual: plus lowest
+   +0.208 [+0.185, +0.230]  left-right minus usual: alone last
+   +0.222 [+0.196, +0.247]  left-right minus usual: alone lowest
+   -0.015 [-0.021, -0.010]  plus usual last, minus today's alone
+   -0.015 [-0.021, -0.010]  plus usual lowest, minus today's alone
+   +0.003 [-0.002, +0.008]  plus leftright last, minus today's alone
+   +0.002 [-0.002, +0.008]  plus leftright lowest, minus today's alone
+-- 37 own parts (32): R2 on the held-out people
+   +0.522 [+0.482, +0.536]  today; seeds 0.524, 0.522, 0.521
+   +0.507 [+0.467, +0.519]  plus usual last; seeds 0.508, 0.506, 0.507
+   +0.502 [+0.461, +0.515]  plus usual lowest; seeds 0.507, 0.502, 0.497
+   +0.512 [+0.470, +0.526]  plus leftright last; seeds 0.515, 0.512, 0.510
+   +0.512 [+0.470, +0.526]  plus leftright lowest; seeds 0.514, 0.513, 0.510
+   -0.012 [-0.046, -0.012]  alone usual last; seeds -0.018, -0.006, -0.013
+   -0.026 [-0.057, -0.027]  alone usual lowest; seeds -0.028, -0.028, -0.023
+   +0.127 [+0.087, +0.135]  alone leftright last; seeds 0.128, 0.127, 0.126
+   +0.126 [+0.086, +0.135]  alone leftright lowest; seeds 0.128, 0.126, 0.124
+   +0.005 [-0.001, +0.010]  left-right minus usual: plus last
+   +0.010 [+0.005, +0.015]  left-right minus usual: plus lowest
+   +0.139 [+0.121, +0.157]  left-right minus usual: alone last
+   +0.153 [+0.132, +0.172]  left-right minus usual: alone lowest
+   -0.015 [-0.020, -0.011]  plus usual last, minus today's alone
+   -0.020 [-0.025, -0.016]  plus usual lowest, minus today's alone
+   -0.010 [-0.014, -0.007]  plus leftright last, minus today's alone
+   -0.010 [-0.013, -0.007]  plus leftright lowest, minus today's alone
+ok   today + left-right minus today + usual: +0.0265 [+0.0190, +0.0347] from 1000 resamples | today + left-right minus today: +0.0101 [+0.0048, +0.0173] from 1000 resamples | PILOT PASSES | RECOUNT AGREES: largest difference 1.1e-16, same word True
+ok   the recount notices a changed number
+ok   a wrong step, a wrong arm and a changed saved read are refused
+SCORER TESTS PASS

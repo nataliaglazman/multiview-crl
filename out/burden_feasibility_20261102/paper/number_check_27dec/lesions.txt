@@ -1,0 +1,22 @@
+bank 1121 431
+kept 253 people 710 272 982
+982 people:
+UCD log raw -> FS adjusted: train 664 held 256 R2 0.729; r2 held 0.735; r2 all 0.715 n 920
+UCD adj -> FS adj: train 664 held 256 R2 0.742; r2 held 0.746; r2 all 0.732 n 920
+raw logs: train 664 held 256 R2 0.739; r2 held 0.744; r2 all 0.733 n 920
+everyone with FS lesion in bank 1402
+UCD log raw -> FS adjusted: train 935 held 359 R2 0.678; r2 held 0.680; r2 all 0.699 n 1294
+UCD adj -> FS adj: train 935 held 359 R2 0.698; r2 held 0.699; r2 all 0.715 n 1294
+raw logs: train 935 held 359 R2 0.705; r2 held 0.706; r2 all 0.718 n 1294
+FreeSurfer, bank: n 1402; >=8.6 mL 140 = 10.0%; median 1.95; 90th pct 8.6; 95th 13.7
+UC Davis, bank: n 1417; >=8.6 mL 215 = 15.2%; median 1.64; 90th pct 12.2; 95th 19.4
+UC Davis, those with FS too, bank: n 1294; >=8.6 mL 184 = 14.2%; median 1.57; 90th pct 11.7; 95th 18.4
+FreeSurfer, main scans: n 1291; >=8.6 mL 132 = 10.2%; median 1.92; 90th pct 8.7; 95th 13.8
+UC Davis, main scans: n 1265; >=8.6 mL 172 = 13.6%; median 1.46; 90th pct 11.2; 95th 17.9
+UC Davis, those with FS too, main scans: n 1192; >=8.6 mL 156 = 13.1%; median 1.46; 90th pct 11.0; 95th 17.2
+FreeSurfer, 982: n 982; >=8.6 mL 98 = 10.0%; median 1.95; 90th pct 8.6; 95th 13.5
+UC Davis, 982: n 920; >=8.6 mL 121 = 13.2%; median 1.52; 90th pct 10.9; 95th 18.0
+UC Davis, those with FS too, 982: n 920; >=8.6 mL 121 = 13.2%; median 1.52; 90th pct 10.9; 95th 18.0
+FreeSurfer, all in table: n 1615; >=8.6 mL 170 = 10.5%; median 2.01; 90th pct 9.0; 95th 14.3
+UC Davis, all in table: n 1631; >=8.6 mL 270 = 16.6%; median 1.78; 90th pct 13.5; 95th 21.0
+UC Davis, those with FS too, all in table: n 1481; >=8.6 mL 234 = 15.8%; median 1.71; 90th pct 12.9; 95th 20.6

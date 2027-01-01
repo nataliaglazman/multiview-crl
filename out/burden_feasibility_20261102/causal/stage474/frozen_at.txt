@@ -1,0 +1,5 @@
+Rules and programs frozen 30 Dec 2026 15:32:16 GMT, before any code of this stage was made.
+RULES_STEPS.md and steps474.py written 30 Dec 2026 15:39:26 GMT; no result of the main reading opened yet.
+recount474.py written 30 Dec 2026 15:42:06 GMT; no result opened yet.
+more474.py written 30 Dec 2026 15:57:20 GMT, AFTER the results of the stage were read; described only.
+rescans474.py, count474.py, extra474.py written by 30 Dec 2026 16:02:45 GMT, AFTER the results of the stage were read; described only.

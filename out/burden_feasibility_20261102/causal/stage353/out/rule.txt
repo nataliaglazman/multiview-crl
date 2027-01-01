@@ -1,0 +1,89 @@
+TUNING (180 left-out training people): A one scan 0.3128, both 0.3515, mean 0.3321; B one scan 0.3143, both 0.3567, mean 0.3355; C one scan 0.3229, both 0.3611, mean 0.3420. CHOSEN C
+GATES
+  distances: bias R1 side 4.9e-14, bias P1t T1 3.0e-14, graph true both 0.0e+00, graph A both 2.2e-16, nothing adjusted 0.0e+00, stage 344's answer 0.0e+00
+  control: nothing adjusted 0.630, shuffled 0.633, shuffled graph 0.005, true graph 0.934
+  run 42: rebuild loss in training 0.653 -> 0.129; held out 0k 0.743, 10k 0.341, 20k 0.355, 30k 0.366, 40k 0.372
+  run 1: rebuild loss in training 0.635 -> 0.129; held out 0k 0.754, 10k 0.344, 20k 0.361, 30k 0.370, 40k 0.376
+  run 2: rebuild loss in training 0.635 -> 0.130; held out 0k 0.745, 10k 0.345, 20k 0.359, 30k 0.369, 40k 0.374
+  saved numbers repeat: passes
+  stage 344's answer repeats: passes
+  shuffled people leave the bias: passes
+  shuffled people give no graph: passes
+  each run's training loss halves: passes
+  each run starts as stage 344's autoencoder: passes
+  each run is the chosen set-up: passes
+
+MAIN: the contrastive model (step 20,000) minus the tuned autoencoder at 40,000 (above 0: contrastive better); then the generous check
+  reading  one scan   +0.089 [+0.049, +0.117]  REAL, better; kindest step 20000: +0.081 [+0.041, +0.105]  REAL, better; ROBUST
+  reading  both scans +0.048 [+0.009, +0.080]  REAL, better; kindest step 20000: +0.041 [+0.001, +0.066]  REAL, better; ROBUST
+  bias     one scan   +0.029 [+0.009, +0.045]  REAL, better; kindest step 30000: +0.028 [+0.008, +0.042]  REAL, better; ROBUST
+  bias     both scans +0.010 [-0.008, +0.029]  CANNOT TELL; kindest step 20000: +0.005 [-0.011, +0.021]  CANNOT TELL
+  graph    one scan   +0.136 [+0.084, +0.189]  REAL, better; kindest step 30000: +0.132 [+0.079, +0.185]  REAL, better; ROBUST
+  graph    both scans +0.033 [-0.033, +0.099]  CANNOT TELL; kindest step 20000: +0.019 [-0.044, +0.081]  CANNOT TELL
+
+SECOND: what the tuning added (tuned autoencoder, 40,000 minus autoencoder of stage 344, 20,000)
+  reading  one scan   -0.014 [-0.038, +0.012]  CANNOT TELL
+  reading  both scans -0.017 [-0.046, +0.011]  CANNOT TELL
+  bias     one scan   +0.006 [-0.007, +0.019]  NO DIFFERENCE THAT COUNTS
+  bias     both scans +0.002 [-0.017, +0.015]  NO DIFFERENCE THAT COUNTS
+  graph    one scan   +0.043 [-0.002, +0.088]  CANNOT TELL
+  graph    both scans +0.025 [-0.027, +0.077]  CANNOT TELL
+
+BESIDE: contrastive's lead, autoencoder at 30,000 (contrastive, 20,000 minus tuned autoencoder, 30,000)
+  reading  one scan   +0.085 [+0.046, +0.112]  REAL, better
+  reading  both scans +0.045 [+0.006, +0.072]  REAL, better
+  bias     one scan   +0.028 [+0.008, +0.042]  REAL, better
+  bias     both scans +0.007 [-0.009, +0.024]  CANNOT TELL
+  graph    one scan   +0.132 [+0.079, +0.185]  REAL, better
+  graph    both scans +0.029 [-0.036, +0.093]  CANNOT TELL
+
+BESIDE: contrastive's lead, autoencoder at 20,000 (contrastive, 20,000 minus tuned autoencoder, 20,000)
+  reading  one scan   +0.081 [+0.041, +0.105]  REAL, better
+  reading  both scans +0.041 [+0.001, +0.066]  REAL, better
+  bias     one scan   +0.029 [+0.008, +0.043]  REAL, better
+  bias     both scans +0.005 [-0.011, +0.021]  CANNOT TELL
+  graph    one scan   +0.132 [+0.079, +0.186]  REAL, better
+  graph    both scans +0.019 [-0.044, +0.081]  CANNOT TELL
+
+BESIDE: contrastive's lead over stage 344's autoencoder (contrastive, 20,000 minus autoencoder of stage 344, 20,000)
+  reading  one scan   +0.075 [+0.050, +0.094]  REAL, better
+  reading  both scans +0.031 [+0.007, +0.049]  REAL, better
+  bias     one scan   +0.035 [+0.022, +0.044]  REAL, better
+  bias     both scans +0.012 [-0.003, +0.021]  CANNOT TELL
+  graph    one scan   +0.179 [+0.130, +0.229]  REAL, better
+  graph    both scans +0.058 [-0.023, +0.139]  CANNOT TELL
+
+SHOWN BESIDE, NO WORD
+Each code: reading, bias (gentler), bias (usual), graph; the three runs; links found of 2, false links
+  T40; one scan    0.325 (0.343, 0.325, 0.316); 0.369 (0.354, 0.369, 0.372); 0.447 (0.440, 0.447, 0.450); 0.451 (0.467, 0.455, 0.429); 0.74, 0.12
+  T30; one scan    0.329 (0.347, 0.329, 0.323); 0.367 (0.354, 0.367, 0.369); 0.444 (0.437, 0.444, 0.446); 0.455 (0.476, 0.457, 0.433); 0.74, 0.11
+  T20; one scan    0.333 (0.353, 0.333, 0.327); 0.368 (0.353, 0.368, 0.370); 0.440 (0.433, 0.440, 0.441); 0.455 (0.479, 0.449, 0.436); 0.74, 0.11
+  Se; one scan     0.414 (0.414, 0.416, 0.406); 0.339 (0.339, 0.339, 0.342); 0.399 (0.401, 0.399, 0.399); 0.587 (0.588, 0.590, 0.584); 1.00, 0.13
+  Qe; one scan     0.339 (0.351, 0.332, 0.339); 0.374 (0.368, 0.377, 0.374); 0.431 (0.427, 0.435, 0.431); 0.408 (0.419, 0.392, 0.411); 0.66, 0.10
+  T40; both scans  0.363 (0.388, 0.363, 0.352); 0.339 (0.324, 0.339, 0.346); 0.428 (0.423, 0.428, 0.432); 0.551 (0.569, 0.554, 0.531); 0.92, 0.10
+  T30; both scans  0.365 (0.390, 0.365, 0.360); 0.337 (0.324, 0.337, 0.342); 0.423 (0.419, 0.423, 0.428); 0.556 (0.568, 0.559, 0.540); 0.93, 0.11
+  T20; both scans  0.370 (0.396, 0.370, 0.365); 0.335 (0.321, 0.335, 0.340); 0.418 (0.412, 0.418, 0.421); 0.566 (0.565, 0.576, 0.556); 0.95, 0.11
+  Se; both scans   0.411 (0.417, 0.411, 0.410); 0.330 (0.325, 0.330, 0.332); 0.393 (0.393, 0.394, 0.392); 0.584 (0.594, 0.608, 0.551); 0.99, 0.12
+  Qe; both scans   0.380 (0.399, 0.371, 0.380); 0.341 (0.329, 0.345, 0.341); 0.406 (0.402, 0.411, 0.406); 0.526 (0.542, 0.505, 0.531); 0.87, 0.13
+Usual adjustment, bias
+  one scan; bias, usual adjustment; contrastive's lead over the tuned autoencoder       +0.047 [+0.034, +0.062]
+  one scan; bias, usual adjustment; what the tuning added                               -0.016 [-0.026, -0.007]
+  one scan; bias, usual adjustment; contrastive's lead, autoencoder at 30,000           +0.044 [+0.031, +0.057]
+  one scan; bias, usual adjustment; contrastive's lead, autoencoder at 20,000           +0.041 [+0.027, +0.052]
+  one scan; bias, usual adjustment; contrastive's lead over stage 344's autoencoder     +0.031 [+0.022, +0.042]
+  both scans; bias, usual adjustment; contrastive's lead over the tuned autoencoder     +0.035 [+0.024, +0.050]
+  both scans; bias, usual adjustment; what the tuning added                             -0.022 [-0.035, -0.012]
+  both scans; bias, usual adjustment; contrastive's lead, autoencoder at 30,000         +0.031 [+0.020, +0.044]
+  both scans; bias, usual adjustment; contrastive's lead, autoencoder at 20,000         +0.025 [+0.014, +0.038]
+  both scans; bias, usual adjustment; contrastive's lead over stage 344's autoencoder   +0.013 [+0.005, +0.023]
+Graph on 200 other picks of measures: mean gap, share above 0
+  one scan; contrastive's lead over the tuned autoencoder                     +0.136, 100%
+  one scan; what the tuning added                                             +0.015, 76%
+  one scan; contrastive's lead, autoencoder at 30,000                         +0.135, 100%
+  one scan; contrastive's lead, autoencoder at 20,000                         +0.132, 100%
+  one scan; contrastive's lead over stage 344's autoencoder                   +0.151, 100%
+  both scans; contrastive's lead over the tuned autoencoder                   +0.068, 99%
+  both scans; what the tuning added                                           +0.004, 58%
+  both scans; contrastive's lead, autoencoder at 30,000                       +0.066, 98%
+  both scans; contrastive's lead, autoencoder at 20,000                       +0.061, 97%
+  both scans; contrastive's lead over stage 344's autoencoder                 +0.072, 98%

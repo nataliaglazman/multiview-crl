@@ -1,0 +1,22 @@
+IT HOLDS, USE IT IN PLACE OF THE HAND-MADE TASK
+1a. agreement, answers minus usual: KEPT, +0.036 [+0.025, +0.047] (+0.042, +0.028, +0.037)
+1b. reading, answers minus usual: READS MORE, +0.040 [+0.026, +0.052] (+0.039, +0.041, +0.040)
+both new copies by themselves: yes
+2. reading, answers minus LD after the step, at the answers' agreement: NO WORSE, +0.003 [-0.011, +0.015] (+0.003, +0.002, +0.003)
+3. reading, answers minus the same network's code after the step, at the answers' agreement: NO WORSE, -0.002 [-0.008, +0.004] (-0.002, -0.001, -0.003)
+
+mean of the three copies (seeds 42, 1, 2)
+network | agreement | number by number | 64 directions | reading, both scans | T1 | FLAIR | own parts | faintest third | reader swapped T1 to FLAIR, FLAIR to T1 | count | protocol told from T1, FLAIR
+new network, its answers | 0.641 (0.641, 0.639, 0.643) | 0.859 (0.858, 0.859, 0.859) | 0.605 | 0.306 (0.307, 0.306, 0.304) | 0.306 | 0.273 | 0.136 | 0.091 | 0.270, 0.295 | 125.1 | 0.47, 0.33
+new network, its code | 0.514 (0.512, 0.511, 0.519) | 0.800 (0.799, 0.800, 0.802) | 0.606 | 0.319 (0.321, 0.317, 0.318) | 0.315 | 0.283 | 0.151 | 0.110 | 0.279, 0.303 | 147.5 | 0.48, 0.38
+LD, hand-made fine detail | 0.346 (0.344, 0.345, 0.348) | 0.654 (0.655, 0.656, 0.652) | 0.471 | 0.320 (0.323, 0.319, 0.319) | 0.314 | 0.272 | 0.147 | 0.101 | 0.262, 0.283 | 98.6 | 0.48, 0.39
+usual contrastive | 0.605 (0.599, 0.611, 0.606) | 0.823 (0.815, 0.827, 0.826) | 0.513 | 0.266 (0.268, 0.265, 0.265) | 0.269 | 0.253 | 0.112 | 0.075 | 0.242, 0.258 | 85.2 | 0.43, 0.38
+
+answers minus usual: own +0.024 [+0.015, +0.032] (+0.019, +0.026, +0.026); faint +0.016 [+0.005, +0.026] (+0.009, +0.019, +0.019)
+answers minus LD, hand-made fine detail, both as they are: agree +0.295 [+0.288, +0.303] (+0.297, +0.294, +0.295); read -0.015 [-0.024, -0.007] (-0.016, -0.014, -0.015); own -0.011 [-0.016, -0.007] (-0.011, -0.012, -0.011); faint -0.011 [-0.018, -0.005] (-0.010, -0.011, -0.011)
+answers minus LD, hand-made fine detail after the step, at the answers' agreement: read +0.003 [-0.011, +0.015] (+0.003, +0.002, +0.003); own +0.002 [-0.004, +0.007] (+0.002, +0.000, +0.002); faint +0.001 [-0.008, +0.008] (+0.002, -0.001, +0.000)
+answers minus new network, its code, both as they are: agree +0.127 [+0.121, +0.133] (+0.129, +0.129, +0.124); read -0.013 [-0.018, -0.009] (-0.014, -0.011, -0.014); own -0.015 [-0.018, -0.012] (-0.016, -0.014, -0.014); faint -0.020 [-0.024, -0.016] (-0.020, -0.018, -0.020)
+answers minus new network, its code after the step, at the answers' agreement: read -0.002 [-0.008, +0.004] (-0.002, -0.001, -0.003); own -0.006 [-0.009, -0.003] (-0.006, -0.005, -0.006); faint -0.011 [-0.016, -0.007] (-0.010, -0.010, -0.012)
+
+gate 2: seed 1 0.0002 apart; seed 2 0.0002 apart
+gate 3: {"seed 42 (stage 486)": 0.0, "usual and LD, copies 1 and 2": 4.585783402066834e-05}

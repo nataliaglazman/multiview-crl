@@ -1,0 +1,9 @@
+diameter mm | gain in noticing it | gain in telling its size
+   1 | x2.35 | x2.12
+   2 | x1.76 | x1.54
+   3 | x1.30 | x1.41
+   4 | x1.19 | x1.42
+   6 | x1.11 | x1.43
+   8 | x1.08 | x1.39
+  12 | x1.05 | x1.41
+GB: region 1 mm 0.53  whole 1 mm 28.5  region voxels / whole 2 mm voxels 0.15

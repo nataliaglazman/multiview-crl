@@ -1,0 +1,23 @@
+#!/bin/bash
+# sends the price job once; waits; brings back group results
+set -uo pipefail
+S=$(cd "$(dirname "$0")" && pwd); cd "$S" || exit 1
+source "$S/../../stage368/resources.sh"; CPU="$CPU --exclude-node dgxa100-c"
+sha256sum -c --quiet frozen_groups.sha256 || exit 1
+NAME=burden-s418-pricegroups LOG=stage418pricegroups.log
+grep -qxF $NAME ../submitted.txt && { echo "sent before"; exit 1; }
+jobs=$(remote "runai training standard list --project nglazman 2>&1" < /dev/null) && grep -q Workload <<< "$jobs" || { echo "Run:ai does not answer"; exit 1; }
+grep -q "$NAME " <<< "$jobs" && { echo "exists already"; exit 1; }
+remote "test -d $R/stage418price" < /dev/null || exit 1
+for f in RULES_groups.md groups418.py job_groups.sh frozen_groups.sha256; do
+    scp -q -o BatchMode=yes "$f" "$HOST:$R/stage418price/$f" < /dev/null && [ "$(remote "sha256sum $R/stage418price/$f" < /dev/null | cut -c1-64)" = "$(sha256sum "$f" | cut -c1-64)" ] || { echo "$f not copied whole"; exit 1; }
+done
+echo $NAME >> ../submitted.txt
+remote "runai training standard submit $NAME --project nglazman --image aicregistry:5000/nglazman:multiview-crl --run-as-user --large-shm $CPU --backoff-limit 3 --host-path path=/nfs,mount=/nfs,readwrite --command -- bash -c \"cd $REPO && bash $D/stage418price/job_groups.sh >> $D/adni/logs/$LOG 2>&1\"" 2>&1 < /dev/null | tail -n 1 | cut -c1-160
+bash ../watch_jobs.sh $LOG
+mkdir -p back
+for f in groups.txt groups.json logs/groups.log; do
+    n=$(remote "grep -a -c -E '[0-9]{3}_S_[0-9]{3,5}' $R/adni/stage418price/$f" < /dev/null)
+    [ "$n" = 0 ] && scp -q -o BatchMode=yes "$HOST:$R/adni/stage418price/$f" back/ < /dev/null || echo "not copied: $f"
+done
+cat back/groups.txt

@@ -1,0 +1,6 @@
+Stage 326, the pilot: E's network, whole brain, 10 units, sulcal width at 40%, seeds 16-20
+  runs: pass: the right trainer and arguments, 20,000 steps; loss at the end over loss at step 50: 0.06 0.06 0.06 0.07 0.06
+  sulcal width's own part held in 5 of 5: s16 0.69 / 0.77, s17 0.72 / 0.79, s18 0.75 / 0.76, s19 0.76 / 0.81, s20 0.74 / 0.77  (T1 / FLAIR)
+  THE PILOT'S RULE: too strong: the pilot is repeated at the next lower strength
+  each own part, median of the lower view (codes that hold it): brain 0.99 (5), ventricle 0.94 (5), burden 0.67 (5), thickness 0.87 (5), temporal 0.96 (5), lr 0.96 (5), sulcal 0.74 (5)
+  untrained: brain 0.88 (5), ventricle 0.14 (0), burden -0.00 (0), thickness 0.13 (0), temporal 0.12 (0), lr 0.74 (5), sulcal -0.01 (0)

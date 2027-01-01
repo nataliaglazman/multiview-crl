@@ -1,0 +1,4 @@
+gate 1: 19 + 15 files, same people, factors, own parts and graph: passes
+gate 2: largest difference from 100 saved estimates 0.0e+00: passes
+gate 4: six factors, 100 studies: bias with the true factors +0.001, with nothing from the scans +0.621: passes
+reader check: my fast reader against scikit-learn's, three targets: largest difference 2.2e-13: passes

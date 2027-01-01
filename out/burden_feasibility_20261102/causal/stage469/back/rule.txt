@@ -1,0 +1,189 @@
+penalties: left-out formula
+2 mm, equally hard small matches in both: LEAD; +0.0444 [+0.0413, +0.0474]; copies +0.0437 +0.0460 +0.0434
+2 mm, does the whole-brain T1-FLAIR match add to small matches: SMALL LEAD; +0.0033 [+0.0017, +0.0051]; copies +0.0028 +0.0036 +0.0036
+2 mm, described only, small matches alone minus the autoencoder: LEAD; +0.0410 [+0.0379, +0.0441]; copies +0.0409 +0.0424 +0.0399
+WITH EQUALLY HARD SMALL MATCHES IN BOTH, CONTRASTIVE'S CODE READS MORE IN OTHER STUDIES TOO: YES
+people 1354, volumes 146; stage 460's readings come back within 0.0e+00; exchanged people read -0.0017 -0.0018 -0.0019
+readings; contrastive, one match + small matches (420); both kinds: +0.4211 [+0.4089, +0.4292]; copies +0.4215 +0.4200 +0.4219
+readings; contrastive, one match + small matches (420); inside the brain: +0.5358 [+0.5197, +0.5465]; copies +0.5357 +0.5360 +0.5357
+readings; contrastive, one match + small matches (420); cortex: +0.3064 [+0.2941, +0.3145]; copies +0.3072 +0.3041 +0.3080
+readings; contrastive, one match + small matches (420); hippocampus: +0.3937 [+0.3506, +0.4315]; copies +0.3994 +0.3839 +0.3979
+readings; contrastive, one match + small matches (420); amygdala: +0.3491 [+0.3064, +0.3844]; copies +0.3598 +0.3374 +0.3501
+readings; contrastive, one match + small matches (420); lateral ventricles: +0.8905 [+0.8586, +0.9144]; copies +0.8891 +0.8909 +0.8916
+readings; contrastive, one match + small matches (420); temporal horns: +0.6299 [+0.5911, +0.6654]; copies +0.6255 +0.6295 +0.6347
+readings; contrastive, one match + small matches (420); entorhinal and parahippocampal: +0.3747 [+0.3437, +0.4013]; copies +0.3797 +0.3752 +0.3694
+readings; contrastive, one match + small matches (420); caudate, putamen, pallidum: +0.5268 [+0.5004, +0.5491]; copies +0.5316 +0.5254 +0.5233
+readings; contrastive, one match + small matches (420); thalamus: +0.4860 [+0.4508, +0.5178]; copies +0.4801 +0.4901 +0.4877
+readings; contrastive, one match + small matches (420); white matter of the lobes: +0.6103 [+0.5892, +0.6255]; copies +0.6074 +0.6112 +0.6123
+readings; contrastive, one match + small matches (420); cerebellum: +0.6510 [+0.6226, +0.6746]; copies +0.6563 +0.6475 +0.6490
+readings; contrastive, one match + small matches (420); third ventricle: +0.6705 [+0.6306, +0.7040]; copies +0.6727 +0.6614 +0.6774
+readings; contrastive, one match + small matches (420); fourth ventricle: +0.7568 [+0.7066, +0.7963]; copies +0.7552 +0.7619 +0.7532
+readings; contrastive, one match + small matches (420); brain stem and pons: +0.5409 [+0.4999, +0.5749]; copies +0.5354 +0.5549 +0.5324
+readings; autoencoder, equally hard small matches (462); both kinds: +0.3767 [+0.3649, +0.3843]; copies +0.3778 +0.3740 +0.3784
+readings; autoencoder, equally hard small matches (462); inside the brain: +0.4923 [+0.4766, +0.5024]; copies +0.4937 +0.4895 +0.4938
+readings; autoencoder, equally hard small matches (462); cortex: +0.2611 [+0.2492, +0.2685]; copies +0.2618 +0.2585 +0.2631
+readings; autoencoder, equally hard small matches (462); hippocampus: +0.3441 [+0.2997, +0.3816]; copies +0.3411 +0.3342 +0.3570
+readings; autoencoder, equally hard small matches (462); amygdala: +0.2995 [+0.2591, +0.3352]; copies +0.3036 +0.2968 +0.2980
+readings; autoencoder, equally hard small matches (462); lateral ventricles: +0.8917 [+0.8653, +0.9139]; copies +0.8920 +0.8924 +0.8906
+readings; autoencoder, equally hard small matches (462); temporal horns: +0.5724 [+0.5301, +0.6092]; copies +0.5734 +0.5640 +0.5799
+readings; autoencoder, equally hard small matches (462); entorhinal and parahippocampal: +0.3306 [+0.2989, +0.3584]; copies +0.3331 +0.3281 +0.3306
+readings; autoencoder, equally hard small matches (462); caudate, putamen, pallidum: +0.4777 [+0.4505, +0.5007]; copies +0.4811 +0.4769 +0.4751
+readings; autoencoder, equally hard small matches (462); thalamus: +0.4589 [+0.4220, +0.4924]; copies +0.4568 +0.4576 +0.4623
+readings; autoencoder, equally hard small matches (462); white matter of the lobes: +0.5593 [+0.5393, +0.5757]; copies +0.5598 +0.5549 +0.5631
+readings; autoencoder, equally hard small matches (462); cerebellum: +0.6252 [+0.5962, +0.6495]; copies +0.6282 +0.6197 +0.6276
+readings; autoencoder, equally hard small matches (462); third ventricle: +0.5937 [+0.5514, +0.6294]; copies +0.5869 +0.5989 +0.5954
+readings; autoencoder, equally hard small matches (462); fourth ventricle: +0.7122 [+0.6620, +0.7533]; copies +0.7206 +0.7064 +0.7096
+readings; autoencoder, equally hard small matches (462); brain stem and pons: +0.5006 [+0.4599, +0.5329]; copies +0.5057 +0.5088 +0.4872
+readings; small matches only (462); both kinds: +0.4178 [+0.4055, +0.4258]; copies +0.4186 +0.4164 +0.4183
+readings; small matches only (462); inside the brain: +0.5319 [+0.5167, +0.5425]; copies +0.5334 +0.5308 +0.5315
+readings; small matches only (462); cortex: +0.3036 [+0.2918, +0.3114]; copies +0.3039 +0.3019 +0.3051
+readings; small matches only (462); hippocampus: +0.3870 [+0.3431, +0.4244]; copies +0.3863 +0.3895 +0.3853
+readings; small matches only (462); amygdala: +0.3447 [+0.3024, +0.3782]; copies +0.3490 +0.3461 +0.3389
+readings; small matches only (462); lateral ventricles: +0.8829 [+0.8533, +0.9068]; copies +0.8811 +0.8827 +0.8850
+readings; small matches only (462); temporal horns: +0.6211 [+0.5807, +0.6558]; copies +0.6159 +0.6184 +0.6289
+readings; small matches only (462); entorhinal and parahippocampal: +0.3809 [+0.3501, +0.4089]; copies +0.3816 +0.3897 +0.3713
+readings; small matches only (462); caudate, putamen, pallidum: +0.5310 [+0.5050, +0.5522]; copies +0.5344 +0.5238 +0.5347
+readings; small matches only (462); thalamus: +0.4830 [+0.4471, +0.5158]; copies +0.4811 +0.4839 +0.4842
+readings; small matches only (462); white matter of the lobes: +0.6074 [+0.5858, +0.6222]; copies +0.6076 +0.6067 +0.6079
+readings; small matches only (462); cerebellum: +0.6441 [+0.6173, +0.6680]; copies +0.6470 +0.6397 +0.6455
+readings; small matches only (462); third ventricle: +0.6563 [+0.6157, +0.6906]; copies +0.6601 +0.6553 +0.6537
+readings; small matches only (462); fourth ventricle: +0.7290 [+0.6779, +0.7708]; copies +0.7401 +0.7264 +0.7206
+readings; small matches only (462); brain stem and pons: +0.5329 [+0.4936, +0.5667]; copies +0.5374 +0.5350 +0.5261
+readings; autoencoder, easier small matches (420); both kinds: +0.3973 [+0.3854, +0.4054]; copies +0.3972 +0.3978 +0.3970
+readings; autoencoder, easier small matches (420); inside the brain: +0.5081 [+0.4924, +0.5189]; copies +0.5060 +0.5100 +0.5084
+readings; autoencoder, easier small matches (420); cortex: +0.2865 [+0.2750, +0.2945]; copies +0.2884 +0.2857 +0.2856
+readings; autoencoder, easier small matches (420); hippocampus: +0.3583 [+0.3139, +0.3963]; copies +0.3633 +0.3527 +0.3588
+readings; autoencoder, easier small matches (420); amygdala: +0.3341 [+0.2912, +0.3676]; copies +0.3408 +0.3332 +0.3283
+readings; autoencoder, easier small matches (420); lateral ventricles: +0.8810 [+0.8512, +0.9046]; copies +0.8824 +0.8811 +0.8796
+readings; autoencoder, easier small matches (420); temporal horns: +0.5718 [+0.5300, +0.6097]; copies +0.5758 +0.5700 +0.5697
+readings; autoencoder, easier small matches (420); entorhinal and parahippocampal: +0.3536 [+0.3243, +0.3809]; copies +0.3581 +0.3512 +0.3515
+readings; autoencoder, easier small matches (420); caudate, putamen, pallidum: +0.4891 [+0.4616, +0.5121]; copies +0.4840 +0.4955 +0.4877
+readings; autoencoder, easier small matches (420); thalamus: +0.4635 [+0.4254, +0.4967]; copies +0.4606 +0.4608 +0.4690
+readings; autoencoder, easier small matches (420); white matter of the lobes: +0.5822 [+0.5603, +0.5984]; copies +0.5776 +0.5842 +0.5850
+readings; autoencoder, easier small matches (420); cerebellum: +0.6397 [+0.6129, +0.6622]; copies +0.6320 +0.6423 +0.6447
+readings; autoencoder, easier small matches (420); third ventricle: +0.5769 [+0.5318, +0.6119]; copies +0.5850 +0.5829 +0.5627
+readings; autoencoder, easier small matches (420); fourth ventricle: +0.7152 [+0.6550, +0.7616]; copies +0.7323 +0.7149 +0.6985
+readings; autoencoder, easier small matches (420); brain stem and pons: +0.5187 [+0.4786, +0.5523]; copies +0.5137 +0.5247 +0.5178
+readings; contrastive, one match + small matches (420); T1 alone: +0.3944 [+0.3821, +0.4023]; copies +0.3945 +0.3925 +0.3961
+readings; contrastive, one match + small matches (420); FLAIR alone: +0.3293 [+0.3174, +0.3371]; copies +0.3308 +0.3274 +0.3296
+readings; autoencoder, equally hard small matches (462); T1 alone: +0.3492 [+0.3362, +0.3576]; copies +0.3527 +0.3441 +0.3508
+readings; autoencoder, equally hard small matches (462); FLAIR alone: +0.2895 [+0.2779, +0.2966]; copies +0.2894 +0.2893 +0.2897
+readings; small matches only (462); T1 alone: +0.3897 [+0.3772, +0.3978]; copies +0.3920 +0.3875 +0.3896
+readings; small matches only (462); FLAIR alone: +0.3207 [+0.3089, +0.3281]; copies +0.3206 +0.3214 +0.3202
+readings; autoencoder, easier small matches (420); T1 alone: +0.3704 [+0.3579, +0.3786]; copies +0.3698 +0.3705 +0.3708
+readings; autoencoder, easier small matches (420); FLAIR alone: +0.3058 [+0.2943, +0.3129]; copies +0.3056 +0.3059 +0.3060
+differences; 2 mm, equally hard small matches in both; both kinds: +0.0444 [+0.0413, +0.0474]; copies +0.0437 +0.0460 +0.0434
+differences; 2 mm, equally hard small matches in both; inside the brain: +0.0435 [+0.0380, +0.0484]; copies +0.0420 +0.0465 +0.0419
+differences; 2 mm, equally hard small matches in both; cortex: +0.0453 [+0.0424, +0.0483]; copies +0.0454 +0.0455 +0.0449
+differences; 2 mm, equally hard small matches in both; hippocampus: +0.0496 [+0.0328, +0.0684]; copies +0.0582 +0.0497 +0.0409
+differences; 2 mm, equally hard small matches in both; amygdala: +0.0496 [+0.0339, +0.0648]; copies +0.0562 +0.0406 +0.0521
+differences; 2 mm, equally hard small matches in both; lateral ventricles: -0.0012 [-0.0089, +0.0053]; copies -0.0030 -0.0015 +0.0010
+differences; 2 mm, equally hard small matches in both; temporal horns: +0.0574 [+0.0435, +0.0705]; copies +0.0520 +0.0655 +0.0547
+differences; 2 mm, equally hard small matches in both; entorhinal and parahippocampal: +0.0441 [+0.0312, +0.0566]; copies +0.0466 +0.0470 +0.0388
+differences; 2 mm, equally hard small matches in both; caudate, putamen, pallidum: +0.0491 [+0.0365, +0.0615]; copies +0.0505 +0.0485 +0.0482
+differences; 2 mm, equally hard small matches in both; thalamus: +0.0271 [+0.0120, +0.0433]; copies +0.0234 +0.0325 +0.0254
+differences; 2 mm, equally hard small matches in both; white matter of the lobes: +0.0511 [+0.0428, +0.0591]; copies +0.0476 +0.0563 +0.0493
+differences; 2 mm, equally hard small matches in both; cerebellum: +0.0258 [+0.0128, +0.0378]; copies +0.0281 +0.0278 +0.0214
+differences; 2 mm, equally hard small matches in both; third ventricle: +0.0767 [+0.0576, +0.0968]; copies +0.0858 +0.0624 +0.0819
+differences; 2 mm, equally hard small matches in both; fourth ventricle: +0.0446 [+0.0278, +0.0617]; copies +0.0347 +0.0555 +0.0436
+differences; 2 mm, equally hard small matches in both; brain stem and pons: +0.0403 [+0.0237, +0.0555]; copies +0.0296 +0.0461 +0.0452
+differences; 2 mm, does the whole-brain T1-FLAIR match add to small matches; both kinds: +0.0033 [+0.0017, +0.0051]; copies +0.0028 +0.0036 +0.0036
+differences; 2 mm, does the whole-brain T1-FLAIR match add to small matches; inside the brain: +0.0039 [+0.0010, +0.0069]; copies +0.0023 +0.0052 +0.0042
+differences; 2 mm, does the whole-brain T1-FLAIR match add to small matches; cortex: +0.0028 [+0.0010, +0.0047]; copies +0.0034 +0.0021 +0.0029
+differences; 2 mm, does the whole-brain T1-FLAIR match add to small matches; hippocampus: +0.0067 [-0.0085, +0.0201]; copies +0.0131 -0.0056 +0.0126
+differences; 2 mm, does the whole-brain T1-FLAIR match add to small matches; amygdala: +0.0044 [-0.0090, +0.0182]; copies +0.0109 -0.0087 +0.0112
+differences; 2 mm, does the whole-brain T1-FLAIR match add to small matches; lateral ventricles: +0.0076 [+0.0033, +0.0112]; copies +0.0079 +0.0082 +0.0066
+differences; 2 mm, does the whole-brain T1-FLAIR match add to small matches; temporal horns: +0.0088 [+0.0004, +0.0167]; copies +0.0096 +0.0111 +0.0058
+differences; 2 mm, does the whole-brain T1-FLAIR match add to small matches; entorhinal and parahippocampal: -0.0061 [-0.0159, +0.0036]; copies -0.0019 -0.0145 -0.0019
+differences; 2 mm, does the whole-brain T1-FLAIR match add to small matches; caudate, putamen, pallidum: -0.0042 [-0.0145, +0.0062]; copies -0.0028 +0.0015 -0.0113
+differences; 2 mm, does the whole-brain T1-FLAIR match add to small matches; thalamus: +0.0029 [-0.0089, +0.0136]; copies -0.0009 +0.0062 +0.0035
+differences; 2 mm, does the whole-brain T1-FLAIR match add to small matches; white matter of the lobes: +0.0029 [-0.0017, +0.0079]; copies -0.0001 +0.0045 +0.0044
+differences; 2 mm, does the whole-brain T1-FLAIR match add to small matches; cerebellum: +0.0069 [-0.0014, +0.0151]; copies +0.0093 +0.0079 +0.0035
+differences; 2 mm, does the whole-brain T1-FLAIR match add to small matches; third ventricle: +0.0141 [+0.0020, +0.0275]; copies +0.0126 +0.0061 +0.0237
+differences; 2 mm, does the whole-brain T1-FLAIR match add to small matches; fourth ventricle: +0.0277 [+0.0131, +0.0394]; copies +0.0151 +0.0355 +0.0326
+differences; 2 mm, does the whole-brain T1-FLAIR match add to small matches; brain stem and pons: +0.0080 [-0.0063, +0.0233]; copies -0.0021 +0.0199 +0.0063
+differences; 2 mm, described only, small matches alone minus the autoencoder; both kinds: +0.0410 [+0.0379, +0.0441]; copies +0.0409 +0.0424 +0.0399
+differences; 2 mm, described only, small matches alone minus the autoencoder; inside the brain: +0.0396 [+0.0350, +0.0439]; copies +0.0397 +0.0413 +0.0377
+differences; 2 mm, described only, small matches alone minus the autoencoder; cortex: +0.0425 [+0.0394, +0.0457]; copies +0.0421 +0.0434 +0.0420
+differences; 2 mm, described only, small matches alone minus the autoencoder; hippocampus: +0.0429 [+0.0228, +0.0625]; copies +0.0452 +0.0553 +0.0283
+differences; 2 mm, described only, small matches alone minus the autoencoder; amygdala: +0.0452 [+0.0308, +0.0587]; copies +0.0454 +0.0493 +0.0409
+differences; 2 mm, described only, small matches alone minus the autoencoder; lateral ventricles: -0.0088 [-0.0146, -0.0029]; copies -0.0109 -0.0097 -0.0056
+differences; 2 mm, described only, small matches alone minus the autoencoder; temporal horns: +0.0486 [+0.0362, +0.0607]; copies +0.0425 +0.0544 +0.0490
+differences; 2 mm, described only, small matches alone minus the autoencoder; entorhinal and parahippocampal: +0.0503 [+0.0359, +0.0654]; copies +0.0486 +0.0615 +0.0407
+differences; 2 mm, described only, small matches alone minus the autoencoder; caudate, putamen, pallidum: +0.0533 [+0.0410, +0.0668]; copies +0.0533 +0.0469 +0.0596
+differences; 2 mm, described only, small matches alone minus the autoencoder; thalamus: +0.0242 [+0.0093, +0.0402]; copies +0.0243 +0.0263 +0.0219
+differences; 2 mm, described only, small matches alone minus the autoencoder; white matter of the lobes: +0.0481 [+0.0407, +0.0554]; copies +0.0477 +0.0518 +0.0448
+differences; 2 mm, described only, small matches alone minus the autoencoder; cerebellum: +0.0189 [+0.0067, +0.0309]; copies +0.0188 +0.0200 +0.0179
+differences; 2 mm, described only, small matches alone minus the autoencoder; third ventricle: +0.0626 [+0.0431, +0.0827]; copies +0.0732 +0.0564 +0.0582
+differences; 2 mm, described only, small matches alone minus the autoencoder; fourth ventricle: +0.0168 [+0.0016, +0.0316]; copies +0.0196 +0.0200 +0.0109
+differences; 2 mm, described only, small matches alone minus the autoencoder; brain stem and pons: +0.0323 [+0.0178, +0.0482]; copies +0.0317 +0.0263 +0.0389
+differences; 2 mm, equally hard small matches in both; T1 alone: +0.0452 [+0.0405, +0.0499]; copies +0.0418 +0.0485 +0.0453
+differences; 2 mm, equally hard small matches in both; FLAIR alone: +0.0398 [+0.0366, +0.0433]; copies +0.0414 +0.0381 +0.0399
+differences; 2 mm, does the whole-brain T1-FLAIR match add to small matches; T1 alone: +0.0047 [+0.0022, +0.0071]; copies +0.0025 +0.0050 +0.0065
+differences; 2 mm, does the whole-brain T1-FLAIR match add to small matches; FLAIR alone: +0.0086 [+0.0057, +0.0114]; copies +0.0102 +0.0060 +0.0095
+differences; 2 mm, described only, small matches alone minus the autoencoder; T1 alone: +0.0405 [+0.0361, +0.0451]; copies +0.0392 +0.0435 +0.0388
+differences; 2 mm, described only, small matches alone minus the autoencoder; FLAIR alone: +0.0312 [+0.0280, +0.0344]; copies +0.0312 +0.0321 +0.0304
+differences, by study; 2 mm, equally hard small matches in both; SABRE: +0.0463 [+0.0427, +0.0498]; copies +0.0464 +0.0475 +0.0450
+differences, by study; 2 mm, equally hard small matches in both; EPAD: +0.0355 [+0.0287, +0.0418]; copies +0.0339 +0.0371 +0.0354
+differences, by study; 2 mm, equally hard small matches in both; PREVENTAD: +0.0549 [+0.0475, +0.0624]; copies +0.0527 +0.0569 +0.0550
+differences, by study; 2 mm, equally hard small matches in both; POPPY: +0.0516 [+0.0386, +0.0663]; copies +0.0514 +0.0566 +0.0470
+differences, by study; 2 mm, does the whole-brain T1-FLAIR match add to small matches; SABRE: +0.0033 [+0.0008, +0.0056]; copies +0.0028 +0.0046 +0.0024
+differences, by study; 2 mm, does the whole-brain T1-FLAIR match add to small matches; EPAD: +0.0042 [+0.0001, +0.0081]; copies +0.0033 +0.0030 +0.0063
+differences, by study; 2 mm, does the whole-brain T1-FLAIR match add to small matches; PREVENTAD: +0.0035 [-0.0011, +0.0078]; copies +0.0040 +0.0017 +0.0049
+differences, by study; 2 mm, does the whole-brain T1-FLAIR match add to small matches; POPPY: +0.0006 [-0.0100, +0.0128]; copies -0.0037 +0.0069 -0.0013
+differences, by study; 2 mm, described only, small matches alone minus the autoencoder; SABRE: +0.0430 [+0.0395, +0.0466]; copies +0.0436 +0.0429 +0.0426
+differences, by study; 2 mm, described only, small matches alone minus the autoencoder; EPAD: +0.0313 [+0.0245, +0.0377]; copies +0.0306 +0.0342 +0.0291
+differences, by study; 2 mm, described only, small matches alone minus the autoencoder; PREVENTAD: +0.0514 [+0.0448, +0.0593]; copies +0.0488 +0.0552 +0.0501
+differences, by study; 2 mm, described only, small matches alone minus the autoencoder; POPPY: +0.0510 [+0.0364, +0.0681]; copies +0.0551 +0.0496 +0.0483
+differences, fitted on the other three studies; 2 mm, equally hard small matches in both; SABRE: +0.0423 [+0.0377, +0.0468]; copies +0.0453 +0.0410 +0.0406
+differences, fitted on the other three studies; 2 mm, equally hard small matches in both; EPAD: +0.0287 [+0.0205, +0.0369]; copies +0.0278 +0.0257 +0.0325
+differences, fitted on the other three studies; 2 mm, equally hard small matches in both; PREVENTAD: +0.0531 [+0.0450, +0.0616]; copies +0.0541 +0.0539 +0.0514
+differences, fitted on the other three studies; 2 mm, equally hard small matches in both; POPPY: +0.0447 [+0.0289, +0.0633]; copies +0.0409 +0.0542 +0.0391
+differences, fitted on the other three studies; 2 mm, does the whole-brain T1-FLAIR match add to small matches; SABRE: +0.0075 [+0.0042, +0.0107]; copies +0.0099 +0.0057 +0.0070
+differences, fitted on the other three studies; 2 mm, does the whole-brain T1-FLAIR match add to small matches; EPAD: +0.0074 [-0.0024, +0.0166]; copies +0.0099 -0.0027 +0.0151
+differences, fitted on the other three studies; 2 mm, does the whole-brain T1-FLAIR match add to small matches; PREVENTAD: +0.0038 [-0.0015, +0.0090]; copies +0.0039 +0.0014 +0.0062
+differences, fitted on the other three studies; 2 mm, does the whole-brain T1-FLAIR match add to small matches; POPPY: +0.0034 [-0.0080, +0.0163]; copies -0.0023 +0.0089 +0.0036
+differences, fitted on the other three studies; 2 mm, described only, small matches alone minus the autoencoder; SABRE: +0.0348 [+0.0303, +0.0388]; copies +0.0354 +0.0354 +0.0336
+differences, fitted on the other three studies; 2 mm, described only, small matches alone minus the autoencoder; EPAD: +0.0212 [+0.0117, +0.0302]; copies +0.0179 +0.0284 +0.0174
+differences, fitted on the other three studies; 2 mm, described only, small matches alone minus the autoencoder; PREVENTAD: +0.0493 [+0.0414, +0.0572]; copies +0.0502 +0.0524 +0.0452
+differences, fitted on the other three studies; 2 mm, described only, small matches alone minus the autoencoder; POPPY: +0.0413 [+0.0224, +0.0608]; copies +0.0431 +0.0453 +0.0356
+readings, by study; contrastive, one match + small matches (420); SABRE: +0.4415 [+0.4307, +0.4497]; copies +0.4413 +0.4408 +0.4423
+readings, by study; contrastive, one match + small matches (420); EPAD: +0.3780 [+0.3448, +0.4037]; copies +0.3790 +0.3759 +0.3792
+readings, by study; contrastive, one match + small matches (420); PREVENTAD: +0.4023 [+0.3808, +0.4153]; copies +0.4034 +0.3991 +0.4045
+readings, by study; contrastive, one match + small matches (420); POPPY: +0.3898 [+0.3247, +0.4140]; copies +0.3902 +0.3964 +0.3830
+readings, by study; autoencoder, equally hard small matches (462); SABRE: +0.3952 [+0.3841, +0.4033]; copies +0.3948 +0.3934 +0.3973
+readings, by study; autoencoder, equally hard small matches (462); EPAD: +0.3426 [+0.3117, +0.3654]; copies +0.3452 +0.3388 +0.3438
+readings, by study; autoencoder, equally hard small matches (462); PREVENTAD: +0.3474 [+0.3242, +0.3613]; copies +0.3507 +0.3422 +0.3494
+readings, by study; autoencoder, equally hard small matches (462); POPPY: +0.3382 [+0.2737, +0.3600]; copies +0.3388 +0.3398 +0.3360
+readings, by study; small matches only (462); SABRE: +0.4382 [+0.4274, +0.4462]; copies +0.4384 +0.4362 +0.4399
+readings, by study; small matches only (462); EPAD: +0.3738 [+0.3405, +0.3991]; copies +0.3757 +0.3729 +0.3729
+readings, by study; small matches only (462); PREVENTAD: +0.3988 [+0.3777, +0.4109]; copies +0.3995 +0.3974 +0.3995
+readings, by study; small matches only (462); POPPY: +0.3892 [+0.3220, +0.4144]; copies +0.3939 +0.3894 +0.3843
+readings, by study; autoencoder, easier small matches (420); SABRE: +0.4159 [+0.4049, +0.4245]; copies +0.4154 +0.4169 +0.4155
+readings, by study; autoencoder, easier small matches (420); EPAD: +0.3599 [+0.3278, +0.3839]; copies +0.3600 +0.3601 +0.3595
+readings, by study; autoencoder, easier small matches (420); PREVENTAD: +0.3751 [+0.3521, +0.3874]; copies +0.3764 +0.3749 +0.3739
+readings, by study; autoencoder, easier small matches (420); POPPY: +0.3593 [+0.3014, +0.3799]; copies +0.3592 +0.3576 +0.3611
+readings, fitted on the other three studies; contrastive, one match + small matches (420); SABRE: +0.3278 [+0.3161, +0.3368]; copies +0.3306 +0.3236 +0.3292
+readings, fitted on the other three studies; contrastive, one match + small matches (420); EPAD: +0.2655 [+0.2269, +0.2954]; copies +0.2675 +0.2593 +0.2696
+readings, fitted on the other three studies; contrastive, one match + small matches (420); PREVENTAD: +0.3698 [+0.3458, +0.3843]; copies +0.3704 +0.3664 +0.3724
+readings, fitted on the other three studies; contrastive, one match + small matches (420); POPPY: +0.3808 [+0.3063, +0.4116]; copies +0.3769 +0.3912 +0.3745
+readings, fitted on the other three studies; autoencoder, equally hard small matches (462); SABRE: +0.2855 [+0.2738, +0.2935]; copies +0.2853 +0.2826 +0.2886
+readings, fitted on the other three studies; autoencoder, equally hard small matches (462); EPAD: +0.2368 [+0.1999, +0.2640]; copies +0.2397 +0.2337 +0.2371
+readings, fitted on the other three studies; autoencoder, equally hard small matches (462); PREVENTAD: +0.3167 [+0.2914, +0.3305]; copies +0.3163 +0.3126 +0.3211
+readings, fitted on the other three studies; autoencoder, equally hard small matches (462); POPPY: +0.3361 [+0.2669, +0.3624]; copies +0.3360 +0.3370 +0.3354
+readings, fitted on the other three studies; small matches only (462); SABRE: +0.3203 [+0.3088, +0.3287]; copies +0.3207 +0.3179 +0.3222
+readings, fitted on the other three studies; small matches only (462); EPAD: +0.2580 [+0.2199, +0.2867]; copies +0.2576 +0.2620 +0.2545
+readings, fitted on the other three studies; small matches only (462); PREVENTAD: +0.3659 [+0.3424, +0.3793]; copies +0.3665 +0.3650 +0.3662
+readings, fitted on the other three studies; small matches only (462); POPPY: +0.3775 [+0.2947, +0.4102]; copies +0.3791 +0.3823 +0.3709
+readings, fitted on the other three studies; autoencoder, easier small matches (420); SABRE: +0.2976 [+0.2854, +0.3066]; copies +0.2963 +0.2995 +0.2971
+readings, fitted on the other three studies; autoencoder, easier small matches (420); EPAD: +0.2577 [+0.2212, +0.2861]; copies +0.2579 +0.2581 +0.2569
+readings, fitted on the other three studies; autoencoder, easier small matches (420); PREVENTAD: +0.3429 [+0.3175, +0.3564]; copies +0.3413 +0.3456 +0.3417
+readings, fitted on the other three studies; autoencoder, easier small matches (420); POPPY: +0.3537 [+0.2893, +0.3773]; copies +0.3551 +0.3534 +0.3526
+penalty at the smallest, largest of its grid; contrastive, one match + small matches (420): 0.000, 0.000
+penalty at the smallest, largest of its grid; autoencoder, equally hard small matches (462): 0.000, 0.000
+penalty at the smallest, largest of its grid; small matches only (462): 0.000, 0.000
+penalty at the smallest, largest of its grid; autoencoder, easier small matches (420): 0.000, 0.000
+farthest value of a number, in spreads; contrastive, one match + small matches (420): 7.6
+farthest value of a number, in spreads; autoencoder, equally hard small matches (462): 7.4
+farthest value of a number, in spreads; small matches only (462): 6.6
+farthest value of a number, in spreads; autoencoder, easier small matches (420): 7.0

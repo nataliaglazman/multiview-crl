@@ -1,0 +1,4 @@
+checks passed
+Creating training burden-s385...
+To track the workload's status, run 'runai training standard describe burden-s385'
+submitted burden-s385 at 2026-12-28 06:16:43 UTC

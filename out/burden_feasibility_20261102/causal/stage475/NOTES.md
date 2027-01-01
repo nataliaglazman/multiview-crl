@@ -1,0 +1,21 @@
+# Stage 475 – Reconstruction weight and conflicting gradients at 2 mm
+
+Requested 30 Dec 2026 by Natalia, “ok run the reconstruction weight sweep at 2mm on the cluster and check if the reconstruction and local matching gradients are conflicting”. Rules before new results. Only the compute needed for this 2 mm sweep, its checks and scoring. No change to the 1 mm experiment. Only aggregate results leave the cluster.
+
+## Sweep
+
+The objective is w(t) times the local matching loss plus a times the clean-scan reconstruction loss. Test a = 0, 1/8, 1/4, 1/2 and 1. No global T1–FLAIR match. Use the original three full-weight autoencoders from stage 462 for a = 1. Replay each seed's actual local coefficient w(t) at every strength, including a fresh zero. The older local-only run had a fixed coefficient of four. Report that separate control for context. Zero gives the decoder no role, so neither its error nor conflict with it is interpretable there.
+
+The original adaptive schedule corrected log w by .7 of the log difference between the target ratio and the ratio before correction. Thus the log increment is .7/.3 times the log of target over achieved, both logged every 50 steps. Recover the schedule from these increments and the first saved coefficient, pin it to each saved coefficient and require reproduction within .0001 relative before pinning. This prevents adaptation from undoing the sweep. Verify the actual local coefficient and relative gradient magnitudes. The original full-weight models used the adaptive rule online. Here it is their realized history we hold constant.
+
+Keep stage 462's initialization, ADNI people, V100, seeds 42, 1 and 2, 512 numbers per scan, 256 same-scan local matches on a second independently moved copy, 1.5 voxel jitter and 3 degree rotations, 20,000 updates of 32, rebuild every 500. Batches after the initial neighbourhood can diverge. Reuse the frozen trainers and checks. Verify start, schedule, exports and numerical health. No selection by validation or held-out results. Technical interruptions may be repaired and resumed.
+
+## Gradient test
+
+Measure the two unweighted loss gradients before clipping or optimizer updates on the same batch and model. Include the second pass through the shared early layers. Exclude the decoder and local heads from the shared encoder. Separately measure the exported code, each scan encoder, early and late encoder layers. Primary is the concatenation of all shared encoder parameters. The cosine is their dot product divided by their two lengths. Negative means a small step down one loss would increase the other on that batch. Also report the fraction below zero, the ratio of the weighted gradient lengths and the fraction where adding reconstruction would reverse descent on the local loss. These geometry tests describe a raw gradient step. AdamW can change its direction.
+
+For each positive strength test all ten saved checkpoints on 20 fresh training batches per checkpoint drawn by the same neighbourhood rule, with fixed random seeds for batches and movements. Aggregate within checkpoint and then equally over checkpoints and training seeds. Report early and late behaviour, the three seed means and the full-weight reference first. Call persistent conflict only if the encoder cosine averages negative for all three seeds and the majority of batches are negative for each. Check agreement with the individual training losses. No claims of independent samples across batches or checkpoints.
+
+## Anatomy
+
+Use the frozen stage 462 nonlinear reader on both views together. Primary outcome is R² of 253 independent anatomical measures, after five common patterns are removed, giving each of four families equal weight. Same five folds, 982 people, scored on 272 unseen by the encoder, 1,000 paired bootstrap draws of people and seeds. Report all strengths, the faintest 64, whole measures, held-out local accuracy and reconstruction error. Verify the reference scores against stage 462. Compare each strength to zero, report the trend over all five and whether it is monotone, alongside the prior local-only and contrastive references. Expect a negative trend and some early-layer conflict. A drop without persistent opposition would suggest a different mechanism. Neither pattern alone establishes causation by gradient conflict.

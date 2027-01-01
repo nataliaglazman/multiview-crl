@@ -13,7 +13,7 @@ from pathlib import Path
 
 S = Path(__file__).resolve().parent
 D = S.parents[1]
-DOSE = {"a10": 0.1, "a20": 0.2, "a40": 0.4}
+DOSE = {"a10": 0.1, "a20": 0.2, "a40": 0.4, "a63": 0.6324555320336759}  # a63: the rules' one more dose, sqrt(.4 * 1)
 BURDEN_WITHIN, READ = 0.05, 0.52
 VIEWS = ("T1", "FLAIR")
 

@@ -170,3 +170,84 @@ on A100s?", answered "Approve both". `submit293.sh` runs now (log `logs/submit.l
   are left as they are. `wait293.sh` only reports that column and waits for the ten DONE marks.
 - **16:48:** all ten are training. Eg10 s169–170 and Eg09 s168 were at steps 3,000–3,250; Eg09 s169–170 had just
   started (step 100). The last runs should end about 18:20, with the scores about 19:00.
+
+## Readings (21 Dec 18:36, against the rules above)
+
+Scored 18:28 by `wait293.sh` (which ran `run293.sh score`): `run/rules.txt`, `run/rules.json`, `run/reads.json`. All
+ten runs trained on Tesla V100s with no restart (`stage293/preempted/` on the cluster is empty). The runs and logs
+came back with checksums matching the cluster's.
+
+- **Gates:** M, W, T and L, X pass. InfoNCE fell from 10.2–10.8 to 3.6–4.5 (Eg10, 31-neighbour batches) and from
+  7.6–8.0 to 1.4–1.6 (Eg09, random batches).
+- **Rule B, Eg10:** burden in 5 of 5 (lower view .408–.435). **E's network reads burden's own part in g10.**
+- **Rule N, Eg10:** E's median .415 against C's .103 (stage 275's g10 block), Δ +.311. Every E seed is above every C
+  seed. **E's network reads more.** The rank condition holds by .0007: E's lowest seed (s169, .4079) against C's best
+  (s168, .4072). The reader has fixed folds (seed 0) and both reads are in float64, so this order is not reader
+  noise. But the verdict rests on that one C seed: .001 more there and rule N would say unresolved.
+- **The answer for g10: the network is why.**
+- **Rule B, Eg09:** burden in 5 of 5 (lower view .326–.367). **E's network reads burden's own part in g09.** Rule N
+  for g09 waits for stage 285's five g09 blocks (four of its five runs were still training at 18:35). Beside:
+  stage 275's g09 block read −.03 to −.00. Its 31-neighbour batches had stalled it, so that is not a fair partner.
+- **Described, each block against C's for the same parcel** (lower view, medians over seeds 166–170):
+
+  | parcel | brain | ventricle | burden | thickness | temporal | lr | sulcal |
+  |---|---|---|---|---|---|---|---|
+  | g10, C (stage 275) | .63 | .02 | .10 | .64 | −.02 | .93 | .56 |
+  | g10, E | .46 | .04 | .42 | .32 | −.03 | .90 | .52 |
+  | g09, C (stage 275, stalled) | −.01 | .32 | −.01 | −.02 | −.02 | −.02 | −.03 |
+  | g09, E | .28 | .46 | .37 | −.00 | −.01 | .09 | −.02 |
+
+  - In g10 E's network trades: it gains burden (+.31) but holds less thickness (−.33) and brain (−.17). Each E
+    block still has every factor step A puts in its scan and none that step A leaves out (no extra or missing entry
+    in any of the ten).
+  - Burden's value: Eg10 .84–.86, Eg09 .80–.82.
+  - Untrained floors, burden's own part: Eg10 −.02 to .01; Eg09 −.01 to .11.
+  - **The swapped regional code** (stage 275's 128 units with Eg09's and Eg10's blocks put in; stage 96's readout):
+    **complete in 5 of 5** (stage 286's R: 1 of 5; E10: 10 of 10). Burden's own part, weaker view, .644–.650 (R's
+    median .24; E10's .64).
+  - Also seen, not on the list above (weaker view, medians): against R, the swapped code holds ventricle .036 less
+    (.826 against .861) and the same thickness (.942). The g10 trade costs nothing there, as other parcels carry
+    thickness and brain. Against G128 it holds ventricle .10 less, sulcal .05 less, burden .04 less and thickness
+    .06 more. Linear completeness: 1 of 5 (R 1 of 5, G128 5 of 5, E10 8 of 10).
+  - The ventricle drop is odd, since E's g09 block holds more ventricle than C's (.46 against .32). A plain guess, not
+    tested: the readout is one kernel over all 128 units, and 16 of them now carry burden, a direction that does not
+    help it read ventricle. (Tested 22 Dec, stage 300's reader check: right about the reader. With a kernel per block
+    the swapped code reads ventricle at .907 and R at .902, so the drop was the reader's.)
+- **Expectations:**
+  - Eg10 reads burden: right.
+  - Rule N says E reads more: right, by the smallest margin.
+  - Eg09 trains and reads ventricle: right. Burden in: right.
+  - The swapped code reads burden nearer E10's: right. That it would not be complete in 4 of 5: wrong, it is
+    complete in 5 of 5.
+- **Plain explanations:**
+  1. The network: the rule's answer for g10.
+  2. Steps: C's blocks trained twice as long. That favours C, so it does not explain E's lead.
+  3. Batches: the same for g10 (31 code neighbours each).
+  4. Alone against together: still open. C's 16 blocks shared one gradient clip; each E run trained alone. Stage
+     275's post hoc (C's g09 block alone, one seed) logged burden's value but not its own part, so it cannot settle
+     this.
+  5. The view of the parcel (a box with the mask as a channel, against the whole masked volume): not separated from
+     the network here.
+  6. Hardware (V100 against A100): not tested.
+
+## Rule N for g09 (22 Dec 05:54; stage 285's five g09 blocks are read)
+
+`rules293.py` unchanged, on the same `run/reads.json`, into `run/rules_g09.txt`; only g09's lines differ from `run/rules.txt`.
+
+- **Rule N, g09: E's network reads more.** Burden's own part, lower view: E's median .365, C's .274 (stage 285, random
+  batches in both), Δ +.091. Every seed is on one side: E's lowest .33, C's highest .29.
+- **ANSWER g09: the network is why** (rule B 5 of 5 and rule N). The same answer as g10.
+- The same limit as g10: C's 16 blocks trained together for 40,000 steps, each E block alone for 20,000.
+
+## The PC copies of the two masked banks are deleted (22 Dec 09:17)
+
+- The user, asked "Delete the PC copies of stage 293's two masked data sets (6.8 GB)?", answered "Delete them". /home had
+  3.3 GB free before and 9.9 GB after.
+- **Deleted on the PC only:** `bank_causal_nofield_fixedpos_g09` and `_g10`. Just before, all 14 files and 20 links were
+  identical on the PC and the cluster (sha256), and no process, open file, link or newer stage used them. The main bank they
+  link to was not touched.
+- **They remain on the cluster:** `/nfs/home/nglazman/crl-2/multiview-crl/out/burden_feasibility_20261102/`, same names.
+- **Kept here:** `banks/g09.manifest.json`, `banks/g10.manifest.json`, and `banks/files_sha256.txt` (every file's checksum and
+  every link).
+- **To restore:** copy the folder back from the cluster and compare it with `banks/files_sha256.txt`, or write it again with
+  `mask293.py`. `run293.sh` and `submit293.sh` need the folders on the PC; the readers use only the bundles and codes.

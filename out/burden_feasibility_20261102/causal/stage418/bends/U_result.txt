@@ -1,0 +1,62 @@
+missing-spot bias: nothing left out +0.000 [-0.005, +0.005]; the spot left out of the true factors +0.074 [+0.067, +0.081]; nothing adjusted +0.049 [+0.035, +0.064]
+spot-only studies: nothing adjusted +0.660 [+0.648, +0.671]; the true own part -0.010 [-0.019, -0.002]
+
+network | scan | R2 of the spot's own part | (a) missing-spot bias | share left | bias with the spot a cause | (b) bias | share left | 1 - R2
+none 6 | T1 | 0.000 | +0.075 [+0.067, +0.083] | 1.01 | +0.110 [+0.097, +0.124] | +0.657 [+0.646, +0.669] | 1.00 | 1.00
+none 6 | FLAIR | 0.038 | +0.072 [+0.065, +0.080] | 0.97 | +0.109 [+0.095, +0.123] | +0.653 [+0.641, +0.664] | 0.99 | 0.96
+none 7 | T1 | 0.001 | +0.074 [+0.066, +0.081] | 0.99 | +0.110 [+0.096, +0.124] | +0.656 [+0.645, +0.667] | 0.99 | 1.00
+none 7 | FLAIR | 0.244 | +0.069 [+0.062, +0.077] | 0.93 | +0.110 [+0.096, +0.124] | +0.624 [+0.613, +0.636] | 0.95 | 0.76 *
+detail 6 | T1 | 0.513 | +0.035 [+0.028, +0.043] | 0.48 | +0.158 [+0.145, +0.171] | +0.457 [+0.446, +0.468] | 0.69 | 0.49 *
+detail 6 | FLAIR | 0.803 | +0.015 [+0.009, +0.021] | 0.20 | +0.133 [+0.121, +0.145] | +0.247 [+0.237, +0.257] | 0.37 | 0.20 *
+detail 7 | T1 | 0.521 | +0.035 [+0.028, +0.043] | 0.47 | +0.143 [+0.130, +0.156] | +0.407 [+0.396, +0.417] | 0.62 | 0.48 *
+detail 7 | FLAIR | 0.796 | +0.011 [+0.004, +0.018] | 0.15 | +0.126 [+0.114, +0.137] | +0.231 [+0.221, +0.241] | 0.35 | 0.20 *
+detail 8 | T1 | 0.555 | +0.034 [+0.026, +0.041] | 0.45 | +0.139 [+0.126, +0.151] | +0.416 [+0.405, +0.427] | 0.63 | 0.45 *
+detail 8 | FLAIR | 0.760 | +0.016 [+0.010, +0.023] | 0.22 | +0.133 [+0.121, +0.145] | +0.273 [+0.263, +0.283] | 0.41 | 0.24 *
+random 6 | T1 | 0.118 | +0.062 [+0.055, +0.070] | 0.84 | +0.107 [+0.093, +0.121] | +0.631 [+0.620, +0.643] | 0.96 | 0.88
+random 6 | FLAIR | 0.499 | +0.051 [+0.045, +0.058] | 0.69 | +0.092 [+0.078, +0.106] | +0.429 [+0.419, +0.440] | 0.65 | 0.50 *
+random 7 | T1 | 0.125 | +0.063 [+0.056, +0.070] | 0.84 | +0.104 [+0.090, +0.118] | +0.637 [+0.626, +0.649] | 0.97 | 0.88
+random 7 | FLAIR | 0.502 | +0.045 [+0.038, +0.053] | 0.61 | +0.087 [+0.073, +0.101] | +0.407 [+0.396, +0.418] | 0.62 | 0.50 *
+random 8 | T1 | 0.094 | +0.064 [+0.056, +0.071] | 0.86 | +0.107 [+0.093, +0.121] | +0.647 [+0.636, +0.659] | 0.98 | 0.91
+random 8 | FLAIR | 0.424 | +0.053 [+0.046, +0.060] | 0.71 | +0.092 [+0.077, +0.106] | +0.475 [+0.463, +0.487] | 0.72 | 0.58 *
+alike 6 | T1 | 0.547 | +0.033 [+0.027, +0.039] | 0.44 | +0.091 [+0.078, +0.104] | +0.319 [+0.309, +0.329] | 0.48 | 0.45
+alike 6 | FLAIR | 0.702 | +0.025 [+0.019, +0.031] | 0.33 | +0.080 [+0.067, +0.092] | +0.227 [+0.218, +0.237] | 0.34 | 0.30
+alike 7 | T1 | 0.559 | +0.031 [+0.025, +0.037] | 0.42 | +0.087 [+0.073, +0.100] | +0.321 [+0.311, +0.331] | 0.49 | 0.44
+alike 7 | FLAIR | 0.692 | +0.022 [+0.016, +0.028] | 0.30 | +0.076 [+0.063, +0.089] | +0.230 [+0.221, +0.240] | 0.35 | 0.31
+alike 8 | T1 | 0.546 | +0.031 [+0.025, +0.038] | 0.42 | +0.091 [+0.078, +0.103] | +0.334 [+0.324, +0.344] | 0.51 | 0.45
+alike 8 | FLAIR | 0.690 | +0.021 [+0.015, +0.027] | 0.28 | +0.077 [+0.064, +0.089] | +0.230 [+0.220, +0.239] | 0.35 | 0.31
+loudest 512 | T1 | 0.458 | +0.070 [+0.063, +0.077] | 0.94 | +0.212 [+0.196, +0.228] | +0.657 [+0.645, +0.668] | 1.00 | 0.54 *
+loudest 512 | FLAIR | 0.708 | +0.054 [+0.047, +0.061] | 0.73 | +0.172 [+0.158, +0.186] | +0.574 [+0.560, +0.588] | 0.87 | 0.29 *
+
+(u1) FAILS: the share left is 1 - R2 within .10 for 12 of 24 (* = not)
+  detail 6 T1: (b) share left lower by 0.30; (a) missing-spot bias +0.075 -> +0.035, less by +0.040 [+0.033, +0.046], 53% of it
+  detail 6 FLAIR: (b) share left lower by 0.61; (a) missing-spot bias +0.072 -> +0.015, less by +0.058 [+0.051, +0.064], 80% of it
+  detail 7 T1: (b) share left lower by 0.38; (a) missing-spot bias +0.074 -> +0.035, less by +0.038 [+0.031, +0.045], 52% of it
+  detail 7 FLAIR: (b) share left lower by 0.60; (a) missing-spot bias +0.069 -> +0.011, less by +0.058 [+0.051, +0.065], 84% of it
+  detail 8 T1: (b) share left lower by 0.37; (a) missing-spot bias +0.074 -> +0.034, less by +0.041 [+0.034, +0.048], 55% of it
+  detail 8 FLAIR: (b) share left lower by 0.55; (a) missing-spot bias +0.071 -> +0.016, less by +0.054 [+0.048, +0.061], 77% of it
+(u2) attempt 31 against the match alone, as drawn: THE STUDY GAINS (3 of 3)
+(u4) attempt 31 against the match alone, as drawn: THE STUDY GAINS (3 of 3)
+  alike 6 T1: (b) share left lower by 0.47; (a) missing-spot bias +0.062 -> +0.033, less by +0.029 [+0.025, +0.034], 47% of it
+  alike 6 FLAIR: (b) share left lower by 0.31; (a) missing-spot bias +0.051 -> +0.025, less by +0.027 [+0.022, +0.031], 52% of it
+  alike 7 T1: (b) share left lower by 0.48; (a) missing-spot bias +0.063 -> +0.031, less by +0.032 [+0.027, +0.036], 50% of it
+  alike 7 FLAIR: (b) share left lower by 0.27; (a) missing-spot bias +0.045 -> +0.022, less by +0.023 [+0.018, +0.028], 51% of it
+  alike 8 T1: (b) share left lower by 0.47; (a) missing-spot bias +0.064 -> +0.031, less by +0.032 [+0.027, +0.037], 51% of it
+  alike 8 FLAIR: (b) share left lower by 0.37; (a) missing-spot bias +0.053 -> +0.021, less by +0.032 [+0.027, +0.037], 61% of it
+(u2) look-alikes against random people, turned up: NO GAIN SHOWN (2 of 3)
+(u4) look-alikes against random people, turned up: THE STUDY GAINS (3 of 3)
+
+graphs | wrong links at the spot | wrong links elsewhere | true links (of 7) | F1 | most frequent wrong links
+none 6 (20) | 0.80 | 0.20 | 5.85 | 0.85 | spot-burden 10, thickness-burden 4, thickness-spot 4, spot-ventricle 2
+none 7 (20) | 0.70 | 0.30 | 6.00 | 0.86 | spot-burden 7, thickness-spot 6, thickness-burden 4, thickness-ventricle 2
+detail 6 (20) | 0.00 | 0.40 | 6.00 | 0.90 | thickness-burden 8
+detail 7 (20) | 0.00 | 0.20 | 6.00 | 0.91 | thickness-burden 3, thickness-ventricle 1
+detail 8 (20) | 0.00 | 0.40 | 6.00 | 0.90 | thickness-burden 6, sulcal-lr 1, thickness-ventricle 1
+random 6 (20) | 0.10 | 0.45 | 6.00 | 0.89 | thickness-burden 5, thickness-ventricle 3, spot-ventricle 1, thickness-spot 1
+random 7 (20) | 0.10 | 0.50 | 6.00 | 0.88 | thickness-burden 6, thickness-ventricle 3, thickness-spot 2, sulcal-lr 1
+random 8 (20) | 0.30 | 0.35 | 6.00 | 0.88 | thickness-burden 4, thickness-spot 3, spot-burden 2, thickness-ventricle 2
+alike 6 (20) | 0.00 | 0.45 | 6.00 | 0.89 | thickness-burden 7, thickness-ventricle 2
+alike 7 (20) | 0.00 | 0.55 | 6.00 | 0.89 | thickness-burden 8, thickness-ventricle 2, sulcal-lr 1
+alike 8 (20) | 0.00 | 0.45 | 6.00 | 0.89 | thickness-burden 6, thickness-ventricle 3
+loudest 512 (20) | 0.35 | 0.90 | 5.90 | 0.84 | thickness-burden 13, spot-burden 5, lr-brain 3, thickness-spot 2
+true factors (10) | 0.00 | 0.70 | 6.00 | 0.88 | thickness-burden 7
+(u3) HOLDS (3 of 3)

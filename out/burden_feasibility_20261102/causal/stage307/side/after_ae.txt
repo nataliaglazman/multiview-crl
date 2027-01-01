@@ -1,0 +1,2 @@
+autoencoder, 10 units, both scans, six factors, 100 studies: bias 0.087 (codes 0.083 to 0.094); one study's error 0.127
+21 s

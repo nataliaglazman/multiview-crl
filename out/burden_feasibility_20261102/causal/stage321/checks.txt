@@ -1,0 +1,18 @@
+Stage 321: what was run on the final files, 22 Dec 2026 (GMT), all on the PC. submit321.sh asks for the last line.
+test_visit321.py       12 tests pass (16:19)
+visit321.py check      GATE 1 passes on all 2,000 people at the four sizes (16:18; prepare321.log)
+test_pair321.py        12 tests pass, two of them gate 2 on the real scans for the five cells (16:14, 16:19)
+same321.sh             SAME passes: with a copy of the first scans as the second visit both arms train to the plain recipe's weights, bit for bit (16:12)
+mock321.sh names       MOCK NAMES passes: 25 runs, the scorer's names, the paper's options (16:08)
+mock321.sh job         MOCK JOB passes: the job script on the real scans; a run killed at a save and continued has equal weights (16:26)
+test_score321.py       15 tests pass (16:14)
+mock321.sh score       MOCK SCORE passes: stage 97's codes in every cell read as stored, every word "kept" (16:10); the final scorer gives the same page (16:23)
+rehearse321.sh         REHEARSAL passes: submission, watcher and fetch against a stand-in cluster on the PC (16:20)
+CHECKED visit321.py 985e88fd2669 score321.py ef25df32d021 wait321.sh ddc2446c4550 score321.sh 7cd581eb494a pair321.py 136014d2677e job_train.sh 27c9f688e678
+
+Longer runs (23 Dec):
+long321.py test: 15 planted reads and 8 planted runs, all judged as the rule says
+long321.sh on five runs of 40 steps, in a scratch folder: trained in 5.5 minutes with cold files; codes, reader and report run; stored codes read again
+  with difference 0.0e+00; gate L1 refuses the short runs (every 20 not 2000, resume_every 20 not 1000)
+two memory settings (16:52 to 17:02): a copy of seed 66 and then all three runs, continued from their saves at step 21,000, print the old losses
+  at steps 21,050 and 21,100; 1.6 -> .68 s a step; the reader's gate L1 accepts the continued logs

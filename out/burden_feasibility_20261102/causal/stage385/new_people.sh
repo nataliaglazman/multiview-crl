@@ -1,0 +1,3 @@
+#!/bin/bash
+cd /home/ng24/projects/multiview-crl; export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTHONPATH=out/burden_feasibility_20261102:out/burden_feasibility_20261102/causal/stage123:out/regional_pilot_20261028/shim:. PYTHONDONTWRITEBYTECODE=1
+/home/ng24/miniconda3/envs/monai_env/bin/python out/burden_feasibility_20261102/causal/stage385/render385.py out/burden_feasibility_20261102/bank_causal_nofield_fixedpos_s385new 1000 385042 5 && BANK_WORKERS=4 /home/ng24/miniconda3/envs/monai_env/bin/python out/burden_feasibility_20261102/residual_bank.py out/burden_feasibility_20261102/bank_causal_nofield_fixedpos_s385new t1_04 flair --frozen-from out/burden_feasibility_20261102/bank_causal_nofield_fixedpos

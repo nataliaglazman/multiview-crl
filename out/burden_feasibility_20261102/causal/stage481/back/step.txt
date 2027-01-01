@@ -1,0 +1,36 @@
+1a. The agnostic network after the step, at the usual network's agreement (0.599), against the usual network: READS MORE
+1b. against LD with the same step: CAN'T TELL
+
+network | agreement | number by number | 64 directions | reading, both | T1, FLAIR | own parts | faintest third | reader swapped T1 to FLAIR, FLAIR to T1
+agnostic network (476), as it is | 0.231 | 0.62 | 0.434 | 0.322 | 0.312, 0.282 | 0.158 | 0.123 | 0.263, 0.283 | count 165.8
+LD, fine detail, as it is | 0.344 | 0.65 | 0.477 | 0.323 | 0.315, 0.274 | 0.147 | 0.102 | 0.264, 0.287 | count 99.0
+shared detail (attempt 25), as it is | 0.392 | 0.70 | 0.510 | 0.319 | 0.312, 0.273 | 0.147 | 0.099 | - | count 101.2
+small matches and plain match, as it is | 0.433 | 0.64 | 0.407 | 0.318 | 0.308, 0.275 | 0.145 | 0.096 | - | count 72.0
+usual contrastive, as it is | 0.599 | 0.81 | 0.504 | 0.268 | 0.269, 0.254 | 0.117 | 0.082 | 0.236, 0.261 | count 83.7
+the numbers asked for, no network | 0.645 | 0.86 | 0.617 | 0.308 | 0.310, 0.276 | 0.139 | 0.094 | - | count 131.7
+
+after the step
+agnostic network (476), 0.1 trips | 0.266 | 0.67 | 0.472 | 0.323 | - | 0.158 | 0.122 | -
+agnostic network (476), 0.25 trips | 0.310 | 0.68 | 0.501 | 0.323 | - | 0.156 | 0.119 | -
+agnostic network (476), 0.5 trips | 0.370 | 0.70 | 0.527 | 0.320 | - | 0.154 | 0.116 | -
+agnostic network (476), 1 trips | 0.459 | 0.74 | 0.551 | 0.316 | 0.307, 0.283 | 0.149 | 0.112 | 0.281, 0.302
+agnostic network (476), 2 trips | 0.576 | 0.78 | 0.557 | 0.307 | - | 0.141 | 0.104 | -
+agnostic network (476), 4 trips | 0.695 | 0.83 | 0.544 | 0.291 | - | 0.126 | 0.087 | -
+LD, fine detail, 0.1 trips | 0.401 | 0.69 | 0.507 | 0.323 | - | 0.146 | 0.100 | -
+LD, fine detail, 0.25 trips | 0.466 | 0.72 | 0.521 | 0.321 | - | 0.145 | 0.098 | -
+LD, fine detail, 0.5 trips | 0.543 | 0.75 | 0.536 | 0.316 | - | 0.141 | 0.096 | -
+LD, fine detail, 1 trips | 0.639 | 0.80 | 0.540 | 0.305 | 0.305, 0.270 | 0.134 | 0.090 | 0.269, 0.298
+LD, fine detail, 2 trips | 0.735 | 0.84 | 0.535 | 0.286 | - | 0.122 | 0.080 | -
+LD, fine detail, 4 trips | 0.808 | 0.88 | 0.523 | 0.255 | - | 0.103 | 0.063 | -
+usual contrastive, 0.1 trips | 0.618 | 0.83 | 0.505 | 0.263 | - | 0.114 | 0.079 | -
+usual contrastive, 0.25 trips | 0.633 | 0.83 | 0.502 | 0.259 | - | 0.112 | 0.076 | -
+usual contrastive, 0.5 trips | 0.651 | 0.84 | 0.498 | 0.255 | - | 0.110 | 0.073 | -
+usual contrastive, 1 trips | 0.676 | 0.85 | 0.491 | 0.250 | 0.252, 0.242 | 0.106 | 0.071 | 0.217, 0.236
+usual contrastive, 2 trips | 0.709 | 0.86 | 0.496 | 0.245 | - | 0.102 | 0.066 | -
+usual contrastive, 4 trips | 0.750 | 0.87 | 0.507 | 0.232 | - | 0.093 | 0.058 | -
+
+at the usual network's agreement: agnostic reads 0.304, own 0.138, faintest 0.101; LD 0.309, 0.137, 0.092; usual 0.268, 0.117, 0.082
+agnostic minus usual: read +0.036 [+0.026, +0.047]; own +0.021 [+0.015, +0.027]; faint +0.019 [+0.009, +0.027]
+agnostic minus LD: read -0.005 [-0.012, +0.002]; own +0.001 [-0.003, +0.005]; faint +0.008 [+0.003, +0.014]
+
+gate 2, largest distances: {"as they are (.002)": 0.00045521155960237536, "trips (.005)": 4.616475794760877e-05, "count (1)": 0.04138135595428594, "both programs' readings (.002)": 7.924216838262055e-13}

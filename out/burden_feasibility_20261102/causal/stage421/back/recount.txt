@@ -1,0 +1,3 @@
+autoencoder, 1 mm [0.0791, 0.0688, 0.0899]
+one match, 1 mm [0.0609, 0.0497, 0.0751]
+COUNTED AGAIN: agrees PASS (largest distance 3.7e-16)

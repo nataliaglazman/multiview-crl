@@ -1,0 +1,8 @@
+t6_s3            linear last -0.02/-0.02 pair -0.01/+0.00 fails | kernel last -0.01/-0.02 pair -0.00/-0.00 fails
+t9_s42           linear last +0.55/+0.52 pair +0.57/+0.54 holds | kernel last +0.64/+0.63 pair +0.65/+0.65 holds
+w16_s78          linear last +0.60/+0.61 pair +0.60/+0.62 holds | kernel last +0.64/+0.62 pair +0.65/+0.63 holds
+w32_s76          linear last +0.63/+0.65 pair +0.63/+0.65 holds | kernel last +0.66/+0.66 pair +0.67/+0.67 holds
+w10_s69          linear last +0.56/+0.54 pair +0.57/+0.56 holds | kernel last +0.65/+0.62 pair +0.65/+0.63 holds
+o16_s42          linear last +0.26/+0.28 pair +0.50/+0.54 fails | kernel last +0.47/+0.50 pair +0.59/+0.61 holds
+m8_s4            linear last +0.01/-0.01 pair +0.22/+0.19 fails | kernel last +0.22/+0.25 pair +0.34/+0.35 fails
+m8_s12           linear last +0.52/+0.54 pair +0.53/+0.55 holds | kernel last +0.63/+0.62 pair +0.63/+0.63 holds

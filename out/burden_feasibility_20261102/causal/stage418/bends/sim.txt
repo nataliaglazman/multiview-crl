@@ -1,0 +1,33 @@
+without the task, seed 6, step  2,000: spot +0.528 | (i) loud 0.810 bends +0.250 | (ii) loud 0.865 bends +0.469 | bends T1, FLAIR: (i) +0.253, +0.248; (ii) +0.609, +0.329
+without the task, seed 6, step  4,000: spot +0.548 | (i) loud 0.830 bends +0.266 | (ii) loud 0.862 bends +0.472 | bends T1, FLAIR: (i) +0.274, +0.258; (ii) +0.623, +0.321
+without the task, seed 6, step  8,000: spot +0.516 | (i) loud 0.849 bends +0.290 | (ii) loud 0.857 bends +0.481 | bends T1, FLAIR: (i) +0.305, +0.275; (ii) +0.637, +0.324
+without the task, seed 6, step 12,000: spot +0.481 | (i) loud 0.857 bends +0.307 | (ii) loud 0.854 bends +0.477 | bends T1, FLAIR: (i) +0.323, +0.291; (ii) +0.628, +0.325
+without the task, seed 6, step 20,000: spot +0.390 | (i) loud 0.865 bends +0.338 | (ii) loud 0.848 bends +0.477 | bends T1, FLAIR: (i) +0.351, +0.326; (ii) +0.616, +0.339
+without the task, seed 7, step  2,000: spot +0.546 | (i) loud 0.809 bends +0.246 | (ii) loud 0.863 bends +0.466 | bends T1, FLAIR: (i) +0.256, +0.236; (ii) +0.606, +0.326
+without the task, seed 7, step  4,000: spot +0.587 | (i) loud 0.831 bends +0.267 | (ii) loud 0.859 bends +0.469 | bends T1, FLAIR: (i) +0.279, +0.255; (ii) +0.618, +0.320
+without the task, seed 7, step  8,000: spot +0.555 | (i) loud 0.848 bends +0.296 | (ii) loud 0.857 bends +0.486 | bends T1, FLAIR: (i) +0.315, +0.278; (ii) +0.640, +0.331
+without the task, seed 7, step 12,000: spot +0.481 | (i) loud 0.857 bends +0.312 | (ii) loud 0.852 bends +0.489 | bends T1, FLAIR: (i) +0.329, +0.295; (ii) +0.638, +0.340
+without the task, seed 7, step 20,000: spot +0.360 | (i) loud 0.866 bends +0.349 | (ii) loud 0.846 bends +0.481 | bends T1, FLAIR: (i) +0.357, +0.341; (ii) +0.611, +0.352
+without the task, seed 8, step  2,000: spot +0.574 | (i) loud 0.810 bends +0.248 | (ii) loud 0.865 bends +0.469 | bends T1, FLAIR: (i) +0.255, +0.241; (ii) +0.610, +0.328
+without the task, seed 8, step  4,000: spot +0.545 | (i) loud 0.833 bends +0.271 | (ii) loud 0.862 bends +0.479 | bends T1, FLAIR: (i) +0.284, +0.258; (ii) +0.633, +0.325
+without the task, seed 8, step  8,000: spot +0.500 | (i) loud 0.851 bends +0.303 | (ii) loud 0.855 bends +0.490 | bends T1, FLAIR: (i) +0.321, +0.285; (ii) +0.648, +0.333
+without the task, seed 8, step 12,000: spot +0.474 | (i) loud 0.858 bends +0.315 | (ii) loud 0.852 bends +0.487 | bends T1, FLAIR: (i) +0.335, +0.296; (ii) +0.632, +0.341
+without the task, seed 8, step 20,000: spot +0.347 | (i) loud 0.868 bends +0.348 | (ii) loud 0.843 bends +0.471 | bends T1, FLAIR: (i) +0.359, +0.337; (ii) +0.605, +0.336
+without the task, seed 9, step  2,000: spot +0.574 | (i) loud 0.812 bends +0.248 | (ii) loud 0.864 bends +0.466 | bends T1, FLAIR: (i) +0.256, +0.240; (ii) +0.603, +0.329
+without the task, seed 9, step  4,000: spot +0.582 | (i) loud 0.831 bends +0.270 | (ii) loud 0.859 bends +0.474 | bends T1, FLAIR: (i) +0.285, +0.255; (ii) +0.625, +0.324
+without the task, seed 9, step  8,000: spot +0.536 | (i) loud 0.851 bends +0.299 | (ii) loud 0.855 bends +0.487 | bends T1, FLAIR: (i) +0.314, +0.285; (ii) +0.642, +0.332
+without the task, seed 9, step 12,000: spot +0.497 | (i) loud 0.858 bends +0.315 | (ii) loud 0.854 bends +0.490 | bends T1, FLAIR: (i) +0.332, +0.298; (ii) +0.639, +0.341
+without the task, seed 9, step 20,000: spot +0.359 | (i) loud 0.870 bends +0.348 | (ii) loud 0.847 bends +0.480 | bends T1, FLAIR: (i) +0.359, +0.337; (ii) +0.614, +0.347
+M-own-2, seed 6, step  2,000: spot +0.466 | (i) loud 0.777 bends +0.206 | (ii) loud 0.882 bends +0.503 | bends T1, FLAIR: (i) +0.202, +0.211; (ii) +0.646, +0.360
+M-own-2, seed 6, step  4,000: spot +0.480 | (i) loud 0.803 bends +0.210 | (ii) loud 0.880 bends +0.502 | bends T1, FLAIR: (i) +0.201, +0.218; (ii) +0.649, +0.355
+M-own-2, seed 6, step  8,000: spot +0.515 | (i) loud 0.832 bends +0.221 | (ii) loud 0.879 bends +0.509 | bends T1, FLAIR: (i) +0.213, +0.228; (ii) +0.663, +0.355
+M-own-2, seed 6, step 12,000: spot +0.548 | (i) loud 0.845 bends +0.232 | (ii) loud 0.877 bends +0.513 | bends T1, FLAIR: (i) +0.230, +0.235; (ii) +0.670, +0.355
+M-own-2, seed 6, step 20,000: spot +0.582 | (i) loud 0.858 bends +0.253 | (ii) loud 0.872 bends +0.509 | bends T1, FLAIR: (i) +0.249, +0.258; (ii) +0.661, +0.358
+(i): PREDICTION 1 HOLDS (bends grow in 4 of 4, spot falls in 4 of 4); PREDICTION 2 HOLDS (M-own-2 +0.253, the four +0.346)
+(ii): PREDICTION 1 HOLDS (bends grow in 4 of 4, spot falls in 4 of 4); PREDICTION 2 FAILS (M-own-2 +0.509, the four +0.477)
+BOTH WAYS: PREDICTION 1 HOLDS; PREDICTION 2 FAILS
+readings from the scans, new people: spot R2 T1 0.535 FLAIR 0.781, agreement 0.794
+  (i) true factors, straight line: bends' agreement mean 0.712, median 0.681, above the spot's in 25%; R2 T1 0.228 FLAIR 0.245
+  (i) true factors, bends of the loud things' readings: bends' agreement mean 0.756, median 0.750, above the spot's in 36%; R2 T1 0.488 FLAIR 0.558
+  (ii) loudest patterns, straight line: bends' agreement mean 0.648, median 0.675, above the spot's in 38%; R2 T1 0.608 FLAIR 0.429
+  (ii) loudest patterns, bends of the loud things' readings: bends' agreement mean 0.589, median 0.686, above the spot's in 20%; R2 T1 0.880 FLAIR 0.416

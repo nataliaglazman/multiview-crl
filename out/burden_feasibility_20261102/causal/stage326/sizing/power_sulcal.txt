@@ -1,0 +1,9 @@
+sulcal: 20 tasks, 5 seeds, T1
+  true factors: bias without it minus with it: on +0.095, off +0.001; with all of them -0.003
+  alone           bias on +0.139 off +0.042   D (removed when on, less when off) +0.000
+  few             bias on +0.064 off +0.031   D (removed when on, less when off) +0.063
+  all             bias on +0.053 off +0.015   D (removed when on, less when off) +0.059
+  all equal       bias on +0.054 off +0.019   D (removed when on, less when off) +0.061
+  shuffled        bias on +0.147 off +0.046   D (removed when on, less when off) -0.005
+  shuffled equal  bias on +0.148 off +0.048   D (removed when on, less when off) -0.003
+  given           bias on +0.051 off +0.040   D (removed when on, less when off) +0.085

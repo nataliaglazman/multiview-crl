@@ -1,0 +1,2 @@
+C, seed 1, step 20000: T1 0.041, FLAIR 0.529 (the usual network of seed 1 comes back within 0.0e+00; exchanged amounts read at most -0.007)
+STOP

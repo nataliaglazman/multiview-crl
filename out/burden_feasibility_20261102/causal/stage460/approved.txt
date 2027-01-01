@@ -1,0 +1,4 @@
+Natalia, 30 Dec 2026 06:08:39 GMT: chose "Test them on AMIGO, two short jobs" on the card "Test our best networks, contrastive and autoencoder, on the AMIGO people?"
+Beside it: "The small-match networks (1 and 2 mm) and the tuned pair. No training. Up to 1 GPU hour, then one scoring job without a GPU; repeats after a crash included."
+Natalia, 30 Dec 2026 06:16:27 GMT, the restart: chose "Correct it and start again" on the card "Correct a wrong label in one check, and start the AMIGO job again?"
+Beside it: "The network is the right one, but our check expected another description of it. One line changes, no rule. No AMIGO scan was opened yet, and the GPU hour is unused."

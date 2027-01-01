@@ -1,0 +1,187 @@
+GATES: stage 418's means repeat, largest distance 2.2e-16; made-up codes pass
+
+===== C+ against A+
+TEST 1, size: pooled R2 of one code said by another of its kind, less by the other kind
+  C+, T1: by another C+ 0.830, by A+ 0.783, difference +0.047 [+0.046, +0.049]
+  C+, FLAIR: by another C+ 0.836, by A+ 0.782, difference +0.054 [+0.053, +0.056]
+  A+, T1: by another A+ 0.793, by C+ 0.761, difference +0.032 [+0.031, +0.034]
+  A+, FLAIR: by another A+ 0.788, by C+ 0.753, difference +0.034 [+0.033, +0.036]
+TEST 2, agreement of the extra part between two copies (pooled R2): same scan; across T1 and FLAIR; with people shuffled
+  C+, extra part: same +0.389 [+0.381, +0.393]; across +0.005 [-0.002, +0.005]; shuffled -0.010, -0.010; across / same 0.01
+  C+, whole code (described): same +0.833 [+0.829, +0.836]; across +0.394 [+0.381, +0.402]; shuffled -0.011, -0.010; across / same 0.47
+  A+, extra part: same +0.402 [+0.394, +0.406]; across +0.017 [+0.010, +0.017]; shuffled -0.010, -0.010; across / same 0.04
+  A+, whole code (described): same +0.791 [+0.787, +0.793]; across +0.238 [+0.225, +0.244]; shuffled -0.011, -0.010; across / same 0.30
+TEST 3, whole code, the part the other kind can say (S), the extra part alone (U), gain = whole less S; beside it the gain over what another copy of the SAME kind says (described)
+  253 measures, both scans, C+: whole 0.205, S 0.190, U -0.016 [-0.025, -0.017], gain +0.016 [+0.008, +0.024]; over its own kind +0.006 [+0.003, +0.009]
+  253 measures, both scans, A+: whole 0.188, S 0.190, U -0.017 [-0.025, -0.018], gain -0.002 [-0.007, +0.003]; over its own kind +0.006 [+0.004, +0.009]
+     gain of C+ less gain of A+: +0.018 [+0.007, +0.028]
+  253 measures, one scan (mean), C+: whole 0.187, S 0.169, U -0.016 [-0.024, -0.017], gain +0.019 [+0.011, +0.026]; over its own kind +0.007 [+0.004, +0.009]
+  253 measures, one scan (mean), A+: whole 0.162, S 0.166, U -0.015 [-0.024, -0.017], gain -0.004 [-0.008, +0.000]; over its own kind +0.007 [+0.004, +0.010]
+     gain of C+ less gain of A+: +0.023 [+0.012, +0.032]
+  253 measures, T1 alone, C+: whole 0.196, S 0.175, U -0.016 [-0.024, -0.017], gain +0.022 [+0.013, +0.031]; over its own kind +0.008 [+0.005, +0.011]
+  253 measures, T1 alone, A+: whole 0.168, S 0.176, U -0.015 [-0.023, -0.017], gain -0.007 [-0.012, -0.001]; over its own kind +0.008 [+0.004, +0.012]
+     gain of C+ less gain of A+: +0.029 [+0.016, +0.040]
+  253 measures, FLAIR alone, C+: whole 0.178, S 0.163, U -0.016 [-0.024, -0.017], gain +0.016 [+0.008, +0.022]; over its own kind +0.006 [+0.002, +0.008]
+  253 measures, FLAIR alone, A+: whole 0.156, S 0.157, U -0.015 [-0.023, -0.017], gain -0.001 [-0.006, +0.004]; over its own kind +0.006 [+0.003, +0.009]
+     gain of C+ less gain of A+: +0.017 [+0.006, +0.026]
+  own parts, both scans, C+: whole 0.062, S 0.055, U -0.014 [-0.019, -0.016], gain +0.007 [+0.005, +0.009]; over its own kind +0.003 [+0.002, +0.004]
+  own parts, both scans, A+: whole 0.054, S 0.055, U -0.014 [-0.020, -0.016], gain -0.001 [-0.003, +0.002]; over its own kind +0.003 [+0.002, +0.004]
+     gain of C+ less gain of A+: +0.007 [+0.004, +0.011]
+  own parts, one scan (mean), C+: whole 0.052, S 0.045, U -0.014 [-0.019, -0.016], gain +0.007 [+0.005, +0.009]; over its own kind +0.003 [+0.002, +0.004]
+  own parts, one scan (mean), A+: whole 0.042, S 0.043, U -0.014 [-0.019, -0.016], gain -0.001 [-0.003, +0.001]; over its own kind +0.003 [+0.002, +0.004]
+     gain of C+ less gain of A+: +0.008 [+0.005, +0.011]
+  own parts, T1 alone, C+: whole 0.059, S 0.051, U -0.013 [-0.019, -0.016], gain +0.008 [+0.005, +0.010]; over its own kind +0.004 [+0.003, +0.005]
+  own parts, T1 alone, A+: whole 0.049, S 0.049, U -0.014 [-0.019, -0.016], gain -0.001 [-0.003, +0.002]; over its own kind +0.003 [+0.002, +0.005]
+     gain of C+ less gain of A+: +0.008 [+0.004, +0.012]
+  own parts, FLAIR alone, C+: whole 0.046, S 0.039, U -0.014 [-0.019, -0.016], gain +0.007 [+0.004, +0.009]; over its own kind +0.002 [+0.001, +0.003]
+  own parts, FLAIR alone, A+: whole 0.035, S 0.037, U -0.014 [-0.019, -0.016], gain -0.001 [-0.003, +0.001]; over its own kind +0.003 [+0.001, +0.004]
+     gain of C+ less gain of A+: +0.008 [+0.005, +0.011]
+  faintest third, both scans, C+: whole 0.028, S 0.021, U -0.014 [-0.020, -0.016], gain +0.007 [+0.005, +0.010]; over its own kind +0.003 [+0.001, +0.004]
+  faintest third, both scans, A+: whole 0.023, S 0.025, U -0.014 [-0.020, -0.015], gain -0.002 [-0.004, +0.001]; over its own kind +0.002 [+0.001, +0.004]
+     gain of C+ less gain of A+: +0.009 [+0.005, +0.013]
+  faintest third, one scan (mean), C+: whole 0.022, S 0.015, U -0.014 [-0.020, -0.016], gain +0.007 [+0.004, +0.009]; over its own kind +0.003 [+0.001, +0.004]
+  faintest third, one scan (mean), A+: whole 0.016, S 0.018, U -0.014 [-0.020, -0.015], gain -0.002 [-0.003, +0.000]; over its own kind +0.002 [+0.001, +0.004]
+     gain of C+ less gain of A+: +0.008 [+0.005, +0.011]
+  faintest third, T1 alone, C+: whole 0.029, S 0.022, U -0.013 [-0.020, -0.015], gain +0.007 [+0.004, +0.010]; over its own kind +0.003 [+0.002, +0.005]
+  faintest third, T1 alone, A+: whole 0.025, S 0.026, U -0.013 [-0.020, -0.015], gain -0.002 [-0.004, +0.001]; over its own kind +0.003 [+0.001, +0.004]
+     gain of C+ less gain of A+: +0.008 [+0.004, +0.013]
+  faintest third, FLAIR alone, C+: whole 0.014, S 0.008, U -0.014 [-0.020, -0.016], gain +0.007 [+0.004, +0.009]; over its own kind +0.002 [+0.001, +0.003]
+  faintest third, FLAIR alone, A+: whole 0.008, S 0.009, U -0.014 [-0.020, -0.015], gain -0.002 [-0.004, +0.001]; over its own kind +0.002 [+0.001, +0.004]
+     gain of C+ less gain of A+: +0.008 [+0.005, +0.012]
+  clinical labels, both scans, C+: whole 0.134, S 0.135, U -0.004 [-0.012, -0.006], gain -0.001 [-0.005, +0.003]; over its own kind +0.001 [-0.000, +0.003]
+  clinical labels, both scans, A+: whole 0.128, S 0.126, U -0.006 [-0.013, -0.007], gain +0.002 [-0.001, +0.006]; over its own kind -0.001 [-0.003, +0.001]
+     gain of C+ less gain of A+: -0.003 [-0.009, +0.003]
+  clinical labels, one scan (mean), C+: whole 0.122, S 0.118, U -0.004 [-0.012, -0.006], gain +0.003 [-0.000, +0.007]; over its own kind +0.002 [+0.001, +0.004]
+  clinical labels, one scan (mean), A+: whole 0.111, S 0.110, U -0.005 [-0.012, -0.007], gain +0.001 [-0.002, +0.004]; over its own kind +0.001 [-0.001, +0.002]
+     gain of C+ less gain of A+: +0.003 [-0.003, +0.008]
+  clinical labels, T1 alone, C+: whole 0.119, S 0.115, U -0.005 [-0.012, -0.006], gain +0.004 [-0.001, +0.009]; over its own kind +0.004 [+0.002, +0.006]
+  clinical labels, T1 alone, A+: whole 0.104, S 0.102, U -0.005 [-0.013, -0.006], gain +0.002 [-0.002, +0.005]; over its own kind +0.002 [-0.001, +0.004]
+     gain of C+ less gain of A+: +0.002 [-0.005, +0.009]
+  clinical labels, FLAIR alone, C+: whole 0.125, S 0.122, U -0.004 [-0.011, -0.005], gain +0.003 [-0.001, +0.007]; over its own kind +0.001 [-0.001, +0.003]
+  clinical labels, FLAIR alone, A+: whole 0.117, S 0.118, U -0.005 [-0.012, -0.006], gain -0.000 [-0.005, +0.005]; over its own kind -0.001 [-0.003, +0.002]
+     gain of C+ less gain of A+: +0.003 [-0.004, +0.010]
+TEST 4, side by side. X: A+ with C+, less A+ with a second A+. Y: C+ with A+, less C+ with a second C+
+  MAIN VERDICT: 253 measures, both scans: ABOUT THE SAME. X +0.013 [+0.010, +0.016] (copies +0.013, +0.012, +0.013); Y -0.004 [-0.007, -0.002] (copies -0.004, -0.005, -0.004); X less Y +0.017 [+0.011, +0.022]; R2 C+ with A+ 0.203, two C+ 0.208, two A+ 0.190
+  second reading: 253 measures, one scan (mean): CONTRASTIVE'S EXTRA PART LEADS. X +0.017 [+0.015, +0.020] (copies +0.018, +0.017, +0.017); Y -0.007 [-0.010, -0.005] (copies -0.007, -0.008, -0.007); X less Y +0.025 [+0.020, +0.030]; R2 C+ with A+ 0.183, two C+ 0.190, two A+ 0.165
+  described: 253 measures, T1 alone: CONTRASTIVE'S EXTRA PART LEADS. X +0.019 [+0.016, +0.023] (copies +0.019, +0.018, +0.020); Y -0.008 [-0.011, -0.005] (copies -0.009, -0.008, -0.008); X less Y +0.028 [+0.021, +0.034]; R2 C+ with A+ 0.191, two C+ 0.199, two A+ 0.172
+  described: 253 measures, FLAIR alone: CONTRASTIVE'S EXTRA PART LEADS. X +0.015 [+0.012, +0.018] (copies +0.016, +0.016, +0.014); Y -0.006 [-0.009, -0.004] (copies -0.006, -0.007, -0.006); X less Y +0.022 [+0.016, +0.027]; R2 C+ with A+ 0.174, two C+ 0.181, two A+ 0.159
+  described: own parts, both scans: ABOUT THE SAME. X +0.006 [+0.005, +0.007] (copies +0.006, +0.006, +0.006); Y -0.001 [-0.003, -0.000] (copies -0.001, -0.002, -0.001); X less Y +0.007 [+0.005, +0.010]; R2 C+ with A+ 0.061, two C+ 0.063, two A+ 0.056
+  described: own parts, one scan (mean): ABOUT THE SAME. X +0.007 [+0.006, +0.008] (copies +0.007, +0.007, +0.007); Y -0.003 [-0.003, -0.002] (copies -0.002, -0.003, -0.003); X less Y +0.010 [+0.008, +0.012]; R2 C+ with A+ 0.051, two C+ 0.053, two A+ 0.043
+  described: own parts, T1 alone: ABOUT THE SAME. X +0.007 [+0.006, +0.009] (copies +0.007, +0.008, +0.007); Y -0.002 [-0.003, -0.001] (copies -0.002, -0.003, -0.002); X less Y +0.009 [+0.007, +0.012]; R2 C+ with A+ 0.058, two C+ 0.060, two A+ 0.050
+  described: own parts, FLAIR alone: ABOUT THE SAME. X +0.007 [+0.006, +0.009] (copies +0.008, +0.007, +0.008); Y -0.003 [-0.004, -0.002] (copies -0.003, -0.003, -0.003); X less Y +0.010 [+0.008, +0.013]; R2 C+ with A+ 0.044, two C+ 0.047, two A+ 0.037
+  second reading: faintest third, both scans: ABOUT THE SAME. X +0.004 [+0.002, +0.005] (copies +0.004, +0.003, +0.004); Y -0.001 [-0.003, +0.001] (copies -0.001, -0.001, -0.001); X less Y +0.005 [+0.001, +0.008]; R2 C+ with A+ 0.028, two C+ 0.029, two A+ 0.024
+  second reading: faintest third, one scan (mean): ABOUT THE SAME. X +0.004 [+0.002, +0.005] (copies +0.004, +0.004, +0.004); Y -0.001 [-0.003, -0.000] (copies -0.002, -0.001, -0.002); X less Y +0.005 [+0.003, +0.008]; R2 C+ with A+ 0.021, two C+ 0.023, two A+ 0.017
+  described: faintest third, T1 alone: ABOUT THE SAME. X +0.003 [+0.001, +0.005] (copies +0.003, +0.003, +0.003); Y -0.001 [-0.002, +0.001] (copies -0.001, +0.000, -0.001); X less Y +0.004 [+0.000, +0.007]; R2 C+ with A+ 0.029, two C+ 0.030, two A+ 0.026
+  described: faintest third, FLAIR alone: ABOUT THE SAME. X +0.004 [+0.003, +0.006] (copies +0.005, +0.004, +0.004); Y -0.002 [-0.003, -0.001] (copies -0.002, -0.002, -0.003); X less Y +0.007 [+0.004, +0.009]; R2 C+ with A+ 0.013, two C+ 0.015, two A+ 0.008
+  second reading: clinical labels, both scans: ABOUT THE SAME. X +0.005 [+0.002, +0.009] (copies +0.005, +0.005, +0.005); Y -0.001 [-0.004, +0.001] (copies -0.001, -0.001, -0.001); X less Y +0.006 [+0.001, +0.013]; R2 C+ with A+ 0.134, two C+ 0.136, two A+ 0.129
+  second reading: clinical labels, one scan (mean): ABOUT THE SAME. X +0.008 [+0.005, +0.011] (copies +0.008, +0.008, +0.008); Y -0.003 [-0.006, -0.001] (copies -0.003, -0.003, -0.003); X less Y +0.011 [+0.006, +0.016]; R2 C+ with A+ 0.120, two C+ 0.123, two A+ 0.112
+  described: clinical labels, T1 alone: ABOUT THE SAME. X +0.009 [+0.006, +0.013] (copies +0.009, +0.010, +0.009); Y -0.005 [-0.008, -0.002] (copies -0.005, -0.004, -0.005); X less Y +0.014 [+0.008, +0.021]; R2 C+ with A+ 0.115, two C+ 0.120, two A+ 0.106
+  described: clinical labels, FLAIR alone: ABOUT THE SAME. X +0.006 [+0.003, +0.009] (copies +0.006, +0.005, +0.006); Y -0.002 [-0.004, +0.001] (copies -0.001, -0.002, -0.002); X less Y +0.007 [+0.003, +0.013]; R2 C+ with A+ 0.125, two C+ 0.126, two A+ 0.119
+TEST 4 with stage 418's curved reader, fitted on the same new people (described)
+  253 measures, T1 alone: X +0.019 [+0.015, +0.023], Y -0.009 [-0.012, -0.005], X less Y +0.028 [+0.021, +0.035] (CONTRASTIVE'S EXTRA PART LEADS)
+  253 measures, FLAIR alone: X +0.015 [+0.012, +0.018], Y -0.007 [-0.009, -0.003], X less Y +0.022 [+0.016, +0.027] (CONTRASTIVE'S EXTRA PART LEADS)
+  253 measures, both scans: X +0.014 [+0.010, +0.017], Y -0.005 [-0.008, -0.002], X less Y +0.019 [+0.012, +0.024] (ABOUT THE SAME)
+  own parts, T1 alone: X +0.008 [+0.006, +0.009], Y -0.003 [-0.004, -0.002], X less Y +0.011 [+0.008, +0.013] (ABOUT THE SAME)
+  own parts, FLAIR alone: X +0.007 [+0.006, +0.008], Y -0.003 [-0.004, -0.002], X less Y +0.010 [+0.007, +0.012] (ABOUT THE SAME)
+  own parts, both scans: X +0.006 [+0.004, +0.007], Y -0.002 [-0.003, -0.001], X less Y +0.008 [+0.005, +0.010] (ABOUT THE SAME)
+  faintest third, T1 alone: X +0.003 [+0.001, +0.005], Y -0.002 [-0.003, +0.000], X less Y +0.005 [+0.000, +0.008] (ABOUT THE SAME)
+  faintest third, FLAIR alone: X +0.006 [+0.004, +0.007], Y -0.003 [-0.004, -0.001], X less Y +0.008 [+0.005, +0.011] (ABOUT THE SAME)
+  faintest third, both scans: X +0.003 [+0.001, +0.005], Y -0.001 [-0.003, +0.001], X less Y +0.004 [+0.001, +0.007] (ABOUT THE SAME)
+SINGLE CLINICAL LABELS, named after correction over 155 (Benjamini-Hochberg, 5%)
+  both scans, side by side, X (mirror Y): C+ 23 of 155, A+ 0. C+: csf_ptau +0.032; faq +0.025; fa_tap_l +0.019; animal_fluency +0.019; fa_bcc +0.019; ashs_left_ca1 +0.018; md_scp_r +0.018; fa_scr_l +0.016; moca +0.016; fa_cgc_r +0.016; mmse +0.015; cdrsb +0.015; diagnosis +0.015; fa_ml_r +0.014; fa_icp_r +0.013; fa_plic_r +0.013; fa_ptr_r +0.013; fa_plic_l +0.013; fa_scr_r +0.012; fa_rlic_r +0.012; fa +0.012; fa_ml_l +0.011; fa_cp_l +0.010. A+: none
+  both scans, gain over S (mirror gain): C+ 0 of 155, A+ 1. C+: none. A+: ashs_right_ba35 +0.025
+  one scan (mean), side by side, X (mirror Y): C+ 56 of 155, A+ 0. C+: csf_ptau +0.031; csf_tau +0.029; faq +0.026; md_scp_r +0.023; diagnosis +0.022; fa_bcc +0.021; md_tap_l +0.021; fa_cgc_r +0.021; ashs_left_ca1 +0.020; fa_tap_l +0.019; wmh_ucd +0.019; animal_fluency +0.018; md_tap_r +0.018; cdrsb +0.017; moca +0.017; age +0.016; ashs_left_sub +0.016; fa_ptr_r +0.016; fa_cgc_l +0.016; fa_scr_l +0.016; md_fx +0.015; mmse +0.015; fa_ml_r +0.015; fa_pcr_l +0.014; md_bcc +0.014; fa_tap_r +0.014; md_pcr_l +0.014; ashs_right_ca1 +0.013; fa_icp_r +0.013; fa_plic_r +0.013; fa_sfo_r +0.013; fa_plic_l +0.013; md_sfo_r +0.013; fa +0.013; fa_pcr_r +0.012; fa_scr_r +0.012; logical_memory_delayed +0.012; fa_cp_l +0.012; fa_scc +0.012; md_alic_r +0.012; fa_rlic_r +0.011; fa_ml_l +0.011; fa_acr_r +0.011; fa_fx +0.011; fa_icp_l +0.011; md_scp_l +0.011; fa_acr_l +0.011; md_fxst_r +0.011; fa_alic_r +0.010; ravlt_delayed +0.010; md_rlic_l +0.010; centiloid +0.010; fa_slf_r +0.010; fa_scp_r +0.009; fa_cp_r +0.008; fa_cst_l +0.005. A+: none
+  one scan (mean), gain over S (mirror gain): C+ 0 of 155, A+ 0. C+: none. A+: none
+
+===== C against A (DESCRIBED ONLY: the usual networks)
+TEST 1, size: pooled R2 of one code said by another of its kind, less by the other kind
+  C, T1: by another C 0.899, by A 0.655, difference +0.244 [+0.237, +0.252]
+  C, FLAIR: by another C 0.893, by A 0.663, difference +0.230 [+0.223, +0.241]
+  A, T1: by another A 0.818, by C 0.575, difference +0.243 [+0.237, +0.250]
+  A, FLAIR: by another A 0.832, by C 0.592, difference +0.240 [+0.234, +0.247]
+TEST 2, agreement of the extra part between two copies (pooled R2): same scan; across T1 and FLAIR; with people shuffled
+  C, extra part: same +0.455 [+0.445, +0.460]; across +0.064 [+0.053, +0.067]; shuffled -0.010, -0.010; across / same 0.14
+  C, whole code (described): same +0.896 [+0.892, +0.898]; across +0.629 [+0.615, +0.638]; shuffled -0.011, -0.011; across / same 0.70
+  A, extra part: same +0.373 [+0.360, +0.381]; across +0.018 [+0.009, +0.020]; shuffled -0.009, -0.009; across / same 0.05
+  A, whole code (described): same +0.825 [+0.818, +0.830]; across +0.426 [+0.407, +0.440]; shuffled -0.011, -0.011; across / same 0.52
+TEST 3, whole code, the part the other kind can say (S), the extra part alone (U), gain = whole less S; beside it the gain over what another copy of the SAME kind says (described)
+  253 measures, both scans, C: whole 0.170, S 0.144, U -0.010 [-0.019, -0.010], gain +0.026 [+0.016, +0.036]; over its own kind +0.004 [+0.002, +0.005]
+  253 measures, both scans, A: whole 0.167, S 0.177, U -0.015 [-0.023, -0.016], gain -0.009 [-0.019, +0.000]; over its own kind +0.005 [+0.003, +0.007]
+     gain of C less gain of A: +0.035 [+0.017, +0.050]
+  253 measures, one scan (mean), C: whole 0.157, S 0.125, U -0.011 [-0.020, -0.012], gain +0.032 [+0.021, +0.042]; over its own kind +0.004 [+0.002, +0.006]
+  253 measures, one scan (mean), A: whole 0.142, S 0.156, U -0.014 [-0.022, -0.015], gain -0.014 [-0.023, -0.005]; over its own kind +0.005 [+0.003, +0.006]
+     gain of C less gain of A: +0.046 [+0.028, +0.061]
+  253 measures, T1 alone, C: whole 0.155, S 0.117, U -0.011 [-0.020, -0.011], gain +0.038 [+0.024, +0.052]; over its own kind +0.003 [+0.001, +0.005]
+  253 measures, T1 alone, A: whole 0.137, S 0.155, U -0.014 [-0.022, -0.015], gain -0.019 [-0.028, -0.007]; over its own kind +0.003 [+0.000, +0.005]
+     gain of C less gain of A: +0.057 [+0.033, +0.079]
+  253 measures, FLAIR alone, C: whole 0.158, S 0.132, U -0.012 [-0.021, -0.013], gain +0.025 [+0.015, +0.034]; over its own kind +0.005 [+0.002, +0.007]
+  253 measures, FLAIR alone, A: whole 0.147, S 0.156, U -0.014 [-0.023, -0.015], gain -0.009 [-0.020, +0.001]; over its own kind +0.006 [+0.004, +0.008]
+     gain of C less gain of A: +0.035 [+0.017, +0.051]
+  own parts, both scans, C: whole 0.047, S 0.029, U -0.007 [-0.014, -0.009], gain +0.018 [+0.014, +0.022]; over its own kind +0.002 [+0.001, +0.002]
+  own parts, both scans, A: whole 0.030, S 0.036, U -0.013 [-0.019, -0.015], gain -0.006 [-0.009, -0.003]; over its own kind +0.002 [+0.001, +0.003]
+     gain of C less gain of A: +0.024 [+0.017, +0.030]
+  own parts, one scan (mean), C: whole 0.040, S 0.022, U -0.010 [-0.016, -0.011], gain +0.018 [+0.014, +0.022]; over its own kind +0.002 [+0.001, +0.002]
+  own parts, one scan (mean), A: whole 0.022, S 0.028, U -0.013 [-0.018, -0.015], gain -0.006 [-0.008, -0.003]; over its own kind +0.002 [+0.001, +0.002]
+     gain of C less gain of A: +0.024 [+0.018, +0.029]
+  own parts, T1 alone, C: whole 0.044, S 0.025, U -0.009 [-0.016, -0.011], gain +0.019 [+0.013, +0.023]; over its own kind +0.001 [+0.001, +0.002]
+  own parts, T1 alone, A: whole 0.023, S 0.030, U -0.013 [-0.018, -0.015], gain -0.007 [-0.011, -0.004]; over its own kind +0.002 [+0.001, +0.003]
+     gain of C less gain of A: +0.026 [+0.018, +0.034]
+  own parts, FLAIR alone, C: whole 0.037, S 0.019, U -0.010 [-0.016, -0.011], gain +0.018 [+0.014, +0.022]; over its own kind +0.002 [+0.001, +0.003]
+  own parts, FLAIR alone, A: whole 0.022, S 0.026, U -0.013 [-0.019, -0.015], gain -0.004 [-0.007, -0.001]; over its own kind +0.001 [+0.001, +0.002]
+     gain of C less gain of A: +0.021 [+0.015, +0.027]
+  faintest third, both scans, C: whole 0.019, S 0.004, U -0.008 [-0.016, -0.008], gain +0.015 [+0.009, +0.020]; over its own kind +0.001 [+0.000, +0.002]
+  faintest third, both scans, A: whole -0.002, S 0.002, U -0.013 [-0.019, -0.015], gain -0.004 [-0.007, -0.000]; over its own kind +0.001 [+0.000, +0.001]
+     gain of C less gain of A: +0.019 [+0.010, +0.027]
+  faintest third, one scan (mean), C: whole 0.015, S 0.001, U -0.010 [-0.017, -0.011], gain +0.014 [+0.009, +0.018]; over its own kind +0.001 [+0.000, +0.002]
+  faintest third, one scan (mean), A: whole -0.004, S -0.001, U -0.013 [-0.019, -0.015], gain -0.003 [-0.005, -0.000]; over its own kind +0.000 [-0.000, +0.001]
+     gain of C less gain of A: +0.016 [+0.009, +0.023]
+  faintest third, T1 alone, C: whole 0.018, S 0.002, U -0.010 [-0.018, -0.011], gain +0.016 [+0.010, +0.021]; over its own kind +0.001 [+0.000, +0.002]
+  faintest third, T1 alone, A: whole -0.004, S 0.000, U -0.013 [-0.019, -0.015], gain -0.004 [-0.009, +0.000]; over its own kind +0.000 [-0.001, +0.001]
+     gain of C less gain of A: +0.020 [+0.011, +0.029]
+  faintest third, FLAIR alone, C: whole 0.011, S 0.000, U -0.010 [-0.017, -0.010], gain +0.011 [+0.006, +0.016]; over its own kind +0.001 [+0.000, +0.002]
+  faintest third, FLAIR alone, A: whole -0.005, S -0.003, U -0.013 [-0.019, -0.015], gain -0.001 [-0.004, +0.001]; over its own kind +0.000 [-0.001, +0.001]
+     gain of C less gain of A: +0.013 [+0.006, +0.019]
+  clinical labels, both scans, C: whole 0.114, S 0.097, U -0.000 [-0.008, -0.001], gain +0.017 [+0.010, +0.025]; over its own kind +0.003 [+0.001, +0.004]
+  clinical labels, both scans, A: whole 0.116, S 0.115, U -0.004 [-0.011, -0.005], gain +0.001 [-0.004, +0.006]; over its own kind +0.004 [+0.003, +0.005]
+     gain of C less gain of A: +0.016 [+0.006, +0.027]
+  clinical labels, one scan (mean), C: whole 0.105, S 0.086, U -0.001 [-0.009, -0.002], gain +0.019 [+0.012, +0.025]; over its own kind +0.003 [+0.001, +0.004]
+  clinical labels, one scan (mean), A: whole 0.101, S 0.102, U -0.003 [-0.011, -0.005], gain -0.001 [-0.005, +0.003]; over its own kind +0.003 [+0.002, +0.004]
+     gain of C less gain of A: +0.019 [+0.010, +0.029]
+  clinical labels, T1 alone, C: whole 0.101, S 0.085, U -0.001 [-0.009, -0.002], gain +0.016 [+0.009, +0.023]; over its own kind +0.002 [+0.001, +0.003]
+  clinical labels, T1 alone, A: whole 0.098, S 0.096, U -0.003 [-0.011, -0.005], gain +0.002 [-0.005, +0.009]; over its own kind +0.004 [+0.002, +0.006]
+     gain of C less gain of A: +0.014 [+0.003, +0.026]
+  clinical labels, FLAIR alone, C: whole 0.109, S 0.088, U -0.001 [-0.009, -0.002], gain +0.021 [+0.013, +0.029]; over its own kind +0.003 [+0.001, +0.005]
+  clinical labels, FLAIR alone, A: whole 0.104, S 0.108, U -0.004 [-0.012, -0.005], gain -0.004 [-0.010, +0.003]; over its own kind +0.003 [+0.001, +0.004]
+     gain of C less gain of A: +0.025 [+0.012, +0.037]
+TEST 4, side by side. X: A with C, less A with a second A. Y: C with A, less C with a second C
+  described: 253 measures, both scans: ABOUT THE SAME. X +0.017 [+0.012, +0.021] (copies +0.016, +0.017, +0.017); Y +0.012 [+0.007, +0.018] (copies +0.013, +0.010, +0.013); X less Y +0.005 [-0.005, +0.013]; R2 C with A 0.187, two C 0.174, two A 0.170
+  described: 253 measures, one scan (mean): CONTRASTIVE'S EXTRA PART LEADS. X +0.024 [+0.019, +0.029] (copies +0.023, +0.025, +0.025); Y +0.007 [+0.002, +0.013] (copies +0.009, +0.005, +0.008); X less Y +0.017 [+0.007, +0.025]; R2 C with A 0.169, two C 0.162, two A 0.144
+  described: 253 measures, T1 alone: CONTRASTIVE'S EXTRA PART LEADS. X +0.029 [+0.023, +0.036] (copies +0.028, +0.030, +0.030); Y +0.008 [+0.001, +0.016] (copies +0.010, +0.006, +0.010); X less Y +0.021 [+0.009, +0.034]; R2 C with A 0.169, two C 0.161, two A 0.140
+  described: 253 measures, FLAIR alone: CONTRASTIVE'S EXTRA PART LEADS. X +0.019 [+0.014, +0.024] (copies +0.018, +0.020, +0.020); Y +0.006 [-0.001, +0.014] (copies +0.008, +0.005, +0.006); X less Y +0.013 [+0.002, +0.023]; R2 C with A 0.168, two C 0.162, two A 0.149
+  described: own parts, both scans: CONTRASTIVE'S EXTRA PART LEADS. X +0.016 [+0.014, +0.019] (copies +0.018, +0.016, +0.016); Y -0.002 [-0.004, +0.001] (copies -0.001, -0.002, -0.002); X less Y +0.018 [+0.014, +0.022]; R2 C with A 0.047, two C 0.049, two A 0.031
+  described: own parts, one scan (mean): CONTRASTIVE'S EXTRA PART LEADS. X +0.017 [+0.014, +0.019] (copies +0.018, +0.016, +0.016); Y -0.002 [-0.004, -0.000] (copies -0.002, -0.003, -0.003); X less Y +0.019 [+0.015, +0.024]; R2 C with A 0.040, two C 0.043, two A 0.023
+  described: own parts, T1 alone: CONTRASTIVE'S EXTRA PART LEADS. X +0.019 [+0.016, +0.023] (copies +0.020, +0.018, +0.019); Y -0.003 [-0.006, -0.000] (copies -0.003, -0.004, -0.003); X less Y +0.022 [+0.016, +0.028]; R2 C with A 0.043, two C 0.046, two A 0.024
+  described: own parts, FLAIR alone: ABOUT THE SAME. X +0.015 [+0.012, +0.017] (copies +0.016, +0.014, +0.013); Y -0.002 [-0.004, +0.000] (copies -0.001, -0.002, -0.002); X less Y +0.016 [+0.012, +0.020]; R2 C with A 0.037, two C 0.039, two A 0.023
+  described: faintest third, both scans: ABOUT THE SAME. X +0.015 [+0.010, +0.019] (copies +0.017, +0.014, +0.013); Y -0.007 [-0.010, -0.003] (copies -0.006, -0.007, -0.006); X less Y +0.021 [+0.014, +0.028]; R2 C with A 0.013, two C 0.020, two A -0.001
+  described: faintest third, one scan (mean): ABOUT THE SAME. X +0.014 [+0.010, +0.017] (copies +0.015, +0.014, +0.012); Y -0.007 [-0.009, -0.004] (copies -0.006, -0.007, -0.007); X less Y +0.020 [+0.014, +0.027]; R2 C with A 0.009, two C 0.016, two A -0.004
+  described: faintest third, T1 alone: CONTRASTIVE'S EXTRA PART LEADS. X +0.016 [+0.012, +0.021] (copies +0.018, +0.015, +0.016); Y -0.007 [-0.011, -0.004] (copies -0.007, -0.007, -0.007); X less Y +0.023 [+0.016, +0.031]; R2 C with A 0.012, two C 0.019, two A -0.004
+  described: faintest third, FLAIR alone: ABOUT THE SAME. X +0.011 [+0.007, +0.014] (copies +0.013, +0.012, +0.009); Y -0.006 [-0.009, -0.003] (copies -0.006, -0.006, -0.006); X less Y +0.017 [+0.011, +0.023]; R2 C with A 0.006, two C 0.013, two A -0.005
+  described: clinical labels, both scans: ABOUT THE SAME. X +0.010 [+0.005, +0.015] (copies +0.014, +0.009, +0.007); Y +0.010 [+0.005, +0.014] (copies +0.010, +0.007, +0.011); X less Y +0.000 [-0.009, +0.009]; R2 C with A 0.127, two C 0.117, two A 0.117
+  described: clinical labels, one scan (mean): ABOUT THE SAME. X +0.013 [+0.008, +0.017] (copies +0.016, +0.012, +0.010); Y +0.007 [+0.003, +0.011] (copies +0.007, +0.005, +0.007); X less Y +0.006 [-0.002, +0.014]; R2 C with A 0.115, two C 0.109, two A 0.103
+  described: clinical labels, T1 alone: ABOUT THE SAME. X +0.011 [+0.007, +0.017] (copies +0.014, +0.010, +0.010); Y +0.007 [+0.002, +0.012] (copies +0.008, +0.006, +0.007); X less Y +0.004 [-0.004, +0.014]; R2 C with A 0.111, two C 0.104, two A 0.100
+  described: clinical labels, FLAIR alone: ABOUT THE SAME. X +0.014 [+0.008, +0.020] (copies +0.018, +0.014, +0.010); Y +0.006 [+0.002, +0.012] (copies +0.006, +0.005, +0.008); X less Y +0.008 [-0.003, +0.018]; R2 C with A 0.120, two C 0.114, two A 0.106
+TEST 4 with stage 418's curved reader, fitted on the same new people (described)
+  253 measures, T1 alone: X +0.030 [+0.023, +0.037], Y +0.006 [-0.001, +0.013], X less Y +0.024 [+0.011, +0.036] (CONTRASTIVE'S EXTRA PART LEADS)
+  253 measures, FLAIR alone: X +0.017 [+0.012, +0.021], Y +0.007 [-0.001, +0.015], X less Y +0.010 [-0.001, +0.020] (ABOUT THE SAME)
+  253 measures, both scans: X +0.018 [+0.012, +0.022], Y +0.011 [+0.005, +0.018], X less Y +0.006 [-0.005, +0.016] (ABOUT THE SAME)
+  own parts, T1 alone: X +0.020 [+0.016, +0.024], Y -0.004 [-0.007, -0.001], X less Y +0.024 [+0.018, +0.030] (CONTRASTIVE'S EXTRA PART LEADS)
+  own parts, FLAIR alone: X +0.014 [+0.011, +0.017], Y -0.001 [-0.003, +0.002], X less Y +0.015 [+0.010, +0.019] (ABOUT THE SAME)
+  own parts, both scans: X +0.017 [+0.014, +0.020], Y -0.002 [-0.005, +0.000], X less Y +0.019 [+0.014, +0.024] (CONTRASTIVE'S EXTRA PART LEADS)
+  faintest third, T1 alone: X +0.017 [+0.011, +0.022], Y -0.008 [-0.012, -0.004], X less Y +0.025 [+0.017, +0.033] (CONTRASTIVE'S EXTRA PART LEADS)
+  faintest third, FLAIR alone: X +0.009 [+0.005, +0.012], Y -0.007 [-0.010, -0.004], X less Y +0.016 [+0.010, +0.021] (ABOUT THE SAME)
+  faintest third, both scans: X +0.013 [+0.009, +0.018], Y -0.007 [-0.011, -0.003], X less Y +0.020 [+0.013, +0.028] (ABOUT THE SAME)
+SINGLE CLINICAL LABELS, named after correction over 155 (Benjamini-Hochberg, 5%)
+  both scans, side by side, X (mirror Y): C 22 of 155, A 40. C: md_pcr_r +0.098; md_pcr_l +0.084; fa_pcr_r +0.076; fa_pcr_l +0.075; md_slf_l +0.067; wmh_ucd +0.063; md_acr_l +0.054; md_acr_r +0.054; md_scp_r +0.052; md_scr_l +0.051; fa_scr_l +0.044; md_slf_r +0.041; md_scr_r +0.040; fa_ptr_r +0.029; fa_acr_l +0.029; mmse +0.029; animal_fluency +0.028; fa_bcc +0.028; faq +0.026; trails_b +0.025; moca +0.025; fa_sfo_r +0.024. A: md_gcc +0.043; nfl +0.041; md_scc +0.041; md_sfo_l +0.038; md_fx +0.036; ad +0.036; fa_scc +0.035; fa_fx +0.032; md_sfo_r +0.031; ashs_right_sub +0.031; md +0.030; md_bcc +0.030; fa_gcc +0.030; fa_fxst_r +0.029; md_ec_l +0.028; md_alic_r +0.027; ravlt_immediate +0.025; md_ss_r +0.025; ashs_left_sub +0.025; md_fxst_r +0.025; md_cgh_r +0.025; fa_cgh_r +0.025; rd +0.024; md_alic_l +0.024; fa_fxst_l +0.022; fa_cgc_r +0.022; fa_cgh_l +0.022; md_ec_r +0.021; md_tap_l +0.021; md_rlic_l +0.021; md_tap_r +0.021; ravlt_delayed +0.021; md_plic_l +0.021; md_plic_r +0.021; md_ss_l +0.020; ashs_right_dg +0.017; bmi +0.017; md_cgh_l +0.016; fa_cst_r +0.014; md_unc_l +0.012
+  both scans, gain over S (mirror gain): C 22 of 155, A 0. C: md_pcr_r +0.116; md_pcr_l +0.109; fa_pcr_r +0.104; fa_pcr_l +0.093; md_slf_l +0.086; md_acr_l +0.082; wmh_ucd +0.080; md_acr_r +0.077; fa_ptr_r +0.070; md_scr_l +0.070; md_scp_r +0.059; fa_bcc +0.058; fa_ptr_l +0.052; rd +0.052; md_ptr_l +0.051; mmse +0.049; fa_tap_l +0.043; md_sfo_r +0.043; md_ptr_r +0.040; animal_fluency +0.039; fa_tap_r +0.039; md_sfo_l +0.036. A: none
+  one scan (mean), side by side, X (mirror Y): C 39 of 155, A 29. C: md_pcr_r +0.079; fa_pcr_r +0.077; md_pcr_l +0.074; fa_pcr_l +0.072; wmh_ucd +0.070; md_slf_l +0.067; fa_scr_l +0.058; md_scp_r +0.055; md_acr_r +0.054; md_scr_l +0.053; md_acr_l +0.052; md_scr_r +0.045; md_slf_r +0.039; fa_scr_r +0.038; mmse +0.033; rd +0.032; fa_acr_l +0.030; md_sfo_r +0.030; fa_ptr_r +0.030; fa_bcc +0.029; animal_fluency +0.028; cdrsb +0.028; md_ptr_r +0.027; md +0.027; csf_abeta42_40 +0.026; not_white +0.026; fa_sfo_r +0.026; faq +0.025; md_scp_l +0.024; fa_tap_l +0.022; moca +0.022; trails_b +0.021; fa_plic_l +0.020; ashs_right_ba35 +0.020; md_sfo_l +0.020; fa_sfo_l +0.019; fa_plic_r +0.019; md_rlic_r +0.017; centiloid +0.014. A: nfl +0.038; fa_fxst_r +0.029; md_gcc +0.028; md_fx +0.028; fa_fx +0.026; ad +0.025; fa_scc +0.024; md_sfo_l +0.024; md_scc +0.024; fa_gcc +0.022; conversion +0.021; fa_fxst_l +0.021; ravlt_immediate +0.021; md_bcc +0.020; fa_cgh_r +0.019; md_cgh_r +0.018; fa_cgh_l +0.018; ravlt_delayed +0.018; md_plic_r +0.017; md_ss_r +0.017; md_ec_l +0.017; ashs_right_dg +0.016; fa_alic_r +0.016; md_ss_l +0.016; fa_alic_l +0.016; bmi +0.014; md_ec_r +0.013; fa_ec_l +0.011; md_unc_l +0.009
+  one scan (mean), gain over S (mirror gain): C 36 of 155, A 0. C: md_pcr_r +0.107; md_pcr_l +0.099; fa_pcr_r +0.097; wmh_ucd +0.095; fa_pcr_l +0.089; md_slf_l +0.082; md_scr_l +0.073; md_acr_l +0.069; md_acr_r +0.067; md_scp_r +0.064; fa_ptr_r +0.061; fa_scr_l +0.061; fa_bcc +0.058; md_scr_r +0.055; md_sfo_r +0.050; md_ptr_l +0.049; fa_tap_l +0.048; rd +0.048; mmse +0.046; fa_ptr_l +0.044; fa_scr_r +0.043; fa_scc +0.042; not_white +0.042; md +0.038; md_sfo_l +0.038; md_ptr_r +0.037; fa_tap_r +0.036; animal_fluency +0.036; age +0.034; fa_cgc_l +0.034; faq +0.031; md_alic_l +0.030; md_scc +0.030; trails_b +0.028; fa_sfo_r +0.026; cdrsb_slope +0.007. A: none

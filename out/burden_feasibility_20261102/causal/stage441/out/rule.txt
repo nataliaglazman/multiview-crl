@@ -1,0 +1,52 @@
+GATES PASS: checksums; nobody both taught and scored; every N teacher new, every S teacher trained on; stage 440's N readings again within 0.0e+00; second program within 3.7e-10; shuffled people read at most -0.0063
+VERDICT, both scans, splits a and b: extra cost T - AE +0.0027 [-0.0057, +0.0110] (a +0.0107, b -0.0052): CANNOT TELL
+SECOND, no verdict, one scan, splits a and b: extra cost T - AE -0.0034 [-0.0104, +0.0036] (a +0.0024, b -0.0091): IT DOES NOT, BY THIS ROUTE
+== described, both scans
+a and b: extra cost +0.0027 [-0.0057, +0.0110]
+  T  reads 0.179 taught on new (N) / 0.180 on as many trained on (S) / 0.263 on all 710; cost N - S -0.0015 [-0.0137, +0.0098]
+  AE reads 0.180 taught on new (N) / 0.184 on as many trained on (S) / 0.255 on all 710; cost N - S -0.0042 [-0.0153, +0.0071]
+  lead T - AE: N -0.0010 [-0.0078, +0.0054], S -0.0037 [-0.0104, +0.0032], all +0.0078 [-0.0007, +0.0163]
+all three splits: extra cost +0.0046 [-0.0029, +0.0112]
+  T  reads 0.173 taught on new (N) / 0.177 on as many trained on (S) / 0.266 on all 710; cost N - S -0.0034 [-0.0133, +0.0061]
+  AE reads 0.171 taught on new (N) / 0.179 on as many trained on (S) / 0.249 on all 710; cost N - S -0.0081 [-0.0170, +0.0008]
+  lead T - AE: N +0.0025 [-0.0049, +0.0090], S -0.0022 [-0.0084, +0.0034], all +0.0167 [+0.0092, +0.0234]
+split a: extra cost +0.0107 [-0.0010, +0.0212]
+  T  reads 0.185 taught on new (N) / 0.184 on as many trained on (S) / 0.268 on all 710; cost N - S +0.0009 [-0.0136, +0.0135]
+  AE reads 0.177 taught on new (N) / 0.187 on as many trained on (S) / 0.260 on all 710; cost N - S -0.0097 [-0.0257, +0.0067]
+  lead T - AE: N +0.0076 [-0.0020, +0.0167], S -0.0030 [-0.0134, +0.0078], all +0.0089 [-0.0025, +0.0198]
+split b: extra cost -0.0052 [-0.0170, +0.0081]
+  T  reads 0.172 taught on new (N) / 0.176 on as many trained on (S) / 0.258 on all 710; cost N - S -0.0040 [-0.0222, +0.0147]
+  AE reads 0.182 taught on new (N) / 0.180 on as many trained on (S) / 0.251 on all 710; cost N - S +0.0013 [-0.0141, +0.0168]
+  lead T - AE: N -0.0097 [-0.0198, +0.0002], S -0.0045 [-0.0127, +0.0032], all +0.0068 [-0.0063, +0.0188]
+paper's split: extra cost +0.0085 [-0.0051, +0.0207]
+  T  reads 0.163 taught on new (N) / 0.170 on as many trained on (S) / 0.272 on all 710; cost N - S -0.0072 [-0.0243, +0.0082]
+  AE reads 0.153 taught on new (N) / 0.169 on as many trained on (S) / 0.238 on all 710; cost N - S -0.0157 [-0.0330, +0.0002]
+  lead T - AE: N +0.0094 [-0.0074, +0.0241], S +0.0010 [-0.0105, +0.0109], all +0.0345 [+0.0197, +0.0478]
+== described, one scan
+a and b: extra cost -0.0034 [-0.0104, +0.0036]
+  T  reads 0.161 taught on new (N) / 0.169 on as many trained on (S) / 0.263 on all 710; cost N - S -0.0074 [-0.0185, +0.0037]
+  AE reads 0.153 taught on new (N) / 0.157 on as many trained on (S) / 0.224 on all 710; cost N - S -0.0040 [-0.0142, +0.0057]
+  lead T - AE: N +0.0082 [+0.0019, +0.0141], S +0.0116 [+0.0056, +0.0173], all +0.0391 [+0.0321, +0.0459]
+all three splits: extra cost -0.0016 [-0.0080, +0.0041]
+  T  reads 0.156 taught on new (N) / 0.165 on as many trained on (S) / 0.262 on all 710; cost N - S -0.0086 [-0.0179, +0.0004]
+  AE reads 0.145 taught on new (N) / 0.152 on as many trained on (S) / 0.218 on all 710; cost N - S -0.0070 [-0.0149, +0.0007]
+  lead T - AE: N +0.0112 [+0.0050, +0.0172], S +0.0129 [+0.0075, +0.0178], all +0.0439 [+0.0377, +0.0497]
+split a: extra cost +0.0024 [-0.0069, +0.0110]
+  T  reads 0.166 taught on new (N) / 0.173 on as many trained on (S) / 0.268 on all 710; cost N - S -0.0070 [-0.0216, +0.0054]
+  AE reads 0.150 taught on new (N) / 0.160 on as many trained on (S) / 0.228 on all 710; cost N - S -0.0093 [-0.0240, +0.0044]
+  lead T - AE: N +0.0154 [+0.0065, +0.0237], S +0.0130 [+0.0033, +0.0220], all +0.0403 [+0.0299, +0.0509]
+split b: extra cost -0.0091 [-0.0193, +0.0027]
+  T  reads 0.157 taught on new (N) / 0.164 on as many trained on (S) / 0.257 on all 710; cost N - S -0.0078 [-0.0239, +0.0096]
+  AE reads 0.156 taught on new (N) / 0.154 on as many trained on (S) / 0.220 on all 710; cost N - S +0.0013 [-0.0121, +0.0150]
+  lead T - AE: N +0.0011 [-0.0077, +0.0101], S +0.0103 [+0.0023, +0.0170], all +0.0378 [+0.0288, +0.0467]
+paper's split: extra cost +0.0018 [-0.0106, +0.0132]
+  T  reads 0.147 taught on new (N) / 0.158 on as many trained on (S) / 0.261 on all 710; cost N - S -0.0111 [-0.0271, +0.0039]
+  AE reads 0.130 taught on new (N) / 0.143 on as many trained on (S) / 0.208 on all 710; cost N - S -0.0130 [-0.0276, +0.0011]
+  lead T - AE: N +0.0172 [+0.0024, +0.0295], S +0.0154 [+0.0045, +0.0243], all +0.0535 [+0.0407, +0.0646]
+== described: own-part drop (two seeds: not stage 440's three-seed measure) and plain drop, seeds 42, 1; plain also trained on / new
+P T  own 0.298, 0.350; plain +0.182 (0.898 / 0.716), +0.201 (0.899 / 0.698)
+P AE own 0.004, 0.018; plain -0.007 (0.521 / 0.528), -0.003 (0.508 / 0.511)
+a T  own 0.318, 0.335; plain +0.181 (0.911 / 0.730), +0.185 (0.907 / 0.723)
+a AE own 0.025, 0.012; plain -0.001 (0.514 / 0.515), +0.001 (0.499 / 0.497)
+b T  own 0.315, 0.330; plain +0.176 (0.889 / 0.713), +0.189 (0.922 / 0.733)
+b AE own 0.023, 0.019; plain +0.002 (0.526 / 0.524), +0.002 (0.524 / 0.523)

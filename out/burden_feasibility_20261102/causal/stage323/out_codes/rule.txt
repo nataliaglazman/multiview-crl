@@ -1,0 +1,40 @@
+Gate, against stage 304's saved results: reads within 6.7e-08, bias as now within 2.2e-08, nothing adjusted within 1.0e-12: PASSES
+Control, a code that knows nothing: bias 0.638 with the gentler adjustment, 0.630 with nothing adjusted: PASSES
+
+THE RULE. Both codes with the gentler adjustment: the rival, the other, rival minus other, range over seed pairs. In brackets the same as now
+Pair 1: autoencoder against contrastive, whole brain
+  lesion load, one scan    0.369, 0.261, +0.108 [+0.072, +0.144], +0.093 to +0.130: MORE BIAS   (0.405, 0.290, +0.114 [+0.081, +0.150]: more bias)
+  lesion load, both scans  0.231, 0.201, +0.030 [-0.003, +0.069], +0.013 to +0.064: NO CLEAR DIFFERENCE   (0.304, 0.277, +0.027 [-0.004, +0.057]: no clear difference)
+  84 measures, both scans  0.343, 0.350, -0.007 [-0.016, +0.003], -0.011 to -0.001: NO CLEAR DIFFERENCE   (0.404, 0.396, +0.008 [-0.001, +0.017]: no clear difference)
+Pair 2: plain, whole, natural or plain, whole, equal sizes against contrastive, whole brain
+  lesion load, one scan    0.348, 0.261, +0.087 [+0.054, +0.128], +0.082 to +0.105: MORE BIAS   (0.417, 0.290, +0.126 [+0.088, +0.167]: more bias) [plain, whole, natural]
+  lesion load, both scans  0.202, 0.201, +0.001 [-0.034, +0.040], -0.002 to +0.009: NO CLEAR DIFFERENCE   (0.329, 0.277, +0.052 [+0.017, +0.086]: no clear difference) [plain, whole, natural]
+  84 measures, both scans  0.353, 0.350, +0.003 [-0.008, +0.015], +0.001 to +0.004: NO CLEAR DIFFERENCE   (0.441, 0.396, +0.045 [+0.033, +0.059]: more bias) [plain, whole, natural]
+Pair 3: plain, regions, natural or plain, regions, equal sizes against contrastive, regions
+  lesion load, one scan    0.344, 0.200, +0.144 [+0.104, +0.183], +0.137 to +0.165: MORE BIAS   (0.418, 0.269, +0.150 [+0.114, +0.187]: more bias) [plain, regions, equal sizes]
+  lesion load, both scans  0.188, 0.181, +0.007 [-0.028, +0.051], +0.007 to +0.023: NO CLEAR DIFFERENCE   (0.311, 0.272, +0.040 [+0.011, +0.066]: no clear difference) [plain, regions, natural]
+  84 measures, both scans  0.342, 0.288, +0.054 [+0.042, +0.065], +0.052 to +0.054: MORE BIAS   (0.436, 0.375, +0.061 [+0.049, +0.075]: more bias) [plain, regions, natural]
+
+Shown beside it. Mean of the 84 measures, both scans: bias as now, same settings, a tenth, a hundredth; R2; the cost rule; how much one study varies and its typical error, gentler
+  autoencoder                0.404, 0.382, 0.343, 0.328; 0.387; 0.386; 0.154; 0.378
+  contrastive, whole brain   0.396, 0.378, 0.350, 0.328; 0.383; 0.389; 0.157; 0.387
+  contrastive, regions       0.375, 0.348, 0.288, 0.270; 0.453; 0.345; 0.161; 0.333
+  plain, whole, natural      0.441, 0.419, 0.353, 0.322; 0.358; 0.405; 0.158; 0.389
+  plain, whole, equal sizes  0.491, 0.459, 0.359, 0.321; 0.316; 0.431; 0.166; 0.398
+  plain, regions, natural    0.436, 0.410, 0.342, 0.312; 0.355; 0.407; 0.161; 0.380
+  plain, regions, equal sizes 0.443, 0.412, 0.342, 0.314; 0.344; 0.414; 0.163; 0.381
+  plain, 64 patterns         0.453, 0.431, 0.394, 0.386; 0.319; 0.430; 0.153; 0.425
+  autoencoder, shuffled      0.633, 0.634, 0.638, 0.639; -0.012; 0.638; 0.160; 0.658
+
+Lesion load with the scan's 64 main patterns (one scan; both), as now and gentler: 0.419, 0.278; 0.396, 0.240
+Right ventricle, gentler (rival, other, difference)
+  pair 1, one scan   0.113, 0.115, -0.002 [-0.031, +0.016]
+  pair 1, both scans 0.094, 0.112, -0.018 [-0.053, +0.008]
+  pair 2, one scan   0.107, 0.115, -0.008 [-0.063, +0.031]
+  pair 2, both scans 0.086, 0.112, -0.026 [-0.083, +0.020]
+  pair 3, one scan   0.108, 0.111, -0.003 [-0.047, +0.027]
+  pair 3, both scans 0.096, 0.098, -0.002 [-0.036, +0.028]
+
+Stage 317's plain components, R2 of the 84 measures as now: as it read them; in natural proportions; the gain
+  plain, whole, natural 0.316; 0.358; +0.042 [+0.026, +0.056]: STAGE 317 HAS TO BE READ AGAIN
+  plain, regions, natural 0.344; 0.355; +0.011 [+0.003, +0.019]: stage 317 stands

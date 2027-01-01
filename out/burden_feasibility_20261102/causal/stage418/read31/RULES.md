@@ -1,0 +1,5 @@
+# Reading of attempt 31b (../RULES_attempt31.md has the rules and lines). Written 29 Dec 2026, about 08:31 GMT, while the network trained and before any of its codes were read
+- styleout's programme as it is (same moved scans, brightness curves, people, reader, both adjustments, own parts, faintest third, lesion load), for seed 42: attempt 31 at step 20,000, attempt 31 at its lowest-error step (described; not read a second time if that is 20,000), L2, the usual network, attempt 24.
+- Line 1: "R2, moved scans", attempt 31 minus L2, at least .015, interval above 0. Line 2: R2 at least -.010, lower end above -.020, usual and gentler bias each not more than .010 higher. Line 3: the move read from the code at least .05 lower (interval printed; the line asks for the middle only, as written).
+- "Neither bias" is the two adjustments, both scans together. The cleaned codes that the programme also makes are described.
+- The drawn spots of the rules' described list are left out: attempt 31's network was trained on scans without them, as L2's was, and no networks of this attempt saw them.

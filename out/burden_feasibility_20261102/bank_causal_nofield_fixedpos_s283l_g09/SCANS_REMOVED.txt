@@ -1,0 +1,6 @@
+The scan files of this set (train/val/test *_t1_04*.npy and *_flair*.npy) were deleted on 23 Dec 2026, 16:37,
+at the user's word, to free space on the home disk. The small records (true factors, lesion cells, graph, recipe) are kept.
+
+To rebuild, from the repo root. Rename this folder first: the builder refuses a folder that exists.
+  first rebuild bank_causal_nofield_fixedpos_s283l (its scans were deleted too), then
+  python out/burden_feasibility_20261102/causal/stage296/mask296.py write g09        (manifest.json here holds the checksums to compare with)

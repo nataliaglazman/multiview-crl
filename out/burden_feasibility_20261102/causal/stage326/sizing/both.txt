@@ -1,0 +1,4 @@
+all eight              bias -0.001 (standard error over tasks 0.012)
+without the spot       bias +0.064 (standard error over tasks 0.013)
+without sulcal width   bias +0.059 (standard error over tasks 0.013)
+without both           bias +0.127 (standard error over tasks 0.015)

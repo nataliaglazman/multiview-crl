@@ -1,0 +1,124 @@
+checks pass; part X's rows come out again within 0.0014; fine-detail numbers within 2.9e-08
+mean R2 by agreement: above .8 | .6 to .8 | .4 to .6 | .2 to .4 | below .2; .4 to .6 in each copy
+-- 1 mm, OTHER
+usual contrastive, code: 0.769 | 0.424 | 0.128 | 0.019 | 0.003; 0.133, 0.127, 0.125, 0.129, 0.135, 0.121
+usual contrastive, inside: 0.771 | 0.391 | 0.124 | 0.021 | 0.007; 0.126, 0.125, 0.122, 0.121, 0.125, 0.122
+autoencoder, code: 0.743 | 0.355 | 0.092 | 0.011 | 0.005; 0.099, 0.095, 0.102, 0.086, 0.074, 0.096
+autoencoder, inside: 0.729 | 0.310 | 0.081 | 0.006 | 0.003; 0.093, 0.079, 0.082, 0.084, 0.074, 0.077
+untrained, code: 0.362 | 0.075 | 0.027 | 0.014 | 0.023; 0.018, 0.036, 0.023, 0.031, 0.021, 0.036
+untrained, inside: 0.695 | 0.310 | 0.112 | 0.028 | 0.029; 0.094, 0.117, 0.107, 0.120, 0.109, 0.124
+-- 1 mm, T1 to FLAIR
+usual contrastive, code: 0.767 | 0.419 | 0.134 | 0.020 | 0.003; 0.135, 0.130, 0.133, 0.133, 0.143, 0.129
+usual contrastive, inside: 0.769 | 0.389 | 0.119 | 0.021 | 0.008; 0.123, 0.119, 0.118, 0.117, 0.122, 0.114
+autoencoder, code: 0.730 | 0.345 | 0.081 | 0.011 | 0.004; 0.084, 0.083, 0.090, 0.072, 0.067, 0.088
+autoencoder, inside: 0.732 | 0.315 | 0.077 | 0.005 | 0.003; 0.099, 0.073, 0.082, 0.072, 0.069, 0.070
+untrained, code: 0.368 | 0.074 | 0.027 | 0.017 | 0.022; 0.017, 0.034, 0.026, 0.032, 0.020, 0.034
+untrained, inside: 0.702 | 0.317 | 0.111 | 0.031 | 0.029; 0.093, 0.113, 0.108, 0.117, 0.114, 0.118
+-- 1 mm, FLAIR to T1
+usual contrastive, code: 0.770 | 0.430 | 0.123 | 0.017 | 0.003; 0.131, 0.124, 0.117, 0.125, 0.127, 0.113
+usual contrastive, inside: 0.773 | 0.392 | 0.128 | 0.021 | 0.006; 0.128, 0.132, 0.126, 0.125, 0.129, 0.129
+autoencoder, code: 0.755 | 0.364 | 0.103 | 0.011 | 0.006; 0.113, 0.107, 0.113, 0.100, 0.081, 0.105
+autoencoder, inside: 0.727 | 0.306 | 0.086 | 0.007 | 0.003; 0.088, 0.086, 0.082, 0.095, 0.080, 0.084
+untrained, code: 0.356 | 0.075 | 0.028 | 0.011 | 0.024; 0.018, 0.038, 0.020, 0.030, 0.022, 0.037
+untrained, inside: 0.687 | 0.304 | 0.114 | 0.026 | 0.029; 0.096, 0.122, 0.107, 0.123, 0.105, 0.129
+-- 1 mm, DIFF
+usual contrastive, code: -0.002 | -0.005 | -0.008 | 0.002 | 0.001; -0.007, -0.009, -0.008, -0.006, -0.009, -0.010
+usual contrastive, inside: 0.096 | 0.047 | 0.014 | 0.023 | 0.020; 0.015, 0.016, 0.017, 0.014, 0.012, 0.012
+autoencoder, code: 0.039 | 0.041 | 0.012 | 0.015 | 0.010; 0.015, 0.010, 0.010, 0.013, 0.009, 0.013
+autoencoder, inside: 0.085 | 0.038 | 0.016 | 0.016 | 0.013; 0.020, 0.013, 0.013, 0.019, 0.014, 0.014
+untrained, code: 0.008 | 0.005 | 0.005 | 0.024 | 0.065; 0.001, 0.011, 0.002, 0.004, 0.003, 0.012
+untrained, inside: 0.111 | 0.068 | 0.048 | 0.056 | 0.079; 0.049, 0.048, 0.047, 0.052, 0.042, 0.046
+-- 2 mm, OTHER
+usual contrastive, code: 0.767 | 0.424 | 0.140 | 0.022 | 0.004; 0.142, 0.138, 0.141
+autoencoder, code: 0.728 | 0.338 | 0.086 | 0.013 | 0.004; 0.089, 0.082, 0.089
+contrastive + task, code: 0.753 | 0.448 | 0.181 | 0.057 | 0.018; 0.181, 0.182, 0.181
+autoencoder + task, code: 0.702 | 0.390 | 0.172 | 0.066 | 0.026; 0.171, 0.172, 0.174
+untrained, code: 0.374 | 0.078 | 0.028 | 0.018 | 0.029; 0.022, 0.031, 0.030
+small matches (415), code: 0.743 | 0.390 | 0.114 | 0.018 | 0.005; 0.109, 0.117, 0.116
+small matches, own scan (420), code: 0.744 | 0.395 | 0.110 | 0.018 | 0.005; 0.110, 0.111, 0.110
+512 fine-detail numbers, code: 0.737 | 0.380 | 0.127 | 0.023 | 0.015; 0.127
+512 loudest patterns, code: 0.370 | 0.211 | 0.106 | 0.071 | 0.051; 0.106
+usual contrastive, inside: 0.771 | 0.388 | 0.131 | 0.024 | 0.010; 0.134, 0.135, 0.125
+autoencoder, inside: 0.718 | 0.290 | 0.072 | 0.003 | 0.002; 0.073, 0.071, 0.072
+contrastive + task, inside: 0.775 | 0.398 | 0.137 | 0.025 | 0.012; 0.144, 0.136, 0.132
+autoencoder + task, inside: 0.773 | 0.394 | 0.136 | 0.024 | 0.013; 0.137, 0.135, 0.137
+untrained, inside: 0.694 | 0.302 | 0.105 | 0.030 | 0.033; 0.103, 0.113, 0.100
+-- 2 mm, T1 to FLAIR
+usual contrastive, code: 0.772 | 0.418 | 0.143 | 0.024 | 0.004; 0.145, 0.140, 0.145
+autoencoder, code: 0.721 | 0.323 | 0.076 | 0.013 | 0.004; 0.081, 0.069, 0.078
+contrastive + task, code: 0.756 | 0.445 | 0.177 | 0.057 | 0.017; 0.178, 0.177, 0.175
+autoencoder + task, code: 0.700 | 0.379 | 0.161 | 0.063 | 0.024; 0.161, 0.161, 0.162
+untrained, code: 0.382 | 0.075 | 0.028 | 0.019 | 0.027; 0.023, 0.031, 0.029
+small matches (415), code: 0.746 | 0.393 | 0.113 | 0.022 | 0.006; 0.110, 0.115, 0.115
+small matches, own scan (420), code: 0.749 | 0.396 | 0.108 | 0.022 | 0.006; 0.108, 0.110, 0.107
+512 fine-detail numbers, code: 0.740 | 0.373 | 0.119 | 0.024 | 0.013; 0.119
+512 loudest patterns, code: 0.366 | 0.214 | 0.113 | 0.074 | 0.053; 0.113
+usual contrastive, inside: 0.772 | 0.392 | 0.126 | 0.026 | 0.011; 0.128, 0.130, 0.121
+autoencoder, inside: 0.717 | 0.285 | 0.062 | 0.002 | 0.001; 0.065, 0.061, 0.061
+contrastive + task, inside: 0.776 | 0.397 | 0.133 | 0.026 | 0.013; 0.139, 0.131, 0.130
+autoencoder + task, inside: 0.776 | 0.393 | 0.133 | 0.027 | 0.014; 0.133, 0.132, 0.134
+untrained, inside: 0.704 | 0.311 | 0.107 | 0.033 | 0.033; 0.106, 0.112, 0.102
+-- 2 mm, FLAIR to T1
+usual contrastive, code: 0.763 | 0.431 | 0.138 | 0.021 | 0.003; 0.139, 0.136, 0.138
+autoencoder, code: 0.735 | 0.352 | 0.097 | 0.012 | 0.005; 0.096, 0.095, 0.099
+contrastive + task, code: 0.749 | 0.451 | 0.186 | 0.058 | 0.019; 0.184, 0.187, 0.187
+autoencoder + task, code: 0.704 | 0.402 | 0.183 | 0.069 | 0.029; 0.181, 0.182, 0.186
+untrained, code: 0.367 | 0.080 | 0.027 | 0.016 | 0.030; 0.020, 0.031, 0.031
+small matches (415), code: 0.739 | 0.388 | 0.114 | 0.015 | 0.004; 0.108, 0.118, 0.116
+small matches, own scan (420), code: 0.739 | 0.395 | 0.113 | 0.014 | 0.004; 0.112, 0.112, 0.114
+512 fine-detail numbers, code: 0.735 | 0.388 | 0.134 | 0.023 | 0.016; 0.134
+512 loudest patterns, code: 0.373 | 0.208 | 0.100 | 0.069 | 0.049; 0.100
+usual contrastive, inside: 0.770 | 0.383 | 0.136 | 0.022 | 0.009; 0.140, 0.140, 0.129
+autoencoder, inside: 0.719 | 0.294 | 0.081 | 0.005 | 0.003; 0.081, 0.080, 0.082
+contrastive + task, inside: 0.775 | 0.399 | 0.142 | 0.024 | 0.011; 0.150, 0.142, 0.134
+autoencoder + task, inside: 0.771 | 0.394 | 0.140 | 0.021 | 0.011; 0.140, 0.138, 0.141
+untrained, inside: 0.684 | 0.293 | 0.104 | 0.027 | 0.033; 0.100, 0.115, 0.099
+-- 2 mm, DIFF
+usual contrastive, code: -0.001 | -0.003 | -0.006 | 0.002 | 0.002; -0.003, -0.007, -0.007
+autoencoder, code: 0.029 | 0.031 | 0.011 | 0.014 | 0.009; 0.013, 0.009, 0.011
+contrastive + task, code: 0.027 | 0.025 | 0.008 | 0.023 | 0.024; 0.008, 0.008, 0.009
+autoencoder + task, code: 0.039 | 0.045 | 0.031 | 0.044 | 0.050; 0.030, 0.030, 0.033
+untrained, code: 0.005 | 0.008 | 0.011 | 0.028 | 0.077; 0.007, 0.017, 0.011
+small matches (415), code: 0.015 | 0.013 | -0.002 | 0.006 | 0.005; -0.003, -0.002, -0.001
+small matches, own scan (420), code: 0.046 | 0.026 | 0.002 | 0.011 | 0.007; 0.004, 0.003, -0.000
+512 fine-detail numbers, code: 0.053 | 0.030 | 0.013 | 0.021 | 0.036; 0.013
+512 loudest patterns, code: 0.025 | 0.034 | 0.069 | 0.116 | 0.221; 0.069
+usual contrastive, inside: 0.107 | 0.055 | 0.022 | 0.028 | 0.027; 0.023, 0.025, 0.019
+autoencoder, inside: 0.070 | 0.028 | 0.010 | 0.012 | 0.010; 0.009, 0.010, 0.012
+contrastive + task, inside: 0.115 | 0.053 | 0.021 | 0.029 | 0.030; 0.021, 0.022, 0.019
+autoencoder + task, inside: 0.113 | 0.057 | 0.024 | 0.030 | 0.032; 0.024, 0.026, 0.023
+untrained, inside: 0.099 | 0.062 | 0.046 | 0.056 | 0.087; 0.044, 0.046, 0.047
+-- 2 mm, MOVED
+usual contrastive, code: 0.724 | 0.365 | 0.098 | 0.002 | -0.010; 0.100, 0.095, 0.099
+autoencoder, code: 0.690 | 0.288 | 0.057 | -0.005 | -0.011; 0.058, 0.055, 0.059
+contrastive + task, code: 0.711 | 0.369 | 0.114 | 0.011 | -0.010; 0.113, 0.114, 0.113
+autoencoder + task, code: 0.656 | 0.314 | 0.105 | 0.016 | -0.009; 0.105, 0.105, 0.106
+untrained, code: 0.359 | 0.059 | 0.006 | -0.008 | -0.011; 0.002, 0.010, 0.007
+small matches (415), code: 0.701 | 0.329 | 0.073 | -0.004 | -0.012; 0.072, 0.076, 0.073
+small matches, own scan (420), code: 0.704 | 0.335 | 0.073 | -0.003 | -0.012; 0.073, 0.073, 0.073
+512 fine-detail numbers, code: 0.701 | 0.308 | 0.068 | -0.008 | -0.013; 0.068
+512 loudest patterns, code: 0.334 | 0.151 | 0.052 | 0.011 | -0.007; 0.052
+usual contrastive, inside: 0.727 | 0.318 | 0.074 | -0.007 | -0.014; 0.076, 0.076, 0.071
+autoencoder, inside: 0.680 | 0.246 | 0.039 | -0.011 | -0.014; 0.040, 0.038, 0.039
+contrastive + task, inside: 0.731 | 0.326 | 0.075 | -0.009 | -0.014; 0.080, 0.074, 0.071
+autoencoder + task, inside: 0.729 | 0.323 | 0.075 | -0.009 | -0.014; 0.075, 0.074, 0.074
+untrained, inside: 0.665 | 0.257 | 0.057 | -0.006 | -0.013; 0.055, 0.063, 0.053
+
+y1 FAILS: 1 mm, OTHER, contrastive code minus autoencoder code: +0.034, +0.032, +0.023, +0.043, +0.061, +0.025; mean +0.036 [+0.028, +0.045]
+y2 FAILS: DIFF, contrastive code minus autoencoder code: 1 mm: -0.022, -0.019, -0.018, -0.019, -0.018, -0.024; mean -0.020 [-0.026, -0.014]; 2 mm: -0.016, -0.016, -0.018; mean -0.017 [-0.023, -0.010]
+y3 FAILS: contrastive inside minus its code: 1 mm DIFF: +0.022, +0.025, +0.024, +0.020, +0.021, +0.022; mean +0.022 [+0.012, +0.032]; 1 mm OTHER: -0.007, -0.002, -0.003, -0.007, -0.009, +0.000; mean -0.005 [-0.016, +0.006]; 2 mm DIFF: +0.027, +0.032, +0.026; mean +0.028 [+0.017, +0.038]; 2 mm OTHER: -0.009, -0.003, -0.016; mean -0.009 [-0.021, +0.003]
+described: contrastive minus untrained, inside, 1 mm, OTHER: +0.031, +0.008, +0.015, +0.001, +0.016, -0.002; mean +0.012 [+0.004, +0.019]
+described: contrastive minus untrained, inside, 1 mm, DIFF: -0.034, -0.033, -0.031, -0.039, -0.030, -0.034; mean -0.033 [-0.039, -0.028]
+described: contrastive minus untrained, inside, 2 mm, OTHER: +0.031, +0.021, +0.025; mean +0.026 [+0.018, +0.033]
+described: contrastive minus untrained, inside, 2 mm, DIFF: -0.021, -0.021, -0.028; mean -0.023 [-0.030, -0.017]
+described: contrastive minus autoencoder, inside, 1 mm, OTHER: +0.032, +0.046, +0.040, +0.038, +0.051, +0.045; mean +0.042 [+0.037, +0.048]
+described: contrastive minus autoencoder, inside, 1 mm, DIFF: -0.005, +0.002, +0.003, -0.005, -0.002, -0.002; mean -0.001 [-0.006, +0.004]
+described: contrastive minus autoencoder, inside, 2 mm, OTHER: +0.061, +0.064, +0.054; mean +0.060 [+0.053, +0.067]
+described: contrastive minus autoencoder, inside, 2 mm, DIFF: +0.014, +0.015, +0.007; mean +0.012 [+0.006, +0.019]
+described: contrastive code minus untrained inside, 1 mm, OTHER: +0.039, +0.010, +0.017, +0.009, +0.026, -0.002; mean +0.016 [+0.005, +0.027]
+described: contrastive code minus untrained inside, 1 mm, DIFF: -0.056, -0.057, -0.055, -0.059, -0.051, -0.056; mean -0.056 [-0.065, -0.046]
+described: contrastive code minus untrained inside, 2 mm, OTHER: +0.040, +0.024, +0.041; mean +0.035 [+0.024, +0.046]
+described: contrastive code minus untrained inside, 2 mm, DIFF: -0.048, -0.053, -0.054; mean -0.051 [-0.060, -0.043]
+described: contrastive minus autoencoder, code, 2 mm, OTHER: +0.054, +0.056, +0.052; mean +0.054 [+0.045, +0.063]
+described: the same with the MOVED target: +0.042, +0.041, +0.039
+Known limits: a side's own noise is part of DIFF; the 300 directions come from the 2 mm scans' loud patterns; the 8 mm layer was picked on 272 of these 431 people.

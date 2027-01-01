@@ -1,0 +1,12 @@
+stage404/runs/adni_n4_96_s404_codebatch_b64_predict0_c512_20k_j1p5_aeenc_scanonly_s42/report.json 42ff4e5729ef
+stage404/runs/adni_n4_96_s404_codebatch_b64_predict0_c512_20k_j1p5_aeenc_scanonly_s1/report.json 1ea408bdc3ae
+stage404/runs/adni_n4_96_s404_codebatch_b64_predict0_c512_20k_j1p5_aeenc_scanonly_s2/report.json 5d35abb1e6d9
+bank_n4_96/train_ids.npy 75fa26fdff79
+bank_n4_96/val_ids.npy 2c84afdfa704
+bank_n4_96/test_ids.npy 110f6930ec07
+stage404/exports/final_s42_20000.npz 27af9ec65fd5
+stage404/exports/final_s1_20000.npz 947c06e97992
+stage404/exports/final_s2_20000.npz 91df82ddcfa4
+stage353/exports/final_s42_40000.npz 83002e4d6751
+stage353/exports/final_s1_40000.npz 216469a0f975
+stage353/exports/final_s2_40000.npz 7ffb52cc6255

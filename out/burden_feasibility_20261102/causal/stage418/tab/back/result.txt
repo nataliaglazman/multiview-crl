@@ -1,0 +1,29 @@
+code | split | runs | whole | own, faint third | lesion load | bias, usual | bias, gentler | halved of 245 | T1 protocol told
+usual | old | 3 | 0.266 | 0.075 | 0.644 | 0.482 | 0.427 | 18 | 0.431
+L2 | old | 3 | 0.320 | 0.101 | 0.766 | 0.462 | 0.370 | 47 | 0.483
+512 local detail, no network | old | 1 | 0.319 | 0.075 | 0.783 | 0.459 | 0.368 | 50 | 0.355
+L2 + 512 local detail | old | 3 | 0.325 | 0.095 | 0.794 | 0.457 | 0.367 | 51 | 0.459
+256 local detail (what L2 must say), no network | old | 1 | 0.311 | 0.064 | 0.768 | 0.461 | 0.379 | 41 | 0.461
+attempt 24 | old | 1 | 0.293 | 0.093 | 0.705 | 0.482 | 0.392 | 30 | 0.498
+attempt 25 | old | 1 | 0.319 | 0.099 | 0.754 | 0.463 | 0.373 | 47 | 0.516
+usual | a | 1 | 0.266 | 0.057 | 0.585 | 0.487 | 0.439 | 17 | 0.557
+L2 | a | 1 | 0.319 | 0.091 | 0.784 | 0.468 | 0.377 | 48 | 0.653
+512 local detail, no network | a | 1 | 0.318 | 0.063 | 0.783 | 0.463 | 0.376 | 57 | 0.514
+L2 + 512 local detail | a | 1 | 0.326 | 0.083 | 0.805 | 0.461 | 0.374 | 55 | 0.644
+256 local detail (what L2 must say), no network | a | 1 | 0.309 | 0.052 | 0.786 | 0.466 | 0.390 | 44 | 0.578
+usual | b | 1 | 0.245 | 0.051 | 0.652 | 0.504 | 0.454 | 21 | 0.489
+L2 | b | 1 | 0.321 | 0.088 | 0.792 | 0.477 | 0.378 | 48 | 0.592
+512 local detail, no network | b | 1 | 0.319 | 0.063 | 0.773 | 0.470 | 0.380 | 57 | 0.508
+L2 + 512 local detail | b | 1 | 0.328 | 0.083 | 0.790 | 0.468 | 0.376 | 59 | 0.623
+256 local detail (what L2 must say), no network | b | 1 | 0.312 | 0.052 | 0.781 | 0.473 | 0.392 | 44 | 0.605
+T1 protocol: old 328 people, 6 classes; a 333 people, 6 classes; b 325 people, 6 classes
+
+bias left by kind of measure, usual adjustment | usual, old | L2, old | 512 local detail, no network, old | usual, a | L2, a | 512 local detail, no network, a | usual, b | L2, b | 512 local detail, no network, b
+all | 0.482 | 0.462 | 0.459 | 0.487 | 0.468 | 0.463 | 0.504 | 0.477 | 0.470 | new splits, less than usual: L2 +0.023 [+0.019, +0.026]; 512 local detail, no network +0.029 [+0.024, +0.034]
+lesion load | 0.277 | 0.244 | 0.220 | 0.339 | 0.259 | 0.230 | 0.263 | 0.222 | 0.219 | new splits, less than usual: L2 +0.060 [+0.039, +0.082]; 512 local detail, no network +0.076 [+0.054, +0.101]
+deep grey | 0.450 | 0.421 | 0.403 | 0.381 | 0.366 | 0.359 | 0.431 | 0.414 | 0.393 | new splits, less than usual: L2 +0.016 [+0.009, +0.024]; 512 local detail, no network +0.030 [+0.020, +0.040]
+white matter | 0.387 | 0.380 | 0.374 | 0.369 | 0.346 | 0.345 | 0.373 | 0.360 | 0.351 | new splits, less than usual: L2 +0.018 [+0.011, +0.025]; 512 local detail, no network +0.023 [+0.013, +0.036]
+ventricles and fluid | 0.300 | 0.292 | 0.280 | 0.262 | 0.267 | 0.243 | 0.291 | 0.288 | 0.275 | new splits, less than usual: L2 -0.001 [-0.012, +0.009]; 512 local detail, no network +0.017 [+0.010, +0.025]
+cortex area | 0.504 | 0.485 | 0.490 | 0.504 | 0.490 | 0.494 | 0.538 | 0.512 | 0.513 | new splits, less than usual: L2 +0.020 [+0.016, +0.024]; 512 local detail, no network +0.018 [+0.011, +0.024]
+cortex volume | 0.498 | 0.476 | 0.484 | 0.515 | 0.496 | 0.502 | 0.524 | 0.500 | 0.502 | new splits, less than usual: L2 +0.021 [+0.017, +0.026]; 512 local detail, no network +0.017 [+0.010, +0.023]
+cortex thickness | 0.534 | 0.513 | 0.497 | 0.576 | 0.546 | 0.522 | 0.564 | 0.522 | 0.504 | new splits, less than usual: L2 +0.036 [+0.030, +0.042]; 512 local detail, no network +0.057 [+0.047, +0.066]

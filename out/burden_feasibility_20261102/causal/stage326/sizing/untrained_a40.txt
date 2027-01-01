@@ -1,0 +1,4 @@
+untrained networks, untrained_a40.npz, seeds [6, 7, 8]: own-part R2, lower view, median over seeds (each seed's sulcal)
+  16 regions joined (128 units)    brain +0.97 ventricle +0.74 burden +0.05 thickness +0.60 temporal +0.68 lr +0.92 sulcal +0.16  (0.16 0.08 0.19)
+  whole brain, 10 units            brain +0.88 ventricle +0.08 burden -0.01 thickness +0.13 temporal +0.13 lr +0.73 sulcal -0.02  (-0.02 -0.01 -0.02)
+  whole brain, 11 units            brain +0.89 ventricle +0.08 burden -0.00 thickness +0.13 temporal +0.19 lr +0.75 sulcal -0.01  (-0.01 -0.01 -0.01)

@@ -1,0 +1,361 @@
+CHECKS {"1, known readings, largest distance": 2.220446049250313e-16, "2, exchanged people read": {"XOurs42": -0.0030110036463270695, "XAE42": -0.0037991092526894984}, "2, smallest denominator": 8.396970256896452e-07, "2, largest study mean left": 4.551519303801354e-16, "2, two ways of choosing the penalty": 0.000489626264559507, "bad": [], "3, second program": 1.0180745135812685e-13}
+RULE A: THE AUTOENCODER'S JOIN HOLDS IN NEW PEOPLE; +0.0275 [+0.0251, +0.0301]; each +0.0289 +0.0271 +0.0264
+RULE B: SMALL LEAD; +0.0038 [+0.0003, +0.0076]; each +0.0045 +0.0022 +0.0047
+R2 Ours: +0.4474 [+0.4345, +0.4558]; each +0.4494 +0.4449 +0.4479
+R2 AE: +0.4436 [+0.4311, +0.4523]; each +0.4448 +0.4427 +0.4431
+R2 TwoAW: +0.4161 [+0.4044, +0.4239]; each +0.4159 +0.4156 +0.4167
+R2 TwoW: +0.4173 [+0.4050, +0.4251]; each +0.4163 +0.4180 +0.4176
+R2 TwoP: +0.4222 [+0.4094, +0.4303]; each +0.4226 +0.4201 +0.4238
+R2 n: +0.4016 [+0.3891, +0.4098]; each +0.4003 +0.4000 +0.4044
+R2 r: +0.4107 [+0.3981, +0.4188]; each +0.4131 +0.4091 +0.4100
+R2 b: +0.4041 [+0.3925, +0.4123]; each +0.4061 +0.4019 +0.4043
+R2 d42: +0.4174 [+0.4038, +0.4268]
+R2 h42: +0.4213 [+0.4077, +0.4308]
+CHECK 4 {"4, bias to the saved ones": 0.0, "4, made-up studies": 0.0}
+differences
+  ours less the autoencoder's; both kinds: +0.0038 [+0.0003, +0.0076]; each +0.0045 +0.0022 +0.0047
+  ours less the autoencoder's; inside the brain: -0.0052 [-0.0101, -0.0004]; each -0.0044 -0.0060 -0.0053
+  ours less the autoencoder's; cortex: +0.0129 [+0.0086, +0.0170]; each +0.0135 +0.0104 +0.0148
+  ours less the autoencoder's; hippocampus: +0.0149 [-0.0033, +0.0341]; each +0.0218 +0.0100 +0.0129
+  ours less the autoencoder's; amygdala: +0.0217 [+0.0008, +0.0442]; each +0.0303 +0.0257 +0.0092
+  ours less the autoencoder's; lateral ventricles: -0.0023 [-0.0079, +0.0035]; each -0.0026 -0.0029 -0.0014
+  ours less the autoencoder's; temporal horns: +0.0933 [+0.0781, +0.1103]; each +0.0930 +0.0932 +0.0936
+  ours less the autoencoder's; entorhinal and parahippocampal: +0.0194 [+0.0050, +0.0358]; each +0.0198 +0.0192 +0.0192
+  ours less the autoencoder's; caudate, putamen, pallidum: -0.0287 [-0.0440, -0.0156]; each -0.0306 -0.0259 -0.0295
+  ours less the autoencoder's; thalamus: -0.0239 [-0.0470, +0.0005]; each -0.0110 -0.0359 -0.0250
+  ours less the autoencoder's; white matter of the lobes: -0.0288 [-0.0367, -0.0213]; each -0.0302 -0.0287 -0.0273
+  ours less the autoencoder's; cerebellum: -0.0416 [-0.0576, -0.0275]; each -0.0421 -0.0439 -0.0387
+  ours less the autoencoder's; third ventricle: +0.0485 [+0.0265, +0.0722]; each +0.0305 +0.0596 +0.0555
+  ours less the autoencoder's; fourth ventricle: +0.0220 [+0.0088, +0.0356]; each +0.0263 +0.0221 +0.0176
+  ours less the autoencoder's; brain stem and pons: +0.0300 [+0.0145, +0.0455]; each +0.0245 +0.0328 +0.0327
+  the autoencoder's join less two AW; both kinds: +0.0275 [+0.0251, +0.0301]; each +0.0289 +0.0271 +0.0264
+  the autoencoder's join less two AW; inside the brain: +0.0195 [+0.0164, +0.0226]; each +0.0200 +0.0185 +0.0199
+  the autoencoder's join less two AW; cortex: +0.0355 [+0.0321, +0.0389]; each +0.0378 +0.0356 +0.0330
+  the autoencoder's join less two AW; hippocampus: +0.0163 [+0.0030, +0.0289]; each +0.0101 +0.0195 +0.0192
+  the autoencoder's join less two AW; amygdala: +0.0216 [+0.0093, +0.0335]; each +0.0204 +0.0195 +0.0249
+  the autoencoder's join less two AW; lateral ventricles: -0.0006 [-0.0040, +0.0030]; each -0.0009 +0.0004 -0.0014
+  the autoencoder's join less two AW; temporal horns: -0.0017 [-0.0092, +0.0061]; each -0.0017 -0.0036 +0.0003
+  the autoencoder's join less two AW; entorhinal and parahippocampal: +0.0297 [+0.0202, +0.0393]; each +0.0309 +0.0290 +0.0291
+  the autoencoder's join less two AW; caudate, putamen, pallidum: +0.0148 [+0.0048, +0.0245]; each +0.0164 +0.0168 +0.0112
+  the autoencoder's join less two AW; thalamus: +0.0186 [+0.0059, +0.0327]; each +0.0146 +0.0156 +0.0254
+  the autoencoder's join less two AW; white matter of the lobes: +0.0222 [+0.0174, +0.0276]; each +0.0251 +0.0194 +0.0221
+  the autoencoder's join less two AW; cerebellum: +0.0083 [-0.0000, +0.0168]; each +0.0083 +0.0052 +0.0112
+  the autoencoder's join less two AW; third ventricle: +0.0269 [+0.0119, +0.0415]; each +0.0261 +0.0375 +0.0170
+  the autoencoder's join less two AW; fourth ventricle: +0.0098 [+0.0013, +0.0188]; each +0.0113 +0.0088 +0.0094
+  the autoencoder's join less two AW; brain stem and pons: +0.0536 [+0.0416, +0.0641]; each +0.0553 +0.0563 +0.0492
+  W less AW; both kinds: -0.0025 [-0.0070, +0.0017]; each -0.0058 -0.0018 +0.0001
+  W less AW; inside the brain: -0.0117 [-0.0175, -0.0062]; each -0.0149 -0.0097 -0.0105
+  W less AW; cortex: +0.0067 [+0.0017, +0.0117]; each +0.0032 +0.0060 +0.0107
+  W less AW; hippocampus: +0.0278 [+0.0073, +0.0482]; each +0.0397 +0.0209 +0.0227
+  W less AW; amygdala: +0.0066 [-0.0155, +0.0268]; each +0.0131 +0.0148 -0.0081
+  W less AW; lateral ventricles: -0.0048 [-0.0107, +0.0011]; each -0.0032 -0.0056 -0.0055
+  W less AW; temporal horns: +0.0308 [+0.0185, +0.0434]; each +0.0328 +0.0281 +0.0316
+  W less AW; entorhinal and parahippocampal: -0.0041 [-0.0183, +0.0108]; each -0.0076 +0.0027 -0.0074
+  W less AW; caudate, putamen, pallidum: -0.0281 [-0.0477, -0.0086]; each -0.0428 -0.0227 -0.0187
+  W less AW; thalamus: -0.0292 [-0.0510, -0.0082]; each -0.0257 -0.0232 -0.0387
+  W less AW; white matter of the lobes: -0.0231 [-0.0323, -0.0138]; each -0.0283 -0.0186 -0.0223
+  W less AW; cerebellum: -0.0392 [-0.0549, -0.0245]; each -0.0396 -0.0404 -0.0376
+  W less AW; third ventricle: +0.0169 [-0.0094, +0.0428]; each -0.0032 +0.0349 +0.0191
+  W less AW; fourth ventricle: -0.0140 [-0.0312, +0.0024]; each -0.0110 -0.0178 -0.0132
+  W less AW; brain stem and pons: -0.0087 [-0.0311, +0.0122]; each -0.0255 -0.0034 +0.0029
+  16 parcels less AP; both kinds: -0.0067 [-0.0116, -0.0019]; each -0.0043 -0.0083 -0.0075
+  16 parcels less AP; inside the brain: -0.0115 [-0.0186, -0.0044]; each -0.0086 -0.0126 -0.0133
+  16 parcels less AP; cortex: -0.0019 [-0.0067, +0.0030]; each -0.0001 -0.0040 -0.0017
+  16 parcels less AP; hippocampus: -0.0137 [-0.0373, +0.0087]; each -0.0171 -0.0113 -0.0127
+  16 parcels less AP; amygdala: +0.0309 [+0.0090, +0.0547]; each +0.0278 +0.0379 +0.0269
+  16 parcels less AP; lateral ventricles: -0.0012 [-0.0094, +0.0065]; each -0.0063 +0.0021 +0.0006
+  16 parcels less AP; temporal horns: +0.1201 [+0.0987, +0.1437]; each +0.1230 +0.1241 +0.1131
+  16 parcels less AP; entorhinal and parahippocampal: +0.0273 [+0.0082, +0.0477]; each +0.0288 +0.0282 +0.0247
+  16 parcels less AP; caudate, putamen, pallidum: -0.0363 [-0.0571, -0.0180]; each -0.0312 -0.0330 -0.0448
+  16 parcels less AP; thalamus: -0.0194 [-0.0451, +0.0077]; each -0.0071 -0.0329 -0.0183
+  16 parcels less AP; white matter of the lobes: -0.0395 [-0.0500, -0.0287]; each -0.0358 -0.0441 -0.0384
+  16 parcels less AP; cerebellum: -0.0599 [-0.0785, -0.0398]; each -0.0614 -0.0611 -0.0571
+  16 parcels less AP; third ventricle: +0.0427 [+0.0220, +0.0654]; each +0.0321 +0.0527 +0.0433
+  16 parcels less AP; fourth ventricle: +0.0436 [+0.0266, +0.0619]; each +0.0496 +0.0406 +0.0407
+  16 parcels less AP; brain stem and pons: +0.0093 [-0.0064, +0.0269]; each +0.0073 +0.0089 +0.0118
+  ours less the autoencoder's; T1 alone: +0.0030 [-0.0005, +0.0068]; each +0.0024 +0.0036 +0.0028
+  ours less the autoencoder's; FLAIR alone: +0.0400 [+0.0361, +0.0439]; each +0.0401 +0.0407 +0.0391
+  W less AW; T1 alone: -0.0097 [-0.0146, -0.0053]; each -0.0135 -0.0075 -0.0081
+  W less AW; FLAIR alone: +0.0255 [+0.0214, +0.0294]; each +0.0242 +0.0276 +0.0249
+  16 parcels less AP; T1 alone: +0.0058 [+0.0011, +0.0110]; each +0.0075 +0.0049 +0.0052
+  16 parcels less AP; FLAIR alone: +0.0205 [+0.0156, +0.0258]; each +0.0227 +0.0194 +0.0194
+  ours less the autoencoder's; SABRE: +0.0025 [-0.0013, +0.0064]; each +0.0025 +0.0014 +0.0035
+  ours less the autoencoder's; EPAD: +0.0008 [-0.0080, +0.0088]; each +0.0025 -0.0018 +0.0017
+  ours less the autoencoder's; PREVENTAD: +0.0150 [+0.0077, +0.0239]; each +0.0130 +0.0189 +0.0130
+  ours less the autoencoder's; POPPY: +0.0118 [-0.0117, +0.0411]; each +0.0237 -0.0045 +0.0163
+  the autoencoder's join less two AW; SABRE: +0.0297 [+0.0264, +0.0332]; each +0.0321 +0.0294 +0.0275
+  the autoencoder's join less two AW; EPAD: +0.0189 [+0.0140, +0.0236]; each +0.0193 +0.0186 +0.0188
+  the autoencoder's join less two AW; PREVENTAD: +0.0362 [+0.0305, +0.0424]; each +0.0381 +0.0336 +0.0368
+  the autoencoder's join less two AW; POPPY: +0.0315 [+0.0207, +0.0430]; each +0.0259 +0.0334 +0.0352
+  W less AW; SABRE: -0.0047 [-0.0104, +0.0005]; each -0.0092 -0.0033 -0.0018
+  W less AW; EPAD: -0.0051 [-0.0129, +0.0029]; each -0.0069 -0.0051 -0.0033
+  W less AW; PREVENTAD: +0.0077 [-0.0023, +0.0177]; each -0.0001 +0.0118 +0.0115
+  W less AW; POPPY: +0.0081 [-0.0122, +0.0356]; each +0.0205 -0.0030 +0.0067
+  16 parcels less AP; SABRE: -0.0080 [-0.0133, -0.0029]; each -0.0070 -0.0089 -0.0082
+  16 parcels less AP; EPAD: -0.0047 [-0.0155, +0.0055]; each +0.0001 -0.0078 -0.0065
+  16 parcels less AP; PREVENTAD: +0.0021 [-0.0082, +0.0132]; each +0.0029 +0.0042 -0.0009
+  16 parcels less AP; POPPY: -0.0125 [-0.0428, +0.0216]; each -0.0102 -0.0223 -0.0049
+  P'(42) for all s, less the autoencoder's: +0.0058 [+0.0020, +0.0097]; each +0.0045 +0.0055 +0.0074
+  AP at step 20,000 in the join less AP at its step: +0.0015 [+0.0012, +0.0017]; each +0.0015 +0.0014 +0.0015
+  ours less the autoencoder's with AP at step 20,000: +0.0024 [-0.0012, +0.0060]; each +0.0030 +0.0008 +0.0033
+  one copy: P'(42) less AP: -0.0043 [-0.0087, +0.0003]
+  one copy: P'(1) less AP: -0.0083 [-0.0125, -0.0042]
+  one copy: P'(2) less AP: -0.0075 [-0.0119, -0.0030]
+  one copy: P'(42) less P'(1): +0.0039 [+0.0015, +0.0066]
+  one copy: P'(1) less P'(2): -0.0008 [-0.0035, +0.0015]
+  one copy: P'(2) less P'(42): -0.0031 [-0.0053, -0.0008]
+  one copy: AP at step 20,000 less AP: +0.0039 [+0.0034, +0.0044]
+bias, the second less the first
+  ours less the autoencoder's; gentler; both kinds: +0.0088 [+0.0063, +0.0115]; each +0.0101 +0.0071 +0.0093
+  ours less the autoencoder's; gentler; inside the brain: +0.0035 [+0.0002, +0.0071]; each +0.0052 +0.0025 +0.0029
+  ours less the autoencoder's; gentler; cortex: +0.0141 [+0.0111, +0.0172]; each +0.0150 +0.0117 +0.0156
+  W less AW; gentler; both kinds: -0.0017 [-0.0049, +0.0015]; each -0.0036 -0.0022 +0.0006
+  W less AW; gentler; inside the brain: -0.0073 [-0.0114, -0.0033]; each -0.0098 -0.0068 -0.0054
+  W less AW; gentler; cortex: +0.0038 [+0.0003, +0.0074]; each +0.0025 +0.0023 +0.0067
+  16 parcels less AP; gentler; both kinds: +0.0020 [-0.0013, +0.0055]; each +0.0040 +0.0006 +0.0015
+  16 parcels less AP; gentler; inside the brain: -0.0002 [-0.0051, +0.0049]; each +0.0027 -0.0018 -0.0014
+  16 parcels less AP; gentler; cortex: +0.0042 [+0.0010, +0.0074]; each +0.0053 +0.0030 +0.0043
+  ours less the autoencoder's; usual; both kinds: +0.0051 [+0.0037, +0.0065]; each +0.0049 +0.0052 +0.0052
+  ours less the autoencoder's; usual; inside the brain: -0.0004 [-0.0026, +0.0018]; each -0.0007 +0.0004 -0.0007
+  ours less the autoencoder's; usual; cortex: +0.0105 [+0.0090, +0.0121]; each +0.0106 +0.0100 +0.0110
+  W less AW; usual; both kinds: -0.0003 [-0.0025, +0.0019]; each -0.0021 -0.0002 +0.0014
+  W less AW; usual; inside the brain: -0.0057 [-0.0089, -0.0027]; each -0.0081 -0.0056 -0.0036
+  W less AW; usual; cortex: +0.0052 [+0.0033, +0.0071]; each +0.0039 +0.0051 +0.0064
+  16 parcels less AP; usual; both kinds: -0.0138 [-0.0160, -0.0115]; each -0.0129 -0.0142 -0.0143
+  16 parcels less AP; usual; inside the brain: -0.0176 [-0.0209, -0.0144]; each -0.0166 -0.0175 -0.0188
+  16 parcels less AP; usual; cortex: -0.0100 [-0.0122, -0.0078]; each -0.0091 -0.0109 -0.0098
+bias left
+  nothing adjusted: 0.6563492366106942
+  ours; gentler: +0.3022 [+0.2956, +0.3091]; each +0.2997 +0.3042 +0.3028
+  the autoencoder's; gentler: +0.3110 [+0.3047, +0.3179]; each +0.3098 +0.3112 +0.3121
+  W; gentler: +0.3462 [+0.3397, +0.3531]; each +0.3461 +0.3476 +0.3449
+  16 parcels; gentler: +0.3276 [+0.3211, +0.3345]; each +0.3256 +0.3290 +0.3282
+  AW; gentler: +0.3445 [+0.3379, +0.3514]; each +0.3425 +0.3454 +0.3456
+  AP; gentler: +0.3296 [+0.3230, +0.3370]
+  ours; usual: +0.4022 [+0.3952, +0.4100]; each +0.4014 +0.4030 +0.4020
+  the autoencoder's; usual: +0.4072 [+0.4004, +0.4146]; each +0.4064 +0.4082 +0.4072
+  W; usual: +0.4288 [+0.4222, +0.4366]; each +0.4295 +0.4298 +0.4271
+  16 parcels; usual: +0.4312 [+0.4241, +0.4390]; each +0.4303 +0.4316 +0.4317
+  AW; usual: +0.4285 [+0.4217, +0.4359]; each +0.4274 +0.4296 +0.4285
+  AP; usual: +0.4174 [+0.4100, +0.4251]
+bias at least halved, gentler
+  of: 146
+  ours: [68, 62, 61]
+  the autoencoder's: [58, 59, 56]
+  W: [38, 39, 39]
+  16 parcels: [48, 47, 46]
+  AW: [43, 42, 40]
+  AP: [52]
+readings with intervals
+  Ours; both kinds: +0.4474 [+0.4345, +0.4558]; each +0.4494 +0.4449 +0.4479
+  Ours; inside the brain: +0.5525 [+0.5364, +0.5641]; each +0.5532 +0.5514 +0.5529
+  Ours; cortex: +0.3423 [+0.3297, +0.3501]; each +0.3456 +0.3385 +0.3429
+  Ours; hippocampus: +0.3990 [+0.3547, +0.4372]; each +0.4004 +0.4009 +0.3958
+  Ours; amygdala: +0.3819 [+0.3405, +0.4161]; each +0.3848 +0.3877 +0.3732
+  Ours; lateral ventricles: +0.8930 [+0.8604, +0.9168]; each +0.8926 +0.8934 +0.8931
+  Ours; temporal horns: +0.7057 [+0.6716, +0.7346]; each +0.7055 +0.7049 +0.7066
+  Ours; entorhinal and parahippocampal: +0.4160 [+0.3853, +0.4432]; each +0.4190 +0.4142 +0.4150
+  Ours; caudate, putamen, pallidum: +0.5226 [+0.4983, +0.5454]; each +0.5243 +0.5246 +0.5190
+  Ours; thalamus: +0.4816 [+0.4383, +0.5180]; each +0.4896 +0.4710 +0.4843
+  Ours; white matter of the lobes: +0.6098 [+0.5876, +0.6265]; each +0.6089 +0.6081 +0.6124
+  Ours; cerebellum: +0.6476 [+0.6188, +0.6717]; each +0.6464 +0.6443 +0.6520
+  Ours; third ventricle: +0.7111 [+0.6772, +0.7402]; each +0.7020 +0.7212 +0.7101
+  Ours; fourth ventricle: +0.7907 [+0.7456, +0.8249]; each +0.7970 +0.7859 +0.7890
+  Ours; brain stem and pons: +0.6387 [+0.5997, +0.6706]; each +0.6348 +0.6404 +0.6409
+  AE; both kinds: +0.4436 [+0.4311, +0.4523]; each +0.4448 +0.4427 +0.4431
+  AE; inside the brain: +0.5577 [+0.5421, +0.5687]; each +0.5576 +0.5574 +0.5582
+  AE; cortex: +0.3294 [+0.3168, +0.3379]; each +0.3321 +0.3281 +0.3281
+  AE; hippocampus: +0.3842 [+0.3413, +0.4218]; each +0.3786 +0.3909 +0.3830
+  AE; amygdala: +0.3602 [+0.3153, +0.3962]; each +0.3546 +0.3621 +0.3640
+  AE; lateral ventricles: +0.8953 [+0.8662, +0.9201]; each +0.8952 +0.8963 +0.8945
+  AE; temporal horns: +0.6124 [+0.5726, +0.6471]; each +0.6125 +0.6117 +0.6131
+  AE; entorhinal and parahippocampal: +0.3966 [+0.3625, +0.4268]; each +0.3992 +0.3950 +0.3957
+  AE; caudate, putamen, pallidum: +0.5513 [+0.5274, +0.5728]; each +0.5549 +0.5505 +0.5485
+  AE; thalamus: +0.5056 [+0.4652, +0.5398]; each +0.5005 +0.5068 +0.5093
+  AE; white matter of the lobes: +0.6385 [+0.6174, +0.6549]; each +0.6391 +0.6368 +0.6398
+  AE; cerebellum: +0.6891 [+0.6604, +0.7133]; each +0.6885 +0.6882 +0.6907
+  AE; third ventricle: +0.6626 [+0.6218, +0.6956]; each +0.6715 +0.6617 +0.6546
+  AE; fourth ventricle: +0.7687 [+0.7231, +0.8060]; each +0.7707 +0.7638 +0.7714
+  AE; brain stem and pons: +0.6088 [+0.5684, +0.6408]; each +0.6104 +0.6076 +0.6083
+  TwoAW; both kinds: +0.4161 [+0.4044, +0.4239]; each +0.4159 +0.4156 +0.4167
+  TwoAW; inside the brain: +0.5383 [+0.5225, +0.5484]; each +0.5376 +0.5389 +0.5383
+  TwoAW; cortex: +0.2939 [+0.2828, +0.3018]; each +0.2943 +0.2924 +0.2951
+  TwoAW; hippocampus: +0.3679 [+0.3260, +0.4042]; each +0.3685 +0.3714 +0.3637
+  TwoAW; amygdala: +0.3386 [+0.2972, +0.3739]; each +0.3342 +0.3426 +0.3391
+  TwoAW; lateral ventricles: +0.8960 [+0.8677, +0.9191]; each +0.8961 +0.8958 +0.8960
+  TwoAW; temporal horns: +0.6141 [+0.5752, +0.6493]; each +0.6143 +0.6153 +0.6128
+  TwoAW; entorhinal and parahippocampal: +0.3670 [+0.3363, +0.3947]; each +0.3683 +0.3660 +0.3666
+  TwoAW; caudate, putamen, pallidum: +0.5365 [+0.5127, +0.5581]; each +0.5386 +0.5337 +0.5373
+  TwoAW; thalamus: +0.4870 [+0.4445, +0.5243]; each +0.4859 +0.4912 +0.4839
+  TwoAW; white matter of the lobes: +0.6164 [+0.5962, +0.6311]; each +0.6140 +0.6174 +0.6177
+  TwoAW; cerebellum: +0.6809 [+0.6531, +0.7028]; each +0.6802 +0.6830 +0.6795
+  TwoAW; third ventricle: +0.6357 [+0.5964, +0.6690]; each +0.6454 +0.6241 +0.6376
+  TwoAW; fourth ventricle: +0.7588 [+0.7125, +0.7941]; each +0.7595 +0.7550 +0.7621
+  TwoAW; brain stem and pons: +0.5552 [+0.5178, +0.5877]; each +0.5551 +0.5513 +0.5591
+  TwoW; both kinds: +0.4173 [+0.4050, +0.4251]; each +0.4163 +0.4180 +0.4176
+  TwoW; inside the brain: +0.5302 [+0.5143, +0.5417]; each +0.5291 +0.5320 +0.5294
+  TwoW; cortex: +0.3044 [+0.2927, +0.3123]; each +0.3035 +0.3040 +0.3057
+  TwoW; hippocampus: +0.3974 [+0.3540, +0.4336]; each +0.4019 +0.3954 +0.3948
+  TwoW; amygdala: +0.3462 [+0.3056, +0.3819]; each +0.3501 +0.3454 +0.3431
+  TwoW; lateral ventricles: +0.8914 [+0.8608, +0.9147]; each +0.8915 +0.8911 +0.8915
+  TwoW; temporal horns: +0.6471 [+0.6091, +0.6790]; each +0.6423 +0.6475 +0.6514
+  TwoW; entorhinal and parahippocampal: +0.3723 [+0.3388, +0.4013]; each +0.3769 +0.3726 +0.3673
+  TwoW; caudate, putamen, pallidum: +0.5132 [+0.4891, +0.5364]; each +0.5098 +0.5171 +0.5127
+  TwoW; thalamus: +0.4655 [+0.4235, +0.5010]; each +0.4690 +0.4639 +0.4636
+  TwoW; white matter of the lobes: +0.5973 [+0.5737, +0.6132]; each +0.5963 +0.6010 +0.5946
+  TwoW; cerebellum: +0.6427 [+0.6155, +0.6662]; each +0.6428 +0.6422 +0.6430
+  TwoW; third ventricle: +0.6488 [+0.6108, +0.6799]; each +0.6510 +0.6530 +0.6425
+  TwoW; fourth ventricle: +0.7452 [+0.6996, +0.7792]; each +0.7469 +0.7399 +0.7488
+  TwoW; brain stem and pons: +0.5531 [+0.5130, +0.5859]; each +0.5458 +0.5592 +0.5542
+  TwoP; both kinds: +0.4222 [+0.4094, +0.4303]; each +0.4226 +0.4201 +0.4238
+  TwoP; inside the brain: +0.5205 [+0.5035, +0.5325]; each +0.5216 +0.5180 +0.5218
+  TwoP; cortex: +0.3239 [+0.3122, +0.3313]; each +0.3237 +0.3222 +0.3257
+  TwoP; hippocampus: +0.3758 [+0.3348, +0.4110]; each +0.3742 +0.3779 +0.3752
+  TwoP; amygdala: +0.3680 [+0.3294, +0.3989]; each +0.3683 +0.3691 +0.3667
+  TwoP; lateral ventricles: +0.8808 [+0.8491, +0.9059]; each +0.8802 +0.8833 +0.8788
+  TwoP; temporal horns: +0.7054 [+0.6713, +0.7349]; each +0.7094 +0.7014 +0.7052
+  TwoP; entorhinal and parahippocampal: +0.3942 [+0.3643, +0.4195]; each +0.3970 +0.3910 +0.3945
+  TwoP; caudate, putamen, pallidum: +0.4729 [+0.4427, +0.4962]; each +0.4766 +0.4695 +0.4726
+  TwoP; thalamus: +0.4596 [+0.4177, +0.4972]; each +0.4584 +0.4511 +0.4693
+  TwoP; white matter of the lobes: +0.5664 [+0.5420, +0.5833]; each +0.5668 +0.5637 +0.5688
+  TwoP; cerebellum: +0.5934 [+0.5641, +0.6199]; each +0.5915 +0.5932 +0.5954
+  TwoP; third ventricle: +0.7124 [+0.6816, +0.7415]; each +0.7127 +0.7177 +0.7067
+  TwoP; fourth ventricle: +0.7846 [+0.7389, +0.8211]; each +0.7871 +0.7816 +0.7851
+  TwoP; brain stem and pons: +0.6441 [+0.6071, +0.6753]; each +0.6422 +0.6454 +0.6445
+  Late; both kinds: +0.4450 [+0.4326, +0.4537]; each +0.4464 +0.4442 +0.4446
+  Late; inside the brain: +0.5593 [+0.5439, +0.5704]; each +0.5593 +0.5589 +0.5598
+  Late; cortex: +0.3308 [+0.3182, +0.3394]; each +0.3334 +0.3294 +0.3294
+  Late; hippocampus: +0.3876 [+0.3441, +0.4250]; each +0.3821 +0.3961 +0.3847
+  Late; amygdala: +0.3612 [+0.3165, +0.3963]; each +0.3558 +0.3630 +0.3648
+  Late; lateral ventricles: +0.8959 [+0.8669, +0.9206]; each +0.8958 +0.8968 +0.8950
+  Late; temporal horns: +0.6138 [+0.5742, +0.6488]; each +0.6135 +0.6137 +0.6142
+  Late; entorhinal and parahippocampal: +0.3987 [+0.3644, +0.4288]; each +0.4008 +0.3974 +0.3980
+  Late; caudate, putamen, pallidum: +0.5516 [+0.5277, +0.5734]; each +0.5556 +0.5503 +0.5490
+  Late; thalamus: +0.5090 [+0.4685, +0.5427]; each +0.5040 +0.5109 +0.5122
+  Late; white matter of the lobes: +0.6404 [+0.6197, +0.6570]; each +0.6411 +0.6383 +0.6418
+  Late; cerebellum: +0.6896 [+0.6605, +0.7137]; each +0.6891 +0.6886 +0.6912
+  Late; third ventricle: +0.6703 [+0.6310, +0.7029]; each +0.6782 +0.6697 +0.6630
+  Late; fourth ventricle: +0.7706 [+0.7252, +0.8073]; each +0.7726 +0.7659 +0.7733
+  Late; brain stem and pons: +0.6130 [+0.5721, +0.6452]; each +0.6150 +0.6117 +0.6124
+  One; both kinds: +0.4494 [+0.4365, +0.4578]; each +0.4494 +0.4482 +0.4505
+  One; inside the brain: +0.5544 [+0.5385, +0.5659]; each +0.5532 +0.5539 +0.5561
+  One; cortex: +0.3443 [+0.3321, +0.3520]; each +0.3456 +0.3426 +0.3449
+  One; hippocampus: +0.3973 [+0.3540, +0.4335]; each +0.4004 +0.4010 +0.3906
+  One; amygdala: +0.3797 [+0.3379, +0.4142]; each +0.3848 +0.3836 +0.3708
+  One; lateral ventricles: +0.8913 [+0.8580, +0.9160]; each +0.8926 +0.8909 +0.8903
+  One; temporal horns: +0.7081 [+0.6730, +0.7371]; each +0.7055 +0.7071 +0.7118
+  One; entorhinal and parahippocampal: +0.4161 [+0.3857, +0.4431]; each +0.4190 +0.4134 +0.4158
+  One; caudate, putamen, pallidum: +0.5274 [+0.5012, +0.5501]; each +0.5243 +0.5242 +0.5338
+  One; thalamus: +0.4900 [+0.4486, +0.5258]; each +0.4896 +0.4909 +0.4895
+  One; white matter of the lobes: +0.6120 [+0.5897, +0.6280]; each +0.6089 +0.6124 +0.6148
+  One; cerebellum: +0.6456 [+0.6173, +0.6695]; each +0.6464 +0.6442 +0.6462
+  One; third ventricle: +0.7038 [+0.6712, +0.7333]; each +0.7020 +0.7078 +0.7016
+  One; fourth ventricle: +0.7938 [+0.7506, +0.8281]; each +0.7970 +0.7914 +0.7930
+  One; brain stem and pons: +0.6348 [+0.5968, +0.6662]; each +0.6348 +0.6335 +0.6360
+  n; both kinds: +0.4016 [+0.3891, +0.4098]; each +0.4003 +0.4000 +0.4044
+  n; inside the brain: +0.5118 [+0.4962, +0.5231]; each +0.5081 +0.5124 +0.5149
+  n; cortex: +0.2913 [+0.2795, +0.2987]; each +0.2924 +0.2877 +0.2939
+  n; hippocampus: +0.3873 [+0.3428, +0.4232]; each +0.3900 +0.3914 +0.3806
+  n; amygdala: +0.3417 [+0.2998, +0.3783]; each +0.3406 +0.3503 +0.3343
+  n; lateral ventricles: +0.8857 [+0.8559, +0.9085]; each +0.8868 +0.8862 +0.8840
+  n; temporal horns: +0.6289 [+0.5898, +0.6604]; each +0.6274 +0.6260 +0.6333
+  n; entorhinal and parahippocampal: +0.3536 [+0.3229, +0.3778]; each +0.3536 +0.3569 +0.3503
+  n; caudate, putamen, pallidum: +0.4851 [+0.4579, +0.5089]; each +0.4757 +0.4845 +0.4952
+  n; thalamus: +0.4381 [+0.3971, +0.4732]; each +0.4367 +0.4429 +0.4347
+  n; white matter of the lobes: +0.5781 [+0.5550, +0.5957]; each +0.5727 +0.5792 +0.5825
+  n; cerebellum: +0.6245 [+0.5962, +0.6482]; each +0.6223 +0.6255 +0.6257
+  n; third ventricle: +0.6317 [+0.5900, +0.6649]; each +0.6259 +0.6491 +0.6199
+  n; fourth ventricle: +0.7316 [+0.6859, +0.7671]; each +0.7395 +0.7260 +0.7294
+  n; brain stem and pons: +0.5313 [+0.4907, +0.5662]; each +0.5182 +0.5320 +0.5438
+  r; both kinds: +0.4107 [+0.3981, +0.4188]; each +0.4131 +0.4091 +0.4100
+  r; inside the brain: +0.5080 [+0.4910, +0.5199]; each +0.5109 +0.5069 +0.5063
+  r; cortex: +0.3134 [+0.3014, +0.3207]; each +0.3152 +0.3113 +0.3136
+  r; hippocampus: +0.3589 [+0.3155, +0.3959]; each +0.3555 +0.3614 +0.3599
+  r; amygdala: +0.3589 [+0.3194, +0.3940]; each +0.3559 +0.3659 +0.3550
+  r; lateral ventricles: +0.8773 [+0.8443, +0.9023]; each +0.8722 +0.8806 +0.8791
+  r; temporal horns: +0.6924 [+0.6558, +0.7204]; each +0.6954 +0.6964 +0.6854
+  r; entorhinal and parahippocampal: +0.3905 [+0.3590, +0.4160]; each +0.3921 +0.3914 +0.3880
+  r; caudate, putamen, pallidum: +0.4674 [+0.4393, +0.4913]; each +0.4726 +0.4707 +0.4589
+  r; thalamus: +0.4533 [+0.4130, +0.4882]; each +0.4656 +0.4398 +0.4544
+  r; white matter of the lobes: +0.5472 [+0.5231, +0.5644]; each +0.5509 +0.5426 +0.5482
+  r; cerebellum: +0.5731 [+0.5446, +0.5991]; each +0.5715 +0.5719 +0.5758
+  r; third ventricle: +0.7016 [+0.6675, +0.7325]; each +0.6909 +0.7116 +0.7021
+  r; fourth ventricle: +0.7716 [+0.7256, +0.8085]; each +0.7776 +0.7685 +0.7687
+  r; brain stem and pons: +0.6341 [+0.5970, +0.6648]; each +0.6321 +0.6337 +0.6366
+  b; both kinds: +0.4041 [+0.3925, +0.4123]; each +0.4061 +0.4019 +0.4043
+  b; inside the brain: +0.5235 [+0.5081, +0.5339]; each +0.5231 +0.5221 +0.5254
+  b; cortex: +0.2847 [+0.2729, +0.2928]; each +0.2891 +0.2816 +0.2832
+  b; hippocampus: +0.3596 [+0.3154, +0.3977]; each +0.3503 +0.3706 +0.3579
+  b; amygdala: +0.3351 [+0.2932, +0.3709]; each +0.3275 +0.3355 +0.3424
+  b; lateral ventricles: +0.8905 [+0.8618, +0.9143]; each +0.8901 +0.8918 +0.8896
+  b; temporal horns: +0.5981 [+0.5586, +0.6331]; each +0.5946 +0.5979 +0.6018
+  b; entorhinal and parahippocampal: +0.3576 [+0.3273, +0.3851]; each +0.3611 +0.3541 +0.3576
+  b; caudate, putamen, pallidum: +0.5132 [+0.4891, +0.5358]; each +0.5184 +0.5073 +0.5138
+  b; thalamus: +0.4673 [+0.4265, +0.5026]; each +0.4624 +0.4661 +0.4733
+  b; white matter of the lobes: +0.6012 [+0.5808, +0.6173]; each +0.6010 +0.5977 +0.6048
+  b; cerebellum: +0.6637 [+0.6344, +0.6862]; each +0.6619 +0.6659 +0.6633
+  b; third ventricle: +0.6148 [+0.5734, +0.6490]; each +0.6292 +0.6143 +0.6008
+  b; fourth ventricle: +0.7456 [+0.6979, +0.7834]; each +0.7505 +0.7438 +0.7426
+  b; brain stem and pons: +0.5400 [+0.5033, +0.5733]; each +0.5437 +0.5354 +0.5409
+  d42; both kinds: +0.4174 [+0.4038, +0.4268]
+  d42; inside the brain: +0.5195 [+0.5023, +0.5319]
+  d42; cortex: +0.3153 [+0.3030, +0.3239]
+  d42; hippocampus: +0.3726 [+0.3270, +0.4113]
+  d42; amygdala: +0.3281 [+0.2827, +0.3631]
+  d42; lateral ventricles: +0.8785 [+0.8456, +0.9048]
+  d42; temporal horns: +0.5723 [+0.5285, +0.6097]
+  d42; entorhinal and parahippocampal: +0.3632 [+0.3279, +0.3952]
+  d42; caudate, putamen, pallidum: +0.5037 [+0.4764, +0.5316]
+  d42; thalamus: +0.4727 [+0.4351, +0.5053]
+  d42; white matter of the lobes: +0.5867 [+0.5631, +0.6041]
+  d42; cerebellum: +0.6329 [+0.5989, +0.6623]
+  d42; third ventricle: +0.6589 [+0.6194, +0.6905]
+  d42; fourth ventricle: +0.7280 [+0.6787, +0.7686]
+  d42; brain stem and pons: +0.6248 [+0.5809, +0.6559]
+  h42; both kinds: +0.4213 [+0.4077, +0.4308]
+  h42; inside the brain: +0.5240 [+0.5067, +0.5363]
+  h42; cortex: +0.3186 [+0.3063, +0.3274]
+  h42; hippocampus: +0.3768 [+0.3328, +0.4151]
+  h42; amygdala: +0.3283 [+0.2828, +0.3629]
+  h42; lateral ventricles: +0.8793 [+0.8464, +0.9059]
+  h42; temporal horns: +0.5779 [+0.5348, +0.6143]
+  h42; entorhinal and parahippocampal: +0.3676 [+0.3321, +0.3998]
+  h42; caudate, putamen, pallidum: +0.5082 [+0.4811, +0.5350]
+  h42; thalamus: +0.4795 [+0.4411, +0.5121]
+  h42; white matter of the lobes: +0.5918 [+0.5688, +0.6092]
+  h42; cerebellum: +0.6337 [+0.5988, +0.6631]
+  h42; third ventricle: +0.6773 [+0.6394, +0.7080]
+  h42; fourth ventricle: +0.7344 [+0.6858, +0.7744]
+  h42; brain stem and pons: +0.6344 [+0.5902, +0.6661]
+  Ours; T1 alone: +0.4271 [+0.4145, +0.4355]; each +0.4285 +0.4258 +0.4271
+  Ours; FLAIR alone: +0.3820 [+0.3693, +0.3899]; each +0.3831 +0.3804 +0.3825
+  AE; T1 alone: +0.4242 [+0.4120, +0.4330]; each +0.4261 +0.4221 +0.4242
+  AE; FLAIR alone: +0.3420 [+0.3293, +0.3502]; each +0.3430 +0.3397 +0.3434
+  n; T1 alone: +0.3718 [+0.3599, +0.3798]; each +0.3705 +0.3711 +0.3738
+  n; FLAIR alone: +0.3328 [+0.3203, +0.3403]; each +0.3319 +0.3306 +0.3360
+  r; T1 alone: +0.3896 [+0.3768, +0.3972]; each +0.3912 +0.3886 +0.3889
+  r; FLAIR alone: +0.3479 [+0.3360, +0.3558]; each +0.3502 +0.3468 +0.3468
+  b; T1 alone: +0.3815 [+0.3700, +0.3895]; each +0.3841 +0.3786 +0.3819
+  b; FLAIR alone: +0.3073 [+0.2945, +0.3152]; each +0.3077 +0.3030 +0.3111
+  d42; T1 alone: +0.3837 [+0.3700, +0.3925]
+  d42; FLAIR alone: +0.3275 [+0.3149, +0.3360]
+  Ours; SABRE: +0.4693 [+0.4591, +0.4772]; each +0.4718 +0.4668 +0.4695
+  Ours; EPAD: +0.3974 [+0.3624, +0.4242]; each +0.3985 +0.3952 +0.3985
+  Ours; PREVENTAD: +0.4410 [+0.4203, +0.4528]; each +0.4417 +0.4410 +0.4403
+  Ours; POPPY: +0.4121 [+0.3484, +0.4364]; each +0.4172 +0.4034 +0.4156
+  AE; SABRE: +0.4669 [+0.4563, +0.4750]; each +0.4693 +0.4654 +0.4660
+  AE; EPAD: +0.3966 [+0.3636, +0.4226]; each +0.3959 +0.3970 +0.3968
+  AE; PREVENTAD: +0.4261 [+0.4048, +0.4384]; each +0.4287 +0.4221 +0.4273
+  AE; POPPY: +0.4003 [+0.3190, +0.4314]; each +0.3936 +0.4079 +0.3993
+  n; SABRE: +0.4200 [+0.4092, +0.4282]; each +0.4194 +0.4179 +0.4226
+  n; EPAD: +0.3625 [+0.3293, +0.3877]; each +0.3599 +0.3617 +0.3659
+  n; PREVENTAD: +0.3823 [+0.3602, +0.3946]; each +0.3793 +0.3822 +0.3853
+  n; POPPY: +0.3661 [+0.3004, +0.3892]; each +0.3671 +0.3634 +0.3679
+  r; SABRE: +0.4332 [+0.4227, +0.4417]; each +0.4343 +0.4323 +0.4330
+  r; EPAD: +0.3636 [+0.3308, +0.3906]; each +0.3684 +0.3606 +0.3619
+  r; PREVENTAD: +0.3999 [+0.3772, +0.4132]; each +0.4008 +0.4021 +0.3969
+  r; POPPY: +0.3677 [+0.3042, +0.3872]; each +0.3700 +0.3578 +0.3753
+  b; SABRE: +0.4247 [+0.4137, +0.4329]; each +0.4286 +0.4212 +0.4243
+  b; EPAD: +0.3676 [+0.3363, +0.3908]; each +0.3667 +0.3669 +0.3693
+  b; PREVENTAD: +0.3746 [+0.3512, +0.3880]; each +0.3794 +0.3704 +0.3739
+  b; POPPY: +0.3581 [+0.2769, +0.3883]; each +0.3466 +0.3664 +0.3612

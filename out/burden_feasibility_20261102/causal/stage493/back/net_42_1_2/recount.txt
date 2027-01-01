@@ -1,0 +1,6 @@
+1a: +0.0019 [-0.0110, +0.0156] KEPT; the first program KEPT
+1b: +0.0476 [+0.0341, +0.0624] READS MORE; the first program READS MORE
+2: +0.0108 [+0.0065, +0.0150] NOT MORE; the first program NOT MORE
+words: {'1a': 'KEPT', '1b': 'READS MORE', '2': 'NOT MORE', 'what follows': 'IT HOLDS AT 1 MM, THE 2 MM NETWORK STAYS'}
+largest distance, one value 3.8e-04, differences and intervals 2.7e-04
+RECOUNT AGREES

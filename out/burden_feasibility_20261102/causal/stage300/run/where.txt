@@ -1,0 +1,42 @@
+t1_04  brain      share of the summed effect:  g07 8.3%  g08 7.8%  g05 7.4%  g04 7.1%
+                  voxels at >= 5% of the strongest:  18425, in  g07 7.7%  g08 7.5%  g05 7.2%
+                  voxels at >= 20% of the strongest:   8131, in  g07 8.5%  g08 8.0%  g04 7.2%
+t1_04  ventricle  share of the summed effect:  g09 80.1%  g14 2.1%  g10 1.9%  g03 1.9%
+                  voxels at >= 5% of the strongest:   2055, in  g09 98.1%  g10 0.4%  g05 0.3%
+                  voxels at >= 20% of the strongest:   1260, in  g09 100.0%  g15 0.0%  g14 0.0%
+t1_04  burden     share of the summed effect:  g09 38.4%  g10 11.3%  g14 5.2%  g12 4.4%
+                  voxels at >= 5% of the strongest:   3018, in  g09 35.8%  g10 9.6%  g05 5.9%
+                  voxels at >= 20% of the strongest:    599, in  g09 82.8%  g10 17.2%  g15 0.0%
+t1_04  thickness  share of the summed effect:  g10 7.4%  g01 7.4%  g05 7.3%  g00 7.3%
+                  voxels at >= 5% of the strongest:  34199, in  g07 7.3%  g08 7.2%  g04 7.0%
+                  voxels at >= 20% of the strongest:  10962, in  g10 8.3%  g03 8.2%  g04 8.2%
+t1_04  temporal   share of the summed effect:  g14 25.3%  g11 16.7%  g06 14.1%  g15 13.5%
+                  voxels at >= 5% of the strongest:   4511, in  g14 23.2%  g11 17.0%  g15 16.4%
+                  voxels at >= 20% of the strongest:   1682, in  g14 37.0%  g11 21.3%  g06 15.9%
+t1_04  lr         share of the summed effect:  g12 14.3%  g04 9.0%  g02 8.8%  g15 8.6%
+                  voxels at >= 5% of the strongest:  23756, in  g12 10.1%  g15 8.3%  g04 8.0%
+                  voxels at >= 20% of the strongest:   9828, in  g12 14.1%  g15 9.8%  g02 9.6%
+t1_04  sulcal     share of the summed effect:  g04 8.8%  g07 8.4%  g12 8.1%  g10 7.5%
+                  voxels at >= 5% of the strongest:  19300, in  g04 8.0%  g12 7.9%  g07 7.8%
+                  voxels at >= 20% of the strongest:   4180, in  g04 9.5%  g07 9.4%  g03 7.6%
+flair  brain      share of the summed effect:  g00 7.7%  g13 7.6%  g08 7.6%  g03 7.6%
+                  voxels at >= 5% of the strongest:  17377, in  g08 7.5%  g07 7.5%  g00 7.2%
+                  voxels at >= 20% of the strongest:   3070, in  g00 9.9%  g13 9.3%  g03 9.2%
+flair  ventricle  share of the summed effect:  g09 37.1%  g10 6.2%  g03 6.2%  g00 6.0%
+                  voxels at >= 5% of the strongest:   8979, in  g09 23.6%  g12 7.3%  g10 7.0%
+                  voxels at >= 20% of the strongest:   1888, in  g09 64.1%  g10 6.1%  g03 5.6%
+flair  burden     share of the summed effect:  g10 21.8%  g09 9.3%  g03 5.6%  g14 5.6%
+                  voxels at >= 5% of the strongest:    670, in  g10 36.1%  g09 12.7%  g05 7.8%
+                  voxels at >= 20% of the strongest:    161, in  g10 78.3%  g09 21.7%  g15 0.0%
+flair  thickness  share of the summed effect:  g00 7.6%  g13 7.5%  g03 7.4%  g08 7.3%
+                  voxels at >= 5% of the strongest:  34922, in  g08 7.3%  g00 7.2%  g13 7.2%
+                  voxels at >= 20% of the strongest:  13614, in  g00 7.5%  g08 7.5%  g01 7.4%
+flair  temporal   share of the summed effect:  g14 18.2%  g11 13.3%  g06 11.9%  g03 8.8%
+                  voxels at >= 5% of the strongest:   4607, in  g14 16.2%  g11 11.3%  g06 10.2%
+                  voxels at >= 20% of the strongest:    762, in  g14 36.2%  g06 20.5%  g11 20.1%
+flair  lr         share of the summed effect:  g12 12.7%  g02 10.4%  g15 8.7%  g04 7.8%
+                  voxels at >= 5% of the strongest:  27295, in  g12 10.6%  g02 9.0%  g15 8.2%
+                  voxels at >= 20% of the strongest:   8767, in  g12 14.5%  g02 12.7%  g15 10.0%
+flair  sulcal     share of the summed effect:  g07 7.7%  g12 7.6%  g04 7.5%  g14 7.1%
+                  voxels at >= 5% of the strongest:  25536, in  g07 7.9%  g14 7.4%  g12 7.1%
+                  voxels at >= 20% of the strongest:   8377, in  g07 8.0%  g11 7.7%  g04 7.5%

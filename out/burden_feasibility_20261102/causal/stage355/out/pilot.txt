@@ -1,0 +1,18 @@
+STAGE 355, the pilot, one seed. (A single 3 mm spot stopped twice in stage 340; in stage 345 no region network kept four of them at 1 mm.)
+All gates pass.
+
+Read: R2 of the amount's own part, brain volume given, step 20,000
+spots | model | T1 | FLAIR | labelled reader T1, FLAIR
+32 | autoencoder | -0.01 [-0.03, 0.00] | -0.03 [-0.09, 0.02] | 0.90, 0.93
+32x4 | autoencoder | 0.14 [0.05, 0.21] | 0.81 [0.78, 0.84] | -
+32 | contrastive | -0.09 [-0.19, -0.01] | 0.31 [0.21, 0.39] | 0.90, 0.93
+32x4 | contrastive | 0.78 [0.73, 0.82] | 0.86 [0.83, 0.89] | -
+gap at 32: -0.060 [-0.148, +0.027]
+gap at 32x4: +0.643 [+0.575, +0.723]
+THE PILOT ENDS: at 32 spots the contrastive model reads under 0.30; the pair at 4 times the contrast is described only
+
+Every saved step (T1 / FLAIR)
+ae_32: 0k -0.00/0.00  2k -0.00/-0.01  4k -0.00/-0.02  6k -0.01/-0.04  8k -0.01/-0.04  10k -0.01/-0.03  12k -0.01/-0.03  14k -0.01/-0.04  16k -0.01/-0.03  18k -0.01/-0.03  20k -0.01/-0.03
+ae_32x4: 0k 0.12/0.69  2k 0.00/0.70  4k -0.04/0.80  6k -0.02/0.80  8k -0.00/0.80  10k 0.02/0.81  12k 0.05/0.80  14k 0.08/0.81  16k 0.10/0.81  18k 0.11/0.81  20k 0.14/0.81
+con_32: 0k -0.00/0.00  2k -0.01/0.11  4k -0.01/0.17  6k -0.01/0.19  8k -0.08/0.24  10k -0.06/0.26  12k -0.08/0.27  14k -0.11/0.24  16k -0.10/0.30  18k -0.12/0.30  20k -0.09/0.31
+con_32x4: 0k 0.12/0.69  2k 0.49/0.81  4k 0.67/0.85  6k 0.71/0.85  8k 0.72/0.86  10k 0.73/0.85  12k 0.76/0.87  14k 0.75/0.86  16k 0.77/0.87  18k 0.79/0.86  20k 0.78/0.86

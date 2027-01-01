@@ -1,0 +1,17 @@
+Unread share (1 - R2, whole factor, stage 96 kernel reader), mean over codes. Computed 22 Dec 2026 on copies of the synthetic code files.
+main 8 units T1 (10 codes): brain 0.020, ventricle 0.053, burden 0.108, thickness 0.033, temporal 0.054, lr 0.095, sulcal 0.198
+main 8 units FLAIR (10 codes): brain 0.017, ventricle 0.065, burden 0.103, thickness 0.030, temporal 0.054, lr 0.093, sulcal 0.166
+main 10 units T1 (15 codes): brain 0.019, ventricle 0.038, burden 0.101, thickness 0.035, temporal 0.053, lr 0.079, sulcal 0.151
+main 10 units FLAIR (15 codes): brain 0.017, ventricle 0.051, burden 0.097, thickness 0.030, temporal 0.056, lr 0.069, sulcal 0.118
+s279s1 8 units T1 (10 codes): brain 0.017, ventricle 0.042, burden 0.091, thickness 0.032, temporal 0.072, lr 0.075, sulcal 0.719
+s279s1 8 units FLAIR (10 codes): brain 0.016, ventricle 0.051, burden 0.091, thickness 0.027, temporal 0.071, lr 0.073, sulcal 0.719
+s279s1 10 units T1 (10 codes): brain 0.018, ventricle 0.036, burden 0.092, thickness 0.032, temporal 0.079, lr 0.082, sulcal 0.728
+s279s1 10 units FLAIR (10 codes): brain 0.017, ventricle 0.052, burden 0.091, thickness 0.027, temporal 0.076, lr 0.084, sulcal 0.725
+s283h 9 units T1 (10 codes): brain 0.026, ventricle 0.122, burden 0.119, spot 0.163, thickness 0.049, temporal 0.114, lr 0.097, sulcal 0.325
+s283h 9 units FLAIR (10 codes): brain 0.023, ventricle 0.128, burden 0.115, spot 0.157, thickness 0.045, temporal 0.107, lr 0.091, sulcal 0.300
+s283h 11 units T1 (10 codes): brain 0.025, ventricle 0.093, burden 0.108, spot 0.156, thickness 0.048, temporal 0.101, lr 0.089, sulcal 0.291
+s283h 11 units FLAIR (10 codes): brain 0.023, ventricle 0.102, burden 0.107, spot 0.150, thickness 0.044, temporal 0.095, lr 0.089, sulcal 0.259
+s283l 9 units T1 (10 codes): brain 0.024, ventricle 0.094, burden 0.159, spot 0.741, thickness 0.046, temporal 0.100, lr 0.099, sulcal 0.246
+s283l 9 units FLAIR (10 codes): brain 0.021, ventricle 0.100, burden 0.150, spot 0.711, thickness 0.040, temporal 0.097, lr 0.096, sulcal 0.221
+s283l 11 units T1 (10 codes): brain 0.022, ventricle 0.061, burden 0.140, spot 0.591, thickness 0.042, temporal 0.091, lr 0.079, sulcal 0.212
+s283l 11 units FLAIR (10 codes): brain 0.020, ventricle 0.070, burden 0.132, spot 0.567, thickness 0.037, temporal 0.091, lr 0.076, sulcal 0.184

@@ -278,3 +278,90 @@ above missed this one.
   - Not in the rules but named at 13:45: R is C's network with no residual or prediction term, and G is E's. So this
     compares C's network on 16 parcels with E's network on the whole brain, not region alone. Stage 293 tests the
     network for the two lesion parcels.
+
+## Readings (22 Dec 07:07: R285, stage 285's codes; `run/rules.txt`, scored 07:03)
+
+- **The re-score reproduces the 15:32 read exactly** for the 30 codes both hold (`check_early.py`: largest difference 0,
+  verdicts the same). Every other line of the rules is unchanged.
+- **Rule Q: R285 is not complete, 0 of 5** (R: 1 of 5). Kernel last value .07–.14, linear 0 of 5.
+- **Rule F10:** ventricle −.628, burden −.503 and sulcal −.114, the whole-brain code reads more; thickness +.067, the
+  regional code reads more; brain, temporal and lr level.
+- **Rule F128:** ventricle −.624, burden −.549 and sulcal −.130, the whole-brain code reads more; thickness +.041, level;
+  the rest level.
+- **ANSWER (R285): "each holds what the other misses (regional: thickness; whole brain: ventricle, burden, sulcal)".**
+- **Described, R285 against R** (medians, weaker view): random batches everywhere make C's regional code worse:
+  ventricle .30 for .86, burden .14 for .24, sulcal .77 for .86, temporal .92 for .95, thickness .93 for .94.
+- **Unexpected:** the ventricle. Its own part reads .29–.57 from the whole code, though g09's block alone reads it at
+  .45–.46 (stage 285's per-block reader).
+
+## Planned check (22 Dec 07:07, before running; described, no rule, no training): `posthoc/g09_swap.py`
+
+(Run 07:07-07:10, right after this was written. The script's header says 07:20, a wrong clock time; it is left as run.)
+
+Two questions about C's network. (1) Is random batching on g09 alone, with 31 neighbours elsewhere, a repair? That is the
+mix stage 300 used for E's network, so it is also the batch-matched partner for stage 300's rule FR. (2) Why does R285
+read the ventricle below its own g09 block?
+
+- **Codes** (128 units, seeds 166–170 paired by number, both views, the same 1,000 test subjects):
+  - R with stage 285's g09 block (**R+g09 random**); R with stage 293's Eg09 block (**R+g09 E**: both networks' random-batch
+    g09 in the same surroundings);
+  - R285 with stage 275's g09 block (**R285+g09 stalled**);
+  - R and R285 as they stand (check: equal to `run/reads.json`).
+  - The three g09 blocks alone.
+- **Readers:** stage 286's (one penalty and width shared by the seven parts); the per-block reader (`kernel_r2_multi`, its
+  own penalty and width per part); a ridge line per part. The first gives completeness.
+- **What each outcome means for (2):** if R+g09 random reads the ventricle well, stage 285's g09 block is fine and its
+  other 15 blocks (or the reader's trouble with them) lose it. If the per-part reader recovers it from R285, the shared
+  setting is the cause, not the code.
+- **Expectation:** R+g09 random reads the ventricle near R+g09 E and R (about .8; moderate), burden above R (low), complete
+  in 2–4 of 5 (low). For (2), the other 15 blocks (moderate).
+
+### Readings of the check (22 Dec 07:13; `posthoc/g09_swap.txt`, `g09_swap.py` d6163ca3a7bf, 3 min 44 s)
+
+R and R285 re-read equal to `run/reads.json` (difference 0). Stage 286's reader, weaker view, medians of 5 seeds:
+
+| code | ventricle | burden | sulcal | complete (kernel, linear) |
+|---|---|---|---|---|
+| R (stage 275) | .861 | .242 | .858 | 1 and 1 of 5 |
+| R+g09 random (stage 285's g09) | .753 | .410 | .847 | 2 and 0 of 5 |
+| R+g09 E (stage 293's Eg09) | .801 | .568 | .848 | 5 and 0 of 5 |
+| R285 (random batches everywhere) | .302 | .141 | .775 | 0 and 0 of 5 |
+| R285+g09 stalled (stage 275's g09) | .788 | −.048 | .780 | 0 and 0 of 5 |
+
+- **(1) Random batches on g09 alone are a trade, not a repair.** (Withdrawn 07:29: the ventricle's fall was the reader's,
+  see below.) Against R: burden up in every seed (+.04 to +.28), ventricle
+  down in every seed (−.05 to −.19), the other five within .011. Complete in 2 of 5.
+- **E's g09 block alone makes R complete in 5 of 5** (stage 293's swap changed g10 too). Against C's random-batch g09 in the
+  same surroundings: burden +.158 with every seed above, ventricle +.048 (up in every pair, ranges overlap).
+- **(2) R285's low ventricle needs both changes.** Either alone reads .75–.79: the random-batch g09 with R's other blocks,
+  or the stalled g09 with R285's. Together, .30.
+- **Corrected here:** the stalled g09 block gives the whole code its best ventricle (.86 in R). The per-block own part (.32
+  stalled, .45 random, stage 285's reading at 05:54) is low for the stalled block because that block holds nothing else, and an
+  own part is what is left after the other factors are taken away. So "random batches do not help g09's ventricle"
+  understates it: for the whole code they hurt it. (The last sentence is withdrawn 07:29: they only leave it curved.)
+- Also found: the per-block reader's own parts (stage 151) and stage 286's (`z_own`) are different targets for four factors
+  (r .50 brain, .80 ventricle, .85 thickness, .84 temporal; .97–1.00 for burden, sulcal and lr). Never compare a number
+  across the two. With stage 286's targets, g09's random-batch block alone reads the ventricle at .50, still above R285's .30.
+- **The reader is a suspect.** Alone, the random-batch g09 block reads the ventricle at .50 by kernel and .13 by a straight
+  line (stalled: .37 and .36), so random batches leave it curved. One kernel over 128 units reads a curved signal in 8 of
+  them poorly. A setting per part already lifts R285 from .30 to .39, R+g09 random from .75 to .81 and R+g09 E from .80 to
+  .84, and leaves R at .86. This bears on stage 300's answer; its check is in `causal/stage300/NOTES.md`.
+
+### Corrected by stage 300's reader check (22 Dec 07:29; `causal/stage300/run/reader.txt`)
+
+The same codes with a reader that also has one kernel per block (a setting per part). Weaker view, medians:
+
+| code | ventricle | burden | sulcal | complete |
+|---|---|---|---|---|
+| R | .902 | .323 | .866 | 1 of 5 |
+| R+g09 random | .915 | .443 | .852 | 5 of 5 |
+| R+g09 E | .910 | .578 | .853 | 5 of 5 |
+| R285 | .821 | .125 | .781 | 0 of 5 |
+| E10 / G128 | .930 / .933 | .633 / .713 | .889 / .914 | 10 of 10 / 5 of 5 |
+
+- **(1) becomes: random batches on g09 alone repair C's regional code.** Ventricle and burden are up in every seed pair; the
+  most any other part loses is .015. The "trade" was the one-kernel reader failing on a curved block.
+- **(2) becomes: R285's code did hold most of the ventricle** (.82, not .30); the one kernel could not get it out. What random
+  batches everywhere really cost, against R: burden −.20, sulcal −.08, ventricle −.08.
+- **The answers above, in this reader's numbers:** R's ventricle shortfall goes from −.07 to −.03 (level), so R misses only
+  burden. R285 still misses ventricle, burden and sulcal. The rules' verdicts stay as written, for the one-kernel reader.

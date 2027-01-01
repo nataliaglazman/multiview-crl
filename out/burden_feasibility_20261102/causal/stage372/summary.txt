@@ -1,0 +1,42 @@
+35 unique checkpoints, max RMS in SD across precision settings 0.00149. 1 above .001 rechecked at matched precision and reclassified identically.
+
+recipe: 9/15 complete. AUC = fraction of pairs ranked correctly
+volume                  9/54  AUC 0.167   T1 / FLAIR 0.148 / 0.148   halves 0.167 / 0.167
+eight                   9/54  AUC 0.167   T1 / FLAIR 0.130 / 0.148   halves 0.167 / 0.167
+separate_channels       8/54  AUC 0.148   T1 / FLAIR 0.093 / 0.148   halves 0.148 / 0.148
+scan_covariance         7/54  AUC 0.130   T1 / FLAIR 0.148 / 0.130   halves 0.130 / 0.130
+minus_entropy          12/54  AUC 0.222   T1 / FLAIR 0.148 / 0.333   halves 0.204 / 0.222
+negative_cosine        20/54  AUC 0.370   T1 / FLAIR 0.370 / 0.370   halves 0.333 / 0.370
+Pass / fail means: -16.2242 / -17.9111. Exact one-sided p = 0.98721, two-sided 0.03596.
+Within hardware: {'auc': 0.16666666666666666, 'wins': 5.0, 'pairs': 30, 'p': 0.9842857142857143, 'p_two_sided': 0.054285714285714284, 'permutations': 2100}. Details: {'3090': {'auc': 0.0, 'wins': 0.0, 'pairs': 6, 'p': 1.0, 'p_two_sided': 0.2, 'permutations': 10}, 'A100': {'auc': 0.20833333333333334, 'wins': 5.0, 'pairs': 24, 'p': 0.9428571428571428, 'p_two_sided': 0.17142857142857143, 'permutations': 210}}
+Ascending (+=pass): 7- 4- 42- 14- 2+ 5+ 6+ 10+ 8- 15+ 9- 13+ 12+ 11+ 3+
+AUC central 95% across resampled people [0.16666666666666666, 0.18518518518518517], across resampled models [0.0, 0.4444444444444444]. Leave-one-model range [0.08888888888888889, 0.2].
+Choose by low volume: {'n': 435, 'wins': 144.0, 'random': 0.6275862068965518, 'mixed': 351, 'mixed_wins': 60.0, 'mixed_random': 0.5384615384615384}. Choose by high cosine: {'n': 435, 'wins': 200.0, 'random': 0.6275862068965518, 'mixed': 351, 'mixed_wins': 116.0, 'mixed_random': 0.5384615384615384}.
+
+aninfonce: 7/10 complete. AUC = fraction of pairs ranked correctly
+volume                  0/21  AUC 0.000   T1 / FLAIR 0.048 / 0.000   halves 0.000 / 0.000
+eight                   0/21  AUC 0.000   T1 / FLAIR 0.048 / 0.000   halves 0.000 / 0.000
+separate_channels       0/21  AUC 0.000   T1 / FLAIR 0.000 / 0.095   halves 0.000 / 0.000
+scan_covariance         0/21  AUC 0.000   T1 / FLAIR 0.000 / 0.000   halves 0.000 / 0.000
+minus_entropy           1/21  AUC 0.048   T1 / FLAIR 0.238 / 0.095   halves 0.048 / 0.048
+negative_cosine        11/21  AUC 0.524   T1 / FLAIR 0.524 / 0.524   halves 0.524 / 0.524
+Pass / fail means: -17.1031 / -19.2835. Exact one-sided p = 1.00000, two-sided 0.01667.
+Within hardware: {'auc': 0.0, 'wins': 0.0, 'pairs': 21, 'p': 1.0, 'p_two_sided': 0.016666666666666666, 'permutations': 120}. Details: {'A100': {'auc': 0.0, 'wins': 0.0, 'pairs': 21, 'p': 1.0, 'p_two_sided': 0.016666666666666666, 'permutations': 120}}
+Ascending (+=pass): 9- 14- 15- 13+ 10+ 12+ 8+ 7+ 11+ 6+
+AUC central 95% across resampled people [0.0, 0.047619047619047616], across resampled models [0.0, 0.0]. Leave-one-model range [0.0, 0.0].
+Choose by low volume: {'n': 119, 'wins': 35.0, 'random': 0.7058823529411765, 'mixed': 84, 'mixed_wins': 0.0, 'mixed_random': 0.5833333333333334}. Choose by high cosine: {'n': 119, 'wins': 78.0, 'random': 0.7058823529411765, 'mixed': 84, 'mixed_wins': 43.0, 'mixed_random': 0.5833333333333334}.
+
+euc: 7/10 complete. AUC = fraction of pairs ranked correctly
+volume                  7/21  AUC 0.333   T1 / FLAIR 0.333 / 0.286   halves 0.333 / 0.333
+eight                   9/21  AUC 0.429   T1 / FLAIR 0.429 / 0.429   halves 0.429 / 0.429
+separate_channels       2/21  AUC 0.095   T1 / FLAIR 0.000 / 0.238   halves 0.048 / 0.095
+scan_covariance         7/21  AUC 0.333   T1 / FLAIR 0.333 / 0.333   halves 0.333 / 0.333
+minus_entropy           9/21  AUC 0.429   T1 / FLAIR 0.571 / 0.429   halves 0.524 / 0.429
+negative_cosine        11/21  AUC 0.524   T1 / FLAIR 0.524 / 0.524   halves 0.524 / 0.524
+Pass / fail means: -17.1919 / -18.2994. Exact one-sided p = 0.80833, two-sided 0.51667.
+Within hardware: {'auc': 0.3333333333333333, 'wins': 7.0, 'pairs': 21, 'p': 0.8083333333333333, 'p_two_sided': 0.5166666666666667, 'permutations': 120}. Details: {'A100': {'auc': 0.3333333333333333, 'wins': 7.0, 'pairs': 21, 'p': 0.8083333333333333, 'p_two_sided': 0.5166666666666667, 'permutations': 120}}
+Ascending (+=pass): 8+ 9- 6+ 13+ 15- 10- 12+ 11+ 7+ 14+
+AUC central 95% across resampled people [0.2857142857142857, 0.38095238095238093], across resampled models [0.0, 0.7142857142857143]. Leave-one-model range [0.2222222222222222, 0.42857142857142855].
+Choose by low volume: {'n': 119, 'wins': 76.0, 'random': 0.7058823529411765, 'mixed': 84, 'mixed_wins': 41.0, 'mixed_random': 0.5833333333333334}. Choose by high cosine: {'n': 119, 'wins': 96.0, 'random': 0.7058823529411765, 'mixed': 84, 'mixed_wins': 61.0, 'mixed_random': 0.5833333333333334}.
+
+Predeclared verdict: weak. Transfer criterion met: False.

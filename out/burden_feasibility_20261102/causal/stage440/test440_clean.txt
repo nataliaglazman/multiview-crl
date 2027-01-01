@@ -1,0 +1,52 @@
+MEMORISED; G2 FAILS: the saved drops of R1 and Rstop within 0.25338
+READ 189 readings, shuffled people -0.0074 (231 s)
+RECOUNT AGREES: 54 readings within 2.6e-12
+##### clean (481 s)
+GATES PASS: checksums and people; saved drops within 0.25338; nobody taught and scored; second program within 2.6e-12; shuffled people read -0.0074
+== Part 1: own-part drop (seeds 42, 1, 2; .027 is noise)
+T     0.060, 0.045, 0.081; median 0.060: LITTLE
+AE    0.013, 0.022, 0.008; median 0.013: NO
+S     0.007, 0.029, 0.041; median 0.029: LITTLE
+Rstop 0.045, 0.054, 0.053; median 0.053: LITTLE
+G2    0.032, 0.060, 0.035; median 0.035: LITTLE
+R1    0.082, 0.042, 0.031; median 0.042: LITTLE
+G1    0.040, 0.050, 0.031; median 0.040: LITTLE
+-- plain drop: T1 half against FLAIR half, trained on / new / drop (mean of runs)
+T     0.988 / 0.988 / +0.000
+AE    0.979 / 0.979 / -0.000
+S     0.988 / 0.988 / +0.000
+Rstop 0.989 / 0.989 / +0.000
+G2    0.989 / 0.989 / -0.000
+R1    0.988 / 0.989 / -0.000
+G1    0.989 / 0.989 / -0.000
+== Part 2, one scan: reading taught on new (N), as many trained on (T10), all 710; cost N - T10
+T     0.412 / 0.416 / 0.475; cost -0.0035 [-0.0074, +0.0004]
+AE    0.406 / 0.409 / 0.469; cost -0.0026 [-0.0064, +0.0010]
+S     0.413 / 0.416 / 0.475; cost -0.0027 [-0.0065, +0.0010]
+Rstop 0.413 / 0.416 / 0.475; cost -0.0030 [-0.0067, +0.0008]
+G2    0.413 / 0.416 / 0.475; cost -0.0036 [-0.0075, +0.0003]
+R1    0.413 / 0.416 / 0.475; cost -0.0027 [-0.0066, +0.0012]
+G1    0.413 / 0.416 / 0.475; cost -0.0033 [-0.0071, +0.0006]
+== Part 2, both scans: reading taught on new (N), as many trained on (T10), all 710; cost N - T10
+T     0.415 / 0.419 / 0.479; cost -0.0041 [-0.0080, -0.0002]
+AE    0.412 / 0.415 / 0.474; cost -0.0028 [-0.0067, +0.0009]
+S     0.417 / 0.419 / 0.480; cost -0.0026 [-0.0065, +0.0013]
+Rstop 0.416 / 0.419 / 0.479; cost -0.0032 [-0.0069, +0.0007]
+G2    0.416 / 0.419 / 0.479; cost -0.0034 [-0.0073, +0.0005]
+R1    0.416 / 0.419 / 0.479; cost -0.0032 [-0.0073, +0.0007]
+G1    0.416 / 0.419 / 0.479; cost -0.0031 [-0.0070, +0.0008]
+== Part 2: extra cost and the lead
+VERDICT: T - AE, both scans: extra cost -0.0012 [-0.0023, -0.0002]: IT DOES NOT, BY THIS ROUTE; lead under N +0.0030 [+0.0020, +0.0039], T10 +0.0042 [+0.0034, +0.0050], all +0.0048 [+0.0041, +0.0055]
+SECOND, no verdict: T - AE, one scan: extra cost -0.0009 [-0.0018, +0.0000]: IT DOES NOT, BY THIS ROUTE; lead under N +0.0063 [+0.0054, +0.0071], T10 +0.0071 [+0.0064, +0.0078], all +0.0054 [+0.0047, +0.0061]
+described: S - AE, both scans: extra cost +0.0003 [-0.0007, +0.0013]: no word; lead under N +0.0046 [+0.0037, +0.0054], T10 +0.0043 [+0.0035, +0.0051], all +0.0056 [+0.0048, +0.0063]
+described: S - AE, one scan: extra cost -0.0001 [-0.0009, +0.0009]: no word; lead under N +0.0073 [+0.0066, +0.0081], T10 +0.0074 [+0.0067, +0.0081], all +0.0061 [+0.0054, +0.0067]
+== Part 3: more people (stage 290 measured these drops first: RULES_ADD.md, 2)
+G2 against Rstop: median drop 0.053 -> 0.035: NOTHING TO CURE; change in reading, all 710: both scans +0.0002 [-0.0003, +0.0008], one scan +0.0005 [-0.0001, +0.0010]
+G1 against R1: median drop 0.042 -> 0.040: NOTHING TO CURE; change in reading, all 710: both scans +0.0003 [-0.0003, +0.0008], one scan +0.0001 [-0.0004, +0.0007]
+
+OK   second program agrees
+OK   AE does not memorise
+OK   no false harm
+OK   no false help
+OK   nobody memorises
+WORLD clean RIGHT

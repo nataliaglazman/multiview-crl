@@ -1,0 +1,12 @@
+radius 0.06: voxels where every subject has room within 1 voxel: 81 in 2 clusters; within 0: 0
+   cluster 1 23 voxels, centre [27.9 38.1 38.1] distance from the lesion's fixed centre 16.2
+   cluster 2 58 voxels, centre [35.9 37.8 37.8] distance from the lesion's fixed centre 18.1
+train placed centres: [35, 38, 38] x1503; [35, 38, 39] x298; [35, 39, 39] x199
+val placed centres: [35, 38, 38] x311; [35, 38, 39] x54; [35, 39, 39] x35
+test placed centres: [35, 38, 38] x748; [35, 38, 39] x162; [35, 39, 39] x90
+cube: x 27-43, y 30-46, z 30-46 (17 a side, 4913 voxels); inside the brain mask 4913; by parcel: {'g01': 1450, 'g02': 284, 'g03': 56, 'g04': 103, 'g05': 49, 'g08': 898, 'g09': 1662, 'g13': 377, 'g15': 34}
+spot centre to the cube's nearest face: min 7 voxels (the spot's image change reaches at most about 3.8)
+spot centre to the lesion's centre: min 11.2, median 17.9 voxels
+lesion centre inside the cube: 1 of 3400; within 5 voxels of it (so part of the lesion shows): 118
+parcel of the spot's centre: {'g01': 838, 'g09': 2562}
+SITE DONE

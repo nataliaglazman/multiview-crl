@@ -1,0 +1,28 @@
+== Stage 363: is the scanner why p-tau217's place gets unclear?
+people: {'known places': 701, 'ptau217': 831, 'in both': 464}
+THE WORD: CAN'T SAY; part of the link goes with site or scan settings, more than for brain measures
+1. known places as hard as p-tau217 (17.6% explained): of 1256 with a first group like its own, 9.1% lose their place after the adjustment (neither usual nor rare); was the first group right in those? UNCLEAR (judged on measures, lobes); 51 things adjusted for
+2. can site and scan settings make this place? NO: by themselves in 0.1% of 1000 tries (any place in 0.9%); beside a signal seen all over the brain 6.0%, with the site part shuffled 3.4%
+3. is less to go on enough? p-tau217 made as faint as after the adjustment (11.3%), scanner untouched: place lost in 5.9% of 1000 tries (neither)
+p-tau217 loses 26% of what the regions explain; known places lose 6% (the middle one), as much as p-tau217 in 1.3%
+   before      3 things adjusted for, regions explain 15.3%; group 4: g04, g06, g09, g10
+   after      52 things adjusted for, regions explain 11.3%, labels alone 5.8%; group 10: g01, g02, g04, g06, g07, g09, g10, g11, g12, g15
+   site       37 things adjusted for, regions explain 11.6%, labels alone 4.0%; group 5: g04, g06, g09, g10, g11
+   settings   18 things adjusted for, regions explain 15.3%, labels alone 1.1%; group 4: g04, g06, g09, g10
+   before    the place is number 719 of 1820 sets of as many regions (explains 0.127); the best is 4: g06, g09, g11, g14 (0.159)
+   after     the place is number 581 of 1820 sets of as many regions (explains 0.112); the best is 4: g06, g09, g11, g14 (0.140)
+   site part the place is number 513 of 1820 sets of as many regions (explains 0.103); the best is 4: g00, g02, g03, g09 (0.138)
+-- as hard: 17.6% explained; lose 6% (the middle one), as much as p-tau217 in 1.3%; place lost in 9.1%
+   measures like p-tau217  636, lost  39 (6.1%) | first group holds a right region: lost 0.79 (random 0.51), kept 0.81 (0.39) | only wrong: 0.10, 0.06 | its regions right: lost 0.27 (0.14), kept 0.28 (0.11) | the wide group still holds a right one 0.97
+   lobes    like p-tau217  620, lost  75 (12.1%) | first group holds a right region: lost 0.93 (random 0.94), kept 0.98 (0.89) | only wrong: 0.04, 0.01 | its regions right: lost 0.60 (0.46), kept 0.69 (0.43) | the wide group still holds a right one 1.00
+-- as faint: 15.3% explained; lose 7% (the middle one), as much as p-tau217 in 2.6%; place lost in 10.6%
+   measures like p-tau217  694, lost  53 (7.6%) | first group holds a right region: lost 0.81 (random 0.45), kept 0.79 (0.39) | only wrong: 0.09, 0.07 | its regions right: lost 0.28 (0.12), kept 0.28 (0.12) | the wide group still holds a right one 0.92
+   lobes    like p-tau217  574, lost  82 (14.3%) | first group holds a right region: lost 0.94 (random 0.94), kept 0.99 (0.88) | only wrong: 0.04, 0.00 | its regions right: lost 0.66 (0.46), kept 0.67 (0.42) | the wide group still holds a right one 1.00
+sizes of the groups: none / 1-2 / 3-5 / 6-8 / over 8
+   site part alone: 0.94/0.00/0.01/0.00/0.06, regions explain 0.015
+   site part beside: 0.00/0.01/0.10/0.35/0.55, regions explain 0.104
+   site part beside, shuffled: 0.00/0.00/0.04/0.26/0.70, regions explain 0.089
+   fainter: 0.00/0.02/0.69/0.23/0.06
+   80% subsets before: 0.00/0.00/0.79/0.19/0.02; regions g09 0.93, g06 0.91, g10 0.83, g04 0.77, g11 0.29, g02 0.26, g05 0.26, g12 0.14, g14 0.14, g08 0.13
+   80% subsets after: 0.00/0.01/0.15/0.17/0.67; regions g06 0.93, g04 0.92, g09 0.91, g10 0.84, g11 0.80, g03 0.75, g05 0.65, g02 0.61, g07 0.61, g12 0.57
+one region explains of the signal seen everywhere: [0.607, 0.56, 0.473, 0.418, 0.292]

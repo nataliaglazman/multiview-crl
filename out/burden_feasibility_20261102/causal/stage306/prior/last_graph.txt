@@ -1,0 +1,2 @@
+graph F1, both scans, 50 studies (first ten): {'pc 128': (0.896, 0.885), 'pc 64': (0.908, 0.901), 'pc 16': (0.838, 0.807), 'contrastive 10': (0.913, 0.91), 'autoencoder 10': (0.813, 0.786), 'autoencoder 16': (0.815, 0.788)}
+graph: 11 s

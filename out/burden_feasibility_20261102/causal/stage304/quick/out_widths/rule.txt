@@ -1,0 +1,63 @@
+Gate: largest miss against stage 288's one-scan means 0.000000: PASS
+RULE W, FreeSurfer lesion load
+  512 units, both: contrastive 0.645, autoencoder 0.585, delta +0.060 [-0.017, +0.126]: no clear difference
+  512 units, one : contrastive 0.544, autoencoder 0.381, delta +0.162 [+0.107, +0.224]
+       seeds, both: contrastive 0.652, 0.600, 0.645; autoencoder 0.549, 0.631, 0.585; image 0.629
+  256 units, both: contrastive 0.574, autoencoder 0.583, delta -0.009 [-0.077, +0.061]: no clear difference
+  256 units, one : contrastive 0.495, autoencoder 0.361, delta +0.134 [+0.079, +0.200]
+       seeds, both: contrastive 0.574, 0.533, 0.594; autoencoder 0.583, 0.474, 0.595; image 0.629
+  128 units, both: contrastive 0.542, autoencoder 0.577, delta -0.036 [-0.102, +0.050]: no clear difference
+  128 units, one : contrastive 0.504, autoencoder 0.366, delta +0.137 [+0.077, +0.200]
+       seeds, both: contrastive 0.542, 0.532, 0.595; autoencoder 0.577, 0.606, 0.424; image 0.629
+Second measure, UC Davis lesion volume
+  512 units, both: contrastive 0.488, autoencoder 0.449, delta +0.039 [-0.023, +0.087]: no clear difference
+  512 units, one : contrastive 0.393, autoencoder 0.279, delta +0.115 [+0.075, +0.155]
+       seeds, both: contrastive 0.488, 0.451, 0.505; autoencoder 0.449, 0.493, 0.440; image 0.510
+  256 units, both: contrastive 0.481, autoencoder 0.468, delta +0.013 [-0.045, +0.067]: no clear difference
+  256 units, one : contrastive 0.369, autoencoder 0.284, delta +0.086 [+0.046, +0.136]
+       seeds, both: contrastive 0.481, 0.383, 0.489; autoencoder 0.477, 0.398, 0.468; image 0.510
+  128 units, both: contrastive 0.431, autoencoder 0.466, delta -0.036 [-0.085, +0.029]: no clear difference
+  128 units, one : contrastive 0.385, autoencoder 0.271, delta +0.114 [+0.067, +0.160]
+       seeds, both: contrastive 0.427, 0.431, 0.441; autoencoder 0.466, 0.477, 0.348; image 0.510
+Described, lesion load's own part
+  512 units, both: contrastive 0.443, autoencoder 0.384, delta +0.058 [-0.063, +0.152]: no clear difference
+  512 units, one : contrastive 0.368, autoencoder 0.175, delta +0.193 [+0.125, +0.247]
+       seeds, both: contrastive 0.443, 0.373, 0.465; autoencoder 0.335, 0.459, 0.384; image 0.423
+  256 units, both: contrastive 0.364, autoencoder 0.380, delta -0.017 [-0.107, +0.084]: no clear difference
+  256 units, one : contrastive 0.290, autoencoder 0.156, delta +0.134 [+0.071, +0.210]
+       seeds, both: contrastive 0.364, 0.312, 0.402; autoencoder 0.380, 0.239, 0.390; image 0.423
+  128 units, both: contrastive 0.364, autoencoder 0.355, delta +0.008 [-0.104, +0.105]: no clear difference
+  128 units, one : contrastive 0.308, autoencoder 0.172, delta +0.136 [+0.066, +0.221]
+       seeds, both: contrastive 0.364, 0.333, 0.373; autoencoder 0.389, 0.355, 0.220; image 0.423
+Described, right lateral ventricle
+  512 units, both: contrastive 0.816, autoencoder 0.824, delta -0.007 [-0.049, +0.018]: no clear difference
+  512 units, one : contrastive 0.812, autoencoder 0.803, delta +0.008 [-0.036, +0.036]
+       seeds, both: contrastive 0.800, 0.820, 0.816; autoencoder 0.824, 0.823, 0.836; image 0.795
+  256 units, both: contrastive 0.818, autoencoder 0.829, delta -0.011 [-0.040, +0.012]: no clear difference
+  256 units, one : contrastive 0.817, autoencoder 0.813, delta +0.003 [-0.018, +0.023]
+       seeds, both: contrastive 0.809, 0.822, 0.818; autoencoder 0.823, 0.829, 0.838; image 0.795
+  128 units, both: contrastive 0.815, autoencoder 0.819, delta -0.005 [-0.035, +0.019]: no clear difference
+  128 units, one : contrastive 0.814, autoencoder 0.792, delta +0.022 [-0.001, +0.036]
+       seeds, both: contrastive 0.811, 0.815, 0.821; autoencoder 0.819, 0.836, 0.801; image 0.795
+ACROSS WIDTHS: width does not change the answer
+Described, mean over 192 measures (whole), 512 units, both: contrastive 0.273, autoencoder 0.283, delta -0.011 [-0.026, +0.003]
+Described, mean over 192 measures (whole), 512 units, one: contrastive 0.285, autoencoder 0.247, delta +0.038 [+0.019, +0.057]
+Described, mean over 192 measures (whole), 256 units, both: contrastive 0.272, autoencoder 0.269, delta +0.003 [-0.017, +0.020]
+Described, mean over 192 measures (whole), 256 units, one: contrastive 0.280, autoencoder 0.236, delta +0.045 [+0.024, +0.067]
+Described, mean over 192 measures (whole), 128 units, both: contrastive 0.274, autoencoder 0.268, delta +0.005 [-0.008, +0.019]
+Described, mean over 192 measures (whole), 128 units, one: contrastive 0.269, autoencoder 0.233, delta +0.037 [+0.020, +0.053]
+Described, mean over 37 measures (own), 512 units, both: contrastive 0.229, autoencoder 0.226, delta +0.002 [-0.016, +0.022]
+Described, mean over 37 measures (own), 512 units, one: contrastive 0.233, autoencoder 0.189, delta +0.044 [+0.027, +0.060]
+Described, mean over 37 measures (own), 256 units, both: contrastive 0.224, autoencoder 0.210, delta +0.014 [-0.006, +0.035]
+Described, mean over 37 measures (own), 256 units, one: contrastive 0.217, autoencoder 0.177, delta +0.040 [+0.028, +0.058]
+Described, mean over 37 measures (own), 128 units, both: contrastive 0.230, autoencoder 0.211, delta +0.019 [+0.000, +0.043]
+Described, mean over 37 measures (own), 128 units, one: contrastive 0.217, autoencoder 0.172, delta +0.045 [+0.026, +0.063]
+Described, mean of 192 measures, 512 units: each at its best way 0.302 / 0.285, +0.017 [+0.001, +0.037]; contrastive one scan - autoencoder both +0.001 [-0.017, +0.019]; against 512: contrastive +0.000 [+0.000, +0.000], autoencoder +0.000 [+0.000, +0.000], lead +0.000 [+0.000, +0.000]
+Described, mean of 192 measures, 256 units: each at its best way 0.298 / 0.271, +0.027 [+0.007, +0.051]; contrastive one scan - autoencoder both +0.011 [-0.012, +0.034]; against 512: contrastive -0.000 [-0.007, +0.005], autoencoder -0.014 [-0.021, -0.006], lead +0.014 [+0.001, +0.024]
+Described, mean of 192 measures, 128 units: each at its best way 0.285 / 0.270, +0.016 [+0.002, +0.032]; contrastive one scan - autoencoder both +0.001 [-0.016, +0.016]; against 512: contrastive +0.001 [-0.005, +0.007], autoencoder -0.015 [-0.021, -0.010], lead +0.016 [+0.008, +0.025]
+Described, lesion load, 512 units: each at its best way 0.645 / 0.585, +0.060 [-0.007, +0.129]; contrastive one scan - autoencoder both -0.041 [-0.104, +0.026]; against 512: contrastive +0.000 [+0.000, +0.000], autoencoder +0.000 [+0.000, +0.000], lead +0.000 [+0.000, +0.000]
+Described, lesion load, 256 units: each at its best way 0.574 / 0.583, -0.009 [-0.067, +0.064]; contrastive one scan - autoencoder both -0.088 [-0.150, -0.019]; against 512: contrastive -0.071 [-0.112, -0.028], autoencoder -0.002 [-0.066, +0.042], lead -0.069 [-0.128, +0.017]
+Described, lesion load, 128 units: each at its best way 0.576 / 0.577, -0.001 [-0.072, +0.068]; contrastive one scan - autoencoder both -0.073 [-0.150, -0.007]; against 512: contrastive -0.103 [-0.146, -0.036], autoencoder -0.008 [-0.059, +0.042], lead -0.096 [-0.153, -0.008]
+Described, UC Davis volume, 512 units: each at its best way 0.488 / 0.449, +0.039 [-0.011, +0.093]; contrastive one scan - autoencoder both -0.055 [-0.105, -0.004]; against 512: contrastive +0.000 [+0.000, +0.000], autoencoder +0.000 [+0.000, +0.000], lead +0.000 [+0.000, +0.000]
+Described, UC Davis volume, 256 units: each at its best way 0.481 / 0.468, +0.013 [-0.043, +0.067]; contrastive one scan - autoencoder both -0.099 [-0.147, -0.040]; against 512: contrastive -0.006 [-0.055, +0.029], autoencoder +0.019 [-0.029, +0.046], lead -0.025 [-0.071, +0.028]
+Described, UC Davis volume, 128 units: each at its best way 0.460 / 0.466, -0.006 [-0.060, +0.052]; contrastive one scan - autoencoder both -0.081 [-0.135, -0.017]; against 512: contrastive -0.057 [-0.096, -0.011], autoencoder +0.018 [-0.029, +0.042], lead -0.074 [-0.114, -0.006]

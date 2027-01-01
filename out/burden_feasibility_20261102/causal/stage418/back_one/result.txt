@@ -1,0 +1,88 @@
+ATTEMPT E1 (one layer, three levels), first draw: HOLDS; T1 0.459, FLAIR 0.824; training adds to T1? YES: +0.255 [+0.224, +0.286]; FLAIR +0.147 [+0.127, +0.170]
+ATTEMPT E2 (one layer, equal spread), first draw: IN PART; T1 0.291, FLAIR 0.802; training adds to T1? YES: +0.173 [+0.132, +0.210]; FLAIR +0.122 [+0.099, +0.149]
+people 1121+431; D1 again, gap 0.00000
+  one layer, equal spread, no crowd s1: T1 0.202, FLAIR 0.771
+  one layer, equal spread, no crowd s2: T1 0.105, FLAIR 0.778
+  one layer, equal spread, no crowd s3: T1 0.143, FLAIR 0.773
+  one layer, equal spread, start s1: T1 0.133, FLAIR 0.666
+  one layer, equal spread, start s2: T1 0.151, FLAIR 0.676
+  one layer, equal spread, start s3: T1 0.070, FLAIR 0.697
+  one layer, equal spread s1: T1 0.296, FLAIR 0.799
+  one layer, equal spread s2: T1 0.293, FLAIR 0.803
+  one layer, equal spread s3: T1 0.284, FLAIR 0.803
+  one layer, three levels, no crowd s1: T1 0.286, FLAIR 0.809
+  one layer, three levels, no crowd s2: T1 0.241, FLAIR 0.756
+  one layer, three levels, no crowd s3: T1 0.299, FLAIR 0.771
+  one layer, three levels, start s1: T1 0.204, FLAIR 0.700
+  one layer, three levels, start s2: T1 0.181, FLAIR 0.679
+  one layer, three levels, start s3: T1 0.227, FLAIR 0.652
+  one layer, three levels s1: T1 0.460, FLAIR 0.841
+  one layer, three levels s2: T1 0.462, FLAIR 0.806
+  one layer, three levels s3: T1 0.456, FLAIR 0.823
+  three levels, loudest 512: T1 0.554, FLAIR 0.853
+  one layer, three levels s1: {"loss, first and last 100 steps": [3.3841917943954467, 0.9474876794219017], "right partner of 32, new people": 0.9759615384615384, "right partner of all new people": 0.9280742406845093, "directions": [5.946604121167857, 6.929145683656925], "factor": 40.110992431640625}
+  one layer, three levels s2: {"loss, first and last 100 steps": [3.328917863368988, 0.8753492391109466], "right partner of 32, new people": 0.9879807692307693, "right partner of all new people": 0.9373549818992615, "directions": [8.682862898350535, 8.181632141024313], "factor": 36.3062629699707}
+  one layer, three levels s3: {"loss, first and last 100 steps": [3.325752441883087, 0.8681017696857453], "right partner of 32, new people": 0.9831730769230769, "right partner of all new people": 0.9489558935165405, "directions": [7.09536841641745, 7.289723916493011], "factor": 39.92889404296875}
+  one layer, three levels, no crowd s1: {"loss, first and last 100 steps": [0.5507476344332098, 0.0004575638093319867], "right partner of 32, new people": 0.9555288461538461, "right partner of all new people": 0.8341066837310791, "directions": [1.8014794508637912, 1.8948077859803223], "factor": 100.0}
+  one layer, three levels, no crowd s2: {"loss, first and last 100 steps": [0.45962655392475427, 0.00023262730676833597], "right partner of 32, new people": 0.9471153846153846, "right partner of all new people": 0.8085846900939941, "directions": [2.462181531634705, 2.8554681196743514], "factor": 100.0}
+  one layer, three levels, no crowd s3: {"loss, first and last 100 steps": [0.5316894374974072, 0.000747753845985244], "right partner of 32, new people": 0.9495192307692307, "right partner of all new people": 0.8178654313087463, "directions": [1.9286158293255466, 1.989883106049819], "factor": 100.0}
+  one layer, equal spread s1: {"loss, first and last 100 steps": [3.4040151834487915, 0.7022907909750938], "right partner of 32, new people": 0.9747596153846154, "right partner of all new people": 0.9060324430465698, "directions": [6.532488930291761, 8.993986329048692], "factor": 40.6628303527832}
+  one layer, equal spread s2: {"loss, first and last 100 steps": [3.3217560982704164, 0.6158707456290722], "right partner of 32, new people": 0.9723557692307693, "right partner of all new people": 0.9222737550735474, "directions": [12.489051554981428, 13.79503380745174], "factor": 39.40346145629883}
+  one layer, equal spread s3: {"loss, first and last 100 steps": [3.3402000403404237, 0.6418183544278144], "right partner of 32, new people": 0.9711538461538461, "right partner of all new people": 0.9280742406845093, "directions": [9.032373994381187, 9.888720702710655], "factor": 43.84835433959961}
+  one layer, equal spread, no crowd s1: {"loss, first and last 100 steps": [0.5129901530966162, 0.0003053825245032726], "right partner of 32, new people": 0.9567307692307693, "right partner of all new people": 0.7981438636779785, "directions": [2.1315294447988884, 2.6951923889434846], "factor": 100.0}
+  one layer, equal spread, no crowd s2: {"loss, first and last 100 steps": [0.4524979082122445, 0.0002941866885487343], "right partner of 32, new people": 0.9495192307692307, "right partner of all new people": 0.7888630628585815, "directions": [3.537051310792699, 4.575222753754626], "factor": 89.40754699707031}
+  one layer, equal spread, no crowd s3: {"loss, first and last 100 steps": [0.5592866309545934, 0.0005458088283683082], "right partner of 32, new people": 0.9254807692307693, "right partner of all new people": 0.7969837188720703, "directions": [2.120769859848021, 2.472940511259154], "factor": 100.0}
+ATTEMPT E1 (one layer, three levels), FRESH DRAW 8 mm: CONFIRMED; T1 0.412, FLAIR 0.793; training adds to T1? YES: +0.264 [+0.225, +0.301]; FLAIR +0.145 [+0.126, +0.164]
+ATTEMPT E2 (one layer, equal spread), FRESH DRAW 8 mm: NOT CONFIRMED (IN PART); T1 0.235, FLAIR 0.774; training adds to T1? YES: +0.187 [+0.147, +0.225]; FLAIR +0.140 [+0.118, +0.166]
+  fine alone, predict other 128: T1 0.646, FLAIR 0.896
+  fine alone, predict other 512: T1 0.646, FLAIR 0.875
+  one layer, equal spread, start s1: T1 0.068, FLAIR 0.614
+  one layer, equal spread, start s2: T1 0.026, FLAIR 0.656
+  one layer, equal spread, start s3: T1 0.049, FLAIR 0.630
+  one layer, equal spread s1: T1 0.226, FLAIR 0.769
+  one layer, equal spread s2: T1 0.258, FLAIR 0.787
+  one layer, equal spread s3: T1 0.221, FLAIR 0.764
+  one layer, three levels, start s1: T1 0.164, FLAIR 0.671
+  one layer, three levels, start s2: T1 0.131, FLAIR 0.635
+  one layer, three levels, start s3: T1 0.149, FLAIR 0.640
+  one layer, three levels s1: T1 0.414, FLAIR 0.808
+  one layer, three levels s2: T1 0.408, FLAIR 0.785
+  one layer, three levels s3: T1 0.415, FLAIR 0.787
+  scan: T1 0.523, FLAIR 0.793
+  three levels, loudest 512: T1 0.470, FLAIR 0.838
+ATTEMPT E1 (one layer, three levels), described draw 5 mm: can't tell; T1 -0.024, FLAIR 0.156; training adds to T1? NOT SHOWN: -0.025 [-0.056, +0.005]; FLAIR +0.014 [-0.029, +0.050]
+ATTEMPT E2 (one layer, equal spread), described draw 5 mm: can't tell; T1 -0.020, FLAIR 0.127; training adds to T1? NOT SHOWN: -0.016 [-0.033, +0.001]; FLAIR -0.005 [-0.032, +0.017]
+  fine alone, predict other 128: T1 0.106, FLAIR 0.571
+  fine alone, predict other 512: T1 0.185, FLAIR 0.679
+  one layer, equal spread, start s1: T1 -0.004, FLAIR 0.138
+  one layer, equal spread, start s2: T1 -0.003, FLAIR 0.116
+  one layer, equal spread, start s3: T1 -0.006, FLAIR 0.141
+  one layer, equal spread s1: T1 -0.009, FLAIR 0.120
+  one layer, equal spread s2: T1 -0.015, FLAIR 0.129
+  one layer, equal spread s3: T1 -0.036, FLAIR 0.131
+  one layer, three levels, start s1: T1 -0.001, FLAIR 0.141
+  one layer, three levels, start s2: T1 -0.002, FLAIR 0.156
+  one layer, three levels, start s3: T1 0.007, FLAIR 0.128
+  one layer, three levels s1: T1 -0.023, FLAIR 0.112
+  one layer, three levels s2: T1 -0.028, FLAIR 0.172
+  one layer, three levels s3: T1 -0.021, FLAIR 0.184
+  scan: T1 0.124, FLAIR 0.428
+  three levels, loudest 512: T1 0.002, FLAIR 0.405
+ATTEMPT E1 (one layer, three levels), described draw 10 mm: HOLDS; T1 0.577, FLAIR 0.826; training adds to T1? YES: +0.188 [+0.160, +0.215]; FLAIR +0.074 [+0.056, +0.095]
+ATTEMPT E2 (one layer, equal spread), described draw 10 mm: HOLDS; T1 0.418, FLAIR 0.813; training adds to T1? YES: +0.241 [+0.211, +0.272]; FLAIR +0.050 [+0.035, +0.068]
+  fine alone, predict other 128: T1 0.737, FLAIR 0.876
+  fine alone, predict other 512: T1 0.701, FLAIR 0.844
+  one layer, equal spread, start s1: T1 0.196, FLAIR 0.753
+  one layer, equal spread, start s2: T1 0.189, FLAIR 0.764
+  one layer, equal spread, start s3: T1 0.145, FLAIR 0.773
+  one layer, equal spread s1: T1 0.426, FLAIR 0.811
+  one layer, equal spread s2: T1 0.443, FLAIR 0.808
+  one layer, equal spread s3: T1 0.385, FLAIR 0.822
+  one layer, three levels, start s1: T1 0.387, FLAIR 0.759
+  one layer, three levels, start s2: T1 0.387, FLAIR 0.743
+  one layer, three levels, start s3: T1 0.393, FLAIR 0.752
+  one layer, three levels s1: T1 0.579, FLAIR 0.828
+  one layer, three levels s2: T1 0.598, FLAIR 0.831
+  one layer, three levels s3: T1 0.552, FLAIR 0.818
+  scan: T1 0.645, FLAIR 0.811
+  three levels, loudest 512: T1 0.639, FLAIR 0.830

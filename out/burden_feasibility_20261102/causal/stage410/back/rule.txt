@@ -1,0 +1,18 @@
+STAGE 410: DOES NOT HOLD
+structures whose own part some trained network's code tells (reading .10 or more): 4 of 10 (2 needed)
+forecast against reading over 40 points: r 0.699 [0.562, 0.789] (.70 needed), average gap 0.077 [0.067, 0.094] (.10 allowed, and less than the 0.127 of giving every structure the average reading), forecast minus reading -0.013
+chance of such an r when structures are shuffled: 0.0000 (below .05 needed)
+same side of .10: 34 of 40
+order of the structures: forecast 0.69, how strongly the picture changes 0.68
+contrastive: r 0.65, gap 0.109
+  T1, forecast/reading: lateral ventricles 0.84/0.49, temporal horns 0.00/0.09, third ventricle 0.03/0.39, fourth ventricle 0.12/0.45, thalamus 0.00/-0.01, caudate 0.00/-0.01, putamen 0.00/-0.01, pallidum 0.00/-0.02, hippocampus 0.00/-0.02, amygdala 0.00/-0.02
+  FLAIR, forecast/reading: lateral ventricles 0.59/0.41, temporal horns 0.00/0.10, third ventricle 0.00/0.23, fourth ventricle 0.04/0.44, thalamus 0.00/-0.01, caudate 0.00/0.00, putamen 0.00/-0.01, pallidum 0.00/-0.02, hippocampus 0.00/-0.02, amygdala 0.00/-0.01
+autoencoder: r 0.88, gap 0.045
+  T1, forecast/reading: lateral ventricles 0.49/0.30, temporal horns 0.00/-0.01, third ventricle 0.00/-0.00, fourth ventricle 0.00/0.11, thalamus 0.00/-0.02, caudate 0.00/-0.01, putamen 0.00/-0.01, pallidum 0.00/-0.02, hippocampus 0.00/-0.02, amygdala 0.00/-0.00
+  FLAIR, forecast/reading: lateral ventricles 0.48/0.31, temporal horns 0.00/0.03, third ventricle 0.00/-0.08, fourth ventricle 0.00/0.16, thalamus 0.00/-0.01, caudate 0.00/-0.03, putamen 0.00/-0.01, pallidum 0.00/-0.02, hippocampus 0.00/-0.02, amygdala 0.00/-0.01
+untrained: r 0.98, gap 0.021
+  T1, forecast/reading: lateral ventricles 0.20/0.08, temporal horns 0.00/-0.00, third ventricle 0.00/-0.01, fourth ventricle 0.00/-0.01, thalamus 0.00/-0.01, caudate 0.00/-0.01, putamen 0.00/-0.01, pallidum 0.00/-0.02, hippocampus 0.00/-0.02, amygdala 0.00/-0.01
+  FLAIR, forecast/reading: lateral ventricles 0.18/0.06, temporal horns 0.00/-0.00, third ventricle 0.00/-0.01, fourth ventricle 0.00/-0.01, thalamus 0.00/-0.01, caudate 0.00/-0.01, putamen 0.00/-0.01, pallidum 0.00/-0.02, hippocampus 0.00/-0.01, amygdala 0.00/-0.01
+patterns: r 0.99, gap 0.028
+  T1, forecast/reading: lateral ventricles 0.27/0.13, temporal horns 0.00/-0.01, third ventricle 0.00/-0.02, fourth ventricle 0.00/-0.03, thalamus 0.00/-0.01, caudate 0.00/-0.01, putamen 0.00/-0.01, pallidum 0.00/-0.02, hippocampus 0.00/-0.01, amygdala 0.00/-0.01
+  FLAIR, forecast/reading: lateral ventricles 0.29/0.13, temporal horns 0.00/-0.01, third ventricle 0.00/-0.01, fourth ventricle 0.00/-0.02, thalamus 0.00/-0.01, caudate 0.00/-0.02, putamen 0.00/-0.01, pallidum 0.00/-0.03, hippocampus 0.00/-0.02, amygdala 0.00/-0.01

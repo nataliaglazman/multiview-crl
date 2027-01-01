@@ -1,0 +1,482 @@
+People: 1121 trained on, 431 new. Not made: nothing
+CHECKS
+  repeats earlier stages within 4.0e-07: passes
+  people shuffled: agreement -0.104 to -0.070: passes
+  reads and graph scores repeat the saved ones within 1.0e-12: passes
+
+THE RULE: agreement over components 1-20, contrastive minus autoencoder
+  2 mm, end: 0.971 (0.969 to 0.972) against 0.975 (0.975 to 0.976); gap -0.004 [-0.005, -0.004]; ranges apart: NO DIFFERENCE THAT COUNTS
+  1 mm, end: 0.969 (0.968 to 0.971) against 0.974 (0.972 to 0.975); gap -0.005 [-0.005, -0.004]; ranges apart: NO DIFFERENCE THAT COUNTS
+
+DESCRIBED FROM HERE ON. Median over pairs of runs (lowest to highest)
+
+1. Agreement by band, kernel | ridge | share of the code's variance
+  Se 2 mm contrastive, end
+    1-20    0.971 (0.969 to 0.972) | 0.971 | 0.447
+    1-5     0.975 (0.975 to 0.979) | 0.975 | 0.140
+    6-10    0.974 (0.973 to 0.975) | 0.974 | 0.116
+    11-20   0.966 (0.965 to 0.969) | 0.966 | 0.193
+    21-50   0.943 (0.940 to 0.945) | 0.943 | 0.378
+    51-100  0.852 (0.846 to 0.857) | 0.850 | 0.158
+    whole code, by variance 0.943 (0.940 to 0.944) | 0.943; linear CKA 0.925 (0.923 to 0.927), new people 0.921 (0.921 to 0.922); effective directions 62
+    of the first 100 directions, shared at .5: 99 (99 to 100), at .9: 64 (63 to 65); components one by one: 100 (100 to 100), 60 (58 to 62)
+  Qe 2 mm autoencoder, end
+    1-20    0.975 (0.975 to 0.976) | 0.975 | 0.496
+    1-5     0.983 (0.982 to 0.984) | 0.983 | 0.241
+    6-10    0.977 (0.976 to 0.978) | 0.976 | 0.114
+    11-20   0.971 (0.971 to 0.972) | 0.970 | 0.142
+    21-50   0.937 (0.936 to 0.937) | 0.935 | 0.216
+    51-100  0.850 (0.847 to 0.851) | 0.844 | 0.153
+    whole code, by variance 0.890 (0.887 to 0.892) | 0.885; linear CKA 0.960 (0.959 to 0.960), new people 0.958 (0.958 to 0.959); effective directions 49
+    of the first 100 directions, shared at .5: 100 (100 to 100), at .9: 60 (59 to 61); components one by one: 100 (100 to 100), 55 (53 to 57)
+  R1e 1 mm contrastive, end
+    1-20    0.969 (0.968 to 0.971) | 0.969 | 0.452
+    1-5     0.976 (0.976 to 0.979) | 0.976 | 0.143
+    6-10    0.972 (0.971 to 0.973) | 0.972 | 0.116
+    11-20   0.964 (0.963 to 0.966) | 0.964 | 0.194
+    21-50   0.939 (0.938 to 0.942) | 0.938 | 0.384
+    51-100  0.843 (0.834 to 0.844) | 0.841 | 0.151
+    whole code, by variance 0.940 (0.935 to 0.943) | 0.940; linear CKA 0.920 (0.913 to 0.928), new people 0.914 (0.910 to 0.922); effective directions 61
+    of the first 100 directions, shared at .5: 100 (99 to 100), at .9: 61 (60 to 63); components one by one: 100 (100 to 100), 58 (56 to 60)
+  P1e 1 mm autoencoder, end
+    1-20    0.974 (0.972 to 0.975) | 0.973 | 0.431
+    1-5     0.983 (0.983 to 0.985) | 0.983 | 0.196
+    6-10    0.977 (0.976 to 0.977) | 0.976 | 0.104
+    11-20   0.968 (0.966 to 0.969) | 0.967 | 0.137
+    21-50   0.927 (0.925 to 0.928) | 0.924 | 0.223
+    51-100  0.824 (0.816 to 0.829) | 0.817 | 0.174
+    whole code, by variance 0.854 (0.844 to 0.858) | 0.849; linear CKA 0.951 (0.951 to 0.952), new people 0.951 (0.951 to 0.952); effective directions 68
+    of the first 100 directions, shared at .5: 100 (100 to 100), at .9: 54 (52 to 54); components one by one: 100 (100 to 100), 48 (46 to 49)
+  S 2 mm contrastive, its best step
+    1-20    0.975 (0.967 to 0.977) | 0.974 | 0.512
+    1-5     0.982 (0.976 to 0.984) | 0.982 | 0.170
+    6-10    0.979 (0.974 to 0.980) | 0.978 | 0.133
+    11-20   0.969 (0.960 to 0.973) | 0.968 | 0.218
+    21-50   0.935 (0.926 to 0.950) | 0.934 | 0.380
+    51-100  0.796 (0.785 to 0.832) | 0.793 | 0.094
+    whole code, by variance 0.953 (0.936 to 0.955) | 0.952; linear CKA 0.903 (0.895 to 0.929), new people 0.909 (0.904 to 0.926); effective directions 52
+    of the first 100 directions, shared at .5: 97 (97 to 98), at .9: 58 (53 to 66); components one by one: 100 (100 to 100), 54 (49 to 61)
+  Qt 2 mm autoencoder, same step
+    1-20    0.981 (0.976 to 0.983) | 0.980 | 0.607
+    1-5     0.988 (0.984 to 0.993) | 0.988 | 0.298
+    6-10    0.981 (0.975 to 0.984) | 0.981 | 0.136
+    11-20   0.976 (0.974 to 0.977) | 0.975 | 0.173
+    21-50   0.945 (0.935 to 0.948) | 0.943 | 0.221
+    51-100  0.858 (0.836 to 0.870) | 0.852 | 0.112
+    whole code, by variance 0.938 (0.919 to 0.973) | 0.935; linear CKA 0.951 (0.946 to 0.968), new people 0.953 (0.949 to 0.966); effective directions 33
+    of the first 100 directions, shared at .5: 100 (100 to 100), at .9: 65 (60 to 68); components one by one: 100 (100 to 100), 62 (52 to 65)
+  R1 1 mm contrastive, its best step
+    1-20    0.973 (0.970 to 0.975) | 0.973 | 0.509
+    1-5     0.980 (0.974 to 0.982) | 0.980 | 0.162
+    6-10    0.977 (0.975 to 0.978) | 0.977 | 0.131
+    11-20   0.969 (0.965 to 0.971) | 0.969 | 0.216
+    21-50   0.944 (0.938 to 0.946) | 0.943 | 0.388
+    51-100  0.819 (0.807 to 0.830) | 0.818 | 0.093
+    whole code, by variance 0.949 (0.942 to 0.951) | 0.948; linear CKA 0.930 (0.919 to 0.932), new people 0.930 (0.920 to 0.930); effective directions 52
+    of the first 100 directions, shared at .5: 98 (98 to 99), at .9: 62 (60 to 63); components one by one: 100 (100 to 100), 58 (56 to 60)
+  P1t 1 mm autoencoder, same step
+    1-20    0.977 (0.975 to 0.979) | 0.976 | 0.533
+    1-5     0.986 (0.984 to 0.988) | 0.986 | 0.233
+    6-10    0.979 (0.978 to 0.981) | 0.978 | 0.130
+    11-20   0.971 (0.969 to 0.975) | 0.970 | 0.170
+    21-50   0.934 (0.930 to 0.939) | 0.931 | 0.240
+    51-100  0.835 (0.827 to 0.846) | 0.829 | 0.141
+    whole code, by variance 0.914 (0.883 to 0.924) | 0.910; linear CKA 0.955 (0.954 to 0.958), new people 0.955 (0.953 to 0.958); effective directions 48
+    of the first 100 directions, shared at .5: 100 (100 to 100), at .9: 56 (55 to 60); components one by one: 100 (100 to 100), 52 (49 to 55)
+  U1 1 mm untrained
+    1-20    0.463 (0.431 to 0.619) | 0.456 | 0.299
+    1-5     0.784 (0.740 to 0.863) | 0.778 | 0.172
+    6-10    0.517 (0.487 to 0.681) | 0.503 | 0.055
+    11-20   0.294 (0.236 to 0.470) | 0.290 | 0.072
+    21-50   0.038 (0.033 to 0.161) | 0.058 | 0.138
+    51-100  -0.046 (-0.066 to 0.000) | -0.016 | 0.156
+    whole code, by variance 0.134 (0.063 to 0.219) | 0.159; linear CKA 0.611 (0.581 to 0.792), new people 0.589 (0.560 to 0.783); effective directions 94
+    of the first 100 directions, shared at .5: 11 (11 to 18), at .9: 1 (1 to 3); components one by one: 8 (7 to 15), 1 (0 to 1)
+  E512 stage 251 contrastive (check)
+    1-20    0.917 (0.912 to 0.919) | 0.916 | 0.373
+    1-5     0.913 (0.905 to 0.927) | 0.911 | 0.126
+    6-10    0.928 (0.921 to 0.930) | 0.927 | 0.090
+    11-20   0.914 (0.908 to 0.917) | 0.913 | 0.155
+    21-50   0.873 (0.861 to 0.875) | 0.871 | 0.342
+    51-100  0.762 (0.739 to 0.765) | 0.759 | 0.244
+    whole code, by variance 0.851 (0.839 to 0.852) | 0.848; linear CKA 0.845 (0.842 to 0.848), new people 0.834 (0.826 to 0.835); effective directions 77
+    of the first 100 directions, shared at .5: 99 (98 to 100), at .9: 33 (30 to 34); components one by one: 100 (100 to 100), 22 (18 to 24)
+  c512 stage 150 contrastive (check)
+    1-20    0.605 (0.593 to 0.615) | 0.585 | 0.512
+    1-5     0.706 (0.685 to 0.731) | 0.690 | 0.169
+    6-10    0.615 (0.608 to 0.631) | 0.598 | 0.130
+    11-20   0.546 (0.533 to 0.568) | 0.527 | 0.213
+    21-50   0.351 (0.343 to 0.369) | 0.316 | 0.378
+    51-100  0.060 (0.055 to 0.064) | 0.034 | 0.112
+    whole code, by variance 0.479 (0.465 to 0.489) | 0.455; linear CKA 0.521 (0.510 to 0.525), new people 0.508 (0.501 to 0.512); effective directions 52
+    of the first 100 directions, shared at .5: 29 (29 to 30), at .9: 1 (1 to 1); components one by one: 21 (18 to 24), 0 (0 to 0)
+  R6 1 mm contrastive, end, six runs
+    1-20    0.968 (0.960 to 0.971) | 0.968 | 0.454
+    1-5     0.975 (0.969 to 0.980) | 0.975 | 0.146
+    6-10    0.971 (0.963 to 0.974) | 0.971 | 0.115
+    11-20   0.963 (0.954 to 0.967) | 0.963 | 0.193
+    21-50   0.938 (0.917 to 0.945) | 0.937 | 0.383
+    51-100  0.837 (0.790 to 0.849) | 0.835 | 0.151
+    whole code, by variance 0.938 (0.921 to 0.945) | 0.937; linear CKA 0.914 (0.895 to 0.928), new people 0.913 (0.894 to 0.926); effective directions 60
+    of the first 100 directions, shared at .5: 100 (98 to 100), at .9: 60 (50 to 64); components one by one: 100 (100 to 100), 56 (44 to 61)
+  P6 1 mm autoencoder, end, six runs
+    1-20    0.967 (0.948 to 0.975) | 0.966 | 0.437
+    1-5     0.980 (0.969 to 0.985) | 0.979 | 0.197
+    6-10    0.971 (0.957 to 0.977) | 0.970 | 0.104
+    11-20   0.959 (0.932 to 0.969) | 0.958 | 0.138
+    21-50   0.905 (0.820 to 0.928) | 0.901 | 0.223
+    51-100  0.777 (0.655 to 0.829) | 0.767 | 0.174
+    whole code, by variance 0.835 (0.770 to 0.858) | 0.829; linear CKA 0.938 (0.911 to 0.952), new people 0.934 (0.902 to 0.952); effective directions 67
+    of the first 100 directions, shared at .5: 98 (84 to 100), at .9: 48 (35 to 54); components one by one: 100 (100 to 100), 38 (21 to 49)
+  U2 2 mm untrained
+    1-20    0.643 (0.626 to 0.661) | 0.626 | 0.314
+    1-5     0.878 (0.873 to 0.889) | 0.873 | 0.177
+    6-10    0.708 (0.693 to 0.730) | 0.692 | 0.062
+    11-20   0.494 (0.472 to 0.515) | 0.471 | 0.075
+    21-50   0.188 (0.169 to 0.207) | 0.181 | 0.138
+    51-100  0.016 (0.010 to 0.031) | 0.032 | 0.154
+    whole code, by variance 0.232 (0.209 to 0.260) | 0.244; linear CKA 0.802 (0.799 to 0.817), new people 0.797 (0.796 to 0.815); effective directions 87
+    of the first 100 directions, shared at .5: 20 (18 to 20), at .9: 3 (3 to 3); components one by one: 15 (14 to 15), 2 (1 to 2)
+  X Se, people shuffled
+    1-20    -0.074 (-0.077 to -0.070) | -0.052 | 0.447
+    1-5     -0.072 (-0.080 to -0.068) | -0.050 | 0.140
+    6-10    -0.074 (-0.092 to -0.068) | -0.052 | 0.116
+    11-20   -0.073 (-0.077 to -0.066) | -0.050 | 0.193
+    21-50   -0.074 (-0.077 to -0.071) | -0.050 | 0.378
+    51-100  -0.071 (-0.077 to -0.070) | -0.047 | 0.158
+    whole code, by variance -0.074 (-0.075 to -0.073) | -0.050; linear CKA 0.038 (0.037 to 0.039), new people -0.000 (-0.005 to 0.007); effective directions 62
+    of the first 100 directions, shared at .5: 0 (0 to 0), at .9: 0 (0 to 0); components one by one: 0 (0 to 0), 0 (0 to 0)
+  Y Qe, people shuffled
+    1-20    -0.100 (-0.104 to -0.096) | -0.060 | 0.496
+    1-5     -0.097 (-0.107 to -0.089) | -0.057 | 0.241
+    6-10    -0.097 (-0.101 to -0.085) | -0.060 | 0.114
+    11-20   -0.103 (-0.108 to -0.101) | -0.062 | 0.142
+    21-50   -0.102 (-0.105 to -0.099) | -0.060 | 0.216
+    51-100  -0.100 (-0.101 to -0.097) | -0.059 | 0.153
+    whole code, by variance -0.100 (-0.102 to -0.098) | -0.060; linear CKA 0.030 (0.030 to 0.031), new people -0.000 (-0.001 to 0.002); effective directions 49
+    of the first 100 directions, shared at .5: 0 (0 to 0), at .9: 0 (0 to 0); components one by one: 0 (0 to 0), 0 (0 to 0)
+
+   Gaps, contrastive minus autoencoder
+  2 mm, end
+    1-20                              -0.004 [-0.005, -0.004], ranges apart
+    1-5                               -0.008 [-0.010, -0.006], ranges apart
+    6-10                              -0.003 [-0.004, -0.002], ranges apart
+    11-20                             -0.005 [-0.006, -0.004], ranges apart
+    21-50                             +0.006 [+0.005, +0.008], ranges apart
+    51-100                            +0.002 [-0.001, +0.005], ranges overlap
+    new people                        -0.003 [-0.006, -0.002], ranges apart
+    drop from training to new people  -0.002 [-0.004, +0.000], ranges apart
+    other scan                        +0.260 [+0.255, +0.270], ranges apart
+  1 mm, end
+    1-20                              -0.005 [-0.005, -0.004], ranges apart
+    1-5                               -0.007 [-0.009, -0.005], ranges apart
+    6-10                              -0.005 [-0.006, -0.003], ranges apart
+    11-20                             -0.003 [-0.004, -0.002], ranges apart
+    21-50                             +0.012 [+0.011, +0.014], ranges apart
+    51-100                            +0.019 [+0.016, +0.022], ranges apart
+    new people                        -0.003 [-0.005, -0.001], ranges overlap
+    drop from training to new people  -0.003 [-0.005, -0.000], ranges overlap
+    other scan                        +0.251 [+0.246, +0.260], ranges apart
+  2 mm, best step
+    1-20                              -0.006 [-0.007, -0.005], ranges overlap
+    1-5                               -0.006 [-0.007, -0.005], ranges apart
+    6-10                              -0.003 [-0.004, -0.002], ranges overlap
+    11-20                             -0.007 [-0.008, -0.006], ranges apart
+    21-50                             -0.010 [-0.011, -0.008], ranges overlap
+    51-100                            -0.062 [-0.066, -0.060], ranges apart
+    new people                        -0.004 [-0.006, -0.003], ranges overlap
+    drop from training to new people  -0.005 [-0.006, -0.002], ranges overlap
+    other scan                        +0.263 [+0.258, +0.273], ranges apart
+  1 mm, best step
+    1-20                              -0.003 [-0.004, -0.002], ranges apart
+    1-5                               -0.006 [-0.008, -0.005], ranges apart
+    6-10                              -0.002 [-0.003, -0.001], ranges apart
+    11-20                             -0.002 [-0.003, -0.001], ranges overlap
+    21-50                             +0.010 [+0.009, +0.012], ranges overlap
+    51-100                            -0.016 [-0.019, -0.014], ranges overlap
+    new people                        -0.001 [-0.003, +0.001], ranges overlap
+    drop from training to new people  -0.004 [-0.006, -0.002], ranges apart
+    other scan                        +0.247 [+0.242, +0.256], ranges apart
+  1 mm, end, six runs
+    1-20                              +0.001 [-0.000, +0.002], ranges overlap
+    1-5                               -0.005 [-0.007, -0.003], ranges overlap
+    6-10                              -0.000 [-0.001, +0.001], ranges overlap
+    11-20                             +0.004 [+0.002, +0.005], ranges overlap
+    21-50                             +0.033 [+0.032, +0.035], ranges overlap
+    51-100                            +0.061 [+0.059, +0.065], ranges overlap
+    new people                        +0.005 [+0.003, +0.008], ranges overlap
+    drop from training to new people  -0.006 [-0.008, -0.004], ranges overlap
+    other scan                        +0.257 [+0.253, +0.266], ranges apart
+
+2. The same readout on training people it did not see and on new people
+  Se    1-20: 0.970 -> 0.960; 1-5: 0.974 -> 0.969; 6-10: 0.974 -> 0.967; 11-20: 0.967 -> 0.954; 21-50: 0.941 -> 0.919; 51-100: 0.838 -> 0.789; whole code 0.943 -> 0.930; drop 1-20 0.011 (0.009 to 0.012)
+  Qe    1-20: 0.976 -> 0.963; 1-5: 0.986 -> 0.970; 6-10: 0.979 -> 0.965; 11-20: 0.970 -> 0.964; 21-50: 0.930 -> 0.919; 51-100: 0.820 -> 0.813; whole code 0.869 -> 0.900; drop 1-20 0.013 (0.012 to 0.014)
+  R1e   1-20: 0.969 -> 0.957; 1-5: 0.975 -> 0.970; 6-10: 0.972 -> 0.963; 11-20: 0.965 -> 0.952; 21-50: 0.937 -> 0.911; 51-100: 0.828 -> 0.774; whole code 0.940 -> 0.925; drop 1-20 0.012 (0.011 to 0.014)
+  P1e   1-20: 0.975 -> 0.959; 1-5: 0.987 -> 0.968; 6-10: 0.979 -> 0.966; 11-20: 0.968 -> 0.958; 21-50: 0.922 -> 0.902; 51-100: 0.796 -> 0.772; whole code 0.830 -> 0.873; drop 1-20 0.016 (0.012 to 0.017)
+  S     1-20: 0.973 -> 0.967; 1-5: 0.981 -> 0.977; 6-10: 0.977 -> 0.976; 11-20: 0.967 -> 0.961; 21-50: 0.929 -> 0.917; 51-100: 0.768 -> 0.735; whole code 0.951 -> 0.943; drop 1-20 0.004 (0.004 to 0.009)
+  Qt    1-20: 0.980 -> 0.972; 1-5: 0.989 -> 0.982; 6-10: 0.982 -> 0.972; 11-20: 0.976 -> 0.967; 21-50: 0.940 -> 0.925; 51-100: 0.826 -> 0.813; whole code 0.929 -> 0.935; drop 1-20 0.009 (0.006 to 0.016)
+  R1    1-20: 0.973 -> 0.964; 1-5: 0.979 -> 0.975; 6-10: 0.976 -> 0.972; 11-20: 0.969 -> 0.960; 21-50: 0.942 -> 0.921; 51-100: 0.800 -> 0.754; whole code 0.948 -> 0.937; drop 1-20 0.008 (0.008 to 0.009)
+  P1t   1-20: 0.977 -> 0.965; 1-5: 0.988 -> 0.977; 6-10: 0.980 -> 0.970; 11-20: 0.971 -> 0.962; 21-50: 0.930 -> 0.910; 51-100: 0.810 -> 0.785; whole code 0.902 -> 0.915; drop 1-20 0.012 (0.010 to 0.016)
+  U1    1-20: 0.441 -> 0.421; 1-5: 0.772 -> 0.779; 6-10: 0.494 -> 0.502; 11-20: 0.275 -> 0.247; 21-50: 0.017 -> -0.039; 51-100: -0.072 -> -0.130; whole code 0.127 -> 0.131; drop 1-20 0.022 (0.013 to 0.028)
+  E512  1-20: 0.913 -> 0.885; 1-5: 0.905 -> 0.880; 6-10: 0.926 -> 0.911; 11-20: 0.913 -> 0.882; 21-50: 0.870 -> 0.809; 51-100: 0.739 -> 0.644; whole code 0.846 -> 0.817; drop 1-20 0.030 (0.026 to 0.034)
+  c512  1-20: 0.589 -> 0.541; 1-5: 0.700 -> 0.675; 6-10: 0.611 -> 0.566; 11-20: 0.534 -> 0.493; 21-50: 0.326 -> 0.275; 51-100: 0.011 -> 0.042; whole code 0.465 -> 0.446; drop 1-20 0.048 (0.032 to 0.055)
+  R6    1-20: 0.967 -> 0.955; 1-5: 0.974 -> 0.967; 6-10: 0.971 -> 0.963; 11-20: 0.963 -> 0.950; 21-50: 0.937 -> 0.910; 51-100: 0.822 -> 0.769; whole code 0.937 -> 0.921; drop 1-20 0.013 (0.010 to 0.017)
+  P6    1-20: 0.968 -> 0.950; 1-5: 0.984 -> 0.963; 6-10: 0.975 -> 0.957; 11-20: 0.959 -> 0.947; 21-50: 0.901 -> 0.872; 51-100: 0.746 -> 0.715; whole code 0.808 -> 0.850; drop 1-20 0.018 (0.012 to 0.034)
+  U2    1-20: 0.614 -> 0.597; 1-5: 0.873 -> 0.873; 6-10: 0.678 -> 0.674; 11-20: 0.463 -> 0.443; 21-50: 0.155 -> 0.124; 51-100: -0.020 -> -0.045; whole code 0.221 -> 0.224; drop 1-20 0.019 (0.003 to 0.028)
+  X     1-20: -0.096 -> -0.088; 1-5: -0.097 -> -0.093; 6-10: -0.095 -> -0.090; 11-20: -0.094 -> -0.078; 21-50: -0.101 -> -0.086; 51-100: -0.102 -> -0.096; whole code -0.094 -> -0.084; drop 1-20 -0.008 (-0.024 to 0.003)
+  Y     1-20: -0.121 -> -0.109; 1-5: -0.119 -> -0.107; 6-10: -0.116 -> -0.098; 11-20: -0.121 -> -0.109; 21-50: -0.119 -> -0.116; 51-100: -0.126 -> -0.116; whole code -0.113 -> -0.103; drop 1-20 -0.006 (-0.020 to -0.005)
+
+3. The other scan type, components 1-20 (all people | training | new)
+  Se
+    same scan, another run       0.971 (0.969 to 0.972) | 0.970 | 0.960; 21-50 0.943, 51-100 0.852
+    other scan, another run      0.922 (0.921 to 0.924) | 0.960 | 0.785; 21-50 0.848, 51-100 0.685
+    other scan, same run         0.936 (0.934 to 0.937) | 0.976 | 0.790; 21-50 0.877, 51-100 0.757
+    T1 to FLAIR, another run     0.921 (0.921 to 0.924) | 0.960 | 0.782; 21-50 0.848, 51-100 0.685
+    FLAIR to T1, another run     0.923 (0.921 to 0.924) | 0.961 | 0.788; 21-50 0.848, 51-100 0.687
+    T1 to T1, another run        0.972 (0.970 to 0.973) | 0.972 | 0.961; 21-50 0.945, 51-100 0.857
+    FLAIR to FLAIR, another run  0.970 (0.969 to 0.971) | 0.969 | 0.958; 21-50 0.941, 51-100 0.846
+  Qe
+    same scan, another run       0.975 (0.975 to 0.976) | 0.976 | 0.963; 21-50 0.937, 51-100 0.850
+    other scan, another run      0.662 (0.659 to 0.668) | 0.654 | 0.610; 21-50 0.444, 51-100 0.253
+    other scan, same run         0.662 (0.657 to 0.669) | 0.655 | 0.612; 21-50 0.447, 51-100 0.250
+    T1 to FLAIR, another run     0.694 (0.691 to 0.699) | 0.692 | 0.637; 21-50 0.450, 51-100 0.254
+    FLAIR to T1, another run     0.629 (0.627 to 0.636) | 0.617 | 0.584; 21-50 0.440, 51-100 0.250
+    T1 to T1, another run        0.974 (0.974 to 0.975) | 0.975 | 0.960; 21-50 0.936, 51-100 0.848
+    FLAIR to FLAIR, another run  0.977 (0.976 to 0.978) | 0.977 | 0.966; 21-50 0.938, 51-100 0.851
+  R1e
+    same scan, another run       0.969 (0.968 to 0.971) | 0.969 | 0.957; 21-50 0.939, 51-100 0.843
+    other scan, another run      0.926 (0.924 to 0.927) | 0.960 | 0.806; 21-50 0.857, 51-100 0.700
+    other scan, same run         0.942 (0.941 to 0.942) | 0.980 | 0.812; 21-50 0.891, 51-100 0.778
+    T1 to FLAIR, another run     0.925 (0.923 to 0.927) | 0.959 | 0.803; 21-50 0.857, 51-100 0.698
+    FLAIR to T1, another run     0.926 (0.925 to 0.928) | 0.959 | 0.810; 21-50 0.856, 51-100 0.701
+    T1 to T1, another run        0.970 (0.969 to 0.972) | 0.969 | 0.958; 21-50 0.939, 51-100 0.846
+    FLAIR to FLAIR, another run  0.969 (0.967 to 0.970) | 0.969 | 0.955; 21-50 0.938, 51-100 0.839
+  P1e
+    same scan, another run       0.974 (0.972 to 0.975) | 0.975 | 0.959; 21-50 0.927, 51-100 0.824
+    other scan, another run      0.675 (0.669 to 0.678) | 0.667 | 0.630; 21-50 0.453, 51-100 0.243
+    other scan, same run         0.673 (0.670 to 0.680) | 0.665 | 0.633; 21-50 0.454, 51-100 0.247
+    T1 to FLAIR, another run     0.708 (0.698 to 0.709) | 0.702 | 0.657; 21-50 0.463, 51-100 0.239
+    FLAIR to T1, another run     0.641 (0.640 to 0.648) | 0.632 | 0.603; 21-50 0.443, 51-100 0.247
+    T1 to T1, another run        0.973 (0.972 to 0.974) | 0.974 | 0.959; 21-50 0.925, 51-100 0.818
+    FLAIR to FLAIR, another run  0.974 (0.973 to 0.976) | 0.976 | 0.959; 21-50 0.928, 51-100 0.830
+  S
+    same scan, another run       0.975 (0.967 to 0.977) | 0.973 | 0.967; 21-50 0.935, 51-100 0.796
+    other scan, another run      0.921 (0.914 to 0.925) | 0.952 | 0.803; 21-50 0.812, 51-100 0.595
+    other scan, same run         0.935 (0.923 to 0.936) | 0.974 | 0.807; 21-50 0.861, 51-100 0.709
+    T1 to FLAIR, another run     0.922 (0.913 to 0.927) | 0.952 | 0.802; 21-50 0.811, 51-100 0.601
+    FLAIR to T1, another run     0.921 (0.914 to 0.925) | 0.951 | 0.804; 21-50 0.813, 51-100 0.590
+    T1 to T1, another run        0.975 (0.967 to 0.978) | 0.973 | 0.968; 21-50 0.937, 51-100 0.801
+    FLAIR to FLAIR, another run  0.974 (0.967 to 0.976) | 0.973 | 0.966; 21-50 0.935, 51-100 0.791
+  Qt
+    same scan, another run       0.981 (0.976 to 0.983) | 0.980 | 0.972; 21-50 0.945, 51-100 0.858
+    other scan, another run      0.658 (0.645 to 0.665) | 0.651 | 0.608; 21-50 0.446, 51-100 0.227
+    other scan, same run         0.658 (0.653 to 0.665) | 0.648 | 0.616; 21-50 0.443, 51-100 0.241
+    T1 to FLAIR, another run     0.689 (0.676 to 0.695) | 0.686 | 0.635; 21-50 0.452, 51-100 0.236
+    FLAIR to T1, another run     0.628 (0.614 to 0.634) | 0.619 | 0.582; 21-50 0.441, 51-100 0.234
+    T1 to T1, another run        0.981 (0.975 to 0.984) | 0.981 | 0.971; 21-50 0.945, 51-100 0.860
+    FLAIR to FLAIR, another run  0.981 (0.978 to 0.982) | 0.980 | 0.972; 21-50 0.943, 51-100 0.854
+  R1
+    same scan, another run       0.973 (0.970 to 0.975) | 0.973 | 0.964; 21-50 0.944, 51-100 0.819
+    other scan, another run      0.928 (0.924 to 0.930) | 0.958 | 0.819; 21-50 0.845, 51-100 0.656
+    other scan, same run         0.941 (0.939 to 0.943) | 0.974 | 0.827; 21-50 0.873, 51-100 0.734
+    T1 to FLAIR, another run     0.928 (0.925 to 0.928) | 0.958 | 0.819; 21-50 0.845, 51-100 0.654
+    FLAIR to T1, another run     0.928 (0.924 to 0.932) | 0.958 | 0.820; 21-50 0.846, 51-100 0.657
+    T1 to T1, another run        0.975 (0.971 to 0.976) | 0.974 | 0.966; 21-50 0.946, 51-100 0.829
+    FLAIR to FLAIR, another run  0.973 (0.968 to 0.974) | 0.972 | 0.963; 21-50 0.941, 51-100 0.809
+  P1t
+    same scan, another run       0.977 (0.975 to 0.979) | 0.977 | 0.965; 21-50 0.934, 51-100 0.835
+    other scan, another run      0.681 (0.676 to 0.682) | 0.674 | 0.637; 21-50 0.472, 51-100 0.252
+    other scan, same run         0.681 (0.677 to 0.683) | 0.673 | 0.641; 21-50 0.471, 51-100 0.256
+    T1 to FLAIR, another run     0.713 (0.704 to 0.715) | 0.707 | 0.666; 21-50 0.478, 51-100 0.251
+    FLAIR to T1, another run     0.649 (0.648 to 0.650) | 0.641 | 0.611; 21-50 0.461, 51-100 0.254
+    T1 to T1, another run        0.976 (0.975 to 0.979) | 0.977 | 0.964; 21-50 0.933, 51-100 0.832
+    FLAIR to FLAIR, another run  0.978 (0.975 to 0.980) | 0.978 | 0.966; 21-50 0.934, 51-100 0.837
+  U1
+    same scan, another run       0.463 (0.431 to 0.619) | 0.441 | 0.421; 21-50 0.038, 51-100 -0.046
+    other scan, another run      0.254 (0.238 to 0.331) | 0.234 | 0.216; 21-50 -0.042, 51-100 -0.091
+    other scan, same run         0.381 (0.245 to 0.403) | 0.356 | 0.344; 21-50 0.092, 51-100 0.005
+    T1 to FLAIR, another run     0.271 (0.227 to 0.334) | 0.241 | 0.239; 21-50 -0.030, 51-100 -0.098
+    FLAIR to T1, another run     0.275 (0.212 to 0.332) | 0.259 | 0.219; 21-50 -0.043, 51-100 -0.084
+    T1 to T1, another run        0.480 (0.435 to 0.621) | 0.454 | 0.443; 21-50 0.049, 51-100 -0.035
+    FLAIR to FLAIR, another run  0.451 (0.426 to 0.618) | 0.431 | 0.409; 21-50 0.030, 51-100 -0.057
+  E512
+    same scan, another run       0.917 (0.912 to 0.919) | 0.913 | 0.885; 21-50 0.873, 51-100 0.762
+    other scan, another run      0.835 (0.833 to 0.837) | 0.906 | 0.564; 21-50 0.761, 51-100 0.605
+    other scan, same run         0.886 (0.886 to 0.892) | 0.977 | 0.565; 21-50 0.842, 51-100 0.760
+    T1 to FLAIR, another run     0.835 (0.832 to 0.838) | 0.907 | 0.568; 21-50 0.761, 51-100 0.605
+    FLAIR to T1, another run     0.835 (0.834 to 0.837) | 0.905 | 0.557; 21-50 0.760, 51-100 0.604
+    T1 to T1, another run        0.918 (0.911 to 0.920) | 0.913 | 0.883; 21-50 0.872, 51-100 0.761
+    FLAIR to FLAIR, another run  0.917 (0.912 to 0.920) | 0.912 | 0.885; 21-50 0.873, 51-100 0.762
+  c512
+    same scan, another run       0.605 (0.593 to 0.615) | 0.589 | 0.541; 21-50 0.351, 51-100 0.060
+    other scan, another run      0.562 (0.552 to 0.574) | 0.584 | 0.400; 21-50 0.314, 51-100 0.039
+    other scan, same run         0.798 (0.797 to 0.803) | 0.924 | 0.396; 21-50 0.699, 51-100 0.308
+    T1 to FLAIR, another run     0.560 (0.549 to 0.578) | 0.578 | 0.403; 21-50 0.314, 51-100 0.041
+    FLAIR to T1, another run     0.564 (0.554 to 0.570) | 0.590 | 0.400; 21-50 0.315, 51-100 0.038
+    T1 to T1, another run        0.604 (0.590 to 0.612) | 0.590 | 0.545; 21-50 0.354, 51-100 0.057
+    FLAIR to FLAIR, another run  0.607 (0.597 to 0.618) | 0.590 | 0.540; 21-50 0.349, 51-100 0.063
+  R6
+    same scan, another run       0.968 (0.960 to 0.971) | 0.967 | 0.955; 21-50 0.938, 51-100 0.837
+    other scan, another run      0.925 (0.919 to 0.929) | 0.959 | 0.806; 21-50 0.857, 51-100 0.696
+    other scan, same run         0.942 (0.941 to 0.945) | 0.981 | 0.812; 21-50 0.891, 51-100 0.778
+    T1 to FLAIR, another run     0.925 (0.918 to 0.929) | 0.958 | 0.805; 21-50 0.856, 51-100 0.696
+    FLAIR to T1, another run     0.925 (0.919 to 0.929) | 0.959 | 0.807; 21-50 0.856, 51-100 0.695
+    T1 to T1, another run        0.969 (0.960 to 0.973) | 0.967 | 0.956; 21-50 0.938, 51-100 0.839
+    FLAIR to FLAIR, another run  0.968 (0.959 to 0.970) | 0.967 | 0.954; 21-50 0.938, 51-100 0.836
+  P6
+    same scan, another run       0.967 (0.948 to 0.975) | 0.968 | 0.950; 21-50 0.905, 51-100 0.777
+    other scan, another run      0.668 (0.637 to 0.679) | 0.660 | 0.620; 21-50 0.441, 51-100 0.226
+    other scan, same run         0.672 (0.639 to 0.680) | 0.664 | 0.622; 21-50 0.453, 51-100 0.243
+    T1 to FLAIR, another run     0.698 (0.667 to 0.709) | 0.692 | 0.645; 21-50 0.446, 51-100 0.227
+    FLAIR to T1, another run     0.639 (0.607 to 0.653) | 0.629 | 0.599; 21-50 0.435, 51-100 0.235
+    T1 to T1, another run        0.962 (0.954 to 0.976) | 0.964 | 0.944; 21-50 0.894, 51-100 0.752
+    FLAIR to FLAIR, another run  0.972 (0.937 to 0.976) | 0.973 | 0.956; 21-50 0.919, 51-100 0.810
+  U2
+    same scan, another run       0.643 (0.626 to 0.661) | 0.614 | 0.597; 21-50 0.188, 51-100 0.016
+    other scan, another run      0.337 (0.325 to 0.352) | 0.313 | 0.309; 21-50 0.021, 51-100 -0.069
+    other scan, same run         0.413 (0.392 to 0.436) | 0.398 | 0.372; 21-50 0.152, 51-100 0.050
+    T1 to FLAIR, another run     0.348 (0.332 to 0.366) | 0.319 | 0.327; 21-50 0.020, 51-100 -0.067
+    FLAIR to T1, another run     0.327 (0.316 to 0.339) | 0.308 | 0.292; 21-50 0.022, 51-100 -0.071
+    T1 to T1, another run        0.649 (0.627 to 0.669) | 0.615 | 0.599; 21-50 0.197, 51-100 0.022
+    FLAIR to FLAIR, another run  0.637 (0.624 to 0.658) | 0.612 | 0.594; 21-50 0.179, 51-100 0.011
+  X
+    same scan, another run       -0.074 (-0.077 to -0.070) | -0.096 | -0.088; 21-50 -0.074, 51-100 -0.071
+    other scan, another run      -0.074 (-0.077 to -0.071) | -0.096 | -0.088; 21-50 -0.075, 51-100 -0.071
+    other scan, same run         -0.073 (-0.075 to -0.072) | -0.096 | -0.092; 21-50 -0.074, 51-100 -0.073
+    T1 to FLAIR, another run     -0.073 (-0.077 to -0.071) | -0.095 | -0.082; 21-50 -0.075, 51-100 -0.072
+    FLAIR to T1, another run     -0.075 (-0.079 to -0.071) | -0.097 | -0.094; 21-50 -0.075, 51-100 -0.072
+    T1 to T1, another run        -0.072 (-0.079 to -0.071) | -0.095 | -0.088; 21-50 -0.073, 51-100 -0.072
+    FLAIR to FLAIR, another run  -0.075 (-0.078 to -0.070) | -0.096 | -0.089; 21-50 -0.075, 51-100 -0.073
+  Y
+    same scan, another run       -0.100 (-0.104 to -0.096) | -0.121 | -0.109; 21-50 -0.102, 51-100 -0.100
+    other scan, another run      -0.100 (-0.106 to -0.098) | -0.116 | -0.104; 21-50 -0.100, 51-100 -0.098
+    other scan, same run         -0.101 (-0.103 to -0.101) | -0.120 | -0.107; 21-50 -0.100, 51-100 -0.098
+    T1 to FLAIR, another run     -0.102 (-0.109 to -0.099) | -0.116 | -0.112; 21-50 -0.100, 51-100 -0.100
+    FLAIR to T1, another run     -0.099 (-0.102 to -0.094) | -0.119 | -0.103; 21-50 -0.100, 51-100 -0.096
+    T1 to T1, another run        -0.102 (-0.105 to -0.094) | -0.118 | -0.108; 21-50 -0.105, 51-100 -0.100
+    FLAIR to FLAIR, another run  -0.100 (-0.102 to -0.097) | -0.124 | -0.110; 21-50 -0.098, 51-100 -0.100
+
+4. The outputs, from run to run
+  Se one scan: two runs' predicted measures correlate 0.951 (0.950 to 0.952) (over measures 0.950 (0.931 to 0.989)), differ by 0.204 (0.204 to 0.204) SD
+      R2 of the runs 0.414, 0.416, 0.406, SD 0.0051; one measure: SD 0.0102, largest 0.033 (ST31SA)
+      bias of the runs 0.339, 0.339, 0.342, SD 0.0017; one measure: SD 0.0054, largest 0.014 (ST31SA)
+      graph F1 0.588, 0.590, 0.584, SD 0.0032; links both runs find 0.777 (0.757 to 0.778), by chance 0.046; right links 0.834, wrong links 0.375
+      repeat worst (correlation, R2): ST56CV 0.93, 0.32, ST56SA 0.93, 0.32, ST55CV 0.93, 0.34, ST1SV 0.93, 0.46, ST31SA 0.94, 0.34
+  Se both scans: two runs' predicted measures correlate 0.951 (0.950 to 0.953) (over measures 0.956 (0.904 to 0.987)), differ by 0.194 (0.192 to 0.196) SD
+      R2 of the runs 0.417, 0.411, 0.410, SD 0.0036; one measure: SD 0.0125, largest 0.040 (ST17SV)
+      bias of the runs 0.325, 0.330, 0.332, SD 0.0039; one measure: SD 0.0096, largest 0.026 (ST128SV)
+      graph F1 0.594, 0.608, 0.551, SD 0.0296; links both runs find 0.738 (0.724 to 0.752), by chance 0.043; right links 0.807, wrong links 0.273
+      repeat worst (correlation, R2): ST128SV 0.90, 0.64, ST71SV 0.91, 0.37, ST12SV 0.92, 0.42, ST1SV 0.92, 0.44, ST56CV 0.92, 0.30
+  Qe one scan: two runs' predicted measures correlate 0.958 (0.958 to 0.959) (over measures 0.959 (0.924 to 0.990)), differ by 0.161 (0.161 to 0.162) SD
+      R2 of the runs 0.351, 0.332, 0.339, SD 0.0099; one measure: SD 0.0111, largest 0.032 (ST1SV)
+      bias of the runs 0.368, 0.377, 0.374, SD 0.0048; one measure: SD 0.0071, largest 0.020 (ST18SV)
+      graph F1 0.419, 0.392, 0.411, SD 0.0139; links both runs find 0.695 (0.693 to 0.698), by chance 0.040; right links 0.779, wrong links 0.315
+      repeat worst (correlation, R2): ST107SA 0.92, 0.22, ST94CV 0.93, 0.24, ST31SA 0.93, 0.24, ST9SV 0.93, 0.51, ST116CV 0.93, 0.29
+  Qe both scans: two runs' predicted measures correlate 0.964 (0.964 to 0.965) (over measures 0.965 (0.937 to 0.993)), differ by 0.156 (0.154 to 0.158) SD
+      R2 of the runs 0.399, 0.371, 0.380, SD 0.0139; one measure: SD 0.0163, largest 0.046 (ST56CV)
+      bias of the runs 0.329, 0.345, 0.341, SD 0.0082; one measure: SD 0.0127, largest 0.034 (ST56CV)
+      graph F1 0.542, 0.505, 0.531, SD 0.0187; links both runs find 0.752 (0.740 to 0.752), by chance 0.050; right links 0.814, wrong links 0.400
+      repeat worst (correlation, R2): ST94CV 0.94, 0.29, ST118CV 0.94, 0.27, ST107SA 0.94, 0.25, ST116SA 0.94, 0.29, ST35CV 0.94, 0.30
+  R1e one scan: two runs' predicted measures correlate 0.944 (0.944 to 0.950) (over measures 0.946 (0.919 to 0.990)), differ by 0.217 (0.209 to 0.220) SD
+      R2 of the runs 0.425, 0.413, 0.426, SD 0.0072; one measure: SD 0.0120, largest 0.078 (ST128SV)
+      bias of the runs 0.334, 0.340, 0.333, SD 0.0041; one measure: SD 0.0073, largest 0.044 (ST128SV)
+      graph F1 0.629, 0.599, 0.616, SD 0.0149; links both runs find 0.757 (0.757 to 0.791), by chance 0.044; right links 0.828, wrong links 0.340
+      repeat worst (correlation, R2): ST128SV 0.92, 0.55, ST107SA 0.92, 0.33, ST55CV 0.92, 0.35, ST1SV 0.93, 0.46, ST55SA 0.93, 0.37
+  R1e both scans: two runs' predicted measures correlate 0.940 (0.936 to 0.945) (over measures 0.940 (0.865 to 0.990)), differ by 0.218 (0.211 to 0.230) SD
+      R2 of the runs 0.428, 0.406, 0.421, SD 0.0113; one measure: SD 0.0177, largest 0.066 (ST128SV)
+      bias of the runs 0.321, 0.331, 0.325, SD 0.0049; one measure: SD 0.0109, largest 0.033 (ST128SV)
+      graph F1 0.656, 0.589, 0.621, SD 0.0332; links both runs find 0.728 (0.727 to 0.788), by chance 0.045; right links 0.798, wrong links 0.300
+      repeat worst (correlation, R2): ST128SV 0.86, 0.60, ST107SA 0.88, 0.31, ST31SA 0.90, 0.34, ST55SA 0.91, 0.38, ST56SA 0.91, 0.33
+  P1e one scan: two runs' predicted measures correlate 0.956 (0.954 to 0.957) (over measures 0.957 (0.916 to 0.988)), differ by 0.164 (0.162 to 0.166) SD
+      R2 of the runs 0.351, 0.348, 0.345, SD 0.0032; one measure: SD 0.0075, largest 0.067 (ST128SV)
+      bias of the runs 0.366, 0.368, 0.368, SD 0.0013; one measure: SD 0.0065, largest 0.039 (ST128SV)
+      graph F1 0.472, 0.437, 0.401, SD 0.0354; links both runs find 0.674 (0.669 to 0.699), by chance 0.040; right links 0.744, wrong links 0.326
+      repeat worst (correlation, R2): ST128SV 0.92, 0.36, ST107SA 0.92, 0.25, ST31SA 0.93, 0.26, ST9SV 0.93, 0.51, ST35SA 0.93, 0.31
+  P1e both scans: two runs' predicted measures correlate 0.962 (0.961 to 0.963) (over measures 0.963 (0.916 to 0.994)), differ by 0.161 (0.159 to 0.161) SD
+      R2 of the runs 0.391, 0.390, 0.380, SD 0.0060; one measure: SD 0.0103, largest 0.095 (ST128SV)
+      bias of the runs 0.333, 0.332, 0.339, SD 0.0040; one measure: SD 0.0087, largest 0.059 (ST128SV)
+      graph F1 0.557, 0.531, 0.517, SD 0.0201; links both runs find 0.758 (0.724 to 0.759), by chance 0.045; right links 0.818, wrong links 0.343
+      repeat worst (correlation, R2): ST128SV 0.92, 0.51, ST94CV 0.94, 0.31, ST31SA 0.94, 0.31, ST55CV 0.94, 0.33, ST116SA 0.94, 0.31
+  S one scan: two runs' predicted measures correlate 0.943 (0.941 to 0.950) (over measures 0.945 (0.910 to 0.988)), differ by 0.219 (0.208 to 0.222) SD
+      R2 of the runs 0.409, 0.411, 0.398, SD 0.0073; one measure: SD 0.0122, largest 0.064 (ST128SV)
+      bias of the runs 0.345, 0.344, 0.352, SD 0.0040; one measure: SD 0.0072, largest 0.033 (ST128SV)
+      graph F1 0.585, 0.586, 0.524, SD 0.0350; links both runs find 0.716 (0.707 to 0.747), by chance 0.044; right links 0.793, wrong links 0.317
+      repeat worst (correlation, R2): ST128SV 0.91, 0.53, ST55CV 0.91, 0.33, ST114CV 0.92, 0.30, ST55SA 0.92, 0.36, ST56CV 0.92, 0.31
+  S both scans: two runs' predicted measures correlate 0.933 (0.932 to 0.946) (over measures 0.938 (0.869 to 0.986)), differ by 0.230 (0.208 to 0.232) SD
+      R2 of the runs 0.403, 0.398, 0.394, SD 0.0048; one measure: SD 0.0148, largest 0.058 (ST71SV)
+      bias of the runs 0.335, 0.336, 0.342, SD 0.0038; one measure: SD 0.0090, largest 0.022 (ST127SV)
+      graph F1 0.551, 0.575, 0.515, SD 0.0302; links both runs find 0.707 (0.680 to 0.717), by chance 0.045; right links 0.812, wrong links 0.301
+      repeat worst (correlation, R2): ST56CV 0.87, 0.26, ST128SV 0.87, 0.61, ST71SV 0.89, 0.39, ST55CV 0.89, 0.37, ST114CV 0.90, 0.30
+  Qt one scan: two runs' predicted measures correlate 0.955 (0.951 to 0.962) (over measures 0.957 (0.922 to 0.991)), differ by 0.174 (0.156 to 0.182) SD
+      R2 of the runs 0.350, 0.328, 0.326, SD 0.0134; one measure: SD 0.0165, largest 0.058 (ST17SV)
+      bias of the runs 0.372, 0.385, 0.395, SD 0.0114; one measure: SD 0.0115, largest 0.037 (ST17SV)
+      graph F1 0.409, 0.381, 0.388, SD 0.0146; links both runs find 0.680 (0.674 to 0.694), by chance 0.041; right links 0.757, wrong links 0.356
+      repeat worst (correlation, R2): ST31SA 0.92, 0.21, ST107SA 0.92, 0.22, ST9SV 0.93, 0.49, ST116CV 0.93, 0.27, ST31CV 0.93, 0.25
+  Qt both scans: two runs' predicted measures correlate 0.962 (0.957 to 0.970) (over measures 0.965 (0.931 to 0.993)), differ by 0.164 (0.145 to 0.175) SD
+      R2 of the runs 0.400, 0.372, 0.371, SD 0.0163; one measure: SD 0.0219, largest 0.053 (ST17SV)
+      bias of the runs 0.335, 0.352, 0.360, SD 0.0128; one measure: SD 0.0156, largest 0.039 (ST31SA)
+      graph F1 0.542, 0.517, 0.512, SD 0.0159; links both runs find 0.729 (0.726 to 0.751), by chance 0.049; right links 0.797, wrong links 0.412
+      repeat worst (correlation, R2): ST128SV 0.93, 0.49, ST118CV 0.93, 0.26, ST31SA 0.93, 0.26, ST116CV 0.94, 0.33, ST116SA 0.94, 0.28
+  R1 one scan: two runs' predicted measures correlate 0.944 (0.940 to 0.950) (over measures 0.944 (0.883 to 0.989)), differ by 0.218 (0.209 to 0.226) SD
+      R2 of the runs 0.421, 0.406, 0.423, SD 0.0094; one measure: SD 0.0128, largest 0.124 (ST128SV)
+      bias of the runs 0.337, 0.348, 0.335, SD 0.0066; one measure: SD 0.0075, largest 0.077 (ST128SV)
+      graph F1 0.623, 0.539, 0.590, SD 0.0421; links both runs find 0.712 (0.693 to 0.772), by chance 0.041; right links 0.777, wrong links 0.354
+      repeat worst (correlation, R2): ST128SV 0.88, 0.50, ST114CV 0.91, 0.35, ST55CV 0.91, 0.35, ST56CV 0.92, 0.32, ST55SA 0.92, 0.37
+  R1 both scans: two runs' predicted measures correlate 0.939 (0.934 to 0.947) (over measures 0.941 (0.829 to 0.988)), differ by 0.221 (0.206 to 0.230) SD
+      R2 of the runs 0.416, 0.399, 0.416, SD 0.0099; one measure: SD 0.0150, largest 0.160 (ST128SV)
+      bias of the runs 0.328, 0.339, 0.329, SD 0.0062; one measure: SD 0.0086, largest 0.097 (ST128SV)
+      graph F1 0.634, 0.543, 0.585, SD 0.0455; links both runs find 0.696 (0.691 to 0.786), by chance 0.039; right links 0.767, wrong links 0.305
+      repeat worst (correlation, R2): ST128SV 0.83, 0.55, ST114CV 0.89, 0.33, ST82SA 0.90, 0.32, ST55CV 0.91, 0.35, ST94CV 0.91, 0.33
+  P1t one scan: two runs' predicted measures correlate 0.956 (0.955 to 0.960) (over measures 0.958 (0.922 to 0.990)), differ by 0.167 (0.160 to 0.169) SD
+      R2 of the runs 0.352, 0.341, 0.342, SD 0.0060; one measure: SD 0.0089, largest 0.068 (ST128SV)
+      bias of the runs 0.367, 0.377, 0.375, SD 0.0052; one measure: SD 0.0077, largest 0.037 (ST128SV)
+      graph F1 0.467, 0.420, 0.413, SD 0.0296; links both runs find 0.685 (0.658 to 0.691), by chance 0.041; right links 0.745, wrong links 0.342
+      repeat worst (correlation, R2): ST128SV 0.92, 0.34, ST107SA 0.92, 0.24, ST31SA 0.92, 0.27, ST9SV 0.93, 0.51, ST31CV 0.94, 0.30
+  P1t both scans: two runs' predicted measures correlate 0.964 (0.964 to 0.968) (over measures 0.966 (0.925 to 0.993)), differ by 0.157 (0.150 to 0.160) SD
+      R2 of the runs 0.392, 0.381, 0.382, SD 0.0060; one measure: SD 0.0108, largest 0.090 (ST128SV)
+      bias of the runs 0.334, 0.342, 0.343, SD 0.0051; one measure: SD 0.0092, largest 0.056 (ST128SV)
+      graph F1 0.560, 0.527, 0.502, SD 0.0291; links both runs find 0.770 (0.722 to 0.772), by chance 0.048; right links 0.825, wrong links 0.448
+      repeat worst (correlation, R2): ST128SV 0.93, 0.51, ST55CV 0.94, 0.32, ST114CV 0.94, 0.28, ST9SV 0.95, 0.54, ST116SA 0.95, 0.30
+  U1 one scan: two runs' predicted measures correlate 0.632 (0.626 to 0.717) (over measures 0.663 (0.419 to 0.843)), differ by 0.340 (0.309 to 0.341) SD
+      R2 of the runs 0.211, 0.168, 0.208, SD 0.0239; one measure: SD 0.0250, largest 0.066 (ST28SA)
+      graph F1 0.301, 0.256, 0.222, SD 0.0400; links both runs find 0.361 (0.346 to 0.412), by chance 0.035; right links 0.480, wrong links 0.047
+      repeat worst (correlation, R2): ST17SV 0.42, 0.13, ST76SV 0.46, 0.15, ST9SV 0.53, 0.13, ST77SV 0.54, 0.14, ST1SV 0.54, 0.17
+  U1 both scans: two runs' predicted measures correlate 0.710 (0.685 to 0.765) (over measures 0.729 (0.428 to 0.883)), differ by 0.320 (0.296 to 0.338) SD
+      R2 of the runs 0.255, 0.217, 0.250, SD 0.0205; one measure: SD 0.0272, largest 0.116 (ST128SV)
+      graph F1 0.407, 0.340, 0.269, SD 0.0689; links both runs find 0.397 (0.336 to 0.501), by chance 0.038; right links 0.490, wrong links 0.078
+      repeat worst (correlation, R2): ST17SV 0.43, 0.17, ST76SV 0.50, 0.19, ST9SV 0.56, 0.18, ST77SV 0.60, 0.17, ST1SV 0.60, 0.20
+  R6 one scan: two runs' predicted measures correlate 0.944 (0.930 to 0.952) (over measures 0.943 (0.895 to 0.987)), differ by 0.219 (0.203 to 0.246) SD
+      R2 of the runs 0.425, 0.413, 0.426, 0.422, 0.424, 0.403, SD 0.0090; one measure: SD 0.0139, largest 0.121 (ST128SV)
+      graph F1 0.629, 0.599, 0.616, 0.631, 0.614, 0.539, SD 0.0343; links both runs find 0.757 (0.678 to 0.798), by chance 0.044; right links 0.828, wrong links 0.339
+      repeat worst (correlation, R2): ST128SV 0.90, 0.54, ST107SA 0.92, 0.34, ST1SV 0.92, 0.47, ST56CV 0.92, 0.31, ST38SA 0.92, 0.27
+  R6 both scans: two runs' predicted measures correlate 0.937 (0.924 to 0.948) (over measures 0.939 (0.845 to 0.987)), differ by 0.224 (0.210 to 0.246) SD
+      R2 of the runs 0.428, 0.406, 0.421, 0.432, 0.424, 0.406, SD 0.0110; one measure: SD 0.0190, largest 0.148 (ST128SV)
+      graph F1 0.656, 0.589, 0.621, 0.640, 0.615, 0.507, SD 0.0530; links both runs find 0.727 (0.629 to 0.789), by chance 0.045; right links 0.798, wrong links 0.300
+      repeat worst (correlation, R2): ST128SV 0.84, 0.56, ST107SA 0.89, 0.33, ST55SA 0.91, 0.40, ST56CV 0.91, 0.29, ST31SA 0.91, 0.33
+  P6 one scan: two runs' predicted measures correlate 0.947 (0.915 to 0.957) (over measures 0.940 (0.902 to 0.985)), differ by 0.180 (0.162 to 0.227) SD
+      R2 of the runs 0.351, 0.348, 0.345, 0.350, 0.336, 0.345, SD 0.0056; one measure: SD 0.0108, largest 0.061 (ST128SV)
+      graph F1 0.472, 0.437, 0.401, 0.445, 0.454, 0.427, SD 0.0242; links both runs find 0.666 (0.591 to 0.699), by chance 0.042; right links 0.733, wrong links 0.297
+      repeat worst (correlation, R2): ST128SV 0.90, 0.37, ST107SA 0.91, 0.25, ST31SA 0.91, 0.27, ST9SV 0.91, 0.50, ST2SV 0.92, 0.26
+  P6 both scans: two runs' predicted measures correlate 0.953 (0.926 to 0.963) (over measures 0.950 (0.904 to 0.991)), differ by 0.177 (0.159 to 0.225) SD
+      R2 of the runs 0.391, 0.390, 0.380, 0.398, 0.382, 0.384, SD 0.0066; one measure: SD 0.0146, largest 0.080 (ST128SV)
+      graph F1 0.557, 0.531, 0.517, 0.568, 0.549, 0.540, SD 0.0182; links both runs find 0.755 (0.665 to 0.772), by chance 0.045; right links 0.818, wrong links 0.324
+      repeat worst (correlation, R2): ST128SV 0.90, 0.53, ST116SA 0.92, 0.30, ST94CV 0.92, 0.30, ST57SA 0.92, 0.31, ST2SV 0.92, 0.29
+  U2 one scan: two runs' predicted measures correlate 0.719 (0.711 to 0.724) (over measures 0.729 (0.526 to 0.877)), differ by 0.318 (0.313 to 0.323) SD
+      R2 of the runs 0.211, 0.225, 0.198, SD 0.0136; one measure: SD 0.0179, largest 0.075 (ST89SV)
+      graph F1 0.232, 0.254, 0.215, SD 0.0199; links both runs find 0.350 (0.326 to 0.391), by chance 0.042; right links 0.483, wrong links 0.074
+      repeat worst (correlation, R2): ST17SV 0.53, 0.18, ST76SV 0.56, 0.20, ST9SV 0.57, 0.13, ST2SV 0.58, 0.13, ST55CV 0.60, 0.16
+  U2 both scans: two runs' predicted measures correlate 0.761 (0.751 to 0.777) (over measures 0.772 (0.535 to 0.911)), differ by 0.310 (0.309 to 0.315) SD
+      R2 of the runs 0.255, 0.271, 0.238, SD 0.0163; one measure: SD 0.0209, largest 0.077 (ST89SV)
+      graph F1 0.321, 0.340, 0.273, SD 0.0347; links both runs find 0.372 (0.353 to 0.418), by chance 0.040; right links 0.485, wrong links 0.080
+      repeat worst (correlation, R2): ST17SV 0.53, 0.23, ST76SV 0.57, 0.25, ST9SV 0.58, 0.15, ST1SV 0.63, 0.24, ST31SA 0.63, 0.16
+  Contrastive minus autoencoder, correlation of two runs' predicted measures
+    2 mm, end, one scan: -0.007 [-0.010, -0.004]
+    2 mm, end, both scans: -0.013 [-0.017, -0.009]
+    1 mm, end, one scan: -0.012 [-0.014, -0.008]
+    1 mm, end, both scans: -0.021 [-0.026, -0.017]
+    2 mm, best step, one scan: -0.012 [-0.016, -0.008]
+    2 mm, best step, both scans: -0.029 [-0.034, -0.023]
+    1 mm, best step, one scan: -0.011 [-0.016, -0.008]
+    1 mm, best step, both scans: -0.025 [-0.032, -0.020]
+    1 mm, end, six runs, one scan: -0.002 [-0.006, +0.001]
+    1 mm, end, six runs, both scans: -0.016 [-0.019, -0.011]

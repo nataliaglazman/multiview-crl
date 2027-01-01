@@ -1,0 +1,1 @@
+12 networks: Natalia, 29 Dec 2026 17:22:45 GMT, card "Train which code sizes at 1 mm, up to four networks at once?": "64, 256 and 1,024 numbers" (beside it: 12 networks, about 77 GPU hours, at most 90, and one scoring job)

@@ -1,0 +1,19 @@
+Test 1 on 656 people (187 of them never seen by a network)
+
+Check 4 passes (p < .001).
+Question 1: NO EXTRA FOUND (p = .094).
+  The paper claims only better reading and less bias. It also says that this test could see an extra of 5% or more.
+Questions 2 and 3 are not read.
+Question 4:
+  amyloid PET (608 people): no extra found (p = .747, corrected for six)
+  Aβ42/40 in blood (485 people): no extra found (p = .772, corrected for six)
+  p-tau217 in blood (485 people): no extra found (p = .630, corrected for six)
+  tau PET (464 people): no extra found (p = .747, corrected for six)
+  NfL in blood (407 people): no extra found (p = .331, corrected for six)
+  GFAP in blood (407 people): no extra found (p = .772, corrected for six)
+No verdict, only reported:
+  without step 1 (656 people): p = .193
+  training run 1 alone (656 people): p = .062
+  training run 2 alone (656 people): p = .102
+  training run 3 alone (656 people): p = .169
+  people no network was trained on (187 people): p = .508

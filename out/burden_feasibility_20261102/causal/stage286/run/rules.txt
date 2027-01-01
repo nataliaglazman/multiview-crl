@@ -24,12 +24,22 @@ rule Q r275: complete in 1 of 5: not complete
    r275_s168 (128 units): kernel last 0.46/0.50, pair 0.47/0.50; own parts, weaker view: brain 0.99 ventricle 0.88 burden 0.47 thickness 0.94 temporal 0.95 lr 0.97 sulcal 0.85
    r275_s169 (128 units): kernel last 0.36/0.37, pair 0.36/0.37; own parts, weaker view: brain 0.99 ventricle 0.86 burden 0.36 thickness 0.94 temporal 0.96 lr 0.96 sulcal 0.86
    r275_s170 (128 units): kernel last 0.24/0.32, pair 0.24/0.32; own parts, weaker view: brain 0.99 ventricle 0.86 burden 0.24 thickness 0.94 temporal 0.95 lr 0.96 sulcal 0.86
+rule Q r285: complete in 0 of 5: not complete
+   r285_s166 (128 units): kernel last 0.07/0.08, pair 0.08/0.09; own parts, weaker view: brain 0.98 ventricle 0.35 burden 0.10 thickness 0.93 temporal 0.92 lr 0.95 sulcal 0.76
+   r285_s167 (128 units): kernel last 0.08/0.09, pair 0.09/0.10; own parts, weaker view: brain 0.98 ventricle 0.30 burden 0.14 thickness 0.92 temporal 0.93 lr 0.95 sulcal 0.77
+   r285_s168 (128 units): kernel last 0.12/0.12, pair 0.13/0.13; own parts, weaker view: brain 0.98 ventricle 0.30 burden 0.16 thickness 0.93 temporal 0.92 lr 0.95 sulcal 0.77
+   r285_s169 (128 units): kernel last 0.14/0.12, pair 0.15/0.13; own parts, weaker view: brain 0.98 ventricle 0.57 burden 0.13 thickness 0.92 temporal 0.92 lr 0.95 sulcal 0.78
+   r285_s170 (128 units): kernel last 0.10/0.13, pair 0.10/0.14; own parts, weaker view: brain 0.98 ventricle 0.29 burden 0.14 thickness 0.93 temporal 0.92 lr 0.95 sulcal 0.78
 rule F10 r275: brain +0.003 level; ventricle -0.068 the whole-brain code reads more; burden -0.402 the whole-brain code reads more; thickness +0.082 the regional code reads more; temporal -0.000 level; lr +0.010 level; sulcal -0.030 level
 rule F128 r275: brain +0.002 level; ventricle -0.065 the whole-brain code reads more; burden -0.448 the whole-brain code reads more; thickness +0.056 the regional code reads more; temporal -0.005 level; lr +0.013 level; sulcal -0.046 level
 ANSWER r275: each holds what the other misses (regional: thickness; whole brain: ventricle, burden)
+rule F10 r285: brain -0.006 level; ventricle -0.628 the whole-brain code reads more; burden -0.503 the whole-brain code reads more; thickness +0.067 the regional code reads more; temporal -0.026 level; lr -0.007 level; sulcal -0.114 the whole-brain code reads more
+rule F128 r285: brain -0.007 level; ventricle -0.624 the whole-brain code reads more; burden -0.549 the whole-brain code reads more; thickness +0.041 level; temporal -0.031 level; lr -0.004 level; sulcal -0.130 the whole-brain code reads more
+ANSWER r285: each holds what the other misses (regional: thickness; whole brain: ventricle, burden, sulcal)
    described G128 - G10 (medians, weaker view): brain +0.001 ventricle -0.003 burden +0.046 thickness +0.026 temporal +0.005 lr -0.003 sulcal +0.016
    described untrained r275: complete 0 of 5; own parts, weaker view, median: brain 0.64 ventricle 0.13 burden -0.14 thickness 0.16 temporal 0.20 lr 0.66 sulcal 0.03
    described untrained g128: complete 0 of 5; own parts, weaker view, median: brain 0.96 ventricle 0.66 burden -0.10 thickness 0.54 temporal 0.68 lr 0.92 sulcal 0.52
    described linear g10: complete 8 of 10
    described linear g128: complete 5 of 5
    described linear r275: complete 1 of 5
+   described linear r285: complete 0 of 5

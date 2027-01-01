@@ -1,0 +1,124 @@
+CHECKS: stage 336's no-mapping scores repeat, largest miss 0.000000 (allowed 0.002); 192 measures; share kept with shuffled pairs R -0.05, P -0.07: PASS
+
+RESULT (six new runs): caught up at 710 pairs -> Contrastive saves collecting 710 extra pairs, or the mapping step
+  first condition, contrastive's share with no pairs in each run (at least .90): 0.982, 0.966, 0.968
+        0 pairs: share gap +1.259 [+1.183, +1.400], run pairs +1.199 to +1.319, counts: True
+       25 pairs: share gap +0.638 [+0.583, +0.730], run pairs +0.606 to +0.657, counts: True
+       50 pairs: share gap +0.473 [+0.434, +0.549], run pairs +0.463 to +0.521, counts: True
+      100 pairs: share gap +0.310 [+0.277, +0.369], run pairs +0.304 to +0.338, counts: True
+      200 pairs: share gap +0.195 [+0.152, +0.270], run pairs +0.186 to +0.215, counts: True
+      400 pairs: share gap +0.114 [+0.067, +0.178], run pairs +0.095 to +0.129, counts: True
+      710 pairs: share gap +0.061 [+0.019, +0.125], run pairs +0.041 to +0.087, counts: False
+     1121 pairs: share gap +0.026 [-0.014, +0.083], run pairs +0.005 to +0.063, counts: False
+
+DESCRIBED, no rule. Stopping steps: {'R': [16000, 12000, 16000], 'P': [16000, 12000, 16000], 'Pown': [4000, 4000, 2000], 'U': [0, 0, 0]}
+Share of the same-scan score kept (middle run) [95% interval] | R2 | each run's share
+  R: same scan type R2 0.298 (runs 0.302, 0.298, 0.287); shuffled pairs -0.05
+        0 pairs:  0.968 [0.959, 0.978] | 0.288 | 0.982, 0.966, 0.968
+       25 pairs:  0.968 [0.959, 0.978] | 0.288 | 0.982, 0.966, 0.968
+       50 pairs:  0.968 [0.959, 0.978] | 0.288 | 0.982, 0.966, 0.968
+      100 pairs:  0.968 [0.959, 0.978] | 0.288 | 0.982, 0.966, 0.968
+      200 pairs:  0.968 [0.959, 0.978] | 0.288 | 0.982, 0.966, 0.968
+      400 pairs:  0.968 [0.959, 0.978] | 0.288 | 0.982, 0.966, 0.968
+      710 pairs:  0.968 [0.959, 0.978] | 0.288 | 0.982, 0.966, 0.968
+     1121 pairs:  0.968 [0.959, 0.978] | 0.288 | 0.982, 0.966, 0.968
+    reader T1|same: R2 0.302
+    reader T1|0: R2 0.282
+    reader T1|all: R2 0.282
+    only new people, reader T1|same: R2 0.189
+    only new people, reader T1|0: R2 0.183
+    only new people, reader T1|50: R2 0.101
+    only new people, reader T1|100: R2 0.160
+    only new people, reader T1|all: R2 0.126
+    reader FLAIR|same: R2 0.295
+    reader FLAIR|0: R2 0.295
+    reader FLAIR|all: R2 0.295
+    only new people, reader FLAIR|same: R2 0.187
+    only new people, reader FLAIR|0: R2 0.177
+    only new people, reader FLAIR|50: R2 0.114
+    only new people, reader FLAIR|100: R2 0.155
+    only new people, reader FLAIR|all: R2 0.144
+  P: same scan type R2 0.248 (runs 0.248, 0.238, 0.252); shuffled pairs -0.07
+        0 pairs: -0.291 [-0.432, -0.219] | -0.073 | -0.337, -0.233, -0.291
+       25 pairs:  0.330 [0.237, 0.387] | 0.083 | 0.325, 0.360, 0.330
+       50 pairs:  0.495 [0.418, 0.537] | 0.120 | 0.495, 0.504, 0.461
+      100 pairs:  0.658 [0.594, 0.695] | 0.162 | 0.658, 0.662, 0.644
+      200 pairs:  0.773 [0.699, 0.817] | 0.190 | 0.767, 0.780, 0.773
+      400 pairs:  0.854 [0.790, 0.901] | 0.212 | 0.853, 0.854, 0.872
+      710 pairs:  0.907 [0.842, 0.948] | 0.225 | 0.907, 0.895, 0.925
+     1121 pairs:  0.943 [0.886, 0.979] | 0.234 | 0.943, 0.919, 0.961
+    reader T1|same: R2 0.250
+    reader T1|0: R2 -0.062
+    reader T1|all: R2 0.238
+    only new people, reader T1|same: R2 0.167
+    only new people, reader T1|0: R2 -0.055
+    only new people, reader T1|50: R2 0.116
+    only new people, reader T1|100: R2 0.135
+    only new people, reader T1|all: R2 0.040
+    reader FLAIR|same: R2 0.246
+    reader FLAIR|0: R2 -0.072
+    reader FLAIR|all: R2 0.230
+    only new people, reader FLAIR|same: R2 0.174
+    only new people, reader FLAIR|0: R2 -0.049
+    only new people, reader FLAIR|50: R2 0.106
+    only new people, reader FLAIR|100: R2 0.127
+    only new people, reader FLAIR|all: R2 0.096
+  Pown: same scan type R2 0.223 (runs 0.228, 0.221, 0.223); shuffled pairs -0.07
+        0 pairs: -1.584 [-2.281, -1.276] | -0.350 | -1.404, -1.584, -3.720
+       25 pairs:  0.394 [0.291, 0.450] | 0.090 | 0.394, 0.356, 0.416
+       50 pairs:  0.525 [0.439, 0.580] | 0.120 | 0.525, 0.523, 0.542
+      100 pairs:  0.695 [0.634, 0.733] | 0.154 | 0.698, 0.695, 0.682
+      200 pairs:  0.793 [0.741, 0.827] | 0.178 | 0.793, 0.804, 0.783
+      400 pairs:  0.862 [0.822, 0.893] | 0.191 | 0.862, 0.865, 0.860
+      710 pairs:  0.891 [0.849, 0.921] | 0.201 | 0.891, 0.890, 0.904
+     1121 pairs:  0.923 [0.881, 0.952] | 0.209 | 0.923, 0.912, 0.939
+    reader T1|same: R2 0.225
+    reader T1|0: R2 -0.495
+    reader T1|all: R2 0.209
+    only new people, reader T1|same: R2 0.154
+    only new people, reader T1|0: R2 -0.098
+    only new people, reader T1|50: R2 0.120
+    only new people, reader T1|100: R2 0.140
+    only new people, reader T1|all: R2 0.034
+    reader FLAIR|same: R2 0.226
+    reader FLAIR|0: R2 -0.448
+    reader FLAIR|all: R2 0.206
+    only new people, reader FLAIR|same: R2 0.165
+    only new people, reader FLAIR|0: R2 -0.068
+    only new people, reader FLAIR|50: R2 0.121
+    only new people, reader FLAIR|100: R2 0.137
+    only new people, reader FLAIR|all: R2 0.094
+  U: same scan type R2 0.141 (runs 0.145, 0.122, 0.141); shuffled pairs -0.34
+        0 pairs:  0.506 [0.384, 0.564] | 0.074 | 0.506, 0.253, 0.772
+       25 pairs:  0.481 [0.351, 0.544] | 0.070 | 0.481, 0.132, 0.657
+       50 pairs:  0.501 [0.373, 0.561] | 0.073 | 0.501, 0.263, 0.772
+      100 pairs:  0.506 [0.384, 0.564] | 0.074 | 0.506, 0.356, 0.772
+      200 pairs:  0.506 [0.384, 0.564] | 0.074 | 0.506, 0.421, 0.772
+      400 pairs:  0.537 [0.424, 0.629] | 0.075 | 0.519, 0.537, 0.772
+      710 pairs:  0.634 [0.448, 0.752] | 0.078 | 0.506, 0.634, 0.772
+     1121 pairs:  0.686 [0.458, 0.787] | 0.084 | 0.506, 0.686, 0.772
+    reader T1|same: R2 0.129
+    reader T1|0: R2 0.075
+    reader T1|all: R2 0.092
+    only new people, reader T1|same: R2 0.093
+    only new people, reader T1|0: R2 0.045
+    only new people, reader T1|50: R2 0.062
+    only new people, reader T1|100: R2 0.076
+    only new people, reader T1|all: R2 0.034
+    reader FLAIR|same: R2 0.138
+    reader FLAIR|0: R2 0.072
+    reader FLAIR|all: R2 0.076
+    only new people, reader FLAIR|same: R2 0.096
+    only new people, reader FLAIR|0: R2 0.050
+    only new people, reader FLAIR|50: R2 0.047
+    only new people, reader FLAIR|100: R2 0.063
+    only new people, reader FLAIR|all: R2 0.055
+Against the autoencoder at its own stopping step: caught up at 710 -> Contrastive saves collecting 710 extra pairs, or the mapping step
+        0 pairs: share gap +2.552 [+2.247, +3.250], run pairs +2.371 to +4.702, counts: True
+       25 pairs: share gap +0.574 [+0.522, +0.673], run pairs +0.550 to +0.626, counts: True
+       50 pairs: share gap +0.444 [+0.392, +0.526], run pairs +0.424 to +0.459, counts: True
+      100 pairs: share gap +0.273 [+0.239, +0.330], run pairs +0.268 to +0.300, counts: True
+      200 pairs: share gap +0.175 [+0.143, +0.224], run pairs +0.162 to +0.199, counts: True
+      400 pairs: share gap +0.106 [+0.078, +0.146], run pairs +0.102 to +0.122, counts: True
+      710 pairs: share gap +0.077 [+0.048, +0.120], run pairs +0.063 to +0.092, counts: False
+     1121 pairs: share gap +0.046 [+0.018, +0.087], run pairs +0.027 to +0.070, counts: False

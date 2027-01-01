@@ -1,0 +1,7 @@
+1: +0.1291 [+0.1234, +0.1345] RAISES IT; the first program RAISES IT
+2a: +0.0423 [+0.0329, +0.0512] KEPT; the first program KEPT
+2b: +0.0392 [+0.0247, +0.0525] READS MORE; the first program READS MORE
+3: -0.0017 [-0.0072, +0.0034] NO WORSE; the first program NO WORSE
+words: {'1': 'RAISES IT', '2a': 'KEPT', '2b': 'READS MORE', '3': 'NO WORSE', 'what follows': 'USE THE ANSWERS'}
+largest distance, one value 1.3e-04, differences and intervals 1.5e-04
+RECOUNT AGREES

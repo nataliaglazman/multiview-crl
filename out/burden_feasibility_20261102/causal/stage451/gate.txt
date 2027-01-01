@@ -1,0 +1,2 @@
+GATE: 1336 people, true change 0.672, as it is kept 60%, left -4%
+GATE PASSES

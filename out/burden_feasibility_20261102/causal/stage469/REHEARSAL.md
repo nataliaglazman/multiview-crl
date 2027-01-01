@@ -1,0 +1,6 @@
+# Stage 469: tests and rehearsal (30 Dec 2026, 13:03 to 13:18 GMT, made-up people only; before the freeze)
+
+- `check463.py` with this list on the login node, reading only: the six real networks, their saved codes and the people meet every condition of E1 to E3. The first list had the wrong words for the autoencoder's small matches ("share"; its report says "reconstruction, schedule ..."); corrected before the rules were frozen.
+- `test_export463.py` (20 checks) and `test_score463.py` (11 checks) with this list: all pass. The tests must run with `PYTHONSAFEPATH=1`, otherwise Python takes stage 463's own list; two first runs that did so were stopped and don't count.
+- `rehearse463.sh`, both job scripts themselves. 450 people, worlds "clear" (LEAD), "same" (LEVEL), "other" (THE AUTOENCODER IS AHEAD): right words, second program agrees. World "clear" with bias, a restart, and spoilt inputs: changed list, changed rules, a test setting left on, a reading .001 off, other draws, a saved reading .002 off, a code of other people stop the job; exchanged people who read something give CAN'T TELL; a failing left-out formula moves everything to people kept apart.
+- World "clear" at full size (1,354 people), readings and second program without the bias: passes, 10 minutes on this PC.

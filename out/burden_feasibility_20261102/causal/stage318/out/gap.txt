@@ -1,0 +1,25 @@
+regional minus whole-brain
+  lesion load, both scans          R2 0.675 against 0.645; the rule says -0.019 [-0.062, +0.016], found -0.006 [-0.035, +0.023], found minus rule +0.013 [-0.019, +0.052]
+  lesion load, one scan            R2 0.647 against 0.544; the rule says -0.065 [-0.091, -0.033], found -0.022 [-0.049, +0.003], found minus rule +0.043 [+0.014, +0.065]
+  lesion load, T1                  R2 0.620 against 0.464; the rule says -0.098 [-0.141, -0.058], found -0.041 [-0.081, -0.010], found minus rule +0.058 [+0.022, +0.089]
+  lesion load, FLAIR               R2 0.671 against 0.630; the rule says -0.026 [-0.053, +0.012], found +0.001 [-0.024, +0.029], found minus rule +0.027 [+0.001, +0.049]
+  right ventricle, both scans      R2 0.810 against 0.816; the rule says +0.004 [-0.015, +0.026], found +0.026 [+0.008, +0.045], found minus rule +0.022 [+0.011, +0.036]
+  right ventricle, one scan        R2 0.787 against 0.812; the rule says +0.017 [+0.002, +0.036], found +0.030 [+0.012, +0.052], found minus rule +0.014 [-0.001, +0.030]
+  right ventricle, T1              R2 0.788 against 0.810; the rule says +0.015 [-0.001, +0.035], found +0.031 [+0.013, +0.057], found minus rule +0.016 [-0.001, +0.034]
+  right ventricle, FLAIR           R2 0.786 against 0.813; the rule says +0.018 [-0.000, +0.032], found +0.033 [+0.012, +0.050], found minus rule +0.014 [-0.004, +0.032]
+  mean of the 84 measures, both scans: the rule says -0.044 [-0.055, -0.031], found -0.021 [-0.031, -0.014], found minus rule +0.022 [+0.013, +0.028]
+  over the 84 measures: found against rule, correlation 0.86, slope of found on rule 0.63
+regional minus autoencoder
+  lesion load, both scans          R2 0.675 against 0.585; the rule says -0.056 [-0.098, -0.015], found -0.032 [-0.059, -0.006], found minus rule +0.024 [-0.015, +0.064]
+  lesion load, one scan            R2 0.647 against 0.381; the rule says -0.167 [-0.204, -0.129], found -0.136 [-0.170, -0.104], found minus rule +0.031 [-0.000, +0.059]
+  lesion load, T1                  R2 0.620 against 0.259; the rule says -0.227 [-0.287, -0.179], found -0.175 [-0.222, -0.135], found minus rule +0.052 [+0.019, +0.090]
+  lesion load, FLAIR               R2 0.671 against 0.503; the rule says -0.105 [-0.150, -0.053], found -0.093 [-0.127, -0.059], found minus rule +0.012 [-0.030, +0.049]
+  right ventricle, both scans      R2 0.810 against 0.824; the rule says +0.009 [-0.014, +0.053], found +0.023 [+0.001, +0.062], found minus rule +0.014 [+0.001, +0.025]
+  right ventricle, one scan        R2 0.787 against 0.803; the rule says +0.011 [-0.014, +0.058], found +0.018 [-0.004, +0.052], found minus rule +0.007 [-0.012, +0.019]
+  right ventricle, T1              R2 0.788 against 0.821; the rule says +0.022 [-0.003, +0.059], found +0.016 [-0.004, +0.048], found minus rule -0.007 [-0.021, +0.012]
+  right ventricle, FLAIR           R2 0.786 against 0.794; the rule says +0.006 [-0.026, +0.044], found +0.021 [-0.008, +0.055], found minus rule +0.015 [-0.002, +0.031]
+  mean of the 84 measures, both scans: the rule says -0.041 [-0.055, -0.030], found -0.029 [-0.041, -0.020], found minus rule +0.012 [+0.007, +0.019]
+  over the 84 measures: found against rule, correlation 0.91, slope of found on rule 0.70
+regional bias minus the rule, mean of the 84 measures +0.030 [+0.018, +0.037]
+whole-brain bias minus the rule, mean of the 84 measures +0.010 [-0.003, +0.019]
+autoencoder bias minus the rule, mean of the 84 measures +0.017 [+0.006, +0.025]

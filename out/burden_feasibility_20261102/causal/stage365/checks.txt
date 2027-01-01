@@ -1,0 +1,2 @@
+# 2026-12-27 08:37: test365 (5 tests) and mock_s365.sh (MOCK PASSED) ran on these files; worlds365.py: 4 made-up data sets at the real size
+CHECKED five365.py 4e5d42c022c0 read365.py 0a239d298eae parts323d.sha256 3448cd538fd8 job_s365.sh 98050a51ae26

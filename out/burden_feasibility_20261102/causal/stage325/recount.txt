@@ -1,0 +1,39 @@
+links to brain
+   amyloid  explained by tau; alone 4.9e-05, largest 0.27
+   ab42_40  no link even alone; alone 1.7e-01, largest 0.88
+   ptau217  cannot tell; alone 3.3e-13, largest 0.13
+   tau      direct; alone 8.9e-13, largest 0.00021
+   nfl      direct; alone 2.4e-12, largest 0.00047
+   gfap     explained by ptau217; alone 5.0e-07, largest 0.28
+links to cognition
+   APOE4    explained by amyloid, ptau217, tau; alone 1.5e-04, largest 0.87
+   amyloid  explained by tau; alone 8.4e-12, largest 0.97
+   ab42_40  explained by amyloid, ptau217, tau; alone 1.6e-04, largest 1
+   ptau217  perhaps direct; alone 1.2e-20, largest 0.043
+   tau      direct; alone 4.3e-23, largest 0.00022
+   nfl      explained by ptau217; alone 1.8e-08, largest 0.88
+   gfap     cannot tell; alone 1.4e-13, largest 0.14
+   brain    direct; alone 1.2e-24, largest 1.3e-13
+   regions of tau: []; smallest largest-p [0.0136 0.0139 0.0162]
+      scanner too: largest p 7.4e-04
+      curved too: largest p 1.1e-03
+      body mass too: largest p 2.5e-04
+   regions of nfl: [13]; smallest largest-p [0.0055 0.0125 0.0128]
+      scanner too: largest p 1.4e-03
+      curved too: largest p 6.0e-04
+      body mass too: largest p 2.1e-04
+false links [0.         0.02333333] read | words that differ: 0
+people here and there: {'both scans, age, sex and APOE4': (1129, 1129), 'all six biomarkers': (510, 510), 'and cognition': (458, 458), 'all six within one year': (424, 424), 'with volumes': (510, 510)} -> equal
+links between biomarkers, APOE4 and cognition: 1120 tests, largest difference 0.0002 in log10 p
+FreeSurfer's 80 volumes, 510 people: largest p over every set, here and there
+   APOE4    job 0.87, again 0.87
+   amyloid  job 0.0001, again 0.0001
+   ab42_40  job 0.16, again 0.16
+   ptau217  job 0.54, again 0.54
+   tau      job 2.1e-08, again 2.2e-08
+   nfl      job 0.019, again 0.019
+   gfap     job 0.41, again 0.41
+   335 tests with p above 1e-06: largest difference 0.7% of p
+   tau      given all others, r with the volumes: LeftParahippocampal -0.21, LeftFusiform -0.21, LeftInferiorTemporal -0.21, LeftMiddleTemporal -0.19, RightHippocampus -0.19, LeftEntorhinal -0.19; 13 of 80 positive
+   nfl      given all others, r with the volumes: RightTemporalPole -0.15, RightAmygdala -0.15, RightLateralVentricle +0.14, LeftLateralVentricle +0.12, RightHippocampus -0.12, RightEntorhinal -0.11; 28 of 80 positive
+   amyloid  given all others, r with the volumes: RightCerebellumCortex +0.20, LeftCerebellumCortex +0.19, LeftFusiform +0.15, RightPutamen +0.14, RightLingual +0.14, RightAccumbensArea +0.14; 66 of 80 positive

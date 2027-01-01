@@ -245,7 +245,7 @@
   submits the scorer. By 17:00 the other seventeen jobs were done (15 DONE files) or exporting at step 20,000
   (`c256_s2`, `c128_s42`). No rule changed; nothing is read before all nineteen are in.
 
-#### Interim read (rules written 21 Dec about 17:20, before the interim scoring ran; the user: "Score the rest now")
+#### Interim read (rules written 21 Dec about 17:05, before the interim scoring ran; the user: "Score the rest now")
 
 - **Why:** two contrastive runs (256 units seed 1, 128 units seed 2) were moved at 16:48 and finish about 22:00. The
   user chose to score what is finished now rather than wait.
@@ -267,3 +267,112 @@
   numbers, and the contrastive numbers at 512 and 64 to 8 units, should come out the same in both reads (the same
   codes, folds and resamples). Any word that differs between the two is reported, and the final word counts.
 - No rule above changes.
+- **Built (17:00–17:09):** `interim288.py` 8d072accd93e, `test_interim288.py` c8c85672eedb, `job_s288_interim.sh` 171eaeca6fe2, `submit_s288_interim.sh` 984cdb4fe3a7, `wait_s288_interim.sh` 1192d26432bd, `test_score288.py` 2c8ed6b151fe. `test_interim288.py` (6 tests) passes: on test_score288's stand-in with the two
+  moved runs' curve and exports removed, the scorer runs end to end; the interim read gives 256 and 128 units no reading
+  ("not read in the interim"), names neither anywhere below its header, and gives every other width, both families,
+  the same words as a plain read of the same scores (which would have read 256 and 128 on two seeds); the contrastive
+  answers carry "PROVISIONAL", the autoencoder's do not. `job_s288_interim.sh` differs from `job_s288_score.sh` only in
+  its output folder, its messages and its subject-ID check (its own three files). Dry run (17:09): every check passes;
+  the seventeen jobs other than the two moved runs are DONE.
+- **Submitted 17:11** (the user's "Score the rest now"): `burden-s288-interim` (CPU, 16 cores) started at 17:11:26 with
+  `score288.py` ad4a01d71ae4; `wait_s288_interim.sh` runs from memory (PID 547302, log `wait_interim.log`). Its first
+  lines: 59 codes loaded, missing only the moved runs' step-20,000 exports (`C128at20_s2`, `C256at20_s1`); 1,121
+  training and 431 new people (275 validation); gate G_C's largest gap 7.5e-08 over every checkpoint loaded; C512's
+  stopping points 8,000 / 16,000 / 8,000 (gate R's). The final watcher (PID 445299) is unaffected.
+
+#### Interim read: results (21 Dec 17:56; contrastive 256 and 128 units held out; the final read replaces it)
+
+- The job ran 17:11–17:55. Its read is `interim/rules.txt` (and `rules.json`, `score.json`, `finals.txt`; aggregates
+  only, each checked for subject IDs). **Every gate passes.** Gate R: C512's stops (8,000 / 16,000 / 8,000), own-part
+  drops, M and agreement a, and A512's M and drops, all equal the stage 272 and 251 values within 1e-6 (the rule
+  allows .002). Gate G_C: largest gap 7.5e-08 over 150 checkpoints. Gate G_A: largest gap 6.9e-09 over 42 views. Gate
+  T kept all three seeds at every width read. Gate A passes.
+- **Contrastive code, against C512** (test InfoNCE .0534 / .0565 / .0508 for seeds 42 / 1 / 2):
+  - 64 units: loss **no clear difference** (median 1.19 times C512's; seed 2's .0562 sits below C512's highest, .0565).
+    Anatomy **costs** on the own measures (Δ −.031 [−.041, −.020]) and is unresolved on the whole table (−.024).
+    Memorisation **no difference** (own-part drop .180 against .180). Agreement **no different** (a .959 against .969).
+    Reading: **worse**.
+  - 32 units: **higher loss** (1.20 times). Anatomy **costs** in both tables (−.057 whole, −.078 own). Memorisation **no
+    difference** (.189 against .180). **Agrees less** (a .932 against .969). Reading: **worse**.
+  - 16 units: **higher loss** (2.34 times); anatomy **costs** (−.095 / −.122). Reading: **worse** (rules L and A only).
+  - 8 units: **higher loss** (6.82 times); anatomy **costs** (−.118 / −.160). Reading: **worse** (rules L and A only).
+  - Answers, provisional until 256 and 128 are read: the loss is **not optimised by narrowing**; on the other
+    measures 64, 32, 16 and 8 are worse, and no width is better.
+- **Autoencoder, against A512** (test reconstruction loss .2728 / .2715 / .2713): 256 and 128 units **no different**
+  (loss 1.001 and 1.013 times, no clear difference; anatomy unresolved, −.011 to −.016; memorisation no difference;
+  agreement no different). 64 units **worse** (anatomy costs on the own measures, −.032; loss no clear difference).
+  32, 16 and 8 units **worse** (higher loss, 1.04, 1.11 and 1.18 times; anatomy costs in both tables). No autoencoder
+  memorises at any width (largest own-part drop .024). Answers, complete: **not optimised by narrowing**; worse at 64
+  to 8 units, no different at 256 and 128.
+- **Contrastive against autoencoder** (held-out M, contrastive minus autoencoder): the contrastive code **reads more**
+  at 512 units (whole +.040, own +.048) and at 64 units (+.035, +.049). On the own measures it also reads more at 32
+  (+.032) and 16 units (+.040), where the whole table is unresolved (+.023, +.017). At 8 units both are unresolved
+  (+.026, +.015).
+- **Against the expectation written before results:** right that no width lowers the contrastive loss, that 32, 16
+  and 8 units raise it, that anatomy costs at 16 and 8, and that the contrastive code reads more down to 64 units.
+  Wrong on memorisation: narrowing to 64 or 32 units does not reduce it. Anatomy costs start earlier than expected,
+  at 64 units on the own measures and at 32 on both tables.
+- Described (no rule): the participation ratio (roughly, how many dimensions carry the code's variance) is 36–45 at
+  512 units, 33–36 at 64, 28–30 at 32, 14–15 at 16 and 7–8 at 8; the trainer's effective rank at the stop is 28–31,
+  24–26, 13–14 and about 7. So E512's code spreads over about 40 dimensions: 64 units barely constrain it, 32 and fewer
+  do. The autoencoder's ratio falls with every halving (39–43 at 512, 28–36, 22–25, 19–21, 12–14, 10–11, 6 at 8).
+  Training on to step 20,000 raises the contrastive code's memorisation at every width (own-part drops .305, .281,
+  .358, .523 and .391 at 512 to 8 units, against .180, .180, .189, .183 and .219 at the stop) and moves held-out M by
+  less than .01 in either table.
+- Plain explanation for the loss (not tested here): when the code has fewer dimensions than the content that tells
+  people apart, InfoNCE cannot separate them as well, so its floor rises. That fits 16 and 8 units; it says nothing
+  about 64. "Less room to memorise" is not borne out at 64 or 32 units.
+
+#### Final scoring (21 Dec 21:51–; no rule above changed)
+- c128_s2 finished 21:23 and c256_s1 21:48; `wait_s288.sh` submitted `burden-s288-score` at 21:51. From 22:22 Run:ai's
+  list no longer showed that job, and the watcher's scoring loop, which still counted list absence as lost (the 14:57
+  log-growth fix covered only the training jobs), took three polls of it as the end. At 22:27–22:29 it copied back a
+  `score.json` written at 22:05, before anatomy, and read nothing ("score.json is missing or incomplete"). The job was
+  still running: its own log had no restart, and `score.log` had written the anatomy "whole" line at 22:25:56 (the
+  anatomy step reads every code twice, about 20 minutes each). The three runs that list showed "Running 0/1"
+  (c256_s1, c128_s1, c64_s42) had all finished, with DONE files and no new log lines.
+- `finish_s288.sh` (3c9e4bfe2667, PID 700547, started 22:34 from memory; it submits nothing) waits for the job's log
+  to say "scoring DONE", copies back the same files with the same subject-ID check and reads the rules, as the
+  watcher's last part does. It reads nothing if neither log changes for 50 minutes.
+- Finished: the job wrote "scoring DONE" at 22:43:19 (no restart); `finish_s288.sh` copied 110 files (none held back
+  for a subject ID) and read the rules at 22:46 (`rules.txt`, `rules.json`).
+
+#### Final read: results (21 Dec 22:46; all 19 jobs; replaces the interim read)
+- **Gates:** all pass. R: C512's stops (8,000 / 16,000 / 8,000), own-part drops, M and agreement, and A512's M and
+  drops, equal stages 272 and 251 within 1e-6. G_C 7.5e-08 over 210 checkpoints; G_A 6.9e-09 over 42 views; gate T
+  keeps all three seeds of every code; gate A passes. 63 codes loaded, none missing; 1,121 training and 431 new people
+  (275 validation); anatomy on 710 training and 272 held-out people with FreeSurfer anchors.
+- **Against the interim read:** every line for the autoencoder, for contrastive 64 to 8 units and for contrastive
+  against autoencoder at 512, 64, 32, 16 and 8 units is the same, word for word and digit for digit. Gate R's drops
+  differ from the interim's in the 15th decimal place. The only new lines are those for 256 and 128 units.
+- **Contrastive, 256 units: no different.** Rule L no clear difference (test loss .0582 / .0516 / .0517 against
+  .0534 / .0565 / .0508; median −3.2%: two seeds below 512's median, none below all three of 512's). Anatomy: whole
+  level (−.0046 [−.0094, −.0002]), own unresolved (−.0165 [−.0232, −.0090]). Memorised; rule B no difference (median
+  drop .120 against .180, Δ_B +.059, under the .08 margin). Agreement no different (a .973 against .969).
+- **Contrastive, 128 units: no different.** Rule L no clear difference (.0589 / .0609 / .0520; median +10.3%).
+  Anatomy unresolved in both tables (whole −.0147 [−.0206, −.0075], own −.0155 [−.0240, −.0045]). Memorised; rule B
+  no difference (.232 against .180, Δ_B −.052). Agreement no different (a .960).
+- **Answers, final.** Contrastive: the loss **not optimised by narrowing**; other measures: better none, mixed none,
+  worse 64, 32, 16 and 8 units, no different 256 and 128. Autoencoder (as in the interim read): **not optimised by
+  narrowing**; worse 64 to 8 units, no different 256 and 128.
+- **Contrastive against autoencoder at 256 and 128 units:** the contrastive code **reads more** in both tables (256:
+  whole +.0464, own +.0444; 128: +.0381, +.0487). So it reads more at every width from 512 to 64 units in both tables,
+  and on the own measures also at 32 and 16.
+- **Against the expectation written before results:** right on the contrastive loss at every width (256, 128 and 64
+  no clear difference; 32, 16 and 8 higher; not optimised by narrowing), on 256 and 128 reading no different, on the
+  costs at 16 and 8, on the autoencoder's loss and memorisation, and on the contrastive code reading more down to 64
+  units. Wrong on memorisation at 64 and 32 (no less), so on 64 and 32 being better or mixed (both worse); on
+  agreement at 32 (agrees less); on the autoencoder's anatomy at 256 and 128 (unresolved, not level) and at 64 (costs
+  on the own measures); and on the own table at 32 and 16, where the contrastive code still reads more.
+- Described (no rule): at 256 and 128 units every anatomy interval lies below zero, in both families (contrastive
+  −.015 to −.017, except 256's whole table at −.005; autoencoder −.011 to −.016), but inside the .03 margin. So each
+  halving costs a little anatomy and none gains. The contrastive memorisation medians do not follow width (512 to 32
+  units: .180, .120, .232, .180, .189). Participation ratio 32–36 at 256 units and 38.5–46.4 at 128 (36–45 at 512);
+  the trainer's effective rank at the stop 28–31 and 32–38. Stopping points 6,000 / 8,000 / 8,000 at 256 units and
+  12,000 / 18,000 / 12,000 at 128. Training on to step 20,000 raises memorisation there too (own-part drops .310 and
+  .288, against .120 and .232 at the stop) and moves held-out M by less than .01 (largest +.0086, 256 units' own
+  table).
+- **Verdict:** narrowing E512's dense code lowers no held-out loss and improves no other measure; the autoencoder
+  behaves the same. 256 and 128 units are no different from 512 by every rule, with small anatomy losses inside the
+  margin. From 64 units down anatomy costs, and from 32 down the loss rises. At every width from 512 to 64 the
+  contrastive code reads more anatomy than the autoencoder.

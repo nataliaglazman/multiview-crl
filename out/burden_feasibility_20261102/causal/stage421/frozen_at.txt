@@ -1,0 +1,2 @@
+2026-12-28 23:47:31 GMT: rules, training, comparison frozen; nothing of this stage trained or read
+2026-12-29 00:12:24 GMT: read421.py: a check added that every bias is from both scans; rules unchanged; nothing trained or read yet

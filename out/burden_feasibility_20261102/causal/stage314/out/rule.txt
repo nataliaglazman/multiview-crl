@@ -1,0 +1,133 @@
+CHECKS PASS: 119 recorded reads repeated, largest miss 0.000000 (A2 own side)
+RULE 1, averaged code minus side by side, contrastive, average: +0.034 [+0.026, +0.042]: AVERAGING HELPS
+RULE 1, averaged code minus side by side, contrastive, faint third: +0.028 [+0.020, +0.037]: AVERAGING HELPS
+RULE 2, contrastive minus autoencoder, each read its best way, average: +0.028 [+0.012, +0.045]: CONTRASTIVE AHEAD
+RULE 2, contrastive minus autoencoder, each read its best way, faint third: +0.023 [+0.003, +0.043]: CONTRASTIVE AHEAD
+RULE 3, mixed code minus the better control, average: +0.009 [-0.002, +0.023]: NO MORE THAN A SECOND RUN DOES (control twoR)
+RULE 3, mixed code minus the better control, faint third: +0.005 [-0.009, +0.021]: NO MORE THAN A SECOND RUN DOES (control twoR)
+Described, R, average: T1 0.295, FLAIR 0.275, side 0.273, code 0.307, votes 0.311, best 0.311, code25 0.295, code75 0.307
+Described, R, faint third: T1 0.251, FLAIR 0.232, side 0.233, code 0.261, votes 0.265, best 0.265, code25 0.250, code75 0.261
+Described, R, own parts: T1 0.238, FLAIR 0.227, side 0.229, code 0.268, votes 0.270, best 0.269, code25 0.254, code75 0.261
+Described, R, White-matter lesions: T1 0.464, FLAIR 0.630, side 0.645, code 0.622, votes 0.622, best 0.622, code25 0.645, code75 0.564
+Described, R, UC Davis volume: T1 0.308, FLAIR 0.483, side 0.488, code 0.449, votes 0.453, best 0.488, code25 0.489, code75 0.384
+Described, A, average: T1 0.257, FLAIR 0.235, side 0.283, code 0.277, votes 0.278, best 0.283, code25 0.265, code75 0.270
+Described, A, faint third: T1 0.224, FLAIR 0.195, side 0.243, code 0.237, votes 0.237, best 0.242, code25 0.223, code75 0.233
+Described, A, own parts: T1 0.195, FLAIR 0.185, side 0.226, code 0.217, votes 0.229, best 0.229, code25 0.207, code75 0.218
+Described, A, White-matter lesions: T1 0.259, FLAIR 0.503, side 0.585, code 0.558, votes 0.482, best 0.585, code25 0.564, code75 0.521
+Described, A, UC Davis volume: T1 0.160, FLAIR 0.404, side 0.449, code 0.437, votes 0.363, best 0.449, code25 0.447, code75 0.402
+Described, R1, average: T1 0.303, FLAIR 0.302, side 0.302, code 0.324, votes 0.327, best 0.327, code25 0.317, code75 0.319
+Described, R1, faint third: T1 0.261, FLAIR 0.263, side 0.262, code 0.283, votes 0.284, best 0.284, code25 0.277, code75 0.276
+Described, R1, own parts: T1 0.259, FLAIR 0.259, side 0.266, code 0.283, votes 0.286, best 0.284, code25 0.278, code75 0.276
+Described, R1, White-matter lesions: T1 0.437, FLAIR 0.676, side 0.640, code 0.634, votes 0.642, best 0.642, code25 0.678, code75 0.543
+Described, R1, UC Davis volume: T1 0.349, FLAIR 0.525, side 0.442, code 0.472, votes 0.485, best 0.525, code25 0.509, code75 0.416
+Described, A2, average: T1 0.278, FLAIR 0.264, side 0.277, code 0.292, votes 0.295, best 0.295, code25 0.282, code75 0.290
+Described, A2, faint third: T1 0.233, FLAIR 0.220, side 0.232, code 0.246, votes 0.248, best 0.248, code25 0.236, code75 0.245
+Described, A2, own parts: T1 0.249, FLAIR 0.228, side 0.246, code 0.260, votes 0.269, best 0.269, code25 0.247, code75 0.260
+Described, A2, White-matter lesions: T1 0.508, FLAIR 0.623, side 0.585, code 0.625, votes 0.616, best 0.616, code25 0.632, code75 0.585
+Described, A2, UC Davis volume: T1 0.350, FLAIR 0.488, side 0.431, code 0.467, votes 0.467, best 0.488, code25 0.486, code75 0.415
+Described, A1, average: T1 0.320, FLAIR 0.314, side 0.323, code 0.333, votes 0.336, best 0.336, code25 0.328, code75 0.331
+Described, A1, faint third: T1 0.274, FLAIR 0.270, side 0.276, code 0.287, votes 0.289, best 0.289, code25 0.282, code75 0.284
+Described, A1, own parts: T1 0.286, FLAIR 0.276, side 0.289, code 0.300, votes 0.302, best 0.301, code25 0.292, code75 0.298
+Described, A1, White-matter lesions: T1 0.569, FLAIR 0.675, side 0.597, code 0.666, votes 0.679, best 0.679, code25 0.686, code75 0.637
+Described, A1, UC Davis volume: T1 0.420, FLAIR 0.513, side 0.464, code 0.504, votes 0.504, best 0.496, code25 0.517, code75 0.467
+Described, E, average: T1 0.227, FLAIR 0.229, side 0.246, code 0.250, votes 0.251, best 0.251, code25 0.244, code75 0.244
+Described, E, faint third: T1 0.185, FLAIR 0.192, side 0.206, code 0.207, votes 0.208, best 0.209, code25 0.203, code75 0.201
+Described, E, own parts: T1 0.188, FLAIR 0.192, side 0.214, code 0.217, votes 0.217, best 0.216, code25 0.211, code75 0.208
+Described, E, White-matter lesions: T1 0.303, FLAIR 0.503, side 0.467, code 0.459, votes 0.460, best 0.460, code25 0.496, code75 0.386
+Described, E, UC Davis volume: T1 0.182, FLAIR 0.367, side 0.327, code 0.329, votes 0.332, best 0.367, code25 0.362, code75 0.268
+Described, P, average: T1 0.241, FLAIR 0.238, side 0.276, code 0.267, votes 0.269, best 0.276, code25 0.253, code75 0.255
+Described, P, faint third: T1 0.199, FLAIR 0.195, side 0.231, code 0.222, votes 0.222, best 0.231, code25 0.209, code75 0.211
+Described, P, own parts: T1 0.185, FLAIR 0.199, side 0.231, code 0.220, votes 0.234, best 0.231, code25 0.214, code75 0.203
+Described, P, White-matter lesions: T1 0.282, FLAIR 0.521, side 0.596, code 0.543, votes 0.498, best 0.596, code25 0.555, code75 0.419
+Described, P, UC Davis volume: T1 0.183, FLAIR 0.411, side 0.485, code 0.437, votes 0.371, best 0.485, code25 0.442, code75 0.326
+Described, R256, average: T1 0.291, FLAIR 0.270, side 0.272, code 0.301, votes 0.304, best 0.304, code25 0.290, code75 0.301
+Described, R256, faint third: T1 0.246, FLAIR 0.228, side 0.229, code 0.255, votes 0.257, best 0.257, code25 0.245, code75 0.255
+Described, R256, own parts: T1 0.220, FLAIR 0.214, side 0.224, code 0.245, votes 0.250, best 0.250, code25 0.234, code75 0.241
+Described, R256, White-matter lesions: T1 0.437, FLAIR 0.556, side 0.574, code 0.555, votes 0.556, best 0.556, code25 0.574, code75 0.507
+Described, R256, UC Davis volume: T1 0.300, FLAIR 0.439, side 0.481, code 0.410, votes 0.425, best 0.481, code25 0.436, code75 0.360
+Described, A256, average: T1 0.238, FLAIR 0.233, side 0.269, code 0.262, votes 0.266, best 0.269, code25 0.254, code75 0.254
+Described, A256, faint third: T1 0.201, FLAIR 0.193, side 0.227, code 0.220, votes 0.222, best 0.226, code25 0.212, code75 0.213
+Described, A256, own parts: T1 0.167, FLAIR 0.187, side 0.210, code 0.200, votes 0.216, best 0.212, code25 0.197, code75 0.191
+Described, A256, White-matter lesions: T1 0.227, FLAIR 0.482, side 0.583, code 0.538, votes 0.463, best 0.525, code25 0.555, code75 0.523
+Described, A256, UC Davis volume: T1 0.147, FLAIR 0.410, side 0.468, code 0.443, votes 0.359, best 0.468, code25 0.449, code75 0.416
+Described, R128, average: T1 0.276, FLAIR 0.262, side 0.274, code 0.288, votes 0.291, best 0.291, code25 0.278, code75 0.287
+Described, R128, faint third: T1 0.232, FLAIR 0.219, side 0.230, code 0.241, votes 0.244, best 0.244, code25 0.232, code75 0.241
+Described, R128, own parts: T1 0.218, FLAIR 0.217, side 0.230, code 0.243, votes 0.246, best 0.246, code25 0.236, code75 0.237
+Described, R128, White-matter lesions: T1 0.440, FLAIR 0.576, side 0.542, code 0.551, votes 0.569, best 0.569, code25 0.583, code75 0.496
+Described, R128, UC Davis volume: T1 0.311, FLAIR 0.460, side 0.431, code 0.439, votes 0.435, best 0.460, code25 0.466, code75 0.379
+Described, A128, average: T1 0.236, FLAIR 0.232, side 0.268, code 0.255, votes 0.261, best 0.268, code25 0.249, code75 0.248
+Described, A128, faint third: T1 0.200, FLAIR 0.192, side 0.226, code 0.212, votes 0.218, best 0.226, code25 0.206, code75 0.207
+Described, A128, own parts: T1 0.168, FLAIR 0.182, side 0.211, code 0.195, votes 0.211, best 0.212, code25 0.193, code75 0.183
+Described, A128, White-matter lesions: T1 0.249, FLAIR 0.510, side 0.577, code 0.455, votes 0.451, best 0.577, code25 0.484, code75 0.376
+Described, A128, UC Davis volume: T1 0.139, FLAIR 0.417, side 0.466, code 0.389, votes 0.356, best 0.466, code25 0.430, code75 0.318
+Described, R64, average: T1 0.269, FLAIR 0.257, side 0.273, code 0.278, votes 0.279, best 0.279, code25 0.271, code75 0.278
+Described, R64, faint third: T1 0.226, FLAIR 0.214, side 0.229, code 0.234, votes 0.233, best 0.234, code25 0.227, code75 0.234
+Described, R64, own parts: T1 0.208, FLAIR 0.201, side 0.220, code 0.224, votes 0.228, best 0.226, code25 0.217, code75 0.221
+Described, R64, White-matter lesions: T1 0.406, FLAIR 0.502, side 0.537, code 0.495, votes 0.498, best 0.500, code25 0.511, code75 0.459
+Described, R64, UC Davis volume: T1 0.247, FLAIR 0.382, side 0.371, code 0.344, votes 0.347, best 0.363, code25 0.374, code75 0.297
+Described, A64, average: T1 0.228, FLAIR 0.218, side 0.259, code 0.223, votes 0.249, best 0.259, code25 0.222, code75 0.227
+Described, A64, faint third: T1 0.194, FLAIR 0.184, side 0.221, code 0.187, votes 0.210, best 0.221, code25 0.187, code75 0.194
+Described, A64, own parts: T1 0.157, FLAIR 0.154, side 0.192, code 0.160, votes 0.190, best 0.190, code25 0.162, code75 0.160
+Described, A64, White-matter lesions: T1 0.247, FLAIR 0.326, side 0.434, code 0.319, votes 0.340, best 0.434, code25 0.351, code75 0.302
+Described, A64, UC Davis volume: T1 0.143, FLAIR 0.300, side 0.391, code 0.276, votes 0.276, best 0.391, code25 0.317, code75 0.207
+Described, mixed joined: average 0.294, faint third 0.247, own parts 0.249, White-matter lesions 0.668, UC Davis volume 0.511
+Described, twoR joined: average 0.285, faint third 0.242, own parts 0.231, White-matter lesions 0.621, UC Davis volume 0.486
+Described, twoA joined: average 0.277, faint third 0.232, own parts 0.223, White-matter lesions 0.620, UC Davis volume 0.474
+Runs, R, average: T1 0.299 0.278 0.303; FLAIR 0.278 0.273 0.275; side 0.272 0.273 0.272; code 0.311 0.298 0.313; votes 0.316 0.302 0.316; best 0.316 0.302 0.316
+Runs, A, average: T1 0.253 0.264 0.260; FLAIR 0.236 0.231 0.237; side 0.281 0.285 0.286; code 0.273 0.281 0.280; votes 0.275 0.281 0.279; best 0.281 0.283 0.286
+Runs, R1, average: T1 0.314 0.287 0.306; FLAIR 0.303 0.293 0.309; side 0.309 0.287 0.305; code 0.330 0.311 0.326; votes 0.331 0.313 0.331; best 0.331 0.313 0.331
+Runs, A1, average: T1 0.322 0.321 0.317; FLAIR 0.314 0.310 0.316; side 0.323 0.323 0.321; code 0.337 0.332 0.331; votes 0.337 0.335 0.335; best 0.337 0.335 0.335
+Best way picked (folds and runs), R: {'whole': {'T1': 0, 'FLAIR': 0, 'side': 0, 'code': 0, 'votes': 15}, 'own': {'T1': 0, 'FLAIR': 0, 'side': 0, 'code': 2, 'votes': 13}, 'wmh': {'T1': 0, 'FLAIR': 9, 'side': 6, 'code': 0, 'votes': 0}}
+Best way picked (folds and runs), A: {'whole': {'T1': 0, 'FLAIR': 0, 'side': 14, 'code': 0, 'votes': 1}, 'own': {'T1': 0, 'FLAIR': 0, 'side': 12, 'code': 0, 'votes': 3}, 'wmh': {'T1': 0, 'FLAIR': 0, 'side': 15, 'code': 0, 'votes': 0}}
+Best way picked (folds and runs), R256: {'whole': {'T1': 0, 'FLAIR': 0, 'side': 0, 'code': 0, 'votes': 15}, 'own': {'T1': 0, 'FLAIR': 0, 'side': 0, 'code': 0, 'votes': 15}, 'wmh': {'T1': 0, 'FLAIR': 5, 'side': 10, 'code': 0, 'votes': 0}}
+Best way picked (folds and runs), A256: {'whole': {'T1': 0, 'FLAIR': 0, 'side': 13, 'code': 0, 'votes': 2}, 'own': {'T1': 0, 'FLAIR': 0, 'side': 5, 'code': 0, 'votes': 10}, 'wmh': {'T1': 0, 'FLAIR': 0, 'side': 15, 'code': 0, 'votes': 0}}
+Best way picked (folds and runs), R128: {'whole': {'T1': 0, 'FLAIR': 0, 'side': 0, 'code': 0, 'votes': 15}, 'own': {'T1': 0, 'FLAIR': 0, 'side': 0, 'code': 0, 'votes': 15}, 'wmh': {'T1': 0, 'FLAIR': 11, 'side': 4, 'code': 0, 'votes': 0}}
+Best way picked (folds and runs), A128: {'whole': {'T1': 0, 'FLAIR': 0, 'side': 15, 'code': 0, 'votes': 0}, 'own': {'T1': 0, 'FLAIR': 0, 'side': 11, 'code': 0, 'votes': 4}, 'wmh': {'T1': 0, 'FLAIR': 0, 'side': 15, 'code': 0, 'votes': 0}}
+Best way picked (folds and runs), R64: {'whole': {'T1': 0, 'FLAIR': 0, 'side': 0, 'code': 3, 'votes': 12}, 'own': {'T1': 0, 'FLAIR': 0, 'side': 4, 'code': 0, 'votes': 11}, 'wmh': {'T1': 0, 'FLAIR': 9, 'side': 6, 'code': 0, 'votes': 0}}
+Best way picked (folds and runs), A64: {'whole': {'T1': 0, 'FLAIR': 0, 'side': 15, 'code': 0, 'votes': 0}, 'own': {'T1': 0, 'FLAIR': 0, 'side': 14, 'code': 0, 'votes': 1}, 'wmh': {'T1': 0, 'FLAIR': 0, 'side': 15, 'code': 0, 'votes': 0}}
+Best way picked (folds and runs), R1: {'whole': {'T1': 0, 'FLAIR': 0, 'side': 0, 'code': 0, 'votes': 15}, 'own': {'T1': 0, 'FLAIR': 0, 'side': 0, 'code': 5, 'votes': 10}, 'wmh': {'T1': 0, 'FLAIR': 15, 'side': 0, 'code': 0, 'votes': 0}}
+Best way picked (folds and runs), A2: {'whole': {'T1': 0, 'FLAIR': 0, 'side': 0, 'code': 0, 'votes': 15}, 'own': {'T1': 0, 'FLAIR': 0, 'side': 0, 'code': 1, 'votes': 14}, 'wmh': {'T1': 0, 'FLAIR': 15, 'side': 0, 'code': 0, 'votes': 0}}
+Best way picked (folds and runs), A1: {'whole': {'T1': 0, 'FLAIR': 0, 'side': 0, 'code': 0, 'votes': 15}, 'own': {'T1': 0, 'FLAIR': 0, 'side': 0, 'code': 2, 'votes': 13}, 'wmh': {'T1': 0, 'FLAIR': 9, 'side': 0, 'code': 1, 'votes': 5}}
+Best way picked (folds and runs), E: {'whole': {'T1': 0, 'FLAIR': 0, 'side': 3, 'code': 1, 'votes': 11}, 'own': {'T1': 0, 'FLAIR': 0, 'side': 1, 'code': 3, 'votes': 11}, 'wmh': {'T1': 0, 'FLAIR': 15, 'side': 0, 'code': 0, 'votes': 0}}
+Best way picked (folds and runs), P: {'whole': {'T1': 0, 'FLAIR': 0, 'side': 15, 'code': 0, 'votes': 0}, 'own': {'T1': 0, 'FLAIR': 0, 'side': 10, 'code': 0, 'votes': 5}, 'wmh': {'T1': 0, 'FLAIR': 0, 'side': 15, 'code': 0, 'votes': 0}}
+EXPLANATION A, R: T1 beside another person's FLAIR minus T1 alone, average -0.050 [-0.057, -0.040]; side by side minus T1 alone -0.022 [-0.030, -0.012]
+EXPLANATION A, A: T1 beside another person's FLAIR minus T1 alone, average -0.024 [-0.031, -0.020]; side by side minus T1 alone +0.027 [+0.016, +0.036]
+EXPLANATION B, R: average on trained-on people T1 0.292, FLAIR 0.279, side 0.286, code 0.293, votes 0.302; on new people T1 0.295, FLAIR 0.275, side 0.273, code 0.307, votes 0.311; the two codes' match 0.96 trained-on, 0.85 new
+EXPLANATION B, A: average on trained-on people T1 0.294, FLAIR 0.246, side 0.306, code 0.300, votes 0.301; on new people T1 0.257, FLAIR 0.235, side 0.283, code 0.277, votes 0.278; the two codes' match 0.09 trained-on, 0.09 new
+EXPLANATION B, R1: average on trained-on people T1 0.303, FLAIR 0.296, side 0.304, code 0.302, votes 0.311; on new people T1 0.303, FLAIR 0.302, side 0.302, code 0.324, votes 0.327; the two codes' match 0.97 trained-on, 0.86 new
+EXPLANATION B, A2: average on trained-on people T1 0.293, FLAIR 0.285, side 0.295, code 0.292, votes 0.302; on new people T1 0.278, FLAIR 0.264, side 0.277, code 0.292, votes 0.295; the two codes' match 0.96 trained-on, 0.86 new
+EXPLANATION B, A1: average on trained-on people T1 0.315, FLAIR 0.311, side 0.317, code 0.315, votes 0.322; on new people T1 0.320, FLAIR 0.314, side 0.323, code 0.333, votes 0.336; the two codes' match 0.98 trained-on, 0.88 new
+EXPLANATION B, E: average on trained-on people T1 0.235, FLAIR 0.235, side 0.240, code 0.237, votes 0.242; on new people T1 0.227, FLAIR 0.229, side 0.246, code 0.250, votes 0.251; the two codes' match 0.98 trained-on, 0.68 new
+EXPLANATION B, P: average on trained-on people T1 0.272, FLAIR 0.255, side 0.297, code 0.279, votes 0.292; on new people T1 0.241, FLAIR 0.238, side 0.276, code 0.267, votes 0.269; the two codes' match -0.00 trained-on, 0.00 new
+By kind, average: best way R 0.311, A 0.283, R1 0.327, A2 0.295, A1 0.336; contrastive minus autoencoder +0.028 [+0.012, +0.045]; averaged minus side by side +0.034 [+0.026, +0.042]; 1 mm and more people +0.025 [+0.007, +0.042]
+By kind, faint third: best way R 0.265, A 0.242, R1 0.284, A2 0.248, A1 0.289; contrastive minus autoencoder +0.023 [+0.003, +0.043]; averaged minus side by side +0.028 [+0.020, +0.037]; 1 mm and more people +0.024 [+0.001, +0.044]
+By kind, middle third: best way R 0.293, A 0.272, R1 0.309, A2 0.276, A1 0.318; contrastive minus autoencoder +0.021 [+0.001, +0.042]; averaged minus side by side +0.034 [+0.026, +0.043]; 1 mm and more people +0.025 [+0.006, +0.041]
+By kind, strong third: best way R 0.376, A 0.335, R1 0.388, A2 0.361, A1 0.402; contrastive minus autoencoder +0.041 [+0.025, +0.056]; averaged minus side by side +0.041 [+0.028, +0.051]; 1 mm and more people +0.026 [+0.012, +0.044]
+By kind, own parts: best way R 0.269, A 0.229, R1 0.284, A2 0.269, A1 0.301; contrastive minus autoencoder +0.040 [+0.023, +0.057]; averaged minus side by side +0.039 [+0.026, +0.050]; 1 mm and more people +0.032 [+0.020, +0.046]
+By kind, own parts, faint third: best way R 0.053, A 0.051, R1 0.076, A2 0.059, A1 0.089; contrastive minus autoencoder +0.001 [-0.007, +0.010]; averaged minus side by side +0.009 [+0.004, +0.014]; 1 mm and more people +0.036 [+0.029, +0.044]
+By kind, mostly in FLAIR: best way R 0.338, A 0.329, R1 0.336, A2 0.303, A1 0.339; contrastive minus autoencoder +0.009 [-0.054, +0.077]; averaged minus side by side +0.061 [+0.012, +0.149]; 1 mm and more people +0.001 [-0.049, +0.053]
+By kind, mostly in T1: best way R 0.302, A 0.279, R1 0.318, A2 0.283, A1 0.320; contrastive minus autoencoder +0.023 [+0.001, +0.044]; averaged minus side by side +0.033 [+0.018, +0.044]; 1 mm and more people +0.018 [-0.006, +0.038]
+By kind, all 253: best way R 0.258, A 0.234, R1 0.271, A2 0.245, A1 0.279; contrastive minus autoencoder +0.024 [+0.009, +0.038]; averaged minus side by side +0.028 [+0.021, +0.035]; 1 mm and more people +0.021 [+0.006, +0.035]
+By kind, Cerebellum: best way R 0.438, A 0.431, R1 0.447, A2 0.449, A1 0.481; contrastive minus autoencoder +0.007 [-0.036, +0.067]; averaged minus side by side +0.037 [+0.007, +0.064]; 1 mm and more people +0.043 [-0.002, +0.073]
+By kind, Corpus callosum: best way R 0.248, A 0.199, R1 0.257, A2 0.260, A1 0.259; contrastive minus autoencoder +0.049 [+0.021, +0.080]; averaged minus side by side +0.007 [-0.008, +0.018]; 1 mm and more people +0.011 [-0.029, +0.050]
+By kind, Cortex surface area: best way R 0.257, A 0.243, R1 0.269, A2 0.240, A1 0.272; contrastive minus autoencoder +0.014 [-0.009, +0.040]; averaged minus side by side +0.028 [+0.016, +0.038]; 1 mm and more people +0.016 [-0.009, +0.039]
+By kind, Cortex thickness: best way R 0.137, A 0.124, R1 0.144, A2 0.132, A1 0.152; contrastive minus autoencoder +0.013 [-0.008, +0.035]; averaged minus side by side +0.026 [+0.012, +0.038]; 1 mm and more people +0.014 [-0.004, +0.032]
+By kind, Cortex volume: best way R 0.262, A 0.238, R1 0.279, A2 0.247, A1 0.288; contrastive minus autoencoder +0.024 [+0.002, +0.045]; averaged minus side by side +0.029 [+0.021, +0.038]; 1 mm and more people +0.027 [+0.006, +0.046]
+By kind, Deep grey, brainstem: best way R 0.343, A 0.301, R1 0.363, A2 0.309, A1 0.385; contrastive minus autoencoder +0.043 [+0.017, +0.065]; averaged minus side by side +0.039 [+0.023, +0.057]; 1 mm and more people +0.042 [+0.019, +0.068]
+By kind, Hippocampus, amygdala: best way R 0.483, A 0.392, R1 0.502, A2 0.470, A1 0.533; contrastive minus autoencoder +0.091 [+0.047, +0.126]; averaged minus side by side +0.030 [+0.009, +0.054]; 1 mm and more people +0.050 [+0.020, +0.085]
+By kind, Ventricles and fluid: best way R 0.597, A 0.532, R1 0.622, A2 0.600, A1 0.625; contrastive minus autoencoder +0.066 [+0.039, +0.091]; averaged minus side by side +0.031 [+0.015, +0.055]; 1 mm and more people +0.028 [+0.012, +0.043]
+By kind, Vessels, optic chiasm: best way R 0.052, A 0.047, R1 0.042, A2 0.052, A1 0.051; contrastive minus autoencoder +0.005 [-0.012, +0.024]; averaged minus side by side +0.001 [-0.010, +0.009]; 1 mm and more people -0.001 [-0.014, +0.016]
+By kind, White-matter lesions: best way R 0.622, A 0.585, R1 0.642, A2 0.616, A1 0.679; contrastive minus autoencoder +0.038 [-0.009, +0.107]; averaged minus side by side -0.023 [-0.063, +0.030]; 1 mm and more people +0.057 [+0.012, +0.089]
+By kind, Whole-brain totals: best way R 0.565, A 0.489, R1 0.580, A2 0.523, A1 0.586; contrastive minus autoencoder +0.077 [+0.039, +0.116]; averaged minus side by side +0.044 [+0.016, +0.067]; 1 mm and more people +0.021 [-0.020, +0.063]
+By kind, UC Davis volume: best way R 0.488, A 0.449, R1 0.525, A2 0.488, A1 0.496; contrastive minus autoencoder +0.039 [-0.014, +0.091]; averaged minus side by side -0.039 [-0.069, +0.011]; 1 mm and more people +0.009 [-0.053, +0.052]
+Described, 512 units, best way: clear leads 40 to 0 of 253; average +0.028 [+0.012, +0.045]
+Described, 256 units, best way: clear leads 48 to 2 of 253; average +0.036 [+0.016, +0.056]
+Described, 128 units, best way: clear leads 27 to 2 of 253; average +0.023 [+0.007, +0.037]
+Described, 64 units, best way: clear leads 27 to 2 of 253; average +0.019 [+0.001, +0.040]
+Strength: groups {'faint third': 64, 'middle third': 64, 'strong third': 64, 'own parts, faint third': 64, 'mostly in FLAIR': 1, 'mostly in T1': 23}; rank correlation of the read with strength {'R': {'whole': 0.33764381231002255, 'own': 0.6183103100254762}, 'A': {'whole': 0.3189687751481658, 'own': 0.6073277401589624}, 'R1': {'whole': 0.3167879706736263, 'own': 0.567979891841583}, 'A1': {'whole': 0.335528958089725, 'own': 0.524813597905005}}
+Lesion bias left, R side: +0.277 [+0.223, +0.332], not read +0.355 [+0.296, +0.453], nothing adjusted +0.628 [+0.527, +0.735]
+Lesion bias left, A side: +0.304 [+0.245, +0.361], not read +0.415 [+0.338, +0.514], nothing adjusted +0.628 [+0.527, +0.735]
+Lesion bias left, R code: +0.265 [+0.209, +0.323], not read +0.378 [+0.309, +0.465], nothing adjusted +0.628 [+0.527, +0.735]
+Lesion bias left, A1 side: +0.265 [+0.208, +0.326], not read +0.403 [+0.332, +0.505], nothing adjusted +0.628 [+0.527, +0.735]
+Lesion bias left, A1 FLAIR: +0.237 [+0.186, +0.296], not read +0.325 [+0.275, +0.412], nothing adjusted +0.628 [+0.527, +0.735]
+Lesion bias left, A1 code: +0.253 [+0.196, +0.312], not read +0.334 [+0.266, +0.412], nothing adjusted +0.628 [+0.527, +0.735]

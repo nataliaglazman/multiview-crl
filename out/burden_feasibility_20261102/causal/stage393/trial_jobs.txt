@@ -1,0 +1,17 @@
+filled in for stage393 in /data/natalia/parcel_ideas_28dec/pilot/work/checkout/out/burden_feasibility_20261102/stage393
+2026-12-28 10:56:08 START stage393, job two, usual:42 leftright:42 on sie114-u-pc; gpu made-up GPU, 0 MiB; 0 GPU minutes before
+2026-12-28 10:57:32 start check passes: usual held-out loss before and after 1 steps: [5.759, 4.615];leftright held-out loss before and after 1 steps: [10.425, 10.481]; right / left volume 1.0235 to 1.0235 ; empty 0
+2026-12-28 11:00:54 leftright:42: done, lowest held-out loss at step 2
+2026-12-28 11:00:55 usual:42: done, lowest held-out loss at step 4
+2026-12-28 11:00:55 JOB DONE training two: usual:42 leftright:42; 4 GPU minutes in all
+ok   the job's cut is the tested one
+2026-12-28 11:01:08 JOB DONE training two: usual:42 leftright:42; 4 GPU minutes in all
+leftright_s42_last.npz
+leftright_s42_lowest.npz
+usual_s42_last.npz
+usual_s42_lowest.npz
+usual held-out loss before and after 1 steps: [5.759, 4.615]
+leftright held-out loss before and after 1 steps: [10.425, 10.481]
+2026-12-28 11:02:08 JOB FAILED: the limit of 150 GPU minutes is used up; ask before going on
+2026-12-28 11:02:08 JOB FAILED: stage393/sides.py is not 813f4f53a596
+TRIAL OF THE JOBS PASSES

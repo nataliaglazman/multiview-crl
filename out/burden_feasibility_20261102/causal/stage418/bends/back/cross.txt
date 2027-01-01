@@ -1,0 +1,26 @@
+checks pass; part R's inside readings come out again within 4.7e-04 (they are printed to three places); directions in each group: [13, 18, 20, 62, 187]
+mean of the agreement squared in each group: 0.778 | 0.480 | 0.248 | 0.085 | 0.008
+mean R2 of the other scan's side, by agreement: above .8 | .6 to .8 | .4 to .6 | .2 to .4 | below .2; .4 to .6 in each copy
+inside, usual contrastive, mean of both ways: 0.770 | 0.387 | 0.130 | 0.023 | 0.010; 0.133, 0.134, 0.125
+inside, usual contrastive, T1 to FLAIR: 0.771 | 0.391 | 0.126 | 0.025 | 0.011; 0.127, 0.129, 0.121
+inside, usual contrastive, FLAIR to T1: 0.769 | 0.382 | 0.135 | 0.021 | 0.008; 0.139, 0.139, 0.129
+inside, autoencoder, mean of both ways: 0.717 | 0.289 | 0.071 | 0.003 | 0.002; 0.072, 0.070, 0.071
+inside, autoencoder, T1 to FLAIR: 0.716 | 0.285 | 0.061 | 0.001 | 0.001; 0.064, 0.061, 0.060
+inside, autoencoder, FLAIR to T1: 0.718 | 0.293 | 0.080 | 0.004 | 0.002; 0.080, 0.079, 0.081
+inside, untrained, mean of both ways: 0.694 | 0.302 | 0.105 | 0.030 | 0.032; 0.102, 0.113, 0.100
+inside, untrained, T1 to FLAIR: 0.704 | 0.311 | 0.106 | 0.033 | 0.033; 0.105, 0.112, 0.102
+inside, untrained, FLAIR to T1: 0.684 | 0.293 | 0.104 | 0.027 | 0.032; 0.099, 0.114, 0.098
+code, usual contrastive, mean of both ways: 0.767 | 0.423 | 0.140 | 0.022 | 0.003; 0.142, 0.137, 0.141
+code, usual contrastive, T1 to FLAIR: 0.772 | 0.417 | 0.143 | 0.024 | 0.004; 0.145, 0.139, 0.144
+code, usual contrastive, FLAIR to T1: 0.762 | 0.430 | 0.137 | 0.021 | 0.003; 0.138, 0.135, 0.137
+code, autoencoder, mean of both ways: 0.727 | 0.337 | 0.086 | 0.012 | 0.004; 0.088, 0.081, 0.088
+code, autoencoder, T1 to FLAIR: 0.720 | 0.323 | 0.076 | 0.013 | 0.004; 0.081, 0.069, 0.078
+code, autoencoder, FLAIR to T1: 0.734 | 0.352 | 0.096 | 0.012 | 0.005; 0.095, 0.094, 0.098
+code, untrained, mean of both ways: 0.374 | 0.078 | 0.027 | 0.017 | 0.028; 0.021, 0.031, 0.030
+code, untrained, T1 to FLAIR: 0.382 | 0.075 | 0.027 | 0.019 | 0.027; 0.023, 0.031, 0.029
+code, untrained, FLAIR to T1: 0.367 | 0.080 | 0.027 | 0.015 | 0.030; 0.020, 0.031, 0.031
+x1 HOLDS: usual contrastive minus autoencoder, inside: +0.061 [+0.054, +0.069], +0.064 [+0.057, +0.073], +0.054 [+0.047, +0.062]; mean +0.060 [+0.053, +0.068]
+x2 FAILS: usual contrastive minus untrained, inside: +0.031 [+0.021, +0.039], +0.021 [+0.013, +0.028], +0.024 [+0.016, +0.032]; mean +0.025 [+0.017, +0.033]
+described, codes: usual contrastive minus autoencoder, code: +0.054 [+0.045, +0.063], +0.056 [+0.046, +0.066], +0.052 [+0.043, +0.062]; mean +0.054 [+0.045, +0.063]
+described, autoencoder minus start: autoencoder minus untrained, inside: -0.030 [-0.044, -0.019], -0.043 [-0.055, -0.033], -0.029 [-0.042, -0.019]; mean -0.034 [-0.047, -0.024]
+Known limits: the 8 mm layer was picked on 272 of these 431 people; the 300 directions come from the scans' loud patterns.

@@ -1,0 +1,25 @@
+Check, stage 287's two gaps: largest miss 0.000000
+Check, stage 291's four extras: largest miss 0.000000
+Check, aligned made-up codes [0, 10, 10]: same cut -0.002 same scan type, -0.002 other; old cut 0.254, 0.074
+Check, aligned made-up codes [8, 5, 5]: same cut 0.055 same scan type, 0.055 other; old cut 0.186, 0.088
+CHECKS PASS
+RULE 1, E512's gap against P512: +0.077 [+0.076, +0.085]: yes (own runs 0.891, P512 0.814)
+    mirror, P512's gap against E512 (needs 0.055): +0.090 [+0.089, +0.096]: yes (own runs 0.940, E512 0.850)
+RULE 2, R_stop's leading patterns, E512 minus P512: +0.008 [+0.004, +0.013]: not shown (0.842, 0.834)
+RULE 3, R_stop against ae512, the same cut: same scan type 0.267 [0.254, 0.276], other 0.015 [0.007, 0.018], share 0.055 [0.025, 0.065]: tied to one scan type
+RULE 3, E512 against P512, the same cut: same scan type 0.172 [0.162, 0.178], other -0.001 [-0.006, -0.001], share -0.008 [-0.036, -0.008]: tied to one scan type
+Described, R_stop's extra, same cut: same scan type 0.267 [0.254, 0.276] (T1 0.264, FLAIR 0.270); other 0.015 [0.007, 0.018] (T1 to FLAIR 0.013, FLAIR to T1 0.016)
+Described, ae512's extra, same cut: same scan type 0.259 [0.239, 0.276] (T1 0.217, FLAIR 0.300); other 0.025 [0.015, 0.031] (T1 to FLAIR 0.026, FLAIR to T1 0.025)
+Described, R_stop's extra, old cut: same scan type 0.204 [0.193, 0.211] (T1 0.220, FLAIR 0.187); other 0.017 [0.010, 0.020] (T1 to FLAIR 0.018, FLAIR to T1 0.017)
+Described, ae512's extra, old cut: same scan type 0.341 [0.320, 0.360] (T1 0.286, FLAIR 0.396); other 0.032 [0.018, 0.041] (T1 to FLAIR 0.030, FLAIR to T1 0.034)
+Described, E512's extra, same cut: same scan type 0.172 [0.162, 0.178] (T1 0.169, FLAIR 0.175); other -0.001 [-0.006, -0.001] (T1 to FLAIR -0.000, FLAIR to T1 -0.002)
+Described, P512's extra, same cut: same scan type 0.131 [0.121, 0.138] (T1 0.125, FLAIR 0.137); other 0.037 [0.028, 0.041] (T1 to FLAIR 0.035, FLAIR to T1 0.039)
+Described, E512's extra, old cut: same scan type 0.062 [0.054, 0.065] (T1 0.066, FLAIR 0.057); other -0.007 [-0.011, -0.007] (T1 to FLAIR -0.007, FLAIR to T1 -0.007)
+Described, P512's extra, old cut: same scan type 0.153 [0.140, 0.161] (T1 0.138, FLAIR 0.168); other -0.001 [-0.006, 0.000] (T1 to FLAIR -0.001, FLAIR to T1 -0.000)
+Described, R_stop's gap: 20 patterns +0.129 [+0.128, +0.142]; 64 patterns +0.255 [+0.279, +0.299]
+Described, ae512's gap: 20 patterns +0.171 [+0.172, +0.186]; 64 patterns +0.265 [+0.289, +0.314]
+Described, E512's gap: 20 patterns +0.077 [+0.076, +0.085]; 64 patterns +0.135 [+0.145, +0.158]
+Described, P512's gap: 20 patterns +0.090 [+0.089, +0.096]; 64 patterns +0.133 [+0.142, +0.155]
+Described, E512 at 10,000 steps's gap: 20 patterns +0.071 [+0.071, +0.079]; 64 patterns +0.148 [+0.164, +0.177]
+Described, P512 at 10,000 steps's gap: 20 patterns +0.100 [+0.100, +0.108]; 64 patterns +0.159 [+0.171, +0.185]
+Described, R_stop's leading 64 patterns, E512 minus P512: +0.001 [-0.002, +0.013]

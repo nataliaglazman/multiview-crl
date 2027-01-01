@@ -1,0 +1,2 @@
+Mon 28 Dec 19:26:38 UTC 2026
+Mon 28 Dec 19:43:42 UTC 2026 second freeze, before any set was complete and before anything of the new people was read: made414.py now gives each worker one long job instead of jobs of 25 people (every job first draws 128 people for the fixed reference) and lets the workers use all cores. Nothing about the scans changes (check "same" repeated). The first copy: sha a138ed53432a.

@@ -1,0 +1,437 @@
+Gates, against the saved results (largest distance): reads of the 84 measures 1.0e-12, reads of the particular parts 1.0e-12, bias, best 2 mm code 1.0e-12, nothing adjusted 1.0e-12: PASS
+Control, a code that knows nothing: T1 0.637; FLAIR 0.637; side 0.637; average 0.637; with nothing adjusted 0.630: PASSES
+
+RULE 1. Bias left, 84 measures, gentler adjustment (line 0.02): the autoencoder, the contrastive code, the gap, its range over the nine pairs of runs
+  one scan   512 units, own stop       0.401, 0.337, +0.064 [+0.053, +0.074], +0.047 to +0.078: less bias (84 of 84 measures)
+  one scan   512 units, partner's step 0.375, 0.337, +0.038 [+0.028, +0.045], +0.019 to +0.042: less bias (78 of 84 measures)
+             512 units: THE CONTRASTIVE LOSS: LESS BIAS
+  one scan   256 units, own stop       0.398, 0.347, +0.051 [+0.042, +0.059], +0.039 to +0.067: less bias (82 of 84 measures)
+  one scan   256 units, partner's step 0.376, 0.347, +0.029 [+0.022, +0.036], +0.015 to +0.051: less bias (79 of 84 measures)
+             256 units: LESS BIAS
+  one scan   128 units, own stop       0.406, 0.348, +0.057 [+0.045, +0.068], +0.050 to +0.066: less bias (83 of 84 measures)
+  one scan   128 units, partner's step 0.387, 0.348, +0.038 [+0.029, +0.047], +0.035 to +0.044: less bias (81 of 84 measures)
+             128 units: LESS BIAS
+  one scan    64 units, own stop       0.419, 0.369, +0.050 [+0.039, +0.061], +0.042 to +0.058: less bias (83 of 84 measures)
+  one scan    64 units, partner's step 0.405, 0.369, +0.036 [+0.025, +0.046], +0.026 to +0.045: less bias (82 of 84 measures)
+              64 units: LESS BIAS
+  one scan, over the widths: STEADY
+  both scans 512 units, own stop       0.371, 0.325, +0.045 [+0.035, +0.055], +0.029 to +0.062: less bias (80 of 84 measures)
+  both scans 512 units, partner's step 0.342, 0.325, +0.016 [+0.008, +0.023], -0.002 to +0.020: no clear difference (53 of 84 measures)
+             512 units: THE CONTRASTIVE LOSS: DEPENDS ON THE STEP (LESS BIAS AT ITS OWN STOP, NO CLEAR DIFFERENCE AT ITS PARTNER'S STEP)
+  both scans 256 units, own stop       0.365, 0.334, +0.032 [+0.021, +0.042], +0.019 to +0.046: less bias (72 of 84 measures)
+  both scans 256 units, partner's step 0.343, 0.334, +0.010 [+0.001, +0.017], -0.004 to +0.023: no clear difference (54 of 84 measures)
+             256 units: DEPENDS ON THE STEP (LESS BIAS AT ITS OWN STOP, NO CLEAR DIFFERENCE AT ITS PARTNER'S STEP)
+  both scans 128 units, own stop       0.367, 0.338, +0.029 [+0.019, +0.040], +0.027 to +0.041: less bias (74 of 84 measures)
+  both scans 128 units, partner's step 0.349, 0.338, +0.011 [+0.001, +0.020], +0.009 to +0.020: no clear difference (59 of 84 measures)
+             128 units: DEPENDS ON THE STEP (LESS BIAS AT ITS OWN STOP, NO CLEAR DIFFERENCE AT ITS PARTNER'S STEP)
+  both scans  64 units, own stop       0.381, 0.358, +0.023 [+0.011, +0.033], +0.013 to +0.032: less bias (63 of 84 measures)
+  both scans  64 units, partner's step 0.370, 0.358, +0.011 [+0.002, +0.019], +0.002 to +0.018: no clear difference (52 of 84 measures)
+              64 units: DEPENDS ON THE STEP (LESS BIAS AT ITS OWN STOP, NO CLEAR DIFFERENCE AT ITS PARTNER'S STEP)
+  both scans, over the widths: STEADY
+
+RULE 2. Bias left, lesion load, gentler adjustment (line 0.06): the autoencoder, the contrastive code, the gap, its range over the nine pairs of runs
+  one scan   512 units, own stop       0.450, 0.260, +0.190 [+0.144, +0.239], +0.050 to +0.237: less bias
+  one scan   512 units, partner's step 0.393, 0.260, +0.132 [+0.096, +0.169], -0.028 to +0.189: no clear difference
+             512 units: THE CONTRASTIVE LOSS: DEPENDS ON THE STEP (LESS BIAS AT ITS OWN STOP, NO CLEAR DIFFERENCE AT ITS PARTNER'S STEP)
+  one scan   256 units, own stop       0.457, 0.279, +0.177 [+0.128, +0.230], +0.044 to +0.217: less bias
+  one scan   256 units, partner's step 0.401, 0.279, +0.121 [+0.081, +0.160], -0.016 to +0.191: no clear difference
+             256 units: DEPENDS ON THE STEP (LESS BIAS AT ITS OWN STOP, NO CLEAR DIFFERENCE AT ITS PARTNER'S STEP)
+  one scan   128 units, own stop       0.432, 0.321, +0.111 [+0.075, +0.150], +0.051 to +0.179: less bias
+  one scan   128 units, partner's step 0.370, 0.321, +0.049 [+0.018, +0.083], +0.004 to +0.145: no clear difference
+             128 units: DEPENDS ON THE STEP (LESS BIAS AT ITS OWN STOP, NO CLEAR DIFFERENCE AT ITS PARTNER'S STEP)
+  one scan    64 units, own stop       0.433, 0.334, +0.099 [+0.060, +0.142], +0.049 to +0.179: less bias
+  one scan    64 units, partner's step 0.411, 0.334, +0.077 [+0.036, +0.121], +0.028 to +0.154: less bias
+              64 units: LESS BIAS
+  one scan, over the widths: NOT STEADY
+  both scans 512 units, own stop       0.340, 0.226, +0.115 [+0.074, +0.155], -0.092 to +0.172: no clear difference
+  both scans 512 units, partner's step 0.276, 0.226, +0.050 [+0.012, +0.085], -0.174 to +0.113: no clear difference
+             512 units: THE CONTRASTIVE LOSS: NO CLEAR DIFFERENCE
+  both scans 256 units, own stop       0.336, 0.246, +0.089 [+0.037, +0.131], -0.099 to +0.130: no clear difference
+  both scans 256 units, partner's step 0.293, 0.246, +0.046 [+0.004, +0.084], -0.147 to +0.106: no clear difference
+             256 units: NO CLEAR DIFFERENCE
+  both scans 128 units, own stop       0.293, 0.294, -0.001 [-0.041, +0.045], -0.049 to +0.079: no clear difference
+  both scans 128 units, partner's step 0.241, 0.294, -0.053 [-0.094, -0.008], -0.110 to +0.052: no clear difference
+             128 units: NO CLEAR DIFFERENCE
+  both scans  64 units, own stop       0.298, 0.314, -0.016 [-0.055, +0.040], -0.050 to +0.104: no clear difference
+  both scans  64 units, partner's step 0.314, 0.314, -0.000 [-0.052, +0.041], -0.059 to +0.063: no clear difference
+              64 units: NO CLEAR DIFFERENCE
+  both scans, over the widths: STEADY
+
+RULE 3. Does the lead in reading reach the faint measures? 512 units, both scans: the contrastive code, the autoencoder, the lead
+  the faintest third (64 measures)   own stop       0.283, 0.221, +0.061 [+0.046, +0.076]: yes
+  the faintest third (64 measures)   partner's step 0.283, 0.246, +0.036 [+0.023, +0.046]: yes
+  the faintest third (64 measures): YES
+  what is particular to them         own stop       0.075, 0.023, +0.053 [+0.044, +0.063]: yes
+  what is particular to them         partner's step 0.075, 0.051, +0.024 [+0.017, +0.034]: yes
+  what is particular to them: YES
+
+Shown beside, no word. The lead in reading (192 measures) by group: lead (types: 99.5% intervals), share of the whole lead; the gap in bias, gentler (the 84)
+ 512 units, one scan, own stop
+   192 measures           192  0.304 0.231 +0.073 [+0.061, +0.085]  100%   bias (84) +0.064 [+0.053, +0.074]
+   without lesion load    191  0.303 0.231 +0.072 [+0.059, +0.084]   98%   bias (83) +0.063 [+0.052, +0.073]
+   faint third             64  0.264 0.194 +0.070 [+0.057, +0.082]   32%   bias (18) +0.063 [+0.050, +0.075]
+   middle third            64  0.285 0.217 +0.068 [+0.054, +0.081]   31%   bias (31) +0.059 [+0.047, +0.072]
+   strong third            64  0.362 0.281 +0.082 [+0.065, +0.098]   37%   bias (35) +0.067 [+0.056, +0.078]
+   Cerebellum               4  0.400 0.280 +0.120 [+0.033, +0.258]    3%   bias ( 4) +0.068 [+0.025, +0.117]
+   Corpus callosum          5  0.241 0.149 +0.092 [+0.030, +0.157]    3%   bias ( 1) +0.088 [+0.050, +0.127]
+   Cortex surface area     60  0.272 0.210 +0.062 [+0.045, +0.080]   26%   bias (24) +0.053 [+0.041, +0.065]
+   Cortex thickness        33  0.185 0.136 +0.050 [+0.005, +0.087]   12%   bias ( 1) +0.068 [+0.035, +0.097]
+   Cortex volume           55  0.294 0.217 +0.077 [+0.052, +0.100]   30%   bias (24) +0.062 [+0.047, +0.078]
+   Deep grey, brainstem    13  0.360 0.271 +0.089 [+0.049, +0.139]    8%   bias ( 8) +0.063 [+0.041, +0.079]
+   Hippocampus, amygdala    4  0.475 0.350 +0.125 [+0.065, +0.187]    4%   bias ( 4) +0.072 [+0.049, +0.108]
+   Ventricles and fluid     9  0.600 0.501 +0.099 [+0.071, +0.130]    6%   bias ( 9) +0.067 [+0.053, +0.085]
+   White-matter lesions     1  0.557 0.252 +0.305 [+0.204, +0.419]    2%   bias ( 1) +0.190 [+0.144, +0.239]
+   Whole-brain totals       8  0.555 0.464 +0.090 [+0.036, +0.168]    5%   bias ( 8) +0.063 [+0.045, +0.084]
+   particular parts:      faint third +0.049 [+0.041, +0.058]; middle third +0.050 [+0.042, +0.058]; strong third +0.071 [+0.060, +0.084]
+ 512 units, one scan, partner's step
+   192 measures           192  0.304 0.252 +0.052 [+0.038, +0.062]  100%   bias (84) +0.038 [+0.028, +0.045]
+   without lesion load    191  0.303 0.252 +0.051 [+0.037, +0.061]   98%   bias (83) +0.036 [+0.027, +0.044]
+   faint third             64  0.264 0.216 +0.048 [+0.034, +0.057]   31%   bias (18) +0.038 [+0.027, +0.047]
+   middle third            64  0.285 0.235 +0.051 [+0.035, +0.064]   33%   bias (31) +0.033 [+0.023, +0.042]
+   strong third            64  0.362 0.305 +0.058 [+0.042, +0.069]   37%   bias (35) +0.041 [+0.032, +0.048]
+   Cerebellum               4  0.400 0.338 +0.062 [-0.007, +0.128]    2%   bias ( 4) +0.026 [-0.000, +0.056]
+   Corpus callosum          5  0.241 0.190 +0.052 [+0.004, +0.106]    3%   bias ( 1) +0.047 [+0.009, +0.072]
+   Cortex surface area     60  0.272 0.230 +0.041 [+0.021, +0.058]   25%   bias (24) +0.028 [+0.017, +0.035]
+   Cortex thickness        33  0.185 0.155 +0.031 [-0.012, +0.065]   10%   bias ( 1) +0.028 [+0.002, +0.055]
+   Cortex volume           55  0.294 0.237 +0.057 [+0.026, +0.077]   31%   bias (24) +0.034 [+0.020, +0.048]
+   Deep grey, brainstem    13  0.360 0.289 +0.071 [+0.040, +0.105]    9%   bias ( 8) +0.038 [+0.023, +0.052]
+   Hippocampus, amygdala    4  0.475 0.369 +0.106 [+0.049, +0.159]    4%   bias ( 4) +0.051 [+0.028, +0.079]
+   Ventricles and fluid     9  0.600 0.533 +0.067 [+0.046, +0.089]    6%   bias ( 9) +0.037 [+0.028, +0.046]
+   White-matter lesions     1  0.557 0.325 +0.232 [+0.150, +0.326]    2%   bias ( 1) +0.132 [+0.096, +0.169]
+   Whole-brain totals       8  0.555 0.467 +0.088 [+0.031, +0.119]    7%   bias ( 8) +0.046 [+0.026, +0.064]
+   particular parts:      faint third +0.025 [+0.019, +0.034]; middle third +0.029 [+0.022, +0.035]; strong third +0.043 [+0.033, +0.053]
+ 512 units, both scans, own stop
+   192 measures           192  0.324 0.262 +0.063 [+0.049, +0.076]  100%   bias (84) +0.045 [+0.035, +0.055]
+   without lesion load    191  0.322 0.261 +0.062 [+0.048, +0.075]   98%   bias (83) +0.045 [+0.035, +0.054]
+   faint third             64  0.283 0.221 +0.061 [+0.046, +0.076]   33%   bias (18) +0.051 [+0.039, +0.062]
+   middle third            64  0.305 0.247 +0.058 [+0.043, +0.073]   31%   bias (31) +0.041 [+0.030, +0.052]
+   strong third            64  0.384 0.316 +0.068 [+0.050, +0.087]   36%   bias (35) +0.046 [+0.035, +0.058]
+   Cerebellum               4  0.441 0.347 +0.094 [-0.027, +0.330]    3%   bias ( 4) +0.045 [-0.014, +0.130]
+   Corpus callosum          5  0.256 0.170 +0.087 [+0.004, +0.163]    4%   bias ( 1) +0.067 [+0.020, +0.109]
+   Cortex surface area     60  0.289 0.239 +0.050 [+0.026, +0.077]   25%   bias (24) +0.032 [+0.019, +0.044]
+   Cortex thickness        33  0.202 0.165 +0.037 [-0.011, +0.081]   10%   bias ( 1) +0.047 [+0.013, +0.079]
+   Cortex volume           55  0.316 0.253 +0.063 [+0.039, +0.088]   29%   bias (24) +0.044 [+0.029, +0.059]
+   Deep grey, brainstem    13  0.383 0.293 +0.091 [+0.049, +0.137]   10%   bias ( 8) +0.054 [+0.032, +0.072]
+   Hippocampus, amygdala    4  0.501 0.368 +0.132 [+0.078, +0.198]    4%   bias ( 4) +0.065 [+0.040, +0.094]
+   Ventricles and fluid     9  0.621 0.507 +0.114 [+0.075, +0.165]    9%   bias ( 9) +0.064 [+0.049, +0.085]
+   White-matter lesions     1  0.634 0.423 +0.212 [+0.108, +0.317]    2%   bias ( 1) +0.115 [+0.074, +0.155]
+   Whole-brain totals       8  0.578 0.508 +0.070 [+0.018, +0.138]    5%   bias ( 8) +0.036 [+0.010, +0.055]
+   particular parts:      faint third +0.053 [+0.044, +0.063]; middle third +0.050 [+0.040, +0.059]; strong third +0.069 [+0.055, +0.086]
+ 512 units, both scans, partner's step
+   192 measures           192  0.324 0.285 +0.039 [+0.027, +0.049]  100%   bias (84) +0.016 [+0.008, +0.023]
+   without lesion load    191  0.322 0.284 +0.039 [+0.026, +0.048]   98%   bias (83) +0.016 [+0.007, +0.023]
+   faint third             64  0.283 0.246 +0.036 [+0.023, +0.046]   31%   bias (18) +0.021 [+0.010, +0.030]
+   middle third            64  0.305 0.265 +0.040 [+0.024, +0.052]   34%   bias (31) +0.013 [+0.002, +0.021]
+   strong third            64  0.384 0.343 +0.041 [+0.027, +0.054]   35%   bias (35) +0.016 [+0.006, +0.024]
+   Cerebellum               4  0.441 0.409 +0.032 [-0.049, +0.113]    2%   bias ( 4) -0.001 [-0.034, +0.033]
+   Corpus callosum          5  0.256 0.209 +0.047 [-0.007, +0.110]    3%   bias ( 1) +0.021 [-0.015, +0.052]
+   Cortex surface area     60  0.289 0.262 +0.028 [+0.007, +0.045]   22%   bias (24) +0.002 [-0.009, +0.011]
+   Cortex thickness        33  0.202 0.181 +0.020 [-0.023, +0.059]    9%   bias ( 1) +0.018 [-0.014, +0.048]
+   Cortex volume           55  0.316 0.273 +0.043 [+0.015, +0.062]   31%   bias (24) +0.016 [+0.002, +0.027]
+   Deep grey, brainstem    13  0.383 0.314 +0.069 [+0.040, +0.100]   12%   bias ( 8) +0.022 [+0.006, +0.041]
+   Hippocampus, amygdala    4  0.501 0.411 +0.090 [+0.034, +0.140]    5%   bias ( 4) +0.025 [+0.001, +0.052]
+   Ventricles and fluid     9  0.621 0.551 +0.069 [+0.043, +0.102]    8%   bias ( 9) +0.028 [+0.017, +0.038]
+   White-matter lesions     1  0.634 0.495 +0.140 [+0.049, +0.238]    2%   bias ( 1) +0.050 [+0.012, +0.085]
+   Whole-brain totals       8  0.578 0.519 +0.059 [+0.006, +0.101]    6%   bias ( 8) +0.020 [-0.001, +0.037]
+   particular parts:      faint third +0.024 [+0.017, +0.034]; middle third +0.024 [+0.016, +0.032]; strong third +0.033 [+0.022, +0.044]
+ 256 units, one scan, own stop
+   192 measures           192  0.297 0.237 +0.061 [+0.048, +0.074]  100%   bias (84) +0.051 [+0.042, +0.059]
+   without lesion load    191  0.296 0.236 +0.059 [+0.047, +0.072]   98%   bias (83) +0.050 [+0.041, +0.058]
+   faint third             64  0.255 0.199 +0.055 [+0.043, +0.068]   31%   bias (18) +0.053 [+0.042, +0.063]
+   middle third            64  0.279 0.223 +0.055 [+0.043, +0.070]   30%   bias (31) +0.046 [+0.035, +0.054]
+   strong third            64  0.358 0.287 +0.071 [+0.054, +0.089]   39%   bias (35) +0.055 [+0.044, +0.065]
+   Cerebellum               4  0.387 0.285 +0.103 [+0.001, +0.272]    4%   bias ( 4) +0.060 [+0.015, +0.118]
+   Corpus callosum          5  0.236 0.164 +0.072 [+0.006, +0.137]    3%   bias ( 1) +0.064 [+0.028, +0.103]
+   Cortex surface area     60  0.267 0.218 +0.048 [+0.029, +0.066]   25%   bias (24) +0.044 [+0.032, +0.053]
+   Cortex thickness        33  0.186 0.137 +0.049 [+0.001, +0.094]   14%   bias ( 1) +0.059 [+0.022, +0.086]
+   Cortex volume           55  0.283 0.222 +0.061 [+0.040, +0.083]   29%   bias (24) +0.051 [+0.037, +0.063]
+   Deep grey, brainstem    13  0.344 0.279 +0.065 [+0.023, +0.112]    7%   bias ( 8) +0.036 [+0.017, +0.056]
+   Hippocampus, amygdala    4  0.471 0.355 +0.115 [+0.064, +0.179]    4%   bias ( 4) +0.064 [+0.040, +0.094]
+   Ventricles and fluid     9  0.596 0.499 +0.097 [+0.064, +0.137]    8%   bias ( 9) +0.065 [+0.047, +0.085]
+   White-matter lesions     1  0.523 0.246 +0.277 [+0.163, +0.391]    2%   bias ( 1) +0.177 [+0.128, +0.230]
+   Whole-brain totals       8  0.547 0.481 +0.066 [+0.013, +0.137]    5%   bias ( 8) +0.046 [+0.027, +0.062]
+   particular parts:      faint third +0.044 [+0.035, +0.053]; middle third +0.044 [+0.037, +0.052]; strong third +0.063 [+0.052, +0.079]
+ 256 units, one scan, partner's step
+   192 measures           192  0.297 0.254 +0.043 [+0.031, +0.054]  100%   bias (84) +0.029 [+0.022, +0.036]
+   without lesion load    191  0.296 0.254 +0.042 [+0.030, +0.053]   98%   bias (83) +0.028 [+0.021, +0.035]
+   faint third             64  0.255 0.219 +0.036 [+0.025, +0.046]   28%   bias (18) +0.031 [+0.022, +0.041]
+   middle third            64  0.279 0.239 +0.039 [+0.026, +0.053]   31%   bias (31) +0.025 [+0.016, +0.033]
+   strong third            64  0.358 0.305 +0.053 [+0.037, +0.067]   41%   bias (35) +0.032 [+0.024, +0.039]
+   Cerebellum               4  0.387 0.347 +0.040 [-0.015, +0.124]    2%   bias ( 4) +0.017 [-0.011, +0.048]
+   Corpus callosum          5  0.236 0.195 +0.041 [-0.012, +0.092]    2%   bias ( 1) +0.038 [+0.008, +0.068]
+   Cortex surface area     60  0.267 0.236 +0.031 [+0.015, +0.051]   23%   bias (24) +0.021 [+0.012, +0.031]
+   Cortex thickness        33  0.186 0.150 +0.036 [-0.009, +0.074]   14%   bias ( 1) +0.043 [+0.010, +0.068]
+   Cortex volume           55  0.283 0.241 +0.042 [+0.016, +0.060]   28%   bias (24) +0.029 [+0.017, +0.041]
+   Deep grey, brainstem    13  0.344 0.291 +0.053 [+0.019, +0.085]    8%   bias ( 8) +0.026 [+0.010, +0.044]
+   Hippocampus, amygdala    4  0.471 0.374 +0.096 [+0.049, +0.147]    5%   bias ( 4) +0.038 [+0.021, +0.061]
+   Ventricles and fluid     9  0.596 0.527 +0.069 [+0.041, +0.105]    8%   bias ( 9) +0.040 [+0.029, +0.056]
+   White-matter lesions     1  0.523 0.334 +0.189 [+0.101, +0.275]    2%   bias ( 1) +0.121 [+0.081, +0.160]
+   Whole-brain totals       8  0.547 0.474 +0.073 [+0.019, +0.114]    7%   bias ( 8) +0.028 [+0.012, +0.047]
+   particular parts:      faint third +0.026 [+0.018, +0.033]; middle third +0.025 [+0.019, +0.031]; strong third +0.043 [+0.033, +0.054]
+ 256 units, both scans, own stop
+   192 measures           192  0.320 0.270 +0.051 [+0.037, +0.065]  100%   bias (84) +0.032 [+0.021, +0.042]
+   without lesion load    191  0.319 0.269 +0.050 [+0.037, +0.064]   98%   bias (83) +0.031 [+0.021, +0.041]
+   faint third             64  0.276 0.229 +0.047 [+0.031, +0.062]   31%   bias (18) +0.036 [+0.024, +0.048]
+   middle third            64  0.302 0.254 +0.049 [+0.034, +0.064]   32%   bias (31) +0.027 [+0.014, +0.038]
+   strong third            64  0.383 0.326 +0.056 [+0.039, +0.077]   37%   bias (35) +0.034 [+0.021, +0.048]
+   Cerebellum               4  0.436 0.361 +0.075 [-0.031, +0.322]    3%   bias ( 4) +0.041 [-0.026, +0.148]
+   Corpus callosum          5  0.249 0.181 +0.069 [-0.005, +0.147]    4%   bias ( 1) +0.047 [+0.006, +0.092]
+   Cortex surface area     60  0.287 0.247 +0.040 [+0.016, +0.068]   24%   bias (24) +0.021 [+0.007, +0.034]
+   Cortex thickness        33  0.206 0.169 +0.036 [-0.016, +0.086]   12%   bias ( 1) +0.035 [-0.001, +0.072]
+   Cortex volume           55  0.307 0.258 +0.050 [+0.026, +0.074]   28%   bias (24) +0.030 [+0.016, +0.044]
+   Deep grey, brainstem    13  0.368 0.315 +0.054 [+0.011, +0.097]    7%   bias ( 8) +0.022 [+0.001, +0.047]
+   Hippocampus, amygdala    4  0.500 0.381 +0.120 [+0.053, +0.183]    5%   bias ( 4) +0.049 [+0.025, +0.078]
+   Ventricles and fluid     9  0.617 0.517 +0.100 [+0.067, +0.136]    9%   bias ( 9) +0.061 [+0.044, +0.079]
+   White-matter lesions     1  0.592 0.420 +0.172 [+0.033, +0.274]    2%   bias ( 1) +0.089 [+0.037, +0.131]
+   Whole-brain totals       8  0.581 0.518 +0.063 [+0.006, +0.129]    5%   bias ( 8) +0.019 [-0.006, +0.039]
+   particular parts:      faint third +0.044 [+0.035, +0.054]; middle third +0.042 [+0.034, +0.051]; strong third +0.057 [+0.043, +0.076]
+ 256 units, both scans, partner's step
+   192 measures           192  0.320 0.289 +0.032 [+0.020, +0.040]  100%   bias (84) +0.010 [+0.001, +0.017]
+   without lesion load    191  0.319 0.288 +0.031 [+0.019, +0.040]   99%   bias (83) +0.010 [+0.001, +0.018]
+   faint third             64  0.276 0.248 +0.028 [+0.015, +0.036]   29%   bias (18) +0.016 [+0.005, +0.026]
+   middle third            64  0.302 0.273 +0.029 [+0.016, +0.039]   31%   bias (31) +0.002 [-0.008, +0.012]
+   strong third            64  0.383 0.345 +0.038 [+0.022, +0.051]   40%   bias (35) +0.012 [+0.003, +0.021]
+   Cerebellum               4  0.436 0.404 +0.032 [-0.043, +0.157]    2%   bias ( 4) -0.009 [-0.041, +0.044]
+   Corpus callosum          5  0.249 0.222 +0.027 [-0.029, +0.088]    2%   bias ( 1) +0.020 [-0.014, +0.052]
+   Cortex surface area     60  0.287 0.268 +0.019 [-0.000, +0.036]   19%   bias (24) -0.001 [-0.012, +0.011]
+   Cortex thickness        33  0.206 0.179 +0.026 [-0.021, +0.071]   14%   bias ( 1) +0.027 [-0.013, +0.058]
+   Cortex volume           55  0.307 0.279 +0.028 [+0.003, +0.045]   25%   bias (24) +0.009 [-0.004, +0.020]
+   Deep grey, brainstem    13  0.368 0.316 +0.053 [+0.014, +0.081]   11%   bias ( 8) +0.012 [-0.011, +0.031]
+   Hippocampus, amygdala    4  0.500 0.404 +0.096 [+0.038, +0.142]    6%   bias ( 4) +0.025 [+0.004, +0.049]
+   Ventricles and fluid     9  0.617 0.545 +0.072 [+0.040, +0.122]   11%   bias ( 9) +0.035 [+0.024, +0.052]
+   White-matter lesions     1  0.592 0.515 +0.076 [-0.034, +0.171]    1%   bias ( 1) +0.046 [+0.004, +0.084]
+   Whole-brain totals       8  0.581 0.527 +0.055 [-0.005, +0.093]    7%   bias ( 8) +0.003 [-0.013, +0.020]
+   particular parts:      faint third +0.023 [+0.015, +0.031]; middle third +0.019 [+0.012, +0.027]; strong third +0.033 [+0.022, +0.045]
+ 128 units, one scan, own stop
+   192 measures           192  0.292 0.227 +0.065 [+0.053, +0.077]  100%   bias (84) +0.057 [+0.045, +0.068]
+   without lesion load    191  0.291 0.227 +0.065 [+0.053, +0.076]   99%   bias (83) +0.056 [+0.044, +0.067]
+   faint third             64  0.251 0.192 +0.059 [+0.045, +0.071]   30%   bias (18) +0.059 [+0.044, +0.073]
+   middle third            64  0.273 0.212 +0.061 [+0.046, +0.073]   31%   bias (31) +0.051 [+0.038, +0.064]
+   strong third            64  0.353 0.276 +0.077 [+0.062, +0.092]   39%   bias (35) +0.062 [+0.050, +0.072]
+   Cerebellum               4  0.395 0.288 +0.106 [+0.026, +0.206]    3%   bias ( 4) +0.062 [+0.032, +0.096]
+   Corpus callosum          5  0.235 0.164 +0.072 [+0.021, +0.131]    3%   bias ( 1) +0.064 [+0.034, +0.097]
+   Cortex surface area     60  0.261 0.205 +0.056 [+0.036, +0.073]   27%   bias (24) +0.050 [+0.035, +0.063]
+   Cortex thickness        33  0.188 0.137 +0.052 [+0.005, +0.092]   14%   bias ( 1) +0.062 [+0.033, +0.092]
+   Cortex volume           55  0.276 0.211 +0.065 [+0.036, +0.089]   28%   bias (24) +0.056 [+0.038, +0.073]
+   Deep grey, brainstem    13  0.341 0.275 +0.066 [+0.019, +0.110]    7%   bias ( 8) +0.056 [+0.033, +0.074]
+   Hippocampus, amygdala    4  0.455 0.345 +0.111 [+0.066, +0.172]    4%   bias ( 4) +0.075 [+0.047, +0.099]
+   Ventricles and fluid     9  0.595 0.492 +0.103 [+0.063, +0.138]    7%   bias ( 9) +0.068 [+0.051, +0.087]
+   White-matter lesions     1  0.460 0.292 +0.168 [+0.078, +0.262]    1%   bias ( 1) +0.111 [+0.075, +0.150]
+   Whole-brain totals       8  0.533 0.440 +0.093 [+0.052, +0.138]    6%   bias ( 8) +0.063 [+0.040, +0.081]
+   particular parts:      faint third +0.045 [+0.036, +0.054]; middle third +0.047 [+0.040, +0.054]; strong third +0.064 [+0.054, +0.076]
+ 128 units, one scan, partner's step
+   192 measures           192  0.292 0.248 +0.044 [+0.032, +0.054]  100%   bias (84) +0.038 [+0.029, +0.047]
+   without lesion load    191  0.291 0.247 +0.044 [+0.032, +0.054]   99%   bias (83) +0.037 [+0.029, +0.046]
+   faint third             64  0.251 0.213 +0.038 [+0.025, +0.049]   29%   bias (18) +0.037 [+0.026, +0.048]
+   middle third            64  0.273 0.232 +0.041 [+0.027, +0.052]   31%   bias (31) +0.032 [+0.023, +0.042]
+   strong third            64  0.353 0.299 +0.054 [+0.039, +0.067]   40%   bias (35) +0.045 [+0.035, +0.054]
+   Cerebellum               4  0.395 0.337 +0.058 [-0.002, +0.123]    3%   bias ( 4) +0.039 [+0.016, +0.062]
+   Corpus callosum          5  0.235 0.184 +0.051 [+0.003, +0.099]    3%   bias ( 1) +0.043 [+0.014, +0.069]
+   Cortex surface area     60  0.261 0.227 +0.034 [+0.013, +0.049]   24%   bias (24) +0.028 [+0.018, +0.038]
+   Cortex thickness        33  0.188 0.152 +0.036 [-0.004, +0.072]   14%   bias ( 1) +0.044 [+0.021, +0.072]
+   Cortex volume           55  0.276 0.233 +0.043 [+0.020, +0.063]   28%   bias (24) +0.035 [+0.022, +0.049]
+   Deep grey, brainstem    13  0.341 0.287 +0.054 [+0.018, +0.087]    8%   bias ( 8) +0.046 [+0.027, +0.060]
+   Hippocampus, amygdala    4  0.455 0.358 +0.097 [+0.045, +0.148]    5%   bias ( 4) +0.060 [+0.035, +0.083]
+   Ventricles and fluid     9  0.595 0.514 +0.082 [+0.045, +0.123]    9%   bias ( 9) +0.052 [+0.037, +0.072]
+   White-matter lesions     1  0.460 0.408 +0.052 [-0.024, +0.136]    1%   bias ( 1) +0.049 [+0.018, +0.083]
+   Whole-brain totals       8  0.533 0.465 +0.068 [+0.019, +0.101]    6%   bias ( 8) +0.043 [+0.024, +0.058]
+   particular parts:      faint third +0.029 [+0.021, +0.036]; middle third +0.027 [+0.021, +0.034]; strong third +0.044 [+0.035, +0.055]
+ 128 units, both scans, own stop
+   192 measures           192  0.310 0.266 +0.044 [+0.032, +0.057]  100%   bias (84) +0.029 [+0.019, +0.040]
+   without lesion load    191  0.309 0.265 +0.044 [+0.032, +0.057]  100%   bias (83) +0.029 [+0.018, +0.040]
+   faint third             64  0.267 0.227 +0.040 [+0.026, +0.055]   31%   bias (18) +0.035 [+0.022, +0.047]
+   middle third            64  0.291 0.248 +0.043 [+0.028, +0.057]   32%   bias (31) +0.024 [+0.013, +0.037]
+   strong third            64  0.372 0.323 +0.049 [+0.035, +0.065]   37%   bias (35) +0.033 [+0.022, +0.044]
+   Cerebellum               4  0.438 0.368 +0.071 [-0.022, +0.191]    3%   bias ( 4) +0.037 [-0.006, +0.087]
+   Corpus callosum          5  0.249 0.184 +0.064 [+0.003, +0.128]    4%   bias ( 1) +0.048 [+0.012, +0.084]
+   Cortex surface area     60  0.275 0.241 +0.034 [+0.012, +0.058]   24%   bias (24) +0.022 [+0.006, +0.036]
+   Cortex thickness        33  0.204 0.168 +0.035 [-0.011, +0.080]   14%   bias ( 1) +0.037 [-0.001, +0.071]
+   Cortex volume           55  0.295 0.253 +0.042 [+0.015, +0.065]   27%   bias (24) +0.026 [+0.012, +0.041]
+   Deep grey, brainstem    13  0.358 0.301 +0.057 [+0.008, +0.100]    9%   bias ( 8) +0.042 [+0.017, +0.060]
+   Hippocampus, amygdala    4  0.482 0.375 +0.106 [+0.046, +0.168]    5%   bias ( 4) +0.056 [+0.030, +0.082]
+   Ventricles and fluid     9  0.612 0.521 +0.091 [+0.057, +0.129]   10%   bias ( 9) +0.053 [+0.040, +0.072]
+   White-matter lesions     1  0.520 0.512 +0.008 [-0.090, +0.116]    0%   bias ( 1) -0.001 [-0.041, +0.045]
+   Whole-brain totals       8  0.554 0.513 +0.041 [+0.005, +0.097]    4%   bias ( 8) +0.020 [+0.001, +0.037]
+   particular parts:      faint third +0.046 [+0.036, +0.056]; middle third +0.045 [+0.036, +0.053]; strong third +0.048 [+0.038, +0.060]
+ 128 units, both scans, partner's step
+   192 measures           192  0.310 0.287 +0.023 [+0.013, +0.032]  100%   bias (84) +0.011 [+0.001, +0.020]
+   without lesion load    191  0.309 0.285 +0.024 [+0.014, +0.033]  103%   bias (83) +0.010 [+0.002, +0.020]
+   faint third             64  0.267 0.249 +0.018 [+0.006, +0.028]   26%   bias (18) +0.016 [+0.003, +0.027]
+   middle third            64  0.291 0.270 +0.021 [+0.009, +0.031]   31%   bias (31) +0.006 [-0.006, +0.017]
+   strong third            64  0.372 0.342 +0.030 [+0.017, +0.043]   43%   bias (35) +0.015 [+0.006, +0.023]
+   Cerebellum               4  0.438 0.403 +0.036 [-0.044, +0.115]    3%   bias ( 4) +0.017 [-0.019, +0.042]
+   Corpus callosum          5  0.249 0.206 +0.043 [-0.012, +0.094]    5%   bias ( 1) +0.017 [-0.022, +0.047]
+   Cortex surface area     60  0.275 0.266 +0.009 [-0.008, +0.028]   12%   bias (24) +0.000 [-0.018, +0.014]
+   Cortex thickness        33  0.204 0.182 +0.021 [-0.026, +0.060]   16%   bias ( 1) +0.027 [-0.003, +0.059]
+   Cortex volume           55  0.295 0.275 +0.020 [-0.002, +0.041]   25%   bias (24) +0.009 [-0.005, +0.022]
+   Deep grey, brainstem    13  0.358 0.315 +0.044 [+0.013, +0.078]   13%   bias ( 8) +0.026 [+0.004, +0.041]
+   Hippocampus, amygdala    4  0.482 0.393 +0.089 [+0.029, +0.144]    8%   bias ( 4) +0.038 [+0.013, +0.061]
+   Ventricles and fluid     9  0.612 0.536 +0.076 [+0.042, +0.122]   16%   bias ( 9) +0.042 [+0.030, +0.061]
+   White-matter lesions     1  0.520 0.637 -0.118 [-0.218, -0.016]   -3%   bias ( 1) -0.053 [-0.094, -0.008]
+   Whole-brain totals       8  0.554 0.525 +0.028 [-0.012, +0.065]    5%   bias ( 8) +0.005 [-0.012, +0.021]
+   particular parts:      faint third +0.025 [+0.017, +0.033]; middle third +0.023 [+0.015, +0.031]; strong third +0.030 [+0.020, +0.043]
+ 64 units, one scan, own stop
+   192 measures           192  0.274 0.215 +0.060 [+0.049, +0.072]  100%   bias (84) +0.050 [+0.039, +0.061]
+   without lesion load    191  0.273 0.214 +0.059 [+0.048, +0.072]   99%   bias (83) +0.049 [+0.038, +0.060]
+   faint third             64  0.234 0.179 +0.055 [+0.043, +0.068]   31%   bias (18) +0.052 [+0.039, +0.067]
+   middle third            64  0.255 0.200 +0.055 [+0.042, +0.068]   30%   bias (31) +0.045 [+0.033, +0.057]
+   strong third            64  0.335 0.265 +0.070 [+0.055, +0.084]   39%   bias (35) +0.051 [+0.041, +0.063]
+   Cerebellum               4  0.372 0.267 +0.105 [+0.026, +0.216]    4%   bias ( 4) +0.054 [+0.021, +0.097]
+   Corpus callosum          5  0.246 0.138 +0.108 [+0.046, +0.170]    5%   bias ( 1) +0.109 [+0.068, +0.150]
+   Cortex surface area     60  0.245 0.191 +0.054 [+0.033, +0.074]   28%   bias (24) +0.044 [+0.031, +0.056]
+   Cortex thickness        33  0.175 0.132 +0.042 [+0.006, +0.080]   12%   bias ( 1) +0.053 [+0.022, +0.080]
+   Cortex volume           55  0.256 0.197 +0.060 [+0.038, +0.083]   29%   bias (24) +0.052 [+0.036, +0.066]
+   Deep grey, brainstem    13  0.316 0.264 +0.051 [+0.004, +0.096]    6%   bias ( 8) +0.043 [+0.014, +0.062]
+   Hippocampus, amygdala    4  0.430 0.342 +0.087 [+0.022, +0.156]    3%   bias ( 4) +0.057 [+0.031, +0.085]
+   Ventricles and fluid     9  0.566 0.471 +0.095 [+0.052, +0.164]    7%   bias ( 9) +0.065 [+0.040, +0.095]
+   White-matter lesions     1  0.459 0.298 +0.161 [+0.040, +0.263]    1%   bias ( 1) +0.099 [+0.060, +0.142]
+   Whole-brain totals       8  0.508 0.437 +0.071 [+0.031, +0.131]    5%   bias ( 8) +0.043 [+0.022, +0.064]
+   particular parts:      faint third +0.045 [+0.036, +0.053]; middle third +0.045 [+0.038, +0.053]; strong third +0.067 [+0.056, +0.079]
+ 64 units, one scan, partner's step
+   192 measures           192  0.274 0.230 +0.044 [+0.030, +0.057]  100%   bias (84) +0.036 [+0.025, +0.046]
+   without lesion load    191  0.273 0.230 +0.044 [+0.030, +0.056]   99%   bias (83) +0.035 [+0.024, +0.045]
+   faint third             64  0.234 0.196 +0.038 [+0.024, +0.050]   28%   bias (18) +0.036 [+0.025, +0.051]
+   middle third            64  0.255 0.215 +0.040 [+0.025, +0.054]   30%   bias (31) +0.032 [+0.020, +0.042]
+   strong third            64  0.335 0.280 +0.054 [+0.037, +0.070]   41%   bias (35) +0.038 [+0.026, +0.051]
+   Cerebellum               4  0.372 0.316 +0.057 [+0.001, +0.121]    3%   bias ( 4) +0.028 [+0.007, +0.057]
+   Corpus callosum          5  0.246 0.169 +0.077 [+0.026, +0.127]    5%   bias ( 1) +0.061 [+0.030, +0.094]
+   Cortex surface area     60  0.245 0.211 +0.034 [+0.013, +0.054]   24%   bias (24) +0.027 [+0.015, +0.037]
+   Cortex thickness        33  0.175 0.137 +0.038 [-0.001, +0.075]   15%   bias ( 1) +0.052 [+0.021, +0.077]
+   Cortex volume           55  0.256 0.212 +0.044 [+0.020, +0.066]   29%   bias (24) +0.039 [+0.022, +0.052]
+   Deep grey, brainstem    13  0.316 0.274 +0.041 [+0.005, +0.080]    6%   bias ( 8) +0.036 [+0.012, +0.055]
+   Hippocampus, amygdala    4  0.430 0.353 +0.076 [+0.022, +0.142]    4%   bias ( 4) +0.049 [+0.024, +0.077]
+   Ventricles and fluid     9  0.566 0.489 +0.077 [+0.032, +0.157]    8%   bias ( 9) +0.057 [+0.029, +0.090]
+   White-matter lesions     1  0.459 0.347 +0.112 [+0.010, +0.218]    1%   bias ( 1) +0.077 [+0.036, +0.121]
+   Whole-brain totals       8  0.508 0.446 +0.062 [+0.010, +0.098]    6%   bias ( 8) +0.033 [+0.012, +0.050]
+   particular parts:      faint third +0.032 [+0.025, +0.040]; middle third +0.032 [+0.025, +0.038]; strong third +0.049 [+0.037, +0.063]
+ 64 units, both scans, own stop
+   192 measures           192  0.288 0.254 +0.034 [+0.021, +0.047]  100%   bias (84) +0.023 [+0.011, +0.033]
+   without lesion load    191  0.287 0.253 +0.034 [+0.022, +0.048]  100%   bias (83) +0.022 [+0.011, +0.033]
+   faint third             64  0.245 0.214 +0.032 [+0.018, +0.048]   31%   bias (18) +0.030 [+0.018, +0.044]
+   middle third            64  0.268 0.238 +0.030 [+0.016, +0.045]   30%   bias (31) +0.021 [+0.004, +0.033]
+   strong third            64  0.352 0.311 +0.040 [+0.025, +0.056]   39%   bias (35) +0.020 [+0.008, +0.033]
+   Cerebellum               4  0.404 0.370 +0.034 [-0.055, +0.182]    2%   bias ( 4) +0.019 [-0.028, +0.074]
+   Corpus callosum          5  0.259 0.156 +0.103 [+0.030, +0.174]    8%   bias ( 1) +0.099 [+0.054, +0.143]
+   Cortex surface area     60  0.257 0.228 +0.029 [+0.004, +0.055]   26%   bias (24) +0.015 [-0.001, +0.030]
+   Cortex thickness        33  0.187 0.163 +0.023 [-0.020, +0.064]   12%   bias ( 1) +0.024 [-0.009, +0.055]
+   Cortex volume           55  0.270 0.240 +0.030 [+0.008, +0.056]   26%   bias (24) +0.025 [+0.008, +0.037]
+   Deep grey, brainstem    13  0.328 0.290 +0.038 [+0.001, +0.078]    8%   bias ( 8) +0.030 [+0.005, +0.051]
+   Hippocampus, amygdala    4  0.449 0.366 +0.083 [+0.019, +0.155]    5%   bias ( 4) +0.045 [+0.018, +0.076]
+   Ventricles and fluid     9  0.585 0.493 +0.092 [+0.049, +0.153]   13%   bias ( 9) +0.051 [+0.029, +0.070]
+   White-matter lesions     1  0.496 0.505 -0.010 [-0.121, +0.108]   -0%   bias ( 1) -0.016 [-0.055, +0.040]
+   Whole-brain totals       8  0.527 0.517 +0.010 [-0.043, +0.082]    1%   bias ( 8) -0.000 [-0.028, +0.024]
+   particular parts:      faint third +0.043 [+0.034, +0.052]; middle third +0.042 [+0.033, +0.050]; strong third +0.048 [+0.036, +0.061]
+ 64 units, both scans, partner's step
+   192 measures           192  0.288 0.269 +0.020 [+0.008, +0.030]  100%   bias (84) +0.011 [+0.002, +0.019]
+   without lesion load    191  0.287 0.267 +0.020 [+0.009, +0.031]  101%   bias (83) +0.011 [+0.002, +0.019]
+   faint third             64  0.245 0.231 +0.015 [+0.002, +0.027]   25%   bias (18) +0.016 [+0.005, +0.028]
+   middle third            64  0.268 0.253 +0.015 [+0.003, +0.027]   26%   bias (31) +0.005 [-0.005, +0.015]
+   strong third            64  0.352 0.322 +0.029 [+0.013, +0.044]   50%   bias (35) +0.013 [+0.003, +0.023]
+   Cerebellum               4  0.404 0.402 +0.002 [-0.075, +0.078]    0%   bias ( 4) -0.010 [-0.038, +0.025]
+   Corpus callosum          5  0.259 0.185 +0.075 [+0.015, +0.128]   10%   bias ( 1) +0.056 [+0.017, +0.093]
+   Cortex surface area     60  0.257 0.249 +0.008 [-0.012, +0.026]   13%   bias (24) -0.001 [-0.015, +0.012]
+   Cortex thickness        33  0.187 0.167 +0.020 [-0.020, +0.063]   17%   bias ( 1) +0.027 [-0.007, +0.057]
+   Cortex volume           55  0.270 0.255 +0.015 [-0.004, +0.036]   22%   bias (24) +0.010 [-0.004, +0.020]
+   Deep grey, brainstem    13  0.328 0.299 +0.029 [-0.005, +0.064]   10%   bias ( 8) +0.028 [+0.005, +0.046]
+   Hippocampus, amygdala    4  0.449 0.374 +0.074 [+0.010, +0.145]    8%   bias ( 4) +0.046 [+0.015, +0.075]
+   Ventricles and fluid     9  0.585 0.514 +0.071 [+0.031, +0.143]   17%   bias ( 9) +0.044 [+0.021, +0.069]
+   White-matter lesions     1  0.496 0.516 -0.020 [-0.138, +0.096]   -1%   bias ( 1) -0.000 [-0.052, +0.041]
+   Whole-brain totals       8  0.527 0.508 +0.020 [-0.032, +0.059]    4%   bias ( 8) -0.001 [-0.022, +0.016]
+   particular parts:      faint third +0.029 [+0.021, +0.038]; middle third +0.026 [+0.017, +0.033]; strong third +0.032 [+0.019, +0.047]
+
+Other ways to compare the two losses: gap in bias, 84 measures; lesion load
+  512 units, one scan, as now     own stop       +0.044 [+0.036, +0.053]; +0.175 [+0.131, +0.218]
+  512 units, one scan, as now     partner's step +0.036 [+0.028, +0.043]; +0.140 [+0.102, +0.176]
+  512 units, both scans, as now   own stop       +0.030 [+0.022, +0.039]; +0.129 [+0.091, +0.165]
+  512 units, both scans, as now   partner's step +0.020 [+0.013, +0.027]; +0.094 [+0.058, +0.125]
+  512 units, both, side by side   own stop       +0.042 [+0.032, +0.050]; +0.129 [+0.083, +0.175]
+  512 units, both, side by side   partner's step +0.013 [+0.003, +0.019]; +0.065 [+0.022, +0.102]
+  512 units, T1 alone             own stop       +0.075 [+0.059, +0.089]; +0.145 [+0.099, +0.193]
+  512 units, T1 alone             partner's step +0.039 [+0.028, +0.049]; +0.107 [+0.062, +0.153]
+  512 units, FLAIR alone          own stop       +0.052 [+0.042, +0.063]; +0.243 [+0.181, +0.301]
+  512 units, FLAIR alone          partner's step +0.033 [+0.024, +0.041]; +0.161 [+0.108, +0.209]
+  256 units, one scan, as now     own stop       +0.037 [+0.028, +0.044]; +0.166 [+0.125, +0.211]
+  256 units, one scan, as now     partner's step +0.022 [+0.015, +0.029]; +0.125 [+0.093, +0.160]
+  256 units, both scans, as now   own stop       +0.022 [+0.013, +0.030]; +0.108 [+0.067, +0.149]
+  256 units, both scans, as now   partner's step +0.011 [+0.005, +0.017]; +0.083 [+0.049, +0.114]
+  256 units, both, side by side   own stop       +0.030 [+0.020, +0.040]; +0.108 [+0.055, +0.153]
+  256 units, both, side by side   partner's step +0.007 [-0.001, +0.015]; +0.065 [+0.020, +0.104]
+  256 units, T1 alone             own stop       +0.049 [+0.040, +0.062]; +0.146 [+0.096, +0.205]
+  256 units, T1 alone             partner's step +0.031 [+0.020, +0.039]; +0.101 [+0.062, +0.151]
+  256 units, FLAIR alone          own stop       +0.044 [+0.034, +0.056]; +0.198 [+0.142, +0.257]
+  256 units, FLAIR alone          partner's step +0.027 [+0.019, +0.036]; +0.142 [+0.086, +0.192]
+  128 units, one scan, as now     own stop       +0.039 [+0.030, +0.048]; +0.122 [+0.087, +0.159]
+  128 units, one scan, as now     partner's step +0.026 [+0.019, +0.033]; +0.063 [+0.034, +0.092]
+  128 units, both scans, as now   own stop       +0.021 [+0.013, +0.029]; +0.036 [+0.000, +0.072]
+  128 units, both scans, as now   partner's step +0.010 [+0.003, +0.017]; -0.014 [-0.051, +0.021]
+  128 units, both, side by side   own stop       +0.029 [+0.020, +0.039]; +0.016 [-0.029, +0.073]
+  128 units, both, side by side   partner's step +0.011 [+0.002, +0.019]; -0.036 [-0.083, +0.016]
+  128 units, T1 alone             own stop       +0.070 [+0.053, +0.084]; +0.118 [+0.070, +0.174]
+  128 units, T1 alone             partner's step +0.042 [+0.031, +0.054]; +0.103 [+0.061, +0.151]
+  128 units, FLAIR alone          own stop       +0.044 [+0.036, +0.056]; +0.105 [+0.057, +0.151]
+  128 units, FLAIR alone          partner's step +0.035 [+0.026, +0.046]; -0.000 [-0.040, +0.041]
+   64 units, one scan, as now     own stop       +0.033 [+0.024, +0.042]; +0.091 [+0.058, +0.126]
+   64 units, one scan, as now     partner's step +0.024 [+0.014, +0.033]; +0.075 [+0.044, +0.107]
+   64 units, both scans, as now   own stop       +0.012 [+0.002, +0.020]; -0.002 [-0.039, +0.037]
+   64 units, both scans, as now   partner's step +0.005 [-0.004, +0.013]; +0.005 [-0.032, +0.041]
+   64 units, both, side by side   own stop       +0.021 [+0.012, +0.031]; -0.009 [-0.042, +0.046]
+   64 units, both, side by side   partner's step +0.009 [+0.002, +0.019]; +0.007 [-0.038, +0.053]
+   64 units, T1 alone             own stop       +0.057 [+0.042, +0.072]; +0.134 [+0.083, +0.191]
+   64 units, T1 alone             partner's step +0.040 [+0.026, +0.054]; +0.120 [+0.071, +0.175]
+   64 units, FLAIR alone          own stop       +0.042 [+0.031, +0.051]; +0.069 [+0.016, +0.122]
+   64 units, FLAIR alone          partner's step +0.032 [+0.021, +0.043]; +0.035 [-0.018, +0.084]
+
+1 mm against 2 mm, gentler (the models differ in more than the detail): the 2 mm code, the 1 mm contrastive code of 512 units, 2 mm minus 1 mm
+  2 mm whole brain  one      84 measures  0.354, 0.337, +0.017 [+0.010, +0.023], +0.005 to +0.024
+  2 mm whole brain  one      lesion load  0.261, 0.260, +0.000 [-0.024, +0.021], -0.137 to +0.030
+  2 mm regions      one      84 measures  0.306, 0.337, -0.031 [-0.041, -0.021], -0.043 to -0.026
+  2 mm regions      one      lesion load  0.200, 0.260, -0.060 [-0.096, -0.031], -0.200 to -0.028
+  2 mm whole brain  side     84 measures  0.350, 0.329, +0.022 [+0.013, +0.027], +0.010 to +0.024
+  2 mm whole brain  side     lesion load  0.201, 0.211, -0.010 [-0.041, +0.015], -0.180 to +0.005
+  2 mm regions      side     84 measures  0.288, 0.329, -0.041 [-0.054, -0.029], -0.051 to -0.038
+  2 mm regions      side     lesion load  0.181, 0.211, -0.030 [-0.070, -0.001], -0.209 to -0.019
+  2 mm whole brain  average  84 measures  0.341, 0.325, +0.016 [+0.008, +0.022], +0.002 to +0.023
+  2 mm whole brain  average  lesion load  0.216, 0.226, -0.010 [-0.032, +0.013], -0.171 to +0.010
+
+Each code: R2 of the 84 measures; bias as now and gentler; how much one study's estimate varies and its typical error, gentler
+  R1; T1           0.417; 0.393, 0.337; 0.153, 0.372
+  R1; FLAIR        0.416; 0.393, 0.340; 0.153, 0.375
+  R1; side         0.416; 0.388, 0.329; 0.158, 0.368
+  R1; average      0.446; 0.384, 0.325; 0.152, 0.361
+  P1; T1           0.312; 0.445, 0.412; 0.155, 0.441
+  P1; FLAIR        0.330; 0.432, 0.392; 0.155, 0.423
+  P1; side         0.360; 0.414, 0.371; 0.154, 0.403
+  P1t; T1          0.334; 0.432, 0.376; 0.156, 0.409
+  P1t; FLAIR       0.349; 0.426, 0.373; 0.155, 0.406
+  P1t; side        0.382; 0.405, 0.342; 0.157, 0.378
+  R256; T1         0.406; 0.403, 0.348; 0.152, 0.382
+  R256; FLAIR      0.412; 0.395, 0.346; 0.152, 0.380
+  R256; side       0.408; 0.394, 0.336; 0.158, 0.373
+  R256; average    0.439; 0.390, 0.334; 0.151, 0.369
+  P256; T1         0.319; 0.439, 0.397; 0.156, 0.428
+  P256; FLAIR      0.340; 0.429, 0.390; 0.154, 0.421
+  P256; side       0.367; 0.412, 0.365; 0.154, 0.399
+  P256t; T1        0.352; 0.422, 0.378; 0.154, 0.410
+  P256t; FLAIR     0.357; 0.420, 0.373; 0.154, 0.405
+  P256t; side      0.396; 0.400, 0.343; 0.155, 0.378
+  R128; T1         0.406; 0.400, 0.346; 0.152, 0.380
+  R128; FLAIR      0.396; 0.398, 0.351; 0.152, 0.385
+  R128; side       0.411; 0.394, 0.338; 0.157, 0.375
+  R128; average    0.421; 0.391, 0.338; 0.151, 0.372
+  P128; T1         0.299; 0.445, 0.416; 0.156, 0.446
+  P128; FLAIR      0.330; 0.431, 0.396; 0.154, 0.426
+  P128; side       0.364; 0.412, 0.367; 0.154, 0.400
+  P128t; T1        0.336; 0.426, 0.388; 0.154, 0.419
+  P128t; FLAIR     0.341; 0.422, 0.387; 0.153, 0.417
+  P128t; side      0.390; 0.401, 0.349; 0.154, 0.383
+  R64; T1          0.384; 0.409, 0.365; 0.151, 0.396
+  R64; FLAIR       0.373; 0.415, 0.374; 0.152, 0.405
+  R64; side        0.392; 0.405, 0.360; 0.158, 0.395
+  R64; average     0.397; 0.405, 0.358; 0.151, 0.390
+  P64; T1          0.294; 0.449, 0.422; 0.155, 0.451
+  P64; FLAIR       0.310; 0.442, 0.415; 0.154, 0.444
+  P64; side        0.352; 0.416, 0.381; 0.154, 0.413
+  P64t; T1         0.321; 0.434, 0.404; 0.153, 0.434
+  P64t; FLAIR      0.321; 0.437, 0.406; 0.153, 0.435
+  P64t; side       0.369; 0.409, 0.370; 0.153, 0.402
+  Rstop; average   0.427; 0.383, 0.341; 0.153, 0.376

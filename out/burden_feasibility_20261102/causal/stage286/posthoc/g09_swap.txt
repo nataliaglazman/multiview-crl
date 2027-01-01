@@ -1,0 +1,58 @@
+own parts, stage 286's targets against the per-block reader's: r 0.504 0.802 0.966 0.847 0.835 0.998 0.980
+check: R and R285 against run/reads.json, largest difference 0.0e+00 (equal)
+
+stage 286's reader (one setting for the seven parts): own parts, weaker view, median of 5 seeds (lowest-highest)
+  R                 brain +0.989 (+0.99-+0.99)  ventricle +0.861 (+0.83-+0.91)  burden +0.242 (+0.13-+0.47)  thickness +0.942 (+0.94-+0.94)  temporal +0.949 (+0.95-+0.96)  lr +0.965 (+0.96-+0.97)  sulcal +0.858 (+0.85-+0.86) | complete kernel 1 of 5 | complete linear 1 of 5
+  R285              brain +0.980 (+0.98-+0.98)  ventricle +0.302 (+0.29-+0.57)  burden +0.141 (+0.10-+0.16)  thickness +0.927 (+0.92-+0.93)  temporal +0.924 (+0.92-+0.93)  lr +0.948 (+0.95-+0.95)  sulcal +0.775 (+0.76-+0.78) | complete kernel 0 of 5 | complete linear 0 of 5
+  R+g09 random      brain +0.989 (+0.99-+0.99)  ventricle +0.753 (+0.67-+0.81)  burden +0.410 (+0.36-+0.51)  thickness +0.939 (+0.94-+0.94)  temporal +0.948 (+0.94-+0.95)  lr +0.963 (+0.96-+0.96)  sulcal +0.847 (+0.83-+0.85) | complete kernel 2 of 5 | complete linear 0 of 5
+  R+g09 E           brain +0.989 (+0.99-+0.99)  ventricle +0.801 (+0.80-+0.82)  burden +0.568 (+0.55-+0.59)  thickness +0.942 (+0.94-+0.94)  temporal +0.951 (+0.95-+0.95)  lr +0.964 (+0.96-+0.97)  sulcal +0.848 (+0.85-+0.86) | complete kernel 5 of 5 | complete linear 0 of 5
+  R285+g09 stalled  brain +0.979 (+0.98-+0.98)  ventricle +0.788 (+0.75-+0.82)  burden -0.048 (-0.11-+0.06)  thickness +0.928 (+0.92-+0.93)  temporal +0.926 (+0.92-+0.93)  lr +0.949 (+0.94-+0.95)  sulcal +0.780 (+0.77-+0.79) | complete kernel 0 of 5 | complete linear 0 of 5
+  g09 stalled       brain +0.609 (+0.60-+0.62)  ventricle +0.367 (+0.35-+0.39)  burden -0.015 (-0.02--0.01)  thickness +0.002 (-0.00-+0.00)  temporal -0.009 (-0.01--0.01)  lr -0.008 (-0.01--0.01)  sulcal -0.020 (-0.03--0.02)
+  g09 random        brain +0.759 (+0.73-+0.78)  ventricle +0.498 (+0.49-+0.51)  burden +0.268 (+0.18-+0.28)  thickness -0.024 (-0.03--0.02)  temporal -0.047 (-0.05--0.03)  lr +0.056 (+0.04-+0.10)  sulcal -0.055 (-0.06--0.04)
+  g09 E             brain +0.741 (+0.73-+0.77)  ventricle +0.495 (+0.48-+0.50)  burden +0.290 (+0.28-+0.35)  thickness -0.012 (-0.02-+0.00)  temporal -0.029 (-0.04--0.01)  lr +0.074 (+0.07-+0.08)  sulcal -0.043 (-0.05--0.04)
+
+the per-block reader (a setting per part): own parts, weaker view, median of 5 seeds (lowest-highest)
+  R                 brain +0.990 (+0.99-+0.99)  ventricle +0.861 (+0.83-+0.90)  burden +0.242 (+0.13-+0.47)  thickness +0.945 (+0.94-+0.95)  temporal +0.956 (+0.95-+0.96)  lr +0.965 (+0.96-+0.97)  sulcal +0.858 (+0.85-+0.86)
+  R285              brain +0.984 (+0.98-+0.99)  ventricle +0.391 (+0.33-+0.62)  burden +0.116 (+0.07-+0.16)  thickness +0.925 (+0.92-+0.94)  temporal +0.933 (+0.93-+0.94)  lr +0.955 (+0.95-+0.95)  sulcal +0.775 (+0.76-+0.78)
+  R+g09 random      brain +0.991 (+0.99-+0.99)  ventricle +0.807 (+0.75-+0.86)  burden +0.410 (+0.37-+0.51)  thickness +0.942 (+0.94-+0.95)  temporal +0.952 (+0.95-+0.95)  lr +0.963 (+0.96-+0.96)  sulcal +0.847 (+0.84-+0.85)
+  R+g09 E           brain +0.990 (+0.99-+0.99)  ventricle +0.835 (+0.82-+0.86)  burden +0.568 (+0.55-+0.59)  thickness +0.942 (+0.94-+0.95)  temporal +0.955 (+0.95-+0.96)  lr +0.964 (+0.96-+0.97)  sulcal +0.848 (+0.85-+0.86)
+  R285+g09 stalled  brain +0.984 (+0.98-+0.99)  ventricle +0.783 (+0.75-+0.84)  burden -0.002 (-0.01--0.00)  thickness +0.934 (+0.93-+0.94)  temporal +0.935 (+0.93-+0.94)  lr +0.955 (+0.95-+0.96)  sulcal +0.780 (+0.77-+0.79)
+  g09 stalled       brain +0.606 (+0.59-+0.63)  ventricle +0.389 (+0.36-+0.39)  burden -0.011 (-0.01--0.01)  thickness -0.004 (-0.01-+0.00)  temporal -0.011 (-0.02--0.00)  lr -0.017 (-0.03--0.01)  sulcal -0.019 (-0.03--0.01)
+  g09 random        brain +0.759 (+0.74-+0.79)  ventricle +0.499 (+0.49-+0.51)  burden +0.277 (+0.25-+0.30)  thickness +0.010 (-0.00-+0.01)  temporal -0.004 (-0.03-+0.00)  lr +0.059 (+0.05-+0.08)  sulcal -0.022 (-0.02--0.02)
+  g09 E             brain +0.764 (+0.76-+0.77)  ventricle +0.502 (+0.50-+0.50)  burden +0.360 (+0.33-+0.37)  thickness +0.008 (+0.01-+0.01)  temporal +0.004 (+0.00-+0.01)  lr +0.082 (+0.08-+0.09)  sulcal -0.017 (-0.02--0.01)
+
+a ridge line per part: own parts, weaker view, median of 5 seeds (lowest-highest)
+  R                 brain +0.968 (+0.97-+0.97)  ventricle +0.832 (+0.81-+0.85)  burden +0.295 (+0.20-+0.44)  thickness +0.885 (+0.88-+0.89)  temporal +0.923 (+0.92-+0.93)  lr +0.926 (+0.92-+0.94)  sulcal +0.839 (+0.83-+0.85)
+  R285              brain +0.949 (+0.94-+0.96)  ventricle +0.140 (+0.08-+0.47)  burden +0.091 (+0.07-+0.15)  thickness +0.898 (+0.87-+0.90)  temporal +0.904 (+0.90-+0.91)  lr +0.911 (+0.91-+0.92)  sulcal +0.757 (+0.75-+0.77)
+  R+g09 random      brain +0.971 (+0.97-+0.97)  ventricle +0.190 (+0.15-+0.54)  burden +0.285 (+0.19-+0.38)  thickness +0.888 (+0.88-+0.89)  temporal +0.923 (+0.92-+0.93)  lr +0.926 (+0.92-+0.94)  sulcal +0.838 (+0.83-+0.85)
+  R+g09 E           brain +0.972 (+0.97-+0.97)  ventricle +0.465 (+0.30-+0.68)  burden +0.403 (+0.33-+0.45)  thickness +0.888 (+0.88-+0.89)  temporal +0.928 (+0.92-+0.94)  lr +0.928 (+0.92-+0.94)  sulcal +0.838 (+0.83-+0.85)
+  R285+g09 stalled  brain +0.953 (+0.95-+0.96)  ventricle +0.773 (+0.76-+0.81)  burden -0.031 (-0.04-+0.08)  thickness +0.900 (+0.87-+0.90)  temporal +0.908 (+0.90-+0.91)  lr +0.913 (+0.91-+0.92)  sulcal +0.762 (+0.75-+0.78)
+  g09 stalled       brain +0.604 (+0.59-+0.62)  ventricle +0.364 (+0.35-+0.38)  burden -0.011 (-0.02--0.01)  thickness +0.004 (-0.00-+0.01)  temporal -0.010 (-0.01--0.01)  lr -0.005 (-0.01--0.00)  sulcal -0.020 (-0.03--0.02)
+  g09 random        brain +0.269 (+0.11-+0.34)  ventricle +0.131 (+0.09-+0.34)  burden +0.095 (+0.08-+0.13)  thickness +0.008 (+0.00-+0.01)  temporal +0.000 (-0.01-+0.01)  lr +0.025 (-0.01-+0.03)  sulcal -0.023 (-0.03--0.02)
+  g09 E             brain +0.575 (+0.23-+0.59)  ventricle +0.327 (+0.20-+0.44)  burden +0.194 (+0.18-+0.23)  thickness +0.004 (+0.00-+0.01)  temporal +0.002 (-0.00-+0.01)  lr +0.072 (+0.07-+0.08)  sulcal -0.026 (-0.03--0.02)
+
+by seed, stage 286's reader, weaker view (166-170):
+  ventricle R                 +0.906 +0.827 +0.884 +0.861 +0.859
+  ventricle R285              +0.354 +0.302 +0.298 +0.567 +0.294
+  ventricle R+g09 random      +0.764 +0.738 +0.753 +0.814 +0.671
+  ventricle R+g09 E           +0.799 +0.823 +0.799 +0.824 +0.801
+  ventricle R285+g09 stalled  +0.823 +0.752 +0.795 +0.785 +0.788
+  ventricle g09 stalled       +0.390 +0.351 +0.383 +0.367 +0.364
+  ventricle g09 random        +0.498 +0.489 +0.509 +0.493 +0.506
+  ventricle g09 E             +0.484 +0.500 +0.484 +0.498 +0.495
+  burden    R                 +0.233 +0.131 +0.467 +0.362 +0.242
+  burden    R285              +0.095 +0.142 +0.163 +0.132 +0.141
+  burden    R+g09 random      +0.363 +0.410 +0.510 +0.474 +0.367
+  burden    R+g09 E           +0.562 +0.550 +0.593 +0.568 +0.579
+  burden    R285+g09 stalled  -0.045 -0.063 +0.058 -0.048 -0.105
+  burden    g09 stalled       -0.010 -0.018 -0.009 -0.017 -0.015
+  burden    g09 random        +0.268 +0.285 +0.248 +0.177 +0.268
+  burden    g09 E             +0.281 +0.349 +0.290 +0.276 +0.315
+  sulcal    R                 +0.850 +0.861 +0.848 +0.858 +0.859
+  sulcal    R285              +0.759 +0.765 +0.775 +0.782 +0.777
+  sulcal    R+g09 random      +0.835 +0.847 +0.847 +0.851 +0.855
+  sulcal    R+g09 E           +0.847 +0.848 +0.847 +0.852 +0.855
+  sulcal    R285+g09 stalled  +0.774 +0.778 +0.783 +0.792 +0.780
+  sulcal    g09 stalled       -0.022 -0.018 -0.020 -0.019 -0.030
+  sulcal    g09 random        -0.055 -0.058 -0.064 -0.041 -0.055
+  sulcal    g09 E             -0.038 -0.055 -0.043 -0.043 -0.050

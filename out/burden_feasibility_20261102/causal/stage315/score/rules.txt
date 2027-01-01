@@ -1,0 +1,64 @@
+== Stage 315: two losses by four widths at 1 mm; within a width only the loss differs (rules in NOTES.md)
+
+Gates: stage 313's own gates passes; I (same people, right steps) passes; N (simulation at each width) passes; S (no subject ID) passes; check, stage 314's reads of the contrastive 512 passes; T (autoencoder trained) 512 passes, 256 passes, 128 passes, 64 passes
+Autoencoders read at steps (own stop; its twin's): 256 units 6000/4000/4000 and 12000/10000/20000; 128 units 6000/6000/6000 and 14000/18000/16000; 64 units 6000/4000/6000 and 12000/18000/20000
+
+RULE 1, fine detail that only one loss keeps (share of the code that only the same loss's other runs add)
+  256 units, only the contrastive: CANNOT TELL (IT READ: YES; BUT THE TEST WOULD MISS A COPY IN THE OTHER CODE). .031 [.030, .032] (at the twin's step .031 [.030, .032]; f .0004, L .020); control +.027 [+.026, +.028]; left with a copy at 1, 1/2, 1/4, 1/8: 1.00, 1.00, 1.00, 1.00, so the other code may hold it as strongly: this test cannot tell
+  256 units, only the autoencoder: CANNOT TELL (IT READ: DEPENDS ON THE STEP (A TRACE AT ITS OWN STOP, YES AT ITS TWIN'S STEP); BUT THE TEST WOULD MISS A COPY IN THE OTHER CODE). .016 [.015, .018] (at the twin's step .025 [.024, .026]; f .0004, L .020); control +.013 [+.012, +.014]; left with a copy at 1, 1/2, 1/4, 1/8: 1.00, 1.00, 1.00, 1.00, so the other code may hold it as strongly: this test cannot tell
+  128 units, only the contrastive: CANNOT TELL (IT READ: YES; BUT THE TEST WOULD MISS A COPY IN THE OTHER CODE). .033 [.031, .034] (at the twin's step .033 [.031, .034]; f .0064, L .020); control +.027 [+.026, +.028]; left with a copy at 1, 1/2, 1/4, 1/8: 1.00, 1.00, 1.00, 1.00, so the other code may hold it as strongly: this test cannot tell
+  128 units, only the autoencoder: NO. .007 [.006, .007] (at the twin's step .005 [.005, .006]; f .0064, L .020); control +.003 [+.003, +.004]
+  64 units, only the contrastive: CANNOT TELL (IT READ: A TRACE; BUT THE TEST WOULD MISS A COPY IN THE OTHER CODE). .018 [.017, .019] (at the twin's step .018 [.017, .019]; f .0153, L .020); control +.012 [+.011, +.013]; left with a copy at 1, 1/2, 1/4, 1/8: 1.00, 1.00, 1.00, 1.00, so the other code may hold it as strongly: this test cannot tell
+  64 units, only the autoencoder: NO. .003 [.002, .004] (at the twin's step -.000 [-.000, .000]; f .0153, L .020); control +.002 [+.002, +.003]
+
+RULE 2, who reads the brain better? average over the 192 measures (contrastive averaged; autoencoder side by side; margin .01)
+  512 units: CONTRASTIVE AHEAD. .324 against .262, +.063 [+.049, +.076]; at the twin's step +.039 [+.027, +.049]
+  256 units: CONTRASTIVE AHEAD. .320 against .270, +.051 [+.037, +.065]; at the twin's step +.032 [+.020, +.040]
+  128 units: CONTRASTIVE AHEAD. .310 against .266, +.044 [+.032, +.057]; at the twin's step +.023 [+.013, +.032]
+  64 units: CONTRASTIVE AHEAD. .288 against .254, +.034 [+.021, +.047]; at the twin's step +.020 [+.008, +.030]
+  at every width: CONTRASTIVE AHEAD
+RULE 3, does the loss matter more in a narrow code? average over the 192 measures: IT SHRINKS. 64 units minus 512: -.028 [-.037, -.018]; at the twin's step -.019 [-.029, -.008]
+
+RULE 2, who reads the brain better? lesion load (contrastive averaged; autoencoder side by side; margin .05)
+  512 units: CONTRASTIVE AHEAD. .634 against .423, +.212 [+.142, +.281]; at the twin's step +.140 [+.070, +.200]
+  256 units: CONTRASTIVE AHEAD. .592 against .420, +.172 [+.084, +.242]; at the twin's step +.076 [+.003, +.151]
+  128 units: DEPENDS ON THE STEP (ABOUT EVEN AT ITS OWN STOP, AUTOENCODER AHEAD AT ITS TWIN'S STEP). .520 against .512, +.008 [-.062, +.089]; at the twin's step -.118 [-.183, -.045]
+  64 units: ABOUT EVEN. .496 against .505, -.010 [-.097, +.078]; at the twin's step -.020 [-.105, +.057]
+  at every width: NO STEADY LEAD
+RULE 3, does the loss matter more in a narrow code? lesion load: IT SHRINKS. 64 units minus 512: -.222 [-.307, -.122]; at the twin's step -.160 [-.248, -.068]
+
+DESCRIBED (no rule)
+Reads, each model, T1 | FLAIR | side by side | averaged: the 192 measures; lesion load
+  512 contrastive: .303 | .302 | .302 | .324; .437 | .676 | .640 | .634
+  512 autoencoder: .225 | .235 | .262 | .259; .235 | .262 | .423 | .408
+  512 autoencoder at its twin's step: .247 | .256 | .285 | .276; .270 | .382 | .495 | .473
+  256 contrastive: .297 | .298 | .298 | .320; .453 | .593 | .584 | .592
+  256 autoencoder: .233 | .240 | .270 | .264; .225 | .274 | .420 | .394
+  256 autoencoder at its twin's step: .257 | .253 | .289 | .278; .295 | .373 | .515 | .467
+  128 contrastive: .294 | .291 | .300 | .310; .396 | .524 | .480 | .520
+  128 autoencoder: .220 | .234 | .266 | .256; .231 | .353 | .512 | .455
+  128 autoencoder at its twin's step: .247 | .249 | .287 | .269; .255 | .548 | .637 | .556
+  64 contrastive: .278 | .271 | .285 | .288; .423 | .496 | .498 | .496
+  64 autoencoder: .211 | .219 | .254 | .229; .198 | .383 | .505 | .429
+  64 autoencoder at its twin's step: .230 | .231 | .269 | .236; .234 | .460 | .516 | .435
+  contrastive minus autoencoder, both read as T1, average over the 192 measures: 512 +.079 [+.063, +.097]; 256 +.064 [+.047, +.082]; 128 +.075 [+.057, +.091]; 64 +.067 [+.053, +.085]
+  contrastive minus autoencoder, both read as FLAIR, average over the 192 measures: 512 +.067 [+.053, +.079]; 256 +.059 [+.047, +.073]; 128 +.057 [+.044, +.069]; 64 +.052 [+.038, +.063]
+  contrastive minus autoencoder, both read as both, average over the 192 measures: 512 +.040 [+.027, +.054]; 256 +.028 [+.016, +.043]; 128 +.035 [+.023, +.046]; 64 +.031 [+.020, +.043]
+  contrastive minus autoencoder, both read as average, average over the 192 measures: 512 +.065 [+.051, +.078]; 256 +.056 [+.043, +.070]; 128 +.054 [+.042, +.066]; 64 +.060 [+.047, +.072]
+  contrastive minus autoencoder, both read as T1, lesion load: 512 +.202 [+.121, +.300]; 256 +.228 [+.145, +.326]; 128 +.165 [+.084, +.258]; 64 +.225 [+.133, +.320]
+  contrastive minus autoencoder, both read as FLAIR, lesion load: 512 +.415 [+.317, +.494]; 256 +.319 [+.222, +.422]; 128 +.171 [+.092, +.252]; 64 +.112 [+.026, +.201]
+  contrastive minus autoencoder, both read as both, lesion load: 512 +.218 [+.141, +.292]; 256 +.164 [+.066, +.241]; 128 -.032 [-.107, +.068]; 64 -.008 [-.082, +.078]
+  contrastive minus autoencoder, both read as average, lesion load: 512 +.226 [+.152, +.293]; 256 +.198 [+.103, +.276]; 128 +.065 [-.015, +.147]; 64 +.067 [-.016, +.171]
+Split: predicted by the 2 mm codes | the other loss adds | only its own | from the other scan | run to run
+  256 contrastive: .868 | .000 | .031 [.030, .032] | .003 | .101
+  256 autoencoder: .937 | .000 | .016 [.015, .018] | .000 | .047
+  256: own detail, contrastive minus autoencoder +.014 [+.013, +.016]; at the twin's step +.006 [+.004, +.007]
+  128 contrastive: .843 | -.000 | .033 [.031, .034] | -.004 | .124
+  128 autoencoder: .937 | .000 | .007 [.006, .007] | .000 | .055
+  128: own detail, contrastive minus autoencoder +.026 [+.024, +.027]; at the twin's step +.028 [+.026, +.029]
+  64 contrastive: .865 | -.000 | .018 [.017, .019] | -.007 | .117
+  64 autoencoder: .943 | .000 | .003 [.002, .004] | .000 | .054
+  64: own detail, contrastive minus autoencoder +.015 [+.014, +.016]; at the twin's step +.018 [+.017, +.019]
+P1's own part (.022 [.021, .023]) found in a narrower autoencoder: 256 units .89 [.87, .90]; 128 units .70 [.68, .72]; 64 units .44 [.42, .46]
+Held-out rebuild loss at the stop: 256 .3532/.3498/.3452; 128 .3449/.3491/.3446; 64 .3468/.3471/.3445
+Memorising (own part's drop, seeds 42/1/2): P256 -.001/.002/.004; P256t .006/.003/.006; P128 .011/.010/.006; P128t .019/.015/.005; P64 .010/.011/-.004; P64t .007/.028/.024

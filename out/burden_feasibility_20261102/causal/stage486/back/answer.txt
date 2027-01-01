@@ -1,0 +1,39 @@
+USE THE ANSWERS
+1. agreement of the answers minus the code's: RAISES IT, +0.129 [+0.123, +0.134]
+2a. agreement against the usual network's: KEPT, +0.042 [+0.033, +0.051]
+2b. reading against the usual network's: READS MORE, +0.039 [+0.025, +0.052]
+3. against the step after training, at the answers' agreement (0.641): NO WORSE, -0.002 [-0.007, +0.003]
+
+network | agreement | number by number | 64 directions | reading, both | T1, FLAIR | own parts | faintest third | reader swapped T1 to FLAIR, FLAIR to T1 | count | protocol told from T1, FLAIR
+answers | 0.641 | 0.86 | 0.609 | 0.307 | 0.309, 0.273 | 0.136 | 0.091 | 0.270, 0.297 | 124.7 | 0.47, 0.31
+answers, every one equally loud | 0.170 | 0.59 | 0.232 | 0.280 | 0.279, 0.240 | 0.132 | 0.100 | - | 117.3 | 0.40, 0.29
+remainder, what the answers ignore | 0.394 | 0.68 | 0.369 | 0.238 | 0.211, 0.206 | 0.101 | 0.072 | - | 62.4 | 0.43, 0.46
+any 292 mixtures of the code | 0.518 | 0.80 | 0.574 | 0.302 | 0.298, 0.269 | 0.141 | 0.100 | - | 113.2 | 0.45, 0.36
+new network's code (481) | 0.512 | 0.80 | 0.605 | 0.321 | 0.318, 0.283 | 0.152 | 0.112 | 0.278, 0.305 | 147.0 | 0.48, 0.38
+the numbers asked for, no network | 0.645 | 0.86 | 0.617 | 0.308 | 0.310, 0.276 | 0.139 | 0.094 | - | 131.7 | 0.46, 0.35
+agnostic network (476) | 0.231 | 0.62 | 0.434 | 0.322 | 0.312, 0.282 | 0.158 | 0.123 | 0.263, 0.283 | 165.8 | 0.52, 0.41
+LD, fine detail | 0.344 | 0.65 | 0.477 | 0.323 | 0.315, 0.274 | 0.147 | 0.102 | 0.264, 0.287 | 99.0 | 0.48, 0.39
+usual contrastive (333) | 0.599 | 0.81 | 0.504 | 0.268 | 0.269, 0.254 | 0.117 | 0.082 | 0.236, 0.261 | 83.7 | 0.42, 0.41
+
+after the step
+answers, 0.1 trips | 0.666 | 0.87 | 0.606 | 0.303 | - | 0.133 | 0.088 | -
+answers, 0.25 trips | 0.693 | 0.88 | 0.610 | 0.298 | - | 0.129 | 0.084 | -
+answers, 0.5 trips | 0.722 | 0.88 | 0.610 | 0.291 | - | 0.123 | 0.080 | -
+answers, 1 trips | 0.758 | 0.89 | 0.601 | 0.282 | 0.290, 0.260 | 0.117 | 0.074 | 0.266, 0.287
+answers, 2 trips | 0.799 | 0.90 | 0.590 | 0.271 | - | 0.109 | 0.064 | -
+answers, 4 trips | 0.841 | 0.92 | 0.591 | 0.256 | - | 0.095 | 0.050 | -
+new network's code (481), 0.1 trips | 0.550 | 0.82 | 0.615 | 0.319 | - | 0.150 | 0.110 | -
+new network's code (481), 0.25 trips | 0.588 | 0.83 | 0.621 | 0.315 | - | 0.147 | 0.107 | -
+new network's code (481), 0.5 trips | 0.630 | 0.84 | 0.624 | 0.310 | - | 0.143 | 0.103 | -
+new network's code (481), 1 trips | 0.683 | 0.86 | 0.625 | 0.303 | 0.303, 0.274 | 0.137 | 0.097 | 0.277, 0.301
+new network's code (481), 2 trips | 0.742 | 0.88 | 0.628 | 0.292 | - | 0.129 | 0.088 | -
+new network's code (481), 4 trips | 0.799 | 0.90 | 0.625 | 0.276 | - | 0.115 | 0.076 | -
+
+at the answers' agreement the code after the step reads 0.309, own 0.142, faintest 0.101
+answers minus the code after the step: read -0.002 [-0.007, +0.003]; own -0.006 [-0.009, -0.004]; faint -0.010 [-0.015, -0.006]
+at the answers' agreement LD after the step reads 0.304
+answers minus LD after the step: read +0.003 [-0.011, +0.016]; own +0.002 [-0.004, +0.008]; faint +0.002 [-0.007, +0.009]
+against the usual network: agree +0.042 [+0.033, +0.051]; read +0.039 [+0.025, +0.052]; own +0.019 [+0.011, +0.025]; faint +0.009 [-0.001, +0.019]
+the remainder: 220 directions, 13.3% of the code's variance
+gate 1: {"training people": {"printed by the training": [0.1037, 0.1029], "from the saved codes": [0.10364100125577351, 0.10266888598784109]}, "other people": {"printed by the training": [0.1268, 0.1103], "from the saved codes": [0.1267148145624676, 0.11011145336295698]}}
+gate 2: stage 481's table comes back, 0.0e+00 apart

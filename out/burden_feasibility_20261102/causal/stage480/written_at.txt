@@ -1,0 +1,5 @@
+Rules of stage 480 written 30 Dec 2026, 18:23:41 GMT. Approved by Natalia so far: the rules only. sha256:
+16324e7792347a5b819a946785576b1c215823ab6f9daecedf30348c78ae8e71  calibrate480.py
+806fcc27ee0dbf032fbd86efe24ec682c1c6a1fedcd574291c023aba471f4683  RULES.md
+fec640d872cf87f9d339a39424e796cde97d47b2f8ea5f83d3500fbea2d28310  words480.py
+9f5d285125712a82251a25585a7b7c0c235fff74d3d413336c2ba0e0a78682a0  worlds.jsonl

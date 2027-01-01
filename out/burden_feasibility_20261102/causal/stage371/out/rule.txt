@@ -1,0 +1,338 @@
+GATES
+  G2, largest distance 6.4e-13: Se T1 0e+00, Se FLAIR 0e+00, Se side 0e+00, T40 T1 0e+00, T40 FLAIR 0e+00, T40 side 0e+00, F16 T1 0e+00, F16 FLAIR 0e+00, F16 side 0e+00, R1 T1 3e-13, R1 FLAIR 4e-13, R1 side 1e-13, Qe T1 0e+00, Qe FLAIR 0e+00, Qe side 0e+00, R1e T1 0e+00, R1e FLAIR 0e+00, R1e side 0e+00, P1e T1 0e+00, P1e FLAIR 0e+00, P1e side 0e+00, ER T1 0e+00, ER FLAIR 0e+00, ER side 0e+00, Rstop T1 0e+00, Rstop FLAIR 0e+00, Rstop side 0e+00, W16 T1 0e+00, W16 FLAIR 0e+00, W16 side 0e+00, Ap T1 0e+00, Ap FLAIR 0e+00, Ap side 0e+00, PC64 side 6e-13, nothing adjusted 2e-16
+  G3: Se T1 4.4e-16, T40 T1 5.0e-16, F16 side 4.4e-16, R1 side 4.4e-16
+  G4: nothing adjusted 0.633, T1 0.639, side 0.640
+  G5, mean |bias|: volumes inside the brain 0.0098, cortical area 0.0104, cortical volume 0.0115, cortical thickness 0.0093
+  G1 the code files are the named ones: passes
+  G2 the 84 repeat the saved numbers: passes
+  G3 fourteen measures in another chunk: passes
+  G4 shuffled people leave the bias: passes
+  G5 the true measure removes it, every family: passes
+
+Near-twins: 5 pairs among 982 people (5 expected), largest correlation 0.944, 4 people moved
+
+MAIN: bias left, gentler adjustment, mean of the four family means; above 0: the first named leaves less
+  QUESTION 1, contrastive, 2 mm minus tuned autoencoder, 2 mm, one scan: +0.017 [+0.003, +0.027]  CLEAR BUT SMALL, first named better
+     bias, twins in one fold: +0.018 [+0.003, +0.027]  CLEAR BUT SMALL, first named better; grouping twins keeps the word and moves the gap by 0.0007: REPORT THE STANDARD FOLDS
+     reading, twins in one fold: +0.058 [+0.033, +0.075]  REAL DIFFERENCE, first named better; grouping twins keeps the word and moves the gap by 0.0010: REPORT THE STANDARD FOLDS
+  QUESTION 2, 16 regions, 1 mm minus whole brain, 1 mm, own best step, one scan: +0.047 [+0.040, +0.064]  REAL DIFFERENCE, first named better
+  QUESTION 2, 16 regions, 1 mm minus whole brain, 1 mm, own best step, both scans: +0.051 [+0.042, +0.069]  REAL DIFFERENCE, first named better
+
+EVERY COMPARISON, mean of the four family means (above 0: better for the first named)
+  QUESTION 1: contrastive, 2 mm minus tuned autoencoder, 2 mm
+     one scan   bias     +0.017 [+0.003, +0.027]  CLEAR BUT SMALL, first named better
+     one scan   reading  +0.057 [+0.032, +0.074]  REAL DIFFERENCE, first named better
+     one scan   usual adjustment, bias +0.030 [+0.022, +0.038]
+     both scans bias     -0.001 [-0.013, +0.012]  NO DIFFERENCE THAT COUNTS
+     both scans reading  +0.030 [+0.006, +0.049]  REAL DIFFERENCE, first named better
+     both scans usual adjustment, bias +0.019 [+0.011, +0.027]
+  QUESTION 2: 16 regions, 1 mm minus whole brain, 1 mm, own best step
+     one scan   bias     +0.047 [+0.040, +0.064]  REAL DIFFERENCE, first named better
+     one scan   reading  +0.035 [+0.023, +0.059]  REAL DIFFERENCE, first named better
+     one scan   usual adjustment, bias +0.016 [+0.011, +0.029]
+     both scans bias     +0.051 [+0.042, +0.069]  REAL DIFFERENCE, first named better
+     both scans reading  +0.051 [+0.038, +0.077]  REAL DIFFERENCE, first named better
+     both scans usual adjustment, bias +0.019 [+0.014, +0.034]
+  beside: Se - Qe: contrastive, 2 mm minus stage 344's autoencoder, 2 mm
+     one scan   bias     +0.021 [+0.014, +0.029]  REAL DIFFERENCE, first named better
+     one scan   reading  +0.046 [+0.032, +0.059]  REAL DIFFERENCE, first named better
+     one scan   usual adjustment, bias +0.018 [+0.013, +0.026]
+     both scans bias     +0.003 [-0.005, +0.012]  NO DIFFERENCE THAT COUNTS
+     both scans reading  +0.017 [+0.005, +0.031]  REAL DIFFERENCE, first named better
+     both scans usual adjustment, bias +0.006 [+0.001, +0.013]
+  beside: R1e - P1e: contrastive, 1 mm, step 20,000 minus autoencoder, 1 mm, step 20,000
+     one scan   bias     +0.021 [+0.011, +0.027]  REAL DIFFERENCE, first named better
+     one scan   reading  +0.049 [+0.029, +0.059]  REAL DIFFERENCE, first named better
+     one scan   usual adjustment, bias +0.024 [+0.012, +0.029]
+     both scans bias     +0.004 [-0.009, +0.012]  NO DIFFERENCE THAT COUNTS
+     both scans reading  +0.020 [-0.003, +0.034]  CANNOT TELL
+     both scans usual adjustment, bias +0.011 [-0.000, +0.016]
+  beside: ER - R_stop: 16 regions, 2 mm minus whole brain, 2 mm (R_stop)
+     one scan   bias     +0.052 [+0.042, +0.062]  REAL DIFFERENCE, first named better
+     one scan   reading  +0.038 [+0.021, +0.058]  REAL DIFFERENCE, first named better
+     one scan   usual adjustment, bias +0.015 [+0.010, +0.024]
+     both scans bias     +0.062 [+0.051, +0.072]  REAL DIFFERENCE, first named better
+     both scans reading  +0.067 [+0.054, +0.080]  REAL DIFFERENCE, first named better
+     both scans usual adjustment, bias +0.025 [+0.019, +0.032]
+  beside: ER - W16: 16 regions, 2 mm minus 16 whole-brain networks, 2 mm
+     one scan   bias     +0.038 [+0.030, +0.044]  for this one copy, no verdict
+     one scan   reading  +0.029 [+0.016, +0.044]  for this one copy, no verdict
+     one scan   usual adjustment, bias +0.004 [-0.001, +0.009]
+     both scans bias     +0.046 [+0.038, +0.053]  for this one copy, no verdict
+     both scans reading  +0.054 [+0.042, +0.068]  for this one copy, no verdict
+     both scans usual adjustment, bias +0.014 [+0.009, +0.019]
+  beside: F16 seed 42 - Ap seed 42: 16 regions, 1 mm minus region autoencoder, 1 mm
+     one scan   bias     +0.027 [+0.020, +0.033]  for this one copy, no verdict
+     one scan   reading  +0.033 [+0.025, +0.044]  for this one copy, no verdict
+     one scan   usual adjustment, bias +0.012 [+0.008, +0.016]
+     both scans bias     +0.015 [+0.007, +0.022]  for this one copy, no verdict
+     both scans reading  +0.020 [+0.010, +0.032]  for this one copy, no verdict
+     both scans usual adjustment, bias +0.002 [-0.003, +0.007]
+  beside: Se - 64 components: contrastive, 2 mm minus 64 principal components
+     one scan   bias     +0.065 [+0.055, +0.076]  for this one copy, no verdict
+     one scan   reading  +0.092 [+0.075, +0.104]  for this one copy, no verdict
+     one scan   usual adjustment, bias +0.050 [+0.043, +0.057]
+     both scans bias     +0.048 [+0.039, +0.058]  for this one copy, no verdict
+     both scans reading  +0.065 [+0.050, +0.079]  for this one copy, no verdict
+     both scans usual adjustment, bias +0.042 [+0.035, +0.048]
+
+BY GROUP, no word: bias (gentler); reading
+  QUESTION 1, one scan
+     253, families alike        +0.017 [+0.003, +0.027]; +0.057 [+0.032, +0.074]
+     253, plain mean            +0.017 [+0.002, +0.026]; +0.055 [+0.031, +0.072]
+     the 84                     +0.029 [+0.009, +0.045]; +0.089 [+0.049, +0.117]
+     the other 169              +0.011 [-0.002, +0.019]; +0.039 [+0.019, +0.052]
+     volumes inside the brain   +0.018 [+0.008, +0.037]; +0.072 [+0.047, +0.098]
+     cortical area              +0.018 [-0.002, +0.032]; +0.060 [+0.024, +0.085]
+     cortical volume            +0.019 [-0.002, +0.035]; +0.062 [+0.028, +0.089]
+     cortical thickness         +0.007 [-0.005, +0.021]; +0.030 [+0.005, +0.047]
+  QUESTION 1, both scans
+     253, families alike        -0.001 [-0.013, +0.012]; +0.030 [+0.006, +0.049]
+     253, plain mean            -0.001 [-0.014, +0.011]; +0.030 [+0.006, +0.048]
+     the 84                     +0.010 [-0.008, +0.029]; +0.048 [+0.009, +0.080]
+     the other 169              -0.006 [-0.020, +0.005]; +0.021 [+0.002, +0.034]
+     volumes inside the brain   -0.001 [-0.011, +0.022]; +0.033 [+0.007, +0.062]
+     cortical area              +0.002 [-0.016, +0.016]; +0.039 [+0.006, +0.062]
+     cortical volume            +0.003 [-0.023, +0.020]; +0.040 [-0.000, +0.069]
+     cortical thickness         -0.009 [-0.024, +0.009]; +0.010 [-0.014, +0.030]
+  QUESTION 2, one scan
+     253, families alike        +0.047 [+0.040, +0.064]; +0.035 [+0.023, +0.059]
+     253, plain mean            +0.047 [+0.040, +0.064]; +0.035 [+0.023, +0.060]
+     the 84                     +0.045 [+0.033, +0.065]; +0.025 [+0.003, +0.051]
+     the other 169              +0.050 [+0.041, +0.065]; +0.041 [+0.032, +0.066]
+     volumes inside the brain   +0.049 [+0.035, +0.067]; +0.032 [+0.017, +0.054]
+     cortical area              +0.056 [+0.042, +0.073]; +0.041 [+0.017, +0.069]
+     cortical volume            +0.051 [+0.041, +0.071]; +0.036 [+0.018, +0.067]
+     cortical thickness         +0.038 [+0.023, +0.057]; +0.040 [+0.021, +0.068]
+  QUESTION 2, both scans
+     253, families alike        +0.051 [+0.042, +0.069]; +0.051 [+0.038, +0.077]
+     253, plain mean            +0.051 [+0.042, +0.069]; +0.051 [+0.038, +0.077]
+     the 84                     +0.051 [+0.037, +0.071]; +0.049 [+0.027, +0.079]
+     the other 169              +0.051 [+0.044, +0.069]; +0.052 [+0.041, +0.077]
+     volumes inside the brain   +0.054 [+0.039, +0.074]; +0.056 [+0.037, +0.083]
+     cortical area              +0.059 [+0.045, +0.076]; +0.051 [+0.027, +0.079]
+     cortical volume            +0.060 [+0.047, +0.082]; +0.057 [+0.039, +0.093]
+     cortical thickness         +0.037 [+0.023, +0.056]; +0.048 [+0.026, +0.073]
+  beside: Se - Qe, one scan
+     253, families alike        +0.021 [+0.014, +0.029]; +0.046 [+0.032, +0.059]
+     253, plain mean            +0.020 [+0.013, +0.028]; +0.044 [+0.030, +0.058]
+     the 84                     +0.035 [+0.022, +0.044]; +0.075 [+0.050, +0.094]
+     the other 169              +0.013 [+0.007, +0.020]; +0.030 [+0.018, +0.041]
+     volumes inside the brain   +0.028 [+0.021, +0.042]; +0.065 [+0.047, +0.084]
+     cortical area              +0.019 [+0.010, +0.031]; +0.041 [+0.025, +0.062]
+     cortical volume            +0.020 [+0.008, +0.034]; +0.050 [+0.027, +0.072]
+     cortical thickness         +0.013 [+0.002, +0.025]; +0.026 [+0.007, +0.044]
+  beside: Se - Qe, both scans
+     253, families alike        +0.003 [-0.005, +0.012]; +0.017 [+0.005, +0.031]
+     253, plain mean            +0.003 [-0.006, +0.011]; +0.017 [+0.004, +0.030]
+     the 84                     +0.012 [-0.003, +0.021]; +0.031 [+0.007, +0.049]
+     the other 169              -0.000 [-0.009, +0.008]; +0.010 [-0.000, +0.024]
+     volumes inside the brain   +0.005 [-0.003, +0.022]; +0.022 [+0.010, +0.044]
+     cortical area              +0.003 [-0.009, +0.015]; +0.019 [-0.000, +0.037]
+     cortical volume            +0.006 [-0.014, +0.016]; +0.024 [-0.007, +0.044]
+     cortical thickness         +0.000 [-0.013, +0.015]; +0.007 [-0.015, +0.029]
+  beside: R1e - P1e, one scan
+     253, families alike        +0.021 [+0.011, +0.027]; +0.049 [+0.029, +0.059]
+     253, plain mean            +0.020 [+0.010, +0.026]; +0.047 [+0.027, +0.058]
+     the 84                     +0.034 [+0.022, +0.042]; +0.076 [+0.050, +0.091]
+     the other 169              +0.013 [+0.003, +0.020]; +0.032 [+0.012, +0.043]
+     volumes inside the brain   +0.033 [+0.023, +0.043]; +0.073 [+0.052, +0.089]
+     cortical area              +0.014 [+0.004, +0.022]; +0.038 [+0.019, +0.053]
+     cortical volume            +0.019 [+0.007, +0.029]; +0.052 [+0.025, +0.068]
+     cortical thickness         +0.015 [+0.001, +0.026]; +0.029 [+0.001, +0.048]
+  beside: R1e - P1e, both scans
+     253, families alike        +0.004 [-0.009, +0.012]; +0.020 [-0.003, +0.034]
+     253, plain mean            +0.003 [-0.009, +0.012]; +0.019 [-0.004, +0.033]
+     the 84                     +0.007 [-0.005, +0.021]; +0.031 [+0.002, +0.053]
+     the other 169              +0.001 [-0.013, +0.009]; +0.013 [-0.008, +0.024]
+     volumes inside the brain   +0.009 [-0.003, +0.024]; +0.034 [+0.004, +0.054]
+     cortical area              -0.002 [-0.016, +0.011]; +0.011 [-0.009, +0.034]
+     cortical volume            +0.004 [-0.014, +0.015]; +0.024 [-0.008, +0.039]
+     cortical thickness         +0.004 [-0.014, +0.016]; +0.012 [-0.016, +0.033]
+  beside: ER - R_stop, one scan
+     253, families alike        +0.052 [+0.042, +0.062]; +0.038 [+0.021, +0.058]
+     253, plain mean            +0.053 [+0.043, +0.062]; +0.039 [+0.021, +0.059]
+     the 84                     +0.049 [+0.038, +0.061]; +0.033 [+0.005, +0.056]
+     the other 169              +0.055 [+0.043, +0.065]; +0.045 [+0.027, +0.063]
+     volumes inside the brain   +0.047 [+0.037, +0.060]; +0.035 [+0.017, +0.050]
+     cortical area              +0.067 [+0.053, +0.082]; +0.054 [+0.024, +0.083]
+     cortical volume            +0.058 [+0.046, +0.071]; +0.041 [+0.015, +0.066]
+     cortical thickness         +0.035 [+0.016, +0.053]; +0.032 [+0.004, +0.057]
+  beside: ER - R_stop, both scans
+     253, families alike        +0.062 [+0.051, +0.072]; +0.067 [+0.054, +0.080]
+     253, plain mean            +0.062 [+0.051, +0.072]; +0.068 [+0.055, +0.081]
+     the 84                     +0.063 [+0.049, +0.079]; +0.069 [+0.048, +0.091]
+     the other 169              +0.061 [+0.050, +0.074]; +0.064 [+0.053, +0.080]
+     volumes inside the brain   +0.057 [+0.044, +0.073]; +0.060 [+0.043, +0.078]
+     cortical area              +0.075 [+0.061, +0.095]; +0.084 [+0.058, +0.103]
+     cortical volume            +0.071 [+0.058, +0.086]; +0.071 [+0.048, +0.095]
+     cortical thickness         +0.039 [+0.019, +0.060]; +0.051 [+0.025, +0.083]
+  beside: ER - W16, one scan (for this one copy)
+     253, families alike        +0.038 [+0.030, +0.044]; +0.029 [+0.016, +0.044]
+     253, plain mean            +0.038 [+0.030, +0.045]; +0.030 [+0.015, +0.045]
+     the 84                     +0.030 [+0.020, +0.037]; +0.020 [-0.001, +0.039]
+     the other 169              +0.042 [+0.033, +0.050]; +0.034 [+0.021, +0.050]
+     volumes inside the brain   +0.033 [+0.024, +0.042]; +0.025 [+0.015, +0.035]
+     cortical area              +0.049 [+0.037, +0.059]; +0.038 [+0.011, +0.063]
+     cortical volume            +0.042 [+0.029, +0.054]; +0.032 [+0.005, +0.057]
+     cortical thickness         +0.025 [+0.011, +0.040]; +0.022 [+0.003, +0.043]
+  beside: ER - W16, both scans (for this one copy)
+     253, families alike        +0.046 [+0.038, +0.053]; +0.054 [+0.042, +0.068]
+     253, plain mean            +0.046 [+0.039, +0.054]; +0.055 [+0.042, +0.070]
+     the 84                     +0.037 [+0.027, +0.045]; +0.042 [+0.025, +0.060]
+     the other 169              +0.050 [+0.042, +0.059]; +0.060 [+0.048, +0.076]
+     volumes inside the brain   +0.036 [+0.026, +0.047]; +0.041 [+0.029, +0.054]
+     cortical area              +0.060 [+0.049, +0.072]; +0.065 [+0.042, +0.090]
+     cortical volume            +0.052 [+0.040, +0.066]; +0.053 [+0.026, +0.079]
+     cortical thickness         +0.031 [+0.015, +0.047]; +0.052 [+0.026, +0.079]
+  beside: F16 seed 42 - Ap seed 42, one scan (for this one copy)
+     253, families alike        +0.027 [+0.020, +0.033]; +0.033 [+0.025, +0.044]
+     253, plain mean            +0.025 [+0.019, +0.032]; +0.032 [+0.023, +0.043]
+     the 84                     +0.029 [+0.021, +0.038]; +0.038 [+0.028, +0.052]
+     the other 169              +0.023 [+0.016, +0.031]; +0.028 [+0.018, +0.040]
+     volumes inside the brain   +0.041 [+0.030, +0.052]; +0.057 [+0.044, +0.072]
+     cortical area              +0.016 [+0.008, +0.024]; +0.012 [-0.000, +0.028]
+     cortical volume            +0.022 [+0.013, +0.030]; +0.026 [+0.015, +0.038]
+     cortical thickness         +0.028 [+0.015, +0.041]; +0.039 [+0.021, +0.059]
+  beside: F16 seed 42 - Ap seed 42, both scans (for this one copy)
+     253, families alike        +0.015 [+0.007, +0.022]; +0.020 [+0.010, +0.032]
+     253, plain mean            +0.013 [+0.006, +0.021]; +0.017 [+0.007, +0.030]
+     the 84                     +0.017 [+0.008, +0.028]; +0.022 [+0.009, +0.039]
+     the other 169              +0.011 [+0.002, +0.020]; +0.015 [+0.003, +0.029]
+     volumes inside the brain   +0.031 [+0.019, +0.043]; +0.046 [+0.030, +0.065]
+     cortical area              +0.005 [-0.005, +0.016]; -0.002 [-0.017, +0.019]
+     cortical volume            +0.010 [-0.000, +0.019]; +0.011 [-0.003, +0.026]
+     cortical thickness         +0.013 [-0.001, +0.029]; +0.023 [+0.002, +0.047]
+  beside: Se - 64 components, one scan (for this one copy)
+     253, families alike        +0.065 [+0.055, +0.076]; +0.092 [+0.075, +0.104]
+     253, plain mean            +0.064 [+0.053, +0.075]; +0.090 [+0.073, +0.103]
+     the 84                     +0.092 [+0.076, +0.109]; +0.137 [+0.114, +0.153]
+     the other 169              +0.050 [+0.041, +0.061]; +0.067 [+0.051, +0.080]
+     volumes inside the brain   +0.078 [+0.068, +0.090]; +0.110 [+0.090, +0.134]
+     cortical area              +0.066 [+0.050, +0.084]; +0.094 [+0.070, +0.114]
+     cortical volume            +0.071 [+0.056, +0.089]; +0.105 [+0.080, +0.126]
+     cortical thickness         +0.043 [+0.029, +0.057]; +0.055 [+0.031, +0.076]
+  beside: Se - 64 components, both scans (for this one copy)
+     253, families alike        +0.048 [+0.039, +0.058]; +0.065 [+0.050, +0.079]
+     253, plain mean            +0.047 [+0.038, +0.058]; +0.065 [+0.050, +0.079]
+     the 84                     +0.064 [+0.050, +0.082]; +0.092 [+0.073, +0.115]
+     the other 169              +0.040 [+0.030, +0.049]; +0.051 [+0.037, +0.064]
+     volumes inside the brain   +0.049 [+0.038, +0.062]; +0.065 [+0.041, +0.094]
+     cortical area              +0.047 [+0.032, +0.067]; +0.069 [+0.045, +0.089]
+     cortical volume            +0.058 [+0.042, +0.076]; +0.086 [+0.061, +0.105]
+     cortical thickness         +0.037 [+0.021, +0.052]; +0.039 [+0.014, +0.063]
+  QUESTION 1, one scan, twins in one fold
+     253, families alike        +0.018 [+0.003, +0.027]; +0.058 [+0.033, +0.075]
+     253, plain mean            +0.018 [+0.003, +0.027]; +0.056 [+0.031, +0.073]
+     the 84                     +0.030 [+0.009, +0.045]; +0.089 [+0.049, +0.117]
+     the other 169              +0.012 [-0.002, +0.019]; +0.040 [+0.020, +0.053]
+     volumes inside the brain   +0.018 [+0.009, +0.038]; +0.072 [+0.047, +0.099]
+     cortical area              +0.018 [-0.002, +0.033]; +0.060 [+0.024, +0.085]
+     cortical volume            +0.020 [-0.002, +0.036]; +0.064 [+0.029, +0.090]
+     cortical thickness         +0.008 [-0.004, +0.022]; +0.030 [+0.007, +0.048]
+
+BIAS LEFT BY EACH CODE, gentler: 253, families alike; 253, plain mean; the 84; the other 169; volumes inside the brain; cortical area; cortical volume; cortical thickness; runs of the first column
+  nothing adjusted   0.633 0.633 0.630 0.634 0.635 0.644 0.639 0.613
+  Se    one scan     0.437 0.444 0.339 0.497 0.344 0.454 0.449 0.503  (0.437, 0.437, 0.437)
+  Se    both scans   0.428 0.435 0.330 0.486 0.335 0.445 0.439 0.491  (0.425, 0.428, 0.428)
+  T40   one scan     0.454 0.461 0.369 0.507 0.361 0.472 0.468 0.510  (0.444, 0.454, 0.456)
+  T40   both scans   0.427 0.434 0.339 0.481 0.334 0.447 0.443 0.482  (0.417, 0.427, 0.432)
+  F16   one scan     0.389 0.397 0.292 0.448 0.289 0.399 0.397 0.469  (0.387, 0.389, 0.391)
+  F16   both scans   0.377 0.385 0.278 0.438 0.278 0.386 0.382 0.461  (0.375, 0.377, 0.380)
+  R1    one scan     0.436 0.444 0.337 0.498 0.338 0.454 0.448 0.508  (0.435, 0.446, 0.436)
+  R1    both scans   0.428 0.436 0.329 0.489 0.332 0.444 0.442 0.498  (0.428, 0.439, 0.428)
+  Qe    one scan     0.458 0.465 0.374 0.509 0.371 0.473 0.470 0.516  (0.455, 0.462, 0.458)
+  Qe    both scans   0.431 0.438 0.341 0.486 0.340 0.447 0.445 0.491  (0.426, 0.435, 0.431)
+  R1e   one scan     0.433 0.440 0.334 0.493 0.335 0.452 0.445 0.500  (0.433, 0.438, 0.432)
+  R1e   both scans   0.424 0.432 0.325 0.485 0.327 0.443 0.436 0.491  (0.422, 0.431, 0.424)
+  P1e   one scan     0.454 0.461 0.368 0.507 0.368 0.466 0.465 0.516  (0.452, 0.454, 0.455)
+  P1e   both scans   0.428 0.435 0.333 0.486 0.336 0.441 0.440 0.495  (0.426, 0.428, 0.431)
+  ER    one scan     0.400 0.408 0.306 0.459 0.308 0.405 0.408 0.484  (0.400, 0.400, 0.403)
+  ER    both scans   0.387 0.395 0.288 0.448 0.292 0.391 0.392 0.477  (0.387, 0.385, 0.389)
+  Rstop one scan     0.453 0.461 0.354 0.514 0.355 0.472 0.466 0.519  (0.453, 0.455, 0.452)
+  Rstop both scans   0.449 0.457 0.350 0.509 0.349 0.466 0.463 0.516  (0.449, 0.448, 0.449)
+  W16   one scan     0.438 0.446 0.336 0.501 0.341 0.454 0.450 0.509  (0.438)
+  W16   both scans   0.433 0.441 0.325 0.498 0.328 0.451 0.443 0.508  (0.433)
+  Ap    one scan     0.414 0.420 0.320 0.470 0.330 0.415 0.417 0.493  (0.414)
+  Ap    both scans   0.390 0.397 0.294 0.448 0.308 0.391 0.391 0.470  (0.390)
+  PC64  one scan     0.502 0.508 0.431 0.547 0.421 0.520 0.520 0.546  (0.502)
+  PC64  both scans   0.475 0.482 0.394 0.526 0.384 0.491 0.497 0.528  (0.475)
+
+BIAS LEFT, usual adjustment: 253, families alike; 253, plain mean; the 84; the other 169; volumes inside the brain; cortical area; cortical volume; cortical thickness; runs of the first column
+  nothing adjusted   0.633 0.633 0.630 0.634 0.635 0.644 0.639 0.613
+  Se    one scan     0.486 0.494 0.399 0.540 0.394 0.509 0.502 0.538  (0.487, 0.486, 0.486)
+  Se    both scans   0.481 0.489 0.393 0.536 0.390 0.503 0.497 0.534  (0.481, 0.482, 0.481)
+  T40   one scan     0.516 0.523 0.447 0.560 0.437 0.539 0.534 0.553  (0.512, 0.516, 0.518)
+  T40   both scans   0.500 0.506 0.428 0.546 0.422 0.521 0.518 0.540  (0.497, 0.500, 0.502)
+  F16   one scan     0.466 0.473 0.381 0.518 0.376 0.484 0.479 0.522  (0.464, 0.466, 0.466)
+  F16   both scans   0.459 0.466 0.372 0.512 0.369 0.476 0.471 0.518  (0.457, 0.459, 0.459)
+  R1    one scan     0.482 0.489 0.393 0.538 0.387 0.505 0.500 0.538  (0.482, 0.491, 0.481)
+  R1    both scans   0.478 0.486 0.388 0.535 0.383 0.501 0.496 0.534  (0.478, 0.488, 0.478)
+  Qe    one scan     0.505 0.511 0.431 0.551 0.424 0.525 0.522 0.548  (0.504, 0.508, 0.505)
+  Qe    both scans   0.488 0.494 0.406 0.539 0.404 0.507 0.504 0.535  (0.487, 0.492, 0.488)
+  R1e   one scan     0.481 0.489 0.392 0.537 0.386 0.507 0.499 0.534  (0.481, 0.489, 0.481)
+  R1e   both scans   0.477 0.485 0.387 0.533 0.383 0.502 0.494 0.530  (0.476, 0.485, 0.477)
+  P1e   one scan     0.505 0.511 0.431 0.551 0.426 0.524 0.520 0.549  (0.504, 0.505, 0.505)
+  P1e   both scans   0.488 0.495 0.406 0.539 0.405 0.506 0.504 0.537  (0.486, 0.488, 0.489)
+  ER    one scan     0.470 0.477 0.387 0.522 0.382 0.485 0.484 0.530  (0.471, 0.470, 0.469)
+  ER    both scans   0.462 0.469 0.375 0.516 0.372 0.475 0.475 0.526  (0.463, 0.462, 0.461)
+  Rstop one scan     0.485 0.493 0.394 0.543 0.389 0.508 0.503 0.543  (0.485, 0.491, 0.484)
+  Rstop both scans   0.486 0.494 0.396 0.543 0.390 0.511 0.506 0.542  (0.486, 0.489, 0.485)
+  W16   one scan     0.474 0.482 0.380 0.532 0.380 0.493 0.490 0.533  (0.474)
+  W16   both scans   0.476 0.484 0.381 0.535 0.378 0.498 0.492 0.535  (0.476)
+  Ap    one scan     0.477 0.483 0.394 0.527 0.399 0.486 0.484 0.536  (0.477)
+  Ap    both scans   0.459 0.465 0.372 0.512 0.383 0.468 0.465 0.521  (0.459)
+  PC64  one scan     0.536 0.542 0.472 0.577 0.459 0.560 0.558 0.568  (0.536)
+  PC64  both scans   0.523 0.530 0.453 0.568 0.439 0.547 0.548 0.559  (0.523)
+
+READING (R2): 253, families alike; 253, plain mean; the 84; the other 169; volumes inside the brain; cortical area; cortical volume; cortical thickness; runs of the first column
+  Se    one scan     0.262 0.250 0.414 0.169 0.409 0.247 0.253 0.135  (0.262, 0.262, 0.259)
+  Se    both scans   0.265 0.254 0.411 0.176 0.404 0.256 0.259 0.142  (0.268, 0.265, 0.265)
+  T40   one scan     0.205 0.194 0.325 0.130 0.337 0.187 0.191 0.106  (0.217, 0.205, 0.201)
+  T40   both scans   0.235 0.224 0.363 0.155 0.371 0.217 0.220 0.132  (0.250, 0.235, 0.229)
+  F16   one scan     0.301 0.289 0.446 0.211 0.450 0.294 0.297 0.165  (0.304, 0.301, 0.298)
+  F16   both scans   0.316 0.304 0.465 0.223 0.468 0.308 0.313 0.177  (0.318, 0.316, 0.311)
+  R1    one scan     0.266 0.254 0.421 0.170 0.419 0.253 0.261 0.126  (0.267, 0.250, 0.266)
+  R1    both scans   0.264 0.253 0.416 0.172 0.411 0.257 0.256 0.129  (0.268, 0.248, 0.264)
+  Qe    one scan     0.216 0.205 0.339 0.139 0.344 0.205 0.203 0.109  (0.221, 0.209, 0.216)
+  Qe    both scans   0.248 0.237 0.380 0.166 0.382 0.237 0.235 0.135  (0.255, 0.240, 0.248)
+  R1e   one scan     0.271 0.258 0.425 0.175 0.425 0.253 0.263 0.138  (0.271, 0.259, 0.271)
+  R1e   both scans   0.272 0.260 0.421 0.180 0.422 0.256 0.265 0.145  (0.276, 0.259, 0.272)
+  P1e   one scan     0.222 0.212 0.348 0.144 0.352 0.215 0.211 0.109  (0.224, 0.222, 0.218)
+  P1e   both scans   0.252 0.241 0.390 0.167 0.388 0.245 0.241 0.133  (0.254, 0.252, 0.246)
+  ER    one scan     0.287 0.276 0.431 0.198 0.433 0.290 0.281 0.145  (0.287, 0.287, 0.288)
+  ER    both scans   0.304 0.293 0.453 0.212 0.452 0.306 0.299 0.157  (0.303, 0.304, 0.306)
+  Rstop one scan     0.249 0.237 0.399 0.154 0.398 0.236 0.240 0.114  (0.249, 0.239, 0.251)
+  Rstop both scans   0.238 0.225 0.383 0.148 0.392 0.223 0.228 0.106  (0.237, 0.239, 0.238)
+  W16   one scan     0.258 0.246 0.411 0.164 0.408 0.252 0.249 0.123  (0.258)
+  W16   both scans   0.251 0.238 0.411 0.152 0.411 0.241 0.246 0.105  (0.251)
+  Ap    one scan     0.270 0.260 0.409 0.186 0.394 0.282 0.271 0.133  (0.270)
+  Ap    both scans   0.299 0.289 0.444 0.211 0.423 0.310 0.302 0.159  (0.299)
+  PC64  one scan     0.170 0.160 0.277 0.102 0.299 0.153 0.148 0.080  (0.170)
+  PC64  both scans   0.200 0.189 0.319 0.125 0.339 0.186 0.173 0.103  (0.200)
+
+BIAS RULE, usual adjustment, the 169 new measures: mean absolute error (limit 0.04)
+  Se; one scan           0.0180  HOLDS
+  T40; one scan          0.0125  HOLDS
+  F16; one scan          0.0222  HOLDS
+  R1; one scan           0.0187  HOLDS
+  Qe; one scan           0.0105  HOLDS
+  R1e; one scan          0.0190  HOLDS
+  P1e; one scan          0.0119  HOLDS
+  ER; one scan           0.0186  HOLDS
+  Rstop; one scan        0.0150  HOLDS
+  W16; one scan          0.0125  HOLDS (one copy)
+  Ap; one scan           0.0160  HOLDS (one copy)
+  PC64; one scan         0.0105  HOLDS (one copy)
+  Se; both scans         0.0181  HOLDS
+  T40; both scans        0.0130  HOLDS
+  F16; both scans        0.0225  HOLDS
+  R1; both scans         0.0174  HOLDS
+  Qe; both scans         0.0136  HOLDS
+  R1e; both scans        0.0183  HOLDS
+  P1e; both scans        0.0139  HOLDS
+  ER; both scans         0.0203  HOLDS
+  Rstop; both scans      0.0156  HOLDS
+  W16; both scans        0.0161  HOLDS (one copy)
+  Ap; both scans         0.0177  HOLDS (one copy)
+  PC64; both scans       0.0155  HOLDS (one copy)

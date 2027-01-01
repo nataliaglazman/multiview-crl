@@ -1,0 +1,21 @@
+Stage 306, set c64_20000: 5 autoencoder codes of 64 units a scan (the copy kept at step 20,000)
+
+Gate T, trained enough: FAILS. Rebuilding error x1e4, T1 / FLAIR: 46.8 / 54.3 (runs 44.9/54.8, 42.8/54.2, 49.5/51.2, 47.2/59.9, 49.4/51.5); principal components 19.8 / 17.3
+Gate R, the reader copes: passes. Burden read with a contrastive code beside: lowest 0.63
+Gate S, the adjustment copes: passes. Average bias with the true factors added: -0.006
+Gate P, the scorer repeats: FAILS (largest difference 8.1e-04)
+
+Rule 1, lesion burden's own part, both scans: -0.02, -0.02, -0.04, -0.04, -0.03: MISSES IT
+Rule 2, average bias, both scans: 0.097 against 0.067, gap +0.030 [+0.015, +0.045]: STILL BEHIND
+Rule 3, one study's error, 250 people: 0.271 against 0.199, ratio 1.36 [1.28, 1.46]: HARDER
+Rule 4, one scan: T1 0.150 against 0.081, gap +0.069 [+0.055, +0.083] (still behind); FLAIR 0.143 against 0.078, gap +0.065 [+0.052, +0.078] (still behind): THE LEAD STAYS
+
+READING: NOT READ: the scorer does not repeat (gate P)
+
+Described, no rule
+  own parts, both scans (better reader, median): brain 0.97, ventricle 0.78, burden -0.03, thickness 0.58, temporal 0.79, left-right 0.92, sulcal 0.63; codes with no own-part direction below .40 (kernel): 0 of 5
+  own parts, T1 (better reader, median): brain 0.96, ventricle 0.79, burden -0.04, thickness 0.52, temporal 0.70, left-right 0.91, sulcal 0.24; codes with no own-part direction below .40 (kernel): 0 of 5
+  own parts, FLAIR (better reader, median): brain 0.95, ventricle 0.22, burden -0.01, thickness 0.42, temporal 0.69, left-right 0.90, sulcal 0.58; codes with no own-part direction below .40 (kernel): 0 of 5
+  one study's error, 1,000 people: 0.205 against 0.145; graph F1, 50 studies: 0.819 against 0.898; spread the other scan's code predicts: 0.70 against 0.98
+  contrastive 32: average bias 0.047, gap -0.020 [-0.033, -0.007]; one study's error 0.205, ratio 1.03; spread the other scan predicts 0.94
+  contrastive 128, simpler network: average bias 0.024, gap -0.043 [-0.054, -0.032]; one study's error 0.182, ratio 0.91; spread the other scan predicts 0.98

@@ -1,0 +1,19 @@
+2026-12-22 16:26:51
+the tests were run on these files
+gate 1 passed on the PC
+the cluster's trainer, code and main bank are the PC's (54 files)
+checks passed
++ remote mkdir -p /nfs/home/nglazman/crl-2/multiview-crl/out/burden_feasibility_20261102/stage321/visits /nfs/home/nglazman/crl-2/multiview-crl/out/burden_feasibility_20261102/logs
++ scp -q -o BatchMode=yes out/burden_feasibility_20261102/causal/stage321/pair321.py aicheadnode:/nfs/home/nglazman/crl-2/multiview-crl/out/burden_feasibility_20261102/stage321/pair321.py
++ scp -q -o BatchMode=yes out/burden_feasibility_20261102/causal/stage321/job_train.sh aicheadnode:/nfs/home/nglazman/crl-2/multiview-crl/out/burden_feasibility_20261102/stage321/job_train.sh
++ copy 24 files (16G) from /data/natalia/synthetic_banks/stage321 to aicheadnode:/nfs/home/nglazman/crl-2/multiview-crl/out/burden_feasibility_20261102/stage321/visits/, compare all checksums, then copy READY321.json
++ remote runai training standard submit burden-s321-s66 --project nglazman --image aicregistry:5000/nglazman:multiview-crl --run-as-user --large-shm --node-type A100 --gpu-devices-request 1 --cpu-core-request 16 --cpu-core-limit 32 --cpu-memory-request 64G --cpu-memory-limit 128G --backoff-limit 50 --host-path path=/nfs,mount=/nfs,readwrite --command -- bash -c "cd /nfs/home/nglazman/crl-2/multiview-crl && bash out/burden_feasibility_20261102/stage321/job_train.sh 66 >> out/burden_feasibility_20261102/logs/stage321
++ remote runai training standard submit burden-s321-s67 --project nglazman --image aicregistry:5000/nglazman:multiview-crl --run-as-user --large-shm --node-type A100 --gpu-devices-request 1 --cpu-core-request 16 --cpu-core-limit 32 --cpu-memory-request 64G --cpu-memory-limit 128G --backoff-limit 50 --host-path path=/nfs,mount=/nfs,readwrite --command -- bash -c "cd /nfs/home/nglazman/crl-2/multiview-crl && bash out/burden_feasibility_20261102/stage321/job_train.sh 67 >> out/burden_feasibility_20261102/logs/stage321
++ remote runai training standard submit burden-s321-s68 --project nglazman --image aicregistry:5000/nglazman:multiview-crl --run-as-user --large-shm --node-type A100 --gpu-devices-request 1 --cpu-core-request 16 --cpu-core-limit 32 --cpu-memory-request 64G --cpu-memory-limit 128G --backoff-limit 50 --host-path path=/nfs,mount=/nfs,readwrite --command -- bash -c "cd /nfs/home/nglazman/crl-2/multiview-crl && bash out/burden_feasibility_20261102/stage321/job_train.sh 68 >> out/burden_feasibility_20261102/logs/stage321
++ remote runai training standard submit burden-s321-s69 --project nglazman --image aicregistry:5000/nglazman:multiview-crl --run-as-user --large-shm --node-type A100 --gpu-devices-request 1 --cpu-core-request 16 --cpu-core-limit 32 --cpu-memory-request 64G --cpu-memory-limit 128G --backoff-limit 50 --host-path path=/nfs,mount=/nfs,readwrite --command -- bash -c "cd /nfs/home/nglazman/crl-2/multiview-crl && bash out/burden_feasibility_20261102/stage321/job_train.sh 69 >> out/burden_feasibility_20261102/logs/stage321
++ remote runai training standard submit burden-s321-s70 --project nglazman --image aicregistry:5000/nglazman:multiview-crl --run-as-user --large-shm --node-type A100 --gpu-devices-request 1 --cpu-core-request 16 --cpu-core-limit 32 --cpu-memory-request 64G --cpu-memory-limit 128G --backoff-limit 50 --host-path path=/nfs,mount=/nfs,readwrite --command -- bash -c "cd /nfs/home/nglazman/crl-2/multiview-crl && bash out/burden_feasibility_20261102/stage321/job_train.sh 70 >> out/burden_feasibility_20261102/logs/stage321
+dry run: nothing was copied or submitted
+
+real	0m9.444s
+user	0m0.122s
+sys	0m0.108s

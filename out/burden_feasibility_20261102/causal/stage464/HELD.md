@@ -1,0 +1,7 @@
+**30 Dec 2026, 08:05 GMT: HELD by Natalia's wish of 08:02 GMT (less important tests are held back). Nothing was sent, nothing trained; not frozen.** The rules are the text above this line, as written at 07:02:40 GMT (sha256 03748f0d4b4c without this addition; `rules.sha256` and the job scripts name that text, so move this note to a file of its own before a start).
+
+- Finished: rules; `local464.py`, `warm.py`, `whole464.py`, `job_train464.sh` (killed and continued at step 1,050 on made-up scans, gates P and M pass; about 2 s a step expected, limit 48,000 s); ADNI reader `read464.py`, `recount464.py`, `job_adni464.sh`; AMIGO list `netlist.py`, `job_export464.sh`, `job_score464.sh`, export test passes with this list; watcher `go464.sh` written, which also needs a file `go_now.txt`.
+- Missing before a start: `runtest.sh` again (parts 1 and 2 pass, 3 and 4 were cut off); the end of `trialt464.sh` (stopped and continued = unbroken, spoilt inputs); `trial464r.sh` (ADNI scoring, never run); `test_score463.py` with this list and `../stage463/rehearse463.sh` in this folder (both with `PYTHONSAFEPATH=1`, or they read stage 463's list); a dry run of `go464.sh`; `freeze464.sh` (not written).
+- First of all: check it against stage 462's result (small matches from a separately moved look in both networks), so that nothing is trained twice.
+
+**Taken up again 30 Dec 2026, 08:45 GMT:** Natalia, 08:44:39 GMT, "Run them". This text stood below the rules in NOTES.md and was moved here; the rules are unchanged.

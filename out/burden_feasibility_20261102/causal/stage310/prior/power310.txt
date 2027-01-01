@@ -1,0 +1,15 @@
+165 people, true share 0.00: measured +0.00 (sd 0.02), interval half-width 0.03, same-scan R2 0.20 | comes back 0, partly 0, does not 60
+165 people, true share 0.25: measured +0.25 (sd 0.02), interval half-width 0.03, same-scan R2 0.20 | comes back 0, partly 36, does not 24
+165 people, true share 0.40: measured +0.40 (sd 0.02), interval half-width 0.03, same-scan R2 0.20 | comes back 0, partly 60, does not 0
+165 people, true share 0.50: measured +0.50 (sd 0.02), interval half-width 0.03, same-scan R2 0.20 | comes back 32, partly 28, does not 0
+165 people, true share 0.60: measured +0.60 (sd 0.01), interval half-width 0.03, same-scan R2 0.20 | comes back 60, partly 0, does not 0
+165 people, true share 0.75: measured +0.75 (sd 0.01), interval half-width 0.02, same-scan R2 0.20 | comes back 60, partly 0, does not 0
+165 people, true share 1.00: measured +1.00 (sd 0.01), interval half-width 0.02, same-scan R2 0.20 | comes back 60, partly 0, does not 0
+ 92 people, true share 0.00: measured +0.00 (sd 0.02), interval half-width 0.05, same-scan R2 0.20 | comes back 0, partly 0, does not 60
+ 92 people, true share 0.25: measured +0.25 (sd 0.02), interval half-width 0.04, same-scan R2 0.20 | comes back 0, partly 31, does not 29
+ 92 people, true share 0.40: measured +0.40 (sd 0.02), interval half-width 0.04, same-scan R2 0.20 | comes back 0, partly 60, does not 0
+ 92 people, true share 0.50: measured +0.50 (sd 0.02), interval half-width 0.04, same-scan R2 0.20 | comes back 32, partly 28, does not 0
+ 92 people, true share 0.60: measured +0.60 (sd 0.02), interval half-width 0.04, same-scan R2 0.20 | comes back 60, partly 0, does not 0
+ 92 people, true share 0.75: measured +0.75 (sd 0.02), interval half-width 0.03, same-scan R2 0.20 | comes back 60, partly 0, does not 0
+ 92 people, true share 1.00: measured +1.00 (sd 0.01), interval half-width 0.02, same-scan R2 0.20 | comes back 60, partly 0, does not 0
+3 s

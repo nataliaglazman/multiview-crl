@@ -1,0 +1,25 @@
+Stage 302, the added arm Wr: the whole brain, 11 units, random batches (kernel readout, 1,000 test subjects; a read is the lower of the two views; held = 0.4 or more)
+STAND-IN: arm w's codes in Wr's place, 10 effect tasks; nothing here is a result
+
+gate bank and pilot: passes (as in the test's read)
+gate C: passes (warm.py cee2a4d38d02; 10 of 10 runs' arguments are stage 277's E10 command but for the bank, width, seed, neighbours and kept checkpoints)
+gate T: passes (10 of 10 runs end in DONE after step 20000)
+gate G: passes (stage 277's E10 codes read complete in 10 of 10)
+
+== Wr: the spot's own part held in 0 of 10: not learned (complete by stage 96's rule: 0)
+   median read  brain 0.98 ventr 0.93 burde 0.64 spot -0.09 thick 0.87 tempo 0.94 lr 0.94 sulca 0.89
+   codes holding brain 10 ventr 10 burde 10 spot 0 thick 10 tempo 10 lr 10 sulca 10
+   the spot, each code: -0.10 -0.09 -0.09 -0.09 -0.09 -0.09 -0.08 -0.08 -0.08 -0.08
+   untrained    brain 0.85 ventr 0.08 burde -0.07 spot -0.07 thick 0.12 tempo 0.18 lr 0.70 sulca 0.05
+   control: the loss halved in 10 of 10 runs, brain held in 10: passes
+
+THE READING: the test's reading stands with random batches on both sides: the region learns the spot more often than the whole-brain code
+
+Beside it, no verdict:
+   Rr 7 of 10 against Wr 0 of 10: p = 0.0015 (below R2's bar of 0.025)
+   the spot's value: median read 0.27, codes at .40 or more 0
+   W joined with Wr's code: complete 0, the spot held 0
+   T1: bias with the spot on: W alone +0.1053, W + Wr +0.1015, W + shuffled Wr +0.1190; D of the join +0.0008 [-0.0025, +0.0046] (W + Rr in the test: +0.0412)
+      bias of W + Wr minus bias of W + Rr, fit by fit: +0.0395 [+0.0141, +0.0604]
+   FLAIR: bias with the spot on: W alone +0.1065, W + Wr +0.1032, W + shuffled Wr +0.1204; D of the join +0.0004 [-0.0028, +0.0039] (W + Rr in the test: +0.0427)
+      bias of W + Wr minus bias of W + Rr, fit by fit: +0.0408 [+0.0176, +0.0629]

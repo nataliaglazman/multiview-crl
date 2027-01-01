@@ -1,0 +1,23 @@
+Gate: passes (largest difference from U's estimates 0.0e+00)
+
+Both scans, new studies                | error of one study (RMSE): 250 people fixed / tuned, 1,000 people fixed / tuned | average bias, same order
+contrastive                    10 units | 0.196 / 0.204 / 0.106 / 0.112 | +0.040 / +0.118 / +0.058 / +0.070
+contrastive                    16 units | 0.260 / 0.215 / 0.117 / 0.121 | +0.031 / +0.114 / +0.058 / +0.071
+contrastive                    24 units | 0.375 / 0.223 / 0.110 / 0.103 | +0.012 / +0.106 / +0.028 / +0.051
+contrastive                    32 units | 0.455 / 0.208 / 0.114 / 0.105 | -0.018 / +0.084 / +0.023 / +0.058
+contrastive, simpler network   10 units | 0.230 / 0.195 / 0.086 / 0.084 | +0.031 / +0.062 / +0.027 / +0.032
+contrastive, simpler network  128 units | 0.418 / 0.211 / 0.093 / 0.082 | -0.047 / +0.058 / +0.003 / +0.035
+true factors                            | 0.202 / 0.171 / 0.096 / 0.085 | -0.027 / +0.022 / -0.011 / -0.016
+nothing                                 | 0.672 / 0.674 / 0.623 / 0.622 | +0.640 / +0.645 / +0.614 / +0.613
+10 units + noise units         32 units | 0.958 / 0.125 (fixed, 250 / 1,000 people) | -0.185 / +0.061
+10 units + noise units        128 units | 2.590 / 0.659 (fixed, 250 / 1,000 people) | -1.763 / +0.062
+
+Ratio of RMSE, wide / 10 units [95%, codes and studies resampled]
+  A, 24 and 32 units against 10;  250 people; tuned: 1.06 [0.96, 1.17]: extra width costs no precision
+  A, 24 and 32 units against 10;  250 people; fixed: 2.11 [1.75, 2.59] (no rule: would read 'extra width costs precision')
+  A, 24 and 32 units against 10; 1000 people; tuned: 0.93 [0.79, 1.06]: extra width costs no precision
+  A, 24 and 32 units against 10; 1000 people; fixed: 1.06 [0.89, 1.34] (no rule: would read 'not decided')
+  B, 128 units against 10, simpler network;  250 people; tuned: 1.08 [0.96, 1.20]: extra width costs no precision
+  B, 128 units against 10, simpler network;  250 people; fixed: 1.82 [1.46, 2.29] (no rule: would read 'extra width costs precision')
+  B, 128 units against 10, simpler network; 1000 people; tuned: 0.97 [0.83, 1.12]: extra width costs no precision
+  B, 128 units against 10, simpler network; 1000 people; fixed: 1.08 [0.82, 1.37] (no rule: would read 'not decided')

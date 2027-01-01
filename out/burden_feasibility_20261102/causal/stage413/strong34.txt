@@ -1,0 +1,8 @@
+stronger autoencoder 512, 1e3still, seed 6, spot by step: 2k -0.01/0.09 4k -0.01/0.39 6k 0.00/0.64 8k 0.19/0.73 10k 0.27/0.77 12k 0.32/0.77 14k 0.38/0.76 16k 0.42/0.76 18k 0.43/0.76 20k 0.44/0.75 22k 0.44/0.74 24k -0.01/0.73
+    rebuilding error on other people, unmoved input: 0k 0.0525 2k 0.0140 4k 0.0118 6k 0.0109 8k 0.0106 10k 0.0100 12k 0.0099 14k 0.0097 16k 0.0096 18k 0.0094 20k 0.0094 22k 0.0094 24k 0.0295
+    last step: T1: brain 0.96 ventricle 0.81 burden 0.35 spot -0.01 thickness 0.52 temporal 0.85 lr 0.93 sulcal 0.44; FLAIR: brain 0.97 ventricle 0.81 burden 0.66 spot 0.73 thickness 0.79 temporal 0.89 lr 0.93 sulcal 0.86
+    contrastive 512 0.547 at 20,000, stronger autoencoder 0.442 at its best step 22,000: lead +0.106 [+0.057, +0.159]: NO LEAD SHOWN; seven other factors: contrastive 0.871, autoencoder at its last step 0.770
+stronger autoencoder 128, 1e3still, seed 6, spot by step: 2k -0.01/0.11 4k -0.01/0.33 6k -0.01/0.54 8k -0.01/0.68 10k -0.01/0.74 12k -0.01/0.75 14k 0.01/0.76 16k 0.02/0.77 18k 0.04/0.00
+    rebuilding error on other people, unmoved input: 0k 0.0533 2k 0.0142 4k 0.0126 6k 0.0115 8k 0.0109 10k 0.0108 12k 0.0103 14k 0.0101 16k 0.0100 18k 0.0264
+    last step: T1: brain 0.99 ventricle 0.92 burden 0.56 spot 0.04 thickness 0.85 temporal 0.94 lr 0.96 sulcal 0.85; FLAIR: brain 0.89 ventricle 0.47 burden 0.36 spot 0.00 thickness 0.23 temporal 0.79 lr 0.88 sulcal 0.33
+    contrastive 128 0.537 at 20,000, stronger autoencoder 0.015 at its best step 16,000: lead +0.522 [+0.473, +0.572]: LEADS; seven other factors: contrastive 0.862, autoencoder at its last step 0.715

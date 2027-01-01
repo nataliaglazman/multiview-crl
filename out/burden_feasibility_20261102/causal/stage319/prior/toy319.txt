@@ -1,0 +1,21 @@
+python toy319.py STATE_R WORLDS ARMS SESSION (FOLDS=2; capital = seed A, small = seed B); columns: steady = steadiness, slope and r2c = predicted against true change, level = reading at visit 1
+state r between visits 0.95, session strength 0.3, 6 worlds, 101 s
+   S0 steady 0.861 slope 0.750 r2c 0.252 level_state 0.733 level_trait 0.749 stop 993.500 loss 0.067
+   F1 steady 0.856 slope 0.726 r2c 0.236 level_state 0.713 level_trait 0.748 stop 818.667 loss 0.092
+   F1 minus S0: steady -0.005 (sd over worlds 0.002), slope -0.024 (sd over worlds 0.015), r2c -0.017 (sd over worlds 0.007), level_state -0.019 (sd over worlds 0.005), level_trait -0.001 (sd over worlds 0.007)
+state r between visits 0.8, session strength 0.3, 6 worlds, 102 s
+   S0 steady 0.814 slope 0.738 r2c 0.515 level_state 0.730 level_trait 0.749 stop 893.500 loss 0.065
+   F1 steady 0.804 slope 0.652 r2c 0.428 level_state 0.646 level_trait 0.749 stop 512.167 loss 0.152
+   F1 minus S0: steady -0.010 (sd over worlds 0.004), slope -0.086 (sd over worlds 0.006), r2c -0.087 (sd over worlds 0.007), level_state -0.084 (sd over worlds 0.005), level_trait +0.000 (sd over worlds 0.006)
+state r between visits 0.95, session strength 0.3, 6 worlds, 100 s
+   S0 steady 0.861 slope 0.750 r2c 0.252 level_state 0.733 level_trait 0.749 stop 993.500 loss 0.067
+   s1 steady 0.863 slope 0.737 r2c 0.249 level_state 0.730 level_trait 0.747 stop 887.167 loss 0.070
+   s1 minus S0: steady +0.002 (sd over worlds 0.004), slope -0.012 (sd over worlds 0.023), r2c -0.003 (sd over worlds 0.010), level_state -0.002 (sd over worlds 0.011), level_trait -0.002 (sd over worlds 0.012)
+state r between visits 0.95, session strength 0.6, 4 worlds, 48 s
+   S0 steady 0.820 slope 0.747 r2c 0.241 level_state 0.722 level_trait 0.731 stop 937.250 loss 0.071
+   F1 steady 0.845 slope 0.739 r2c 0.234 level_state 0.711 level_trait 0.739 stop 815.500 loss 0.102
+   F1 minus S0: steady +0.026 (sd over worlds 0.008), slope -0.009 (sd over worlds 0.020), r2c -0.007 (sd over worlds 0.008), level_state -0.011 (sd over worlds 0.004), level_trait +0.007 (sd over worlds 0.008)
+state r between visits 0.95, session strength 1.0, 4 worlds, 49 s
+   S0 steady 0.775 slope 0.731 r2c 0.223 level_state 0.709 level_trait 0.716 stop 993.500 loss 0.067
+   F1 steady 0.833 slope 0.732 r2c 0.221 level_state 0.701 level_trait 0.729 stop 834.250 loss 0.116
+   F1 minus S0: steady +0.059 (sd over worlds 0.006), slope +0.001 (sd over worlds 0.028), r2c -0.002 (sd over worlds 0.010), level_state -0.008 (sd over worlds 0.009), level_trait +0.013 (sd over worlds 0.008)

@@ -1,0 +1,36 @@
+STEP 20,000: THE ANSWER: PASS; minus the autoencoder +0.0635 [+0.0511, +0.0750], pairs +0.0562 +0.0689 +0.0652; minus one match +0.0451 [+0.0352, +0.0564], pairs +0.0431 +0.0437 +0.0485
+STAGE 333'S STOPPING STEP (described): PASS; minus the autoencoder +0.0614 [+0.0504, +0.0733], pairs +0.0546 +0.0671 +0.0623; minus one match +0.0518 [+0.0431, +0.0619], pairs +0.0508 +0.0536 +0.0509
+
+ARMS (m many small matches, s one match, q autoencoder; e step 20,000, t stopping step): 253, families alike; without thickness; volumes inside the brain; cortical area; cortical volume; cortical thickness; 253, plain mean; the 84; the other 169; 12 medial temporal measures; hippocampus volume, left and right; ventricles; lesion load; 12 medial temporal measures, own parts
+  me_side   0.311 0.354 0.458 0.299 0.305 0.181 0.299 0.463 0.218 0.311 0.486 0.729 0.732 0.085  copies 0.311 0.308 0.313
+  me_T1     0.296 0.338 0.444 0.285 0.285 0.169 0.284 0.440 0.206 0.299 0.465 0.718 0.628 0.086  copies 0.293 0.295 0.299
+  me_FLAIR  0.276 0.316 0.418 0.260 0.269 0.158 0.265 0.417 0.190 0.286 0.460 0.684 0.713 0.061  copies 0.278 0.272 0.279
+  mt_side   0.304 0.348 0.452 0.292 0.300 0.170 0.292 0.458 0.209 0.307 0.488 0.726 0.720 0.082  copies 0.308 0.305 0.298
+  mt_T1     0.290 0.335 0.441 0.280 0.283 0.158 0.278 0.439 0.199 0.290 0.473 0.711 0.625 0.082  copies 0.291 0.290 0.290
+  mt_FLAIR  0.272 0.312 0.413 0.257 0.266 0.150 0.260 0.413 0.184 0.284 0.453 0.691 0.691 0.061  copies 0.276 0.272 0.267
+  se_side   0.266 0.307 0.406 0.256 0.259 0.143 0.255 0.413 0.176 0.271 0.460 0.706 0.644 0.071  copies 0.268 0.265 0.265
+  se_T1     0.269 0.311 0.418 0.254 0.260 0.145 0.258 0.421 0.176 0.284 0.479 0.738 0.534 0.071  copies 0.269 0.272 0.267
+  se_FLAIR  0.253 0.296 0.399 0.240 0.248 0.125 0.241 0.403 0.161 0.266 0.454 0.719 0.663 0.060  copies 0.254 0.252 0.252
+  st_side   0.252 0.295 0.392 0.244 0.247 0.124 0.241 0.398 0.163 0.266 0.439 0.704 0.609 0.069  copies 0.258 0.251 0.247
+  st_T1     0.260 0.305 0.407 0.251 0.256 0.128 0.249 0.414 0.167 0.279 0.468 0.725 0.440 0.068  copies 0.264 0.262 0.255
+  st_FLAIR  0.245 0.290 0.393 0.235 0.243 0.110 0.233 0.398 0.152 0.264 0.453 0.719 0.623 0.062  copies 0.248 0.248 0.239
+  qe_side   0.247 0.285 0.379 0.236 0.239 0.135 0.237 0.383 0.164 0.246 0.422 0.658 0.511 0.057  copies 0.255 0.240 0.248
+  qe_T1     0.216 0.250 0.338 0.210 0.204 0.114 0.207 0.338 0.142 0.206 0.379 0.626 0.256 0.047  copies 0.226 0.206 0.218
+  qe_FLAIR  0.215 0.252 0.350 0.199 0.206 0.104 0.204 0.343 0.135 0.238 0.395 0.641 0.397 0.042  copies 0.217 0.213 0.213
+  qt_side   0.242 0.281 0.375 0.231 0.235 0.128 0.232 0.381 0.158 0.240 0.407 0.648 0.489 0.050  copies 0.254 0.238 0.236
+  qt_T1     0.209 0.242 0.330 0.201 0.197 0.107 0.199 0.329 0.134 0.198 0.371 0.615 0.237 0.044  copies 0.222 0.202 0.202
+  qt_FLAIR  0.210 0.248 0.345 0.197 0.202 0.097 0.199 0.340 0.130 0.233 0.386 0.638 0.336 0.041  copies 0.217 0.209 0.204
+
+GAPS
+  step 20,000; side; many small matches minus autoencoder: 253, families alike +0.0635 [+0.0511, +0.0750]; volumes inside the brain +0.0792 [+0.0610, +0.1010]; cortical area +0.0629 [+0.0497, +0.0764]; cortical volume +0.0661 [+0.0483, +0.0850]; cortical thickness +0.0457 [+0.0254, +0.0662]; 12 medial temporal measures, own parts +0.0280 [+0.0132, +0.0445]
+  step 20,000; side; many small matches minus one match: 253, families alike +0.0451 [+0.0352, +0.0564]; volumes inside the brain +0.0530 [+0.0379, +0.0680]; cortical area +0.0435 [+0.0298, +0.0586]; cortical volume +0.0461 [+0.0308, +0.0654]; cortical thickness +0.0378 [+0.0215, +0.0569]; 12 medial temporal measures, own parts +0.0133 [-0.0004, +0.0289]
+  step 20,000; T1; many small matches minus autoencoder: 253, families alike +0.0792 [+0.0616, +0.0961]; volumes inside the brain +0.1061 [+0.0827, +0.1332]; cortical area +0.0749 [+0.0532, +0.0953]; cortical volume +0.0807 [+0.0555, +0.1042]; cortical thickness +0.0552 [+0.0318, +0.0768]; 12 medial temporal measures, own parts +0.0392 [+0.0243, +0.0556]
+  step 20,000; T1; many small matches minus one match: 253, families alike +0.0262 [+0.0156, +0.0381]; volumes inside the brain +0.0253 [+0.0117, +0.0390]; cortical area +0.0304 [+0.0159, +0.0466]; cortical volume +0.0252 [+0.0095, +0.0435]; cortical thickness +0.0241 [+0.0078, +0.0426]; 12 medial temporal measures, own parts +0.0159 [+0.0010, +0.0314]
+  step 20,000; FLAIR; many small matches minus autoencoder: 253, families alike +0.0615 [+0.0497, +0.0730]; volumes inside the brain +0.0686 [+0.0517, +0.0834]; cortical area +0.0607 [+0.0457, +0.0763]; cortical volume +0.0633 [+0.0476, +0.0783]; cortical thickness +0.0534 [+0.0320, +0.0741]; 12 medial temporal measures, own parts +0.0186 [+0.0012, +0.0368]
+  step 20,000; FLAIR; many small matches minus one match: 253, families alike +0.0232 [+0.0149, +0.0324]; volumes inside the brain +0.0194 [+0.0073, +0.0322]; cortical area +0.0196 [+0.0073, +0.0341]; cortical volume +0.0212 [+0.0087, +0.0365]; cortical thickness +0.0325 [+0.0150, +0.0508]; 12 medial temporal measures, own parts +0.0009 [-0.0159, +0.0170]
+  stage 333's stopping step; side; many small matches minus autoencoder: 253, families alike +0.0614 [+0.0504, +0.0733]; volumes inside the brain +0.0770 [+0.0599, +0.0968]; cortical area +0.0614 [+0.0488, +0.0754]; cortical volume +0.0644 [+0.0486, +0.0809]; cortical thickness +0.0427 [+0.0213, +0.0627]; 12 medial temporal measures, own parts +0.0319 [+0.0160, +0.0482]
+  stage 333's stopping step; side; many small matches minus one match: 253, families alike +0.0518 [+0.0431, +0.0619]; volumes inside the brain +0.0602 [+0.0490, +0.0744]; cortical area +0.0480 [+0.0348, +0.0615]; cortical volume +0.0528 [+0.0378, +0.0710]; cortical thickness +0.0461 [+0.0299, +0.0634]; 12 medial temporal measures, own parts +0.0134 [-0.0001, +0.0268]
+  stage 333's stopping step; T1; many small matches minus autoencoder: 253, families alike +0.0817 [+0.0652, +0.0989]; volumes inside the brain +0.1110 [+0.0841, +0.1419]; cortical area +0.0789 [+0.0585, +0.0996]; cortical volume +0.0863 [+0.0599, +0.1086]; cortical thickness +0.0508 [+0.0288, +0.0715]; 12 medial temporal measures, own parts +0.0378 [+0.0226, +0.0544]
+  stage 333's stopping step; T1; many small matches minus one match: 253, families alike +0.0300 [+0.0203, +0.0398]; volumes inside the brain +0.0339 [+0.0213, +0.0475]; cortical area +0.0292 [+0.0153, +0.0434]; cortical volume +0.0267 [+0.0086, +0.0437]; cortical thickness +0.0300 [+0.0131, +0.0490]; 12 medial temporal measures, own parts +0.0141 [-0.0013, +0.0289]
+  stage 333's stopping step; FLAIR; many small matches minus autoencoder: 253, families alike +0.0615 [+0.0514, +0.0728]; volumes inside the brain +0.0682 [+0.0546, +0.0837]; cortical area +0.0599 [+0.0472, +0.0719]; cortical volume +0.0646 [+0.0507, +0.0803]; cortical thickness +0.0533 [+0.0312, +0.0751]; 12 medial temporal measures, own parts +0.0201 [+0.0021, +0.0388]
+  stage 333's stopping step; FLAIR; many small matches minus one match: 253, families alike +0.0265 [+0.0195, +0.0363]; volumes inside the brain +0.0208 [+0.0109, +0.0332]; cortical area +0.0221 [+0.0107, +0.0366]; cortical volume +0.0235 [+0.0108, +0.0385]; cortical thickness +0.0398 [+0.0229, +0.0561]; 12 medial temporal measures, own parts -0.0016 [-0.0172, +0.0150]

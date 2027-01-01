@@ -1,0 +1,9 @@
+Whole-brain codes of 11 units, seeds 11-15, by a second reader (out-of-fold R2, lower of T1 and FLAIR; shuffled: the higher)
+  alike  the spot                   step 20,000: -0.01 -0.00 -0.00 -0.01 -0.01
+  alike  the spot                   step 50,000: -0.01 -0.00 -0.00 -0.00 -0.00
+  alike  sulcal width               step 50,000:  0.75  0.77  0.74  0.75  0.75
+  alike  the spot, people shuffled  step 50,000: -0.00 -0.01 -0.01 -0.01 -0.01
+  random the spot                   step 20,000: -0.01 -0.00 -0.01 -0.00 -0.01
+  random the spot                   step 50,000: -0.01 -0.00  0.00 -0.01 -0.01
+  random sulcal width               step 50,000:  0.58  0.66  0.66  0.65  0.62
+  random the spot, people shuffled  step 50,000: -0.00  0.00  0.00 -0.00  0.00

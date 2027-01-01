@@ -1,0 +1,1 @@
+train 1000-2000: places {(35, 38, 38): 1000} | spot touches the lesion: 0 | another person than stage 326's: 0 [] | 244 s

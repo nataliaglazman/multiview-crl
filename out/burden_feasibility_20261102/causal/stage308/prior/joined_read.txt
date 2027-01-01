@@ -1,0 +1,4 @@
+shortcut, ten 13-unit codes joined (130): brain 0.98  ventricle 0.88  burden 0.61  thickness 0.83  temporal 0.92  lr 0.93  sulcal 0.81 | unread share 0.063
+shortcut, nine 12-16-unit codes joined (126): brain 0.98  ventricle 0.89  burden 0.64  thickness 0.81  temporal 0.92  lr 0.93  sulcal 0.79 | unread share 0.067
+no shortcut, thirteen 10-unit codes joined (130): brain 0.99  ventricle 0.93  burden 0.76  thickness 0.92  temporal 0.96  lr 0.96  sulcal 0.91 | unread share 0.033
+37 s

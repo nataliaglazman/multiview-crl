@@ -1,0 +1,386 @@
+CHECKS
+  passes  nothing differs, 2000 trials: every whole code finds a change in 3 to 7% (lowest 0.044, highest 0.058)
+  passes  the unit search and the cubes at most 7% (highest 0.054)
+  passes  the twelve measures themselves name the change in at least 90% (1.000)
+
+QUESTION 1. Found AND named right, mean over the twelve things (400 people a trial, 400 trials a thing)
+  T1    contrastive, 2 mm                                    0.392 [0.356, 0.428]   lowest thing 0.02
+  T1    autoencoder, 2 mm                                    0.323 [0.288, 0.358]   lowest thing 0.02
+  T1    plain main patterns of the scans                     0.192 [0.164, 0.220]   lowest thing 0.01
+  T1    contrastive, 2 mm, one unit at a time                0.173 [0.150, 0.196]   lowest thing 0.00
+  T1      contrastive ahead of autoencoder, 2 mm                              +0.069 [+0.043, +0.094]
+  T1      contrastive ahead of plain main patterns of the scans               +0.200 [+0.178, +0.221]
+  T1      contrastive ahead of contrastive, 2 mm, one unit at a time          +0.219 [+0.188, +0.250]
+  FLAIR contrastive, 2 mm                                    0.382 [0.350, 0.415]   lowest thing 0.01
+  FLAIR autoencoder, 2 mm                                    0.295 [0.268, 0.322]   lowest thing 0.01
+  FLAIR plain main patterns of the scans                     0.220 [0.185, 0.255]   lowest thing 0.00
+  FLAIR contrastive, 2 mm, one unit at a time                0.175 [0.152, 0.198]   lowest thing 0.00
+  FLAIR   contrastive ahead of autoencoder, 2 mm                              +0.087 [+0.060, +0.114]
+  FLAIR   contrastive ahead of plain main patterns of the scans               +0.162 [+0.129, +0.196]
+  FLAIR   contrastive ahead of contrastive, 2 mm, one unit at a time          +0.207 [+0.175, +0.240]
+  both  contrastive, 2 mm                                    0.393 [0.361, 0.425]   lowest thing 0.02
+  both  autoencoder, 2 mm                                    0.347 [0.320, 0.374]   lowest thing 0.02
+  both  plain main patterns of the scans                     0.244 [0.211, 0.276]   lowest thing 0.01
+  both  contrastive, 2 mm, one unit at a time                0.165 [0.144, 0.185]   lowest thing 0.00
+  both    contrastive ahead of autoencoder, 2 mm                              +0.046 [+0.022, +0.069]
+  both    contrastive ahead of plain main patterns of the scans               +0.149 [+0.125, +0.174]
+  both    contrastive ahead of contrastive, 2 mm, one unit at a time          +0.228 [+0.199, +0.257]
+  VERDICT (T1): IN BETWEEN: a section, not the main story
+  With both scans the lead over the autoencoder holds
+
+QUESTION 2. The changed thing is NOT on the list: how often is a difference beyond the list found?
+  T1    contrastive, 2 mm                                    0.470 [0.435, 0.505]   false alarms when it IS on the list 0.048
+  T1    autoencoder, 2 mm                                    0.421 [0.381, 0.461]   false alarms when it IS on the list 0.050
+  T1    plain main patterns of the scans                     0.303 [0.271, 0.335]   false alarms when it IS on the list 0.058
+  T1      contrastive ahead of the autoencoder +0.049 [+0.024, +0.074]
+  FLAIR contrastive, 2 mm                                    0.465 [0.433, 0.497]   false alarms when it IS on the list 0.047
+  FLAIR autoencoder, 2 mm                                    0.384 [0.353, 0.415]   false alarms when it IS on the list 0.051
+  FLAIR plain main patterns of the scans                     0.315 [0.277, 0.353]   false alarms when it IS on the list 0.054
+  FLAIR   contrastive ahead of the autoencoder +0.081 [+0.052, +0.110]
+  both  contrastive, 2 mm                                    0.468 [0.434, 0.502]   false alarms when it IS on the list 0.051
+  both  autoencoder, 2 mm                                    0.444 [0.407, 0.481]   false alarms when it IS on the list 0.049
+  both  plain main patterns of the scans                     0.346 [0.308, 0.384]   false alarms when it IS on the list 0.053
+  both    contrastive ahead of the autoencoder +0.024 [+0.006, +0.042]
+  testing the other eleven measures instead: 0.031
+  QUESTION 2 (T1): NO
+
+EACH THING (T1, mean of the runs): found / found and named right / beyond the list when it's off it
+                                              C2                A2                C1                A1                R1                 P                U2             cubes                 L
+  brain volume                    0.58/0.56/0.73    0.65/0.64/0.82    0.57/0.56/0.73    0.60/0.58/0.79    0.79/0.79/0.93    0.46/0.40/0.68         0.38/0.22         0.34/0.20         1.00/1.00
+  ventricles                      0.94/0.94/0.97    0.98/0.98/1.00    0.95/0.95/0.98    0.98/0.98/1.00    1.00/1.00/1.00    0.99/0.99/1.00         0.88/0.80         0.99/0.98         1.00/1.00
+  hippocampus                     0.10/0.03/0.10    0.09/0.02/0.10    0.09/0.04/0.11    0.09/0.01/0.10    0.09/0.02/0.11    0.07/0.01/0.09         0.05/0.00         0.07/0.01         1.00/1.00
+  amygdala                        0.21/0.14/0.23    0.20/0.10/0.25    0.19/0.12/0.23    0.19/0.11/0.24    0.21/0.12/0.22    0.12/0.04/0.14         0.12/0.02         0.16/0.08         1.00/1.00
+  entorhinal thickness            0.09/0.02/0.10    0.11/0.02/0.11    0.10/0.04/0.11    0.12/0.03/0.13    0.12/0.04/0.13    0.11/0.03/0.11         0.07/0.00         0.09/0.00         1.00/1.00
+  deep grey matter                0.42/0.40/0.45    0.20/0.13/0.23    0.44/0.42/0.47    0.20/0.13/0.24    0.40/0.37/0.48    0.09/0.03/0.15         0.22/0.05         0.12/0.01         1.00/1.00
+  temporal thickness              0.23/0.16/0.27    0.27/0.18/0.29    0.24/0.16/0.28    0.30/0.21/0.33    0.29/0.22/0.35    0.17/0.07/0.20         0.14/0.03         0.11/0.01         1.00/1.00
+  frontal thickness               0.28/0.20/0.30    0.30/0.20/0.31    0.30/0.22/0.34    0.30/0.20/0.34    0.26/0.14/0.30    0.20/0.10/0.19         0.18/0.02         0.10/0.02         1.00/1.00
+  parietal thickness              0.52/0.48/0.56    0.56/0.51/0.61    0.54/0.51/0.59    0.52/0.47/0.58    0.67/0.65/0.75    0.41/0.28/0.46         0.29/0.20         0.28/0.18         1.00/1.00
+  occipital thickness             0.30/0.22/0.32    0.36/0.32/0.42    0.30/0.21/0.32    0.38/0.32/0.42    0.33/0.24/0.37    0.26/0.16/0.28         0.16/0.01         0.19/0.01         1.00/1.00
+  white matter lesions            0.56/0.56/0.60    0.17/0.10/0.22    0.47/0.44/0.51    0.21/0.13/0.24    0.91/0.91/0.95    0.14/0.06/0.16         0.26/0.08         0.19/0.06         1.00/1.00
+  left minus right ventricle      0.99/0.99/0.99    0.69/0.68/0.70    0.99/0.99/1.00    0.77/0.76/0.77    0.75/0.75/0.76    0.19/0.13/0.19         0.86/0.64         0.14/0.00         1.00/1.00
+
+MEAN OVER THE TWELVE: found / found and named right / beyond the list when it's off it
+  T1    contrastive, 2 mm                                    0.436 / 0.392 / 0.470
+  T1    autoencoder, 2 mm                                    0.381 / 0.323 / 0.421
+  T1    contrastive, 1 mm                                    0.432 / 0.388 / 0.472
+  T1    autoencoder, 1 mm                                    0.388 / 0.328 / 0.432
+  T1    16 regions together, 1 mm                            0.485 / 0.438 / 0.529
+  T1    plain main patterns of the scans                     0.266 / 0.192 / 0.303
+  T1    contrastive, 2 mm, one unit at a time                0.299 / 0.173
+  T1    contrastive, 2 mm, one main component at a time      0.201 / 0.069
+  T1    the scans, cube by cube                              0.232 / 0.132
+  FLAIR contrastive, 2 mm                                    0.425 / 0.382 / 0.465
+  FLAIR autoencoder, 2 mm                                    0.357 / 0.295 / 0.384
+  FLAIR contrastive, 1 mm                                    0.426 / 0.384 / 0.469
+  FLAIR autoencoder, 1 mm                                    0.357 / 0.301 / 0.387
+  FLAIR 16 regions together, 1 mm                            0.475 / 0.427 / 0.516
+  FLAIR plain main patterns of the scans                     0.281 / 0.220 / 0.315
+  FLAIR contrastive, 2 mm, one unit at a time                0.292 / 0.175
+  FLAIR contrastive, 2 mm, one main component at a time      0.213 / 0.091
+  FLAIR the scans, cube by cube                              0.224 / 0.136
+  both  contrastive, 2 mm                                    0.434 / 0.393 / 0.468
+  both  autoencoder, 2 mm                                    0.402 / 0.347 / 0.444
+  both  contrastive, 1 mm                                    0.432 / 0.387 / 0.475
+  both  autoencoder, 1 mm                                    0.404 / 0.351 / 0.447
+  both  16 regions together, 1 mm                            0.486 / 0.438 / 0.528
+  both  plain main patterns of the scans                     0.306 / 0.244 / 0.346
+  both  contrastive, 2 mm, one unit at a time                0.269 / 0.165
+  both  contrastive, 2 mm, one main component at a time      0.208 / 0.072
+  both  the scans, cube by cube                              0.244 / 0.143
+
+OTHER TRIAL SIZES (T1): found and named right
+  200 people: contrastive, 2 mm 0.182; autoencoder, 2 mm 0.143; plain main patterns of the scans 0.105; contrastive, 2 mm, one unit at a time 0.068
+  600 people: contrastive, 2 mm 0.532; autoencoder, 2 mm 0.450; plain main patterns of the scans 0.271; contrastive, 2 mm, one unit at a time 0.233
+  200 people, people no network was trained on: contrastive, 2 mm 0.187; autoencoder, 2 mm 0.147; plain main patterns of the scans 0.100; contrastive, 2 mm, one unit at a time 0.073
+  200 people, people the networks were trained on: contrastive, 2 mm 0.189; autoencoder, 2 mm 0.141; plain main patterns of the scans 0.100; contrastive, 2 mm, one unit at a time 0.066
+
+LOOKS LEARNED IN FEWER PEOPLE (T1, 400 people a trial): found and named right with 50, 100, 200 labelled people outside the trial, and with all of them
+  contrastive, 2 mm                                    0.250 / 0.308 / 0.354 / 0.392
+  autoencoder, 2 mm                                    0.205 / 0.247 / 0.285 / 0.323
+  plain main patterns of the scans                     0.125 / 0.145 / 0.166 / 0.192
+
+HOW MUCH OF A THING'S OWN PART A CODE HOLDS (straight line, people left out; mean of the runs), T1 / FLAIR / both
+  brain volume                C2: 0.33/0.33/0.34   A2: 0.28/0.27/0.32   C1: 0.33/0.34/0.34   A1: 0.26/0.29/0.32   R1: 0.34/0.34/0.35   P: 0.17/0.17/0.21   
+  ventricles                  C2: 0.61/0.60/0.59   A2: 0.50/0.57/0.56   C1: 0.60/0.60/0.60   A1: 0.50/0.58/0.57   R1: 0.60/0.59/0.60   P: 0.50/0.54/0.58   
+  hippocampus                 C2: 0.01/0.01/0.01   A2: 0.00/0.01/0.01   C1: 0.01/0.02/0.02   A1: 0.01/0.01/0.01   R1: 0.04/0.04/0.04   P: -0.01/0.00/-0.00   
+  amygdala                    C2: 0.09/0.08/0.09   A2: 0.10/0.05/0.10   C1: 0.08/0.08/0.08   A1: 0.10/0.05/0.10   R1: 0.12/0.11/0.13   P: 0.05/0.01/0.04   
+  entorhinal thickness        C2: 0.02/0.00/0.01   A2: 0.01/0.00/0.01   C1: 0.02/0.02/0.02   A1: 0.03/0.00/0.03   R1: 0.04/0.05/0.04   P: 0.02/-0.00/0.02   
+  deep grey matter            C2: 0.26/0.25/0.26   A2: 0.14/0.10/0.13   C1: 0.27/0.26/0.26   A1: 0.13/0.13/0.16   R1: 0.29/0.27/0.29   P: 0.05/0.09/0.11   
+  temporal thickness          C2: 0.12/0.10/0.12   A2: 0.14/0.09/0.16   C1: 0.12/0.11/0.12   A1: 0.15/0.09/0.16   R1: 0.15/0.14/0.14   P: 0.06/0.05/0.10   
+  frontal thickness           C2: 0.12/0.12/0.12   A2: 0.15/0.07/0.14   C1: 0.12/0.12/0.12   A1: 0.15/0.07/0.14   R1: 0.14/0.14/0.14   P: 0.09/0.07/0.11   
+  parietal thickness          C2: 0.28/0.29/0.29   A2: 0.30/0.24/0.30   C1: 0.27/0.28/0.28   A1: 0.28/0.23/0.29   R1: 0.31/0.30/0.31   P: 0.20/0.18/0.21   
+  occipital thickness         C2: 0.13/0.11/0.13   A2: 0.17/0.07/0.20   C1: 0.13/0.11/0.13   A1: 0.16/0.07/0.18   R1: 0.16/0.12/0.15   P: 0.11/0.04/0.14   
+  white matter lesions        C2: 0.43/0.48/0.42   A2: 0.11/0.21/0.25   C1: 0.32/0.40/0.35   A1: 0.11/0.26/0.28   R1: 0.58/0.58/0.59   P: 0.06/0.28/0.44   
+  left minus right ventricle  C2: 0.80/0.79/0.80   A2: 0.62/0.72/0.71   C1: 0.79/0.79/0.80   A1: 0.67/0.74/0.75   R1: 0.67/0.67/0.68   P: 0.17/0.25/0.28   
+
+QUESTION 3 (described). Groups that nature or illness made
+ APOE4 carriers: 792 people, 320 in the group; adjusted for age, male
+   contrastive, 2 mm                    T1    p 0.059/0.085/0.127; name none / none / none; in halves entorhinal thickness 0.02, hippocampus 0.02, parietal thickness 0.02, nothing 0.84; beyond the list p 0.146/0.197/0.252, beyond FreeSurfer p 0.267/0.667/0.363
+   contrastive, 2 mm                    FLAIR p 0.038/0.057/0.099; name amygdala down / none / none; in halves amygdala 0.03, parietal thickness 0.03, entorhinal thickness 0.02, nothing 0.83; beyond the list p 0.181/0.174/0.252, beyond FreeSurfer p 0.705/0.880/0.771
+   contrastive, 2 mm                    both  p 0.043/0.040/0.103; name amygdala down / white matter lesions up / none; in halves entorhinal thickness 0.03, amygdala 0.03, brain volume 0.02, nothing 0.83; beyond the list p 0.180/0.102/0.290, beyond FreeSurfer p 0.584/0.809/0.802
+   autoencoder, 2 mm                    T1    p 0.144/0.053/0.138; name none / none / none; in halves amygdala 0.03, temporal thickness 0.03, hippocampus 0.02, nothing 0.88; beyond the list p 0.410/0.179/0.242, beyond FreeSurfer p 0.710/0.554/0.565
+   autoencoder, 2 mm                    FLAIR p 0.268/0.281/0.295; name none / none / none; in halves parietal thickness 0.01, brain volume 0.01, hippocampus 0.01, nothing 0.92; beyond the list p 0.624/0.618/0.383, beyond FreeSurfer p 0.948/0.908/0.661
+   autoencoder, 2 mm                    both  p 0.143/0.172/0.269; name none / none / none; in halves amygdala 0.03, hippocampus 0.02, parietal thickness 0.02, nothing 0.90; beyond the list p 0.549/0.395/0.513, beyond FreeSurfer p 0.724/0.867/0.934
+   contrastive, 1 mm                    T1    p 0.015/0.070/0.069; name frontal thickness up / none / none; in halves amygdala 0.04, hippocampus 0.04, entorhinal thickness 0.03, nothing 0.78; beyond the list p 0.086/0.309/0.240, beyond FreeSurfer p 0.337/0.671/0.517
+   contrastive, 1 mm                    FLAIR p 0.015/0.061/0.024; name amygdala down / none / brain volume up; in halves amygdala 0.05, left minus right ventricle 0.03, parietal thickness 0.03, nothing 0.74; beyond the list p 0.133/0.238/0.100, beyond FreeSurfer p 0.624/0.863/0.681
+   contrastive, 1 mm                    both  p 0.012/0.050/0.048; name amygdala down / amygdala down / brain volume up; in halves amygdala 0.04, entorhinal thickness 0.03, brain volume 0.03, nothing 0.77; beyond the list p 0.159/0.267/0.153, beyond FreeSurfer p 0.727/0.797/0.554
+   autoencoder, 1 mm                    T1    p 0.049/0.072/0.052; name amygdala down / none / none; in halves amygdala 0.06, parietal thickness 0.02, hippocampus 0.02, nothing 0.81; beyond the list p 0.125/0.202/0.135, beyond FreeSurfer p 0.470/0.498/0.397
+   autoencoder, 1 mm                    FLAIR p 0.202/0.413/0.301; name none / none / none; in halves hippocampus 0.01, brain volume 0.01, occipital thickness 0.01, nothing 0.94; beyond the list p 0.553/0.663/0.680, beyond FreeSurfer p 0.895/0.968/0.982
+   autoencoder, 1 mm                    both  p 0.169/0.273/0.093; name none / none / none; in halves amygdala 0.02, hippocampus 0.02, parietal thickness 0.01, nothing 0.88; beyond the list p 0.414/0.547/0.342, beyond FreeSurfer p 0.934/0.757/0.958
+   16 regions together, 1 mm            T1    p 0.011/0.023/0.016; name hippocampus down / hippocampus down / hippocampus down; in halves hippocampus 0.07, parietal thickness 0.03, occipital thickness 0.02, nothing 0.81; beyond the list p 0.138/0.188/0.125, beyond FreeSurfer p 0.192/0.259/0.261
+   16 regions together, 1 mm            FLAIR p 0.010/0.014/0.012; name hippocampus down / hippocampus down / hippocampus down; in halves hippocampus 0.11, parietal thickness 0.03, white matter lesions 0.03, nothing 0.75; beyond the list p 0.140/0.189/0.150, beyond FreeSurfer p 0.137/0.370/0.250
+   16 regions together, 1 mm            both  p 0.013/0.027/0.010; name hippocampus down / hippocampus down / hippocampus down; in halves hippocampus 0.09, parietal thickness 0.02, occipital thickness 0.02, nothing 0.79; beyond the list p 0.178/0.237/0.135, beyond FreeSurfer p 0.341/0.307/0.250
+   plain main patterns of the scans     T1    p 0.257; name none; in halves hippocampus 0.02, entorhinal thickness 0.01, left minus right ventricle 0.01, nothing 0.92; beyond the list p 0.266, beyond FreeSurfer p 0.502
+   plain main patterns of the scans     FLAIR p 0.153; name none; in halves hippocampus 0.04, brain volume 0.01, occipital thickness 0.01, nothing 0.90; beyond the list p 0.500, beyond FreeSurfer p 0.547
+   plain main patterns of the scans     both  p 0.160; name none; in halves brain volume 0.02, hippocampus 0.02, parietal thickness 0.01, nothing 0.90; beyond the list p 0.381, beyond FreeSurfer p 0.558
+   the twelve measures themselves       T1    p 0.001; name amygdala down; in halves parietal thickness 0.44, amygdala 0.38, hippocampus 0.13, nothing 0.01
+   FreeSurfer's whole table             T1    p 0.001; name temporal thickness down; in halves parietal thickness 0.29, temporal thickness 0.27, brain volume 0.21, nothing 0.10
+   found with fewer people: contrastive, 2 mm                            T1    100: 0.08  150: 0.08  200: 0.06  300: 0.13  400: 0.13
+   found with fewer people: contrastive, 2 mm                            FLAIR 100: 0.08  150: 0.10  200: 0.09  300: 0.13  400: 0.19
+   found with fewer people: contrastive, 2 mm                            both  100: 0.09  150: 0.09  200: 0.09  300: 0.14  400: 0.17
+   found with fewer people: autoencoder, 2 mm                            T1    100: 0.07  150: 0.07  200: 0.08  300: 0.09  400: 0.11
+   found with fewer people: autoencoder, 2 mm                            FLAIR 100: 0.05  150: 0.09  200: 0.04  300: 0.04  400: 0.04
+   found with fewer people: autoencoder, 2 mm                            both  100: 0.06  150: 0.08  200: 0.06  300: 0.06  400: 0.07
+   found with fewer people: contrastive, 1 mm                            T1    100: 0.07  150: 0.09  200: 0.08  300: 0.18  400: 0.18
+   found with fewer people: contrastive, 1 mm                            FLAIR 100: 0.09  150: 0.11  200: 0.10  300: 0.17  400: 0.23
+   found with fewer people: contrastive, 1 mm                            both  100: 0.08  150: 0.09  200: 0.08  300: 0.19  400: 0.21
+   found with fewer people: autoencoder, 1 mm                            T1    100: 0.06  150: 0.07  200: 0.10  300: 0.14  400: 0.17
+   found with fewer people: autoencoder, 1 mm                            FLAIR 100: 0.05  150: 0.06  200: 0.06  300: 0.05  400: 0.04
+   found with fewer people: autoencoder, 1 mm                            both  100: 0.05  150: 0.07  200: 0.08  300: 0.10  400: 0.09
+   found with fewer people: 16 regions together, 1 mm                    T1    100: 0.08  150: 0.07  200: 0.12  300: 0.16  400: 0.20
+   found with fewer people: 16 regions together, 1 mm                    FLAIR 100: 0.09  150: 0.06  200: 0.14  300: 0.19  400: 0.25
+   found with fewer people: 16 regions together, 1 mm                    both  100: 0.09  150: 0.06  200: 0.11  300: 0.17  400: 0.22
+   found with fewer people: plain main patterns of the scans             T1    100: 0.06  150: 0.07  200: 0.04  300: 0.04  400: 0.09
+   found with fewer people: plain main patterns of the scans             FLAIR 100: 0.06  150: 0.04  200: 0.09  300: 0.06  400: 0.09
+   found with fewer people: plain main patterns of the scans             both  100: 0.07  150: 0.05  200: 0.07  300: 0.06  400: 0.10
+   found with fewer people: the twelve measures themselves               T1    100: 0.34  150: 0.56  200: 0.77  300: 0.93  400: 1.00
+   found with fewer people: FreeSurfer's whole table                     T1    100: 0.22  150: 0.39  200: 0.54  300: 0.73  400: 0.95
+   found with fewer people: the hippocampus alone                        T1    100: 0.40  150: 0.61  200: 0.74  300: 0.92  400: 0.99
+   found with fewer people: contrastive, 2 mm, one unit at a time        T1    100: 0.05  150: 0.05  200: 0.05  300: 0.08  400: 0.10
+   found with fewer people: contrastive, 2 mm, one unit at a time        FLAIR 100: 0.05  150: 0.07  200: 0.06  300: 0.10  400: 0.15
+   found with fewer people: contrastive, 2 mm, one unit at a time        both  100: 0.04  150: 0.06  200: 0.06  300: 0.08  400: 0.10
+   found with fewer people: contrastive, 2 mm, one main component at a time T1    100: 0.04  150: 0.07  200: 0.04  300: 0.05  400: 0.05
+   found with fewer people: contrastive, 2 mm, one main component at a time FLAIR 100: 0.05  150: 0.08  200: 0.07  300: 0.13  400: 0.14
+   found with fewer people: contrastive, 2 mm, one main component at a time both  100: 0.05  150: 0.07  200: 0.05  300: 0.10  400: 0.09
+   found with fewer people: the scans, cube by cube                      T1    100: 0.07  150: 0.03  200: 0.07  300: 0.07  400: 0.04
+   found with fewer people: the scans, cube by cube                      FLAIR 100: 0.07  150: 0.06  200: 0.07  300: 0.08  400: 0.07
+   found with fewer people: the scans, cube by cube                      both  100: 0.06  150: 0.04  200: 0.06  300: 0.07  400: 0.06
+   regions, T1   : clearest g02 2.7, g01 1.6, g08 1.5, g14 1.5 (5% line 3.2; 0.0 of 16 above it)
+   regions, FLAIR: clearest g02 2.7, g08 2.3, g10 1.7, g07 1.4 (5% line 3.2; 0.0 of 16 above it)
+   regions, both : clearest g02 1.9, g08 1.6, g10 1.4, g01 1.4 (5% line 3.1; 0.0 of 16 above it)
+ amyloid: 642 people, 261 in the group; adjusted for age, male, apoe4
+   contrastive, 2 mm                    T1    p 0.686/0.610/0.388; name none / none / none; in halves entorhinal thickness 0.01, parietal thickness 0.01, brain volume 0.01, nothing 0.97; beyond the list p 0.867/0.829/0.736, beyond FreeSurfer p 0.719/0.783/0.375
+   contrastive, 2 mm                    FLAIR p 0.496/0.525/0.222; name none / none / none; in halves entorhinal thickness 0.01, white matter lesions 0.01, ventricles 0.01, nothing 0.97; beyond the list p 0.737/0.860/0.578, beyond FreeSurfer p 0.669/0.644/0.449
+   contrastive, 2 mm                    both  p 0.693/0.538/0.204; name none / none / none; in halves entorhinal thickness 0.01, amygdala 0.01, parietal thickness 0.01, nothing 0.97; beyond the list p 0.855/0.864/0.439, beyond FreeSurfer p 0.708/0.746/0.317
+   autoencoder, 2 mm                    T1    p 0.565/0.632/0.449; name none / none / none; in halves entorhinal thickness 0.01, brain volume 0.00, deep grey matter 0.00, nothing 0.98; beyond the list p 0.781/0.755/0.634, beyond FreeSurfer p 0.993/0.664/0.941
+   autoencoder, 2 mm                    FLAIR p 0.272/0.311/0.161; name none / none / none; in halves ventricles 0.02, brain volume 0.01, parietal thickness 0.01, nothing 0.94; beyond the list p 0.633/0.689/0.320, beyond FreeSurfer p 0.236/0.908/0.302
+   autoencoder, 2 mm                    both  p 0.377/0.487/0.294; name none / none / none; in halves brain volume 0.01, ventricles 0.01, amygdala 0.01, nothing 0.96; beyond the list p 0.575/0.682/0.572, beyond FreeSurfer p 0.603/0.778/0.359
+   contrastive, 1 mm                    T1    p 0.406/0.185/0.605; name none / none / none; in halves entorhinal thickness 0.02, occipital thickness 0.01, brain volume 0.01, nothing 0.95; beyond the list p 0.636/0.539/0.893, beyond FreeSurfer p 0.492/0.250/0.541
+   contrastive, 1 mm                    FLAIR p 0.109/0.045/0.357; name none / parietal thickness down / none; in halves entorhinal thickness 0.02, white matter lesions 0.02, occipital thickness 0.01, nothing 0.91; beyond the list p 0.311/0.337/0.734, beyond FreeSurfer p 0.523/0.255/0.225
+   contrastive, 1 mm                    both  p 0.078/0.006/0.194; name none / parietal thickness down / none; in halves white matter lesions 0.02, entorhinal thickness 0.01, parietal thickness 0.01, nothing 0.90; beyond the list p 0.159/0.059/0.526, beyond FreeSurfer p 0.102/0.033/0.181
+   autoencoder, 1 mm                    T1    p 0.718/0.695/0.536; name none / none / none; in halves ventricles 0.01, deep grey matter 0.01, brain volume 0.00, nothing 0.97; beyond the list p 0.869/0.807/0.741, beyond FreeSurfer p 0.975/0.661/0.938
+   autoencoder, 1 mm                    FLAIR p 0.174/0.223/0.156; name none / none / none; in halves ventricles 0.03, occipital thickness 0.01, parietal thickness 0.01, nothing 0.94; beyond the list p 0.239/0.346/0.320, beyond FreeSurfer p 0.574/0.671/0.751
+   autoencoder, 1 mm                    both  p 0.424/0.455/0.337; name none / none / none; in halves ventricles 0.01, brain volume 0.01, amygdala 0.00, nothing 0.97; beyond the list p 0.876/0.771/0.622, beyond FreeSurfer p 0.540/0.886/0.833
+   16 regions together, 1 mm            T1    p 0.031/0.211/0.437; name parietal thickness down / none / none; in halves ventricles 0.02, parietal thickness 0.02, frontal thickness 0.01, nothing 0.91; beyond the list p 0.071/0.461/0.724, beyond FreeSurfer p 0.473/0.633/0.910
+   16 regions together, 1 mm            FLAIR p 0.002/0.055/0.205; name parietal thickness down / none / none; in halves ventricles 0.04, parietal thickness 0.02, frontal thickness 0.02, nothing 0.83; beyond the list p 0.045/0.276/0.609, beyond FreeSurfer p 0.100/0.298/0.647
+   16 regions together, 1 mm            both  p 0.005/0.058/0.237; name parietal thickness down / none / none; in halves ventricles 0.04, parietal thickness 0.02, frontal thickness 0.01, nothing 0.84; beyond the list p 0.030/0.206/0.591, beyond FreeSurfer p 0.297/0.400/0.703
+   plain main patterns of the scans     T1    p 0.529; name none; in halves ventricles 0.01, brain volume 0.01, amygdala 0.01, nothing 0.97; beyond the list p 0.521, beyond FreeSurfer p 0.512
+   plain main patterns of the scans     FLAIR p 0.262; name none; in halves ventricles 0.02, brain volume 0.01, temporal thickness 0.01, nothing 0.95; beyond the list p 0.584, beyond FreeSurfer p 0.658
+   plain main patterns of the scans     both  p 0.353; name none; in halves ventricles 0.01, entorhinal thickness 0.01, brain volume 0.01, nothing 0.96; beyond the list p 0.659, beyond FreeSurfer p 0.784
+   the twelve measures themselves       T1    p 0.001; name entorhinal thickness down; in halves entorhinal thickness 0.47, parietal thickness 0.12, hippocampus 0.11, nothing 0.19
+   FreeSurfer's whole table             T1    p 0.001; name brain volume down; in halves brain volume 0.41, entorhinal thickness 0.12, temporal thickness 0.07, nothing 0.23
+   found with fewer people: contrastive, 2 mm                            T1    100: 0.05  150: 0.05  200: 0.04  300: 0.01  400: 0.01
+   found with fewer people: contrastive, 2 mm                            FLAIR 100: 0.06  150: 0.05  200: 0.04  300: 0.06  400: 0.03
+   found with fewer people: contrastive, 2 mm                            both  100: 0.05  150: 0.04  200: 0.03  300: 0.03  400: 0.02
+   found with fewer people: autoencoder, 2 mm                            T1    100: 0.07  150: 0.03  200: 0.05  300: 0.04  400: 0.01
+   found with fewer people: autoencoder, 2 mm                            FLAIR 100: 0.07  150: 0.08  200: 0.07  300: 0.09  400: 0.05
+   found with fewer people: autoencoder, 2 mm                            both  100: 0.07  150: 0.04  200: 0.05  300: 0.07  400: 0.03
+   found with fewer people: contrastive, 1 mm                            T1    100: 0.07  150: 0.05  200: 0.05  300: 0.04  400: 0.03
+   found with fewer people: contrastive, 1 mm                            FLAIR 100: 0.07  150: 0.07  200: 0.05  300: 0.09  400: 0.10
+   found with fewer people: contrastive, 1 mm                            both  100: 0.07  150: 0.06  200: 0.06  300: 0.10  400: 0.15
+   found with fewer people: autoencoder, 1 mm                            T1    100: 0.06  150: 0.03  200: 0.05  300: 0.03  400: 0.02
+   found with fewer people: autoencoder, 1 mm                            FLAIR 100: 0.08  150: 0.06  200: 0.06  300: 0.09  400: 0.08
+   found with fewer people: autoencoder, 1 mm                            both  100: 0.07  150: 0.04  200: 0.05  300: 0.05  400: 0.02
+   found with fewer people: 16 regions together, 1 mm                    T1    100: 0.10  150: 0.06  200: 0.07  300: 0.09  400: 0.10
+   found with fewer people: 16 regions together, 1 mm                    FLAIR 100: 0.11  150: 0.08  200: 0.09  300: 0.17  400: 0.22
+   found with fewer people: 16 regions together, 1 mm                    both  100: 0.11  150: 0.10  200: 0.09  300: 0.15  400: 0.22
+   found with fewer people: plain main patterns of the scans             T1    100: 0.04  150: 0.05  200: 0.01  300: 0.04  400: 0.02
+   found with fewer people: plain main patterns of the scans             FLAIR 100: 0.06  150: 0.06  200: 0.05  300: 0.06  400: 0.04
+   found with fewer people: plain main patterns of the scans             both  100: 0.07  150: 0.07  200: 0.04  300: 0.07  400: 0.05
+   found with fewer people: the twelve measures themselves               T1    100: 0.28  150: 0.35  200: 0.46  300: 0.69  400: 0.93
+   found with fewer people: FreeSurfer's whole table                     T1    100: 0.26  150: 0.34  200: 0.49  300: 0.69  400: 0.91
+   found with fewer people: the hippocampus alone                        T1    100: 0.39  150: 0.50  200: 0.69  300: 0.88  400: 0.99
+   found with fewer people: contrastive, 2 mm, one unit at a time        T1    100: 0.00  150: 0.00  200: 0.00  300: 0.00  400: 0.00
+   found with fewer people: contrastive, 2 mm, one unit at a time        FLAIR 100: 0.00  150: 0.00  200: 0.00  300: 0.00  400: 0.00
+   found with fewer people: contrastive, 2 mm, one unit at a time        both  100: 0.00  150: 0.00  200: 0.00  300: 0.00  400: 0.00
+   found with fewer people: contrastive, 2 mm, one main component at a time T1    100: 0.00  150: 0.00  200: 0.01  300: 0.00  400: 0.00
+   found with fewer people: contrastive, 2 mm, one main component at a time FLAIR 100: 0.01  150: 0.01  200: 0.01  300: 0.00  400: 0.00
+   found with fewer people: contrastive, 2 mm, one main component at a time both  100: 0.00  150: 0.01  200: 0.01  300: 0.00  400: 0.00
+   found with fewer people: the scans, cube by cube                      T1    100: 0.05  150: 0.06  200: 0.02  300: 0.07  400: 0.04
+   found with fewer people: the scans, cube by cube                      FLAIR 100: 0.04  150: 0.07  200: 0.08  300: 0.04  400: 0.07
+   found with fewer people: the scans, cube by cube                      both  100: 0.04  150: 0.07  200: 0.04  300: 0.07  400: 0.06
+   regions, T1   : clearest g06 1.6, g11 1.4, g04 1.2, g02 1.0 (5% line 3.3; 0.0 of 16 above it)
+   regions, FLAIR: clearest g10 1.9, g11 1.9, g06 1.8, g04 1.2 (5% line 3.3; 0.0 of 16 above it)
+   regions, both : clearest g06 1.7, g11 1.6, g10 1.2, g02 1.1 (5% line 3.1; 0.0 of 16 above it)
+ dementia: 512 people, 72 in the group; adjusted for age, male
+   contrastive, 2 mm                    T1    p 0.001/0.001/0.001; name left minus right ventricle up / brain volume down / brain volume down; in halves brain volume 0.37, left minus right ventricle 0.14, amygdala 0.13, nothing 0.00; beyond the list p 0.001/0.001/0.001, beyond FreeSurfer p 0.251/0.294/0.133
+   contrastive, 2 mm                    FLAIR p 0.001/0.001/0.001; name brain volume down / brain volume down / frontal thickness up; in halves brain volume 0.26, hippocampus 0.15, amygdala 0.14, nothing 0.00; beyond the list p 0.001/0.001/0.001, beyond FreeSurfer p 0.318/0.543/0.405
+   contrastive, 2 mm                    both  p 0.001/0.001/0.001; name brain volume down / brain volume down / brain volume down; in halves brain volume 0.32, amygdala 0.14, hippocampus 0.12, nothing 0.00; beyond the list p 0.001/0.001/0.001, beyond FreeSurfer p 0.273/0.428/0.238
+   autoencoder, 2 mm                    T1    p 0.001/0.001/0.001; name brain volume down / brain volume down / brain volume down; in halves brain volume 0.73, ventricles 0.20, temporal thickness 0.02, nothing 0.00; beyond the list p 0.008/0.008/0.010, beyond FreeSurfer p 0.452/0.479/0.771
+   autoencoder, 2 mm                    FLAIR p 0.001/0.001/0.001; name brain volume down / brain volume down / brain volume down; in halves brain volume 0.72, ventricles 0.14, entorhinal thickness 0.06, nothing 0.00; beyond the list p 0.001/0.001/0.002, beyond FreeSurfer p 0.234/0.507/0.454
+   autoencoder, 2 mm                    both  p 0.001/0.001/0.001; name brain volume down / brain volume down / brain volume down; in halves brain volume 0.76, ventricles 0.17, amygdala 0.01, nothing 0.00; beyond the list p 0.002/0.001/0.003, beyond FreeSurfer p 0.305/0.540/0.661
+   contrastive, 1 mm                    T1    p 0.001/0.001/0.001; name brain volume down / brain volume down / amygdala down; in halves amygdala 0.19, brain volume 0.18, hippocampus 0.13, nothing 0.00; beyond the list p 0.001/0.001/0.001, beyond FreeSurfer p 0.174/0.382/0.189
+   contrastive, 1 mm                    FLAIR p 0.001/0.001/0.001; name frontal thickness up / hippocampus down / amygdala down; in halves hippocampus 0.18, frontal thickness 0.14, amygdala 0.14, nothing 0.00; beyond the list p 0.001/0.001/0.001, beyond FreeSurfer p 0.366/0.507/0.391
+   contrastive, 1 mm                    both  p 0.001/0.001/0.001; name frontal thickness up / brain volume down / amygdala down; in halves amygdala 0.18, hippocampus 0.16, left minus right ventricle 0.14, nothing 0.00; beyond the list p 0.001/0.001/0.001, beyond FreeSurfer p 0.247/0.472/0.274
+   autoencoder, 1 mm                    T1    p 0.001/0.001/0.001; name brain volume down / brain volume down / brain volume down; in halves brain volume 0.65, ventricles 0.26, temporal thickness 0.03, nothing 0.00; beyond the list p 0.017/0.016/0.005, beyond FreeSurfer p 0.831/0.475/0.421
+   autoencoder, 1 mm                    FLAIR p 0.001/0.001/0.001; name brain volume down / brain volume down / brain volume down; in halves brain volume 0.73, ventricles 0.17, entorhinal thickness 0.05, nothing 0.00; beyond the list p 0.001/0.001/0.001, beyond FreeSurfer p 0.366/0.429/0.427
+   autoencoder, 1 mm                    both  p 0.001/0.001/0.001; name brain volume down / brain volume down / brain volume down; in halves brain volume 0.73, ventricles 0.21, white matter lesions 0.01, nothing 0.00; beyond the list p 0.002/0.002/0.001, beyond FreeSurfer p 0.708/0.709/0.645
+   16 regions together, 1 mm            T1    p 0.001/0.001/0.001; name brain volume down / brain volume down / brain volume down; in halves brain volume 0.91, ventricles 0.07, white matter lesions 0.01, nothing 0.00; beyond the list p 0.001/0.001/0.001, beyond FreeSurfer p 0.064/0.315/0.112
+   16 regions together, 1 mm            FLAIR p 0.001/0.001/0.001; name brain volume down / brain volume down / brain volume down; in halves brain volume 0.92, ventricles 0.06, hippocampus 0.01, nothing 0.00; beyond the list p 0.001/0.001/0.002, beyond FreeSurfer p 0.339/0.246/0.412
+   16 regions together, 1 mm            both  p 0.001/0.001/0.001; name brain volume down / brain volume down / brain volume down; in halves brain volume 0.91, ventricles 0.07, white matter lesions 0.02, nothing 0.00; beyond the list p 0.001/0.001/0.001, beyond FreeSurfer p 0.092/0.234/0.368
+   plain main patterns of the scans     T1    p 0.001; name brain volume down; in halves brain volume 0.57, ventricles 0.34, white matter lesions 0.02, nothing 0.01; beyond the list p 0.024, beyond FreeSurfer p 0.975
+   plain main patterns of the scans     FLAIR p 0.001; name ventricles up; in halves ventricles 0.44, brain volume 0.27, white matter lesions 0.17, nothing 0.00; beyond the list p 0.020, beyond FreeSurfer p 0.617
+   plain main patterns of the scans     both  p 0.001; name brain volume down; in halves ventricles 0.44, brain volume 0.39, white matter lesions 0.10, nothing 0.00; beyond the list p 0.016, beyond FreeSurfer p 0.789
+   the twelve measures themselves       T1    p 0.001; name hippocampus down; in halves hippocampus 0.81, entorhinal thickness 0.15, amygdala 0.03, nothing 0.00
+   FreeSurfer's whole table             T1    p 0.001; name brain volume down; in halves brain volume 0.85, temporal thickness 0.07, amygdala 0.04, nothing 0.00
+   found with fewer people: contrastive, 2 mm                            T1    100: 0.89  150: 0.98  200: 1.00  300: 1.00  400: 1.00
+   found with fewer people: contrastive, 2 mm                            FLAIR 100: 0.86  150: 0.99  200: 1.00  300: 1.00  400: 1.00
+   found with fewer people: contrastive, 2 mm                            both  100: 0.89  150: 0.99  200: 1.00  300: 1.00  400: 1.00
+   found with fewer people: autoencoder, 2 mm                            T1    100: 0.86  150: 0.98  200: 1.00  300: 1.00  400: 1.00
+   found with fewer people: autoencoder, 2 mm                            FLAIR 100: 0.81  150: 0.97  200: 1.00  300: 1.00  400: 1.00
+   found with fewer people: autoencoder, 2 mm                            both  100: 0.89  150: 0.99  200: 1.00  300: 1.00  400: 1.00
+   found with fewer people: contrastive, 1 mm                            T1    100: 0.92  150: 0.99  200: 1.00  300: 1.00  400: 1.00
+   found with fewer people: contrastive, 1 mm                            FLAIR 100: 0.95  150: 0.99  200: 1.00  300: 1.00  400: 1.00
+   found with fewer people: contrastive, 1 mm                            both  100: 0.94  150: 0.99  200: 1.00  300: 1.00  400: 1.00
+   found with fewer people: autoencoder, 1 mm                            T1    100: 0.82  150: 0.96  200: 1.00  300: 1.00  400: 1.00
+   found with fewer people: autoencoder, 1 mm                            FLAIR 100: 0.84  150: 0.98  200: 1.00  300: 1.00  400: 1.00
+   found with fewer people: autoencoder, 1 mm                            both  100: 0.87  150: 0.98  200: 1.00  300: 1.00  400: 1.00
+   found with fewer people: 16 regions together, 1 mm                    T1    100: 0.95  150: 1.00  200: 1.00  300: 1.00  400: 1.00
+   found with fewer people: 16 regions together, 1 mm                    FLAIR 100: 0.96  150: 1.00  200: 1.00  300: 1.00  400: 1.00
+   found with fewer people: 16 regions together, 1 mm                    both  100: 0.96  150: 1.00  200: 1.00  300: 1.00  400: 1.00
+   found with fewer people: plain main patterns of the scans             T1    100: 0.54  150: 0.83  200: 0.98  300: 0.99  400: 1.00
+   found with fewer people: plain main patterns of the scans             FLAIR 100: 0.69  150: 0.92  200: 1.00  300: 1.00  400: 1.00
+   found with fewer people: plain main patterns of the scans             both  100: 0.67  150: 0.93  200: 1.00  300: 1.00  400: 1.00
+   found with fewer people: the twelve measures themselves               T1    100: 1.00  150: 1.00  200: 1.00  300: 1.00  400: 1.00
+   found with fewer people: FreeSurfer's whole table                     T1    100: 1.00  150: 1.00  200: 1.00  300: 1.00  400: 1.00
+   found with fewer people: the hippocampus alone                        T1    100: 1.00  150: 1.00  200: 1.00  300: 1.00  400: 1.00
+   found with fewer people: contrastive, 2 mm, one unit at a time        T1    100: 0.38  150: 0.63  200: 0.87  300: 1.00  400: 1.00
+   found with fewer people: contrastive, 2 mm, one unit at a time        FLAIR 100: 0.40  150: 0.67  200: 0.86  300: 0.99  400: 1.00
+   found with fewer people: contrastive, 2 mm, one unit at a time        both  100: 0.38  150: 0.62  200: 0.84  300: 1.00  400: 1.00
+   found with fewer people: contrastive, 2 mm, one main component at a time T1    100: 0.24  150: 0.41  200: 0.64  300: 0.93  400: 1.00
+   found with fewer people: contrastive, 2 mm, one main component at a time FLAIR 100: 0.23  150: 0.30  200: 0.51  300: 0.82  400: 0.96
+   found with fewer people: contrastive, 2 mm, one main component at a time both  100: 0.30  150: 0.42  200: 0.70  300: 0.93  400: 1.00
+   found with fewer people: the scans, cube by cube                      T1    100: 0.61  150: 0.85  200: 0.96  300: 1.00  400: 1.00
+   found with fewer people: the scans, cube by cube                      FLAIR 100: 0.83  150: 0.97  200: 1.00  300: 1.00  400: 1.00
+   found with fewer people: the scans, cube by cube                      both  100: 0.77  150: 0.95  200: 0.99  300: 1.00  400: 1.00
+   regions, T1   : clearest g02 16.2, g09 16.2, g10 14.3, g04 13.0 (5% line 3.0; 16.0 of 16 above it)
+   regions, FLAIR: clearest g02 17.0, g09 15.8, g10 14.7, g04 12.2 (5% line 3.0; 16.0 of 16 above it)
+   regions, both : clearest g02 15.7, g09 14.7, g10 13.5, g04 11.6 (5% line 2.9; 16.0 of 16 above it)
+ older: 792 people, 396 in the group; adjusted for male
+   contrastive, 2 mm                    T1    p 0.001/0.001/0.001; name ventricles up / brain volume down / ventricles up; in halves ventricles 0.46, white matter lesions 0.15, brain volume 0.15, nothing 0.00; beyond the list p 0.001/0.001/0.001, beyond FreeSurfer p 0.001/0.003/0.003
+   contrastive, 2 mm                    FLAIR p 0.001/0.001/0.001; name white matter lesions up / ventricles up / ventricles up; in halves ventricles 0.35, white matter lesions 0.28, brain volume 0.21, nothing 0.00; beyond the list p 0.001/0.001/0.001, beyond FreeSurfer p 0.003/0.009/0.005
+   contrastive, 2 mm                    both  p 0.001/0.001/0.001; name white matter lesions up / brain volume down / ventricles up; in halves ventricles 0.40, white matter lesions 0.22, brain volume 0.19, nothing 0.00; beyond the list p 0.001/0.001/0.001, beyond FreeSurfer p 0.001/0.009/0.004
+   autoencoder, 2 mm                    T1    p 0.001/0.001/0.001; name ventricles up / ventricles up / ventricles up; in halves ventricles 1.00, deep grey matter 0.00, brain volume 0.00, nothing 0.00; beyond the list p 0.001/0.001/0.001, beyond FreeSurfer p 0.001/0.001/0.002
+   autoencoder, 2 mm                    FLAIR p 0.001/0.001/0.001; name ventricles up / ventricles up / ventricles up; in halves ventricles 0.80, deep grey matter 0.19, amygdala 0.01, nothing 0.00; beyond the list p 0.001/0.001/0.001, beyond FreeSurfer p 0.001/0.002/0.001
+   autoencoder, 2 mm                    both  p 0.001/0.001/0.001; name ventricles up / ventricles up / ventricles up; in halves ventricles 0.95, deep grey matter 0.05, white matter lesions 0.00, nothing 0.00; beyond the list p 0.001/0.001/0.001, beyond FreeSurfer p 0.001/0.001/0.001
+   contrastive, 1 mm                    T1    p 0.001/0.001/0.001; name ventricles up / ventricles up / ventricles up; in halves ventricles 0.52, white matter lesions 0.13, temporal thickness 0.12, nothing 0.00; beyond the list p 0.001/0.001/0.001, beyond FreeSurfer p 0.001/0.001/0.002
+   contrastive, 1 mm                    FLAIR p 0.001/0.001/0.001; name ventricles up / ventricles up / ventricles up; in halves ventricles 0.49, white matter lesions 0.18, brain volume 0.12, nothing 0.00; beyond the list p 0.001/0.001/0.001, beyond FreeSurfer p 0.001/0.003/0.002
+   contrastive, 1 mm                    both  p 0.001/0.001/0.001; name ventricles up / ventricles up / ventricles up; in halves ventricles 0.52, white matter lesions 0.15, brain volume 0.10, nothing 0.00; beyond the list p 0.001/0.001/0.001, beyond FreeSurfer p 0.001/0.003/0.006
+   autoencoder, 1 mm                    T1    p 0.001/0.001/0.001; name ventricles up / ventricles up / ventricles up; in halves ventricles 0.99, deep grey matter 0.01, white matter lesions 0.00, nothing 0.00; beyond the list p 0.001/0.001/0.001, beyond FreeSurfer p 0.002/0.001/0.003
+   autoencoder, 1 mm                    FLAIR p 0.001/0.001/0.001; name ventricles up / ventricles up / ventricles up; in halves ventricles 0.97, deep grey matter 0.02, amygdala 0.01, nothing 0.00; beyond the list p 0.001/0.001/0.001, beyond FreeSurfer p 0.001/0.003/0.006
+   autoencoder, 1 mm                    both  p 0.001/0.001/0.001; name ventricles up / ventricles up / ventricles up; in halves ventricles 0.99, deep grey matter 0.01, brain volume 0.00, nothing 0.00; beyond the list p 0.001/0.001/0.001, beyond FreeSurfer p 0.001/0.001/0.001
+   16 regions together, 1 mm            T1    p 0.001/0.001/0.001; name ventricles up / ventricles up / ventricles up; in halves ventricles 0.94, white matter lesions 0.04, brain volume 0.01, nothing 0.00; beyond the list p 0.001/0.001/0.001, beyond FreeSurfer p 0.001/0.001/0.001
+   16 regions together, 1 mm            FLAIR p 0.001/0.001/0.001; name ventricles up / ventricles up / ventricles up; in halves ventricles 0.95, white matter lesions 0.04, brain volume 0.01, nothing 0.00; beyond the list p 0.001/0.001/0.001, beyond FreeSurfer p 0.004/0.001/0.002
+   16 regions together, 1 mm            both  p 0.001/0.001/0.001; name ventricles up / ventricles up / ventricles up; in halves ventricles 0.95, white matter lesions 0.03, brain volume 0.01, nothing 0.00; beyond the list p 0.001/0.001/0.001, beyond FreeSurfer p 0.001/0.001/0.001
+   plain main patterns of the scans     T1    p 0.001; name ventricles up; in halves ventricles 0.91, white matter lesions 0.09, deep grey matter 0.01, nothing 0.00; beyond the list p 0.001, beyond FreeSurfer p 0.031
+   plain main patterns of the scans     FLAIR p 0.001; name ventricles up; in halves ventricles 0.85, deep grey matter 0.07, white matter lesions 0.06, nothing 0.00; beyond the list p 0.001, beyond FreeSurfer p 0.022
+   plain main patterns of the scans     both  p 0.001; name ventricles up; in halves ventricles 0.89, white matter lesions 0.09, deep grey matter 0.01, nothing 0.00; beyond the list p 0.001, beyond FreeSurfer p 0.014
+   the twelve measures themselves       T1    p 0.001; name white matter lesions up; in halves white matter lesions 0.81, ventricles 0.17, brain volume 0.01, nothing 0.00
+   FreeSurfer's whole table             T1    p 0.001; name brain volume down; in halves brain volume 0.97, ventricles 0.03, white matter lesions 0.01, nothing 0.00
+   found with fewer people: contrastive, 2 mm                            T1    100: 0.89  150: 1.00  200: 1.00  300: 1.00  400: 1.00
+   found with fewer people: contrastive, 2 mm                            FLAIR 100: 0.88  150: 1.00  200: 1.00  300: 1.00  400: 1.00
+   found with fewer people: contrastive, 2 mm                            both  100: 0.90  150: 1.00  200: 1.00  300: 1.00  400: 1.00
+   found with fewer people: autoencoder, 2 mm                            T1    100: 0.96  150: 1.00  200: 1.00  300: 1.00  400: 1.00
+   found with fewer people: autoencoder, 2 mm                            FLAIR 100: 1.00  150: 1.00  200: 1.00  300: 1.00  400: 1.00
+   found with fewer people: autoencoder, 2 mm                            both  100: 1.00  150: 1.00  200: 1.00  300: 1.00  400: 1.00
+   found with fewer people: contrastive, 1 mm                            T1    100: 0.85  150: 1.00  200: 1.00  300: 1.00  400: 1.00
+   found with fewer people: contrastive, 1 mm                            FLAIR 100: 0.87  150: 0.99  200: 1.00  300: 1.00  400: 1.00
+   found with fewer people: contrastive, 1 mm                            both  100: 0.87  150: 1.00  200: 1.00  300: 1.00  400: 1.00
+   found with fewer people: autoencoder, 1 mm                            T1    100: 0.97  150: 1.00  200: 1.00  300: 1.00  400: 1.00
+   found with fewer people: autoencoder, 1 mm                            FLAIR 100: 1.00  150: 1.00  200: 1.00  300: 1.00  400: 1.00
+   found with fewer people: autoencoder, 1 mm                            both  100: 1.00  150: 1.00  200: 1.00  300: 1.00  400: 1.00
+   found with fewer people: 16 regions together, 1 mm                    T1    100: 1.00  150: 1.00  200: 1.00  300: 1.00  400: 1.00
+   found with fewer people: 16 regions together, 1 mm                    FLAIR 100: 1.00  150: 1.00  200: 1.00  300: 1.00  400: 1.00
+   found with fewer people: 16 regions together, 1 mm                    both  100: 1.00  150: 1.00  200: 1.00  300: 1.00  400: 1.00
+   found with fewer people: plain main patterns of the scans             T1    100: 0.95  150: 1.00  200: 1.00  300: 1.00  400: 1.00
+   found with fewer people: plain main patterns of the scans             FLAIR 100: 0.99  150: 1.00  200: 1.00  300: 1.00  400: 1.00
+   found with fewer people: plain main patterns of the scans             both  100: 1.00  150: 1.00  200: 1.00  300: 1.00  400: 1.00
+   found with fewer people: the twelve measures themselves               T1    100: 0.99  150: 1.00  200: 1.00  300: 1.00  400: 1.00
+   found with fewer people: FreeSurfer's whole table                     T1    100: 1.00  150: 1.00  200: 1.00  300: 1.00  400: 1.00
+   found with fewer people: the hippocampus alone                        T1    100: 0.96  150: 1.00  200: 1.00  300: 1.00  400: 1.00
+   found with fewer people: contrastive, 2 mm, one unit at a time        T1    100: 0.60  150: 0.90  200: 0.99  300: 1.00  400: 1.00
+   found with fewer people: contrastive, 2 mm, one unit at a time        FLAIR 100: 0.59  150: 0.91  200: 0.98  300: 1.00  400: 1.00
+   found with fewer people: contrastive, 2 mm, one unit at a time        both  100: 0.54  150: 0.88  200: 0.98  300: 1.00  400: 1.00
+   found with fewer people: contrastive, 2 mm, one main component at a time T1    100: 0.33  150: 0.64  200: 0.80  300: 0.98  400: 1.00
+   found with fewer people: contrastive, 2 mm, one main component at a time FLAIR 100: 0.31  150: 0.56  200: 0.74  300: 0.98  400: 1.00
+   found with fewer people: contrastive, 2 mm, one main component at a time both  100: 0.36  150: 0.65  200: 0.81  300: 0.98  400: 1.00
+   found with fewer people: the scans, cube by cube                      T1    100: 0.92  150: 1.00  200: 1.00  300: 1.00  400: 1.00
+   found with fewer people: the scans, cube by cube                      FLAIR 100: 0.97  150: 1.00  200: 1.00  300: 1.00  400: 1.00
+   found with fewer people: the scans, cube by cube                      both  100: 0.98  150: 1.00  200: 1.00  300: 1.00  400: 1.00
+   regions, T1   : clearest g02 23.1, g03 22.1, g12 21.8, g05 21.7 (5% line 2.4; 16.0 of 16 above it)
+   regions, FLAIR: clearest g02 22.9, g03 22.7, g04 21.8, g06 21.6 (5% line 2.4; 16.0 of 16 above it)
+   regions, both : clearest g02 22.0, g03 20.7, g06 20.3, g04 20.2 (5% line 2.5; 16.0 of 16 above it)
+ ADNI4 protocol: 792 people, 219 in the group; adjusted for age, male, apoe4
+   contrastive, 2 mm                    T1    p 0.001/0.001/0.001; name occipital thickness down / occipital thickness down / amygdala down; in halves occipital thickness 0.19, amygdala 0.15, white matter lesions 0.10, nothing 0.00; beyond the list p 0.001/0.001/0.001, beyond FreeSurfer p 0.001/0.001/0.001
+   contrastive, 2 mm                    FLAIR p 0.001/0.001/0.001; name occipital thickness down / occipital thickness down / white matter lesions down; in halves occipital thickness 0.24, white matter lesions 0.20, temporal thickness 0.10, nothing 0.00; beyond the list p 0.001/0.001/0.001, beyond FreeSurfer p 0.001/0.001/0.001
+   contrastive, 2 mm                    both  p 0.001/0.001/0.001; name occipital thickness down / occipital thickness down / white matter lesions down; in halves occipital thickness 0.23, white matter lesions 0.16, frontal thickness 0.12, nothing 0.00; beyond the list p 0.001/0.001/0.001, beyond FreeSurfer p 0.001/0.001/0.001
+   autoencoder, 2 mm                    T1    p 0.001/0.001/0.001; name occipital thickness down / occipital thickness down / occipital thickness down; in halves occipital thickness 0.64, deep grey matter 0.17, temporal thickness 0.09, nothing 0.00; beyond the list p 0.001/0.001/0.001, beyond FreeSurfer p 0.001/0.001/0.001
+   autoencoder, 2 mm                    FLAIR p 0.001/0.001/0.001; name amygdala up / frontal thickness down / hippocampus down; in halves frontal thickness 0.22, amygdala 0.18, hippocampus 0.16, nothing 0.00; beyond the list p 0.001/0.001/0.001, beyond FreeSurfer p 0.001/0.001/0.001
+   autoencoder, 2 mm                    both  p 0.001/0.001/0.001; name occipital thickness down / occipital thickness down / occipital thickness down; in halves occipital thickness 0.62, temporal thickness 0.24, brain volume 0.04, nothing 0.00; beyond the list p 0.001/0.001/0.001, beyond FreeSurfer p 0.001/0.001/0.001
+   contrastive, 1 mm                    T1    p 0.001/0.001/0.001; name occipital thickness down / white matter lesions down / occipital thickness down; in halves white matter lesions 0.21, occipital thickness 0.14, brain volume 0.12, nothing 0.00; beyond the list p 0.001/0.001/0.001, beyond FreeSurfer p 0.001/0.001/0.001
+   contrastive, 1 mm                    FLAIR p 0.001/0.001/0.001; name white matter lesions down / white matter lesions down / white matter lesions down; in halves white matter lesions 0.29, occipital thickness 0.15, temporal thickness 0.12, nothing 0.00; beyond the list p 0.001/0.001/0.001, beyond FreeSurfer p 0.001/0.001/0.001
+   contrastive, 1 mm                    both  p 0.001/0.001/0.001; name white matter lesions down / white matter lesions down / white matter lesions down; in halves white matter lesions 0.29, occipital thickness 0.14, brain volume 0.13, nothing 0.00; beyond the list p 0.001/0.001/0.001, beyond FreeSurfer p 0.001/0.001/0.001
+   autoencoder, 1 mm                    T1    p 0.001/0.001/0.001; name occipital thickness down / occipital thickness down / occipital thickness down; in halves occipital thickness 0.77, deep grey matter 0.12, temporal thickness 0.04, nothing 0.00; beyond the list p 0.001/0.001/0.001, beyond FreeSurfer p 0.001/0.001/0.001
+   autoencoder, 1 mm                    FLAIR p 0.001/0.001/0.001; name deep grey matter down / amygdala up / amygdala up; in halves amygdala 0.26, deep grey matter 0.16, hippocampus 0.12, nothing 0.00; beyond the list p 0.001/0.001/0.001, beyond FreeSurfer p 0.001/0.001/0.001
+   autoencoder, 1 mm                    both  p 0.001/0.001/0.001; name occipital thickness down / occipital thickness down / occipital thickness down; in halves occipital thickness 0.72, temporal thickness 0.10, brain volume 0.05, nothing 0.00; beyond the list p 0.001/0.001/0.001, beyond FreeSurfer p 0.001/0.001/0.001
+   16 regions together, 1 mm            T1    p 0.001/0.001/0.001; name occipital thickness down / occipital thickness down / occipital thickness down; in halves occipital thickness 0.36, deep grey matter 0.14, brain volume 0.12, nothing 0.00; beyond the list p 0.001/0.001/0.001, beyond FreeSurfer p 0.001/0.001/0.001
+   16 regions together, 1 mm            FLAIR p 0.001/0.001/0.001; name deep grey matter up / occipital thickness down / occipital thickness down; in halves occipital thickness 0.21, brain volume 0.19, deep grey matter 0.13, nothing 0.00; beyond the list p 0.001/0.001/0.001, beyond FreeSurfer p 0.001/0.001/0.001
+   16 regions together, 1 mm            both  p 0.001/0.001/0.001; name occipital thickness down / occipital thickness down / occipital thickness down; in halves occipital thickness 0.28, brain volume 0.16, deep grey matter 0.14, nothing 0.00; beyond the list p 0.001/0.001/0.001, beyond FreeSurfer p 0.001/0.001/0.001
+   plain main patterns of the scans     T1    p 0.001; name occipital thickness down; in halves occipital thickness 0.80, deep grey matter 0.07, brain volume 0.06, nothing 0.00; beyond the list p 0.001, beyond FreeSurfer p 0.001
+   plain main patterns of the scans     FLAIR p 0.001; name occipital thickness down; in halves occipital thickness 0.35, ventricles 0.21, entorhinal thickness 0.14, nothing 0.00; beyond the list p 0.001, beyond FreeSurfer p 0.001
+   plain main patterns of the scans     both  p 0.001; name occipital thickness down; in halves occipital thickness 0.92, brain volume 0.03, amygdala 0.02, nothing 0.00; beyond the list p 0.001, beyond FreeSurfer p 0.001
+   the twelve measures themselves       T1    p 0.001; name occipital thickness down; in halves occipital thickness 0.72, frontal thickness 0.03, parietal thickness 0.02, nothing 0.22
+   FreeSurfer's whole table             T1    p 0.001; name occipital thickness down; in halves occipital thickness 0.55, parietal thickness 0.06, frontal thickness 0.05, nothing 0.28
+   found with fewer people: contrastive, 2 mm                            T1    100: 0.61  150: 0.91  200: 1.00  300: 1.00  400: 1.00
+   found with fewer people: contrastive, 2 mm                            FLAIR 100: 0.78  150: 0.99  200: 1.00  300: 1.00  400: 1.00
+   found with fewer people: contrastive, 2 mm                            both  100: 0.76  150: 0.98  200: 1.00  300: 1.00  400: 1.00
+   found with fewer people: autoencoder, 2 mm                            T1    100: 0.88  150: 0.99  200: 1.00  300: 1.00  400: 1.00
+   found with fewer people: autoencoder, 2 mm                            FLAIR 100: 0.95  150: 1.00  200: 1.00  300: 1.00  400: 1.00
+   found with fewer people: autoencoder, 2 mm                            both  100: 0.99  150: 1.00  200: 1.00  300: 1.00  400: 1.00
+   found with fewer people: contrastive, 1 mm                            T1    100: 0.61  150: 0.91  200: 1.00  300: 1.00  400: 1.00
+   found with fewer people: contrastive, 1 mm                            FLAIR 100: 0.75  150: 0.98  200: 1.00  300: 1.00  400: 1.00
+   found with fewer people: contrastive, 1 mm                            both  100: 0.73  150: 0.97  200: 1.00  300: 1.00  400: 1.00
+   found with fewer people: autoencoder, 1 mm                            T1    100: 0.84  150: 0.98  200: 1.00  300: 1.00  400: 1.00
+   found with fewer people: autoencoder, 1 mm                            FLAIR 100: 0.97  150: 1.00  200: 1.00  300: 1.00  400: 1.00
+   found with fewer people: autoencoder, 1 mm                            both  100: 0.99  150: 1.00  200: 1.00  300: 1.00  400: 1.00
+   found with fewer people: 16 regions together, 1 mm                    T1    100: 0.72  150: 0.95  200: 1.00  300: 1.00  400: 1.00
+   found with fewer people: 16 regions together, 1 mm                    FLAIR 100: 0.72  150: 0.96  200: 1.00  300: 1.00  400: 1.00
+   found with fewer people: 16 regions together, 1 mm                    both  100: 0.76  150: 0.97  200: 1.00  300: 1.00  400: 1.00
+   found with fewer people: plain main patterns of the scans             T1    100: 0.62  150: 0.88  200: 0.99  300: 1.00  400: 1.00
+   found with fewer people: plain main patterns of the scans             FLAIR 100: 0.88  150: 0.98  200: 1.00  300: 1.00  400: 1.00
+   found with fewer people: plain main patterns of the scans             both  100: 0.97  150: 1.00  200: 1.00  300: 1.00  400: 1.00
+   found with fewer people: the twelve measures themselves               T1    100: 0.14  150: 0.16  200: 0.30  300: 0.54  400: 0.78
+   found with fewer people: FreeSurfer's whole table                     T1    100: 0.07  150: 0.16  200: 0.29  300: 0.46  400: 0.72
+   found with fewer people: the hippocampus alone                        T1    100: 0.03  150: 0.03  200: 0.03  300: 0.00  400: 0.00
+   found with fewer people: contrastive, 2 mm, one unit at a time        T1    100: 0.16  150: 0.35  200: 0.48  300: 0.85  400: 0.98
+   found with fewer people: contrastive, 2 mm, one unit at a time        FLAIR 100: 0.23  150: 0.40  200: 0.60  300: 0.93  400: 1.00
+   found with fewer people: contrastive, 2 mm, one unit at a time        both  100: 0.19  150: 0.33  200: 0.51  300: 0.88  400: 0.98
+   found with fewer people: contrastive, 2 mm, one main component at a time T1    100: 0.17  150: 0.35  200: 0.50  300: 0.80  400: 0.94
+   found with fewer people: contrastive, 2 mm, one main component at a time FLAIR 100: 0.17  150: 0.38  200: 0.54  300: 0.87  400: 0.97
+   found with fewer people: contrastive, 2 mm, one main component at a time both  100: 0.20  150: 0.44  200: 0.60  300: 0.89  400: 0.98
+   found with fewer people: the scans, cube by cube                      T1    100: 0.34  150: 0.52  200: 0.78  300: 0.96  400: 1.00
+   found with fewer people: the scans, cube by cube                      FLAIR 100: 0.76  150: 0.96  200: 1.00  300: 1.00  400: 1.00
+   found with fewer people: the scans, cube by cube                      both  100: 0.71  150: 0.96  200: 0.99  300: 1.00  400: 1.00
+   regions, T1   : clearest g14 20.3, g03 17.9, g09 16.7, g10 15.4 (5% line 3.0; 16.0 of 16 above it)
+   regions, FLAIR: clearest g14 19.6, g03 19.1, g09 16.5, g10 15.8 (5% line 3.0; 16.0 of 16 above it)
+   regions, both : clearest g14 19.9, g03 17.5, g09 16.1, g10 14.6 (5% line 2.9; 16.0 of 16 above it)

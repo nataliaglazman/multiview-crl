@@ -1,0 +1,9 @@
+a cube train_t1_04.npy: inside max diff 0.0, outside max 0.0
+a cube train_flair.npy: inside max diff 0.0, outside max 0.0
+a cube val_t1_04.npy: inside max diff 0.0, outside max 0.0
+a cube val_flair.npy: inside max diff 0.0, outside max 0.0
+a cube test_t1_04.npy: inside max diff 0.0, outside max 0.0
+a cube test_flair.npy: inside max diff 0.0, outside max 0.0
+gate M rung a cube: passes
+gate M rung a cube: passes
+CUBE MATCHES: 6 of 6 files have the checksums saved on 22 Dec

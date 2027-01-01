@@ -1,0 +1,8 @@
+CHECKED agree305.py 280a4b67e333 job_agree.sh 20c5f0beee7c wait_agree305.sh daa4bdebd95f
+2026-12-22 12:27:46 on the PC, made-up codes only:
+test_agree305.py Truth: Ran 3 tests in 57.323s, OK
+test_agree305.py Same: Ran 1 test in 5.580s, OK
+test_agree305.py Whole: Ran 3 tests in 48.799s, OK
+known shares .70, .50, .70 on 431 new people: read a_new 0.669, s 0.448, w 0.662; validation 0.661, test 0.642
+known shares .70, .50, .70 on 1200 new people: read a_new 0.687, s 0.480, w 0.685; validation 0.685, test 0.680
+mock_agree305.sh: waiter: exit 0; submissions 1; burden-s305-agree | 31 arguments ; after a failed scoring job: exit 1; AGREEMENT FAILED: out/burden_feasibility_20261102/adni/stage305/logs/agree.log holds a subject ID

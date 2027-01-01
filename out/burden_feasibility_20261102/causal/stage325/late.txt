@@ -1,0 +1,12 @@
+late: {'amyloid PET': 30, 'AB42/40': 64, 'p-tau217': 64, 'tau PET': 24, 'NfL': 64, 'GFAP': 64}
+one to two years: 86 people, {'CN': 33, 'AD': 16, 'MCI': 37}, MCI or AD 62%; mean normal score {'amyloid PET': 0.13, 'AB42/40': -0.12, 'p-tau217': 0.33, 'tau PET': 0.25, 'NfL': 0.42, 'GFAP': 0.21}
+   NfL with volumes, given age and sex: {'ventricles': 0.33, 'hippocampus': -0.41, 'cortex': -0.28, 'temporal cortex': -0.4}
+   p-tau217 with volumes, given age and sex: {'ventricles': 0.33, 'hippocampus': -0.42, 'cortex': -0.26, 'temporal cortex': -0.33}
+   GFAP with volumes, given age and sex: {'ventricles': 0.28, 'hippocampus': -0.23, 'cortex': -0.21, 'temporal cortex': -0.24}
+   tau PET with volumes, given age and sex: {'ventricles': 0.24, 'hippocampus': -0.36, 'cortex': -0.27, 'temporal cortex': -0.36}
+within one year: 424 people, {'CN': 237, 'MCI': 144, 'AD': 43}, MCI or AD 44%; mean normal score {'amyloid PET': -0.03, 'AB42/40': 0.02, 'p-tau217': -0.07, 'tau PET': -0.05, 'NfL': -0.08, 'GFAP': -0.04}
+   NfL with volumes, given age and sex: {'ventricles': 0.22, 'hippocampus': -0.25, 'cortex': -0.11, 'temporal cortex': -0.18}
+   p-tau217 with volumes, given age and sex: {'ventricles': 0.19, 'hippocampus': -0.34, 'cortex': -0.2, 'temporal cortex': -0.26}
+   GFAP with volumes, given age and sex: {'ventricles': 0.19, 'hippocampus': -0.29, 'cortex': -0.15, 'temporal cortex': -0.21}
+   tau PET with volumes, given age and sex: {'ventricles': 0.14, 'hippocampus': -0.37, 'cortex': -0.25, 'temporal cortex': -0.33}
+NfL: share of 200 random groups of the same size with a weaker link than the people within one year: {'ventricles': 0.02, 'hippocampus': 0.025, 'cortex': 0.035, 'temporal cortex': 0.01}

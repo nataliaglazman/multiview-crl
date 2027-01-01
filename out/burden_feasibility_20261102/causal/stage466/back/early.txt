@@ -1,0 +1,11 @@
+EARLY: rules 1, 2 and 4; gates 1 to 4, 6 and 7 looked at {"1": {"small parcels equal to stage 330's": 19, "likeness, own scan": 0.95371945457633, "other scan": 0.7995325841646264}, "2, Best(42) from .352": 4.339583130108515e-05, "2, mean of Best from .348": 4.429664217464602e-05, "2, to stage 454's readings": 3.7192471324942744e-15, "2, to stage 457's autoencoder": 1.5654144647214707e-14, "3, plain again through the sizes": 4.440892098500626e-15, "3, halves against plain": 4.440892098500626e-15, "4, exchanged people read, plain": -0.012653131976004886, "4, exchanged people read, b2": -0.012057123536076252, "6, largest distance to the second program": 2.3231134897716554e-13, "6, words that differ": 0.0, "pass": true, "7": {"distance to stage 460's W": 0.0, "two ways of choosing the penalty, largest distance": 0.0003903778321641127, "smallest denominator": 6.249497990218345e-07, "largest study mean left": 4.551519303801354e-16, "exchanged people read": {"XBest42, plain": -0.0030110036463270695, "XTwo42, plain": -0.0037973755509771376, "XBest42, b2": -0.0027317082411135287}, "bad": []}}
+RULE 1: CAN'T TELL  +0.0059 [+0.0019, +0.0105]; each +0.0082 +0.0051 +0.0045
+RULE 2: NO GAIN WORTH HAVING  +0.0026 [+0.0014, +0.0038]; each +0.0029 +0.0025 +0.0025
+RULE 4, two whole-brain copies: JOINING TWO SIZES HOLDS IN NEW PEOPLE  +0.0301 [+0.0262, +0.0341]; each +0.0331 +0.0269 +0.0303
+RULE 4, two parcel copies: JOINING TWO SIZES HOLDS IN NEW PEOPLE  +0.0252 [+0.0227, +0.0280]; each +0.0267 +0.0248 +0.0241
+R2 Best; both scans; plain: +0.3476 [+0.3212, +0.3664]; each +0.3522 +0.3452 +0.3452
+R2 Best; both scans; kind: +0.3502 [+0.3232, +0.3689]; each +0.3551 +0.3478 +0.3476
+R2 Three; both scans; plain: +0.3592 [+0.3327, +0.3796]; each +0.3604 +0.3589 +0.3582
+R2 Three; both scans; kind: +0.3671 [+0.3412, +0.3866]; each +0.3694 +0.3662 +0.3657
+R2 Copies; both scans; plain: +0.3574 [+0.3305, +0.3761]
+R2 Copies; both scans; kind: +0.3611 [+0.3336, +0.3799]

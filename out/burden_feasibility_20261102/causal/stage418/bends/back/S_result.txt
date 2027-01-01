@@ -1,0 +1,30 @@
+CHECK FIRST: this morning's numbers again: D 0.3185 (.319), contrastive inside 0.3091 (.309), autoencoder inside 0.2464 (.246): PASSES
+checks: {"the saved layer again, scan 0": 0.0, "the saved layer again, scan 1": 0.0, "start 42, distance to what c logged": 6.273848995874687e-09, "start 42, distance to what e logged": 6.273848995874687e-09, "start 1, distance to what c logged": 9.528209554687805e-09, "start 1, distance to what e logged": 9.528209554687805e-09, "start 2, distance to what c logged": 1.3966606482451738e-08, "start 2, distance to what e logged": 1.3966606482451738e-08, "spread before, t512N": 1023.9999999998765, "spread before, c42m": 1023.9056704155385, "spread before, c1m": 1023.947022643244, "spread before, c2m": 1023.8885458943198, "spread before, e42m": 1023.3102651371366, "spread before, e1m": 1023.3319442349123, "spread before, e2m": 1023.3889623482385, "spread before, u42m": 1023.999999997952, "spread before, u1m": 1023.9801103591101, "spread before, u2m": 1023.999999997952}
+
+row | R2 of 253 measures, both scans (each copy) | own part | faintest third | lesion load | bias, usual | gentler
+fine detail | 0.319 (0.319, 0.319, 0.319) | 0.135 | 0.075 | 0.783 | 0.459 | 0.368
+D, equal spread | 0.319 (0.319, 0.319, 0.319) | 0.135 | 0.075 | 0.783 | 0.459 | 0.368
+contrastive inside | 0.309 (0.312, 0.312, 0.304) | 0.128 | 0.074 | 0.745 | 0.460 | 0.380
+autoencoder inside | 0.246 (0.249, 0.245, 0.246) | 0.085 | 0.035 | 0.649 | 0.487 | 0.422
+untrained inside | 0.256 (0.250, 0.257, 0.261) | 0.094 | 0.044 | 0.698 | 0.486 | 0.428
+fine detail + contrastive inside | 0.332 (0.333, 0.333, 0.328) | 0.143 | 0.084 | 0.791 | 0.452 | 0.361
+fine detail + autoencoder inside | 0.305 (0.306, 0.304, 0.306) | 0.124 | 0.064 | 0.770 | 0.462 | 0.374
+fine detail + untrained inside | 0.309 (0.306, 0.310, 0.311) | 0.129 | 0.071 | 0.781 | 0.461 | 0.386
+contrastive inside + autoencoder inside | 0.286 (0.288, 0.287, 0.283) | 0.112 | 0.057 | 0.723 | 0.469 | 0.391
+contrastive inside + a second contrastive inside | 0.311 (0.313, 0.310, 0.310) | 0.130 | 0.076 | 0.747 | 0.459 | 0.378
+
+s1: D+c against D, equal spread: +0.014 [+0.008, +0.020]; +0.015 [+0.008, +0.022]; +0.010 [+0.003, +0.017]: 0 of 3 FAILS
+    mean of the copies: R2 +0.013 [+0.006, +0.020]; own +0.009 [+0.004, +0.014]; faint +0.009 [+0.003, +0.015]; lesion +0.008 [-0.012, +0.029]; less bias +0.007 [+0.004, +0.009]; gentler +0.007 [+0.003, +0.010]
+s2: D+c against D+e: +0.026 [+0.020, +0.033]; +0.030 [+0.022, +0.038]; +0.023 [+0.017, +0.028]: 3 of 3 HOLDS
+    mean of the copies: R2 +0.026 [+0.020, +0.034]; own +0.019 [+0.014, +0.024]; faint +0.020 [+0.014, +0.027]; lesion +0.021 [+0.001, +0.045]; less bias +0.010 [+0.008, +0.012]; gentler +0.012 [+0.008, +0.017]
+s3: D+c against D+u: +0.027 [+0.022, +0.032]; +0.023 [+0.018, +0.028]; +0.017 [+0.011, +0.023]: 3 of 3 HOLDS
+    mean of the copies: R2 +0.022 [+0.016, +0.029]; own +0.014 [+0.010, +0.019]; faint +0.014 [+0.008, +0.019]; lesion +0.010 [-0.011, +0.028]; less bias +0.009 [+0.007, +0.011]; gentler +0.024 [+0.020, +0.030]
+D+e against D, equal spread: -0.012 [-0.020, -0.005]; -0.015 [-0.022, -0.007]; -0.013 [-0.020, -0.006]: 0 of 3
+    mean of the copies: R2 -0.013 [-0.021, -0.006]; own -0.010 [-0.016, -0.005]; faint -0.011 [-0.017, -0.005]; lesion -0.013 [-0.043, +0.012]; less bias -0.003 [-0.006, -0.001]; gentler -0.006 [-0.010, -0.001]
+D+u against D, equal spread: -0.013 [-0.019, -0.008]; -0.008 [-0.014, -0.003]; -0.007 [-0.012, -0.002]: 0 of 3
+    mean of the copies: R2 -0.009 [-0.015, -0.003]; own -0.006 [-0.009, -0.001]; faint -0.005 [-0.009, +0.001]; lesion -0.002 [-0.021, +0.020]; less bias -0.003 [-0.004, -0.001]; gentler -0.018 [-0.023, -0.014]
+c+e against c+c2: -0.024 [-0.030, -0.019]; -0.023 [-0.029, -0.017]; -0.027 [-0.031, -0.023]: 0 of 3
+    mean of the copies: R2 -0.025 [-0.030, -0.019]; own -0.019 [-0.023, -0.015]; faint -0.019 [-0.024, -0.015]; lesion -0.024 [-0.041, -0.010]; less bias -0.010 [-0.012, -0.009]; gentler -0.013 [-0.017, -0.010]
+
+VERDICT: beside simple filters the inside of the network adds nothing worth having
+Known limit: the 8 mm layer was picked on these 272 people.

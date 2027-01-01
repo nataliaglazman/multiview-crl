@@ -1,0 +1,47 @@
+Stage 370. A read is the lower of T1 and FLAIR, 1,000 test people, own parts; kept = 0.4 or more. Plain codes against stage 302's stored values: largest gap 0.0e+00
+the spot, seed by seed (6 7 8 9 10)
+  plain     code         0.01  0.01 -0.01  0.01 -0.02   kept 0 of 5 | second reader -0.03 -0.02 -0.06 -0.02 -0.03   0 of 5 | with true brain  0.07  0.28  0.12  0.15  0.18
+  plain     last  map, curved  0.40  0.62  0.43  0.52  0.56   5 of 5
+  plain     last  map, linear  0.50  0.66  0.56  0.60  0.62   5 of 5
+  plain     patch map, curved  0.49  0.66  0.52  0.56  0.61   5 of 5
+  plain     patch map, linear  0.62  0.70  0.64  0.63  0.68   5 of 5
+  patch     code        -0.03 -0.03 -0.03 -0.03 -0.01   kept 0 of 5 | second reader -0.03 -0.05 -0.03 -0.03 -0.03   0 of 5 | with true brain -0.02 -0.02  0.01  0.01  0.02
+  patch     last  map, curved  0.37  0.39  0.46  0.35  0.42   2 of 5
+  patch     last  map, linear  0.58  0.59  0.60  0.55  0.60   5 of 5
+  patch     patch map, curved  0.46  0.48  0.55  0.48  0.50   5 of 5
+  patch     patch map, linear  0.66  0.65  0.69  0.64  0.67   5 of 5
+  untrained code         0.03 -0.02 -0.02  0.01 -0.05   kept 0 of 5 | second reader  0.01 -0.02  0.00  0.01 -0.01   0 of 5 | with true brain  0.03 -0.01 -0.02  0.02 -0.05
+  untrained last  map, curved  0.67  0.68  0.73  0.71  0.71   5 of 5
+  untrained last  map, linear  0.69  0.69  0.73  0.73  0.73   5 of 5
+  untrained patch map, curved  0.62  0.64  0.68  0.63  0.65   5 of 5
+  untrained patch map, linear  0.66  0.67  0.70  0.67  0.73   5 of 5
+median read of every own part: brain ventricle burden spot thickness temporal lr sulcal
+  plain                       0.98  0.91 -0.04  0.01  0.37  0.13  0.92  0.49
+  plain with brain            1.00  0.94 -0.07  0.15  0.42  0.11  0.94  0.52
+  patch                       0.98  0.91 -0.03 -0.03  0.39  0.13  0.92  0.50
+  patch with brain            1.00  0.94 -0.04  0.01  0.41  0.12  0.93  0.51
+  untrained                   0.82  0.38 -0.05 -0.02  0.04 -0.04  0.63  0.04
+  untrained with brain        1.00  0.46 -0.05 -0.01  0.07 -0.04  0.70  0.04
+  plain last curved           0.98  0.92 -0.15  0.52  0.52  0.24  0.92  0.58
+  plain last linear           0.98  0.91 -0.01  0.60  0.52  0.23  0.91  0.58
+  plain patch curved          0.97  0.90 -0.14  0.56  0.56  0.25  0.91  0.60
+  plain patch linear          0.98  0.90 -0.01  0.64  0.55  0.25  0.90  0.60
+  patch last curved           0.98  0.92 -0.15  0.39  0.54  0.26  0.92  0.60
+  patch last linear           0.98  0.92 -0.01  0.59  0.54  0.25  0.91  0.59
+  patch patch curved          0.97  0.90 -0.15  0.48  0.57  0.26  0.91  0.61
+  patch patch linear          0.98  0.90 -0.01  0.66  0.57  0.26  0.91  0.61
+  untrained last curved       0.96  0.85 -0.15  0.71  0.37  0.16  0.90  0.46
+  untrained last linear       0.95  0.81 -0.00  0.73  0.35  0.18  0.88  0.45
+  untrained patch curved      0.96  0.85 -0.17  0.64  0.42  0.18  0.90  0.50
+  untrained patch linear      0.95  0.82 -0.00  0.67  0.38  0.19  0.88  0.49
+  loss plain s6: whole region  9.45  6.72  5.49  5.71  5.32  4.75  4.01  3.04
+  loss plain s7: whole region  9.65  6.91  5.15  5.80  5.56  5.19  4.41  3.99
+  loss plain s8: whole region  9.56  6.78  5.85  6.06  5.79  5.05  4.82  3.67
+  loss plain s9: whole region  9.71  6.67  5.50  5.65  5.65  5.08  4.45  3.34
+  loss plain s10: whole region  9.73  5.96  5.81  5.97  5.63  5.26  4.55  3.69
+  loss patch s6: whole region  9.49  6.74  5.20  5.91  5.37  4.95  4.42  3.58 | patch  7.93  6.58  5.52  6.24  5.86  5.56  5.37  5.11 (guessing 6.93)
+  loss patch s7: whole region  9.62  6.93  4.98  5.76  5.48  5.06  4.22  3.71 | patch  8.30  6.68  5.17  5.93  5.88  5.65  5.35  5.30 (guessing 6.93)
+  loss patch s8: whole region  9.53  6.74  6.03  6.01  5.58  5.04  4.45  3.55 | patch  8.03  6.61  6.25  6.29  5.94  5.61  5.43  5.16 (guessing 6.93)
+  loss patch s9: whole region  9.70  6.66  5.32  5.40  5.34  4.72  4.02  3.19 | patch  8.08  6.42  5.64  5.80  5.87  5.39  5.21  4.80 (guessing 6.93)
+  loss patch s10: whole region  9.77  6.05  5.68  5.80  5.63  5.32  4.72  3.55 | patch  8.19  6.09  5.99  6.16  6.07  5.72  5.52  5.19 (guessing 6.93)
+RULE: the spot is kept in 0 of 5 runs with patch matching (paired plain runs 0 of 5): stop

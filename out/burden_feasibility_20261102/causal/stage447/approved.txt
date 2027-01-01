@@ -1,0 +1,1 @@
+Natalia, 29 Dec 2026, 19:14:20 GMT, decision card "Run the own-parts scoring job now, and once more at about 6 AM?": "Both jobs". Beside it: "Now: the small-matches networks at 2 mm and 1 mm. At about 6 AM: the 1 mm autoencoder, once it is trained. A few minutes each, no GPU, no training."

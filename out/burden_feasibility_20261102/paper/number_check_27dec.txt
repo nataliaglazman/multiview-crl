@@ -1,0 +1,294 @@
+Number check of the paper draft, 27 Dec 2026. Read only. Files are under causal/ unless they start otherwise.
+stage | what | draft | verdict | saved value | file
+304 | lesion both contrastive | .277 .22 .33 | ok | RULE R1, lesion load, both scans, contrastive: bias left 0.277 [0.223, 0.332]: CLEAR BIAS IS LEFT | stage304/quick/out_bias/rule.txt
+304 | lesion both autoencoder | .304 .25 .36 | ok | RULE R1, lesion load, both scans, autoencoder: bias left 0.304 [0.245, 0.361]: CLEAR BIAS IS LEFT | stage304/quick/out_bias/rule.txt
+304 | lesion both patterns/nothing | .278 | ok | the scan's 64 patterns   0.278 [0.222, 0.336]; 0.233; +0.045 [+0.004, +0.086]; 0.371; seeds 0.278 | stage304/quick/out_bias/rule.txt
+304 | nothing | .63 | ok | true measure +0.004; nothing adjusted 0.628 [0.527, 0.735] | stage304/quick/out_bias/rule.txt
+304 | rule contrastive lesion | .223 .277 | ok | RULE R1, lesion load, both scans, contrastive: bias left 0.277 [0.223, 0.332]: CLEAR BIAS IS LEFT | stage304/quick/out_bias/rule.txt
+304 | rule autoencoder lesion | .261 .304 | ok | autoencoder              0.304 [0.245, 0.361]; 0.261; +0.059 [+0.015, +0.092]; 0.415; seeds 0.304, 0.291, 0.322 | stage304/quick/out_bias/rule.txt
+304 | right ventricle contrastive | .126 .144 | ok | contrastive              0.144 [0.078, 0.262]; 0.126; +0.017 [-0.012, +0.046]; 0.184; seeds 0.150, 0.140, 0.144 | stage304/quick/out_bias/rule.txt
+304 | right ventricle autoencoder | .121 .147 | ok | autoencoder              0.147 [0.086, 0.239]; 0.121; +0.027 [+0.004, +0.054]; 0.176; seeds 0.147, 0.148, 0.142 | stage304/quick/out_bias/rule.txt
+304 | miss contrastive | .020 .020 .032 | ok | RULE R2, 84 measures, both scans, contrastive: average miss 0.020 [0.020, 0.032]: THE RULE GIVES THE SIZE | stage304/quick/out_bias/rule.txt
+304 | miss autoencoder | .021 .018 .031 | ok | RULE R2, 84 measures, both scans, autoencoder: average miss 0.021 [0.018, 0.031]: THE RULE GIVES THE SIZE | stage304/quick/out_bias/rule.txt
+304 | miss patterns | .025 .018 .034 | ok | the scan's 64 patterns   0.025 [0.018, 0.034]; +0.024 [+0.013, +0.033] | stage304/quick/out_bias/rule.txt
+304 | lesion one scan as now 4 digits | 0.2905 | ok to 3 digits | .2904 | stage304/quick/out_bias/result.json
+304 | lesion one scan as now 4 digits | 0.4045 | ok to 3 digits | .4047, 64 patterns .4187 (draft .4045, .4185) | stage304/quick/out_bias/result.json
+304 | lesion one scan as now 4 digits | 0.4185 | ok | [('|each|R|bias|66', 0.418472054418153)] | stage304/quick/out_bias/result.json
+314 | average R, A, gap | .311 .283 .028 .012 .045 | ok | By kind, average: best way R 0.311, A 0.283, R1 0.327, A2 0.295, A1 0.336; contrastive minus autoencoder +0.028 [+0.012, +0.045]; averaged minus side by side +0.034 [+0.026, +0.042]; 1 mm and more people +0.025 [+0.007, +0.042] | stage314/out/rule.txt
+314 | table 2mm | .311 | ok | Described, R, average: T1 0.295, FLAIR 0.275, side 0.273, code 0.307, votes 0.311, best 0.311, code25 0.295, code75 0.307 | stage314/out/rule.txt
+314 | own faint | .053 .051 .076 .059 .089 | ok | By kind, own parts, faint third: best way R 0.053, A 0.051, R1 0.076, A2 0.059, A1 0.089; contrastive minus autoencoder +0.001 [-0.007, +0.010]; averaged minus side by side +0.009 [+0.004, +0.014]; 1 mm and more people +0.036 [+0. | stage314/out/rule.txt
+314 | faint | .265 .284 .248 .289 | ok | By kind, faint third: best way R 0.265, A 0.242, R1 0.284, A2 0.248, A1 0.289; contrastive minus autoencoder +0.023 [+0.003, +0.043]; averaged minus side by side +0.028 [+0.020, +0.037]; 1 mm and more people +0.024 [+0.001, +0.044 | stage314/out/rule.txt
+314 | all four | .311 .327 .295 .336 | ok | By kind, average: best way R 0.311, A 0.283, R1 0.327, A2 0.295, A1 0.336; contrastive minus autoencoder +0.028 [+0.012, +0.045]; averaged minus side by side +0.034 [+0.026, +0.042]; 1 mm and more people +0.025 [+0.007, +0.042] | stage314/out/rule.txt
+314 | finer+people | .025 .007 .042 | ok | By kind, average: best way R 0.311, A 0.283, R1 0.327, A2 0.295, A1 0.336; contrastive minus autoencoder +0.028 [+0.012, +0.045]; averaged minus side by side +0.034 [+0.026, +0.042]; 1 mm and more people +0.025 [+0.007, +0.042] | stage314/out/rule.txt
+314 | finer+people own faint | .036 | ok | By kind, own parts, faint third: best way R 0.053, A 0.051, R1 0.076, A2 0.059, A1 0.089; contrastive minus autoencoder +0.001 [-0.007, +0.010]; averaged minus side by side +0.009 [+0.004, +0.014]; 1 mm and more people +0.036 [+0. | stage314/out/rule.txt
+314 | lesion both | .62 .58 .04 -.01 .11 | ok | By kind, White-matter lesions: best way R 0.622, A 0.585, R1 0.642, A2 0.616, A1 0.679; contrastive minus autoencoder +0.038 [-0.009, +0.107]; averaged minus side by side -0.023 [-0.063, +0.030]; 1 mm and more people +0.057 [+0.01 | stage314/out/rule.txt
+314 | older pair | .25 .28 | ok | Described, P, average: T1 0.241, FLAIR 0.238, side 0.276, code 0.267, votes 0.269, best 0.276, code25 0.253, code75 0.255 | stage314/out/rule.txt
+314 | ventricles both | .5318 .5975 | ok (by hand) | numbers present, spread over several lines: By kind, Ventricles and fluid: best way R 0.597, A 0.532, R1 0.622, A2 0.600, A1 0.625; contrastive minus autoencoder +0.066 [+0.039, +0.091]; averaged minus side by side +0.031 [+0.015, +0.055]; 1 mm and more people +0.028 [+0.01 | stage314/out/rule.txt
+314 | Fig 6 both Ventricles and fluid | .5318 .5975 | ok | 0.5318 0.5975 | stage314/out/result.json
+312 | Fig 6 one Ventricles and fluid | .5097 .5734 | ok | 0.5097 0.5734 | stage312/out/result.json
+314 | Fig 6 both Whole-brain totals | .4888 .5654 | ok | 0.4888 0.5654 | stage314/out/result.json
+312 | Fig 6 one Whole-brain totals | .4501 .540 | ok | 0.4501 0.5400 | stage312/out/result.json
+314 | Fig 6 both Hippocampus, amygdala | .3917 .483 | ok | 0.3917 0.4830 | stage314/out/result.json
+312 | Fig 6 one Hippocampus, amygdala | .3564 .4566 | ok | 0.3564 0.4566 | stage312/out/result.json
+314 | Fig 6 both Cerebellum | .431 .4376 | ok | 0.4310 0.4376 | stage314/out/result.json
+312 | Fig 6 one Cerebellum | .3599 .3810 | ok | 0.3599 0.3810 | stage312/out/result.json
+314 | Fig 6 both Deep grey, brainstem | .3006 .3434 | ok | 0.3006 0.3434 | stage314/out/result.json
+312 | Fig 6 one Deep grey, brainstem | .2734 .3151 | ok | 0.2734 0.3151 | stage312/out/result.json
+314 | Fig 6 both Cortex volume | .238 .262 | ok | 0.2378 0.2617 | stage314/out/result.json
+312 | Fig 6 one Cortex volume | .2049 .238 | ok | 0.2049 0.2376 | stage312/out/result.json
+314 | Fig 6 both Cortex surface area | .243 .257 | ok | 0.2426 0.2566 | stage314/out/result.json
+312 | Fig 6 one Cortex surface area | .2084 .2340 | ok | 0.2084 0.2340 | stage312/out/result.json
+314 | Fig 6 both Corpus callosum | .199 .248 | ok | 0.1990 0.2479 | stage314/out/result.json
+312 | Fig 6 one Corpus callosum | .1847 .2298 | ok | 0.1847 0.2298 | stage312/out/result.json
+314 | Fig 6 both Cortex thickness | .124 .137 | ok | 0.1242 0.1375 | stage314/out/result.json
+312 | Fig 6 one Cortex thickness | .1000 .1172 | ok | 0.1000 0.1172 | stage312/out/result.json
+314 | own parts by third R | 0.05 0.09 0.19 | ok | (NOTES: contrastive .053/.091/.189, autoencoder .051/.090/.166) | stage314/NOTES.md
+314 | own parts by third A | 0.05 0.09 0.17 | ok | (NOTES: contrastive .053/.091/.189, autoencoder .051/.090/.166) | stage314/NOTES.md
+314 | width gaps above 0 | .036 .023 .019 | ok | and 64 units: +.036, +.023, +.019, all with the interval above 0; clear leads 48 to 2, 27 to 2, 27 to 2. | stage314/NOTES.md
+304 | clear leads | 40 0 253 | ok | Described, 512 units, best way: clear leads 40 to 0 of 253; average +0.028 [+0.012, +0.045] | stage314/out/rule.txt
+314 | repeat a year later | .87 .85 .85 | ok | reading 9 to 15 months later predicts the first with R² .87 / .85 / .85 in the three thirds (1,665 pairs of visits in ADNI's table; `repeat_run.py`). | stage314/NOTES.md
+304 | 64 patterns lesion both | .63 | ok | FLAIR contrastive 0.630, autoencoder 0.503, delta +0.126 [+0.056, +0.204], image 0.489 | stage304/quick/out/rule.txt
+312 | side by side at 64 | .54 | ok | .542 / .577. Against 512 units the contrastive code falls by .071 [.028, .112] and .103 [.036, .146]. Clear leads over all 253 FreeSurfer | stage312/NOTES.md
+304 | visibility one scan | .066 .075 | ok | half-point: contrastive 0.066, autoencoder 0.075; difference +0.009 [+0.003, +0.016] over resampled measures | stage304/quick/after/fig4_both.txt
+304 | visibility both | .071 .073 | DIFFERS | contrastive .087 with both scans (draft .071); autoencoder .073 as in the draft | stage304/quick/after/fig4_both.txt
+314 | untrained 32 | 89 95 | ok (by hand) | numbers present, spread over several lines: 1. **Does averaging the two codes help?** Contrastive, average: averaged code minus side by side. At least +.01 with the 95% interval above 0: | stage314/NOTES.md
+314 | after 2,000 steps | .993 | ok | time at 2 mm and .89 to .95 at 1 mm. Among all 275: untrained .76 to .87, and .993 to 1.000 at step 2,000, at both sizes. | stage314/NOTES.md
+305 | averages | .329 .285 .247 | ok (by hand) | numbers present, spread over several lines: 0.285  whole-brain code (R_stop); copies 0.288, 0.276, 0.289 | stage317/rules.txt
+317 | patterns of regions .227, joined .298, three .286 | .298 .286 | ok (by hand) | numbers present, spread over several lines: 0.298  21 whole-brain networks joined | stage317/rules.txt
+317 | patterns .227 | .227 | ok | 0.227  region components, 16 x 64 | stage317/rules.txt
+305 | own averages | .283 .233 .189 | ok (by hand) | numbers present, spread over several lines: 0.189  region components, 16 x 32 | stage317/rules.txt
+317 | own averages | .178 | ok | g10: 0.178, 0.073 | stage317/rules.txt
+317 | own averages | .246 | ok | 0.246  21 whole-brain networks joined | stage317/rules.txt
+305 | gain whole | .044 .027 .060 | ok | whole: +0.044 [+0.027, +0.060]: gains | stage305/rules.txt
+305 | gain own | .050 .034 .066 | ok | own: +0.050 [+0.034, +0.066]: gains | stage305/rules.txt
+317 | against public network | -.007 -.033 .012 | ok | -0.007 [-0.033, +0.012]  regional minus stage 256's box code, 512 components | stage305/rules.txt
+294 | shared parts | .1345 .1361 .1563 | ok | M: R_stop .1563, ae512 .1361, shared part .1345 | stage294/rules.txt
+309 | contrastive | .891 .814 .077 .076 .085 | ok | RULE 1, E512's gap against P512: +0.077 [+0.076, +0.085]: yes (own runs 0.891, P512 0.814) | stage309/out/rule.txt
+309 | autoencoder | .940 .850 .090 .089 .096 | ok | mirror, P512's gap against E512 (needs 0.055): +0.090 [+0.089, +0.096]: yes (own runs 0.940, E512 0.850) | stage309/out/rule.txt
+309 | own repeats | .17 | ok | Described, ae512's gap: 20 patterns +0.171 [+0.172, +0.186]; 64 patterns +0.265 [+0.289, +0.314] | stage309/out/rule.txt
+309 | own repeats AE | .13 | ok | Described, R_stop's gap: 20 patterns +0.129 [+0.128, +0.142]; 64 patterns +0.255 [+0.279, +0.299] | stage309/out/rule.txt
+309 | other scan | .04 | ok (by hand) | numbers present, spread over several lines: no line with other scan | stage309/out/rule.txt
+313 | lead 512 | .324 .262 .063 .049 .076 | ok | 512 units: CONTRASTIVE AHEAD. .324 against .262, +.063 [+.049, +.076]; at the twin's step +.039 [+.027, +.049] | stage315/score/rules.txt
+315 | lead 256 | .320 .270 .051 .037 .065 | ok | 256 units: CONTRASTIVE AHEAD. .320 against .270, +.051 [+.037, +.065]; at the twin's step +.032 [+.020, +.040] | stage315/score/rules.txt
+315 | lead 128 | .310 .266 .044 .032 .057 | ok | 128 units: CONTRASTIVE AHEAD. .310 against .266, +.044 [+.032, +.057]; at the twin's step +.023 [+.013, +.032] | stage315/score/rules.txt
+315 | lead 64 | .288 .254 .034 .021 .047 | ok | 64 units: CONTRASTIVE AHEAD. .288 against .254, +.034 [+.021, +.047]; at the twin's step +.020 [+.008, +.030] | stage315/score/rules.txt
+315 | 512 to 64 | .028 .018 .037 | ok | RULE 3, does the loss matter more in a narrow code? average over the 192 measures: IT SHRINKS. 64 units minus 512: -.028 [-.037, -.018]; at the twin's step -.019 [-.029, -.008] | stage315/score/rules.txt
+315 | trained as long lead 512 | .039 | ok | with P1 at R1's step: only .037 [.036, .039], difference +.034 [+.033, +.036] | stage313/score/rules.txt
+315 | trained as long 256 | .032 | ok (by hand) | numbers present, spread over several lines: no line with partner | stage315/score/rules.txt
+315 | trained as long 128 | .023 | ok | 128 units: CONTRASTIVE AHEAD. .310 against .266, +.044 [+.032, +.057]; at the twin's step +.023 [+.013, +.032] | stage315/score/rules.txt
+315 | trained as long 64 | .020 .269 | ok (by hand) | numbers present, spread over several lines: 256 units: CONTRASTIVE AHEAD. .320 against .270, +.051 [+.037, +.065]; at the twin's step +.032 [+.020, +.040] | stage315/score/rules.txt
+313 | one scan | .30 .23 | ok | Reads, P1: lesion load one scan .252 [.131, .343], side by side .423 [.303, .515], averaged .408 [.288, .504]; 192 measures .231, .263, .263 | stage313/score/rules.txt
+313 | averaged predictions | .327 | ok | Described, R1, average: T1 0.303, FLAIR 0.302, side 0.302, code 0.324, votes 0.327, best 0.327, code25 0.317, code75 0.319 | stage314/out/rule.txt
+315 | lesion 64 | .50 .51 | ok (by hand) | numbers present, spread over several lines: Reads, each model, T1 | FLAIR | side by side | averaged: the 192 measures; lesion load | stage315/score/rules.txt
+313 | lesion 512 | .63 .42 | ok (by hand) | numbers present, spread over several lines: Reads, R1: lesion load one scan .557 [.458, .632], side by side .640 [.540, .699], averaged .634 [.539, .698]; 192 measures .307, .305, .326 | stage313/score/rules.txt
+315 | lesion runs | .38 .64 | ok | - Do not lean on 512 and 256 either. Runs of one model differ a lot (R256: .59, .38, .67; R1: .63, .38, .64), and the interval covers the people, not the runs. | stage315/NOTES.md
+318 | regions minus whole | .021 .014 .031 | ok | regional 0.375 [0.339, 0.426], whole-brain code (R_stop) 0.396 [0.358, 0.447], difference -0.021 [-0.031, -0.014], seed pairs -0.028 to -0.020; lower in 75 of 84 | stage318/out/rule.txt
+318 | promise | .044 | ok | the rule says -0.044 [-0.055, -0.031]; learned without noise -0.042 [-0.053, -0.031]; found -0.021 [-0.031, -0.014] | stage318/out_why/rule.txt
+318 | no noise | .042 | ok | the rule says -0.044 [-0.055, -0.031]; learned without noise -0.042 [-0.053, -0.031]; found -0.021 [-0.031, -0.014] | stage318/out_why/rule.txt
+318 | rule off | .032 .025 .040 | ok | RULE C, 84 measures, both scans, regional code: average miss 0.032 [0.025, 0.040]: THE RULE GIVES THE SIZE (signed +0.030 [+0.018, +0.037]) | stage318/out/rule.txt
+318 | lesion both | -.006 -.035 .023 | ok | regional minus whole-brain code (R_stop): -0.006 [-0.035, +0.023], seed pairs -0.015 to +0.002 | stage318/out/rule.txt
+318 | lesion one | -.022 -.049 .003 | ok | one scan: regional 0.269 [0.217, 0.325], whole-brain code (R_stop) 0.290 [0.235, 0.349], difference -0.022 [-0.049, +0.003] | stage318/out/rule.txt
+323 | gentler regions | -.087 -.106 -.068 | ok | regional    all a tenth       0.288, -0.087 [-0.106, -0.068]; 0.453; 0.345; 0.161; 0.333 | stage323/out/rule.txt
+323 | gentler whole | -.046 -.061 -.033 | ok | whole-brain all a tenth       0.350, -0.046 [-0.061, -0.033]; 0.383; 0.389; 0.157; 0.387 | stage323/out/rule.txt
+323 | lead | -.063 -.075 -.048 | ok | a tenth       -0.063 [-0.075, -0.048], seed pairs -0.065 to -0.058; -0.041 [-0.051, -0.029]; 83 of 84 | stage323/out/rule.txt
+323 | 83 of 84 | 83 | ok | sizes). R_stop reads 83 of the 84 better than the autoencoder. | stage323/NOTES.md
+323 | one scan four codes | .31 .35 .38 .38 | ok (by hand) | numbers present, spread over several lines: pair 3, without lesion load  0.375, 0.307, +0.068 [+0.055, +0.079], +0.064 to +0.069: more bias [plain, regions, natural] | stage323/out_one/rule.txt
+323 | one scan R | .306 | ok | contrastive, regions         0.434, 0.428; 0.306, 0.288, +0.018 [+0.014, +0.022]; 0.387 | stage323/out_one/rule.txt
+323 | contrastive over ae one scan | .026 .015 .038 | ok | pair 1, autoencoder against contrastive, whole brain: 0.380, 0.354, +0.026 [+0.015, +0.038], +0.017 to +0.028: MORE BIAS (71 of 84 measures) | stage323/out_one/rule.txt
+323 | lesion regions both | -.020 -.059 .015 | ok | lesion load, both scans, a tenth: 0.181 [0.136, 0.218]; 0.201 [0.162, 0.238]; -0.020 [-0.059, +0.015] | stage323/out/rule.txt
+323 | lesion regions one | -.060 -.092 -.032 | ok | lesion load, one scan, a tenth: 0.200 [0.159, 0.235]; 0.261 [0.218, 0.300]; -0.060 [-0.092, -0.032] | stage323/out/rule.txt
+323 | 64 patterns lesion | .24 .40 | ok | Lesion load with the scan's 64 main patterns (one scan; both), as now and gentler: 0.419, 0.278; 0.396, 0.240 | stage323/out_codes/rule.txt
+323 | wrong people | .64 | ok | Control, a code that knows nothing: bias 0.638 with the gentler adjustment, 0.630 with nothing adjusted: PASSES | stage323/out_codes/rule.txt
+323 | spread | .16 .15 | ok (by hand) | numbers present, spread over several lines: no line with spread | stage323/out/rule.txt
+323 | 64 strongest | .012 .010 .017 | ok | regional     64 as now        0.387, +0.012 [+0.010, +0.017]; 0.414; 0.369; 0.151; 0.417 | stage323/out/rule.txt
+323 | lesion both ae/R | .231 .201 | ok | lesion load, both scans  0.231, 0.201, +0.030 [-0.003, +0.069], +0.013 to +0.064: NO CLEAR DIFFERENCE   (0.304, 0.277, +0.027 [-0.004, +0.057]: no clear difference) | stage323/out_codes/rule.txt
+323 | lesion one ae/R | .369 .261 | ok | lesion load, one scan    0.369, 0.261, +0.108 [+0.072, +0.144], +0.093 to +0.130: MORE BIAS   (0.405, 0.290, +0.114 [+0.081, +0.150]: more bias) | stage323/out_codes/rule.txt
+323 | Fig 9 regions | .3748 .2878 | ok | 0.3748 0.2878 | stage323/out_codes/result.json
+323 | Fig 9 region patterns | .4356 .342 | ok | 0.4356 0.3420 | stage323/out_codes/result.json
+323 | Fig 9 autoencoder | .4038 .3433 | ok | 0.4037 0.3433 | stage323/out_codes/result.json
+323 | Fig 9 contrastive | .396 .3504 | ok | 0.3960 0.3504 | stage323/out_codes/result.json
+323 | Fig 9 whole patterns | .4409 .3532 | ok | 0.4408 0.3532 | stage323/out_codes/result.json
+328 | gap 512 one | .064 .053 .074 | ok | one scan   512 units, own stop       0.401, 0.337, +0.064 [+0.053, +0.074], +0.047 to +0.078: less bias (84 of 84 measures) | stage328/out/rule.txt
+328 | gap 512 both | .038 .028 .045 | ok | one scan   512 units, partner's step 0.375, 0.337, +0.038 [+0.028, +0.045], +0.019 to +0.042: less bias (78 of 84 measures) | stage328/out/rule.txt
+328 | gap 512 as long one | .045 .035 .055 | ok | both scans 512 units, own stop       0.371, 0.325, +0.045 [+0.035, +0.055], +0.029 to +0.062: less bias (80 of 84 measures) | stage328/out/rule.txt
+328 | gap 512 as long both | .016 .008 .023 | ok | 2 mm whole brain  average  84 measures  0.341, 0.325, +0.016 [+0.008, +0.022], +0.002 to +0.023 | stage328/out/rule.txt
+328 | bias 512 | .337 .325 .401 .371 | ok (by hand) | numbers present, spread over several lines: one scan   512 units, own stop       0.401, 0.337, +0.064 [+0.053, +0.074], +0.047 to +0.078: less bias (84 of 84 measures) | stage328/out/rule.txt
+328 | third | .063 .067 | ok (by hand) | numbers present, spread over several lines: what is particular to them         own stop       0.075, 0.023, +0.053 [+0.044, +0.063]: yes | stage328/out/rule.txt
+328 | lesion one | .26 .45 | ok (by hand) | numbers present, spread over several lines: 2 mm whole brain  one      lesion load  0.261, 0.260, +0.000 [-0.024, +0.021], -0.137 to +0.030 | stage328/out/rule.txt
+328 | lesion one as long | .26 .39 | ok (by hand) | numbers present, spread over several lines: 2 mm whole brain  one      lesion load  0.261, 0.260, +0.000 [-0.024, +0.021], -0.137 to +0.030 | stage328/out/rule.txt
+328 | lesion both | .23 .34 | ok (by hand) | numbers present, spread over several lines: 2 mm whole brain  average  lesion load  0.216, 0.226, -0.010 [-0.032, +0.013], -0.171 to +0.010 | stage328/out/rule.txt
+328 | lesion both as long | .23 .28 | ok | White-matter lesions     1  0.523 0.246 +0.277 [+0.163, +0.391]    2%   bias ( 1) +0.177 [+0.128, +0.230] | stage328/out/rule.txt
+328 | reading third | .061 .046 .076 | ok | the faintest third (64 measures)   own stop       0.283, 0.221, +0.061 [+0.046, +0.076]: yes | stage328/out/rule.txt
+328 | own faint | .075 .023 | ok | what is particular to them         own stop       0.075, 0.023, +0.053 [+0.044, +0.063]: yes | stage328/out/rule.txt
+328 | own faint as long | .075 .051 | ok | what is particular to them         partner's step 0.075, 0.051, +0.024 [+0.017, +0.034]: yes | stage328/out/rule.txt
+337 | autoencoder | .373 .366 .340 | ok | 512 autoencoder, partner's step  one 0.373, same scan twice 0.366, two scans 0.340, both scans of one run 0.340 | stage337/out/rule.txt
+337 | contrastive | .340 .330 .328 | ok | 512 contrastive                  one 0.340, same scan twice 0.330, two scans 0.328, both scans of one run 0.332 | stage337/out/rule.txt
+337 | new-scan gain | .024 .017 .031 | ok | new-scan gain  +0.024 [+0.017, +0.031] (+0.023 to +0.025): yes | stage337/out/rule.txt
+337 | copy gain | -.002 -.004 -.001 | ok | new-scan gain  +0.000 [-0.004, +0.004] (-0.001 to +0.002): no | stage337/out/rule.txt
+339 | regions / whole one | .337 .292 .045 .035 .056 | ok | one scan   against 1 mm, contrastive                    0.337, 0.292, +0.045 [+0.035, +0.056], +0.038 to +0.056, lower in 80: REAL DIFFERENCE: LESS BIAS | stage339/out/rule.txt
+339 | both | .329 .278 .051 .039 .065 | ok | both scans against 1 mm, contrastive                    0.329, 0.278, +0.051 [+0.039, +0.065], +0.045 to +0.062, lower in 81: REAL DIFFERENCE: LESS BIAS | stage339/out/rule.txt
+339 | ae one | .375 .292 | ok | one scan   against 1 mm, autoencoder, trained as long   0.375, 0.292, +0.082 [+0.068, +0.096], +0.070 to +0.086, lower in 82: REAL DIFFERENCE: LESS BIAS | stage339/out/rule.txt
+339 | ae both | .342 .278 | ok | both scans against 1 mm, autoencoder, trained as long   0.342, 0.278, +0.064 [+0.051, +0.076], +0.050 to +0.066, lower in 81: REAL DIFFERENCE: LESS BIAS | stage339/out/rule.txt
+339 | sharp-blurred | .000 -.006 .004 | ok | F16; B16; both scans; 84 measures; a tenth                                  0.278, 0.278, -0.000 [-0.006, +0.004], -0.006 to +0.001, lower in 32 | stage339/out/rule.txt
+339 | graph F1 | .048 .002 .093 | ok | F16; R1; both scans       +0.048 [+0.002, +0.093], -0.009 to +0.104; +0.040, 94% | stage339/out/rule.txt
+344 | one 2mm | .179 .130 .229 | ok | graph    one scan   +0.179 [+0.130, +0.229]  REAL, better | stage344/out/rule.txt
+344 | one 1mm | .178 .114 .242 | ok | graph    one scan   +0.178 [+0.114, +0.242]  REAL, better | stage344/out/rule.txt
+344 | both 2mm | .058 -.023 .139 | ok | graph    both scans +0.058 [-0.023, +0.139]  CANNOT TELL | stage344/out/rule.txt
+344 | both 1mm | .087 .021 .153 | ok | graph    both scans +0.087 [+0.021, +0.153]  REAL, better | stage344/out/rule.txt
+344 | difference | .029 -.098 .156 | ok | graph    both scans +0.029 [-0.098, +0.156]  CANNOT TELL | stage344/out/rule.txt
+344 | bias | .334 | ok | R1e; one scan    0.425 (0.425, 0.413, 0.426); 0.334 (0.334, 0.340, 0.333); 0.392 (0.392, 0.405, 0.392); 0.615 (0.629, 0.599, 0.616); 1.06, 0.12 | stage344/out/rule.txt
+344 | bias | .339 | ok | 2 mm, one scan: 0.313 0.328 0.339; 0.410 0.385 0.374; 0.348 0.393 0.408 | stage344/out/rule.txt
+345 | brain volume | .68 .77 | ok | 3. Added after the result (control345.py, job_control345.sh, one CPU job): the same reader finds brain volume in all 20 networks (.68 to .77 by condition; untrained .39 to .50), so the codes and the reader are sound. | stage345/NOTES.md
+347 | 256 | .004 -.001 .007 | ok | one scan   256 units 0.358 [0.332, 0.395]; +0.004 [-0.001, +0.007]; -0.002 to +0.008; 50: NO COST | stage347/out/rule.txt
+347 | 128 | .015 .009 .022 | ok | one scan   128 units 0.370 [0.339, 0.413]; +0.015 [+0.009, +0.022]; +0.007 to +0.019; 75: UNRESOLVED | stage347/out/rule.txt
+347 | 64 | .025 .019 .032 | ok | one scan    64 units 0.379 [0.349, 0.422]; +0.025 [+0.019, +0.032]; +0.019 to +0.028; 83: COSTS | stage347/out/rule.txt
+347 | 32 | .060 .049 .072 | ok | one scan    32 units 0.414 [0.381, 0.456]; +0.060 [+0.049, +0.072]; +0.054 to +0.064; 84: COSTS | stage347/out/rule.txt
+347 | 16 | .103 .083 .122 | ok | one scan    16 units 0.458 [0.416, 0.508]; +0.103 [+0.083, +0.122]; +0.094 to +0.106; 84: COSTS | stage347/out/rule.txt
+347 | 8 | .121 .098 .147 | ok | one scan     8 units 0.476 [0.432, 0.534]; +0.121 [+0.098, +0.147]; +0.112 to +0.128; 84: COSTS | stage347/out/rule.txt
+357 | 512 | .434 | ok | one scan    512 units 0.434 [0.400, 0.481] | stage357/out/rule.txt
+357 | 1024 | -.004 -.012 .005 | ok | one scan; 1024; a tenth                  -0.004 [-0.012, +0.005]: no cost | stage357/out/rule.txt
+348 | Se new | .960 | ok | Se    1-20: 0.970 -> 0.960; 1-5: 0.974 -> 0.969; 6-10: 0.974 -> 0.967; 11-20: 0.967 -> 0.954; 21-50: 0.941 -> 0.919; 51-100: 0.838 -> 0.789; whole code 0.943 -> 0.930; drop 1-20 0.011 (0.009 to 0.012) | stage348/out/shown_after_check3.txt
+348 | Qe new | .963 | ok | Qe    1-20: 0.976 -> 0.963; 1-5: 0.986 -> 0.970; 6-10: 0.979 -> 0.965; 11-20: 0.970 -> 0.964; 21-50: 0.930 -> 0.919; 51-100: 0.820 -> 0.813; whole code 0.869 -> 0.900; drop 1-20 0.013 (0.012 to 0.014) | stage348/out/shown_after_check3.txt
+348 | U2 new | .60 | ok | U2    1-20: 0.614 -> 0.597; 1-5: 0.873 -> 0.873; 6-10: 0.678 -> 0.674; 11-20: 0.463 -> 0.443; 21-50: 0.155 -> 0.124; 51-100: -0.020 -> -0.045; whole code 0.221 -> 0.224; drop 1-20 0.019 (0.003 to 0.028) | stage348/out/shown_after_check3.txt
+352 | region ae | .320 .294 | ok | region autoencoder, partner's step         0.320 [0.294, 0.360]; 0.294 [0.269, 0.333]; 0.409 [0.366, 0.444]; 0.444 [0.398, 0.481]; 0.651 [0.588, 0.713] | stage352/out/rule.txt
+352 | whole ae | .367 .334 | ok | whole-brain autoencoder, partner's step    0.367 [0.336, 0.408]; 0.334 [0.306, 0.370]; 0.352 [0.316, 0.381]; 0.392 [0.355, 0.424]; 0.560 [0.485, 0.636] | stage352/out/rule.txt
+352 | gain one | .047 .038 .055 | ok | partner's step +0.047 [+0.038, +0.055]; own best step +0.076 [+0.064, +0.089]; step 20,000 +0.048 [+0.039, +0.056] | stage352/out/rule.txt
+352 | gain both | .039 .029 .050 | ok | partner's step +0.039 [+0.029, +0.050]; own best step +0.073 [+0.063, +0.084]; step 20,000 +0.041 [+0.031, +0.050] | stage352/out/rule.txt
+352 | contrastive regions | .291 .277 | ok | region contrastive                         0.291 [0.269, 0.324]; 0.277 [0.254, 0.311]; 0.447 [0.409, 0.480]; 0.466 [0.427, 0.500]; 0.633 [0.572, 0.695] | stage352/out/rule.txt
+352 | contrastive whole | .337 .328 | ok | whole-brain contrastive                    0.337 [0.309, 0.376]; 0.328 [0.299, 0.367]; 0.421 [0.383, 0.448]; 0.416 [0.379, 0.449]; 0.634 [0.565, 0.703] | stage352/out/rule.txt
+352 | over ae one | .029 .021 .038 | ok | partner's step +0.029 [+0.021, +0.038]; own best step +0.034 [+0.026, +0.042]; step 20,000 +0.027 [+0.018, +0.036] | stage352/out/rule.txt
+352 | over ae both | .017 | ok | partner's step +0.017 [+0.008, +0.028]; own best step +0.021 [+0.012, +0.030]; step 20,000 +0.015 [+0.006, +0.025] | stage352/out/rule.txt
+352 | spot | 0 10 | ok | SPOT HELD IN 0 OF 10 (contrastive, Rr: 7): UNDERTRAINED, NO CLAIM | stage352/run/read352.txt
+352 | training check | 2 10 | ok | training check inside the cube: FAILS (2 of 10 runs) | stage352/run/read352.txt
+355 | people with 8 mm lesions | 379 | ok | - **26 Dec, 20:16 GMT: it stopped before anything was read.** Places done: 379 of the 1,121 training people have a lesion of 134 to 536 voxels, so those give the full amounts: T1 -.313 (middle half .189 to .481), FLAIR +1.041 (.87 | stage355/NOTES.md
+355 | 8.6 mL | 32 8.6 | ok | | 32 | 8.6 | .90 [.87, .92] | .93 [.92, .95] | yes | | stage355/NOTES.md
+355 | pilot T1 | -0.09 | ok | 32 | contrastive | -0.09 [-0.19, -0.01] | 0.31 [0.21, 0.39] | 0.90, 0.93 | stage355/out/pilot.txt
+361 | 123 of 156 | 123 156 105 | ok | A. known places, plain version: MIXED; the right region in a small group for 123 of 156 measures, more than stage 320's 105 | stage361/rules.txt
+362 | age | 26.0 716 | ok | known alone 31.9; the code adds 26.0 [20.5, 31.6], p 0.001, 716 people; volume errors could give 0.9 | stage362/out/rule.txt
+362 | age 2 | 22.8 716 | ok | known alone 33.0; the code adds 22.8 [17.5, 28.4], p 0.001, 716 people; volume errors could give 1.9 | stage362/out/rule.txt
+365 | regions | .027 .024 .036 | ok | contrastive, 16 regions   miss 0.0273 [0.0243, 0.0355], copies 0.0273, 0.0264, 0.0274: line 1 PASSES | stage365/out/result.txt
+365 | contrastive | .017 .019 .029 | ok | contrastive, whole brain  miss 0.0173 [0.0193, 0.0287], copies 0.0192, 0.0173, 0.0150: line 1 PASSES | stage365/out/result.txt
+365 | autoencoder | .019 .019 .029 | ok | autoencoder               miss 0.0191 [0.0189, 0.0289], copies 0.0198, 0.0191, 0.0188: line 1 PASSES | stage365/out/result.txt
+365 | same share | .070 | ok | simple guess's miss 0.0700 [0.0616, 0.0813], minus the rule's +0.051 [+0.038, +0.057]: line 2 PASSES   (medians first, then the difference: +0.051 [+0.038, +0.057]) | stage365/out/result.txt
+365 | same share | .073 | ok | simple guess's miss 0.0734 [0.0642, 0.0862], minus the rule's +0.055 [+0.041, +0.062]: line 2 PASSES   (medians first, then the difference: +0.056 [+0.041, +0.063]) | stage365/out/result.txt
+365 | r | .97 | ok | contrastive, 16 regions      57.1 [54.3, 61.0], 61.8 [59.3, 64.7]; 0.027 [0.024, 0.035]; +0.045 [+0.033, +0.054]; +0.024 [+0.014, +0.030]; +0.97 [+0.93, +0.97] | stage365/out/result.txt
+365 | r | .98 | ok | contrastive, whole brain     63.6 [60.1, 67.4], 64.9 [62.2, 67.6]; 0.017 [0.019, 0.029]; +0.055 [+0.041, +0.062]; +0.009 [-0.001, +0.017]; +0.98 [+0.94, +0.98] | stage365/out/result.txt
+365 | nothing .51 | .51 | ok | Everything below is the bias left as a percentage of the bias with nothing adjusted (old 0.630, several 0.509, cut-off 0.673, small 0.630), mean of 84, gentler adjustment | stage323/out_studies/rule.txt
+365 | limit .04 | .04 | ok | Line 1, small miss: the whole interval of the miss is at or below .04. | stage365/rules.txt
+320 | links | 270 50 21 29 108 156 20 | ok | trained regional codes: 270 links, right 50%, next door 21%, wrong 29%; a right region found for 108 of 156 measures, no link at all for 20 | stage320/rules.txt
+320 | patterns | 86 53 | ok | regions' plain components: 185 links, right 53%, next door 26%, wrong 21%; a right region found for 86 of 156 measures, no link at all for 36 | stage320/rules.txt
+320 | untrained | 48 44 | ok | the same networks untrained: 115 links, right 44%, next door 28%, wrong 28%; a right region found for 48 of 156 measures, no link at all for 68 | stage320/rules.txt
+320 | random | 11 75 | ok | average 1.7 right, 2.3 next door and 12.0 wrong: a random link is right 11% of the time and wrong 75%. | stage320/NOTES.md
+320 | a third | 27 78 | ok | - **One region makes a third of the errors.** g05 (right front) has 27 of the 78 wrong links, but none in the untrained or plain codes. With | stage320/NOTES.md
+320 | cognition | .212 .320 | ok | trained regional codes: linked g09 (left, bottom); shares by seed: g09 (left, bottom) 1.00/1.00/1.00; g04 (left) 0.83/0.39/0.08; g06 (right) 0.32/0.35/0.81; g07 (left, front, top) 0.01/0.68/0.06. By itself (share of what age, sex  | stage320/rules.txt
+320 | shuffled | 0 100 | ok | N (shuffled cognition): a region is named in 0 of 100 (passes) | stage320/rules.txt
+320 | 35 of 39 | 35 39 | ok | Of the 39 known-answer links that are as firm, 35 go to the right region, 3 next door and 1 to a wrong one. The errors sit in the | stage320/NOTES.md
+320 | people | 701 | ok | people: 701 (505 of them trained on), of stage 225's 730; 156 measures of 82 structures, from 192 of 192 readable; the test equals stage 263's to 4e-15 | stage320/rules.txt
+322 | people | 1000 | ok | people: 1129 with both scans, age, sex and APOE4; 1000 with the ten scores (724 trained on; 299 new to stage 320) | stage322/rules.txt
+322 | marker people | 818 | ok | beside cognition (818 people): the marker links to cognition: YES (1.00/1.00/1.00); the left bottom region's link: STAYS (1.00/1.00/1.00 without the marker, 1.00/1.00/1.00 with it) | stage322/rules.txt
+322 | marker people | 536 | ok | beside cognition (536 people): the marker links to cognition: YES (1.00/1.00/1.00); the left bottom region's link: STAYS (0.36/0.98/0.71 without the marker, 0.29/0.97/0.71 with it) | stage322/rules.txt
+322 | six | 379 | ok | all six at once (379 people): linked to cognition: regions g04 (left); markers tau PET | stage322/rules.txt
+306 | gap both | .051 .039 .063 | ok | 10 units both  autoencoder 0.113, contrastive 0.062; gap +0.051 [+0.039, +0.063]; contrastive / autoencoder 0.55 [0.44, 0.65] | first ten studies: 0.143, 0.064; the ten blocks of ten studies, gap: [0.079, 0.04, 0.045, 0.027, 0.067 | stage306/prior/headline.txt
+306 | gap T1 | .086 .072 .100 | ok | 10 units T1    autoencoder 0.160, contrastive 0.074; gap +0.086 [+0.072, +0.100]; contrastive / autoencoder 0.46 [0.38, 0.55] | first ten studies: 0.185, 0.080; the ten blocks of ten studies, gap: [0.105, 0.088, 0.062, 0.048, 0.10 | stage306/prior/headline.txt
+306 | gap FLAIR | .091 .077 .104 | ok | 10 units FLAIR autoencoder 0.164, contrastive 0.073; gap +0.091 [+0.077, +0.104]; contrastive / autoencoder 0.44 [0.36, 0.52] | first ten studies: 0.201, 0.073; the ten blocks of ten studies, gap: [0.128, 0.09, 0.076, 0.073, 0.101 | stage306/prior/headline.txt
+306 | 64-unit both gap | .016 .001 .030 | ok | Rule 2, average bias, both scans: 0.082 against 0.067, gap +0.016 [+0.001, +0.030]: PARTLY | stage306/pc/run/rules_c64_end.txt
+306 | 16-unit gap | .049 .039 .060 | ok | Rule 2, average bias, both scans: 0.116 against 0.067, gap +0.049 [+0.039, +0.060]: STILL BEHIND | stage306/run/known_200.txt
+306 | 64-unit T1/FLAIR gap | .030 .038 | ok | Rule 4, one scan: T1 0.111 against 0.081, gap +0.030 [+0.017, +0.042] (still behind); FLAIR 0.116 against 0.078, gap +0.038 [+0.026, +0.049] (still behind): THE LEAD STAYS | stage306/pc/run/rules_c64_end.txt
+306 | one study 250 | .26 .20 | ok | Rule 3, one study's error, 250 people: 0.256 against 0.199, ratio 1.29 [1.21, 1.37]: HARDER | stage306/pc/run/rules_c64_end.txt
+306 | burden own part | -.03 .01 | ok | Rule 1, lesion burden's own part, both scans: -0.00, 0.01, -0.02, -0.02, -0.03: MISSES IT | stage306/pc/run/rules_c64_end.txt
+306 | 64 patterns burden | .49 | ok | Rule 1, lesion burden's own part, both scans: 0.49: HOLDS IT | stage306/run/known_200.txt
+306 | 64 patterns 250 | .32 | ok | pc 64           0.319 / 0.984 ; 0.131 / 0.159 | stage306/prior/last_small.txt
+306 | contrastive 250 | .20 | ok | contrastive 10  0.204 / 0.196 ; 0.112 / 0.106 | stage306/prior/last_small.txt
+329 | gaps both | .050 | ok | both  the paper's way  gentler  0.108, 0.059, +0.050 [+0.029, +0.070]: holds | stage329/rule.txt
+329 | gaps both | .064 | ok | both  ADNI's way       usual    0.144, 0.079, +0.064 [+0.054, +0.075] | stage329/rule.txt
+329 | gaps one | .080 | ok | FLAIR the paper's way  gentler  0.148, 0.068, +0.080 [+0.059, +0.100]: holds | stage329/rule.txt
+329 | gaps one | .102 | ok | FLAIR ADNI's way       usual    0.188, 0.086, +0.102 [+0.089, +0.114] | stage329/rule.txt
+329 | 100 pairs | 100 | ok | - **Rule 1: HOLDS,** both ways, and also with T1 alone and FLAIR alone. In all 100 pairs of codes the contrastive one leaves less bias, in every way of adjusting. It leaves .52 to .55 of what the | stage329/NOTES.md
+329 | contrastive tenth | .079 .061 | ok | ADNI's way       contrastive  +0.079 to +0.061, -0.018 [-0.022, -0.015]: LESS | stage329/rule.txt
+329 | autoencoder tenth | .144 .119 | ok | ADNI's way       autoencoder  +0.144 to +0.119, -0.025 [-0.028, -0.023]: LESS | stage329/rule.txt
+329 | error ratio 250 | .94 | ok | 250 people ADNI's way       contrastive  0.183, 0.172, 0.94 [0.90, 0.97]: NOTHING | stage329/rule.txt
+329 | error ratio 1000 | .89 | ok | 1000 people ADNI's way       autoencoder  0.171, 0.152, 0.89 [0.87, 0.90]: NOTHING | stage329/rule.txt
+329 | light contrastive | .062 .059 | ok | the paper's way  contrastive  +0.062 to +0.059, -0.003 [-0.012, +0.006]: NO CLEAR CHANGE | stage329/rule.txt
+329 | light ae | .113 .108 | ok | the paper's way  autoencoder  +0.113 to +0.108, -0.005 [-0.016, +0.007]: NO CLEAR CHANGE | stage329/rule.txt
+329 | 250 light | .21 .42 | ok | 250 people the paper's way  contrastive  0.210, 0.424, 2.01 [1.84, 2.22]: SOMETHING | stage329/rule.txt
+307 | sulcal | .86 .41 | ok | sulcal     own part fixed 0.86, random 0.41; lower by +0.444 [+0.399, +0.485]  HELD LESS | stage307/rules.txt
+307 | thickness | .87 .64 | ok | thickness  own part fixed 0.87, random 0.64; lower by +0.232 [+0.214, +0.250]  HELD LESS | stage307/rules.txt
+307 | ventricle | .90 .71 | ok | ventricle  own part fixed 0.90, random 0.71; lower by +0.186 [+0.159, +0.213]  HELD LESS | stage307/rules.txt
+307 | temporal | .93 .85 | ok | temporal   own part fixed 0.93, random 0.85; lower by +0.085 [+0.076, +0.094] | stage307/rules.txt
+307 | lr | .94 .89 | ok | lr         own part fixed 0.94, random 0.89; lower by +0.046 [+0.030, +0.061] | stage307/rules.txt
+307 | brain | .98 .97 | ok | brain      own part fixed 0.98, random 0.97; lower by +0.017 [+0.016, +0.019] | stage307/rules.txt
+307 | brain draft .99 without | .99 .97 | DIFFERS | brain without the cue .98 (draft .99); with it .97 as in the draft | stage307/rules.txt
+307 | burden | .68 .44 | ok | burden     own part fixed 0.68, random 0.44; lower by +0.242 [+0.221, +0.262]  (not in the rule) | stage307/rules.txt
+307 | complete | 1 19 15 | ok | own parts, both  brain 0.98 > 0.97  ventricle 0.90 > 0.71  burden 0.68 > 0.44  thickness 0.87 > 0.64  temporal 0.93 > 0.85  lr 0.94 > 0.89  sulcal 0.86 > 0.41 | complete (weakest at .40 or more): fixed 15 of 15, random 1 of 19, wi | stage307/rules.txt
+307 | bias | .114 .053 .061 .050 .073 | ok | R2: bias random 0.114, fixed 0.053; G = +0.061 [+0.050, +0.073]: passes | stage307/rules.txt
+307 | rule | .068 .059 .077 | ok | R3: price 0.621, unread share random 0.161, fixed 0.051; predicted +0.068 [+0.059, +0.077]; observed minus predicted -0.007 [-0.015, +0.001]: passes | stage307/rules.txt
+307 | sulcal only | .31 .06 | ok | sulcal     +0.312 / +0.062, +0.249; rule +0.225 (price 0.618, unread 0.46 / 0.09); true factor -0.023 | stage307/rules.txt
+307 | true three | .031 .023 | ok | R4: with ventricle, thickness, sulcal given, bias random 0.031, fixed 0.023; G = +0.008 [+0.000, +0.015]: passes | stage307/rules.txt
+307 | match with | .97 | ok | people matched across scans, random: 0.972 (0.890 to 0.990) | stage307/rules.txt
+307 | match without | .69 | ok | people matched across scans, fixed: 0.688 (0.345 to 0.839) | stage307/rules.txt
+351 | 9 units | 10 10 | ok | == H9, 9 units: the spot is held in 10 of 10 codes: learned | stage351/run/read.txt
+351 | 11 units | 10 10 | ok | == H11, 11 units: the spot is held in 10 of 10 codes: learned | stage351/run/read.txt
+351 | others | 10 | ok | codes holding brain 10 ventricle 10 burden 10 spot 10 thickness 10 temporal 10 lr 10 sulcal 10 | stage351/run/read.txt
+351 | lower read | .79 .81 | ok | - The spot's lower-view read is .79 to .80 in every 9-unit code and .79 to .81 in every 11-unit code. | stage351/NOTES.md
+347 | F1 7 | .86 | ok | 7 units,  3 codes: 0.086 [0.036, 0.139] / 0.084 [0.039, 0.136]; 0.103 [0.056, 0.151] / 0.102 [0.060, 0.150]; 0.859 [0.763, 0.942] / 0.859 [0.771, 0.931]; 0.868 [0.842, 0.889] / 0.868 [0.842, 0.892]; 0 of 3 | stage347/summary.txt
+347 | F1 10 | .95 | ok | 10 units, 13 codes: 0.087 [0.026, 0.149] / 0.079 [0.024, 0.138]; 0.103 [0.043, 0.160] / 0.096 [0.045, 0.149]; 0.949 [0.909, 0.984] / 0.953 [0.918, 0.984]; 0.905 [0.885, 0.925] / 0.924 [0.905, 0.942]; 13 of 13 | stage347/summary.txt
+341 | second reader | 6 | ok | rebuild  full       disc     0.82 (6) | stage341/out/recheck.txt
+341 | supervised disc | .63 | ok | disc, twins, median of the lower look: full 0.84; x 0.1 0.82; x 0.05 0.78; x 0.02 0.63 | stage341/out/rules.txt
+341 | disc contrastive | 10 10 10 0 | ok | disc, contrastive: full held (10 of 10, median 0.83, 50000 steps); x 0.1 held (10 of 10, median 0.80, 50000 steps); x 0.05 held (10 of 10, median 0.76, 100000 steps); x 0.02 missed (0 of 10, median -0.01, 50000 steps) | stage341/out/rules.txt
+341 | disc ae | 7 0 0 0 | ok | disc, autoencoder: full in part (7 of 10, median 0.82, 100000 steps); x 0.1 missed (0 of 10, median -0.00, 50000 steps); x 0.05 missed (0 of 10, median -0.00, 50000 steps); x 0.02 missed (0 of 10, median -0.01, 50000 steps) | stage341/out/rules.txt
+341 | stripes contrastive | 10 10 10 0 | ok | stripes, contrastive: full held (10 of 10, median 0.84, 50000 steps); x 0.1 held (10 of 10, median 0.83, 50000 steps); x 0.05 held (10 of 10, median 0.81, 100000 steps); x 0.02 missed (0 of 10, median -0.00, 50000 steps) | stage341/out/rules.txt
+341 | stripes ae | 7 0 0 0 | ok | stripes, autoencoder: full still climbing (7 of 10, median 0.59, 100000 steps); x 0.1 missed (0 of 10, median -0.00, 50000 steps); x 0.05 missed (0 of 10, median -0.01, 50000 steps); x 0.02 missed (0 of 10, median -0.01, 50000 ste | stage341/out/rules.txt
+341 | bias disc | .054 | ok | painted  bias, on: missing 0.135, holding 0.070; off: 0.073, 0.062; D +0.054 [+0.048, +0.060]; true value given, D +0.001 [-0.001, +0.002]; gone minus rule -0.002 [-0.007, +0.002]; unread 0.75 / 0.11 | stage341/out/cost.txt
+341 | bias disc ink | .052 | ok | ink      bias, on: missing 0.133, holding 0.070; off: 0.071, 0.061; D +0.052 [+0.046, +0.058]; true value given, D +0.001 [-0.001, +0.002]; gone minus rule -0.004 [-0.009, +0.000]; unread 0.76 / 0.10 | stage341/out/cost.txt
+341 | bias stripes | .054 | ok | painted  bias, on: missing 0.133, holding 0.070; off: 0.070, 0.061; D +0.054 [+0.049, +0.060]; true value given, D +0.000 [-0.001, +0.002]; gone minus rule -0.007 [-0.011, -0.002]; unread 0.73 / 0.09 | stage341/out/cost.txt
+341 | bias stripes ink | .053 | ok | ink      bias, on: missing 0.132, holding 0.070; off: 0.071, 0.062; D +0.053 [+0.048, +0.059]; true value given, D +0.001 [-0.001, +0.002]; gone minus rule -0.007 [-0.011, -0.003]; unread 0.71 / 0.09 | stage341/out/cost.txt
+341 | long disc | 5 375000 | ok | D. match_disc02: late; hold it at 300,000: 0 of 5, at 600,000: 5; the median passes .40 first at 375000; course 50k -0.01 100k -0.00 200k -0.01 300k 0.04 350k 0.28 400k 0.55 450k 0.60 500k 0.62 550k 0.66 600k 0.70 | stage341/out/rules2.txt
+341 | long stripes | 1 .04 .07 | ok | D. match_stripes02: lost, as far as we can see; hold it at 300,000: 0 of 5, at 600,000: 1; the median passes .40 first at None; course 50k -0.00 100k -0.00 200k -0.00 300k -0.00 350k -0.00 400k 0.01 450k 0.02 500k 0.04 550k 0.06 6 | stage341/out/rules2.txt
+341 | long ae | 0 | ok | D. rebuild_disc10: lost, as far as we can see; hold it at 300,000: 0 of 5, at 600,000: 0; the median passes .40 first at None; course 50k -0.00 100k -0.00 200k -0.00 300k 0.01 350k 0.01 400k 0.01 450k 0.00 500k 0.00 550k 0.00 600k | stage341/out/rules2.txt
+341 | wide | 5 0 | ok | B. wider autoencoder, disc: full held (5 runs hold it, 50000 steps; median 0.83); x 0.1 missed (0 runs hold it, 50000 steps; median -0.01) -> with more room it keeps a clear disc and misses a faint one: faintness is the reason | stage341/out/rules2.txt
+341 | quarter contrastive | 10 | ok | C. one quarter, contrastive, disc x 0.02: no word (10 runs hold it, 50000 steps; median 0.52) -> no word | stage341/out/rules2.txt
+341 | quarter ae | 0 | ok | C. one quarter, autoencoder, disc x 0.1: no word (0 runs hold it, 50000 steps; median -0.01) -> no word | stage341/out/rules2.txt
+341 | 174 runs | 174 | ok | ## Runs (174, all 50,000 steps, random batches) | stage341/NOTES.md
+341 | 83 | 83 | ok | # Step 2: result (26 Dec 2026, all 83 runs finished at 14:51 GMT; numbers in out/rules2.txt) | stage341/NOTES.md
+326 | x .4 | 7994 | ok (by hand) | numbers present, spread over several lines: | 40% (the first pilot) | 7,994 (6,301 to 8,698) | | stage326/NOTES.md
+326 | x .2 | 28895 | ok (by hand) | numbers present, spread over several lines: | 20% (the long pilot) | 28,895 (23,032 to 29,574) | | stage326/NOTES.md
+297 | r .99 | .99 80 | ok (by hand) | numbers present, spread over several lines: scans), the bias that disappears when the true spot is supplied follows the spot's unread share (r = .99, about .10 | stage303/NOTES.md
+341 | match disc true value takes away | .061 .061 | ok | 0.0613 0.0609 | stage341/out/cost.json
+341 | match disc rule | .064 .065 | ok | 0.0638 0.0653 | stage341/out/cost.json
+341 | match stripes true value takes away | .063 .061 | ok | 0.0630 0.0606 | stage341/out/cost.json
+341 | match stripes rule | .070 .068 | ok | 0.0698 0.0678 | stage341/out/cost.json
+314 | contrastive .311, 'codes averaged' | .311 | WRONG DESCRIPTION | predictions averaged (= the way picked in training folds); averaged code .307; side by side .273 | stage314/out/rule.txt
+323 | 16 percent-of-bias-left pairs, one/both | see note | ok | recomputed from the saved bias over the bias with no adjustment | stage323/out_studies/result.json
+306 | run ranges, both scans | .107-.120, .048-.082 | ok | autoencoder .1068-.1201, contrastive .0479-.0822 (10 runs each, 10 units) | stage306/prior/headline.json
+306 | Fig 7, 10 units, one / both | .0736/.0616 .162/.1129 | ok | .0736/.0616, .1620/.1129 | stage306/prior/headline.json
+306 | Fig 7, 64 patterns, one / both | .0925/.054 | ok | .0925/.0544 | stage306/prior/last_avg.json
+328 | reading gap by third, both scans | .061 .058 .068 | ok | .061 .058 .068, own stop | stage328/out/rule.txt
+328 | hippocampus+amygdala, ventricles, both | .13 .11 | ok | .132 .114, own stop | stage328/out/rule.txt
+288 | one-scan lead at 512, 256, 128, 64 | holds | ok | whole +.040 +.046 +.038 +.035, own part +.048 +.044 +.049 +.049, all intervals above 0 | stage288/rules.txt
+305/350 | own .283 .233 .189 .178 .246 .240 |  | ok | over the 37 readable own parts, not the 192 measures | stage305/score.json, stage350 rules
+305 | own gains by third | .063 .055 .040 | ok | own parts of the 192 measures, 64 each | stage305/317 outputs
+256 | hippocampus own part T1 left/right | question 5 | ok | public-network code .200/.197; its features .222/.216; T1 components .181/.167; older box codes .1275/.126 | stage256/run_w/score.json
+371 | T40 reading one scan | question 4 | ok | .2048 [.1781, .2310] | stage371/out/result.json
+304/314/330/339 | highest lesion read | question 2 | WRONG FOR REGION CODES | whole brain .686; regions one scan .7475, both .755 | stage314/out/rule.txt, stage330/score_r1.json, score_r2.json, stage339
+135 | share of the gap closed | question 3 | WRONG DESCRIPTION | whole burden factor .55-.59; own part .32-.42 | stage135
+check S4 | x .1 kept without / with own noise | 6 of 6, 0 of 6 | ok | 6 of 6, 0 of 6 | spectral/s4_report.txt
+249 | bent copies | as low as .56 | ok | .56 at the strongest bend | stage249/NOTES.md
+191 | hippocampus against second tool | .82 | ok | r2, whole measure, 739 people; region-specific part .71/.74 | stage191/rules.txt
+341 | disc at x .1 step | about 16,000 | NOT FOUND | notes say about 10,000 to 20,000 | stage341/NOTES.md
+304 | untrained visibility | .135 | NOT FOUND |  | 
+355/364 | 8.6 mL = about the top tenth of lesion loads | top tenth | NOT FOUND |  | 
+? | UC Davis lesion measure predicts FreeSurfer's | .74-.82 | NOT FOUND |  | 
+
+FOLLOW-UPS, 27 Dec 18:1x GMT (read only)
+1a visibility, both scans, each model's best way per measure (stage314/out/result.json, leads 512; x = 64 patterns, both scans, stage304/quick/out/result.json; code of fig4_both.py): contrastive .0710, autoencoder .0730, difference +.002 [-.004, +.008]. Read at .10 or more: 296 and 289 of 506. Side by side .087/.073, -.013 [-.020, -.006]. Best way at 256/128/64 units: +.011 [+.004, +.017], +.007 [-.000, +.014], +.008 [+.002, +.016].
+1b untrained, one scan: .1351 [.1294, .1407] (stage281/features.csv, column twin = the autoencoder's untrained copy; same file gives .0658 and .0753).
+2 UC Davis -> FreeSurfer lesion load (cluster tables, group results; straight line). The scored 982 (920 with both; fitted on 664, scored on 256): adjusted .742, raw logs .739, UC Davis raw log to adjusted load .729; squared correlation over all 920: adjusted .732, raw logs .733. Everyone in the bank with both (1,294; 935/359): adjusted .698, raw .705; squared correlation .715, .718.
+3 at least 8.6 mL: FreeSurfer 140 of 1,402 (10.0%), scored 982: 98 (10.0%); UC Davis 215 of 1,417 (15.2%), scored 920: 121 (13.2%).
+4 lesion bias says/found: see message; stage304/quick/out_bias/result.json.
+5 counts of codes with own part read at .40: stage304/quick/sim/readout.json. Order brain ventricle burden thickness temporal left-right sulcal.
+  autoencoder 10 units: lower 10 0 0 0 10 10 0 | T1 10 10 0 3 10 10 0 | FLAIR 10 0 0 1 10 10 10 | both 10 10 0 10 10 10 10
+  contrastive 10 units: all 10 in every view
+4 in numbers, lesion load, rule says / found: both scans side by side: contrastive .223/.277 (excess +.050 [.001, .095]), autoencoder .261/.304 (+.059 [.015, .092]), 64 patterns .233/.278 (+.045 [.004, .086]). One scan, mean of T1 and FLAIR: .284/.290, .389/.405, .394/.419.
+
+THE FOLLOW-UPS REPLACE THESE TABLE LINES: "304 visibility both" marked DIFFERS (.071/.073 are right for each model's best way); ".135" and "top tenth" marked NOT FOUND (both confirmed); "UC Davis .74-.82" marked NOT FOUND (recomputed: .74 on the held-out people the reads use, .70 over everyone). Still without a source: the disc at x .1 from about 16,000 steps.
+Scripts and printed results for 1, 2 and 3: number_check_27dec/ (visibility.py, lesions.py).

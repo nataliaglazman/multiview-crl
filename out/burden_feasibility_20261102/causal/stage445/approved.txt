@@ -1,0 +1,2 @@
+Natalia, 29 Dec 2026 18:32:40 GMT, own answer on a decision card, brought by the server as a user message (id cmsg_01FnPrREiZqAAry7KWVZ7CHE9R93obVLtH9NcUaP6AZeRz) with the assistant's note of 18:39:21 GMT:
+chose "Test it, decide on 2 January"; beside it the card said "Three training jobs and one scoring job on the cluster, rules first, at most 4 GPU hours. Your current draft stays as it is."

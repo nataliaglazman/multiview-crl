@@ -1,0 +1,67 @@
+people with both scans 1336 | with at least three tests at both visits 1336
+
+== everybody: 1336 people, true change 0.672 [0.600, 0.746] standard deviations; the measures read thinking at R2 0.42; nothing adjusted is 0.59 too high
+   as it is                    kept   60% [55, 63]   confounding left   -4% [-14, 3]
+   1 out                       kept   91% [89, 94]   confounding left   35% [29, 41]
+   4 out                       kept   92% [90, 95]   confounding left   39% [33, 45]
+   16 out                      kept   93% [90, 95]   confounding left   43% [37, 48]
+   average change subtracted   kept   91% [89, 94]   confounding left   -4% [-14, 3]
+   translated back             kept  104% [102, 106]   confounding left   -4% [-14, 3]
+   4 out against as it is: keeps +33 points [30, 36], confounding left +44 points [40, 48]
+   VERDICT: THE PROBLEM IS REAL | FORGETTING COSTS TOO MUCH
+
+== without memory problems at the first visit (described): 581 people, true change 0.048 [0.017, 0.082] standard deviations; the measures read thinking at R2 0.01; nothing adjusted is 0.03 too high
+   as it is                    kept   84% [54, 91]   confounding left   -0% [-289, 45]
+   1 out                       kept   99% [95, 101]   confounding left   46% [-109, 71]
+   4 out                       kept  100% [98, 101]   confounding left   82% [30, 91]
+   16 out                      kept   99% [96, 100]   confounding left   82% [31, 91]
+   average change subtracted   kept  100% [97, 103]   confounding left   -0% [-289, 45]
+   translated back             kept  103% [101, 108]   confounding left   -0% [-289, 45]
+
+== mild memory problems at the first visit (described): 635 people, true change 0.751 [0.656, 0.850] standard deviations; the measures read thinking at R2 0.24; nothing adjusted is 0.34 too high
+   as it is                    kept   81% [79, 83]   confounding left    8% [-6, 19]
+   1 out                       kept   97% [95, 99]   confounding left   47% [38, 55]
+   4 out                       kept   98% [96, 99]   confounding left   51% [42, 58]
+   16 out                      kept   98% [96, 99]   confounding left   59% [51, 65]
+   average change subtracted   kept   97% [96, 99]   confounding left    8% [-6, 19]
+   translated back             kept  102% [101, 104]   confounding left    8% [-6, 19]
+
+== clear memory problems at the first visit (described): 116 people, true change 1.951 [1.674, 2.230] standard deviations; the measures read thinking at R2 0.26; nothing adjusted is 0.48 too high
+   as it is                    kept   82% [79, 84]   confounding left    6% [-32, 28]
+   1 out                       kept   98% [95, 100]   confounding left   59% [39, 71]
+   4 out                       kept   98% [97, 100]   confounding left   71% [56, 80]
+   16 out                      kept   99% [98, 100]   confounding left   76% [62, 84]
+   average change subtracted   kept   99% [97, 102]   confounding left    6% [-32, 28]
+   translated back             kept  101% [99, 103]   confounding left    6% [-32, 28]
+
+== same scanner at both visits (described): 651 people, true change 0.391 [0.308, 0.478] standard deviations; the measures read thinking at R2 0.31; nothing adjusted is 0.42 too high
+   as it is                    kept   52% [41, 59]   confounding left   -6% [-27, 8]
+   1 out                       kept   85% [78, 90]   confounding left   35% [22, 45]
+   4 out                       kept   85% [79, 90]   confounding left   37% [24, 47]
+   16 out                      kept   86% [80, 91]   confounding left   41% [29, 50]
+   average change subtracted   kept   91% [86, 95]   confounding left   -6% [-27, 8]
+   translated back             kept  104% [100, 109]   confounding left   -6% [-27, 8]
+
+== 3T at both visits (described): 804 people, true change 0.384 [0.313, 0.460] standard deviations; the measures read thinking at R2 0.31; nothing adjusted is 0.40 too high
+   as it is                    kept   52% [43, 60]   confounding left   -5% [-23, 8]
+   1 out                       kept   86% [81, 91]   confounding left   29% [16, 38]
+   4 out                       kept   86% [81, 91]   confounding left   37% [25, 46]
+   16 out                      kept   89% [84, 93]   confounding left   43% [32, 51]
+   average change subtracted   kept   92% [89, 97]   confounding left   -5% [-23, 8]
+   translated back             kept  106% [102, 110]   confounding left   -5% [-23, 8]
+
+== last visit, at least four years later (described): 645 people, true change 1.770 [1.504, 2.060] standard deviations; the measures read thinking at R2 0.15; nothing adjusted is 0.38 too high
+   as it is                    kept   82% [79, 84]   confounding left   -4% [-31, 14]
+   1 out                       kept   98% [96, 99]   confounding left   17% [-5, 32]
+   4 out                       kept  100% [98, 101]   confounding left   27% [7, 41]
+   16 out                      kept  100% [99, 101]   confounding left   53% [39, 62]
+   average change subtracted   kept   97% [96, 99]   confounding left   -4% [-31, 14]
+   translated back             kept  103% [101, 104]   confounding left   -4% [-31, 14]
+
+== only CDR-SB and FAQ (described): 1288 people, true change 0.766 [0.685, 0.844] standard deviations; the measures read thinking at R2 0.33; nothing adjusted is 0.50 too high
+   as it is                    kept   69% [66, 72]   confounding left   -7% [-20, 3]
+   1 out                       kept   93% [91, 96]   confounding left   31% [22, 39]
+   4 out                       kept   94% [92, 96]   confounding left   39% [31, 46]
+   16 out                      kept   95% [93, 97]   confounding left   45% [37, 51]
+   average change subtracted   kept   93% [91, 96]   confounding left   -7% [-20, 3]
+   translated back             kept  104% [102, 106]   confounding left   -7% [-20, 3]

@@ -1,0 +1,27 @@
+nothing adjusted: mean of 84 measures 0.630
+regional: share of the bias removed as now 0.41, same settings 0.45, a tenth 0.54, a hundredth 0.57
+   lower than as now in: same settings 84 of 84, a tenth 84 of 84, a hundredth 84 of 84; below zero (over-corrected) in: as now 0, same settings 0, a tenth 0, a hundredth 0; lowest with a tenth +0.076
+whole-brain: share of the bias removed as now 0.37, same settings 0.40, a tenth 0.44, a hundredth 0.48
+   lower than as now in: same settings 84 of 84, a tenth 84 of 84, a hundredth 84 of 84; below zero (over-corrected) in: as now 0, same settings 0, a tenth 0, a hundredth 0; lowest with a tenth +0.077
+
+lesion load, both scans: bias, change from the same code as now with all its numbers
+  regional    all: reads 0.675; as now 0.272, +0.000 [+0.000, +0.000]; a tenth 0.181, -0.091 [-0.133, -0.060]
+  regional    128: reads 0.661; as now 0.264, -0.007 [-0.015, +0.002]; a tenth 0.216, -0.055 [-0.098, -0.002]
+  regional     64: reads 0.632; as now 0.267, -0.005 [-0.016, +0.010]; a tenth 0.256, -0.015 [-0.055, +0.050]
+  regional     32: reads 0.538; as now 0.309, +0.038 [+0.022, +0.059]; a tenth 0.305, +0.033 [+0.010, +0.064]
+  whole-brain all: reads 0.645; as now 0.277, +0.000 [+0.000, +0.000]; a tenth 0.201, -0.076 [-0.112, -0.043]
+  whole-brain 128: reads 0.553; as now 0.315, +0.038 [+0.024, +0.050]; a tenth 0.258, -0.019 [-0.042, +0.012]
+  whole-brain  64: reads 0.444; as now 0.351, +0.074 [+0.053, +0.102]; a tenth 0.341, +0.064 [+0.037, +0.087]
+  whole-brain  32: reads 0.296; as now 0.433, +0.156 [+0.113, +0.204]; a tenth 0.431, +0.154 [+0.113, +0.199]
+
+lesion load, both scans, regional minus whole-brain at the same number of components
+  all as now   -0.006 [-0.035, +0.023], seed pairs -0.015 to +0.002
+  all a tenth  -0.020 [-0.059, +0.015], seed pairs -0.040 to -0.013
+  128 as now   -0.051 [-0.082, -0.020], seed pairs -0.059 to -0.035
+  128 a tenth  -0.042 [-0.098, +0.008], seed pairs -0.091 to -0.032
+   64 as now   -0.085 [-0.123, -0.054], seed pairs -0.106 to -0.078
+   64 a tenth  -0.085 [-0.134, -0.013], seed pairs -0.101 to -0.066
+   32 as now   -0.124 [-0.170, -0.077], seed pairs -0.161 to -0.097
+   32 a tenth  -0.126 [-0.174, -0.074], seed pairs -0.160 to -0.099
+
+regional: gain from the gentler adjustment by measure: median -0.087, from -0.129 to -0.045; correlation with the unread share +0.17; larger than the whole-brain code's in 82 of 84

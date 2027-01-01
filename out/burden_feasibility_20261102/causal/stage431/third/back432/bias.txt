@@ -1,0 +1,57 @@
+nothing adjusted 0.633; gate B1 0.0e+00; above 0: the first leaves less
+  8 mm layer, gentler: contrastive against paired autoencoder: +0.0473 [+0.0395, +0.0559]; pairs +0.0499 +0.0445 +0.0477
+  8 mm layer, gentler: contrastive against autoencoder: +0.0425 [+0.0358, +0.0492]; pairs +0.0415 +0.0456 +0.0403
+  8 mm layer, gentler: paired autoencoder against autoencoder: -0.0049 [-0.0102, +0.0006]; pairs -0.0083 +0.0011 -0.0074
+  8 mm layer, gentler: paired autoencoder against untrained: +0.0009 [-0.0077, +0.0087]; pairs +0.0064 +0.0029 -0.0067
+  8 mm layer, gentler: contrastive against tuned autoencoder: +0.0039 [-0.0002, +0.0080]; pairs +0.0034 +0.0074 +0.0008
+  8 mm layer, usual: contrastive against paired autoencoder: +0.0287 [+0.0249, +0.0329]; pairs +0.0303 +0.0278 +0.0281
+  8 mm layer, usual: contrastive against autoencoder: +0.0269 [+0.0236, +0.0303]; pairs +0.0270 +0.0285 +0.0252
+  8 mm layer, usual: paired autoencoder against autoencoder: -0.0018 [-0.0049, +0.0007]; pairs -0.0032 +0.0007 -0.0029
+  8 mm layer, usual: paired autoencoder against untrained: -0.0025 [-0.0068, +0.0012]; pairs -0.0011 -0.0013 -0.0050
+  8 mm layer, usual: contrastive against tuned autoencoder: +0.0040 [+0.0007, +0.0064]; pairs +0.0039 +0.0060 +0.0021
+  codes, gentler: contrastive against paired autoencoder: +0.0134 [+0.0052, +0.0214]; pairs +0.0168 +0.0154 +0.0080
+  codes, gentler: contrastive against autoencoder: +0.0039 [-0.0038, +0.0101]; pairs +0.0012 +0.0075 +0.0031
+  codes, gentler: paired autoencoder against autoencoder: -0.0095 [-0.0182, -0.0033]; pairs -0.0156 -0.0079 -0.0049
+  codes, gentler: paired autoencoder against untrained: +0.0581 [+0.0429, +0.0741]; pairs +0.0651 +0.0437 +0.0654
+  codes, gentler: contrastive against tuned autoencoder: -0.0018 [-0.0115, +0.0094]; pairs -0.0082 -0.0013 +0.0041
+  codes, usual: contrastive against paired autoencoder: +0.0141 [+0.0094, +0.0189]; pairs +0.0153 +0.0138 +0.0131
+  codes, usual: contrastive against autoencoder: +0.0072 [+0.0020, +0.0119]; pairs +0.0054 +0.0094 +0.0066
+  codes, usual: paired autoencoder against autoencoder: -0.0069 [-0.0109, -0.0034]; pairs -0.0099 -0.0044 -0.0066
+  codes, usual: paired autoencoder against untrained: +0.0583 [+0.0475, +0.0708]; pairs +0.0669 +0.0500 +0.0580
+  codes, usual: contrastive against tuned autoencoder: +0.0181 [+0.0120, +0.0252]; pairs +0.0155 +0.0179 +0.0210
+  p8_s_bias: +0.3798 [+0.3628, +0.4005]
+  p8_s_usual: +0.4601 [+0.4342, +0.4933]
+  p8_q_bias: +0.4222 [+0.4029, +0.4472]
+  p8_q_usual: +0.4870 [+0.4598, +0.5212]
+  p8_w_bias: +0.4271 [+0.4060, +0.4540]
+  p8_w_usual: +0.4889 [+0.4604, +0.5240]
+  p8_v_bias: +0.4287 [+0.4068, +0.4570]
+  p8_v_usual: +0.4902 [+0.4615, +0.5258]
+  p8_t_bias: +0.3836 [+0.3668, +0.4029]
+  p8_t_usual: +0.4641 [+0.4385, +0.4961]
+  p8_u_bias: +0.4280 [+0.4066, +0.4540]
+  p8_u_usual: +0.4864 [+0.4578, +0.5222]
+  code_s_bias: +0.4269 [+0.4038, +0.4560]
+  code_s_usual: +0.4816 [+0.4507, +0.5199]
+  code_q_bias: +0.4308 [+0.4084, +0.4583]
+  code_q_usual: +0.4887 [+0.4568, +0.5276]
+  code_w_bias: +0.4403 [+0.4164, +0.4687]
+  code_w_usual: +0.4956 [+0.4626, +0.5368]
+  code_v_bias: +0.4488 [+0.4251, +0.4773]
+  code_v_usual: +0.4954 [+0.4635, +0.5356]
+  code_t_bias: +0.4251 [+0.3987, +0.4604]
+  code_t_usual: +0.4997 [+0.4648, +0.5435]
+  code_u_bias: +0.4984 [+0.4718, +0.5300]
+  code_u_usual: +0.5540 [+0.5185, +0.5984]
+  halved of 245, p8_s: 44 [46, 43, 39]
+  halved of 245, p8_q: 20 [20, 19, 21]
+  halved of 245, p8_w: 20 [20, 20, 19]
+  halved of 245, p8_v: 19 [20, 20, 18]
+  halved of 245, p8_t: 40 [42, 38, 41]
+  halved of 245, p8_u: 12 [13, 14, 13]
+  halved of 245, code_s: 18 [19, 17, 19]
+  halved of 245, code_q: 19 [22, 15, 17]
+  halved of 245, code_w: 13 [13, 12, 15]
+  halved of 245, code_v: 12 [13, 11, 12]
+  halved of 245, code_t: 15 [19, 16, 13]
+  halved of 245, code_u: 3 [4, 4, 4]

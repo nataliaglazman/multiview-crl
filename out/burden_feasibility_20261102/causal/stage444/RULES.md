@@ -1,0 +1,13 @@
+# Stage 444: the biomarker graphs of the 16-region models
+
+Written 29 Dec 2026, before any graph of this stage was drawn or any saved marker graph of the 1 mm codes was opened (stage 433 drew both-scan graphs for three of these codes and reported none). Time of the freeze: `frozen_at.txt`.
+**Asked:** Natalia, 29 Dec 2026, 17:51 GMT: "can we also see the causal gra[hs with the biomarkers", after the made-up-study graphs of the 16-region models. Saved codes, one processor job. No training.
+
+**Described only. No winner is declared.** There is one copy of the region autoencoder (seed 42), so the luck of training can't be told from the training loss. The region contrastive code is given as the mean of its three copies, each copy alone, and the copy with the autoencoder's seed.
+
+- **Codes, 1 mm, 512 numbers a scan:** region contrastive F16, seeds 42, 1, 2, each region at its own stop (stage 330); region autoencoder Ap, seed 42, each region at F16's stop (stage 352). Beside them whole-brain contrastive and autoencoder, seeds 42, 1, 2, step 20,000 (stage 406; not the stops of stage 339's whole-brain codes), and the measured FreeSurfer values.
+- **Method:** stage 433, part C, its functions and draws unchanged. Seven brain measures read from the code by the paper's reader, plus one marker (p-tau217, Abeta42/40, NfL, entorhinal and meta-temporal tau PET, within a year of the scan); PC, Fisher's z, .05, no arrows; 400 draws of 80% of the people that none of these networks saw. As in the paper, and with age, age squared and sex taken out.
+- **Both scans** side by side; **one scan:** the graph from T1 and the graph from FLAIR, their shares averaged.
+- **Reported:** how often the marker is linked to each measure. A share says how steady a link is among these people, not how likely it is to be true. The codes' links are compared with those of the measured values: agreement, not accuracy.
+- **Checks; if 1 to 3 fail nothing is read.** (1) Files, checksums, the 1,552 people in order, the same 1,121 training people. (2) Stage 433's saved readings and shares come out again (whole-brain contrastive seed 42 at 2 mm, the measured values, and the both-scan graphs of three of these codes) within 1e-9. (3) The region autoencoder's seven readings equal stage 352's saved ones within .002, its graph score within .01. (4) The marker's people shuffled, 100 times: links near chance (shown).
+- **Plain explanations:** one marker beside seven measures that all shrink with age; the measures are alike, so which one takes the link is partly luck; about 130 to 160 people (unseen, with the marker and FreeSurfer).

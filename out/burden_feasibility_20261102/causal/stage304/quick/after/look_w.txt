@@ -1,0 +1,19 @@
+192 readable FreeSurfer measures, both scans, change in R2 from 512 units (median of seeds)
+contrastive 256: mean -0.000, middle 90% -0.025 to +0.022, spread (SD) 0.015; lesion load -0.071, the 1. largest fall of 192; all nine seed pairs fall in 12, rise in 10 (lesion load: falls)
+             largest falls: ST128SV -0.071 (from 0.65), ST32TA -0.039 (from 0.13), ST15SA -0.035 (from 0.24), ST89SV -0.034 (from 0.55), ST99TA -0.034 (from 0.12), ST127SV -0.030 (from 0.68), ST30SV -0.028 (from 0.55), ST56TA -0.026 (from 0.18)
+contrastive 128: mean +0.001, middle 90% -0.030 to +0.030, spread (SD) 0.020; lesion load -0.103, the 1. largest fall of 192; all nine seed pairs fall in 8, rise in 15 (lesion load: falls)
+             largest falls: ST128SV -0.103 (from 0.65), ST112SV -0.068 (from 0.26), ST71SV -0.047 (from 0.43), ST12SV -0.046 (from 0.48), ST153SV -0.038 (from 0.47), ST88SV -0.034 (from 0.46), ST36SA -0.032 (from 0.38), ST29SV -0.032 (from 0.44)
+autoencoder 256: mean -0.014, middle 90% -0.044 to +0.013, spread (SD) 0.018; lesion load -0.002, the 140. largest fall of 192; all nine seed pairs fall in 53, rise in 2 (lesion load: mixed)
+             largest falls: ST31SA -0.066 (from 0.34), ST116SA -0.060 (from 0.31), ST118CV -0.054 (from 0.27), ST107SA -0.053 (from 0.28), ST54CV -0.052 (from 0.27), ST90SA -0.050 (from 0.25), ST116CV -0.050 (from 0.33), ST74SA -0.049 (from 0.21)
+autoencoder 128: mean -0.015, middle 90% -0.046 to +0.017, spread (SD) 0.020; lesion load -0.008, the 124. largest fall of 192; all nine seed pairs fall in 57, rise in 5 (lesion load: mixed)
+             largest falls: ST107SA -0.079 (from 0.28), ST31SA -0.068 (from 0.34), ST55SA -0.064 (from 0.37), ST107CV -0.063 (from 0.27), ST48CV -0.062 (from 0.27), ST31CV -0.054 (from 0.34), ST74SA -0.050 (from 0.21), ST48SA -0.049 (from 0.27)
+
+Same, one scan
+contrastive 256: mean -0.004, spread 0.015; lesion load -0.049, the 1. largest fall
+contrastive 128: mean -0.015, spread 0.017; lesion load -0.040, the 14. largest fall
+autoencoder 256: mean -0.011, spread 0.014; lesion load -0.020, the 51. largest fall
+autoencoder 128: mean -0.014, spread 0.015; lesion load -0.015, the 92. largest fall
+
+Do the same measures fall at both widths? contrastive: correlation of the two changes 0.27 (they share the 512-unit read, which alone gives some)
+contrastive 256: measures read above .5 at 512 units (14): mean change -0.004, range -0.071 to +0.023
+contrastive 128: measures read above .5 at 512 units (14): mean change -0.012, range -0.103 to +0.010

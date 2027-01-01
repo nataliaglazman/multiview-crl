@@ -1,0 +1,51 @@
+Creating training burden-why402-s2...
+To track the workload's status, run 'runai training standard describe burden-why402-s2'
+Mon 28 Dec 22:24:02 GMT 2026 submitted burden-why402-s2
+./go_why.sh: line 18: /home/ng24/projects/multiview-crl/out/burden_feasibility_20261102/causal/stage402/why/wait_why.sh: Permission denied
+./go_why.sh: line 18: exec: /home/ng24/projects/multiview-crl/out/burden_feasibility_20261102/causal/stage402/why/wait_why.sh: cannot execute: Permission denied
+[    41 s] in memory bank_n4_192 t1 (1552, 192, 192, 192) torch.float16
+[    48 s] in memory bank_n4_192 flair (1552, 192, 192, 192) torch.float16
+[   115 s] held by the best directions (new people, training people) {'T1_100': (0.0876312385141407, 0.2389040935252363), 'T1_512': (0.15847320624594402, 0.6833240923594571), 'FLAIR_100': (0.07710042686695091, 0.22906802311695965), 'FLAIR_512': (0.14664510397196537, 0.677121981911886)}
+[   115 s] held by the best directions (new people, training people) {'T1_100': (0.0876312385141407, 0.2389040935252363), 'T1_512': (0.15847320624594402, 0.6833240923594571), 'FLAIR_100': (0.07710042686695091, 0.22906802311695965), 'FLAIR_512': (0.14664510397196537, 0.677121981911886)}
+[   115 s] held by the best directions (new people, training people) {'T1_100': (0.0876312385141407, 0.2389040935252363), 'T1_512': (0.15847320624594402, 0.6833240923594571), 'FLAIR_100': (0.07710042686695091, 0.22906802311695965), 'FLAIR_512': (0.14664510397196537, 0.677121981911886)}
+[   115 s] held by the best directions (new people, training people) {'T1_100': (0.0876312385141407, 0.2389040935252363), 'T1_512': (0.15847320624594402, 0.6833240923594571), 'FLAIR_100': (0.07710042686695091, 0.22906802311695965), 'FLAIR_512': (0.14664510397196537, 0.677121981911886)}
+[   250 s] shared 3_and_6mm {'new': [0.2219063639640808, 0.31831687688827515, 0.270111620426178], 'train_chosen_on': [0.2459571808576584, 0.3303787112236023, 0.28816795349121094], 'places': 5603}
+[   250 s] shared 3_and_6mm {'new': [0.2219063639640808, 0.31831687688827515, 0.270111620426178], 'train_chosen_on': [0.2459571808576584, 0.3303787112236023, 0.28816795349121094], 'places': 5603}
+[   250 s] shared 3_and_6mm {'new': [0.2219063639640808, 0.31831687688827515, 0.270111620426178], 'train_chosen_on': [0.2459571808576584, 0.3303787112236023, 0.28816795349121094], 'places': 5603}
+[   350 s] shared 12mm {'new': [0.35093653202056885, 0.35093653202056885], 'train_chosen_on': [0.3506414294242859, 0.3506414294242859], 'places': 358}
+[   350 s] shared 12mm {'new': [0.35093653202056885, 0.35093653202056885], 'train_chosen_on': [0.3506414294242859, 0.3506414294242859], 'places': 358}
+[   350 s] shared 12mm {'new': [0.35093653202056885, 0.35093653202056885], 'train_chosen_on': [0.3506414294242859, 0.3506414294242859], 'places': 358}
+[   350 s] shared 12mm {'new': [0.35093653202056885, 0.35093653202056885], 'train_chosen_on': [0.3506414294242859, 0.3506414294242859], 'places': 358}
+[   350 s] shared 12mm {'new': [0.35093653202056885, 0.35093653202056885], 'train_chosen_on': [0.3506414294242859, 0.3506414294242859], 'places': 358}
+[   542 s] encoded 0 of 1552
+[   582 s] encoded 640 of 1552
+[   623 s] encoded 1280 of 1552
+[   654 s] encoded 320 of 1552
+[   695 s] answers read from auto {'own_new': 0.005, 'own_train0': 0.005, 'own_train1': 0.005, 'own_train_to_new': 0.01, 'other_new': 0.004, 'other_train0': 0.003, 'other_train1': 0.003, 'other_train_to_new': 0.008}
+[   725 s] gradients at step 0 {'usual_loss': 5.541642665863037, 'local_loss': 5.379461407661438, 'usual_gradient': 62.455528322843755, 'local_gradient': 29.146259568727967, 'cosine': -0.0029889075047406523, 'ratio': 0.4594825012655517, 'clip': 2.0}
+Mon 28 Dec 22:37:04 GMT 2026 fetched gpu.json
+Creating training burden-why402-s2-read...
+To track the workload's status, run 'runai training standard describe burden-why402-s2-read'
+Mon Dec 28 22:37:17 UTC 2026 start on burden-why402-s2-read-6nbfx
+Mon Dec 28 22:37:17 UTC 2026 start on burden-why402-s2-read-6nbfx
+Mon Dec 28 22:37:17 UTC 2026 start on burden-why402-s2-read-6nbfx
+Mon Dec 28 22:37:17 UTC 2026 start on burden-why402-s2-read-6nbfx
+Mon Dec 28 22:37:17 UTC 2026 start on burden-why402-s2-read-6nbfx
+Mon Dec 28 22:37:17 UTC 2026 start on burden-why402-s2-read-6nbfx
+Mon Dec 28 22:37:17 UTC 2026 start on burden-why402-s2-read-6nbfx
+Mon Dec 28 22:37:17 UTC 2026 start on burden-why402-s2-read-6nbfx
+Mon Dec 28 22:37:17 UTC 2026 start on burden-why402-s2-read-6nbfx
+Mon Dec 28 22:37:17 UTC 2026 start on burden-why402-s2-read-6nbfx
+Mon Dec 28 22:37:17 UTC 2026 start on burden-why402-s2-read-6nbfx
+[359 s] read T1, 25 sets of features, 272 people held out
+[359 s] read T1, 25 sets of features, 272 people held out
+[359 s] read T1, 25 sets of features, 272 people held out
+[359 s] read T1, 25 sets of features, 272 people held out
+[359 s] read T1, 25 sets of features, 272 people held out
+[359 s] read T1, 25 sets of features, 272 people held out
+[359 s] read T1, 25 sets of features, 272 people held out
+[359 s] read T1, 25 sets of features, 272 people held out
+[359 s] read T1, 25 sets of features, 272 people held out
+[359 s] read T1, 25 sets of features, 272 people held out
+[359 s] read T1, 25 sets of features, 272 people held out
+Mon 28 Dec 22:49:14 GMT 2026 fetched read.json

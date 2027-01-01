@@ -1,0 +1,3 @@
+Stage 306, PC RTX 3090, 16 units, seed 76, 30 steps, batch 32, the real bank, the cluster's warm.py
+the original trainer run twice, as it is:             82 of 91 tensors differ, largest gap 1.4e+00; validation T1 0.1150046 / 0.1151052, FLAIR 0.0931076 / 0.0930585
+original against my copy, card forced to repeat itself: 0 of 91 tensors differ, largest gap 0.0e+00; validation T1 0.1150405 / 0.1150405, FLAIR 0.0930835 / 0.0930835

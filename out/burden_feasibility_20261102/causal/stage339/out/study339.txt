@@ -1,0 +1,5 @@
+study 108: distance 0.298 (the next 0.299); true: Grey matter -> Outcome; Lesion load -> Treatment; Covariate 1 -> Covariate 2; Covariate 1 -> Treatment; Covariate 2 -> Outcome; Covariate 3 -> Outcome; Treatment -> Outcome
+Measured values: missed ['Covariate 2 - Outcome']; false []; runs that find each brain link: Grey matter 1 of 1, Lesion load 1 of 1
+Autoencoder: missed ['Grey matter - Outcome', 'Covariate 2 - Outcome']; false ['Thalamus - Covariate 2']; runs that find each brain link: Grey matter 0 of 3, Lesion load 3 of 3
+Contrastive: missed ['Grey matter - Outcome']; false ['Thalamus - Covariate 2']; runs that find each brain link: Grey matter 0 of 3, Lesion load 3 of 3
+16 regions: missed ['Grey matter - Outcome']; false []; runs that find each brain link: Grey matter 0 of 3, Lesion load 3 of 3

@@ -1,0 +1,198 @@
+CHECKS
+  1 the code files are the named ones: passes
+  2 the bias with nothing adjusted is stage 371's: passes
+  3 our code repeats stage 371 on fourteen measures: passes
+  4 the 512 patterns repeat stage 323 on the 84: passes
+  5 the new reader without a code is the old reader: passes
+  6 no measure is a sum of its list: passes
+  7 other people's code does not help: passes
+  8 the numbers counted again and fitted again by a second program: passes
+  files: 4
+  nothing adjusted: 2.220446049250313e-16
+  code again: 4.440892098500626e-16
+  patterns again: {'T1': 4.118927421359331e-14, 'FLAIR': 3.602673714908633e-14, 'side': 1.3655743202889425e-14}
+  reader without a code: 3.6215475063272606e-13
+  best read from its list: {'A': [0.9833488264148447, 'LeftCorticalWM'], 'B': [0.7954650208579479, 'LeftCorticalWM']}
+  other people's code, gain: [[-0.0017225533088359724, -0.0022649092514256145, -0.0012099313886621901], [-0.0016437927811976394, -0.0020992903392514214, -0.0011451364349366708], [-0.0017268751411975702, -0.0022127480685700785, -0.0012329449629501596], [-0.0017377926116400877, -0.0022753640772435967, -0.001182174844454266], [-0.0012867835426363938, -0.001747545388360993, -0.0008254687279893147]]
+  again: {'list A against our code; bias; families alike': {'gap': [0.13066263238373477, 0.11336808600080094, 0.15282280964300693], 'word': 'REAL DIFFERENCE, first named better', 'largest distance': 1.6653345369377348e-16}, 'list A + our code against list A; bias; families alike': {'gap': [0.01758675361584769, 0.01590072896792814, 0.019578265262294232], 'word': 'NO DIFFERENCE THAT COUNTS', 'largest distance': 5.551115123125783e-17}, 'list B against our code; bias; families alike': {'gap': [0.07588442804732431, 0.05967009140388692, 0.09830882920563129], 'word': 'REAL DIFFERENCE, first named better', 'largest distance': 2.0816681711721685e-16}, 'list B + our code against list B; bias; families alike': {'gap': [0.035451067722077234, 0.03257604872203435, 0.037928223314738566], 'word': 'REAL DIFFERENCE, first named better', 'largest distance': 5.551115123125783e-17}, 'one scan': {'gap': [0.026286325404651867, 0.018578336050582248, 0.03440717238142382], 'word': 'REAL DIFFERENCE, first named better', 'largest distance': 6.938893903907228e-18}, 'both scans': {'gap': [0.014319280466864592, 0.00597620821679258, 0.02353340459929556], 'word': 'CLEAR BUT SMALL, first named better', 'largest distance': 5.551115123125783e-17}, 'words': 'the same', 'who is on each list': 'the same', 'fitted again, 35 measures, both ways': {'largest distance of one measure': 3.1363800445660672e-15}, 'agrees': True}
+
+MAIN: bias left, gentler adjustment, mean of the four family means over 245 single measures; above 0: the first named leaves less
+  QUESTION 1, way A: the list alone against our code alone
+     +0.1307 [+0.1134, +0.1528]: REAL DIFFERENCE, first named better
+     usual adjustment +0.1573 [+0.1345, +0.1904]: REAL DIFFERENCE, first named better
+              way B
+     +0.0759 [+0.0597, +0.0983]: REAL DIFFERENCE, first named better
+     usual adjustment +0.1118 [+0.0894, +0.1445]: REAL DIFFERENCE, first named better
+  QUESTION 2, way A: the list with our code against the list alone
+     +0.0176 [+0.0159, +0.0196]: NO DIFFERENCE THAT COUNTS
+     usual adjustment +0.0104 [+0.0093, +0.0113]: NO DIFFERENCE THAT COUNTS
+              way B
+     +0.0355 [+0.0326, +0.0379]: REAL DIFFERENCE, first named better
+     usual adjustment +0.0181 [+0.0163, +0.0196]: NO DIFFERENCE THAT COUNTS
+  QUESTION 3: the contrastive code against 512 main patterns, 2 mm, all 253 measures
+     one scan: +0.0263 [+0.0186, +0.0344]: REAL DIFFERENCE, first named better (contrastive 0.437 [0.414, 0.466], patterns 0.463 [0.439, 0.496])
+        usual adjustment +0.0365 [+0.0302, +0.0430]: REAL DIFFERENCE, first named better
+     both scans: +0.0143 [+0.0060, +0.0235]: CLEAR BUT SMALL, first named better (contrastive 0.428 [0.404, 0.457], patterns 0.442 [0.418, 0.474])
+        usual adjustment +0.0293 [+0.0229, +0.0353]: REAL DIFFERENCE, first named better
+
+BIAS LEFT, gentler adjustment: families alike; plain mean; volumes inside the brain; cortical area; cortical volume; cortical thickness; of the 84; of the other 169; hippocampus volume, left and right; lesion load
+  nothing adjusted                   0.634 0.633 0.639 0.644 0.639 0.613 0.632 0.634 0.672 0.628
+  our code                           0.383 0.392 0.298 0.389 0.382 0.461 0.290 0.438 0.249 0.139
+  the whole list, the measure too    0.005 0.005 0.005 0.005 0.004 0.007 0.004 0.006 0.003 0.013
+  list A                             0.252 0.256 0.217 0.269 0.270 0.252 0.195 0.284 0.136 0.345
+  list A + our code                  0.235 0.241 0.180 0.255 0.257 0.246 0.170 0.272 0.127 0.135
+  list A + 512 patterns              0.246 0.251 0.198 0.267 0.267 0.251 0.185 0.281 0.137 0.210
+  list B                             0.307 0.305 0.325 0.304 0.314 0.284 0.256 0.327 0.193 0.345
+  list B + our code                  0.272 0.274 0.252 0.277 0.285 0.273 0.205 0.305 0.171 0.135
+  list B + 512 patterns              0.293 0.294 0.287 0.298 0.307 0.282 0.234 0.321 0.195 0.210
+
+BIAS LEFT, usual adjustment: families alike; plain mean; volumes inside the brain; cortical area; cortical volume; cortical thickness; of the 84; of the other 169; hippocampus volume, left and right; lesion load
+  nothing adjusted                   0.634 0.633 0.639 0.644 0.639 0.613 0.632 0.634 0.672 0.628
+  our code                           0.464 0.473 0.388 0.479 0.471 0.518 0.384 0.512 0.345 0.246
+  the whole list, the measure too    0.080 0.080 0.081 0.080 0.077 0.081 0.079 0.080 0.095 0.078
+  list A                             0.307 0.310 0.281 0.324 0.322 0.300 0.254 0.335 0.200 0.396
+  list A + our code                  0.296 0.301 0.256 0.317 0.316 0.297 0.237 0.330 0.196 0.229
+  list A + 512 patterns              0.302 0.306 0.269 0.321 0.320 0.299 0.246 0.333 0.199 0.325
+  list B                             0.352 0.350 0.376 0.353 0.355 0.326 0.303 0.371 0.252 0.396
+  list B + our code                  0.334 0.335 0.331 0.340 0.344 0.322 0.275 0.362 0.247 0.229
+  list B + 512 patterns              0.345 0.344 0.354 0.348 0.352 0.324 0.290 0.368 0.252 0.325
+
+READING, R2: families alike; plain mean; volumes inside the brain; cortical area; cortical volume; cortical thickness; of the 84; of the other 169; hippocampus volume, left and right; lesion load
+  our code                           0.309 0.294 0.446 0.304 0.313 0.177 0.452 0.223 0.546 0.750
+  the whole list, the measure too    1.000 1.000 1.000 1.000 1.000 1.000 1.000 1.000 1.000 1.000
+  list A                             0.580 0.574 0.634 0.568 0.554 0.564 0.678 0.527 0.767 0.427
+  list A + our code                  0.600 0.591 0.684 0.580 0.566 0.571 0.710 0.538 0.767 0.764
+  list A + 512 patterns              0.587 0.579 0.656 0.570 0.556 0.566 0.691 0.529 0.767 0.649
+  list B                             0.495 0.499 0.461 0.517 0.490 0.513 0.582 0.462 0.687 0.427
+  list B + our code                  0.535 0.533 0.556 0.542 0.517 0.526 0.644 0.483 0.692 0.764
+  list B + 512 patterns              0.512 0.512 0.509 0.524 0.497 0.518 0.610 0.468 0.683 0.649
+
+HOW MUCH ONE STUDY'S ESTIMATE VARIES, gentler adjustment: families alike; plain mean; volumes inside the brain; cortical area; cortical volume; cortical thickness; of the 84; of the other 169; hippocampus volume, left and right; lesion load
+  our code                           0.161 0.162 0.156 0.164 0.163 0.162 0.158 0.164 0.147 0.143
+  the whole list, the measure too    0.137 0.137 0.137 0.136 0.138 0.136 0.138 0.136 0.135 0.140
+  list A                             0.150 0.151 0.149 0.151 0.154 0.148 0.149 0.151 0.146 0.158
+  list A + our code                  0.152 0.153 0.149 0.153 0.158 0.150 0.150 0.154 0.143 0.137
+  list A + 512 patterns              0.153 0.153 0.151 0.154 0.156 0.150 0.152 0.154 0.146 0.158
+  list B                             0.153 0.153 0.153 0.153 0.156 0.149 0.152 0.153 0.152 0.158
+  list B + our code                  0.155 0.155 0.153 0.156 0.159 0.151 0.153 0.156 0.145 0.137
+  list B + 512 patterns              0.156 0.155 0.157 0.156 0.158 0.151 0.155 0.156 0.149 0.158
+
+WITH INTERVALS, families alike, bias left
+  our code                           0.383 [0.364, 0.408]; runs 0.3814, 0.3829, 0.3849
+  the whole list, the measure too    0.005 [0.004, 0.007]; runs 0.0053
+  list A                             0.252 [0.246, 0.259]; runs 0.2522
+  list A + our code                  0.235 [0.228, 0.240]; runs 0.2348, 0.2346, 0.2338
+  list A + 512 patterns              0.246 [0.239, 0.252]; runs 0.2458
+  list B                             0.307 [0.299, 0.315]; runs 0.3070
+  list B + our code                  0.272 [0.264, 0.279]; runs 0.2719, 0.2715, 0.2713
+  list B + 512 patterns              0.293 [0.286, 0.301]; runs 0.2934
+
+EVERY COMPARISON, bias left: gap by group; in how many of the 245 the first leaves less
+  list A against our code: 233 of 245
+     families alike                       +0.1307 [+0.1134, +0.1528]; reading +0.2705 [+0.2389, +0.3108]
+     plain mean                           +0.1361 [+0.1191, +0.1572]; reading +0.2795 [+0.2485, +0.3173]
+     volumes inside the brain             +0.0815 [+0.0571, +0.1139]; reading +0.1884 [+0.1416, +0.2515]
+     cortical area                        +0.1196 [+0.1020, +0.1501]; reading +0.2632 [+0.2243, +0.3161]
+     cortical volume                      +0.1114 [+0.0948, +0.1351]; reading +0.2404 [+0.2082, +0.2805]
+     cortical thickness                   +0.2083 [+0.1839, +0.2309]; reading +0.3872 [+0.3543, +0.4205]
+     of the 84                            +0.0955 [+0.0737, +0.1307]; reading +0.2264 [+0.1802, +0.2958]
+     of the other 169                     +0.1543 [+0.1373, +0.1711]; reading +0.3034 [+0.2777, +0.3276]
+     hippocampus volume, left and right   +0.1133 [+0.0675, +0.1616]; reading +0.2214 [+0.1607, +0.2909]
+     lesion load                          -0.2059 [-0.2671, -0.1535]; reading -0.3232 [-0.4195, -0.2421]
+  list B against our code: 210 of 245
+     families alike                       +0.0759 [+0.0597, +0.0983]; reading +0.1861 [+0.1498, +0.2305]
+     plain mean                           +0.0872 [+0.0713, +0.1086]; reading +0.2049 [+0.1698, +0.2482]
+     volumes inside the brain             -0.0266 [-0.0481, +0.0055]; reading +0.0157 [-0.0411, +0.0870]
+     cortical area                        +0.0845 [+0.0666, +0.1157]; reading +0.2129 [+0.1655, +0.2756]
+     cortical volume                      +0.0674 [+0.0509, +0.0905]; reading +0.1764 [+0.1394, +0.2227]
+     cortical thickness                   +0.1763 [+0.1525, +0.2000]; reading +0.3366 [+0.3031, +0.3702]
+     of the 84                            +0.0345 [+0.0134, +0.0708]; reading +0.1303 [+0.0724, +0.2117]
+     of the other 169                     +0.1109 [+0.0954, +0.1272]; reading +0.2384 [+0.2111, +0.2652]
+     hippocampus volume, left and right   +0.0565 [+0.0156, +0.1002]; reading +0.1409 [+0.0933, +0.1999]
+     lesion load                          -0.2059 [-0.2671, -0.1535]; reading -0.3232 [-0.4195, -0.2421]
+  list A + our code against list A: 201 of 245
+     families alike                       +0.0176 [+0.0159, +0.0196]; reading +0.0205 [+0.0175, +0.0235]
+     plain mean                           +0.0155 [+0.0139, +0.0174]; reading +0.0172 [+0.0147, +0.0200]
+     volumes inside the brain             +0.0367 [+0.0323, +0.0417]; reading +0.0500 [+0.0418, +0.0579]
+     cortical area                        +0.0139 [+0.0114, +0.0169]; reading +0.0124 [+0.0090, +0.0167]
+     cortical volume                      +0.0137 [+0.0113, +0.0163]; reading +0.0123 [+0.0093, +0.0161]
+     cortical thickness                   +0.0060 [+0.0039, +0.0086]; reading +0.0068 [+0.0043, +0.0094]
+     of the 84                            +0.0242 [+0.0218, +0.0271]; reading +0.0318 [+0.0267, +0.0372]
+     of the other 169                     +0.0117 [+0.0096, +0.0138]; reading +0.0106 [+0.0083, +0.0132]
+     hippocampus volume, left and right   +0.0088 [+0.0026, +0.0163]; reading -0.0003 [-0.0060, +0.0061]
+     lesion load                          +0.2098 [+0.1552, +0.2637]; reading +0.3374 [+0.2569, +0.4270]
+  list A + 512 patterns against list A: 155 of 245
+     families alike                       +0.0064 [+0.0054, +0.0073]; reading +0.0069 [+0.0055, +0.0087]
+     plain mean                           +0.0051 [+0.0042, +0.0059]; reading +0.0053 [+0.0040, +0.0068]
+     volumes inside the brain             +0.0182 [+0.0154, +0.0210]; reading +0.0223 [+0.0177, +0.0272]
+     cortical area                        +0.0025 [+0.0011, +0.0039]; reading +0.0020 [+0.0002, +0.0039]
+     cortical volume                      +0.0037 [+0.0023, +0.0051]; reading +0.0018 [-0.0004, +0.0040]
+     cortical thickness                   +0.0013 [+0.0001, +0.0024]; reading +0.0018 [+0.0003, +0.0032]
+     of the 84                            +0.0097 [+0.0080, +0.0113]; reading +0.0126 [+0.0099, +0.0158]
+     of the other 169                     +0.0031 [+0.0019, +0.0042]; reading +0.0019 [+0.0006, +0.0034]
+     hippocampus volume, left and right   -0.0015 [-0.0052, +0.0020]; reading +0.0000 [-0.0000, +0.0000]
+     lesion load                          +0.1343 [+0.0870, +0.1856]; reading +0.2224 [+0.1515, +0.3046]
+  list B + our code against list B: 230 of 245
+     families alike                       +0.0355 [+0.0326, +0.0379]; reading +0.0400 [+0.0333, +0.0465]
+     plain mean                           +0.0314 [+0.0288, +0.0337]; reading +0.0341 [+0.0282, +0.0397]
+     volumes inside the brain             +0.0723 [+0.0650, +0.0794]; reading +0.0942 [+0.0774, +0.1109]
+     cortical area                        +0.0273 [+0.0240, +0.0308]; reading +0.0247 [+0.0185, +0.0326]
+     cortical volume                      +0.0300 [+0.0267, +0.0337]; reading +0.0274 [+0.0214, +0.0334]
+     cortical thickness                   +0.0111 [+0.0085, +0.0141]; reading +0.0133 [+0.0100, +0.0169]
+     of the 84                            +0.0508 [+0.0464, +0.0549]; reading +0.0620 [+0.0498, +0.0746]
+     of the other 169                     +0.0226 [+0.0200, +0.0252]; reading +0.0210 [+0.0179, +0.0253]
+     hippocampus volume, left and right   +0.0220 [+0.0091, +0.0324]; reading +0.0047 [-0.0054, +0.0209]
+     lesion load                          +0.2098 [+0.1552, +0.2637]; reading +0.3374 [+0.2569, +0.4270]
+  list B + 512 patterns against list B: 179 of 245
+     families alike                       +0.0136 [+0.0120, +0.0151]; reading +0.0164 [+0.0137, +0.0198]
+     plain mean                           +0.0110 [+0.0096, +0.0123]; reading +0.0129 [+0.0107, +0.0158]
+     volumes inside the brain             +0.0373 [+0.0325, +0.0418]; reading +0.0476 [+0.0390, +0.0574]
+     cortical area                        +0.0067 [+0.0049, +0.0087]; reading +0.0067 [+0.0042, +0.0098]
+     cortical volume                      +0.0078 [+0.0059, +0.0096]; reading +0.0067 [+0.0039, +0.0102]
+     cortical thickness                   +0.0026 [+0.0010, +0.0041]; reading +0.0045 [+0.0022, +0.0067]
+     of the 84                            +0.0212 [+0.0187, +0.0237]; reading +0.0282 [+0.0223, +0.0352]
+     of the other 169                     +0.0064 [+0.0047, +0.0080]; reading +0.0061 [+0.0041, +0.0084]
+     hippocampus volume, left and right   -0.0018 [-0.0076, +0.0033]; reading -0.0042 [-0.0084, -0.0002]
+     lesion load                          +0.1343 [+0.0870, +0.1856]; reading +0.2224 [+0.1515, +0.3046]
+  list A against list B: 232 of 245
+     families alike                       +0.0548 [+0.0511, +0.0588]; reading +0.0844 [+0.0757, +0.0942]
+     plain mean                           +0.0489 [+0.0455, +0.0526]; reading +0.0747 [+0.0666, +0.0835]
+     volumes inside the brain             +0.1081 [+0.0981, +0.1177]; reading +0.1727 [+0.1540, +0.1952]
+     cortical area                        +0.0350 [+0.0311, +0.0390]; reading +0.0503 [+0.0390, +0.0618]
+     cortical volume                      +0.0441 [+0.0399, +0.0481]; reading +0.0640 [+0.0552, +0.0737]
+     cortical thickness                   +0.0319 [+0.0278, +0.0358]; reading +0.0506 [+0.0447, +0.0567]
+     of the 84                            +0.0610 [+0.0569, +0.0651]; reading +0.0962 [+0.0827, +0.1122]
+     of the other 169                     +0.0435 [+0.0396, +0.0478]; reading +0.0650 [+0.0584, +0.0720]
+     hippocampus volume, left and right   +0.0569 [+0.0303, +0.0819]; reading +0.0805 [+0.0357, +0.1267]
+     lesion load                          -0.0000 [-0.0000, +0.0000]; reading +0.0000 [+0.0000, +0.0000]
+
+THE CONTRASTIVE CODE AGAINST 512 PATTERNS, every group: bias left; usual; reading
+  one scan, 253, families alike        +0.0263 [+0.0186, +0.0344]; +0.0365 [+0.0302, +0.0430]; +0.0628 [+0.0463, +0.0756]
+  one scan, 253, plain mean            +0.0258 [+0.0177, +0.0340]; +0.0352 [+0.0287, +0.0417]; +0.0610 [+0.0446, +0.0744]
+  one scan, the 84                     +0.0397 [+0.0283, +0.0504]; +0.0568 [+0.0472, +0.0671]; +0.0989 [+0.0735, +0.1172]
+  one scan, the other 169              +0.0188 [+0.0110, +0.0277]; +0.0244 [+0.0192, +0.0300]; +0.0428 [+0.0276, +0.0555]
+  one scan, volumes inside the brain   +0.0323 [+0.0229, +0.0430]; +0.0540 [+0.0463, +0.0622]; +0.0804 [+0.0597, +0.1009]
+  one scan, cortical area              +0.0193 [+0.0076, +0.0310]; +0.0340 [+0.0247, +0.0439]; +0.0587 [+0.0341, +0.0817]
+  one scan, cortical volume            +0.0242 [+0.0135, +0.0367]; +0.0365 [+0.0262, +0.0462]; +0.0648 [+0.0416, +0.0852]
+  one scan, cortical thickness         +0.0276 [+0.0130, +0.0429]; +0.0231 [+0.0145, +0.0315]; +0.0443 [+0.0209, +0.0659]
+  both scans, 253, families alike        +0.0143 [+0.0060, +0.0235]; +0.0293 [+0.0229, +0.0353]; +0.0354 [+0.0211, +0.0496]
+  both scans, 253, plain mean            +0.0143 [+0.0058, +0.0235]; +0.0280 [+0.0217, +0.0342]; +0.0353 [+0.0207, +0.0494]
+  both scans, the 84                     +0.0233 [+0.0127, +0.0379]; +0.0481 [+0.0388, +0.0582]; +0.0533 [+0.0343, +0.0733]
+  both scans, the other 169              +0.0106 [+0.0010, +0.0198]; +0.0181 [+0.0125, +0.0234]; +0.0264 [+0.0117, +0.0405]
+  both scans, volumes inside the brain   +0.0155 [+0.0045, +0.0290]; +0.0439 [+0.0361, +0.0522]; +0.0384 [+0.0152, +0.0634]
+  both scans, cortical area              +0.0082 [-0.0042, +0.0228]; +0.0280 [+0.0187, +0.0368]; +0.0364 [+0.0131, +0.0563]
+  both scans, cortical volume            +0.0132 [+0.0015, +0.0242]; +0.0287 [+0.0189, +0.0377]; +0.0413 [+0.0186, +0.0570]
+  both scans, cortical thickness         +0.0210 [+0.0052, +0.0379]; +0.0164 [+0.0078, +0.0254]; +0.0273 [+0.0016, +0.0527]
+
+BIAS RULE, usual adjustment: mean absolute error; our code 0.0285; the whole list, the measure too 0.0797; list A 0.0412; list A + our code 0.0437; list A + 512 patterns 0.0410; list B 0.0330; list B + our code 0.0405; list B + 512 patterns 0.0354
+
+SHARE OF THE CODE CHOSEN (0.0, 0.1, 0.3, 0.6, 0.9): for the measure's reading; treatments; outcomes
+  code A       0.09 0.55 0.32 0.03 0.01; 0.44 0.14 0.22 0.16 0.05; 0.27 0.37 0.30 0.05 0.01
+  code B       0.02 0.20 0.60 0.15 0.03; 0.39 0.12 0.22 0.19 0.08; 0.13 0.24 0.45 0.14 0.03
+  patterns A   0.31 0.47 0.19 0.01 0.01; 0.54 0.14 0.17 0.12 0.04; 0.52 0.26 0.17 0.04 0.01
+  patterns B   0.14 0.27 0.45 0.12 0.02; 0.51 0.12 0.17 0.14 0.06; 0.39 0.22 0.26 0.11 0.03
+  others0 A    0.91 0.09 0.00 0.00 0.00; 0.60 0.16 0.17 0.06 0.01; 0.77 0.21 0.02 0.00 0.00
+  others1 A    0.94 0.06 0.00 0.00 0.00; 0.60 0.16 0.17 0.06 0.01; 0.78 0.20 0.02 0.00 0.00
+  others2 A    0.88 0.12 0.00 0.00 0.00; 0.60 0.16 0.17 0.06 0.01; 0.75 0.22 0.02 0.00 0.00
+  others3 A    0.90 0.10 0.00 0.00 0.00; 0.60 0.16 0.17 0.07 0.01; 0.76 0.22 0.02 0.00 0.00
+  others4 A    0.94 0.06 0.00 0.00 0.00; 0.60 0.16 0.17 0.06 0.01; 0.77 0.21 0.02 0.00 0.00

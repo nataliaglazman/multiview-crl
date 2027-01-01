@@ -1,0 +1,27 @@
+== the spot: stage 298's check on the true factors: passes
+Controls             mean ATE     bias      MAE    clipped
+on   none             2.14568  1.14568  1.14568        NA
+on   tabular          1.61340  0.61340  0.61340   0.00002
+on   seven            1.06049  0.06049  0.09158   0.00048
+on   eight            0.99325 -0.00675  0.07033   0.00065
+O_on +0.067245 [+0.059110, +0.075705]
+off  none             2.09342  1.09342  1.09342        NA
+off  tabular          1.55438  0.55438  0.55438   0.00002
+off  seven            0.99060 -0.00940  0.06327   0.00062
+off  eight            0.99000 -0.01000  0.06550   0.00073
+O_off +0.000594 [-0.001929, +0.003158]
+Sensitivity passes
+
+== sulcal width: stage 298's check on the true factors: passes
+Controls             mean ATE     bias      MAE    clipped
+on   none             2.14568  1.14568  1.14568        NA
+on   tabular          1.61340  0.61340  0.61340   0.00002
+on   seven            1.05264  0.05264  0.09064   0.00047
+on   eight            0.99325 -0.00675  0.07033   0.00065
+O_on +0.059394 [+0.051488, +0.067705]
+off  none             2.09410  1.09410  1.09410        NA
+off  tabular          1.54893  0.54893  0.54893   0.00001
+off  seven            0.99111 -0.00889  0.07163   0.00056
+off  eight            0.99155 -0.00845  0.06890   0.00059
+O_off -0.000445 [-0.002915, +0.002041]
+Sensitivity passes

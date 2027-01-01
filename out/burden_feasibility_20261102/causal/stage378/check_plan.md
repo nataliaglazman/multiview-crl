@@ -1,0 +1,3 @@
+## Additional check before the residual score run
+
+An alert on a model known to miss the spot does not establish that the alert came from the spot. After freezing the scores, read each factor from the 64 image patterns alone by linear ridge (standardize and fit inside five held-out folds, unit ridge penalty, seed 378) on the 1,000 test people. Also measure the squared correlation between the leading held-out residual signals and each factor's own part for the five high-temperature runs and each additional spot model. Use the tested conditioning view with the higher held-out score. Report both scan signals. These are diagnostics only. Do not use them to tune the scorer.

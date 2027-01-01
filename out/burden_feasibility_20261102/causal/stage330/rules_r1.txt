@@ -1,0 +1,427 @@
+== Stage 330: regional networks on the 1 mm ADNI scans
+gate R: passes
+gate T: whole F16_s42, F64_s42, B16_s42, B64_s42
+VERDICT
+  1. Fine detail, 16 regions: the same
+     whole: +0.001 [-0.005, +0.007]: the same
+     own: -0.002 [-0.011, +0.008]: the same
+     Fine detail, 64 regions: the same
+     whole: +0.004 [-0.001, +0.009]: the same
+     own: +0.009 [+0.000, +0.017]: the same
+  2. Smaller regions, all 2,048 numbers: the same
+     whole: +0.010 [+0.001, +0.019]: the same
+     own: +0.004 [-0.010, +0.017]: the same
+     Smaller regions, 512 numbers: reads less
+     whole: -0.028 [-0.038, -0.018]: less
+     own: -0.033 [-0.048, -0.020]: less
+  3. The closer look by itself: reads more
+     whole: +0.016 [+0.008, +0.026]: more
+     own: +0.019 [+0.008, +0.031]: more
+  4. The chosen code (1 mm, 16 regions) against 2 mm by region: reads more
+     whole: +0.016 [+0.008, +0.028]: more
+     own: +0.017 [+0.003, +0.033]: more
+  Region size: no gain from smaller regions: keep 16
+  Second round: two more copies of the chosen code
+-- whole table, all readable measures (192): held-out M
+   0.345 [0.314, 0.368]  1 mm, 16 regions
+   0.344 [0.315, 0.365]  1 mm blurred to 2 mm detail, 16 regions
+   0.355 [0.324, 0.378]  1 mm, 64 regions, 2,048 numbers
+   0.350 [0.322, 0.372]  blurred, 64 regions, 2,048 numbers
+   0.317 [0.287, 0.340]  1 mm, 64 regions, 512 numbers
+   0.310 [0.280, 0.332]  blurred, 64 regions, 512 numbers
+   0.329 [0.295, 0.352]  2 mm, 16 regions (stage 305); copies 0.328, 0.328, 0.330
+   0.304 [0.269, 0.326]  1 mm, whole brain (stage 290); copies 0.308, 0.290, 0.307
+   0.285 [0.247, 0.310]  2 mm, whole brain (R_stop); copies 0.288, 0.276, 0.289
+   0.131 [0.105, 0.150]  16 regions, untrained
+   0.179 [0.149, 0.202]  64 regions, untrained
+   +0.001 [-0.005, +0.007]  1 mm, 16 regions minus 1 mm blurred to 2 mm detail, 16 regions
+   +0.004 [-0.001, +0.009]  1 mm, 64 regions, 2,048 numbers minus blurred, 64 regions, 2,048 numbers
+   +0.007 [+0.001, +0.013]  1 mm, 64 regions, 512 numbers minus blurred, 64 regions, 512 numbers
+   +0.010 [+0.001, +0.019]  1 mm, 64 regions, 2,048 numbers minus 1 mm, 16 regions
+   -0.028 [-0.038, -0.018]  1 mm, 64 regions, 512 numbers minus 1 mm, 16 regions
+   +0.006 [-0.002, +0.017]  blurred, 64 regions, 2,048 numbers minus 1 mm blurred to 2 mm detail, 16 regions
+   -0.034 [-0.044, -0.024]  blurred, 64 regions, 512 numbers minus 1 mm blurred to 2 mm detail, 16 regions
+   +0.016 [+0.008, +0.026]  1 mm blurred to 2 mm detail, 16 regions minus 2 mm, 16 regions (stage 305)
+   +0.016 [+0.008, +0.028]  1 mm, 16 regions minus 2 mm, 16 regions (stage 305)
+   +0.026 [+0.015, +0.040]  1 mm, 64 regions, 2,048 numbers minus 2 mm, 16 regions (stage 305)
+   -0.012 [-0.024, +0.003]  1 mm, 64 regions, 512 numbers minus 2 mm, 16 regions (stage 305)
+   +0.041 [+0.028, +0.058]  1 mm, 16 regions minus 1 mm, whole brain (stage 290)
+   +0.019 [+0.008, +0.029]  1 mm, whole brain (stage 290) minus 2 mm, whole brain (R_stop)
+   +0.044 [+0.027, +0.060]  2 mm, 16 regions (stage 305) minus 2 mm, whole brain (R_stop)
+   +0.214 [+0.198, +0.231]  1 mm, 16 regions minus 16 regions, untrained
+   +0.175 [+0.161, +0.191]  1 mm, 64 regions, 2,048 numbers minus 64 regions, untrained
+-- whole table, cortical thickness (33): held-out M
+   0.238 [0.179, 0.282]  1 mm, 16 regions
+   0.242 [0.186, 0.281]  1 mm blurred to 2 mm detail, 16 regions
+   0.263 [0.207, 0.303]  1 mm, 64 regions, 2,048 numbers
+   0.248 [0.193, 0.288]  blurred, 64 regions, 2,048 numbers
+   0.221 [0.165, 0.262]  1 mm, 64 regions, 512 numbers
+   0.206 [0.150, 0.248]  blurred, 64 regions, 512 numbers
+   0.203 [0.147, 0.242]  2 mm, 16 regions (stage 305); copies 0.202, 0.211, 0.199
+   0.185 [0.123, 0.231]  1 mm, whole brain (stage 290); copies 0.194, 0.169, 0.186
+   0.171 [0.108, 0.221]  2 mm, whole brain (R_stop); copies 0.168, 0.162, 0.185
+   0.071 [0.032, 0.103]  16 regions, untrained
+   0.106 [0.059, 0.140]  64 regions, untrained
+   -0.004 [-0.017, +0.009]  1 mm, 16 regions minus 1 mm blurred to 2 mm detail, 16 regions
+   +0.015 [+0.006, +0.025]  1 mm, 64 regions, 2,048 numbers minus blurred, 64 regions, 2,048 numbers
+   +0.015 [-0.001, +0.029]  1 mm, 64 regions, 512 numbers minus blurred, 64 regions, 512 numbers
+   +0.024 [+0.003, +0.045]  1 mm, 64 regions, 2,048 numbers minus 1 mm, 16 regions
+   -0.017 [-0.040, +0.005]  1 mm, 64 regions, 512 numbers minus 1 mm, 16 regions
+   +0.006 [-0.014, +0.023]  blurred, 64 regions, 2,048 numbers minus 1 mm blurred to 2 mm detail, 16 regions
+   -0.036 [-0.055, -0.018]  blurred, 64 regions, 512 numbers minus 1 mm blurred to 2 mm detail, 16 regions
+   +0.039 [+0.026, +0.053]  1 mm blurred to 2 mm detail, 16 regions minus 2 mm, 16 regions (stage 305)
+   +0.035 [+0.016, +0.053]  1 mm, 16 regions minus 2 mm, 16 regions (stage 305)
+   +0.060 [+0.037, +0.081]  1 mm, 64 regions, 2,048 numbers minus 2 mm, 16 regions (stage 305)
+   +0.018 [-0.005, +0.037]  1 mm, 64 regions, 512 numbers minus 2 mm, 16 regions (stage 305)
+   +0.053 [+0.027, +0.088]  1 mm, 16 regions minus 1 mm, whole brain (stage 290)
+   +0.014 [-0.005, +0.030]  1 mm, whole brain (stage 290) minus 2 mm, whole brain (R_stop)
+   +0.031 [+0.003, +0.062]  2 mm, 16 regions (stage 305) minus 2 mm, whole brain (R_stop)
+   +0.167 [+0.132, +0.200]  1 mm, 16 regions minus 16 regions, untrained
+   +0.157 [+0.122, +0.190]  1 mm, 64 regions, 2,048 numbers minus 64 regions, untrained
+-- whole table, cortical area (60): held-out M
+   0.314 [0.275, 0.342]  1 mm, 16 regions
+   0.312 [0.274, 0.340]  1 mm blurred to 2 mm detail, 16 regions
+   0.324 [0.287, 0.350]  1 mm, 64 regions, 2,048 numbers
+   0.322 [0.284, 0.349]  blurred, 64 regions, 2,048 numbers
+   0.285 [0.250, 0.312]  1 mm, 64 regions, 512 numbers
+   0.282 [0.245, 0.308]  blurred, 64 regions, 512 numbers
+   0.311 [0.264, 0.342]  2 mm, 16 regions (stage 305); copies 0.309, 0.310, 0.314
+   0.272 [0.222, 0.300]  1 mm, whole brain (stage 290); copies 0.276, 0.261, 0.274
+   0.255 [0.195, 0.291]  2 mm, whole brain (R_stop); copies 0.259, 0.247, 0.257
+   0.107 [0.077, 0.126]  16 regions, untrained
+   0.148 [0.110, 0.175]  64 regions, untrained
+   +0.002 [-0.005, +0.009]  1 mm, 16 regions minus 1 mm blurred to 2 mm detail, 16 regions
+   +0.001 [-0.006, +0.008]  1 mm, 64 regions, 2,048 numbers minus blurred, 64 regions, 2,048 numbers
+   +0.003 [-0.005, +0.012]  1 mm, 64 regions, 512 numbers minus blurred, 64 regions, 512 numbers
+   +0.009 [-0.003, +0.023]  1 mm, 64 regions, 2,048 numbers minus 1 mm, 16 regions
+   -0.029 [-0.042, -0.016]  1 mm, 64 regions, 512 numbers minus 1 mm, 16 regions
+   +0.010 [-0.001, +0.023]  blurred, 64 regions, 2,048 numbers minus 1 mm blurred to 2 mm detail, 16 regions
+   -0.030 [-0.044, -0.017]  blurred, 64 regions, 512 numbers minus 1 mm blurred to 2 mm detail, 16 regions
+   +0.002 [-0.011, +0.016]  1 mm blurred to 2 mm detail, 16 regions minus 2 mm, 16 regions (stage 305)
+   +0.004 [-0.008, +0.019]  1 mm, 16 regions minus 2 mm, 16 regions (stage 305)
+   +0.013 [-0.006, +0.035]  1 mm, 64 regions, 2,048 numbers minus 2 mm, 16 regions (stage 305)
+   -0.025 [-0.045, -0.004]  1 mm, 64 regions, 512 numbers minus 2 mm, 16 regions (stage 305)
+   +0.043 [+0.023, +0.065]  1 mm, 16 regions minus 1 mm, whole brain (stage 290)
+   +0.016 [+0.001, +0.031]  1 mm, whole brain (stage 290) minus 2 mm, whole brain (R_stop)
+   +0.055 [+0.029, +0.080]  2 mm, 16 regions (stage 305) minus 2 mm, whole brain (R_stop)
+   +0.207 [+0.187, +0.228]  1 mm, 16 regions minus 16 regions, untrained
+   +0.176 [+0.161, +0.192]  1 mm, 64 regions, 2,048 numbers minus 64 regions, untrained
+-- whole table, cortical volume (55): held-out M
+   0.331 [0.289, 0.359]  1 mm, 16 regions
+   0.331 [0.292, 0.358]  1 mm blurred to 2 mm detail, 16 regions
+   0.337 [0.297, 0.366]  1 mm, 64 regions, 2,048 numbers
+   0.335 [0.295, 0.364]  blurred, 64 regions, 2,048 numbers
+   0.295 [0.255, 0.325]  1 mm, 64 regions, 512 numbers
+   0.289 [0.247, 0.319]  blurred, 64 regions, 512 numbers
+   0.314 [0.267, 0.349]  2 mm, 16 regions (stage 305); copies 0.314, 0.312, 0.316
+   0.294 [0.244, 0.327]  1 mm, whole brain (stage 290); copies 0.296, 0.277, 0.301
+   0.270 [0.215, 0.308]  2 mm, whole brain (R_stop); copies 0.273, 0.261, 0.276
+   0.116 [0.085, 0.136]  16 regions, untrained
+   0.164 [0.128, 0.192]  64 regions, untrained
+   -0.001 [-0.008, +0.007]  1 mm, 16 regions minus 1 mm blurred to 2 mm detail, 16 regions
+   +0.002 [-0.004, +0.007]  1 mm, 64 regions, 2,048 numbers minus blurred, 64 regions, 2,048 numbers
+   +0.006 [-0.002, +0.014]  1 mm, 64 regions, 512 numbers minus blurred, 64 regions, 512 numbers
+   +0.007 [-0.006, +0.020]  1 mm, 64 regions, 2,048 numbers minus 1 mm, 16 regions
+   -0.035 [-0.049, -0.020]  1 mm, 64 regions, 512 numbers minus 1 mm, 16 regions
+   +0.004 [-0.008, +0.017]  blurred, 64 regions, 2,048 numbers minus 1 mm blurred to 2 mm detail, 16 regions
+   -0.042 [-0.054, -0.030]  blurred, 64 regions, 512 numbers minus 1 mm blurred to 2 mm detail, 16 regions
+   +0.017 [+0.006, +0.029]  1 mm blurred to 2 mm detail, 16 regions minus 2 mm, 16 regions (stage 305)
+   +0.016 [+0.008, +0.027]  1 mm, 16 regions minus 2 mm, 16 regions (stage 305)
+   +0.023 [+0.009, +0.040]  1 mm, 64 regions, 2,048 numbers minus 2 mm, 16 regions (stage 305)
+   -0.019 [-0.033, -0.002]  1 mm, 64 regions, 512 numbers minus 2 mm, 16 regions (stage 305)
+   +0.037 [+0.020, +0.056]  1 mm, 16 regions minus 1 mm, whole brain (stage 290)
+   +0.024 [+0.009, +0.036]  1 mm, whole brain (stage 290) minus 2 mm, whole brain (R_stop)
+   +0.044 [+0.020, +0.067]  2 mm, 16 regions (stage 305) minus 2 mm, whole brain (R_stop)
+   +0.215 [+0.189, +0.237]  1 mm, 16 regions minus 16 regions, untrained
+   +0.173 [+0.153, +0.192]  1 mm, 64 regions, 2,048 numbers minus 64 regions, untrained
+-- whole table, other volumes (44): held-out M
+   0.485 [0.431, 0.527]  1 mm, 16 regions
+   0.480 [0.430, 0.518]  1 mm blurred to 2 mm detail, 16 regions
+   0.487 [0.434, 0.531]  1 mm, 64 regions, 2,048 numbers
+   0.485 [0.432, 0.529]  blurred, 64 regions, 2,048 numbers
+   0.459 [0.405, 0.504]  1 mm, 64 regions, 512 numbers
+   0.451 [0.400, 0.496]  blurred, 64 regions, 512 numbers
+   0.465 [0.414, 0.505]  2 mm, 16 regions (stage 305); copies 0.465, 0.462, 0.467
+   0.450 [0.401, 0.490]  1 mm, whole brain (stage 290); copies 0.454, 0.437, 0.451
+   0.427 [0.382, 0.469]  2 mm, whole brain (R_stop); copies 0.438, 0.418, 0.428
+   0.228 [0.191, 0.260]  16 regions, untrained
+   0.297 [0.253, 0.334]  64 regions, untrained
+   +0.005 [-0.003, +0.013]  1 mm, 16 regions minus 1 mm blurred to 2 mm detail, 16 regions
+   +0.003 [-0.003, +0.009]  1 mm, 64 regions, 2,048 numbers minus blurred, 64 regions, 2,048 numbers
+   +0.008 [-0.001, +0.017]  1 mm, 64 regions, 512 numbers minus blurred, 64 regions, 512 numbers
+   +0.003 [-0.008, +0.013]  1 mm, 64 regions, 2,048 numbers minus 1 mm, 16 regions
+   -0.026 [-0.038, -0.015]  1 mm, 64 regions, 512 numbers minus 1 mm, 16 regions
+   +0.005 [-0.008, +0.019]  blurred, 64 regions, 2,048 numbers minus 1 mm blurred to 2 mm detail, 16 regions
+   -0.029 [-0.044, -0.015]  blurred, 64 regions, 512 numbers minus 1 mm blurred to 2 mm detail, 16 regions
+   +0.015 [+0.007, +0.027]  1 mm blurred to 2 mm detail, 16 regions minus 2 mm, 16 regions (stage 305)
+   +0.020 [+0.011, +0.033]  1 mm, 16 regions minus 2 mm, 16 regions (stage 305)
+   +0.022 [+0.011, +0.038]  1 mm, 64 regions, 2,048 numbers minus 2 mm, 16 regions (stage 305)
+   -0.006 [-0.019, +0.011]  1 mm, 64 regions, 512 numbers minus 2 mm, 16 regions (stage 305)
+   +0.035 [+0.024, +0.051]  1 mm, 16 regions minus 1 mm, whole brain (stage 290)
+   +0.022 [+0.012, +0.030]  1 mm, whole brain (stage 290) minus 2 mm, whole brain (R_stop)
+   +0.038 [+0.024, +0.050]  2 mm, 16 regions (stage 305) minus 2 mm, whole brain (R_stop)
+   +0.257 [+0.227, +0.290]  1 mm, 16 regions minus 16 regions, untrained
+   +0.191 [+0.169, +0.219]  1 mm, 64 regions, 2,048 numbers minus 64 regions, untrained
+-- whole table, medial temporal (11): held-out M
+   0.323 [0.265, 0.366]  1 mm, 16 regions
+   0.329 [0.274, 0.372]  1 mm blurred to 2 mm detail, 16 regions
+   0.397 [0.342, 0.439]  1 mm, 64 regions, 2,048 numbers
+   0.382 [0.321, 0.426]  blurred, 64 regions, 2,048 numbers
+   0.361 [0.298, 0.406]  1 mm, 64 regions, 512 numbers
+   0.342 [0.282, 0.384]  blurred, 64 regions, 512 numbers
+   0.297 [0.236, 0.340]  2 mm, 16 regions (stage 305); copies 0.301, 0.289, 0.300
+   0.303 [0.236, 0.355]  1 mm, whole brain (stage 290); copies 0.315, 0.294, 0.300
+   0.290 [0.222, 0.341]  2 mm, whole brain (R_stop); copies 0.294, 0.275, 0.295
+   0.127 [0.083, 0.156]  16 regions, untrained
+   0.162 [0.116, 0.197]  64 regions, untrained
+   -0.007 [-0.020, +0.005]  1 mm, 16 regions minus 1 mm blurred to 2 mm detail, 16 regions
+   +0.015 [+0.004, +0.027]  1 mm, 64 regions, 2,048 numbers minus blurred, 64 regions, 2,048 numbers
+   +0.018 [+0.002, +0.033]  1 mm, 64 regions, 512 numbers minus blurred, 64 regions, 512 numbers
+   +0.074 [+0.055, +0.096]  1 mm, 64 regions, 2,048 numbers minus 1 mm, 16 regions
+   +0.038 [+0.013, +0.060]  1 mm, 64 regions, 512 numbers minus 1 mm, 16 regions
+   +0.053 [+0.031, +0.075]  blurred, 64 regions, 2,048 numbers minus 1 mm blurred to 2 mm detail, 16 regions
+   +0.013 [-0.009, +0.036]  blurred, 64 regions, 512 numbers minus 1 mm blurred to 2 mm detail, 16 regions
+   +0.032 [+0.014, +0.051]  1 mm blurred to 2 mm detail, 16 regions minus 2 mm, 16 regions (stage 305)
+   +0.025 [+0.009, +0.044]  1 mm, 16 regions minus 2 mm, 16 regions (stage 305)
+   +0.100 [+0.079, +0.122]  1 mm, 64 regions, 2,048 numbers minus 2 mm, 16 regions (stage 305)
+   +0.064 [+0.041, +0.086]  1 mm, 64 regions, 512 numbers minus 2 mm, 16 regions (stage 305)
+   +0.020 [-0.006, +0.047]  1 mm, 16 regions minus 1 mm, whole brain (stage 290)
+   +0.013 [-0.002, +0.030]  1 mm, whole brain (stage 290) minus 2 mm, whole brain (R_stop)
+   +0.007 [-0.016, +0.031]  2 mm, 16 regions (stage 305) minus 2 mm, whole brain (R_stop)
+   +0.195 [+0.160, +0.231]  1 mm, 16 regions minus 16 regions, untrained
+   +0.235 [+0.200, +0.268]  1 mm, 64 regions, 2,048 numbers minus 64 regions, untrained
+-- whole table, deep grey (7): held-out M
+   0.339 [0.287, 0.382]  1 mm, 16 regions
+   0.333 [0.277, 0.378]  1 mm blurred to 2 mm detail, 16 regions
+   0.363 [0.311, 0.408]  1 mm, 64 regions, 2,048 numbers
+   0.369 [0.317, 0.410]  blurred, 64 regions, 2,048 numbers
+   0.330 [0.281, 0.372]  1 mm, 64 regions, 512 numbers
+   0.330 [0.278, 0.372]  blurred, 64 regions, 512 numbers
+   0.318 [0.262, 0.367]  2 mm, 16 regions (stage 305); copies 0.315, 0.310, 0.330
+   0.288 [0.227, 0.339]  1 mm, whole brain (stage 290); copies 0.294, 0.277, 0.293
+   0.253 [0.190, 0.308]  2 mm, whole brain (R_stop); copies 0.265, 0.237, 0.254
+   0.132 [0.089, 0.166]  16 regions, untrained
+   0.189 [0.142, 0.228]  64 regions, untrained
+   +0.006 [-0.006, +0.018]  1 mm, 16 regions minus 1 mm blurred to 2 mm detail, 16 regions
+   -0.006 [-0.020, +0.008]  1 mm, 64 regions, 2,048 numbers minus blurred, 64 regions, 2,048 numbers
+   -0.000 [-0.016, +0.018]  1 mm, 64 regions, 512 numbers minus blurred, 64 regions, 512 numbers
+   +0.024 [-0.004, +0.052]  1 mm, 64 regions, 2,048 numbers minus 1 mm, 16 regions
+   -0.009 [-0.037, +0.019]  1 mm, 64 regions, 512 numbers minus 1 mm, 16 regions
+   +0.036 [+0.010, +0.061]  blurred, 64 regions, 2,048 numbers minus 1 mm blurred to 2 mm detail, 16 regions
+   -0.003 [-0.032, +0.028]  blurred, 64 regions, 512 numbers minus 1 mm blurred to 2 mm detail, 16 regions
+   +0.015 [-0.006, +0.035]  1 mm blurred to 2 mm detail, 16 regions minus 2 mm, 16 regions (stage 305)
+   +0.021 [+0.000, +0.043]  1 mm, 16 regions minus 2 mm, 16 regions (stage 305)
+   +0.045 [+0.018, +0.074]  1 mm, 64 regions, 2,048 numbers minus 2 mm, 16 regions (stage 305)
+   +0.012 [-0.014, +0.043]  1 mm, 64 regions, 512 numbers minus 2 mm, 16 regions (stage 305)
+   +0.052 [+0.017, +0.085]  1 mm, 16 regions minus 1 mm, whole brain (stage 290)
+   +0.035 [+0.011, +0.057]  1 mm, whole brain (stage 290) minus 2 mm, whole brain (R_stop)
+   +0.065 [+0.036, +0.093]  2 mm, 16 regions (stage 305) minus 2 mm, whole brain (R_stop)
+   +0.207 [+0.169, +0.245]  1 mm, 16 regions minus 16 regions, untrained
+   +0.174 [+0.137, +0.209]  1 mm, 64 regions, 2,048 numbers minus 64 regions, untrained
+-- whole table, ventricles (6): held-out M
+   0.740 [0.625, 0.811]  1 mm, 16 regions
+   0.737 [0.622, 0.807]  1 mm blurred to 2 mm detail, 16 regions
+   0.703 [0.570, 0.785]  1 mm, 64 regions, 2,048 numbers
+   0.702 [0.566, 0.784]  blurred, 64 regions, 2,048 numbers
+   0.680 [0.549, 0.758]  1 mm, 64 regions, 512 numbers
+   0.678 [0.537, 0.765]  blurred, 64 regions, 512 numbers
+   0.715 [0.592, 0.793]  2 mm, 16 regions (stage 305); copies 0.717, 0.716, 0.714
+   0.740 [0.639, 0.803]  1 mm, whole brain (stage 290); copies 0.743, 0.746, 0.736
+   0.702 [0.580, 0.778]  2 mm, whole brain (R_stop); copies 0.700, 0.707, 0.705
+   0.455 [0.359, 0.515]  16 regions, untrained
+   0.528 [0.421, 0.598]  64 regions, untrained
+   +0.004 [-0.005, +0.012]  1 mm, 16 regions minus 1 mm blurred to 2 mm detail, 16 regions
+   +0.000 [-0.009, +0.012]  1 mm, 64 regions, 2,048 numbers minus blurred, 64 regions, 2,048 numbers
+   +0.001 [-0.013, +0.019]  1 mm, 64 regions, 512 numbers minus blurred, 64 regions, 512 numbers
+   -0.038 [-0.058, -0.023]  1 mm, 64 regions, 2,048 numbers minus 1 mm, 16 regions
+   -0.061 [-0.082, -0.044]  1 mm, 64 regions, 512 numbers minus 1 mm, 16 regions
+   -0.034 [-0.058, -0.014]  blurred, 64 regions, 2,048 numbers minus 1 mm blurred to 2 mm detail, 16 regions
+   -0.058 [-0.093, -0.031]  blurred, 64 regions, 512 numbers minus 1 mm blurred to 2 mm detail, 16 regions
+   +0.021 [+0.007, +0.040]  1 mm blurred to 2 mm detail, 16 regions minus 2 mm, 16 regions (stage 305)
+   +0.025 [+0.011, +0.044]  1 mm, 16 regions minus 2 mm, 16 regions (stage 305)
+   -0.013 [-0.034, +0.005]  1 mm, 64 regions, 2,048 numbers minus 2 mm, 16 regions (stage 305)
+   -0.036 [-0.055, -0.019]  1 mm, 64 regions, 512 numbers minus 2 mm, 16 regions (stage 305)
+   +0.000 [-0.024, +0.020]  1 mm, 16 regions minus 1 mm, whole brain (stage 290)
+   +0.038 [+0.020, +0.060]  1 mm, whole brain (stage 290) minus 2 mm, whole brain (R_stop)
+   +0.014 [-0.001, +0.029]  2 mm, 16 regions (stage 305) minus 2 mm, whole brain (R_stop)
+   +0.285 [+0.247, +0.322]  1 mm, 16 regions minus 16 regions, untrained
+   +0.175 [+0.139, +0.208]  1 mm, 64 regions, 2,048 numbers minus 64 regions, untrained
+-- own table, all readable measures (37): held-out M
+   0.300 [0.250, 0.336]  1 mm, 16 regions
+   0.302 [0.257, 0.334]  1 mm blurred to 2 mm detail, 16 regions
+   0.304 [0.255, 0.340]  1 mm, 64 regions, 2,048 numbers
+   0.296 [0.241, 0.332]  blurred, 64 regions, 2,048 numbers
+   0.267 [0.220, 0.301]  1 mm, 64 regions, 512 numbers
+   0.263 [0.215, 0.297]  blurred, 64 regions, 512 numbers
+   0.283 [0.239, 0.315]  2 mm, 16 regions (stage 305); copies 0.283, 0.281, 0.287
+   0.258 [0.211, 0.294]  1 mm, whole brain (stage 290); copies 0.266, 0.251, 0.255
+   0.233 [0.183, 0.269]  2 mm, whole brain (R_stop); copies 0.238, 0.223, 0.238
+   0.070 [0.044, 0.087]  16 regions, untrained
+   0.119 [0.088, 0.139]  64 regions, untrained
+   -0.002 [-0.011, +0.008]  1 mm, 16 regions minus 1 mm blurred to 2 mm detail, 16 regions
+   +0.009 [+0.000, +0.017]  1 mm, 64 regions, 2,048 numbers minus blurred, 64 regions, 2,048 numbers
+   +0.005 [-0.005, +0.014]  1 mm, 64 regions, 512 numbers minus blurred, 64 regions, 512 numbers
+   +0.004 [-0.010, +0.017]  1 mm, 64 regions, 2,048 numbers minus 1 mm, 16 regions
+   -0.033 [-0.048, -0.020]  1 mm, 64 regions, 512 numbers minus 1 mm, 16 regions
+   -0.007 [-0.023, +0.010]  blurred, 64 regions, 2,048 numbers minus 1 mm blurred to 2 mm detail, 16 regions
+   -0.040 [-0.055, -0.024]  blurred, 64 regions, 512 numbers minus 1 mm blurred to 2 mm detail, 16 regions
+   +0.019 [+0.008, +0.031]  1 mm blurred to 2 mm detail, 16 regions minus 2 mm, 16 regions (stage 305)
+   +0.017 [+0.003, +0.033]  1 mm, 16 regions minus 2 mm, 16 regions (stage 305)
+   +0.021 [+0.004, +0.039]  1 mm, 64 regions, 2,048 numbers minus 2 mm, 16 regions (stage 305)
+   -0.016 [-0.033, +0.001]  1 mm, 64 regions, 512 numbers minus 2 mm, 16 regions (stage 305)
+   +0.043 [+0.027, +0.059]  1 mm, 16 regions minus 1 mm, whole brain (stage 290)
+   +0.024 [+0.015, +0.034]  1 mm, whole brain (stage 290) minus 2 mm, whole brain (R_stop)
+   +0.050 [+0.034, +0.066]  2 mm, 16 regions (stage 305) minus 2 mm, whole brain (R_stop)
+   +0.230 [+0.199, +0.259]  1 mm, 16 regions minus 16 regions, untrained
+   +0.186 [+0.160, +0.211]  1 mm, 64 regions, 2,048 numbers minus 64 regions, untrained
+-- own table, cortical thickness (4): held-out M
+   0.218 [0.166, 0.258]  1 mm, 16 regions
+   0.219 [0.167, 0.257]  1 mm blurred to 2 mm detail, 16 regions
+   0.233 [0.174, 0.275]  1 mm, 64 regions, 2,048 numbers
+   0.242 [0.185, 0.280]  blurred, 64 regions, 2,048 numbers
+   0.206 [0.148, 0.246]  1 mm, 64 regions, 512 numbers
+   0.204 [0.149, 0.242]  blurred, 64 regions, 512 numbers
+   0.216 [0.155, 0.262]  2 mm, 16 regions (stage 305); copies 0.213, 0.222, 0.217
+   0.200 [0.133, 0.248]  1 mm, whole brain (stage 290); copies 0.198, 0.200, 0.199
+   0.195 [0.111, 0.253]  2 mm, whole brain (R_stop); copies 0.192, 0.185, 0.199
+   0.062 [0.030, 0.087]  16 regions, untrained
+   0.102 [0.057, 0.136]  64 regions, untrained
+   -0.000 [-0.016, +0.016]  1 mm, 16 regions minus 1 mm blurred to 2 mm detail, 16 regions
+   -0.009 [-0.025, +0.006]  1 mm, 64 regions, 2,048 numbers minus blurred, 64 regions, 2,048 numbers
+   +0.002 [-0.021, +0.021]  1 mm, 64 regions, 512 numbers minus blurred, 64 regions, 512 numbers
+   +0.014 [-0.013, +0.038]  1 mm, 64 regions, 2,048 numbers minus 1 mm, 16 regions
+   -0.012 [-0.040, +0.013]  1 mm, 64 regions, 512 numbers minus 1 mm, 16 regions
+   +0.023 [-0.004, +0.046]  blurred, 64 regions, 2,048 numbers minus 1 mm blurred to 2 mm detail, 16 regions
+   -0.015 [-0.042, +0.011]  blurred, 64 regions, 512 numbers minus 1 mm blurred to 2 mm detail, 16 regions
+   +0.003 [-0.020, +0.028]  1 mm blurred to 2 mm detail, 16 regions minus 2 mm, 16 regions (stage 305)
+   +0.002 [-0.025, +0.030]  1 mm, 16 regions minus 2 mm, 16 regions (stage 305)
+   +0.017 [-0.011, +0.045]  1 mm, 64 regions, 2,048 numbers minus 2 mm, 16 regions (stage 305)
+   -0.010 [-0.040, +0.019]  1 mm, 64 regions, 512 numbers minus 2 mm, 16 regions (stage 305)
+   +0.019 [-0.015, +0.054]  1 mm, 16 regions minus 1 mm, whole brain (stage 290)
+   +0.005 [-0.016, +0.033]  1 mm, whole brain (stage 290) minus 2 mm, whole brain (R_stop)
+   +0.021 [-0.005, +0.060]  2 mm, 16 regions (stage 305) minus 2 mm, whole brain (R_stop)
+   +0.156 [+0.114, +0.194]  1 mm, 16 regions minus 16 regions, untrained
+   +0.131 [+0.088, +0.172]  1 mm, 64 regions, 2,048 numbers minus 64 regions, untrained
+-- own table, cortical area (4): held-out M
+   0.171 [0.119, 0.214]  1 mm, 16 regions
+   0.174 [0.122, 0.216]  1 mm blurred to 2 mm detail, 16 regions
+   0.183 [0.131, 0.223]  1 mm, 64 regions, 2,048 numbers
+   0.189 [0.140, 0.225]  blurred, 64 regions, 2,048 numbers
+   0.157 [0.107, 0.195]  1 mm, 64 regions, 512 numbers
+   0.164 [0.112, 0.205]  blurred, 64 regions, 512 numbers
+   0.173 [0.120, 0.215]  2 mm, 16 regions (stage 305); copies 0.166, 0.180, 0.176
+   0.154 [0.099, 0.194]  1 mm, whole brain (stage 290); copies 0.156, 0.146, 0.155
+   0.129 [0.072, 0.176]  2 mm, whole brain (R_stop); copies 0.146, 0.111, 0.133
+   0.029 [-0.000, 0.050]  16 regions, untrained
+   0.048 [0.015, 0.073]  64 regions, untrained
+   -0.003 [-0.019, +0.013]  1 mm, 16 regions minus 1 mm blurred to 2 mm detail, 16 regions
+   -0.007 [-0.026, +0.011]  1 mm, 64 regions, 2,048 numbers minus blurred, 64 regions, 2,048 numbers
+   -0.008 [-0.028, +0.012]  1 mm, 64 regions, 512 numbers minus blurred, 64 regions, 512 numbers
+   +0.012 [-0.021, +0.044]  1 mm, 64 regions, 2,048 numbers minus 1 mm, 16 regions
+   -0.014 [-0.046, +0.015]  1 mm, 64 regions, 512 numbers minus 1 mm, 16 regions
+   +0.015 [-0.017, +0.046]  blurred, 64 regions, 2,048 numbers minus 1 mm blurred to 2 mm detail, 16 regions
+   -0.010 [-0.042, +0.020]  blurred, 64 regions, 512 numbers minus 1 mm blurred to 2 mm detail, 16 regions
+   +0.001 [-0.024, +0.023]  1 mm blurred to 2 mm detail, 16 regions minus 2 mm, 16 regions (stage 305)
+   -0.002 [-0.027, +0.019]  1 mm, 16 regions minus 2 mm, 16 regions (stage 305)
+   +0.010 [-0.020, +0.039]  1 mm, 64 regions, 2,048 numbers minus 2 mm, 16 regions (stage 305)
+   -0.016 [-0.048, +0.011]  1 mm, 64 regions, 512 numbers minus 2 mm, 16 regions (stage 305)
+   +0.017 [-0.014, +0.055]  1 mm, 16 regions minus 1 mm, whole brain (stage 290)
+   +0.025 [-0.000, +0.046]  1 mm, whole brain (stage 290) minus 2 mm, whole brain (R_stop)
+   +0.044 [+0.011, +0.076]  2 mm, 16 regions (stage 305) minus 2 mm, whole brain (R_stop)
+   +0.142 [+0.101, +0.183]  1 mm, 16 regions minus 16 regions, untrained
+   +0.134 [+0.092, +0.172]  1 mm, 64 regions, 2,048 numbers minus 64 regions, untrained
+-- own table, other volumes (29): held-out M
+   0.330 [0.265, 0.375]  1 mm, 16 regions
+   0.331 [0.274, 0.372]  1 mm blurred to 2 mm detail, 16 regions
+   0.331 [0.266, 0.375]  1 mm, 64 regions, 2,048 numbers
+   0.318 [0.247, 0.365]  blurred, 64 regions, 2,048 numbers
+   0.291 [0.231, 0.334]  1 mm, 64 regions, 512 numbers
+   0.284 [0.221, 0.328]  blurred, 64 regions, 512 numbers
+   0.308 [0.252, 0.349]  2 mm, 16 regions (stage 305); copies 0.309, 0.303, 0.312
+   0.280 [0.221, 0.325]  1 mm, whole brain (stage 290); copies 0.291, 0.273, 0.277
+   0.253 [0.190, 0.298]  2 mm, whole brain (R_stop); copies 0.257, 0.244, 0.258
+   0.077 [0.042, 0.098]  16 regions, untrained
+   0.131 [0.090, 0.157]  64 regions, untrained
+   -0.002 [-0.012, +0.009]  1 mm, 16 regions minus 1 mm blurred to 2 mm detail, 16 regions
+   +0.013 [+0.004, +0.022]  1 mm, 64 regions, 2,048 numbers minus blurred, 64 regions, 2,048 numbers
+   +0.007 [-0.004, +0.018]  1 mm, 64 regions, 512 numbers minus blurred, 64 regions, 512 numbers
+   +0.001 [-0.014, +0.018]  1 mm, 64 regions, 2,048 numbers minus 1 mm, 16 regions
+   -0.039 [-0.056, -0.022]  1 mm, 64 regions, 512 numbers minus 1 mm, 16 regions
+   -0.014 [-0.033, +0.007]  blurred, 64 regions, 2,048 numbers minus 1 mm blurred to 2 mm detail, 16 regions
+   -0.047 [-0.067, -0.029]  blurred, 64 regions, 512 numbers minus 1 mm blurred to 2 mm detail, 16 regions
+   +0.024 [+0.012, +0.038]  1 mm blurred to 2 mm detail, 16 regions minus 2 mm, 16 regions (stage 305)
+   +0.022 [+0.006, +0.040]  1 mm, 16 regions minus 2 mm, 16 regions (stage 305)
+   +0.023 [+0.004, +0.044]  1 mm, 64 regions, 2,048 numbers minus 2 mm, 16 regions (stage 305)
+   -0.017 [-0.036, +0.004]  1 mm, 64 regions, 512 numbers minus 2 mm, 16 regions (stage 305)
+   +0.050 [+0.031, +0.068]  1 mm, 16 regions minus 1 mm, whole brain (stage 290)
+   +0.027 [+0.016, +0.039]  1 mm, whole brain (stage 290) minus 2 mm, whole brain (R_stop)
+   +0.054 [+0.035, +0.073]  2 mm, 16 regions (stage 305) minus 2 mm, whole brain (R_stop)
+   +0.253 [+0.215, +0.286]  1 mm, 16 regions minus 16 regions, untrained
+   +0.200 [+0.168, +0.230]  1 mm, 64 regions, 2,048 numbers minus 64 regions, untrained
+-- own table, deep grey (2): held-out M
+   0.220 [0.162, 0.266]  1 mm, 16 regions
+   0.226 [0.168, 0.271]  1 mm blurred to 2 mm detail, 16 regions
+   0.235 [0.173, 0.291]  1 mm, 64 regions, 2,048 numbers
+   0.231 [0.167, 0.282]  blurred, 64 regions, 2,048 numbers
+   0.201 [0.146, 0.242]  1 mm, 64 regions, 512 numbers
+   0.170 [0.113, 0.214]  blurred, 64 regions, 512 numbers
+   0.187 [0.129, 0.238]  2 mm, 16 regions (stage 305); copies 0.178, 0.187, 0.202
+   0.190 [0.121, 0.252]  1 mm, whole brain (stage 290); copies 0.195, 0.178, 0.204
+   0.153 [0.075, 0.214]  2 mm, whole brain (R_stop); copies 0.153, 0.124, 0.157
+   0.042 [0.008, 0.066]  16 regions, untrained
+   0.077 [0.039, 0.106]  64 regions, untrained
+   -0.005 [-0.022, +0.010]  1 mm, 16 regions minus 1 mm blurred to 2 mm detail, 16 regions
+   +0.004 [-0.018, +0.026]  1 mm, 64 regions, 2,048 numbers minus blurred, 64 regions, 2,048 numbers
+   +0.031 [+0.009, +0.053]  1 mm, 64 regions, 512 numbers minus blurred, 64 regions, 512 numbers
+   +0.015 [-0.029, +0.057]  1 mm, 64 regions, 2,048 numbers minus 1 mm, 16 regions
+   -0.020 [-0.056, +0.013]  1 mm, 64 regions, 512 numbers minus 1 mm, 16 regions
+   +0.005 [-0.034, +0.041]  blurred, 64 regions, 2,048 numbers minus 1 mm blurred to 2 mm detail, 16 regions
+   -0.056 [-0.091, -0.024]  blurred, 64 regions, 512 numbers minus 1 mm blurred to 2 mm detail, 16 regions
+   +0.039 [+0.014, +0.061]  1 mm blurred to 2 mm detail, 16 regions minus 2 mm, 16 regions (stage 305)
+   +0.034 [+0.006, +0.060]  1 mm, 16 regions minus 2 mm, 16 regions (stage 305)
+   +0.048 [+0.006, +0.088]  1 mm, 64 regions, 2,048 numbers minus 2 mm, 16 regions (stage 305)
+   +0.014 [-0.023, +0.048]  1 mm, 64 regions, 512 numbers minus 2 mm, 16 regions (stage 305)
+   +0.030 [-0.012, +0.075]  1 mm, 16 regions minus 1 mm, whole brain (stage 290)
+   +0.037 [+0.016, +0.068]  1 mm, whole brain (stage 290) minus 2 mm, whole brain (R_stop)
+   +0.034 [+0.001, +0.081]  2 mm, 16 regions (stage 305) minus 2 mm, whole brain (R_stop)
+   +0.179 [+0.133, +0.222]  1 mm, 16 regions minus 16 regions, untrained
+   +0.158 [+0.111, +0.206]  1 mm, 64 regions, 2,048 numbers minus 64 regions, untrained
+-- own table, ventricles (6): held-out M
+   0.513 [0.388, 0.598]  1 mm, 16 regions
+   0.510 [0.392, 0.590]  1 mm blurred to 2 mm detail, 16 regions
+   0.475 [0.342, 0.567]  1 mm, 64 regions, 2,048 numbers
+   0.462 [0.325, 0.558]  blurred, 64 regions, 2,048 numbers
+   0.415 [0.285, 0.507]  1 mm, 64 regions, 512 numbers
+   0.420 [0.287, 0.515]  blurred, 64 regions, 512 numbers
+   0.471 [0.332, 0.567]  2 mm, 16 regions (stage 305); copies 0.474, 0.460, 0.469
+   0.473 [0.339, 0.569]  1 mm, whole brain (stage 290); copies 0.475, 0.490, 0.463
+   0.417 [0.270, 0.521]  2 mm, whole brain (R_stop); copies 0.419, 0.422, 0.415
+   0.179 [0.080, 0.245]  16 regions, untrained
+   0.248 [0.136, 0.325]  64 regions, untrained
+   +0.003 [-0.014, +0.023]  1 mm, 16 regions minus 1 mm blurred to 2 mm detail, 16 regions
+   +0.013 [-0.002, +0.031]  1 mm, 64 regions, 2,048 numbers minus blurred, 64 regions, 2,048 numbers
+   -0.005 [-0.025, +0.017]  1 mm, 64 regions, 512 numbers minus blurred, 64 regions, 512 numbers
+   -0.038 [-0.066, -0.008]  1 mm, 64 regions, 2,048 numbers minus 1 mm, 16 regions
+   -0.098 [-0.129, -0.066]  1 mm, 64 regions, 512 numbers minus 1 mm, 16 regions
+   -0.048 [-0.080, -0.020]  blurred, 64 regions, 2,048 numbers minus 1 mm blurred to 2 mm detail, 16 regions
+   -0.090 [-0.125, -0.061]  blurred, 64 regions, 512 numbers minus 1 mm blurred to 2 mm detail, 16 regions
+   +0.040 [+0.014, +0.070]  1 mm blurred to 2 mm detail, 16 regions minus 2 mm, 16 regions (stage 305)
+   +0.042 [+0.013, +0.077]  1 mm, 16 regions minus 2 mm, 16 regions (stage 305)
+   +0.004 [-0.025, +0.035]  1 mm, 64 regions, 2,048 numbers minus 2 mm, 16 regions (stage 305)
+   -0.055 [-0.084, -0.024]  1 mm, 64 regions, 512 numbers minus 2 mm, 16 regions (stage 305)
+   +0.040 [+0.009, +0.070]  1 mm, 16 regions minus 1 mm, whole brain (stage 290)
+   +0.056 [+0.033, +0.079]  1 mm, whole brain (stage 290) minus 2 mm, whole brain (R_stop)
+   +0.054 [+0.022, +0.077]  2 mm, 16 regions (stage 305) minus 2 mm, whole brain (R_stop)
+   +0.334 [+0.289, +0.385]  1 mm, 16 regions minus 16 regions, untrained
+   +0.227 [+0.194, +0.265]  1 mm, 64 regions, 2,048 numbers minus 64 regions, untrained
+-- each arm's runs: mean held-out matching loss by thousands of steps; how many stop at each
+   F16_s42: 0: 5.161, 2: 0.327, 4: 0.248, 6: 0.224, 8: 0.211, 10: 0.211, 12: 0.200, 14: 0.199, 16: 0.195, 18: 0.196, 20: 0.198; stops 8: 1, 12: 3, 14: 1, 16: 6, 18: 4, 20: 1
+      effective rank at the stop, of 32: 24.7 (23.4 to 25.5); 2 mm by region had 19.2 (13.6 to 22.8)
+   F64_s42: 0: 5.513, 2: 0.816, 4: 0.626, 6: 0.546, 8: 0.515, 10: 0.503, 12: 0.489, 14: 0.490, 16: 0.485, 18: 0.486, 20: 0.484; stops 8: 1, 10: 6, 12: 6, 14: 7, 16: 12, 18: 13, 20: 19
+      effective rank at the stop, of 32: 22.6 (17.9 to 25.4); 2 mm by region had 19.2 (13.6 to 22.8)
+   B16_s42: 0: 4.679, 2: 0.358, 4: 0.273, 6: 0.244, 8: 0.231, 10: 0.230, 12: 0.213, 14: 0.214, 16: 0.216, 18: 0.213, 20: 0.219; stops 12: 4, 14: 6, 16: 4, 18: 1, 20: 1
+      effective rank at the stop, of 32: 24.5 (22.7 to 26.1); 2 mm by region had 19.2 (13.6 to 22.8)
+   B64_s42: 0: 5.169, 2: 0.884, 4: 0.686, 6: 0.606, 8: 0.574, 10: 0.555, 12: 0.545, 14: 0.545, 16: 0.539, 18: 0.540, 20: 0.542; stops 8: 3, 10: 6, 12: 7, 14: 7, 16: 15, 18: 14, 20: 12
+      effective rank at the stop, of 32: 22.1 (15.8 to 25.8); 2 mm by region had 19.2 (13.6 to 22.8)
+-- runs whose training loss did not halve: none
+-- share of fits that chose a kernel per region: R512_s42 0.05, C512_s42 0.01, R1_s42 0.01, R512_s1 0.07, C512_s1 0.01, R1_s1 0.02, R512_s2 0.08, C512_s2 0.01, R1_s2 0.01, B16_s42 0.05, B64_s42 0.02, B64at512_s42 0.03, F16_s42 0.05, F64_s42 0.02, F64at512_s42 0.03, U16_s42 0.32, U64_s42 0.22

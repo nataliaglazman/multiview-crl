@@ -1,0 +1,123 @@
+#!/bin/bash
+# Stage 330's shift check: its scripts on made-up scans and codes, in a folder laid out like the cluster's checkout.
+#   ADNI_WIDTH=<folder with the cluster's adni_width.py> bash mock_shift330.sh train WORK gPP...    job_shift.sh, every process
+#            killed once each run has a save (a pod moved by Run:ai), then the same command again, and a third time
+#   bash mock_shift330.sh score WORK LOOK.json       job_shift_score.sh, killed while it reads, started again; its report must
+#            equal the in-process one (test_shift330.py look LOOK.json)
+#   bash mock_shift330.sh wait WORK LOOK.json        wait_shift330.sh with ssh and runai replaced by local ones
+set -uo pipefail
+cd "$(dirname "$0")/../../../.." || exit 1
+ROOT=$PWD D=out/burden_feasibility_20261102 C=$PWD/out/burden_feasibility_20261102/causal PY=/home/ng24/miniconda3/envs/monai_env/bin/python
+WHAT=$1 W=$2; shift 2
+[ ! -e "$W" ] || { echo "$W exists"; exit 1; }
+echo 600 > /proc/self/oom_score_adj
+M=$W/checkout; R=$M/$D; mkdir -p "$R"/{stage330,adni/logs} "$W/bin"
+if [ "$WHAT" = train ]; then
+    mkdir -p "$R"/{stage305,stage301,stage228,stage90} "$M/out/regional_pilot_20261028"
+    cp $C/stage305/{region305.py,curve305.py,geo16.npz} "$R/stage305/"; cp $C/stage330/job_shift.sh "$R/stage330/"
+    cp $C/stage301/{warm.py,run_resumable.sh,resume301.py} "$R/stage301/"; cp $C/stage228/{warm.py,export228.py} "$R/stage228/"
+    cp "$ADNI_WIDTH/adni_width.py" "$R/stage90/"; cp $D/*.py "$R/"; rm -f "$R/adni_width.py"; cp -r $D/reference "$R/reference"
+    ln -s "$ROOT/out/regional_pilot_20261028/shim" "$M/out/regional_pilot_20261028/shim"
+    for p in training models data eval utils; do ln -s "$ROOT/$p" "$M/$p"; done
+    "$PY" - "$W/bank_n4_96" <<'EOT'
+import json, sys
+from pathlib import Path
+import numpy as np
+root, rng = Path(sys.argv[1]), np.random.default_rng(330)  # smooth anatomy shared by both scans, noise of its own
+root.mkdir(parents=True); (root / "bank_meta.json").write_text(json.dumps({"made": "mock_shift330.sh"}))
+number = 0
+for split, n in (("train", 72), ("val", 34), ("test", 34)):
+    shared = rng.standard_normal((n, 12, 12, 12), dtype=np.float32).repeat(8, 1).repeat(8, 2).repeat(8, 3)
+    for view, sign in (("t1", 1), ("flair", -1)):
+        np.save(root / f"{split}_{view}.npy", (sign * shared + 0.4 * rng.standard_normal(shared.shape, dtype=np.float32)).astype(np.float16))
+    np.save(root / f"{split}_ids.npy", np.array([f"made{number + i:04d}" for i in range(n)])); number += n
+EOT
+    export PATH=$HOME/miniconda3/envs/monai_env/bin:$PATH S305_BANK=$W/bank_n4_96 S305_STEPS=60 S305_EVERY=20 S305_SAVE=10 S305_REBUILD=20 S305_PAUSE=1
+    A=$R/adni O=$R/adni/stage330/shift/stage305 n=$#
+    setsid bash "$R/stage330/job_shift.sh" 42 "$@" >> "$W/job.log" 2>&1 & pid=$!
+    for i in $(seq 900); do [ "$(ls "$A"/runs/*/model_00020.pt 2> /dev/null | wc -l)" = $n ] && break; kill -0 $pid 2> /dev/null || break; sleep .1; done
+    kill -9 -- "-$pid"; wait $pid 2> /dev/null
+    echo "stopped the job; saves: $(ls "$A"/runs/*/resume.pt | wc -l) of $n; done marks: $(ls "$O"/DONE_* 2> /dev/null | wc -l)"
+    bash "$R/stage330/job_shift.sh" 42 "$@" >> "$W/job.log" 2>&1
+    grep -E "START|done, stopping|JOB" "$W/job.log" | cut -c1-150
+    for l in "$A"/logs/*.log; do echo "$(basename "$l" | cut -d_ -f5) resume lines $(grep -c '^resumed at step' "$l"); $(head -1 "$l" | grep -oE -- '--jitter [0-9.]+ --rotate [0-9.]+')"; done
+    before=$(ls -l --time-style=full-iso "$O/exports" | sha256sum); bash "$R/stage330/job_shift.sh" 42 "$@" | tail -n 1 | cut -c21-
+    [ "$before" = "$(ls -l --time-style=full-iso "$O/exports" | sha256sum)" ] && echo "a third start changes nothing"
+    # a run whose report names other moves is refused
+    one=$(ls -d "$A"/runs/*_"$1"_* | head -1); rm "$O/DONE_$1_s42"; cp "$one/report.json" "$W/report.json"; sed -i 's/"jitter": "1.5"/"jitter": "3.0"/' "$one/report.json"
+    bash "$R/stage330/job_shift.sh" 42 "$1" | tail -n 2 | cut -c1-160; [ ! -e "$O/DONE_$1_s42" ] && echo "refused"; cp "$W/report.json" "$one/report.json"
+    "$PY" - "$O" "$n" <<'EOT'
+import glob, json, sys
+import numpy as np
+o, n = sys.argv[1:]
+bad, curves = [], sorted(glob.glob(f"{o}/curves/*_s42.json"))
+for c in curves:
+    r = json.load(open(c)); codes = []
+    for k in sorted({0, r["stop"], 60}):
+        d = np.load(f"{o}/exports/adni_n4_96_geo16_{r['parcel']}_codebatch_predict0_c32_20k_j1p5_aeenc_scanonly_s42_step{k:05d}.npz")
+        m = json.loads(str(d["meta"])); codes.append(d["code_val"])
+        if m["step"] != k or d["code_train"].shape != (2, 72, 32) or d["code_test"].shape != (2, 34, 32) or not m["bank"].endswith("bank_n4_96"): bad.append((c, k))
+    if any(np.allclose(codes[0], x) for x in codes[1:]): bad.append((c, "trained = untrained"))
+    print(r["parcel"], "stop", r["stop"], "losses", [round(x["heldout_loss"], 3) for x in r["curve"]])
+if len(curves) != int(n): bad.append(f"{len(curves)} curves")
+print("MOCK SHIFT TRAIN", "FAILS " + str(bad) if bad else "PASSES")
+EOT
+elif [ "$WHAT" = score ]; then
+    for x in training models data eval utils; do ln -s "$ROOT/$x" "$M/$x"; done
+    ln -s "$ROOT/out/regional_pilot_20261028" "$M/out/"
+    for f in "$ROOT/$D"/*.py; do ln -s "$f" "$R/"; done
+    for s in 90 187 222 251 260 281 288 305 317; do ln -s "$C/stage$s" "$R/stage$s"; done
+    rmdir "$R/adni/logs" "$R/adni"; "$PY" "$C/stage330/test_shift330.py" world "$R" || exit 1
+    cp "$C"/stage330/{score330.py,shift330.py} "$R/stage330/"; mkdir -p "$R/adni/logs"
+    sed -e 's/^threads 16$/threads 2/' -e 's/^threads 4$/threads 1/' "$C/stage330/job_shift_score.sh" > "$R/stage330/job_shift_score.sh"
+    printf '#!/bin/bash\ncase "$1" in -c) exec %s "$@" ;; esac\nexec %s %s/test_shift330.py driver "$@"\n' "$PY" "$PY" "$C/stage330" > "$W/bin/python"
+    chmod +x "$W/bin/python"; export PATH=$W/bin:$PATH; O=$R/adni/stage330/shift LOG=$R/adni/logs/stage330shift_score.log
+    setsid bash "$R/stage330/job_shift_score.sh" >> "$LOG" 2>&1 & pid=$!
+    while [ "$(find "$O/parts" -name '*.pkl' 2> /dev/null | wc -l)" -lt 4 ]; do sleep 0.1; kill -0 $pid 2> /dev/null || { echo "ended early"; tail -n 3 "$LOG"; exit 1; }; done
+    kill -9 -- "-$pid"; wait $pid 2> /dev/null; echo "killed with $(find "$O/parts" -name '*.pkl' | wc -l) reads saved"
+    bash "$R/stage330/job_shift_score.sh" >> "$LOG" 2>&1
+    echo "second start: $(cat "$O"/logs/read?.log | grep -c ': kept') reads from before, $(cat "$O"/logs/read?.log | grep -c ': read') made"; tail -n 1 "$LOG"
+    tail -n 1 "$LOG" | grep -q 'JOB DONE shift check' && "$PY" "$C/stage330/test_shift330.py" same "$1" "$O/score_shift.json" || exit 1
+    echo "a note on 012_S_3456" >> "$O/logs/more.log"; bash "$R/stage330/job_shift_score.sh" >> "$LOG" 2>&1; tail -n 1 "$LOG" | cut -c21-
+    tail -n 1 "$LOG" | grep -q 'holds a subject ID' || exit 1
+    sed -i 's/^FIRST/ FIRST/' "$R/stage330/shift330.py"; bash "$R/stage330/job_shift_score.sh" >> "$LOG" 2>&1; tail -n 1 "$LOG" | cut -c21-
+    tail -n 1 "$LOG" | grep -q 'shift330.py is not' && echo "MOCK SHIFT SCORE PASSES"
+else
+    H=$W/pc/stage330; mkdir -p "$H"; ln -s "$C/stage305" "$C/stage317" "$W/pc/"; cp "$C"/stage330/{score330.py,shift330.py} "$H/"; cp "$1" "$W/score.json"
+    printf '#!/bin/bash\nexec bash -c "${!#}"\n' > "$W/bin/ssh"
+    cat > "$W/bin/runai" <<'EOT'
+#!/bin/bash
+# training standard submit NAME ... bash -c "cd REPO && bash D/stage330/SCRIPT ARGS >> LOG 2>&1"
+name=$4 cmd=${!#} W=$(cd "$(dirname "$0")/.." && pwd)
+if [ "$name" = burden-s330-shift-01 ] && [ ! -e "$W/refused" ]; then touch "$W/refused"; echo "error: the server is busy"; exit 1; fi
+echo "$name" >> "$W/calls.txt"
+log=$(sed 's/.*>> \([^ ]*\) .*/\1/' <<< "$cmd") args=$(sed 's/.*stage330\/\([^>]*\) >>.*/\1/' <<< "$cmd")
+cd "$(sed 's/^cd \([^ ]*\) .*/\1/' <<< "$cmd")" || exit 1
+A=out/burden_feasibility_20261102/adni O=out/burden_feasibility_20261102/adni/stage330/shift
+mkdir -p $O/logs $O/stage305/{logs,curves}
+set -- $args
+if [ "$1" = job_shift.sh ]; then
+    shift 2
+    for g in "$@"; do
+        n=adni_n4_96_geo16_${g}_codebatch_predict0_c32_20k_j1p5_aeenc_scanonly_s42
+        printf 'step 0 eval\nstep 20000 global 0.1\nDONE\n' > "$A/logs/$n.log"; [ $g = g09 ] && echo "a note on 012_S_3456" >> "$A/logs/$n.log"
+        [ -e "$W/lost" ] && [ $g = g06 ] && { echo "2026-01-01 00:00:00 JOB FAILED: seed 42, parcels g06" >> "$log"; exit 0; }
+        echo "{\"parcel\": \"$g\"}" > "$O/stage305/curves/${g}_s42.json"; echo ok > "$O/stage305/logs/export_${g}_s42.log"; echo 18000 > "$O/stage305/DONE_${g}_s42"
+    done
+    echo "2026-01-01 00:00:00 JOB DONE seed 42, parcels $*" >> "$log"
+else
+    ls $O/stage305 | grep -c '^DONE_' >> "$W/marks_at_scoring.txt"; cp "$W/score.json" "$O/score_shift.json"; echo SCORE > "$O/logs/score.log"
+    echo "2026-01-01 00:00:00 JOB DONE shift check" >> "$log"
+fi
+EOT
+    chmod +x "$W"/bin/*; export PATH=$W/bin:$PATH S330_HOME=$H S330_REPO=$M S330_POLL=1
+    bash -c "$(cat $C/stage330/wait_shift330.sh)" wait_shift330.sh > "$W/wait1.log" 2>&1; cut -c1-200 "$W/wait1.log" | head -14
+    [ "$(tr '\n' ' ' < "$W/calls.txt")" = "burden-s330-shift-00 burden-s330-shift-01 burden-s330-shift-02 burden-s330-shift-03 burden-s330-shiftscore " ] && [ "$(cat "$W/marks_at_scoring.txt")" = 16 ] \
+        && grep -q 'could not submit burden-s330-shift-01 (error: the server is busy)' "$W/wait1.log" && [ -s "$H/score_shift.json" ] && [ "$(ls "$H/shift/curves" | wc -l)" = 16 ] \
+        && [ "$(ls "$H/shift/logs" | grep -c adni_n4_96)" = 15 ] && grep -q 'not copied (looks like a subject ID on 1 lines): logs/adni_n4_96_geo16_g09' "$W/wait1.log" \
+        && [ -z "$(ls -d "$H"/back.* 2> /dev/null)" ] && grep -q '^NOT READ: a gate fails' "$H/rules_shift.txt" && echo "MOCK SHIFT WAIT PASSES"
+    bash -c "$(cat $C/stage330/wait_shift330.sh)" wait_shift330.sh > "$W/wait2.log" 2>&1; [ "$(wc -l < "$W/calls.txt")" = 5 ] && echo "started again: nothing submitted twice"
+    rm -r "$R/adni/stage330" "$H/submitted_shift.txt" "$R"/adni/logs/*; touch "$W/lost"
+    bash -c "$(cat $C/stage330/wait_shift330.sh)" wait_shift330.sh > "$W/wait3.log" 2>&1; status=$?
+    tail -n 2 "$W/wait3.log" | cut -c1-160; [ $status = 1 ] && grep -q 'nothing scored' "$W/wait3.log" && ! tail -n 1 "$W/calls.txt" | grep -q score && echo "MOCK SHIFT WAIT failure PASSES"
+fi

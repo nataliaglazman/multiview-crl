@@ -1,0 +1,1 @@
+same 5778 | contrastive runs 14165 s, 0.22 s a step; an autoencoder with a second look needs about 7569 s

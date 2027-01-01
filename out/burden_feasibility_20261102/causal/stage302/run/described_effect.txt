@@ -1,0 +1,7 @@
+Rung A: image effect of the own parts (stage 278's measure)
+settings: {"brain": 1.0, "ventricle": 1.0, "burden": 1.0, "thickness": 1.0, "temporal": 1.0, "lr": 1.0, "sulcal": 1.0} radius None T1 value 0.4; 120 test subjects
+G2: a move of zero changes the scan by at most 0.0e+00; fewest subjects kept 120
+part        E T1      E FLAIR   E (smaller)   N T1    N FLAIR   peak T1 / FLAIR   kept
+spot            0.09      0.23        0.09       36       35     0.08 / 0.13      120
+burden          0.89      2.21        0.89      208      208     0.08 / 0.14      120
+the spot's own part against burden's: 0.10 (stage 283's bank L: 0.43)

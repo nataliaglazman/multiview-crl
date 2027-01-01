@@ -1,0 +1,62 @@
+tied True memo 1.5 own 1.0 seed 1
+   untouched 0      agreement 0.160  64 directions 0.126  reading 0.197
+   trip 0.1         agreement 0.207  64 directions 0.134  reading 0.195
+   trip 0.25        agreement 0.264  64 directions 0.145  reading 0.189
+   trip 0.5         agreement 0.337  64 directions 0.155  reading 0.184
+   trip 1           agreement 0.430  64 directions 0.160  reading 0.174
+   trip 2           agreement 0.523  64 directions 0.162  reading 0.159
+   trip 4           agreement 0.607  64 directions 0.160  reading 0.146
+   loud 0.25        agreement 0.195  64 directions 0.112  reading 0.182
+   loud 0.5         agreement 0.216  64 directions 0.107  reading 0.173
+   loud 1           agreement 0.244  64 directions 0.101  reading 0.158
+   loud 2           agreement 0.274  64 directions 0.093  reading 0.147
+   loud 4           agreement 0.297  64 directions 0.087  reading 0.142
+   loud 8           agreement 0.302  64 directions 0.082  reading 0.129
+   loud 16          agreement 0.286  64 directions 0.101  reading 0.112
+   agree 256        agreement 0.205  64 directions 0.134  reading 0.186
+   agree 128        agreement 0.263  64 directions 0.143  reading 0.180
+   agree 64         agreement 0.326  64 directions 0.135  reading 0.168
+   agree 32         agreement 0.411  64 directions 0.368  reading 0.134
+   agree 16         agreement 0.522  64 directions 0.518  reading 0.089
+   strong 256       agreement 0.171  64 directions 0.121  reading 0.187
+   strong 128       agreement 0.182  64 directions 0.111  reading 0.174
+   strong 64        agreement 0.201  64 directions 0.087  reading 0.150
+   strong 32        agreement 0.249  64 directions 0.182  reading 0.118
+   strong 16        agreement 0.279  64 directions 0.253  reading 0.082
+   random 256       agreement 0.121  64 directions 0.092  reading 0.164
+   random 128       agreement 0.086  64 directions 0.055  reading 0.124
+   random 64        agreement 0.048  64 directions 0.023  reading 0.082
+     lam [1.7783 1.7783]
+   naive trip 1     agreement 0.372  64 directions 0.167  reading 0.184
+     lam naive [0.5623 0.5623]
+tied False memo 0.6 own 1.0 seed 1
+   untouched 0      agreement 0.157  64 directions 0.114  reading 0.266
+   trip 0.1         agreement 0.216  64 directions 0.129  reading 0.246
+   trip 0.25        agreement 0.289  64 directions 0.144  reading 0.228
+   trip 0.5         agreement 0.375  64 directions 0.159  reading 0.210
+   trip 1           agreement 0.471  64 directions 0.166  reading 0.189
+   trip 2           agreement 0.562  64 directions 0.165  reading 0.169
+   trip 4           agreement 0.651  64 directions 0.163  reading 0.142
+   loud 0.25        agreement 0.195  64 directions 0.108  reading 0.224
+   loud 0.5         agreement 0.217  64 directions 0.104  reading 0.207
+   loud 1           agreement 0.247  64 directions 0.100  reading 0.188
+   loud 2           agreement 0.279  64 directions 0.097  reading 0.162
+   loud 4           agreement 0.309  64 directions 0.092  reading 0.143
+   loud 8           agreement 0.327  64 directions 0.084  reading 0.117
+   loud 16          agreement 0.327  64 directions 0.099  reading 0.094
+   agree 256        agreement 0.175  64 directions 0.117  reading 0.241
+   agree 128        agreement 0.208  64 directions 0.126  reading 0.213
+   agree 64         agreement 0.288  64 directions 0.132  reading 0.184
+   agree 32         agreement 0.402  64 directions 0.384  reading 0.117
+   agree 16         agreement 0.533  64 directions 0.533  reading 0.065
+   strong 256       agreement 0.162  64 directions 0.113  reading 0.253
+   strong 128       agreement 0.169  64 directions 0.111  reading 0.208
+   strong 64        agreement 0.201  64 directions 0.086  reading 0.150
+   strong 32        agreement 0.253  64 directions 0.189  reading 0.103
+   strong 16        agreement 0.304  64 directions 0.278  reading 0.066
+   random 256       agreement 0.098  64 directions 0.071  reading 0.230
+   random 128       agreement 0.059  64 directions 0.040  reading 0.175
+   random 64        agreement 0.032  64 directions 0.015  reading 0.121
+     lam [1.7783 1.7783]
+   naive trip 1     agreement 0.471  64 directions 0.166  reading 0.189
+     lam naive [1.7783 1.7783]

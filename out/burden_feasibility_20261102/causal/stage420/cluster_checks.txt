@@ -1,0 +1,15 @@
+check $A/stage384/local/gram_Sf.npz 421007405a13
+check $A/stage384/local/gram_Uf.npz 2a4d6205786a
+check $A/stage415/parts/me42.npz d3f10ef630ea
+check $A/stage415/bias_run/bias/me1_0_side.npz 0ac007ca15fe
+check $A/stage415/bias_run/bias/me2_0_side.npz 784da6b0e07e
+check $A/stage415/bias_run/bias/me42_0_side.npz d1b7f1416549
+check $A/stage415/bias_run/bias/qe1_0_side.npz 8b21eb56a030
+check $A/stage415/bias_run/bias/qe2_0_side.npz 6cea8eb2b395
+check $A/stage415/bias_run/bias/qe42_0_side.npz 603003a2e728
+check $A/stage415/bias_run/bias/se1_0_side.npz 3cf51dbe36c8
+check $A/stage415/bias_run/bias/se2_0_side.npz e1efb51d5807
+check $A/stage415/bias_run/bias/se42_0_side.npz 28db44e0ee08
+check $A/stage415/exports/adni_n4_96_codebatch_predict0_small256w4_c512_20k_j1p5_aeenc_scanonly_s1_step20000.npz 4e1440a65ce2
+check $A/stage415/exports/adni_n4_96_codebatch_predict0_small256w4_c512_20k_j1p5_aeenc_scanonly_s2_step20000.npz 68434f85f7c0
+check $A/stage415/exports/adni_n4_96_codebatch_predict0_small256w4_c512_20k_j1p5_aeenc_scanonly_s42_step20000.npz bf05f410c945

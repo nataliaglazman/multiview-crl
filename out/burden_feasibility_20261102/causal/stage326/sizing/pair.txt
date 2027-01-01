@@ -1,0 +1,10 @@
+holds, seed 6: the region alone 0.58, with one other 0.65, with all 15 others 0.68
+holds, seed 7: the region alone 0.30, with one other 0.61, with all 15 others 0.59
+holds, seed 8: the region alone 0.68, with one other 0.71, with all 15 others 0.71
+holds, seed 9: the region alone 0.42, with one other 0.59, with all 15 others 0.64
+holds, seed 10: the region alone 0.63, with one other 0.71, with all 15 others 0.71
+lost, seed 6: the region alone -0.01, with one other 0.07, with all 15 others 0.01
+lost, seed 7: the region alone 0.00, with one other 0.28, with all 15 others 0.29
+lost, seed 8: the region alone -0.01, with one other 0.02, with all 15 others 0.12
+lost, seed 9: the region alone -0.00, with one other 0.18, with all 15 others 0.13
+lost, seed 10: the region alone -0.01, with one other 0.15, with all 15 others 0.21

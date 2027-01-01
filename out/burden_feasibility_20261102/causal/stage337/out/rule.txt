@@ -1,0 +1,250 @@
+Gates (largest distance): nothing adjusted 0.0e+00, two codes of one run 0.0e+00, stage 328's summary 0.0e+00: PASS
+Bias with nothing adjusted 0.630, 84 measures. Gain [95% interval] (range over run pairs): word
+
+BIAS LEFT, 84 measures
+  512 contrastive                  one 0.340, same scan twice 0.330, two scans 0.328, both scans of one run 0.332
+        copy gain      +0.010 [+0.008, +0.012] (+0.008 to +0.010): unclear
+        new-scan gain  +0.002 [-0.002, +0.006] (+0.001 to +0.003): no
+        whole gain     +0.012 [+0.008, +0.016] (+0.011 to +0.014): yes
+  512 autoencoder, own stop        one 0.403, same scan twice 0.391, two scans 0.372, both scans of one run 0.374
+        copy gain      +0.011 [+0.009, +0.014] (+0.008 to +0.013): yes
+        new-scan gain  +0.020 [+0.012, +0.028] (+0.018 to +0.022): yes
+        whole gain     +0.031 [+0.022, +0.040] (+0.030 to +0.033): yes
+  512 autoencoder, partner's step  one 0.373, same scan twice 0.366, two scans 0.340, both scans of one run 0.340
+        copy gain      +0.007 [+0.006, +0.009] (+0.006 to +0.008): no
+        new-scan gain  +0.026 [+0.020, +0.031] (+0.025 to +0.027): yes
+        whole gain     +0.033 [+0.027, +0.039] (+0.032 to +0.034): yes
+      RULE 1: THE SECOND SCAN BRINGS NEW CONTENT
+  256 contrastive                  one 0.344, same scan twice 0.330, two scans 0.329, both scans of one run 0.334
+        copy gain      +0.014 [+0.011, +0.018] (+0.012 to +0.017): yes
+        new-scan gain  +0.001 [-0.002, +0.005] (-0.000 to +0.003): no
+        whole gain     +0.016 [+0.011, +0.020] (+0.014 to +0.018): yes
+  256 autoencoder, own stop        one 0.397, same scan twice 0.386, two scans 0.365, both scans of one run 0.365
+        copy gain      +0.011 [+0.009, +0.014] (+0.010 to +0.011): yes
+        new-scan gain  +0.021 [+0.012, +0.029] (+0.019 to +0.022): yes
+        whole gain     +0.032 [+0.022, +0.041] (+0.031 to +0.032): yes
+  256 autoencoder, partner's step  one 0.376, same scan twice 0.366, two scans 0.342, both scans of one run 0.342
+        copy gain      +0.010 [+0.008, +0.012] (+0.009 to +0.011): unclear
+        new-scan gain  +0.024 [+0.017, +0.031] (+0.023 to +0.025): yes
+        whole gain     +0.034 [+0.026, +0.042] (+0.031 to +0.035): yes
+  128 contrastive                  one 0.349, same scan twice 0.337, two scans 0.335, both scans of one run 0.338
+        copy gain      +0.012 [+0.009, +0.015] (+0.010 to +0.014): yes
+        new-scan gain  +0.002 [-0.001, +0.006] (-0.000 to +0.005): no
+        whole gain     +0.014 [+0.010, +0.020] (+0.014 to +0.015): yes
+  128 autoencoder, own stop        one 0.407, same scan twice 0.392, two scans 0.370, both scans of one run 0.370
+        copy gain      +0.015 [+0.012, +0.018] (+0.012 to +0.017): yes
+        new-scan gain  +0.022 [+0.013, +0.030] (+0.019 to +0.024): yes
+        whole gain     +0.037 [+0.027, +0.048] (+0.036 to +0.038): yes
+  128 autoencoder, partner's step  one 0.388, same scan twice 0.376, two scans 0.351, both scans of one run 0.351
+        copy gain      +0.012 [+0.010, +0.014] (+0.012 to +0.012): yes
+        new-scan gain  +0.025 [+0.018, +0.033] (+0.024 to +0.026): yes
+        whole gain     +0.037 [+0.029, +0.045] (+0.036 to +0.037): yes
+   64 contrastive                  one 0.371, same scan twice 0.351, two scans 0.351, both scans of one run 0.360
+        copy gain      +0.020 [+0.016, +0.024] (+0.019 to +0.020): yes
+        new-scan gain  +0.000 [-0.004, +0.004] (-0.001 to +0.002): no
+        whole gain     +0.020 [+0.015, +0.026] (+0.019 to +0.022): yes
+   64 autoencoder, own stop        one 0.420, same scan twice 0.406, two scans 0.382, both scans of one run 0.383
+        copy gain      +0.015 [+0.011, +0.019] (+0.013 to +0.017): yes
+        new-scan gain  +0.023 [+0.015, +0.032] (+0.020 to +0.026): yes
+        whole gain     +0.038 [+0.028, +0.050] (+0.037 to +0.039): yes
+   64 autoencoder, partner's step  one 0.407, same scan twice 0.392, two scans 0.370, both scans of one run 0.371
+        copy gain      +0.014 [+0.010, +0.019] (+0.014 to +0.014): yes
+        new-scan gain  +0.022 [+0.015, +0.029] (+0.021 to +0.024): yes
+        whole gain     +0.036 [+0.027, +0.047] (+0.034 to +0.038): yes
+  512 catch-up, own stop: copy gain +0.002 [-0.001, +0.004] (-0.002 to +0.005): no; new-scan gain +0.018 [+0.009, +0.027] (+0.015 to +0.021): yes; whole gain +0.020 [+0.011, +0.028] (+0.016 to +0.022): yes: from the second scan itself
+  512 catch-up, partner's step: copy gain -0.002 [-0.004, -0.001] (-0.004 to +0.000): no; new-scan gain +0.024 [+0.017, +0.031] (+0.022 to +0.026): yes; whole gain +0.021 [+0.015, +0.028] (+0.019 to +0.023): yes: RULE 2: FROM THE SECOND SCAN ITSELF
+  256 catch-up, own stop: copy gain -0.003 [-0.006, -0.001] (-0.007 to -0.001): no; new-scan gain +0.019 [+0.011, +0.028] (+0.016 to +0.022): yes; whole gain +0.016 [+0.008, +0.025] (+0.013 to +0.018): yes: from the second scan itself
+  256 catch-up, partner's step: copy gain -0.005 [-0.007, -0.002] (-0.008 to -0.001): no; new-scan gain +0.023 [+0.015, +0.031] (+0.020 to +0.025): yes; whole gain +0.018 [+0.012, +0.025] (+0.013 to +0.021): yes: from the second scan itself
+  128 catch-up, own stop: copy gain +0.003 [+0.000, +0.006] (-0.002 to +0.007): no; new-scan gain +0.020 [+0.012, +0.028] (+0.014 to +0.025): yes; whole gain +0.023 [+0.015, +0.031] (+0.021 to +0.025): yes: from the second scan itself
+  128 catch-up, partner's step: copy gain -0.000 [-0.003, +0.003] (-0.002 to +0.002): no; new-scan gain +0.023 [+0.015, +0.030] (+0.019 to +0.026): yes; whole gain +0.022 [+0.016, +0.029] (+0.021 to +0.024): yes: from the second scan itself
+   64 catch-up, own stop: copy gain -0.005 [-0.008, -0.002] (-0.008 to -0.002): no; new-scan gain +0.023 [+0.015, +0.031] (+0.018 to +0.027): yes; whole gain +0.018 [+0.009, +0.028] (+0.015 to +0.021): yes: from the second scan itself
+   64 catch-up, partner's step: copy gain -0.006 [-0.009, -0.002] (-0.007 to -0.004): no; new-scan gain +0.022 [+0.015, +0.028] (+0.019 to +0.025): yes; whole gain +0.016 [+0.009, +0.023] (+0.012 to +0.020): yes: from the second scan itself
+  RULE 2 over the widths, partner's step: STEADY
+
+UNREAD SHARE, 1 minus R2 (no word is a rule), 84 measures (beside)
+  512 contrastive                  one 0.584, same scan twice 0.577, two scans 0.583, both scans of one run 0.590
+        copy gain      +0.007 [+0.003, +0.011] (+0.006 to +0.007): unclear
+        new-scan gain  -0.006 [-0.014, +0.002] (-0.008 to -0.004): no
+        whole gain     +0.000 [-0.008, +0.010] (-0.001 to +0.002): no
+  512 autoencoder, own stop        one 0.679, same scan twice 0.669, two scans 0.642, both scans of one run 0.644
+        copy gain      +0.011 [+0.008, +0.014] (+0.008 to +0.012): yes
+        new-scan gain  +0.027 [+0.015, +0.038] (+0.024 to +0.030): yes
+        whole gain     +0.038 [+0.026, +0.049] (+0.036 to +0.039): yes
+  512 autoencoder, partner's step  one 0.655, same scan twice 0.647, two scans 0.615, both scans of one run 0.615
+        copy gain      +0.009 [+0.007, +0.010] (+0.007 to +0.010): unclear
+        new-scan gain  +0.031 [+0.024, +0.040] (+0.030 to +0.033): yes
+        whole gain     +0.040 [+0.033, +0.048] (+0.040 to +0.041): yes
+  256 contrastive                  one 0.588, same scan twice 0.575, two scans 0.581, both scans of one run 0.591
+        copy gain      +0.013 [+0.010, +0.016] (+0.010 to +0.016): yes
+        new-scan gain  -0.006 [-0.013, +0.001] (-0.010 to -0.003): no
+        whole gain     +0.007 [+0.000, +0.014] (+0.002 to +0.011): unclear
+  256 autoencoder, own stop        one 0.670, same scan twice 0.658, two scans 0.632, both scans of one run 0.630
+        copy gain      +0.012 [+0.009, +0.014] (+0.009 to +0.014): yes
+        new-scan gain  +0.026 [+0.014, +0.040] (+0.023 to +0.031): yes
+        whole gain     +0.038 [+0.025, +0.051] (+0.037 to +0.040): yes
+  256 autoencoder, partner's step  one 0.649, same scan twice 0.638, two scans 0.606, both scans of one run 0.605
+        copy gain      +0.010 [+0.009, +0.012] (+0.010 to +0.011): yes
+        new-scan gain  +0.032 [+0.024, +0.040] (+0.029 to +0.034): yes
+        whole gain     +0.043 [+0.034, +0.051] (+0.039 to +0.045): yes
+  128 contrastive                  one 0.598, same scan twice 0.587, two scans 0.587, both scans of one run 0.591
+        copy gain      +0.012 [+0.008, +0.014] (+0.009 to +0.016): yes
+        new-scan gain  -0.000 [-0.006, +0.006] (-0.004 to +0.003): no
+        whole gain     +0.011 [+0.005, +0.018] (+0.010 to +0.012): yes
+  128 autoencoder, own stop        one 0.685, same scan twice 0.668, two scans 0.636, both scans of one run 0.638
+        copy gain      +0.017 [+0.013, +0.021] (+0.015 to +0.018): yes
+        new-scan gain  +0.032 [+0.021, +0.042] (+0.030 to +0.034): yes
+        whole gain     +0.049 [+0.037, +0.059] (+0.048 to +0.050): yes
+  128 autoencoder, partner's step  one 0.659, same scan twice 0.647, two scans 0.613, both scans of one run 0.612
+        copy gain      +0.012 [+0.010, +0.015] (+0.012 to +0.013): yes
+        new-scan gain  +0.034 [+0.026, +0.041] (+0.033 to +0.036): yes
+        whole gain     +0.047 [+0.038, +0.054] (+0.046 to +0.048): yes
+   64 contrastive                  one 0.624, same scan twice 0.600, two scans 0.599, both scans of one run 0.611
+        copy gain      +0.024 [+0.020, +0.028] (+0.024 to +0.025): yes
+        new-scan gain  +0.001 [-0.004, +0.006] (+0.001 to +0.002): no
+        whole gain     +0.025 [+0.020, +0.030] (+0.025 to +0.027): yes
+   64 autoencoder, own stop        one 0.701, same scan twice 0.685, two scans 0.650, both scans of one run 0.650
+        copy gain      +0.016 [+0.010, +0.021] (+0.014 to +0.017): yes
+        new-scan gain  +0.035 [+0.024, +0.046] (+0.032 to +0.038): yes
+        whole gain     +0.052 [+0.037, +0.064] (+0.049 to +0.053): yes
+   64 autoencoder, partner's step  one 0.682, same scan twice 0.665, two scans 0.633, both scans of one run 0.634
+        copy gain      +0.016 [+0.011, +0.022] (+0.016 to +0.017): yes
+        new-scan gain  +0.032 [+0.023, +0.041] (+0.029 to +0.035): yes
+        whole gain     +0.049 [+0.038, +0.057] (+0.047 to +0.051): yes
+  512 catch-up, own stop: copy gain +0.004 [-0.001, +0.009] (+0.000 to +0.007): no; new-scan gain +0.033 [+0.020, +0.048] (+0.027 to +0.038): yes; whole gain +0.037 [+0.024, +0.051] (+0.034 to +0.040): yes: from the second scan itself
+  512 catch-up, partner's step: copy gain +0.002 [-0.003, +0.007] (-0.000 to +0.005): no; new-scan gain +0.038 [+0.027, +0.049] (+0.034 to +0.041): yes; whole gain +0.040 [+0.030, +0.050] (+0.038 to +0.041): yes: from the second scan itself
+  256 catch-up, own stop: copy gain -0.001 [-0.006, +0.003] (-0.007 to +0.003): no; new-scan gain +0.033 [+0.019, +0.049] (+0.026 to +0.042): yes; whole gain +0.031 [+0.017, +0.046] (+0.026 to +0.039): yes: from the second scan itself
+  256 catch-up, partner's step: copy gain -0.002 [-0.006, +0.001] (-0.006 to +0.001): no; new-scan gain +0.038 [+0.027, +0.051] (+0.032 to +0.045): yes; whole gain +0.036 [+0.025, +0.047] (+0.028 to +0.043): yes: from the second scan itself
+  128 catch-up, own stop: copy gain +0.005 [+0.001, +0.009] (-0.001 to +0.009): no; new-scan gain +0.033 [+0.020, +0.044] (+0.027 to +0.038): yes; whole gain +0.038 [+0.024, +0.050] (+0.036 to +0.040): yes: from the second scan itself
+  128 catch-up, partner's step: copy gain +0.001 [-0.003, +0.005] (-0.004 to +0.004): no; new-scan gain +0.035 [+0.024, +0.044] (+0.030 to +0.040): yes; whole gain +0.035 [+0.025, +0.045] (+0.034 to +0.038): yes: from the second scan itself
+   64 catch-up, own stop: copy gain -0.008 [-0.013, -0.004] (-0.011 to -0.006): no; new-scan gain +0.034 [+0.022, +0.046] (+0.030 to +0.037): yes; whole gain +0.026 [+0.012, +0.039] (+0.023 to +0.029): yes: from the second scan itself
+   64 catch-up, partner's step: copy gain -0.008 [-0.013, -0.003] (-0.010 to -0.006): no; new-scan gain +0.031 [+0.021, +0.040] (+0.028 to +0.034): yes; whole gain +0.023 [+0.014, +0.032] (+0.020 to +0.026): yes: from the second scan itself
+
+BIAS LEFT, lesion load (beside)
+  512 contrastive                  one 0.292, same scan twice 0.242, two scans 0.238, both scans of one run 0.261
+        copy gain      +0.050 [+0.035, +0.065] (+0.009 to +0.090): yes
+        new-scan gain  +0.004 [-0.015, +0.023] (-0.026 to +0.031): unclear
+        whole gain     +0.053 [+0.032, +0.077] (+0.040 to +0.064): yes
+  512 autoencoder, own stop        one 0.451, same scan twice 0.422, two scans 0.343, both scans of one run 0.339
+        copy gain      +0.029 [+0.019, +0.039] (+0.016 to +0.040): yes
+        new-scan gain  +0.079 [+0.049, +0.106] (+0.077 to +0.082): yes
+        whole gain     +0.107 [+0.073, +0.143] (+0.093 to +0.122): yes
+  512 autoencoder, partner's step  one 0.389, same scan twice 0.351, two scans 0.275, both scans of one run 0.270
+        copy gain      +0.039 [+0.028, +0.050] (+0.029 to +0.056): yes
+        new-scan gain  +0.076 [+0.050, +0.103] (+0.058 to +0.094): yes
+        whole gain     +0.115 [+0.085, +0.146] (+0.104 to +0.124): yes
+  256 contrastive                  one 0.300, same scan twice 0.225, two scans 0.224, both scans of one run 0.260
+        copy gain      +0.075 [+0.056, +0.094] (+0.034 to +0.105): yes
+        new-scan gain  +0.001 [-0.015, +0.017] (-0.012 to +0.015): unclear
+        whole gain     +0.076 [+0.055, +0.100] (+0.049 to +0.093): yes
+  256 autoencoder, own stop        one 0.446, same scan twice 0.413, two scans 0.322, both scans of one run 0.320
+        copy gain      +0.033 [+0.021, +0.046] (+0.010 to +0.046): yes
+        new-scan gain  +0.092 [+0.057, +0.125] (+0.086 to +0.101): yes
+        whole gain     +0.125 [+0.087, +0.167] (+0.111 to +0.132): yes
+  256 autoencoder, partner's step  one 0.399, same scan twice 0.364, two scans 0.281, both scans of one run 0.282
+        copy gain      +0.035 [+0.024, +0.046] (+0.024 to +0.051): yes
+        new-scan gain  +0.083 [+0.057, +0.111] (+0.073 to +0.097): yes
+        whole gain     +0.118 [+0.088, +0.150] (+0.109 to +0.124): yes
+  128 contrastive                  one 0.312, same scan twice 0.241, two scans 0.244, both scans of one run 0.263
+        copy gain      +0.072 [+0.053, +0.091] (+0.062 to +0.077): yes
+        new-scan gain  -0.004 [-0.020, +0.013] (-0.005 to -0.002): unclear
+        whole gain     +0.068 [+0.046, +0.092] (+0.060 to +0.072): yes
+  128 autoencoder, own stop        one 0.426, same scan twice 0.405, two scans 0.305, both scans of one run 0.301
+        copy gain      +0.022 [+0.009, +0.034] (+0.006 to +0.033): yes
+        new-scan gain  +0.100 [+0.071, +0.132] (+0.080 to +0.124): yes
+        whole gain     +0.121 [+0.088, +0.160] (+0.112 to +0.129): yes
+  128 autoencoder, partner's step  one 0.379, same scan twice 0.356, two scans 0.255, both scans of one run 0.254
+        copy gain      +0.023 [+0.012, +0.035] (+0.017 to +0.032): yes
+        new-scan gain  +0.101 [+0.071, +0.132] (+0.084 to +0.112): yes
+        whole gain     +0.124 [+0.092, +0.157] (+0.116 to +0.129): yes
+   64 contrastive                  one 0.332, same scan twice 0.269, two scans 0.269, both scans of one run 0.294
+        copy gain      +0.062 [+0.041, +0.084] (+0.050 to +0.085): yes
+        new-scan gain  -0.000 [-0.015, +0.015] (-0.004 to +0.002): unclear
+        whole gain     +0.062 [+0.040, +0.086] (+0.052 to +0.081): yes
+   64 autoencoder, own stop        one 0.441, same scan twice 0.396, two scans 0.323, both scans of one run 0.325
+        copy gain      +0.045 [+0.028, +0.063] (+0.043 to +0.047): yes
+        new-scan gain  +0.073 [+0.043, +0.104] (+0.068 to +0.080): yes
+        whole gain     +0.118 [+0.087, +0.153] (+0.112 to +0.123): yes
+   64 autoencoder, partner's step  one 0.418, same scan twice 0.377, two scans 0.312, both scans of one run 0.314
+        copy gain      +0.041 [+0.027, +0.056] (+0.024 to +0.053): yes
+        new-scan gain  +0.065 [+0.040, +0.092] (+0.054 to +0.082): yes
+        whole gain     +0.106 [+0.076, +0.140] (+0.106 to +0.107): yes
+  512 catch-up, own stop: copy gain -0.021 [-0.036, -0.007] (-0.074 to +0.031): no; new-scan gain +0.075 [+0.040, +0.109] (+0.046 to +0.108): yes; whole gain +0.054 [+0.020, +0.086] (+0.029 to +0.082): yes: from the second scan itself
+  512 catch-up, partner's step: copy gain -0.011 [-0.025, +0.001] (-0.061 to +0.048): no; new-scan gain +0.072 [+0.044, +0.102] (+0.027 to +0.120): yes; whole gain +0.061 [+0.034, +0.088] (+0.040 to +0.085): yes: from the second scan itself
+  256 catch-up, own stop: copy gain -0.042 [-0.060, -0.024] (-0.096 to +0.012): no; new-scan gain +0.090 [+0.054, +0.126] (+0.071 to +0.114): yes; whole gain +0.048 [+0.016, +0.084] (+0.018 to +0.083): yes: from the second scan itself
+  256 catch-up, partner's step: copy gain -0.040 [-0.056, -0.025] (-0.082 to +0.017): no; new-scan gain +0.082 [+0.053, +0.113] (+0.058 to +0.110): yes; whole gain +0.042 [+0.016, +0.069] (+0.016 to +0.075): yes: from the second scan itself
+  128 catch-up, own stop: copy gain -0.050 [-0.069, -0.031] (-0.071 to -0.030): no; new-scan gain +0.103 [+0.070, +0.138] (+0.082 to +0.129): yes; whole gain +0.054 [+0.023, +0.087] (+0.041 to +0.069): yes: from the second scan itself
+  128 catch-up, partner's step: copy gain -0.049 [-0.068, -0.029] (-0.059 to -0.031): no; new-scan gain +0.104 [+0.072, +0.136] (+0.086 to +0.117): yes; whole gain +0.056 [+0.030, +0.084] (+0.044 to +0.069): yes: from the second scan itself
+   64 catch-up, own stop: copy gain -0.018 [-0.038, +0.002] (-0.042 to -0.003): no; new-scan gain +0.073 [+0.041, +0.107] (+0.066 to +0.084): yes; whole gain +0.055 [+0.023, +0.088] (+0.030 to +0.071): yes: from the second scan itself
+   64 catch-up, partner's step: copy gain -0.021 [-0.039, -0.003] (-0.061 to +0.002): no; new-scan gain +0.065 [+0.039, +0.095] (+0.052 to +0.086): yes; whole gain +0.044 [+0.013, +0.075] (+0.025 to +0.054): yes: from the second scan itself
+
+UNREAD SHARE, 1 minus R2 (no word is a rule), lesion load (beside)
+  512 contrastive                  one 0.497, same scan twice 0.422, two scans 0.410, both scans of one run 0.445
+        copy gain      +0.075 [+0.051, +0.102] (+0.021 to +0.140): yes
+        new-scan gain  +0.012 [-0.024, +0.046] (-0.053 to +0.070): unclear
+        whole gain     +0.087 [+0.047, +0.124] (+0.082 to +0.091): yes
+  512 autoencoder, own stop        one 0.743, same scan twice 0.701, two scans 0.582, both scans of one run 0.567
+        copy gain      +0.042 [+0.012, +0.066] (+0.023 to +0.052): yes
+        new-scan gain  +0.119 [+0.073, +0.168] (+0.106 to +0.134): yes
+        whole gain     +0.161 [+0.107, +0.215] (+0.139 to +0.185): yes
+  512 autoencoder, partner's step  one 0.664, same scan twice 0.610, two scans 0.498, both scans of one run 0.492
+        copy gain      +0.053 [+0.035, +0.073] (+0.033 to +0.080): yes
+        new-scan gain  +0.113 [+0.065, +0.157] (+0.085 to +0.132): yes
+        whole gain     +0.166 [+0.121, +0.214] (+0.154 to +0.179): yes
+  256 contrastive                  one 0.503, same scan twice 0.393, two scans 0.402, both scans of one run 0.463
+        copy gain      +0.110 [+0.083, +0.142] (+0.052 to +0.165): yes
+        new-scan gain  -0.009 [-0.037, +0.018] (-0.030 to +0.012): unclear
+        whole gain     +0.101 [+0.066, +0.136] (+0.043 to +0.136): yes
+  256 autoencoder, own stop        one 0.742, same scan twice 0.691, two scans 0.558, both scans of one run 0.544
+        copy gain      +0.051 [+0.030, +0.075] (+0.010 to +0.081): yes
+        new-scan gain  +0.134 [+0.083, +0.182] (+0.113 to +0.156): yes
+        whole gain     +0.185 [+0.130, +0.242] (+0.166 to +0.194): yes
+  256 autoencoder, partner's step  one 0.667, same scan twice 0.620, two scans 0.477, both scans of one run 0.482
+        copy gain      +0.047 [+0.030, +0.065] (+0.031 to +0.072): yes
+        new-scan gain  +0.143 [+0.099, +0.191] (+0.126 to +0.164): yes
+        whole gain     +0.190 [+0.139, +0.241] (+0.178 to +0.198): yes
+  128 contrastive                  one 0.522, same scan twice 0.418, two scans 0.445, both scans of one run 0.475
+        copy gain      +0.104 [+0.076, +0.136] (+0.080 to +0.127): yes
+        new-scan gain  -0.028 [-0.058, +0.003] (-0.036 to -0.022): no
+        whole gain     +0.077 [+0.043, +0.113] (+0.058 to +0.091): yes
+  128 autoencoder, own stop        one 0.698, same scan twice 0.667, two scans 0.509, both scans of one run 0.502
+        copy gain      +0.031 [+0.011, +0.050] (+0.004 to +0.060): yes
+        new-scan gain  +0.158 [+0.109, +0.214] (+0.113 to +0.195): yes
+        whole gain     +0.189 [+0.137, +0.249] (+0.173 to +0.198): yes
+  128 autoencoder, partner's step  one 0.610, same scan twice 0.576, two scans 0.402, both scans of one run 0.400
+        copy gain      +0.034 [+0.015, +0.054] (+0.018 to +0.046): yes
+        new-scan gain  +0.174 [+0.129, +0.224] (+0.152 to +0.195): yes
+        whole gain     +0.208 [+0.160, +0.261] (+0.198 to +0.213): yes
+   64 contrastive                  one 0.539, same scan twice 0.445, two scans 0.451, both scans of one run 0.494
+        copy gain      +0.095 [+0.067, +0.125] (+0.070 to +0.135): yes
+        new-scan gain  -0.006 [-0.026, +0.015] (-0.017 to +0.001): unclear
+        whole gain     +0.089 [+0.059, +0.120] (+0.068 to +0.118): yes
+   64 autoencoder, own stop        one 0.715, same scan twice 0.647, two scans 0.532, both scans of one run 0.534
+        copy gain      +0.068 [+0.037, +0.099] (+0.064 to +0.073): yes
+        new-scan gain  +0.115 [+0.069, +0.161] (+0.106 to +0.122): yes
+        whole gain     +0.183 [+0.135, +0.234] (+0.173 to +0.195): yes
+   64 autoencoder, partner's step  one 0.670, same scan twice 0.606, two scans 0.492, both scans of one run 0.493
+        copy gain      +0.063 [+0.038, +0.087] (+0.031 to +0.083): yes
+        new-scan gain  +0.115 [+0.073, +0.156] (+0.092 to +0.155): yes
+        whole gain     +0.178 [+0.132, +0.226] (+0.172 to +0.186): yes
+  512 catch-up, own stop: copy gain -0.033 [-0.077, +0.001] (-0.117 to +0.031): no; new-scan gain +0.107 [+0.052, +0.167] (+0.036 to +0.187): yes; whole gain +0.074 [+0.013, +0.133] (+0.048 to +0.103): yes: from the second scan itself
+  512 catch-up, partner's step: copy gain -0.021 [-0.050, +0.002] (-0.107 to +0.059): no; new-scan gain +0.101 [+0.049, +0.154] (+0.015 to +0.185): yes; whole gain +0.079 [+0.030, +0.133] (+0.063 to +0.097): yes: from the second scan itself
+  256 catch-up, own stop: copy gain -0.059 [-0.095, -0.026] (-0.155 to +0.029): no; new-scan gain +0.142 [+0.086, +0.196] (+0.101 to +0.185): yes; whole gain +0.084 [+0.027, +0.138] (+0.030 to +0.151): yes: from the second scan itself
+  256 catch-up, partner's step: copy gain -0.062 [-0.095, -0.035] (-0.134 to +0.020): no; new-scan gain +0.152 [+0.104, +0.208] (+0.114 to +0.193): yes; whole gain +0.089 [+0.041, +0.140] (+0.042 to +0.155): yes: from the second scan itself
+  128 catch-up, own stop: copy gain -0.073 [-0.110, -0.041] (-0.123 to -0.019): no; new-scan gain +0.185 [+0.130, +0.247] (+0.135 to +0.231): yes; whole gain +0.112 [+0.061, +0.167] (+0.083 to +0.140): yes: from the second scan itself
+  128 catch-up, partner's step: copy gain -0.070 [-0.105, -0.040] (-0.108 to -0.034): no; new-scan gain +0.201 [+0.152, +0.258] (+0.174 to +0.231): yes; whole gain +0.131 [+0.084, +0.183] (+0.108 to +0.155): yes: from the second scan itself
+   64 catch-up, own stop: copy gain -0.027 [-0.065, +0.010] (-0.071 to +0.003): no; new-scan gain +0.121 [+0.070, +0.174] (+0.105 to +0.139): yes; whole gain +0.094 [+0.043, +0.142] (+0.056 to +0.127): yes: from the second scan itself
+   64 catch-up, partner's step: copy gain -0.031 [-0.063, +0.000] (-0.104 to +0.013): no; new-scan gain +0.121 [+0.076, +0.165] (+0.091 to +0.172): yes; whole gain +0.089 [+0.037, +0.140] (+0.055 to +0.118): yes: from the second scan itself
+
+Bias, 84 measures, by scan
+  R1     T1 0.341, FLAIR 0.340, T1T1 0.329, FLFL 0.332, T1FL 0.328, FLT1 0.328
+  P1     T1 0.410, FLAIR 0.395, T1T1 0.398, FLFL 0.385, T1FL 0.372, FLT1 0.371
+  P1t    T1 0.376, FLAIR 0.370, T1T1 0.368, FLFL 0.363, T1FL 0.340, FLT1 0.340
+  R256   T1 0.345, FLAIR 0.343, T1T1 0.329, FLFL 0.330, T1FL 0.328, FLT1 0.329
+  P256   T1 0.402, FLAIR 0.391, T1T1 0.387, FLFL 0.384, T1FL 0.365, FLT1 0.365
+  P256t  T1 0.375, FLAIR 0.376, T1T1 0.365, FLFL 0.367, T1FL 0.342, FLT1 0.342
+  R128   T1 0.346, FLAIR 0.351, T1T1 0.334, FLFL 0.340, T1FL 0.335, FLT1 0.334
+  P128   T1 0.415, FLAIR 0.398, T1T1 0.400, FLFL 0.384, T1FL 0.370, FLT1 0.370
+  P128t  T1 0.390, FLAIR 0.386, T1T1 0.378, FLFL 0.374, T1FL 0.351, FLT1 0.351
+  R64    T1 0.368, FLAIR 0.374, T1T1 0.345, FLFL 0.357, T1FL 0.350, FLT1 0.351
+  P64    T1 0.425, FLAIR 0.415, T1T1 0.411, FLFL 0.400, T1FL 0.382, FLT1 0.383
+  P64t   T1 0.407, FLAIR 0.406, T1T1 0.392, FLFL 0.392, T1FL 0.371, FLT1 0.370

@@ -1,0 +1,18 @@
+2026-12-26 18:21:19 JOB DONE arm F16, seed 42, regions g05 g11
+stopped the job; saves 2 of 2; done marks 0
+2026-12-26 18:21:19 START stage 352, seed 42, regions g05 g11 on sie114-u-pc; gpu NVIDIA GeForce RTX 3090, 24576 MiB
+2026-12-26 18:21:48 START stage 352, seed 42, regions g05 g11 on sie114-u-pc; gpu NVIDIA GeForce RTX 3090, 24576 MiB
+2026-12-26 18:22:59 F16 g05 s42: done, own best step and its partner's: 100 100
+2026-12-26 18:23:02 F16 g11 s42: done, own best step and its partner's: 100 100
+2026-12-26 18:23:02 JOB DONE arm F16, seed 42, regions g05 g11
+resume lines 2
+JOB DONE arm F16, seed 42, regions g05 g11
+a third start changes nothing
+F16 g05 s42: the two runs differ in more than the loss: {'jitter': ('3.0', '6.0')}, seed 42, recon only True and False
+refused
+F16 g05 s42: the two runs do not start as the same network: held-out matching loss 5.2237 and 9.9000
+refused
+JOB DONE arm F16, seed 42, regions g05
+g05 own 100 partner 100 held-out {'0': 0.6556848042151507, '20': 0.6539515940582051, '40': 0.6465027367367464, '60': 0.6428380257943097, '80': 0.6401361419874079, '100': 0.638055096654331} training {'first': 0.654, 'last': 0.643} start [5.223690032958984, 5.223690032958984]
+g11 own 100 partner 100 held-out {'0': 0.7048324030988357, '20': 0.7035867747138528, '40': 0.7009954803130206, '60': 0.6982828816946816, '80': 0.6946887058370254, '100': 0.6917795381125282} training {'first': 0.692, 'last': 0.687} start [5.888546943664551, 5.888546943664551]
+MOCK TRAIN 352 PASSES

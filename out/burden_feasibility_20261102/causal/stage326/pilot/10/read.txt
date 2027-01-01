@@ -1,0 +1,26 @@
+Stage 326, the pilot below 40%, at its end: E's network, whole brain, 11 units, look-alike batches, seeds 16-20, on s326a10 (a read: own-part R2, lower of T1 and FLAIR; held: 0.4 or more)
+  runs: pass: the right trainer and arguments, 50,000 steps
+  loss at the end over loss at step 50 (bar 0.6): 0.03 0.02 0.03 0.02 0.02
+  the spot: held in 0 of 5 at 20,000 steps, 0 of 5 at 50,000 (50,000 counts); median -0.01 at 40,000, -0.01 at 50,000: missed
+  sulcal width: held in 0 of 5 at 20,000 steps, 0 of 5 at 50,000 (50,000 counts); median -0.01 at 40,000, -0.01 at 50,000: missed
+  THE TEST MAY START: yes
+  THE PILOT'S RULE: the strength stays; the spot is still missed
+  every own part over training, median of the five codes (codes that hold it); step 0 is the untrained network
+    brain     0k 0.89 (5)   10k 0.99 (5)   20k 0.99 (5)   30k 0.99 (5)   40k 0.93 (5)   50k 0.88 (5)
+    ventricle 0k 0.15 (0)   10k 0.93 (5)   20k 0.94 (5)   30k 0.94 (5)   40k 0.92 (5)   50k 0.90 (5)
+    burden    0k -0.00 (0)   10k 0.64 (5)   20k 0.70 (5)   30k 0.71 (5)   40k 0.72 (5)   50k 0.70 (5)
+    spot      0k -0.01 (0)   10k -0.00 (0)   20k -0.00 (0)   30k -0.01 (0)   40k -0.01 (0)   50k -0.01 (0)
+    thickness 0k 0.16 (0)   10k 0.81 (5)   20k 0.89 (5)   30k 0.91 (5)   40k 0.90 (5)   50k 0.89 (5)
+    temporal  0k 0.14 (0)   10k 0.94 (5)   20k 0.96 (5)   30k 0.96 (5)   40k 0.95 (5)   50k 0.94 (5)
+    lr        0k 0.76 (5)   10k 0.96 (5)   20k 0.96 (5)   30k 0.96 (5)   40k 0.94 (5)   50k 0.90 (5)
+    sulcal    0k -0.02 (0)   10k -0.02 (0)   20k -0.02 (0)   30k -0.01 (0)   40k -0.01 (0)   50k -0.01 (0)
+    spot s16: -0.01 -0.00 -0.00 -0.01 -0.01 -0.01
+    spot s17: -0.01 -0.00 -0.01 -0.00 -0.01 -0.01
+    spot s18: -0.00 -0.01 -0.00 -0.01 -0.01 -0.01
+    spot s19: -0.01 -0.01 -0.00 -0.01 -0.01 -0.01
+    spot s20: -0.01 0.00 -0.00 -0.01 -0.00 -0.01
+    sulcal s16: -0.02 -0.02 -0.02 -0.01 -0.01 -0.01
+    sulcal s17: -0.02 -0.02 -0.02 -0.01 -0.01 -0.01
+    sulcal s18: -0.02 -0.02 -0.02 -0.02 -0.01 -0.01
+    sulcal s19: -0.02 -0.03 -0.02 -0.01 -0.01 -0.01
+    sulcal s20: -0.01 -0.02 -0.01 -0.01 -0.01 -0.01

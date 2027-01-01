@@ -1,0 +1,15 @@
+WORLD (1, 1.0, 100) all: things 206 / 95, A 0.717, B 0.734, gap +0.0164 inside -0.03 to 0.03
+WORLD (1, 1.0, 100) half: things 206 / 53, A 0.543, B 0.789, gap +0.2456 inside 0.19 to 0.29
+WORLD (2, 0.5, 60) all: things 138 / 60, A 0.908, B 0.899, gap -0.0086 inside -0.03 to 0.03
+WORLD (2, 0.5, 60) half: things 138 / 33, A 0.711, B 0.923, gap +0.2118 inside 0.19 to 0.29
+WORLD (3, 1.0, 200) all: things 248 / 129, A 0.627, B 0.647, gap +0.0203 inside -0.03 to 0.03
+WORLD (3, 1.0, 200) half: things 248 / 95, A 0.412, B 0.652, gap +0.2401 inside 0.19 to 0.29
+WORLD (4, 0.0, 100) all: things 204 / 100, A 0.970, B 0.971, gap +0.0010 inside -0.03 to 0.03
+WORLD (4, 0.0, 100) half: things 204 / 53, A 0.693, B 0.980, gap +0.2869 inside 0.19 to 0.29
+WORLD (11, 0.3, 100, 1.0, 0.25, 'fifth') all: things 174 / 92, A 0.831, B 0.808, gap -0.0229 inside -0.03 to 0.03
+WORLD (11, 0.3, 100, 1.0, 0.25, 'fifth') fifth_lost: things 174 / 81, A 0.733, B 0.804, gap +0.0716 inside 0.07 to 0.14
+WORLD (12, 1.0, 100, 0.3, 0.25, 'fifth') all: things 206 / 94, A 0.815, B 0.853, gap +0.0380 OUTSIDE -0.03 to 0.03
+WORLD (12, 1.0, 100, 0.3, 0.25, 'fifth') fifth_lost: things 206 / 81, A 0.714, B 0.862, gap +0.1481 OUTSIDE 0.07 to 0.14
+WORLD (14, 0.6, 150, 0.8, 0.25, 'fifth') all: things 171 / 95, A 0.747, B 0.738, gap -0.0088 inside -0.03 to 0.03
+WORLD (14, 0.6, 150, 0.8, 0.25, 'fifth') fifth_lost: things 171 / 83, A 0.644, B 0.748, gap +0.1042 inside 0.07 to 0.14
+CHECK 4 FAILS

@@ -1,0 +1,5 @@
+Recount: 240 R² values, max absolute gap 9.64e-14.
+Diameter   Mean sum of squared correlations   P(either squared correlation >= .25)
+2          0.05894                            0.08130
+4          0.18470                            0.22135
+6          0.22390                            0.28211

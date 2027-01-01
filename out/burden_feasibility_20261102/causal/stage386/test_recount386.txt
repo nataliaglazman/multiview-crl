@@ -1,0 +1,13 @@
+W0 average  mean R2 0.4742; largest difference 1.9e-13
+W0 side     mean R2 0.5493; largest difference 5.6e-14
+W1 average  mean R2 0.4645; largest difference 1.8e-13
+W1 side     mean R2 0.5431; largest difference 6.5e-14
+W2 average  mean R2 0.4633; largest difference 1.1e-13
+W2 side     mean R2 0.5362; largest difference 7.5e-14
+W3 average  mean R2 0.5010; largest difference 1.8e-14
+W3 side     mean R2 0.5082; largest difference 1.6e-14
+W4 average  mean R2 0.5835; largest difference 3.5e-14
+W4 side     mean R2 0.5768; largest difference 2.9e-14
+W5 average  mean R2 0.4770; largest difference 1.6e-13
+W5 side     mean R2 0.5467; largest difference 4.7e-14
+BOTH PROGRAMS AGREE

@@ -1,0 +1,25 @@
+272 new people. Shuffled people read -0.008, -0.018, -0.017 (bar 0.02)
+
+1 mm, both scans: PROBABLY NOT WORTH TRAINING
+  kept share K 0.192 [0.161, 0.230] (line 0.25); own loss L 0.020 [0.016, 0.024] (line 0.02); 84 measures
+  mean R2: all 0.356, block 0.274, left own 0.049, left other -0.004, drop own 0.334, drop other 0.354
+  runs: K 0.207 L 0.021; K 0.192 L 0.020; K 0.177 L 0.019
+  age: all regions 0.391, one region's leftover -0.007
+
+1 mm, T1 alone: no verdict (would be: probably not worth training)
+  kept share K 0.195 [0.159, 0.232] (line 0.25); own loss L 0.021 [0.018, 0.025] (line 0.02); 84 measures
+  mean R2: all 0.337, block 0.256, left own 0.046, left other -0.004, drop own 0.313, drop other 0.335
+  runs: K 0.204 L 0.020; K 0.191 L 0.023; K 0.189 L 0.021
+  age: all regions 0.375, one region's leftover -0.007
+
+1 mm, FLAIR alone: no verdict (would be: probably not worth training)
+  kept share K 0.171 [0.132, 0.211] (line 0.25); own loss L 0.018 [0.015, 0.021] (line 0.02); 84 measures
+  mean R2: all 0.342, block 0.262, left own 0.041, left other -0.003, drop own 0.321, drop other 0.339
+  runs: K 0.174 L 0.019; K 0.183 L 0.017; K 0.155 L 0.018
+  age: all regions 0.356, one region's leftover -0.010
+
+2 mm, both scans: no verdict (would be: probably not worth training)
+  kept share K 0.148 [0.118, 0.184] (line 0.25); own loss L 0.020 [0.016, 0.024] (line 0.02); 84 measures
+  mean R2: all 0.341, block 0.246, left own 0.032, left other -0.005, drop own 0.320, drop other 0.339
+  runs: K 0.136 L 0.020; K 0.165 L 0.023; K 0.143 L 0.017
+  age: all regions 0.371, one region's leftover -0.006

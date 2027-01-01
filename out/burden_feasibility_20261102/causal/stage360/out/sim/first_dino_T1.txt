@@ -1,0 +1,13 @@
+own noise of each factor: SD [0.95 0.98 0.99 0.97 0.98 1.04 0.96] largest correlation between two 0.09
+dino-cls    T1    found                                     1.00   0.99   0.09   0.97   0.81   0.98   0.88 | mean 0.817 lowest 0.09 | shuffled 0.052
+dino-cls    T1    found and named right                     0.95   0.99   0.03   0.96   0.67   0.98   0.88 | mean 0.780 lowest 0.03 | shuffled 0.948
+dino-cls    T1    beyond the list, it is ON the list        0.04   0.35   0.20   0.37   0.14   0.03   0.06 | mean 0.169 lowest 0.03 | shuffled 0.062
+dino-cls    T1    beyond the list, it is NOT on the list    0.69   0.98   0.11   0.95   0.58   1.00   0.94 | mean 0.751 lowest 0.11 | shuffled 0.062
+dino-cls    T1    one unit: found                           1.00   0.95   0.04   0.91   0.32   0.96   0.70 | mean 0.697 lowest 0.04 | shuffled 0.028
+dino-cls    T1    one unit: found and named right           0.86   0.84   0.00   0.79   0.05   0.48   0.39 | mean 0.489 lowest 0.00 | shuffled 0.000
+dino-mean   T1    found                                     1.00   0.96   0.09   0.97   0.90   0.97   0.92 | mean 0.829 lowest 0.09 | shuffled 0.052
+dino-mean   T1    found and named right                     0.99   0.95   0.03   0.96   0.73   0.97   0.92 | mean 0.791 lowest 0.03 | shuffled 0.948
+dino-mean   T1    beyond the list, it is ON the list        0.06   0.41   0.10   0.40   0.14   0.05   0.06 | mean 0.175 lowest 0.05 | shuffled 0.043
+dino-mean   T1    beyond the list, it is NOT on the list    0.73   0.94   0.08   0.96   0.70   0.98   0.98 | mean 0.767 lowest 0.08 | shuffled 0.052
+dino-mean   T1    one unit: found                           1.00   0.88   0.01   0.84   0.41   0.88   0.75 | mean 0.681 lowest 0.01 | shuffled 0.015
+dino-mean   T1    one unit: found and named right           0.93   0.78   0.00   0.76   0.09   0.60   0.47 | mean 0.520 lowest 0.00 | shuffled 0.000

@@ -1,0 +1,4 @@
+u [-0.0099, -0.0261, 0.0039] CAN'T TELL
+a [-0.0024, -0.0084, 0.0045] CAN'T TELL
+n [0.001, -0.0055, 0.0081] CAN'T TELL
+COUNTED AGAIN: agrees CAN'T TELL [-0.0038, -0.0116, 0.0034] line 0.0122 (largest distance 2.4e-16)

@@ -1,0 +1,26 @@
+Gate L1 (five finished runs on the 3090 with the 20,000-step runs' options): passes
+Gate L2 (the 20,000-step codes read as stored): largest difference 0.0e+00, passes
+
+Own-part R2, lower of T1 and FLAIR, mean over five seeds (seeds that hold it, of 5)
+                                              brain    ventricle       burden    thickness     temporal           lr       sulcal
+same visit, 20,000 steps, A100             0.99 (5)     0.85 (5)     0.65 (5)     0.88 (5)     0.94 (5)     0.92 (5)     0.82 (5)
+far visits, 20,000 steps, A100             0.98 (5)     0.87 (5)     0.11 (1)     0.86 (5)     0.92 (5)    -0.01 (0)    -0.03 (0)
+far visits, step 20,000, 3090              0.98 (5)     0.87 (5)     0.18 (2)     0.85 (5)     0.91 (5)    -0.01 (0)    -0.02 (0)
+far visits, step 40,000, 3090              0.97 (5)     0.92 (5)     0.58 (4)     0.90 (5)     0.93 (5)    -0.04 (0)    -0.05 (0)
+
+Burden, run by run (seeds 66, 67, 68, 69, 70)
+  same visit, 20,000 steps, A100            0.68    0.67    0.56    0.69    0.65
+  far visits, 20,000 steps, A100           -0.04   -0.04   -0.04    0.66   -0.02
+  far visits, step 20,000, 3090            -0.03    0.00    0.00    0.50    0.43
+  far visits, step 40,000, 3090            -0.03    0.73    0.72    0.73    0.76
+  step at which it is found (the log)       none  22,632  24,600  17,435  18,478
+  the log's burden read every 4,000 steps
+    s66: 0.07 0.41 0.45 0.58 0.58 0.59 0.58 0.60 0.60 0.57 0.50
+    s67: 0.23 0.40 0.45 0.57 0.57 0.60 0.81 0.92 0.94 0.94 0.95
+    s68: 0.12 0.41 0.42 0.47 0.56 0.57 0.66 0.86 0.91 0.90 0.64
+    s69: 0.10 0.41 0.43 0.56 0.61 0.84 0.89 0.92 0.94 0.94 0.92
+    s70: 0.08 0.41 0.46 0.58 0.58 0.81 0.92 0.93 0.95 0.95 0.95
+
+Verdict: late, not dropped
+  burden is held in 2 of 5 at step 20,000 and in 4 of 5 at step 40,000
+  the four other lasting factors: all held

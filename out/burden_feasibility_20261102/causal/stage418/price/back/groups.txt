@@ -1,0 +1,15 @@
+middle agreement 0.738; below .54: 5 of 253; lowest 0.43, highest 0.94
+agreement | measures | middle price usual | share at exactly 0 per copy (42, 1, 2) | in all three | middle price L2 | R2 usual, L2, autoencoder | log loudness
+0.4 to 0.5 | 3 | 0.000% | 100%, 100%, 100% | 100% | 0.000% | 0.06, 0.08, 0.07 | -6.3
+0.5 to 0.6 | 9 | 0.000% | 100%, 100%, 100% | 100% | 0.000% | 0.06, 0.13, 0.08 | -6.2
+0.6 to 0.7 | 63 | 0.000% | 94%, 98%, 97% | 94% | 0.001% | 0.13, 0.20, 0.14 | -5.9
+0.7 to 0.8 | 142 | 0.001% | 53%, 68%, 63% | 49% | 0.115% | 0.26, 0.32, 0.24 | -5.5
+0.8 to 0.9 | 32 | 0.350% | 3%, 9%, 6% | 0% | 0.469% | 0.43, 0.51, 0.40 | -5.0
+0.9 to 1.0 | 4 | 1.527% | 0%, 0%, 0% | 0% | 2.609% | 0.74, 0.81, 0.72 | -4.1
+usual 42: 106 of 253 have a price above 0; half of them do at an agreement of 0.75 (line), 0.75 (running middle)
+usual 1: 79 of 253 have a price above 0; half of them do at an agreement of 0.77 (line), 0.76 (running middle)
+usual 2: 88 of 253 have a price above 0; half of them do at an agreement of 0.76 (line), 0.76 (running middle)
+L2 42: 181 of 253 have a price above 0; half of them do at an agreement of 0.68 (line), 0.67 (running middle)
+L2 1: 182 of 253 have a price above 0; half of them do at an agreement of 0.67 (line), 0.67 (running middle)
+L2 2: 180 of 253 have a price above 0; half of them do at an agreement of 0.68 (line), 0.67 (running middle)
+usual: largest price among measures with agreement below .54: 0.000%; share at exactly 0 there 100%, at or above .54 63%

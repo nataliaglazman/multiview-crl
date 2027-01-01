@@ -1,0 +1,128 @@
+== Stage 305: E's network in every parcel, on ADNI
+gate R: passes
+gate T: seeds [42, 1, 2]
+VERDICT: the regional code reads more
+  whole: +0.044 [+0.027, +0.060]: gains
+  own: +0.050 [+0.034, +0.066]: gains
+-- whole table, all readable measures (192): held-out M (without block kernels)
+   0.329 (0.328)  regional code (E's network in 16 parcels); seeds 0.328, 0.328, 0.330
+   0.285 (0.285)  R_stop (E's network on the whole brain); seeds 0.288, 0.276, 0.289
+   0.247 (0.247)  ae512 (autoencoder, whole brain); seeds 0.244, 0.247, 0.249
+   0.286 (0.286)  three R_stop seeds joined, 1,536 units; seeds 0.286
+   0.329 (0.329)  regional code at step 20,000; seeds 0.330, 0.329, 0.329
+   0.142 (0.140)  regional code, untrained; seeds 0.135, 0.157, 0.139
+   0.336 (0.336)  stage 256's box code, 512 components; seeds 0.337, 0.333, 0.337
+   +0.044 [+0.027, +0.060]  regional minus R_stop (E's network on the whole brain)
+   +0.082 [+0.070, +0.093]  regional minus ae512 (autoencoder, whole brain)
+   +0.042 [+0.030, +0.056]  regional minus three R_stop seeds joined, 1,536 units
+   -0.007 [-0.033, +0.012]  regional minus stage 256's box code, 512 components
+   -0.001 [-0.003, +0.002]  regional minus regional code at step 20,000
+   +0.186 [+0.168, +0.202]  regional minus regional code, untrained
+-- whole table, medial temporal (11): held-out M (without block kernels)
+   0.297 (0.297)  regional code (E's network in 16 parcels); seeds 0.301, 0.289, 0.300
+   0.290 (0.290)  R_stop (E's network on the whole brain); seeds 0.294, 0.275, 0.295
+   0.213 (0.213)  ae512 (autoencoder, whole brain); seeds 0.211, 0.225, 0.206
+   0.288 (0.288)  three R_stop seeds joined, 1,536 units; seeds 0.288
+   0.297 (0.297)  regional code at step 20,000; seeds 0.302, 0.292, 0.298
+   0.125 (0.123)  regional code, untrained; seeds 0.121, 0.120, 0.128
+   0.319 (0.320)  stage 256's box code, 512 components; seeds 0.320, 0.320, 0.320
+   +0.007 [-0.016, +0.031]  regional minus R_stop (E's network on the whole brain)
+   +0.084 [+0.057, +0.111]  regional minus ae512 (autoencoder, whole brain)
+   +0.010 [-0.015, +0.035]  regional minus three R_stop seeds joined, 1,536 units
+   -0.022 [-0.058, +0.008]  regional minus stage 256's box code, 512 components
+   +0.000 [-0.004, +0.005]  regional minus regional code at step 20,000
+   +0.172 [+0.135, +0.208]  regional minus regional code, untrained
+-- whole table, deep grey (7): held-out M (without block kernels)
+   0.318 (0.318)  regional code (E's network in 16 parcels); seeds 0.315, 0.310, 0.330
+   0.253 (0.253)  R_stop (E's network on the whole brain); seeds 0.265, 0.237, 0.254
+   0.208 (0.208)  ae512 (autoencoder, whole brain); seeds 0.208, 0.188, 0.225
+   0.245 (0.245)  three R_stop seeds joined, 1,536 units; seeds 0.245
+   0.316 (0.316)  regional code at step 20,000; seeds 0.316, 0.304, 0.322
+   0.147 (0.146)  regional code, untrained; seeds 0.134, 0.135, 0.150
+   0.300 (0.300)  stage 256's box code, 512 components; seeds 0.298, 0.301, 0.303
+   +0.065 [+0.036, +0.093]  regional minus R_stop (E's network on the whole brain)
+   +0.110 [+0.077, +0.140]  regional minus ae512 (autoencoder, whole brain)
+   +0.073 [+0.043, +0.103]  regional minus three R_stop seeds joined, 1,536 units
+   +0.018 [-0.024, +0.062]  regional minus stage 256's box code, 512 components
+   +0.002 [-0.003, +0.009]  regional minus regional code at step 20,000
+   +0.170 [+0.137, +0.211]  regional minus regional code, untrained
+-- whole table, ventricles (6): held-out M (without block kernels)
+   0.715 (0.716)  regional code (E's network in 16 parcels); seeds 0.717, 0.716, 0.714
+   0.702 (0.702)  R_stop (E's network on the whole brain); seeds 0.700, 0.707, 0.705
+   0.623 (0.623)  ae512 (autoencoder, whole brain); seeds 0.631, 0.620, 0.627
+   0.702 (0.702)  three R_stop seeds joined, 1,536 units; seeds 0.702
+   0.719 (0.719)  regional code at step 20,000; seeds 0.721, 0.721, 0.714
+   0.464 (0.459)  regional code, untrained; seeds 0.454, 0.491, 0.454
+   0.646 (0.646)  stage 256's box code, 512 components; seeds 0.649, 0.645, 0.641
+   +0.014 [-0.001, +0.029]  regional minus R_stop (E's network on the whole brain)
+   +0.092 [+0.057, +0.123]  regional minus ae512 (autoencoder, whole brain)
+   +0.013 [-0.001, +0.030]  regional minus three R_stop seeds joined, 1,536 units
+   +0.069 [+0.030, +0.104]  regional minus stage 256's box code, 512 components
+   -0.003 [-0.010, +0.003]  regional minus regional code at step 20,000
+   +0.252 [+0.216, +0.289]  regional minus regional code, untrained
+-- own table, all readable measures (37): held-out M (without block kernels)
+   0.283 (0.283)  regional code (E's network in 16 parcels); seeds 0.283, 0.281, 0.287
+   0.233 (0.233)  R_stop (E's network on the whole brain); seeds 0.238, 0.223, 0.238
+   0.189 (0.189)  ae512 (autoencoder, whole brain); seeds 0.186, 0.195, 0.192
+   0.235 (0.235)  three R_stop seeds joined, 1,536 units; seeds 0.235
+   0.284 (0.284)  regional code at step 20,000; seeds 0.285, 0.283, 0.283
+   0.087 (0.086)  regional code, untrained; seeds 0.086, 0.107, 0.076
+   0.287 (0.287)  stage 256's box code, 512 components; seeds 0.287, 0.290, 0.286
+   +0.050 [+0.034, +0.066]  regional minus R_stop (E's network on the whole brain)
+   +0.094 [+0.080, +0.111]  regional minus ae512 (autoencoder, whole brain)
+   +0.048 [+0.031, +0.066]  regional minus three R_stop seeds joined, 1,536 units
+   -0.004 [-0.022, +0.012]  regional minus stage 256's box code, 512 components
+   -0.001 [-0.005, +0.002]  regional minus regional code at step 20,000
+   +0.196 [+0.172, +0.220]  regional minus regional code, untrained
+-- own table, deep grey (2): held-out M (without block kernels)
+   0.187 (0.187)  regional code (E's network in 16 parcels); seeds 0.178, 0.187, 0.202
+   0.153 (0.153)  R_stop (E's network on the whole brain); seeds 0.153, 0.124, 0.157
+   0.091 (0.091)  ae512 (autoencoder, whole brain); seeds 0.094, 0.083, 0.097
+   0.130 (0.130)  three R_stop seeds joined, 1,536 units; seeds 0.130
+   0.181 (0.181)  regional code at step 20,000; seeds 0.176, 0.186, 0.194
+   0.053 (0.050)  regional code, untrained; seeds 0.049, 0.063, 0.054
+   0.193 (0.193)  stage 256's box code, 512 components; seeds 0.200, 0.201, 0.193
+   +0.034 [+0.001, +0.081]  regional minus R_stop (E's network on the whole brain)
+   +0.095 [+0.059, +0.133]  regional minus ae512 (autoencoder, whole brain)
+   +0.057 [+0.019, +0.099]  regional minus three R_stop seeds joined, 1,536 units
+   -0.006 [-0.049, +0.035]  regional minus stage 256's box code, 512 components
+   +0.006 [-0.004, +0.014]  regional minus regional code at step 20,000
+   +0.134 [+0.088, +0.178]  regional minus regional code, untrained
+-- own table, ventricles (6): held-out M (without block kernels)
+   0.471 (0.471)  regional code (E's network in 16 parcels); seeds 0.474, 0.460, 0.469
+   0.417 (0.417)  R_stop (E's network on the whole brain); seeds 0.419, 0.422, 0.415
+   0.336 (0.336)  ae512 (autoencoder, whole brain); seeds 0.342, 0.326, 0.337
+   0.428 (0.428)  three R_stop seeds joined, 1,536 units; seeds 0.428
+   0.471 (0.472)  regional code at step 20,000; seeds 0.476, 0.471, 0.460
+   0.204 (0.203)  regional code, untrained; seeds 0.206, 0.232, 0.180
+   0.396 (0.396)  stage 256's box code, 512 components; seeds 0.394, 0.402, 0.391
+   +0.054 [+0.022, +0.077]  regional minus R_stop (E's network on the whole brain)
+   +0.135 [+0.103, +0.167]  regional minus ae512 (autoencoder, whole brain)
+   +0.043 [+0.013, +0.067]  regional minus three R_stop seeds joined, 1,536 units
+   +0.075 [+0.018, +0.126]  regional minus stage 256's box code, 512 components
+   -0.001 [-0.013, +0.008]  regional minus regional code at step 20,000
+   +0.267 [+0.211, +0.316]  regional minus regional code, untrained
+-- memorisation, R_stop (E's network on the whole brain): own-part drop s42 0.180, s1 0.235, s2 0.113
+-- memorisation, regional code (E's network in 16 parcels): own-part drop s42 0.108, s1 0.105, s2 0.142
+-- agreement across seeds (top 20 components): R_stop (E's network on the whole brain) 0.969, regional code (E's network in 16 parcels) 0.974
+-- check of these two against stage 272 (R_stop's drops and agreement, within .002): passes
+-- participation ratio (T1, FLAIR): R512_s42 77, 78; R512_s1 75, 76; R512_s2 73, 75; C512_s42 36, 36; C512_s1 45, 45; C512_s2 36, 36
+-- share of fits that chose a block kernel: R512_s42 0.05, R512_s1 0.07, R512_s2 0.08, C512_s42 0.01, C512_s1 0.01, C512_s2 0.01, A512_s42 0.01, A512_s1 0.01, A512_s2 0.02, C1536_s0 0.00, R512at20_s42 0.06, R512at20_s1 0.07, R512at20_s2 0.09, U512_s42 0.25, U512_s1 0.22, U512_s2 0.29, B512_s42 0.06, B512_s1 0.06, B512_s2 0.06
+-- parcels: stopping point (thousands of steps) and held-out loss there, seeds 42, 1, 2
+   g00: 18, 0.206; 16, 0.212; 18, 0.240
+   g01: 12, 0.222; 18, 0.216; 10, 0.254
+   g02: 20, 0.089; 16, 0.092; 20, 0.096
+   g03: 12, 0.611; 20, 0.595; 12, 0.675
+   g04: 18, 0.184; 18, 0.192; 16, 0.194
+   g05: 20, 0.557; 16, 0.615; 14, 0.581
+   g06: 20, 0.172; 18, 0.191; 16, 0.185
+   g07: 20, 0.233; 18, 0.255; 20, 0.229
+   g08: 18, 0.234; 16, 0.244; 18, 0.241
+   g09: 20, 0.211; 18, 0.214; 20, 0.236
+   g10: 20, 0.222; 18, 0.255; 20, 0.203
+   g11: 14, 0.242; 8, 0.252; 14, 0.212
+   g12: 20, 0.215; 18, 0.194; 16, 0.189
+   g13: 20, 0.270; 14, 0.343; 20, 0.335
+   g14: 20, 0.212; 18, 0.227; 12, 0.240
+   g15: 12, 0.247; 16, 0.223; 12, 0.277
+-- runs whose training loss did not halve: none

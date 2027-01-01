@@ -1,0 +1,37 @@
+== Stage 320: causal discovery with the 16 regions as nodes
+people: 701 (505 of them trained on), of stage 225's 730; 156 measures of 82 structures, from 192 of 192 readable; the test equals stage 263's to 4e-15
+G (known answers): MIXED
+   trained regional codes: 270 links, right 50%, next door 21%, wrong 29%; a right region found for 108 of 156 measures, no link at all for 20
+   trained regional codes, before other regions are adjusted for: 2279 links, right 12%, next door 14%, wrong 73%; a right region found for 156 of 156 measures, no link at all for 0
+   the same networks untrained: 115 links, right 44%, next door 28%, wrong 28%; a right region found for 48 of 156 measures, no link at all for 68
+   the same networks untrained, before other regions are adjusted for: 1027 links, right 18%, next door 18%, wrong 65%; a right region found for 128 of 156 measures, no link at all for 3
+   regions' plain components: 185 links, right 53%, next door 26%, wrong 21%; a right region found for 86 of 156 measures, no link at all for 36
+   regions' plain components, before other regions are adjusted for: 1834 links, right 14%, next door 16%, wrong 70%; a right region found for 154 of 156 measures, no link at all for 0
+   trained, FLAIR: 264 links, right 53%, next door 22%, wrong 25%; a right region found for 118 of 156 measures, no link at all for 20
+   trained, FLAIR, before other regions are adjusted for: 2269 links, right 12%, next door 14%, wrong 73%; a right region found for 156 of 156 measures, no link at all for 0
+   trained, 5 components: 201 links, right 55%, next door 20%, wrong 25%; a right region found for 98 of 156 measures, no link at all for 31
+   trained, 5 components, before other regions are adjusted for: 2004 links, right 13%, next door 14%, wrong 72%; a right region found for 156 of 156 measures, no link at all for 0
+   trained, 20 components: 266 links, right 61%, next door 20%, wrong 19%; a right region found for 125 of 156 measures, no link at all for 14
+   trained, 20 components, before other regions are adjusted for: 2404 links, right 12%, next door 14%, wrong 74%; a right region found for 156 of 156 measures, no link at all for 0
+   trained, scan protocol also adjusted for: 228 links, right 56%, next door 21%, wrong 23%; a right region found for 103 of 156 measures, no link at all for 20
+   trained, scan protocol also adjusted for, before other regions are adjusted for: 2149 links, right 13%, next door 15%, wrong 72%; a right region found for 156 of 156 measures, no link at all for 0
+   trained regional codes: a right region found by kind area 62% of 53, deep and fluid 88% of 26, thick 62% of 29, vol 71% of 48; 25 of the 78 wrong links are the right region's mirror image; within one subset right 38% (SD 1.1%), wrong 41% (SD 1.4%); strongest single region right 54%, wrong 31%
+   the same networks untrained: a right region found by kind area 13% of 53, deep and fluid 77% of 26, thick 28% of 29, vol 27% of 48; 3 of the 32 wrong links are the right region's mirror image; within one subset right 28% (SD 1.5%), wrong 49% (SD 1.6%); strongest single region right 33%, wrong 46%
+   regions' plain components: a right region found by kind area 38% of 53, deep and fluid 88% of 26, thick 62% of 29, vol 52% of 48; 6 of the 38 wrong links are the right region's mirror image; within one subset right 41% (SD 2.0%), wrong 35% (SD 2.1%); strongest single region right 49%, wrong 34%
+T (training against the same networks untrained): HELPS; H 0.793 against 0.465, difference +0.328 [+0.237, +0.420]; wrong regions a measure 1.10 against 0.90
+T (training against regions' plain components): HELPS; H 0.793 against 0.638, difference +0.155 [+0.044, +0.266]; wrong regions a measure 1.10 against 0.64
+N (shuffled cognition): a region is named in 0 of 100 (passes)
+C (cognition): linked directly to: g09 (with caution: the graph is only partly right where the answer is known)
+   trained regional codes: linked g09 (left, bottom); shares by seed: g09 (left, bottom) 1.00/1.00/1.00; g04 (left) 0.83/0.39/0.08; g06 (right) 0.32/0.35/0.81; g07 (left, front, top) 0.01/0.68/0.06. By itself (share of what age, sex and APOE4 leave, median over seeds): g09 0.212, g06 0.165, g04 0.160, g10 0.132, g07 0.129; all 16 together 0.320
+   the same networks untrained: linked g02 (centre); shares by seed: g02 (centre) 1.00/0.98/0.99; g13 (middle, front, top) 0.28/0.42/0.35; g07 (left, front, top) 0.44/0.10/0.02; g06 (right) 0.00/0.00/0.35; g09 (left, bottom) 0.00/0.00/0.48. By itself (share of what age, sex and APOE4 leave, median over seeds): g02 0.075, g13 0.053, g07 0.052, g04 0.043, g05 0.039; all 16 together 0.151
+   regions' plain components: linked none; shares by seed: g02 (centre) 0.61; g06 (right) 0.42; g07 (left, front, top) 0.41; g09 (left, bottom) 0.41. By itself (share of what age, sex and APOE4 leave, median over seeds): g07 0.111, g06 0.109, g02 0.100, g04 0.099, g13 0.090; all 16 together 0.268
+   trained, FLAIR: linked g04 (left), g09 (left, bottom); shares by seed: g09 (left, bottom) 0.99/1.00/1.00; g04 (left) 0.92/0.57/0.82; g07 (left, front, top) 0.02/0.58/0.75; g06 (right) 0.67/0.30/0.27. By itself (share of what age, sex and APOE4 leave, median over seeds): g09 0.234, g04 0.189, g06 0.179, g07 0.145, g10 0.134; all 16 together 0.339
+   trained, 5 components: linked g04 (left), g09 (left, bottom); shares by seed: g09 (left, bottom) 1.00/0.98/1.00; g04 (left) 0.83/0.99/0.52; g06 (right) 0.95/0.08/0.32; g13 (middle, front, top) 0.27/0.51/0.00. By itself (share of what age, sex and APOE4 leave, median over seeds): g09 0.163, g04 0.134, g06 0.118, g13 0.094, g03 0.089; all 16 together 0.245
+   trained, 20 components: linked g09 (left, bottom); shares by seed: g09 (left, bottom) 1.00/1.00/1.00; g06 (right) 0.07/0.38/0.35; g04 (left) 0.62/0.05/0.11; g07 (left, front, top) 0.01/0.41/0.08. By itself (share of what age, sex and APOE4 leave, median over seeds): g09 0.255, g06 0.190, g04 0.180, g10 0.179, g02 0.155; all 16 together 0.397
+   trained, scan protocol also adjusted for: linked g09 (left, bottom); shares by seed: g09 (left, bottom) 0.99/1.00/1.00; g04 (left) 0.51/0.25/0.01; g06 (right) 0.17/0.23/0.67; g07 (left, front, top) 0.02/0.75/0.06. By itself (share of what age, sex and APOE4 leave, median over seeds): g09 0.206, g04 0.158, g06 0.152, g10 0.133, g07 0.127; all 16 together 0.301
+   planted, 4% of what age, sex and APOE4 leave: right region found 17%, a wrong one 0%
+   planted, 8% of what age, sex and APOE4 leave: right region found 62%, a wrong one 0%
+   planted, 16% of what age, sex and APOE4 leave: right region found 100%, a wrong one 2%
+-- links among the regions, trained regional codes: 99 of 120
+-- links among the regions, the same networks untrained: 56 of 120
+-- links among the regions, regions' plain components: 85 of 120

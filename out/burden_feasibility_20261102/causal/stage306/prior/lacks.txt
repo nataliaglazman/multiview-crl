@@ -1,0 +1,23 @@
+
+tuned penalties, both scans, 40 studies: bias left = what the code lacks + what stays with the true factors added | lacks: more than contrastive 10 [95%] | error of one study
+  pc 128          1 codes  +0.150 = +0.078 +0.072 | +0.003 [-0.012, +0.016] | 0.174
+  pc 64           1 codes  +0.134 = +0.079 +0.055 | +0.005 [-0.015, +0.023] | 0.161
+  pc 32           1 codes  +0.142 = +0.117 +0.025 | +0.043 [+0.020, +0.065] | 0.178
+  pc 16           1 codes  +0.169 = +0.160 +0.009 | +0.086 [+0.063, +0.107] | 0.201
+  contrastive 10  5 codes  +0.082 = +0.075 +0.007 | +0.000 [-0.017, +0.016] | 0.115
+  contrastive 32  2 codes  +0.091 = +0.065 +0.027 | -0.010 [-0.026, +0.004] | 0.121
+  simpler 128     2 codes  +0.060 = +0.032 +0.028 | -0.042 [-0.058, -0.030] | 0.097
+  autoencoder 10  5 codes  +0.142 = +0.133 +0.008 | +0.059 [+0.042, +0.074] | 0.171
+  autoencoder 16  5 codes  +0.129 = +0.120 +0.009 | +0.045 [+0.027, +0.060] | 0.161
+
+fixed penalties, both scans, 40 studies: bias left = what the code lacks + what stays with the true factors added | lacks: more than contrastive 10 [95%] | error of one study
+  pc 128          1 codes  +0.053 = +0.033 +0.020 | -0.031 [-0.064, +0.002] | 0.201
+  pc 64           1 codes  +0.067 = +0.050 +0.017 | -0.014 [-0.038, +0.009] | 0.144
+  pc 32           1 codes  +0.100 = +0.097 +0.003 | +0.034 [+0.011, +0.056] | 0.150
+  pc 16           1 codes  +0.142 = +0.137 +0.005 | +0.073 [+0.050, +0.096] | 0.181
+  contrastive 10  5 codes  +0.068 = +0.064 +0.004 | +0.000 [-0.016, +0.017] | 0.107
+  contrastive 32  2 codes  +0.071 = +0.059 +0.012 | -0.005 [-0.022, +0.009] | 0.135
+  simpler 128     2 codes  +0.041 = +0.024 +0.017 | -0.040 [-0.058, -0.023] | 0.111
+  autoencoder 10  5 codes  +0.123 = +0.117 +0.006 | +0.053 [+0.036, +0.069] | 0.156
+  autoencoder 16  5 codes  +0.116 = +0.111 +0.005 | +0.047 [+0.029, +0.063] | 0.155
+111 s

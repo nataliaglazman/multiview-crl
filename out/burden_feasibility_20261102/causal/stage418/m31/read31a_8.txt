@@ -1,0 +1,23 @@
+falls of the other factors: brain +0.002 ventricle +0.007 burden -0.031 thickness -0.009 temporal +0.005 lr +0.010 sulcal -0.001
+RULE 31a, seed 8, step 20,000: spot T1 0.555, FLAIR 0.760: REACHES .40 FROM BOTH; no harm; falls brain +0.002 ventricle +0.007 burden -0.031 thickness -0.009 temporal +0.005 lr +0.010 sulcal -0.001
+PREDICTION (T1 .30 or more): HOLDS
+step 20000: T1: brain 0.99 ventricle 0.94 burden 0.69 spot 0.55 thickness 0.87 temporal 0.94 lr 0.94 sulcal 0.90
+step 20000: FLAIR: brain 0.98 ventricle 0.90 burden 0.76 spot 0.76 thickness 0.85 temporal 0.92 lr 0.93 sulcal 0.91
+own style (gain, offset, noise): T1 [0.99, 0.98, 0.44] FLAIR [0.99, 0.98, 0.5]
+lowest error outside at step 20000
+step  1,250: spot 0.19, 0.47 | error outside 0.935, 0.933; training people 0.9370, 0.9296 | held-out match loss 0.306, right of 32 0.961, of 1,000 0.601
+step  2,500: spot 0.25, 0.56 | error outside 0.913, 0.905; training people 0.9137, 0.9002 | held-out match loss 0.243, right of 32 0.969, of 1,000 0.675
+step  3,750: spot 0.31, 0.63 | error outside 0.894, 0.885; training people 0.8933, 0.8778 | held-out match loss 0.192, right of 32 0.982, of 1,000 0.768
+step  5,000: spot 0.36, 0.67 | error outside 0.877, 0.867; training people 0.8767, 0.8575 | held-out match loss 0.178, right of 32 0.982, of 1,000 0.775
+step  6,250: spot 0.42, 0.69 | error outside 0.859, 0.847; training people 0.8577, 0.8351 | held-out match loss 0.155, right of 32 0.986, of 1,000 0.817
+step  7,500: spot 0.50, 0.70 | error outside 0.842, 0.827; training people 0.8397, 0.8129 | held-out match loss 0.143, right of 32 0.988, of 1,000 0.829
+step  8,750: spot 0.53, 0.72 | error outside 0.825, 0.807; training people 0.8230, 0.7881 | held-out match loss 0.132, right of 32 0.990, of 1,000 0.859
+step 10,000: spot 0.55, 0.73 | error outside 0.810, 0.785; training people 0.8032, 0.7615 | held-out match loss 0.126, right of 32 0.990, of 1,000 0.868
+step 11,250: spot 0.55, 0.75 | error outside 0.792, 0.769; training people 0.7810, 0.7356 | held-out match loss 0.117, right of 32 0.992, of 1,000 0.883
+step 12,500: spot 0.55, 0.76 | error outside 0.774, 0.744; training people 0.7584, 0.7068 | held-out match loss 0.110, right of 32 0.993, of 1,000 0.891
+step 13,750: spot 0.58, 0.76 | error outside 0.756, 0.722; training people 0.7357, 0.6775 | held-out match loss 0.113, right of 32 0.993, of 1,000 0.887
+step 15,000: spot 0.58, 0.76 | error outside 0.737, 0.703; training people 0.7096, 0.6443 | held-out match loss 0.107, right of 32 0.993, of 1,000 0.891
+step 16,250: spot 0.58, 0.76 | error outside 0.719, 0.684; training people 0.6827, 0.6153 | held-out match loss 0.104, right of 32 0.995, of 1,000 0.902
+step 17,500: spot 0.58, 0.75 | error outside 0.701, 0.663; training people 0.6504, 0.5814 | held-out match loss 0.106, right of 32 0.995, of 1,000 0.911
+step 18,750: spot 0.56, 0.76 | error outside 0.681, 0.646; training people 0.6180, 0.5535 | held-out match loss 0.109, right of 32 0.994, of 1,000 0.905
+step 20,000: spot 0.55, 0.76 | error outside 0.663, 0.627; training people 0.5883, 0.5212 | held-out match loss 0.107, right of 32 0.995, of 1,000 0.915

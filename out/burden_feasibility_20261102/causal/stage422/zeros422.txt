@@ -1,0 +1,12 @@
+people 25
+FLAIR value at the old zeros (brain mean = 1)           0.265
+FLAIR value at the new zeros, moved with the scan       0.263
+... if left at the old common-space places              0.579
+depth below the FLAIR mask's edge, old zeros, mm        1.906
+depth, new zeros moved                                  1.912
+depth, zeros left in place                              4.207
+overlap of old FLAIR zeros with the T1's zeros          0.162
+overlap of new FLAIR zeros with the T1's zeros          0.337
+spread of depth below FLAIR's edge                      1.682
+spread of depth below T1's edge                         2.954
+share                                                   0.048

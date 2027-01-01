@@ -1,0 +1,210 @@
+PEOPLE {"people": 982, "trained on": 710, "new": 272, "age missing": 0, "sex missing": 0, "sides repeat the table": 0.9996985089556796}
+CHECKS
+  the saved numbers repeat (.01): PASS
+  blurred copies of what Near predicts leave no lead (.01): PASS
+  shuffled people read nothing (.02): PASS
+  largest distance to a saved R2, curved reader: 4.9e-07 (56 numbers)
+  shuffled: largest 0.001, median -0.014
+  blurred prediction, 512; straight; Near: lead left -0.000 [-0.000, -0.000]
+  blurred prediction, 512; straight; Far: lead left +0.000 [+0.000, +0.000]; reads H better than the set does: R1_42, R1_1, R1_2, P1t_42, P1t_1, P1t_2
+  blurred prediction, 512; straight; General: lead left -0.001 [-0.008, +0.002]; reads H better than the set does: R1_42, R1_1, R1_2, P1t_42
+  blurred prediction, 512; curved; Near: lead left -0.000 [-0.000, -0.000]
+  blurred prediction, 512; curved; Far: lead left +0.000 [+0.000, +0.000]; reads H better than the set does: R1_42, R1_1, R1_2, P1t_42, P1t_1, P1t_2
+  blurred prediction, 512; curved; General: lead left -0.001 [-0.008, +0.002]; reads H better than the set does: R1_42, R1_1, R1_2, P1t_42
+  blurred prediction, 256; straight; Near: lead left -0.000 [-0.000, -0.000]
+  blurred prediction, 256; straight; Far: lead left +0.000 [+0.000, +0.000]; reads H better than the set does: R256_42, R256_1, R256_2, P256t_42, P256t_1, P256t_2
+  blurred prediction, 256; straight; General: lead left -0.002 [-0.009, +0.003]; reads H better than the set does: R256_42, R256_1, R256_2
+  blurred prediction, 128; straight; Near: lead left -0.000 [-0.000, -0.000]
+  blurred prediction, 128; straight; Far: lead left +0.000 [+0.000, +0.000]; reads H better than the set does: R128_42, R128_1, R128_2, P128t_42, P128t_1, P128t_2
+  blurred prediction, 128; straight; General: lead left -0.003 [-0.009, +0.003]; reads H better than the set does: R128_42, R128_1, R128_2
+  blurred prediction, 64; straight; Near: lead left -0.000 [-0.000, -0.000]
+  blurred prediction, 64; straight; Far: lead left +0.000 [+0.000, +0.000]; reads H better than the set does: R64_42, R64_1, R64_2, P64t_42, P64t_1, P64t_2
+  blurred prediction, 64; straight; General: lead left -0.004 [-0.008, +0.003]; reads H better than the set does: R64_42, R64_2
+  blurred prediction, regions; straight; Near: lead left -0.000 [-0.001, -0.000]
+  blurred prediction, regions; straight; Far: lead left +0.000 [+0.000, +0.000]; reads H better than the set does: F16_42, F16_1, F16_2, Ap_42
+  blurred prediction, regions; straight; General: lead left +0.000 [-0.006, +0.000]; reads H better than the set does: F16_42, F16_1, F16_2, Ap_42
+  blurred prediction, regions; curved; Near: lead left -0.000 [-0.001, -0.000]
+  blurred prediction, regions; curved; Far: lead left +0.000 [+0.000, +0.000]; reads H better than the set does: F16_42, F16_1, F16_2, Ap_42
+  blurred prediction, regions; curved; General: lead left +0.000 [-0.006, +0.000]; reads H better than the set does: F16_42, F16_1, F16_2, Ap_42
+SET ALONE, R2 of H: Near +0.714 [+0.639, +0.767]; Far +0.220 [+0.120, +0.307]; General +0.468 [+0.369, +0.547]
+
+512; straight; sum: contrastive 0.537, autoencoder 0.453, lead +0.084 [+0.032, +0.141]
+  own part: contrastive +0.055 [-0.004, +0.103], autoencoder +0.074 [+0.014, +0.122], difference -0.019 [-0.047, +0.008]
+  after Near     left +0.011 [+0.001, +0.023]; yardstick +0.016 [+0.006, +0.028]; yardstick minus left +0.005 [-0.003, +0.013]; share 0.71; runs +0.010, +0.012, +0.013
+  after Far      left +0.072 [+0.027, +0.130]; yardstick +0.063 [+0.025, +0.108]; yardstick minus left -0.009 [-0.029, +0.006]; share 1.15; runs +0.057, +0.074, +0.085
+  after General  left +0.047 [+0.012, +0.084]; yardstick +0.040 [+0.015, +0.069]; yardstick minus left -0.007 [-0.022, +0.007]; share 1.19; runs +0.039, +0.050, +0.051
+  Near minus Far -0.061 [-0.107, -0.023]; Near minus General -0.035 [-0.064, -0.007]
+
+512; straight; left: contrastive 0.467, autoencoder 0.403, lead +0.064 [+0.014, +0.121]
+  own part: contrastive +0.011 [-0.032, +0.045], autoencoder +0.040 [-0.007, +0.075], difference -0.029 [-0.055, -0.007]
+  after Near     left +0.009 [-0.002, +0.020]; yardstick +0.014 [+0.003, +0.029]; yardstick minus left +0.005 [-0.001, +0.013]; share 0.62; runs +0.008, +0.010, +0.008
+  after Far      left +0.058 [+0.014, +0.109]; yardstick +0.050 [+0.011, +0.093]; yardstick minus left -0.008 [-0.024, +0.004]; share 1.17; runs +0.049, +0.058, +0.068
+  after General  left +0.037 [+0.005, +0.071]; yardstick +0.034 [+0.008, +0.063]; yardstick minus left -0.003 [-0.019, +0.011]; share 1.10; runs +0.034, +0.038, +0.039
+  Near minus Far -0.050 [-0.091, -0.014]; Near minus General -0.029 [-0.055, -0.003]
+
+512; straight; right: contrastive 0.509, autoencoder 0.418, lead +0.091 [+0.038, +0.147]
+  own part: contrastive +0.069 [+0.007, +0.121], autoencoder +0.066 [+0.007, +0.115], difference +0.003 [-0.026, +0.037]
+  after Near     left +0.016 [+0.000, +0.033]; yardstick +0.020 [+0.008, +0.034]; yardstick minus left +0.004 [-0.006, +0.014]; share 0.81; runs +0.014, +0.011, +0.022
+  after Far      left +0.077 [+0.029, +0.129]; yardstick +0.067 [+0.027, +0.109]; yardstick minus left -0.010 [-0.031, +0.007]; share 1.15; runs +0.068, +0.072, +0.092
+  after General  left +0.052 [+0.016, +0.090]; yardstick +0.041 [+0.016, +0.070]; yardstick minus left -0.012 [-0.028, +0.004]; share 1.29; runs +0.051, +0.047, +0.058
+  Near minus Far -0.061 [-0.104, -0.022]; Near minus General -0.036 [-0.065, -0.008]
+
+512; curved; sum: contrastive 0.537, autoencoder 0.453, lead +0.083 [+0.032, +0.141]
+  own part: contrastive +0.058 [-0.004, +0.109], autoencoder +0.074 [+0.015, +0.122], difference -0.016 [-0.046, +0.012]
+  after Near     left +0.011 [+0.001, +0.023]; yardstick +0.016 [+0.006, +0.028]; yardstick minus left +0.005 [-0.003, +0.013]; share 0.71; runs +0.010, +0.012, +0.013
+  after Far      left +0.072 [+0.027, +0.129]; yardstick +0.063 [+0.025, +0.108]; yardstick minus left -0.009 [-0.029, +0.006]; share 1.15; runs +0.057, +0.074, +0.085
+  after General  left +0.047 [+0.012, +0.084]; yardstick +0.039 [+0.015, +0.068]; yardstick minus left -0.007 [-0.022, +0.007]; share 1.19; runs +0.039, +0.050, +0.051
+  Near minus Far -0.061 [-0.107, -0.023]; Near minus General -0.035 [-0.064, -0.007]
+
+512; curved; left: contrastive 0.467, autoencoder 0.403, lead +0.064 [+0.014, +0.121]
+  own part: contrastive +0.015 [-0.031, +0.050], autoencoder +0.040 [-0.007, +0.075], difference -0.025 [-0.052, -0.002]
+  after Near     left +0.009 [-0.002, +0.020]; yardstick +0.014 [+0.003, +0.029]; yardstick minus left +0.005 [-0.001, +0.013]; share 0.62; runs +0.008, +0.010, +0.008
+  after Far      left +0.058 [+0.015, +0.109]; yardstick +0.050 [+0.011, +0.093]; yardstick minus left -0.008 [-0.024, +0.004]; share 1.17; runs +0.049, +0.058, +0.068
+  after General  left +0.037 [+0.005, +0.071]; yardstick +0.034 [+0.008, +0.063]; yardstick minus left -0.003 [-0.019, +0.011]; share 1.10; runs +0.034, +0.038, +0.039
+  Near minus Far -0.050 [-0.092, -0.014]; Near minus General -0.029 [-0.055, -0.003]
+
+512; curved; right: contrastive 0.509, autoencoder 0.418, lead +0.091 [+0.038, +0.147]
+  own part: contrastive +0.072 [+0.007, +0.126], autoencoder +0.066 [+0.006, +0.115], difference +0.006 [-0.025, +0.040]
+  after Near     left +0.016 [+0.000, +0.033]; yardstick +0.020 [+0.008, +0.034]; yardstick minus left +0.004 [-0.006, +0.014]; share 0.81; runs +0.014, +0.011, +0.022
+  after Far      left +0.077 [+0.029, +0.129]; yardstick +0.067 [+0.027, +0.109]; yardstick minus left -0.010 [-0.031, +0.007]; share 1.15; runs +0.068, +0.072, +0.092
+  after General  left +0.052 [+0.016, +0.090]; yardstick +0.041 [+0.016, +0.070]; yardstick minus left -0.012 [-0.028, +0.004]; share 1.29; runs +0.051, +0.047, +0.058
+  Near minus Far -0.061 [-0.104, -0.023]; Near minus General -0.036 [-0.065, -0.008]
+
+256; straight; sum: contrastive 0.530, autoencoder 0.438, lead +0.093 [+0.041, +0.150]
+  own part: contrastive +0.056 [-0.007, +0.108], autoencoder +0.062 [-0.006, +0.117], difference -0.006 [-0.037, +0.031]
+  after Near     left +0.014 [+0.001, +0.029]; yardstick +0.018 [+0.008, +0.031]; yardstick minus left +0.004 [-0.006, +0.014]; share 0.80; runs +0.017, +0.004, +0.021
+  after Far      left +0.088 [+0.046, +0.138]; yardstick +0.070 [+0.031, +0.114]; yardstick minus left -0.019 [-0.035, -0.005]; share 1.27; runs +0.086, +0.071, +0.108
+  after General  left +0.062 [+0.030, +0.098]; yardstick +0.044 [+0.019, +0.074]; yardstick minus left -0.019 [-0.034, -0.004]; share 1.43; runs +0.058, +0.057, +0.071
+  Near minus Far -0.074 [-0.115, -0.039]; Near minus General -0.048 [-0.076, -0.021]
+
+256; straight; left: contrastive 0.465, autoencoder 0.386, lead +0.079 [+0.027, +0.135]
+  own part: contrastive +0.016 [-0.026, +0.047], autoencoder +0.037 [-0.009, +0.071], difference -0.022 [-0.047, -0.000]
+  after Near     left +0.012 [-0.001, +0.026]; yardstick +0.017 [+0.006, +0.032]; yardstick minus left +0.005 [-0.002, +0.014]; share 0.69; runs +0.013, +0.004, +0.017
+  after Far      left +0.076 [+0.032, +0.125]; yardstick +0.061 [+0.022, +0.105]; yardstick minus left -0.015 [-0.030, -0.003]; share 1.24; runs +0.071, +0.069, +0.088
+  after General  left +0.053 [+0.019, +0.087]; yardstick +0.041 [+0.015, +0.071]; yardstick minus left -0.012 [-0.027, +0.004]; share 1.28; runs +0.047, +0.054, +0.058
+  Near minus Far -0.064 [-0.103, -0.029]; Near minus General -0.041 [-0.069, -0.016]
+
+256; straight; right: contrastive 0.498, autoencoder 0.409, lead +0.088 [+0.033, +0.147]
+  own part: contrastive +0.077 [+0.012, +0.132], autoencoder +0.053 [-0.016, +0.113], difference +0.024 [-0.008, +0.061]
+  after Near     left +0.015 [+0.000, +0.032]; yardstick +0.019 [+0.007, +0.034]; yardstick minus left +0.004 [-0.006, +0.015]; share 0.80; runs +0.017, +0.004, +0.024
+  after Far      left +0.083 [+0.035, +0.136]; yardstick +0.065 [+0.024, +0.110]; yardstick minus left -0.018 [-0.035, -0.001]; share 1.28; runs +0.086, +0.051, +0.113
+  after General  left +0.057 [+0.025, +0.093]; yardstick +0.039 [+0.013, +0.068]; yardstick minus left -0.018 [-0.033, -0.004]; share 1.45; runs +0.058, +0.041, +0.072
+  Near minus Far -0.068 [-0.108, -0.031]; Near minus General -0.042 [-0.069, -0.017]
+
+128; straight; sum: contrastive 0.521, autoencoder 0.423, lead +0.099 [+0.043, +0.161]
+  own part: contrastive +0.054 [-0.002, +0.099], autoencoder +0.072 [+0.007, +0.122], difference -0.018 [-0.051, +0.017]
+  after Near     left +0.014 [+0.001, +0.029]; yardstick +0.018 [+0.008, +0.031]; yardstick minus left +0.004 [-0.004, +0.015]; share 0.75; runs +0.014, +0.015, +0.012
+  after Far      left +0.089 [+0.038, +0.141]; yardstick +0.074 [+0.032, +0.125]; yardstick minus left -0.016 [-0.035, +0.001]; share 1.21; runs +0.075, +0.100, +0.092
+  after General  left +0.061 [+0.022, +0.102]; yardstick +0.045 [+0.020, +0.076]; yardstick minus left -0.016 [-0.032, +0.002]; share 1.35; runs +0.052, +0.071, +0.061
+  Near minus Far -0.075 [-0.119, -0.032]; Near minus General -0.048 [-0.083, -0.013]
+
+128; straight; left: contrastive 0.457, autoencoder 0.362, lead +0.095 [+0.041, +0.157]
+  own part: contrastive +0.017 [-0.025, +0.049], autoencoder +0.040 [-0.008, +0.077], difference -0.023 [-0.050, +0.004]
+  after Near     left +0.012 [+0.000, +0.028]; yardstick +0.020 [+0.008, +0.037]; yardstick minus left +0.007 [+0.000, +0.016]; share 0.62; runs +0.016, +0.008, +0.012
+  after Far      left +0.088 [+0.040, +0.142]; yardstick +0.073 [+0.032, +0.122]; yardstick minus left -0.015 [-0.031, +0.001]; share 1.21; runs +0.092, +0.089, +0.084
+  after General  left +0.064 [+0.030, +0.102]; yardstick +0.049 [+0.021, +0.083]; yardstick minus left -0.015 [-0.031, +0.002]; share 1.30; runs +0.064, +0.067, +0.060
+  Near minus Far -0.076 [-0.119, -0.036]; Near minus General -0.051 [-0.081, -0.023]
+
+128; straight; right: contrastive 0.493, autoencoder 0.403, lead +0.089 [+0.028, +0.153]
+  own part: contrastive +0.068 [+0.002, +0.121], autoencoder +0.060 [-0.011, +0.116], difference +0.008 [-0.025, +0.049]
+  after Near     left +0.015 [-0.002, +0.032]; yardstick +0.019 [+0.006, +0.034]; yardstick minus left +0.004 [-0.007, +0.018]; share 0.78; runs +0.010, +0.022, +0.012
+  after Far      left +0.081 [+0.024, +0.138]; yardstick +0.066 [+0.021, +0.119]; yardstick minus left -0.015 [-0.038, +0.005]; share 1.23; runs +0.050, +0.103, +0.089
+  after General  left +0.054 [+0.011, +0.098]; yardstick +0.039 [+0.012, +0.072]; yardstick minus left -0.014 [-0.033, +0.004]; share 1.37; runs +0.033, +0.072, +0.056
+  Near minus Far -0.066 [-0.115, -0.020]; Near minus General -0.039 [-0.075, -0.006]
+
+64; straight; sum: contrastive 0.496, autoencoder 0.404, lead +0.092 [+0.024, +0.164]
+  own part: contrastive +0.062 [+0.002, +0.111], autoencoder +0.066 [+0.001, +0.119], difference -0.004 [-0.036, +0.032]
+  after Near     left +0.012 [-0.001, +0.028]; yardstick +0.016 [+0.004, +0.033]; yardstick minus left +0.004 [-0.004, +0.013]; share 0.76; runs +0.007, +0.010, +0.019
+  after Far      left +0.089 [+0.036, +0.149]; yardstick +0.068 [+0.018, +0.125]; yardstick minus left -0.021 [-0.039, -0.002]; share 1.31; runs +0.070, +0.076, +0.121
+  after General  left +0.068 [+0.030, +0.111]; yardstick +0.041 [+0.010, +0.081]; yardstick minus left -0.027 [-0.047, -0.009]; share 1.65; runs +0.050, +0.063, +0.093
+  Near minus Far -0.077 [-0.125, -0.032]; Near minus General -0.056 [-0.087, -0.026]
+
+64; straight; left: contrastive 0.436, autoencoder 0.344, lead +0.092 [+0.032, +0.160]
+  own part: contrastive +0.014 [-0.027, +0.046], autoencoder +0.034 [-0.015, +0.069], difference -0.020 [-0.048, +0.006]
+  after Near     left +0.010 [-0.003, +0.025]; yardstick +0.019 [+0.006, +0.036]; yardstick minus left +0.008 [-0.000, +0.017]; share 0.56; runs +0.004, +0.011, +0.016
+  after Far      left +0.091 [+0.039, +0.151]; yardstick +0.071 [+0.024, +0.128]; yardstick minus left -0.021 [-0.038, -0.005]; share 1.29; runs +0.070, +0.080, +0.124
+  after General  left +0.068 [+0.030, +0.109]; yardstick +0.047 [+0.016, +0.086]; yardstick minus left -0.022 [-0.042, -0.004]; share 1.47; runs +0.050, +0.064, +0.091
+  Near minus Far -0.081 [-0.129, -0.039]; Near minus General -0.058 [-0.091, -0.027]
+
+64; straight; right: contrastive 0.465, autoencoder 0.391, lead +0.074 [+0.008, +0.144]
+  own part: contrastive +0.075 [+0.014, +0.125], autoencoder +0.061 [-0.004, +0.112], difference +0.014 [-0.016, +0.049]
+  after Near     left +0.012 [-0.002, +0.028]; yardstick +0.015 [+0.002, +0.033]; yardstick minus left +0.003 [-0.006, +0.015]; share 0.80; runs +0.008, +0.011, +0.017
+  after Far      left +0.071 [+0.018, +0.131]; yardstick +0.054 [+0.006, +0.111]; yardstick minus left -0.017 [-0.035, +0.003]; share 1.32; runs +0.056, +0.063, +0.093
+  after General  left +0.055 [+0.017, +0.096]; yardstick +0.032 [+0.003, +0.069]; yardstick minus left -0.023 [-0.042, -0.003]; share 1.74; runs +0.038, +0.053, +0.074
+  Near minus Far -0.059 [-0.105, -0.017]; Near minus General -0.043 [-0.072, -0.014]
+
+regions; straight; sum: contrastive 0.596, autoencoder 0.509, lead +0.088 [+0.036, +0.143]
+  own part: contrastive +0.106 [+0.037, +0.161], autoencoder +0.083 [+0.009, +0.142], difference +0.023 [-0.015, +0.060]
+  after Near     left +0.026 [+0.010, +0.043]; yardstick +0.019 [+0.007, +0.035]; yardstick minus left -0.007 [-0.017, +0.004]; share 1.36; runs +0.028, +0.028, +0.023
+  after Far      left +0.068 [+0.020, +0.116]; yardstick +0.068 [+0.026, +0.111]; yardstick minus left +0.000 [-0.017, +0.019]; share 1.00; runs +0.074, +0.073, +0.058
+  after General  left +0.052 [+0.009, +0.094]; yardstick +0.045 [+0.018, +0.074]; yardstick minus left -0.007 [-0.025, +0.012]; share 1.17; runs +0.055, +0.057, +0.045
+  Near minus Far -0.042 [-0.079, -0.005]; Near minus General -0.026 [-0.057, +0.005]
+
+regions; straight; left: contrastive 0.513, autoencoder 0.442, lead +0.071 [+0.017, +0.129]
+  own part: contrastive +0.044 [-0.010, +0.086], autoencoder +0.041 [-0.018, +0.085], difference +0.003 [-0.031, +0.033]
+  after Near     left +0.020 [+0.004, +0.034]; yardstick +0.017 [+0.004, +0.033]; yardstick minus left -0.003 [-0.012, +0.007]; share 1.18; runs +0.021, +0.022, +0.015
+  after Far      left +0.053 [+0.005, +0.099]; yardstick +0.056 [+0.014, +0.101]; yardstick minus left +0.003 [-0.012, +0.022]; share 0.95; runs +0.056, +0.064, +0.040
+  after General  left +0.038 [-0.001, +0.079]; yardstick +0.039 [+0.009, +0.069]; yardstick minus left +0.000 [-0.017, +0.019]; share 0.99; runs +0.039, +0.048, +0.028
+  Near minus Far -0.034 [-0.069, +0.003]; Near minus General -0.019 [-0.048, +0.012]
+
+regions; straight; right: contrastive 0.572, autoencoder 0.476, lead +0.097 [+0.042, +0.156]
+  own part: contrastive +0.116 [+0.048, +0.176], autoencoder +0.068 [-0.009, +0.126], difference +0.047 [+0.006, +0.087]
+  after Near     left +0.031 [+0.014, +0.049]; yardstick +0.024 [+0.010, +0.042]; yardstick minus left -0.007 [-0.019, +0.005]; share 1.30; runs +0.032, +0.030, +0.030
+  after Far      left +0.074 [+0.023, +0.123]; yardstick +0.074 [+0.032, +0.120]; yardstick minus left -0.000 [-0.018, +0.019]; share 1.00; runs +0.085, +0.068, +0.069
+  after General  left +0.053 [+0.011, +0.094]; yardstick +0.047 [+0.019, +0.077]; yardstick minus left -0.007 [-0.024, +0.013]; share 1.14; runs +0.061, +0.050, +0.049
+  Near minus Far -0.043 [-0.083, -0.005]; Near minus General -0.022 [-0.052, +0.009]
+
+regions; curved; sum: contrastive 0.596, autoencoder 0.509, lead +0.088 [+0.036, +0.143]
+  own part: contrastive +0.108 [+0.039, +0.163], autoencoder +0.083 [+0.009, +0.143], difference +0.025 [-0.014, +0.061]
+  after Near     left +0.026 [+0.010, +0.043]; yardstick +0.019 [+0.007, +0.035]; yardstick minus left -0.007 [-0.017, +0.004]; share 1.36; runs +0.028, +0.028, +0.023
+  after Far      left +0.068 [+0.020, +0.115]; yardstick +0.068 [+0.026, +0.111]; yardstick minus left +0.000 [-0.017, +0.019]; share 1.00; runs +0.074, +0.073, +0.058
+  after General  left +0.052 [+0.009, +0.094]; yardstick +0.045 [+0.018, +0.074]; yardstick minus left -0.007 [-0.025, +0.012]; share 1.17; runs +0.055, +0.057, +0.045
+  Near minus Far -0.042 [-0.079, -0.005]; Near minus General -0.026 [-0.057, +0.005]
+
+regions; curved; left: contrastive 0.513, autoencoder 0.443, lead +0.071 [+0.017, +0.129]
+  own part: contrastive +0.044 [-0.009, +0.086], autoencoder +0.041 [-0.018, +0.086], difference +0.003 [-0.030, +0.034]
+  after Near     left +0.020 [+0.004, +0.034]; yardstick +0.017 [+0.004, +0.033]; yardstick minus left -0.003 [-0.012, +0.007]; share 1.18; runs +0.021, +0.022, +0.015
+  after Far      left +0.053 [+0.005, +0.099]; yardstick +0.056 [+0.014, +0.101]; yardstick minus left +0.003 [-0.012, +0.022]; share 0.95; runs +0.056, +0.064, +0.040
+  after General  left +0.038 [-0.001, +0.079]; yardstick +0.039 [+0.009, +0.069]; yardstick minus left +0.000 [-0.017, +0.019]; share 0.99; runs +0.039, +0.048, +0.028
+  Near minus Far -0.034 [-0.069, +0.003]; Near minus General -0.019 [-0.048, +0.012]
+
+regions; curved; right: contrastive 0.572, autoencoder 0.476, lead +0.097 [+0.042, +0.155]
+  own part: contrastive +0.119 [+0.050, +0.178], autoencoder +0.069 [-0.009, +0.126], difference +0.050 [+0.009, +0.090]
+  after Near     left +0.031 [+0.014, +0.049]; yardstick +0.024 [+0.010, +0.042]; yardstick minus left -0.007 [-0.019, +0.005]; share 1.30; runs +0.032, +0.030, +0.030
+  after Far      left +0.074 [+0.023, +0.123]; yardstick +0.074 [+0.032, +0.120]; yardstick minus left -0.000 [-0.018, +0.019]; share 1.00; runs +0.085, +0.068, +0.069
+  after General  left +0.053 [+0.011, +0.094]; yardstick +0.047 [+0.019, +0.077]; yardstick minus left -0.007 [-0.024, +0.012]; share 1.14; runs +0.061, +0.050, +0.049
+  Near minus Far -0.043 [-0.083, -0.005]; Near minus General -0.022 [-0.053, +0.009]
+
+VERDICT (512 units, straight line, Near): NOT EXPLAINED by the neighbours
+OWN PART: no clear difference; 'contrastive reads the own part better' may not be said
+Without a verdict, the same words: 512; straight; left: PARTLY / CAN'T TELL; 512; straight; right: NOT EXPLAINED by the neighbours; 512; curved; sum: NOT EXPLAINED by the neighbours; 512; curved; left: PARTLY / CAN'T TELL; 512; curved; right: NOT EXPLAINED by the neighbours; 256; straight; sum: NOT EXPLAINED by the neighbours; 256; straight; left: PARTLY / CAN'T TELL; 256; straight; right: NOT EXPLAINED by the neighbours; 128; straight; sum: NOT EXPLAINED by the neighbours; 128; straight; left: NOT EXPLAINED by the neighbours; 128; straight; right: PARTLY / CAN'T TELL; 64; straight; sum: PARTLY / CAN'T TELL; 64; straight; left: PARTLY / CAN'T TELL; 64; straight; right: PARTLY / CAN'T TELL; regions; straight; sum: NOT EXPLAINED by the neighbours; regions; straight; left: NOT EXPLAINED by the neighbours; regions; straight; right: NOT EXPLAINED by the neighbours; regions; curved; sum: NOT EXPLAINED by the neighbours; regions; curved; left: NOT EXPLAINED by the neighbours; regions; curved; right: NOT EXPLAINED by the neighbours
+
+EACH CODE, R2 of H straight / curved (people trained on, straight)
+  R1_42      0.539 / 0.539 (0.551); left 0.474 / 0.474; right 0.517 / 0.517
+  R1_1       0.533 / 0.533 (0.539); left 0.464 / 0.464; right 0.491 / 0.491
+  R1_2       0.538 / 0.538 (0.556); left 0.464 / 0.464; right 0.518 / 0.518
+  P1t_42     0.468 / 0.468 (0.535); left 0.414 / 0.414; right 0.436 / 0.436
+  P1t_1      0.448 / 0.448 (0.532); left 0.403 / 0.403; right 0.406 / 0.406
+  P1t_2      0.444 / 0.444 (0.534); left 0.393 / 0.393; right 0.412 / 0.412
+  R256_42    0.522 / 0.523 (0.549); left 0.455 / 0.455; right 0.498 / 0.498
+  R256_1     0.502 / 0.502 (0.530); left 0.446 / 0.446; right 0.451 / 0.451
+  R256_2     0.566 / 0.566 (0.551); left 0.494 / 0.494; right 0.544 / 0.544
+  P256t_42   0.434 / 0.434 (0.544); left 0.381 / 0.381; right 0.409 / 0.409
+  P256t_1    0.432 / 0.432 (0.532); left 0.381 / 0.381; right 0.400 / 0.400
+  P256t_2    0.447 / 0.447 (0.523); left 0.397 / 0.397; right 0.418 / 0.419
+  R128_42    0.523 / 0.523 (0.553); left 0.466 / 0.466; right 0.491 / 0.491
+  R128_1     0.521 / 0.521 (0.551); left 0.450 / 0.450; right 0.500 / 0.500
+  R128_2     0.520 / 0.520 (0.534); left 0.455 / 0.455; right 0.487 / 0.487
+  P128t_42   0.433 / 0.433 (0.525); left 0.362 / 0.362; right 0.427 / 0.427
+  P128t_1    0.413 / 0.410 (0.524); left 0.360 / 0.360; right 0.390 / 0.389
+  P128t_2    0.422 / 0.422 (0.538); left 0.364 / 0.364; right 0.394 / 0.394
+  R64_42     0.490 / 0.490 (0.523); left 0.419 / 0.420; right 0.466 / 0.465
+  R64_1      0.466 / 0.467 (0.511); left 0.418 / 0.420; right 0.436 / 0.437
+  R64_2      0.531 / 0.531 (0.522); left 0.472 / 0.472; right 0.491 / 0.491
+  P64t_42    0.415 / 0.416 (0.490); left 0.347 / 0.346; right 0.406 / 0.408
+  P64t_1     0.396 / 0.396 (0.519); left 0.343 / 0.343; right 0.379 / 0.379
+  P64t_2     0.401 / 0.401 (0.514); left 0.342 / 0.342; right 0.387 / 0.387
+  F16_42     0.602 / 0.602 (0.599); left 0.518 / 0.518; right 0.585 / 0.585
+  F16_1      0.602 / 0.602 (0.581); left 0.524 / 0.524; right 0.568 / 0.568
+  F16_2      0.585 / 0.585 (0.588); left 0.498 / 0.498; right 0.564 / 0.564
+  Ap_42      0.509 / 0.509 (0.578); left 0.442 / 0.443; right 0.476 / 0.476

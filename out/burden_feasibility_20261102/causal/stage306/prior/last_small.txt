@@ -1,0 +1,11 @@
+one study's error, both scans: 250 people tuned / fixed; 1,000 people tuned / fixed
+  pc 128          0.348 / 1.216 ; 0.148 / 0.253
+  pc 64           0.319 / 0.984 ; 0.131 / 0.159
+  pc 32           0.319 / 0.582 ; 0.152 / 0.139
+  autoencoder 16  0.256 / 0.302 ; 0.131 / 0.125
+  autoencoder 10  0.276 / 0.263 ; 0.146 / 0.131
+  contrastive 10  0.204 / 0.196 ; 0.112 / 0.106
+  contrastive 32  0.208 / 0.455 ; 0.105 / 0.114
+  simpler 10      0.195 / 0.230 ; 0.084 / 0.086
+  simpler 128     0.211 / 0.418 ; 0.082 / 0.093
+small: 30 s

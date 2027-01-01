@@ -1,0 +1,42 @@
+Stage 303. Verdict: The cost rule holds
+
+Mean bias over 100 studies (the true effect is 1), T1 / FLAIR
+  codes                         sulcal width drives   it does not          drives, true value given   does not, given
+  S1, 8 units, lost it         0.1324 / 0.1328      0.0499 / 0.0501      0.0519 / 0.0517      0.0503 / 0.0500   
+  S1, 10 units, lost it        0.1324 / 0.1322      0.0495 / 0.0500      0.0517 / 0.0518      0.0489 / 0.0488   
+  main, 8 units, kept it       0.0782 / 0.0760      0.0497 / 0.0508      0.0477 / 0.0466      0.0449 / 0.0445   
+  main, 10 units, kept it      0.0676 / 0.0657      0.0441 / 0.0453      0.0460 / 0.0459      0.0426 / 0.0432   
+  no code: none                +1.1517               +1.0829
+  no code: tabular             +0.6169               +0.5395
+  no code: six                 +0.0701               -0.0081
+  no code: seven               -0.0058               -0.0078
+
+R1, the loss costs: passes
+  T1     8 units: D +0.0541 [+0.0446, +0.0634], G (on) +0.0542 [+0.0360, +0.0719]: yes
+  FLAIR  8 units: D +0.0575 [+0.0478, +0.0672], G (on) +0.0568 [+0.0379, +0.0743]: yes
+  T1    10 units: D +0.0594 [+0.0520, +0.0672], G (on) +0.0648 [+0.0517, +0.0788]: yes
+  FLAIR 10 units: D +0.0618 [+0.0539, +0.0701], G (on) +0.0665 [+0.0533, +0.0800]: yes
+
+R2, by the amount the rule says: passes; price +0.1164 [+0.1024, +0.1314], the six others leave 0.655 unpredicted
+  T1    C +0.0805 [+0.0717, +0.0898], rule +0.0842 [+0.0741, +0.0951], U 0.724; C minus rule -0.0037 [-0.0087, +0.0011]: passes
+  FLAIR C +0.0801 [+0.0712, +0.0893], rule +0.0840 [+0.0739, +0.0948], U 0.722; C minus rule -0.0039 [-0.0089, +0.0010]: passes
+
+R3, the missing factor explains it: passes
+  T1     8 units: D with sulcal width given -0.0012 [-0.0028, +0.0004]: yes
+  FLAIR  8 units: D with sulcal width given -0.0004 [-0.0018, +0.0009]: yes
+  T1    10 units: D with sulcal width given -0.0007 [-0.0022, +0.0008]: yes
+  FLAIR 10 units: D with sulcal width given +0.0003 [-0.0012, +0.0017]: yes
+
+Described, no rule
+  T1     8 units: D +0.0541, the rule gives +0.0606 [+0.0515, +0.0705], D minus rule -0.0065 [-0.0119, -0.0016]; G (off) +0.0001 [-0.0150, +0.0135]
+  FLAIR  8 units: D +0.0575, the rule gives +0.0643 [+0.0545, +0.0748], D minus rule -0.0068 [-0.0122, -0.0018]; G (off) -0.0007 [-0.0157, +0.0126]
+  T1    10 units: D +0.0594, the rule gives +0.0671 [+0.0589, +0.0760], D minus rule -0.0077 [-0.0127, -0.0030]; G (off) +0.0054 [-0.0058, +0.0168]
+  FLAIR 10 units: D +0.0618, the rule gives +0.0706 [+0.0620, +0.0797], D minus rule -0.0088 [-0.0143, -0.0037]; G (off) +0.0047 [-0.0059, +0.0150]
+  T1     8 units: C minus rule -0.0028 [-0.0077, +0.0017]
+  FLAIR  8 units: C minus rule -0.0026 [-0.0073, +0.0019]
+  T1    10 units: C minus rule -0.0046 [-0.0102, +0.0007]
+  FLAIR 10 units: C minus rule -0.0051 [-0.0106, +0.0002]
+  R2 with the price from the on studies alone: T1 -0.0033 [-0.0096, +0.0028], FLAIR -0.0035 [-0.0099, +0.0027]; verdict The cost rule holds
+  R2 with the sulcal width read alone: T1 -0.0023 [-0.0072, +0.0023], FLAIR -0.0022 [-0.0071, +0.0025]; verdict The cost rule holds
+  each code's own C against price x U, 90 readings: r 0.998, mean miss +0.0001, largest 0.0108; the 40 S1 readings alone: mean miss -0.0038, largest 0.0108
+  treatment probabilities cut at .025: at most 0.05% of people in any code

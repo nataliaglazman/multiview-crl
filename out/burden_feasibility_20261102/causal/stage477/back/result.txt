@@ -1,0 +1,41 @@
+CHECKS PASS: the usual networks come back within 0.0e+00; networks trained without spots read at most -0.006; exchanged amounts at most -0.004
+
+A (LD, the paper's fine-detail task): FROM ONE SCAN TYPE ONLY (FLAIR)
+  T1: NO GAIN THAT COUNTS; reads 0.009, gain +0.009 [-0.043, +0.061] (+0.018 +0.009 +0.000)
+  FLAIR: BROUGHT BACK; reads 0.636, gain +0.333 [+0.255, +0.411] (+0.321 +0.364 +0.314)
+B (RC, the paper's small matches): CAN'T TELL
+  T1: CAN'T TELL; reads 0.039, gain +0.039 [-0.022, +0.100] (+0.047 +0.033 +0.037)
+  FLAIR: CAN'T TELL; reads 0.355, gain +0.052 [-0.033, +0.138] (+0.040 +0.101 +0.015)
+
+run | T1 | FLAIR | rise over the last 5,000 steps T1, FLAIR | brain volume T1, FLAIR
+usual, seed 1 | -0.102 | +0.317 | | 0.986, 0.935
+usual, seed 2 | -0.067 | +0.267 | | 0.986, 0.931
+usual, seed 3 | -0.126 | +0.326 | | 0.986, 0.934
+A seed 1 | +0.018 [-0.085, +0.110] | +0.638 [+0.567, +0.695] | +0.009, +0.007 | 0.989, 0.929
+A seed 2 | +0.009 [-0.096, +0.095] | +0.630 [+0.556, +0.689] | +0.004, +0.002 | 0.990, 0.930
+A seed 3 | -0.011 [-0.108, +0.070] | +0.640 [+0.569, +0.696] | +0.001, +0.006 | 0.990, 0.930
+B seed 1 | +0.047 [-0.030, +0.117] | +0.357 [+0.295, +0.413] | +0.016, +0.011 | 0.988, 0.931
+B seed 2 | +0.033 [-0.063, +0.110] | +0.368 [+0.297, +0.423] | +0.011, +0.003 | 0.988, 0.940
+B seed 3 | +0.037 [-0.063, +0.124] | +0.341 [+0.264, +0.401] | +0.003, +0.017 | 0.989, 0.940
+C seed 1 | +0.041 [-0.061, +0.128] | +0.529 [+0.445, +0.599] | -0.007, -0.023 | 0.989, 0.927
+D seed 1 | -0.004 [-0.087, +0.064] | +0.545 [+0.468, +0.603] | -0.002, -0.006 | 0.991, 0.927
+
+every saved step, T1/FLAIR
+A1: 2k -0.04/0.45  4k -0.02/0.55  6k 0.01/0.59  8k -0.00/0.61  10k -0.01/0.62  12k -0.00/0.62  14k 0.01/0.63  16k 0.01/0.63  18k 0.01/0.64  20k 0.02/0.64
+A2: 2k -0.04/0.44  4k -0.01/0.56  6k 0.01/0.59  8k 0.00/0.61  10k -0.01/0.62  12k 0.01/0.63  14k 0.00/0.63  16k 0.01/0.63  18k 0.01/0.63  20k 0.01/0.63
+A3: 2k -0.08/0.45  4k -0.03/0.55  6k -0.01/0.59  8k -0.01/0.61  10k -0.01/0.62  12k -0.01/0.62  14k -0.01/0.63  16k -0.01/0.64  18k -0.01/0.64  20k -0.01/0.64
+B1: 2k -0.06/0.28  4k -0.06/0.36  6k -0.04/0.40  8k -0.01/0.37  10k 0.01/0.39  12k 0.01/0.37  14k 0.03/0.36  16k 0.04/0.33  18k 0.05/0.34  20k 0.05/0.36
+B2: 2k -0.09/0.37  4k -0.02/0.35  6k -0.01/0.38  8k 0.01/0.39  10k 0.01/0.39  12k -0.01/0.34  14k 0.01/0.37  16k 0.04/0.36  18k 0.03/0.37  20k 0.03/0.37
+B3: 2k -0.07/0.33  4k -0.03/0.29  6k 0.01/0.32  8k 0.03/0.35  10k 0.03/0.35  12k 0.04/0.34  14k 0.05/0.33  16k 0.02/0.32  18k 0.03/0.32  20k 0.04/0.34
+C1: 2k -0.05/0.58  4k 0.01/0.59  6k 0.01/0.58  8k 0.03/0.57  10k 0.03/0.56  12k 0.04/0.56  14k 0.05/0.55  16k 0.05/0.55  18k 0.05/0.54  20k 0.04/0.53
+D1: 2k -0.04/0.51  4k -0.04/0.54  6k -0.01/0.55  8k -0.01/0.55  10k -0.01/0.56  12k -0.00/0.56  14k 0.00/0.55  16k -0.00/0.55  18k -0.01/0.55  20k -0.00/0.55
+
+asked for by the tasks, no network: A as they are 0.02/0.68; A eight moves 0.00/0.68; A one move -0.01/0.63; C as they are 0.47/0.83; C eight moves 0.36/0.77; C one move 0.14/0.65
+A1: matched among all, others 1.000 (usual 1.000), training people 1.000 (usual 0.996); task's error T1, FLAIR: training [0.0539, 0.0533], others [0.353, 0.295]
+A2: matched among all, others 1.000 (usual 1.000), training people 1.000 (usual 1.000); task's error T1, FLAIR: training [0.0525, 0.0512], others [0.35, 0.297]
+A3: matched among all, others 1.000 (usual 1.000), training people 1.000 (usual 1.000); task's error T1, FLAIR: training [0.0541, 0.0536], others [0.352, 0.296]
+B1: matched among all, others 0.995 (usual 1.000), training people 1.000 (usual 0.996); in a small match right, others and training people 0.410, 0.965
+B2: matched among all, others 0.995 (usual 1.000), training people 1.000 (usual 1.000); in a small match right, others and training people 0.411, 0.965
+B3: matched among all, others 0.995 (usual 1.000), training people 1.000 (usual 1.000); in a small match right, others and training people 0.408, 0.964
+C1: matched among all, others 1.000 (usual 1.000), training people 0.998 (usual 0.996); task's error T1, FLAIR: training [0.045, 0.0425], others [0.817, 0.796]
+D1: matched among all, others 1.000 (usual 1.000), training people 1.000 (usual 0.996); task's error T1, FLAIR: training [0.0539, 0.0542], others [0.42, 0.447]

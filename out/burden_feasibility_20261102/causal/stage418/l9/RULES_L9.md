@@ -1,0 +1,19 @@
+# Stage 418, attempt 24 (L2X): the winning set-up, but each code must say the OTHER scan's local detail
+
+Written 29 Dec 2026, about 03:25 GMT, before any network of it was trained; asked for by the project's coordinator (relays of 03:13 and 03:14 GMT), within Natalia's 30 GPU hours. Known: attempt L's arm 2 (usual match and "say the 256 loudest local-detail patterns of the scan as shown", each code its own scan's), seed 42, reads the 253 measures at R2 .323 against .268 of the usual contrastive network, bias .461 against .481.
+
+- **The network:** attempt L's arm 2 in everything (seed 42, start, scans, moves, look-alike batches of 32, 20,000 steps, learning rate, patterns at spread 1, weight 4, one straight line a scan type from the standardised code), but the T1 code must say the FLAIR scan's 256 patterns and the FLAIR code the T1 scan's. The last step counts.
+- **Why:** with its own scan's detail as the task, a code is also rewarded for style. Once the shared content is known, one scan's style says nothing about the other scan.
+- **Two attempts, both sent together, both read once, at the last step** (the coordinator's note of 03:32 GMT, before any network of either was trained):
+  - **Attempt 24, the main one (itsmove, arm 11, L2X-ii):** the other scan's 256 patterns, worked out from the other scan exactly as its own network sees it.
+  - **Attempt 25 (shared, arm 12, L2X-iii):** the shared part of its own detail. A straight line, fitted once on the 1,121 unmoved training scans (ridge, one penalty a scan type by leave-one-out error), from this scan's 256 patterns to the other scan's; the target is what the line gives for the patterns of the picture that the network sees, divided by one number so that the targets have spread 1 on average over the training people.
+  - The version with the network's own move (mymove, arm 10) is dropped, untrained.
+  - Known when the two were chosen: the line guesses the other scan's 256 patterns in the 272 new people at R2 .28 (T1 to FLAIR) and .29 (FLAIR to T1); .06 on the coordinator's made-up brains, where the networks learned the unpredictable part of the other scan by heart.
+  - One of two passing is weaker evidence than one of one: this is said with the result.
+- **Described only:** the second task's error on 128 people outside the training people and on 128 training people, unmoved scans, every 2,500 steps, over the spread of the targets there (1 = no better than their average): is it learned by heart?
+- **Ruled, against the usual network of seed 42** (253 measures, both scans, attempt L's reader, the same 272 new people, 1,000 draws of people): **HELPS THE READINGS** if R2 is at least .015 higher and the interval lies above 0. **LEAVES LESS BIAS** if at least .02 less (usual adjustment) and the interval lies above 0. DOES NOT / CAN'T TELL as for attempt L.
+- **Ruled, against arm 2, seed 42: KEEPS STYLE OUT BETTER** if the T1 protocol is told from the T1 code with a balanced accuracy at least .05 lower than from arm 2's T1 code and the interval of the difference lies above 0 (1,000 draws of the new people; the reader of local418.scanner, as in the earlier protocol checks). Beside it the usual network's value, and the same for the FLAIR protocol from the FLAIR code.
+- Three questions, each with its own word; none makes up for another.
+- **Described:** against arm 2, R2 and bias with intervals; own variation and its faint third; lesion load from T1 alone and FLAIR alone; deep grey; the right partner in new people.
+- One copy; copies differ by .003 to .008 in R2. A win needs seeds 1 and 2 and new splits before it is called a fix.
+- **Stopping and cost:** a loss that is not finite, or attempt L's rule on the early match (among 32 below half at step 2,500). At most 110 minutes of a graphics card; about 1.2 hours expected.

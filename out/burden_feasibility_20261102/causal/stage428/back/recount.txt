@@ -1,0 +1,7 @@
+rule 1: MORE ROOM HELPS ONCE THE TASK ASKS FOR MORE [0.0261, 0.0168, 0.0366] more than one match by [0.0254, 0.0151, 0.039]
+rule 2, 64: not shown at this size [0.005, -0.0076, 0.0169]
+rule 2, 128: not shown at this size [0.0103, 0.002, 0.02]
+rule 2, 256: HELPS AT THIS SIZE [0.0269, 0.0152, 0.0387]
+rule 2, 512: HELPS AT THIS SIZE [0.0451, 0.0352, 0.0564]
+rule 2, 1024: HELPS AT THIS SIZE [0.0524, 0.0426, 0.0646]
+COUNTED AGAIN: agrees MORE ROOM HELPS ONCE THE TASK ASKS FOR MORE (largest distance 2.4e-16)

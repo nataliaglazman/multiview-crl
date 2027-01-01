@@ -1,0 +1,42 @@
+
+== whole: 253 measures, 272 held out
+one   contrastive leads on  48, autoencoder on   0, neither 205; read at .10 or more: contrastive 201, autoencoder 194, image 177
+        the lead holds [('ST9SV', 0.72, 0.48, '+0.24'), ('ST128SV', 0.54, 0.38, '+0.16'), ('ST147SV', 0.6, 0.48, '+0.12'), ('ST149SV', 0.6, 0.48, '+0.12'), ('ST148SV', 0.59, 0.48, '+0.11'), ('ST24TA', 0.28, 0.17, '+0.11'), ('ST154SV', 0.59, 0.47, '+0.11'), ('ST127SV', 0.67, 0.57, '+0.11'), ('ST88SV', 0.47, 0.37, '+0.10')]
+        the lead reverses []
+T1    contrastive leads on  42, autoencoder on   0, neither 211; read at .10 or more: contrastive 201, autoencoder 203, image 181
+FLAIR contrastive leads on  49, autoencoder on   1, neither 203; read at .10 or more: contrastive 196, autoencoder 188, image 162
+both  contrastive leads on  13, autoencoder on  16, neither 224; read at .10 or more: contrastive 199, autoencoder 210, image 192
+        the lead holds [('ST9SV', 0.71, 0.51, '+0.20'), ('ST127SV', 0.68, 0.58, '+0.09'), ('ST2SV', 0.37, 0.29, '+0.09'), ('ST24CV', 0.19, 0.11, '+0.08'), ('ST119TA', 0.17, 0.09, '+0.07'), ('ST29SV', 0.44, 0.37, '+0.07'), ('ST88SV', 0.46, 0.39, '+0.07'), ('ST120SV', 0.42, 0.36, '+0.06'), ('ST150SV', 0.53, 0.47, '+0.06')]
+        the lead reverses [('ST97SA', 0.17, 0.26, '-0.10'), ('ST38SA', 0.24, 0.33, '-0.09'), ('ST31TA', 0.19, 0.28, '-0.09'), ('ST115TA', 0.05, 0.14, '-0.09'), ('ST98SA', 0.25, 0.34, '-0.09'), ('ST111TA', 0.12, 0.21, '-0.09'), ('ST59TA', 0.13, 0.22, '-0.09'), ('ST130TA', 0.13, 0.21, '-0.08'), ('ST57TA', 0.16, 0.24, '-0.08')]
+each model's best of T1 / FLAIR / both, mean over all measures:  {'R': 0.2509, 'A': 0.2371, 'image': 0.1923}
+   mean over all 253 measures, T1: contrastive 0.2434, autoencoder 0.2131, image 0.1674; readable 0.2946, 0.2568, 0.2031, delta +0.0378 [+0.0153, +0.0588]
+   mean over all 253 measures, FLAIR: contrastive 0.2261, autoencoder 0.1922, image 0.1522; readable 0.2748, 0.2346, 0.1873, delta +0.0401 [+0.0194, +0.0625]
+   mean over all 253 measures, both: contrastive 0.2255, autoencoder 0.2345, image 0.1893; readable 0.2726, 0.2834, 0.2287, delta -0.0108 [-0.0257, +0.0032]
+   second scan, R: helps 7 measures clearly, hurts 24
+   second scan, A: helps 156 measures clearly, hurts 0
+
+== own: 253 measures, 272 held out
+one   contrastive leads on  11, autoencoder on   4, neither 238; read at .10 or more: contrastive 68, autoencoder 49, image 24
+        the lead holds [('ST9SV', 0.68, 0.45, '+0.24'), ('ST128SV', 0.37, 0.18, '+0.19'), ('ST127SV', 0.39, 0.24, '+0.15'), ('ST150SV', 0.28, 0.13, '+0.15'), ('ST152SV', 0.3, 0.15, '+0.15'), ('ST151SV', 0.3, 0.17, '+0.13'), ('ST4SV', 0.12, 0.05, '+0.07'), ('ST94CV', 0.13, 0.06, '+0.07'), ('ST120SV', 0.14, 0.07, '+0.07')]
+        the lead reverses [('ST117CV', 0.04, 0.1, '-0.06'), ('ST56SA', -0.0, 0.05, '-0.05'), ('ST130CV', 0.09, 0.14, '-0.05'), ('ST95TA', 0.01, 0.06, '-0.05')]
+T1    contrastive leads on   9, autoencoder on   9, neither 235; read at .10 or more: contrastive 74, autoencoder 72, image 29
+FLAIR contrastive leads on  17, autoencoder on   1, neither 235; read at .10 or more: contrastive 59, autoencoder 38, image 23
+both  contrastive leads on   4, autoencoder on   7, neither 242; read at .10 or more: contrastive 66, autoencoder 79, image 36
+        the lead holds [('ST9SV', 0.67, 0.49, '+0.19'), ('ST127SV', 0.41, 0.23, '+0.19'), ('ST43TA', 0.15, 0.07, '+0.07'), ('ST2SV', 0.29, 0.23, '+0.06')]
+        the lead reverses [('ST53SV', -0.02, 0.1, '-0.12'), ('ST28SA', 0.03, 0.14, '-0.11'), ('ST130CV', 0.09, 0.19, '-0.10'), ('ST36SA', 0.1, 0.2, '-0.10'), ('ST95TA', 0.02, 0.09, '-0.07'), ('ST130SA', 0.02, 0.08, '-0.06'), ('ST117CV', 0.06, 0.12, '-0.06')]
+each model's best of T1 / FLAIR / both, mean over all measures:  {'R': 0.0922, 'A': 0.0918, 'image': 0.0664}
+   mean over all 253 measures, T1: contrastive 0.0826, autoencoder 0.0792, image 0.0507; readable 0.2382, 0.1953, 0.1473, delta +0.0429 [+0.0221, +0.0635]
+   mean over all 253 measures, FLAIR: contrastive 0.0737, autoencoder 0.0584, image 0.0412; readable 0.2274, 0.1848, 0.1529, delta +0.0426 [+0.0231, +0.0671]
+   mean over all 253 measures, both: contrastive 0.0801, autoencoder 0.0859, image 0.0612; readable 0.2286, 0.2262, 0.1906, delta +0.0025 [-0.0162, +0.0220]
+   second scan, R: helps 21 measures clearly, hurts 4
+   second scan, A: helps 68 measures clearly, hurts 0
+
+== wmh: 1 measures, 376 held out
+one   contrastive leads on   1, autoencoder on   0, neither   0; read at .10 or more: contrastive 1, autoencoder 1, image 1
+        the lead holds [('wmh_ucd', 0.39, 0.28, '+0.11')]
+        the lead reverses []
+T1    contrastive leads on   1, autoencoder on   0, neither   0; read at .10 or more: contrastive 1, autoencoder 1, image 1
+FLAIR contrastive leads on   1, autoencoder on   0, neither   0; read at .10 or more: contrastive 1, autoencoder 1, image 1
+both  contrastive leads on   0, autoencoder on   0, neither   1; read at .10 or more: contrastive 1, autoencoder 1, image 1
+        the lead holds []
+        the lead reverses []

@@ -1,0 +1,1 @@
+RULES.md and the programs in frozen.sha256 were frozen on 2026-12-30 18:07:20 GMT, before any number of this stage was made. RULES.md sha256 b3cd0cf5c204.

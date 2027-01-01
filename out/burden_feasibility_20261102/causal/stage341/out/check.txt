@@ -1,0 +1,10 @@
+ok   scenes without noise: largest difference 1.5e-06
+ok   the numbers behind the scenes are equal
+ok   noise drawn on the card: mean -0.0004, SD 0.9999
+ok   the noise has its own stream for every seed, and comes back
+ok   match: after 50 steps the standardized codes moved 4.589 and differ by 1.1e-02
+ok   reads: largest difference 2.6e-13
+ok   labels: after 50 steps the standardized codes moved 5.738 and differ by 4.0e-04
+ok   rebuild: after 50 steps the standardized codes moved 5.763 and differ by 4.0e-04
+ok   the held-out scenes have the recorded checksums
+ALL OK

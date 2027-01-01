@@ -1,0 +1,12 @@
+RULES (written 29 Dec 2026 about 10:40 GMT):
+Not blind to: C+ / A+ read the 253 measures at .320 / .310 (both scans) and .293 / .280 (one scan), faintest third .101 / .096; older extra parts (stages 287, 294, 309, 377).
+Names: C+ and A+ = contrastive and autoencoder with the task, 3 copies each; C and A = the usual ones, 3 each, same tests, described only. All nine pairs, averaged.
+People: every line (code from code, code to measure) is fitted only on people no network saw, by person, crossed over; scored on the 272 new people as in stage 418. Penalties chosen inside the fitting people, same grid for every row. 95% intervals over people. The same 253 measures, own parts, faintest third, and stage 294's 155 clinical labels.
+1. Size, no labels: how well C+ is said by another C+, minus how well by A+. Mirror: A+ by another A+, minus by C+. Per scan type.
+2. Anatomy or the one scan: agreement of the extra part between two C+ copies, on the same scan and across T1 and FLAIR of the same person; another person's scan as zero. Mirror for A+.
+3. Does the lead need it: C+ whole, the part A+ can say (S), the extra part alone (U); gain = whole minus S. Mirror. Both scans, and T1 and FLAIR alone.
+4. MAIN, equal length side by side: A+ with C+, against A+ with a second A+; X = difference in mean R2. Mirror Y: C+ with A+, against C+ with a second C+.
+Verdict (test 4, 253 measures, both scans): "CONTRASTIVE'S EXTRA PART LEADS" if X is at least .015, its interval above 0, all three C+ copies above 0, AND X minus Y above 0 with its interval. "BOTH HOLD SOMETHING OF THEIR OWN" if X and Y are both at least .015 with intervals above 0 and X minus Y can't be told from 0. Otherwise "ABOUT THE SAME". Same words for one scan, the faintest third of own parts, and the clinical labels, as second readings that can't change the main verdict. Single clinical labels are named only after correction over all 155 as in stage 377, with the mirror count beside them.
+Gates: stage 418's saved mean R2 for the four kinds repeat within .002; made-up codes where C holds one factor that A lacks give X above 0, two equal kinds give X about 0; no subject ID in any output.
+Prediction: main reading about the same (X below .015); a larger, still small X with one scan; extra parts of both kinds repeat mainly on the same scan.
+No second analysis chosen after reading; anything added later is called described.

@@ -1,0 +1,60 @@
+1. Found and named right, mean over the things; the lead of contrastive with its two errors (people, runs)
+  T1    C2 0.392; A2 0.323; C1 0.388; A1 0.328; P 0.192; U2 0.173; V2 0.069
+        C2 - A2: +0.069, people 0.013, runs 0.002; about [+0.043, +0.095]
+        C2 - P: +0.200, people 0.011, runs 0.002; about [+0.178, +0.222]
+        C2 - U2: +0.219, people 0.015, runs 0.005; about [+0.187, +0.250]
+        C2 - V2: +0.323, people 0.016, runs 0.007; about [+0.289, +0.357]
+  FLAIR C2 0.382; A2 0.295; C1 0.384; A1 0.301; P 0.220; U2 0.175; V2 0.091
+        C2 - A2: +0.087, people 0.013, runs 0.004; about [+0.060, +0.114]
+        C2 - P: +0.162, people 0.016, runs 0.004; about [+0.129, +0.196]
+        C2 - U2: +0.207, people 0.015, runs 0.007; about [+0.175, +0.240]
+        C2 - V2: +0.292, people 0.018, runs 0.012; about [+0.248, +0.335]
+  both  C2 0.393; A2 0.347; C1 0.387; A1 0.351; P 0.244; U2 0.165; V2 0.072
+        C2 - A2: +0.046, people 0.011, runs 0.003; about [+0.022, +0.070]
+        C2 - P: +0.149, people 0.012, runs 0.003; about [+0.124, +0.174]
+        C2 - U2: +0.228, people 0.014, runs 0.004; about [+0.199, +0.257]
+        C2 - V2: +0.321, people 0.016, runs 0.012; about [+0.281, +0.361]
+
+2. Each thing (T1), sorted by contrastive
+  left minus right ventricle   contrastive 0.99  autoencoder 0.68  plain 0.13  one unit 0.64  one component 0.29  | both scans 0.99 0.86
+  ventricles                   contrastive 0.94  autoencoder 0.98  plain 0.99  one unit 0.80  one component 0.18  | both scans 0.95 0.99
+  brain volume                 contrastive 0.56  autoencoder 0.64  plain 0.40  one unit 0.22  one component 0.09  | both scans 0.56 0.70
+  white matter lesions         contrastive 0.56  autoencoder 0.10  plain 0.06  one unit 0.08  one component 0.05  | both scans 0.60 0.28
+  parietal thickness           contrastive 0.48  autoencoder 0.51  plain 0.28  one unit 0.20  one component 0.11  | both scans 0.49 0.51
+  deep grey matter             contrastive 0.40  autoencoder 0.13  plain 0.03  one unit 0.05  one component 0.06  | both scans 0.38 0.10
+  occipital thickness          contrastive 0.22  autoencoder 0.32  plain 0.16  one unit 0.01  one component 0.01  | both scans 0.20 0.26
+  frontal thickness            contrastive 0.20  autoencoder 0.20  plain 0.10  one unit 0.02  one component 0.01  | both scans 0.20 0.14
+  temporal thickness           contrastive 0.16  autoencoder 0.18  plain 0.07  one unit 0.03  one component 0.02  | both scans 0.17 0.19
+  amygdala                     contrastive 0.14  autoencoder 0.10  plain 0.04  one unit 0.02  one component 0.02  | both scans 0.12 0.08
+  hippocampus                  contrastive 0.03  autoencoder 0.02  plain 0.01  one unit 0.00  one component 0.00  | both scans 0.03 0.03
+  entorhinal thickness         contrastive 0.02  autoencoder 0.02  plain 0.03  one unit 0.00  one component 0.01  | both scans 0.02 0.02
+  contrastive ahead of the autoencoder in 5 of 12, ahead of one unit in 12
+
+3. What the wrong names are (T1, contrastive): the most common wrong name
+  brain volume                 right 0.56, nothing found 0.42, most common wrong name deep grey matter 0.01
+  ventricles                   right 0.94, nothing found 0.06, most common wrong name brain volume 0.00
+  hippocampus                  right 0.03, nothing found 0.90, most common wrong name ventricles 0.01
+  amygdala                     right 0.14, nothing found 0.79, most common wrong name brain volume 0.01
+  entorhinal thickness         right 0.02, nothing found 0.91, most common wrong name occipital thickness 0.01
+  deep grey matter             right 0.40, nothing found 0.58, most common wrong name brain volume 0.01
+  temporal thickness           right 0.16, nothing found 0.77, most common wrong name parietal thickness 0.03
+  frontal thickness            right 0.20, nothing found 0.72, most common wrong name parietal thickness 0.04
+  parietal thickness           right 0.48, nothing found 0.48, most common wrong name occipital thickness 0.01
+  occipital thickness          right 0.22, nothing found 0.70, most common wrong name parietal thickness 0.04
+  white matter lesions         right 0.56, nothing found 0.44, most common wrong name frontal thickness 0.00
+  left minus right ventricle   right 0.99, nothing found 0.01, most common wrong name brain volume 0.00
+
+4. Is the clearest region a right one? (a right region holds at least a fifth of a structure)
+  brain volume                 right regions [] | T1: clearest is right 0.00 (chance 0.00), clearest g10 0.14, above the line: right 0.00 other 0.08 | FLAIR: clearest is right 0.00 (chance 0.00), clearest g10 0.14, above the line: right 0.00 other 0.09 | both: clearest is right 0.00 (chance 0.00), clearest g10 0.13, above the line: right 0.00 other 0.07
+  ventricles                   right regions [2] | T1: clearest is right 0.32 (chance 0.06), clearest g02 0.32, above the line: right 0.83 other 0.40 | FLAIR: clearest is right 0.33 (chance 0.06), clearest g02 0.33, above the line: right 0.82 other 0.40 | both: clearest is right 0.33 (chance 0.06), clearest g02 0.33, above the line: right 0.78 other 0.35
+  hippocampus                  right regions [2, 9, 10] | T1: clearest is right 0.22 (chance 0.19), clearest g06 0.17, above the line: right 0.01 other 0.01 | FLAIR: clearest is right 0.21 (chance 0.19), clearest g06 0.16, above the line: right 0.01 other 0.01 | both: clearest is right 0.22 (chance 0.19), clearest g06 0.15, above the line: right 0.01 other 0.00
+  amygdala                     right regions [9, 10] | T1: clearest is right 0.39 (chance 0.12), clearest g10 0.23, above the line: right 0.06 other 0.01 | FLAIR: clearest is right 0.36 (chance 0.12), clearest g10 0.20, above the line: right 0.05 other 0.00 | both: clearest is right 0.37 (chance 0.12), clearest g10 0.21, above the line: right 0.05 other 0.00
+  entorhinal thickness         right regions [9, 10] | T1: clearest is right 0.17 (chance 0.12), clearest g10 0.09, above the line: right 0.02 other 0.00 | FLAIR: clearest is right 0.17 (chance 0.12), clearest g10 0.09, above the line: right 0.01 other 0.00 | both: clearest is right 0.18 (chance 0.12), clearest g10 0.09, above the line: right 0.02 other 0.01
+  deep grey matter             right regions [2, 3, 5, 7, 9, 10] | T1: clearest is right 0.70 (chance 0.38), clearest g02 0.24, above the line: right 0.05 other 0.01 | FLAIR: clearest is right 0.71 (chance 0.38), clearest g02 0.26, above the line: right 0.06 other 0.01 | both: clearest is right 0.70 (chance 0.38), clearest g02 0.25, above the line: right 0.05 other 0.01
+  temporal thickness           right regions [4, 6, 8, 9, 10, 12] | T1: clearest is right 0.47 (chance 0.38), clearest g10 0.12, above the line: right 0.02 other 0.01 | FLAIR: clearest is right 0.46 (chance 0.38), clearest g10 0.11, above the line: right 0.02 other 0.01 | both: clearest is right 0.45 (chance 0.38), clearest g10 0.12, above the line: right 0.02 other 0.01
+  frontal thickness            right regions [3, 5, 13] | T1: clearest is right 0.24 (chance 0.19), clearest g03 0.11, above the line: right 0.02 other 0.01 | FLAIR: clearest is right 0.25 (chance 0.19), clearest g03 0.12, above the line: right 0.02 other 0.01 | both: clearest is right 0.23 (chance 0.19), clearest g03 0.10, above the line: right 0.02 other 0.01
+  parietal thickness           right regions [0, 1, 4, 6, 11, 15] | T1: clearest is right 0.52 (chance 0.38), clearest g11 0.15, above the line: right 0.07 other 0.04 | FLAIR: clearest is right 0.53 (chance 0.38), clearest g11 0.16, above the line: right 0.07 other 0.04 | both: clearest is right 0.52 (chance 0.38), clearest g11 0.15, above the line: right 0.06 other 0.03
+  occipital thickness          right regions [6, 8, 11, 12, 15] | T1: clearest is right 0.38 (chance 0.31), clearest g03 0.11, above the line: right 0.02 other 0.02 | FLAIR: clearest is right 0.39 (chance 0.31), clearest g03 0.12, above the line: right 0.02 other 0.02 | both: clearest is right 0.39 (chance 0.31), clearest g03 0.10, above the line: right 0.02 other 0.02
+  white matter lesions         right regions [] | T1: clearest is right 0.00 (chance 0.00), clearest g05 0.39, above the line: right 0.00 other 0.16 | FLAIR: clearest is right 0.00 (chance 0.00), clearest g05 0.34, above the line: right 0.00 other 0.17 | both: clearest is right 0.00 (chance 0.00), clearest g05 0.33, above the line: right 0.00 other 0.15
+  left minus right ventricle   right regions [2] | T1: clearest is right 0.98 (chance 0.06), clearest g02 0.98, above the line: right 0.94 other 0.01 | FLAIR: clearest is right 0.98 (chance 0.06), clearest g02 0.98, above the line: right 0.94 other 0.01 | both: clearest is right 0.96 (chance 0.06), clearest g02 0.96, above the line: right 0.93 other 0.01
+  nothing differs, share of trials' regions above the line, added over 16: {'T1|42': 0.048, 'T1|1': 0.055, 'T1|2': 0.052, 'FLAIR|42': 0.048, 'FLAIR|1': 0.044, 'FLAIR|2': 0.045, 'both|42': 0.054, 'both|1': 0.044, 'both|2': 0.044}

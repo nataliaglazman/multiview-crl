@@ -1,0 +1,12 @@
+main8 contrastive single 0.12665
+  join 0.09679, change -0.02986 [-0.03523, -0.02461]
+  compress 0.10311, change -0.02354 [-0.02794, -0.01907]
+main8 autoencoder single 0.17616
+  join 0.15946, change -0.01670 [-0.02008, -0.01316]
+  compress 0.16412, change -0.01204 [-0.01491, -0.00909]
+main10 contrastive single 0.1148
+  join 0.09783, change -0.01697 [-0.02139, -0.01221]
+  compress 0.10211, change -0.01270 [-0.01609, -0.00933]
+main10 autoencoder single 0.16833
+  join 0.15223, change -0.01610 [-0.01978, -0.01223]
+  compress 0.15576, change -0.01257 [-0.01543, -0.00967]

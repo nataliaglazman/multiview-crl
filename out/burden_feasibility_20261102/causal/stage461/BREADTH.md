@@ -1,0 +1,3 @@
+# Breadth of the AMIGO lead
+
+Added after seeing the AMIGO averages and study rows at 06:47 GMT. The best 2 mm contrastive model is about .017 ahead of the 1 mm local autoencoder by subtraction. Use the same paired resamples to compare them. Count the 146 volumes on which 2 mm contrastive within beats cross, the 2 mm local autoencoder and the 1 mm local autoencoder. I expect a majority on each. Require the rounded table averages weighted equally by the two kinds of volume to reproduce the corresponding group differences within .0002. Descriptive only, with no selection by volume. Comparing across resolutions does not isolate a training objective.

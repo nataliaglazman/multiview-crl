@@ -1,0 +1,5 @@
+whole   plain scans, five codes, 400 studies: bias +0.0212, codes [0.02, 0.023, 0.02, 0.023, 0.02], one study 0.102
+region  plain scans, five codes, 400 studies: bias +0.0263, codes [0.025, 0.024, 0.025, 0.025, 0.031], one study 0.118
+ten joined, shortcut scans, 400 studies: bias +0.0305, one study 0.186
+regions minus whole, plain scans: +0.005 [-0.002, +0.012]
+31 s

@@ -1,0 +1,206 @@
+== Stage 333: is the whole-brain 1 mm lead only its smaller moves?
+gates R and P: pass; gate T: S stops at steps 14000, 12000, 6000 (seeds 42, 1, 2)
+VERDICT, rule 1: both, about half each (a best guess: its interval reaches too far)
+   the moves give +0.650 [+0.236, +1.089] of the lead; S - R +0.018 [+0.005, +0.030], R1 - R +0.027 [+0.017, +0.036]; copies 0.71, 0.94, 0.38
+VERDICT, rule 2: S against R where training stops: reads more; new 2 mm whole-brain networks get --jitter 1.5, though they memorise more (median drop +0.109)
+   whole: +0.009 [-0.001, +0.019]: the same
+   own: +0.013 [+0.004, +0.023]: more
+-- described: the share, taken apart
+   where training stops: +0.506 [-0.504, +1.227]; copies 0.59, 1.00, -0.15
+   at step 20,000: +0.748 [+0.570, +1.055]; copies 0.80, 0.90, 0.68
+   all measures: +0.630 [+0.087, +1.620]; copies 0.55, 1.25, 0.32
+   own parts: +0.668 [+0.232, +1.072]; copies 0.84, 0.74, 0.45
+-- whole table, all readable measures (192): held-out M
+   0.285 [0.247, 0.310]  R, 2 mm, moves up to 6 mm, where training stops; copies 0.288, 0.276, 0.289
+   0.293 [0.258, 0.315]  S, 2 mm, moves up to 3 mm (new), where training stops; copies 0.296, 0.296, 0.287
+   0.304 [0.269, 0.326]  R1, 1 mm, moves up to 3 mm, where training stops; copies 0.308, 0.290, 0.307
+   0.278 [0.242, 0.303]  R, 2 mm, moves up to 6 mm, at step 20,000; copies 0.280, 0.274, 0.281
+   0.300 [0.267, 0.323]  S, 2 mm, moves up to 3 mm (new), at step 20,000; copies 0.301, 0.303, 0.299
+   0.308 [0.273, 0.331]  R1, 1 mm, moves up to 3 mm, at step 20,000; copies 0.312, 0.299, 0.312
+   +0.009 [-0.001, +0.019]  S minus R where training stops
+   +0.011 [+0.005, +0.015]  R1 minus S where training stops
+   +0.019 [+0.008, +0.029]  R1 minus R where training stops
+   +0.022 [+0.016, +0.030]  S minus R at step 20,000
+   +0.008 [+0.003, +0.012]  R1 minus S at step 20,000
+   +0.030 [+0.023, +0.038]  R1 minus R at step 20,000
+-- whole table, cortical thickness (33): held-out M
+   0.171 [0.108, 0.221]  R, 2 mm, moves up to 6 mm, where training stops; copies 0.168, 0.162, 0.185
+   0.177 [0.115, 0.225]  S, 2 mm, moves up to 3 mm (new), where training stops; copies 0.178, 0.180, 0.170
+   0.185 [0.123, 0.231]  R1, 1 mm, moves up to 3 mm, where training stops; copies 0.194, 0.169, 0.186
+   0.171 [0.107, 0.218]  R, 2 mm, moves up to 6 mm, at step 20,000; copies 0.167, 0.168, 0.175
+   0.194 [0.129, 0.243]  S, 2 mm, moves up to 3 mm (new), at step 20,000; copies 0.192, 0.196, 0.194
+   0.195 [0.133, 0.241]  R1, 1 mm, moves up to 3 mm, at step 20,000; copies 0.200, 0.186, 0.199
+   +0.006 [-0.010, +0.020]  S minus R where training stops
+   +0.008 [-0.005, +0.020]  R1 minus S where training stops
+   +0.014 [-0.005, +0.030]  R1 minus R where training stops
+   +0.024 [+0.008, +0.040]  S minus R at step 20,000
+   +0.001 [-0.011, +0.013]  R1 minus S at step 20,000
+   +0.024 [+0.007, +0.044]  R1 minus R at step 20,000
+-- whole table, cortical area (60): held-out M
+   0.255 [0.195, 0.291]  R, 2 mm, moves up to 6 mm, where training stops; copies 0.259, 0.247, 0.257
+   0.263 [0.216, 0.291]  S, 2 mm, moves up to 3 mm (new), where training stops; copies 0.265, 0.264, 0.260
+   0.272 [0.222, 0.300]  R1, 1 mm, moves up to 3 mm, where training stops; copies 0.276, 0.261, 0.274
+   0.247 [0.194, 0.280]  R, 2 mm, moves up to 6 mm, at step 20,000; copies 0.250, 0.243, 0.250
+   0.267 [0.221, 0.295]  S, 2 mm, moves up to 3 mm (new), at step 20,000; copies 0.266, 0.270, 0.268
+   0.272 [0.225, 0.301]  R1, 1 mm, moves up to 3 mm, at step 20,000; copies 0.278, 0.265, 0.274
+   +0.008 [-0.006, +0.025]  S minus R where training stops
+   +0.009 [+0.001, +0.014]  R1 minus S where training stops
+   +0.016 [+0.001, +0.031]  R1 minus R where training stops
+   +0.020 [+0.010, +0.031]  S minus R at step 20,000
+   +0.005 [-0.001, +0.010]  R1 minus S at step 20,000
+   +0.025 [+0.014, +0.037]  R1 minus R at step 20,000
+-- whole table, cortical volume (55): held-out M
+   0.270 [0.215, 0.308]  R, 2 mm, moves up to 6 mm, where training stops; copies 0.273, 0.261, 0.276
+   0.286 [0.235, 0.319]  S, 2 mm, moves up to 3 mm (new), where training stops; copies 0.288, 0.288, 0.278
+   0.294 [0.244, 0.327]  R1, 1 mm, moves up to 3 mm, where training stops; copies 0.296, 0.277, 0.301
+   0.261 [0.210, 0.295]  R, 2 mm, moves up to 6 mm, at step 20,000; copies 0.262, 0.256, 0.265
+   0.289 [0.240, 0.323]  S, 2 mm, moves up to 3 mm (new), at step 20,000; copies 0.288, 0.292, 0.286
+   0.297 [0.246, 0.330]  R1, 1 mm, moves up to 3 mm, at step 20,000; copies 0.298, 0.285, 0.303
+   +0.016 [+0.003, +0.027]  S minus R where training stops
+   +0.008 [+0.001, +0.015]  R1 minus S where training stops
+   +0.024 [+0.009, +0.036]  R1 minus R where training stops
+   +0.028 [+0.018, +0.038]  S minus R at step 20,000
+   +0.008 [+0.001, +0.014]  R1 minus S at step 20,000
+   +0.036 [+0.025, +0.045]  R1 minus R at step 20,000
+-- whole table, other volumes (44): held-out M
+   0.427 [0.382, 0.469]  R, 2 mm, moves up to 6 mm, where training stops; copies 0.438, 0.418, 0.428
+   0.432 [0.384, 0.473]  S, 2 mm, moves up to 3 mm (new), where training stops; copies 0.437, 0.436, 0.421
+   0.450 [0.401, 0.490]  R1, 1 mm, moves up to 3 mm, where training stops; copies 0.454, 0.437, 0.451
+   0.423 [0.369, 0.466]  R, 2 mm, moves up to 6 mm, at step 20,000; copies 0.428, 0.418, 0.420
+   0.440 [0.392, 0.483]  S, 2 mm, moves up to 3 mm (new), at step 20,000; copies 0.445, 0.441, 0.436
+   0.456 [0.406, 0.496]  R1, 1 mm, moves up to 3 mm, at step 20,000; copies 0.458, 0.448, 0.457
+   +0.004 [-0.004, +0.012]  S minus R where training stops
+   +0.018 [+0.011, +0.024]  R1 minus S where training stops
+   +0.022 [+0.012, +0.030]  R1 minus R where training stops
+   +0.017 [+0.008, +0.027]  S minus R at step 20,000
+   +0.016 [+0.009, +0.021]  R1 minus S at step 20,000
+   +0.033 [+0.023, +0.042]  R1 minus R at step 20,000
+-- whole table, medial temporal (11): held-out M
+   0.290 [0.222, 0.341]  R, 2 mm, moves up to 6 mm, where training stops; copies 0.294, 0.275, 0.295
+   0.284 [0.217, 0.339]  S, 2 mm, moves up to 3 mm (new), where training stops; copies 0.282, 0.280, 0.289
+   0.303 [0.236, 0.355]  R1, 1 mm, moves up to 3 mm, where training stops; copies 0.315, 0.294, 0.300
+   0.273 [0.202, 0.326]  R, 2 mm, moves up to 6 mm, at step 20,000; copies 0.275, 0.275, 0.271
+   0.288 [0.224, 0.340]  S, 2 mm, moves up to 3 mm (new), at step 20,000; copies 0.284, 0.289, 0.289
+   0.307 [0.241, 0.359]  R1, 1 mm, moves up to 3 mm, at step 20,000; copies 0.303, 0.307, 0.310
+   -0.006 [-0.020, +0.010]  S minus R where training stops
+   +0.019 [+0.006, +0.032]  R1 minus S where training stops
+   +0.013 [-0.002, +0.030]  R1 minus R where training stops
+   +0.015 [+0.002, +0.030]  S minus R at step 20,000
+   +0.019 [+0.006, +0.031]  R1 minus S at step 20,000
+   +0.034 [+0.016, +0.052]  R1 minus R at step 20,000
+-- whole table, deep grey (7): held-out M
+   0.253 [0.190, 0.308]  R, 2 mm, moves up to 6 mm, where training stops; copies 0.265, 0.237, 0.254
+   0.252 [0.187, 0.305]  S, 2 mm, moves up to 3 mm (new), where training stops; copies 0.268, 0.252, 0.240
+   0.288 [0.227, 0.339]  R1, 1 mm, moves up to 3 mm, where training stops; copies 0.294, 0.277, 0.293
+   0.241 [0.179, 0.295]  R, 2 mm, moves up to 6 mm, at step 20,000; copies 0.242, 0.234, 0.242
+   0.271 [0.209, 0.323]  S, 2 mm, moves up to 3 mm (new), at step 20,000; copies 0.279, 0.263, 0.277
+   0.298 [0.238, 0.347]  R1, 1 mm, moves up to 3 mm, at step 20,000; copies 0.300, 0.296, 0.298
+   -0.001 [-0.022, +0.021]  S minus R where training stops
+   +0.035 [+0.019, +0.052]  R1 minus S where training stops
+   +0.035 [+0.011, +0.057]  R1 minus R where training stops
+   +0.030 [+0.013, +0.054]  S minus R at step 20,000
+   +0.028 [+0.011, +0.039]  R1 minus S at step 20,000
+   +0.057 [+0.039, +0.079]  R1 minus R at step 20,000
+-- whole table, ventricles (6): held-out M
+   0.702 [0.580, 0.778]  R, 2 mm, moves up to 6 mm, where training stops; copies 0.700, 0.707, 0.705
+   0.720 [0.620, 0.785]  S, 2 mm, moves up to 3 mm (new), where training stops; copies 0.727, 0.723, 0.716
+   0.740 [0.639, 0.803]  R1, 1 mm, moves up to 3 mm, where training stops; copies 0.743, 0.746, 0.736
+   0.710 [0.593, 0.777]  R, 2 mm, moves up to 6 mm, at step 20,000; copies 0.711, 0.713, 0.709
+   0.728 [0.627, 0.793]  S, 2 mm, moves up to 3 mm (new), at step 20,000; copies 0.734, 0.732, 0.720
+   0.739 [0.640, 0.807]  R1, 1 mm, moves up to 3 mm, at step 20,000; copies 0.740, 0.749, 0.737
+   +0.019 [-0.001, +0.045]  S minus R where training stops
+   +0.020 [+0.009, +0.031]  R1 minus S where training stops
+   +0.038 [+0.020, +0.060]  R1 minus R where training stops
+   +0.018 [+0.004, +0.037]  S minus R at step 20,000
+   +0.011 [+0.003, +0.023]  R1 minus S at step 20,000
+   +0.029 [+0.016, +0.048]  R1 minus R at step 20,000
+-- own table, all readable measures (37): held-out M
+   0.233 [0.183, 0.269]  R, 2 mm, moves up to 6 mm, where training stops; copies 0.238, 0.223, 0.238
+   0.247 [0.201, 0.280]  S, 2 mm, moves up to 3 mm (new), where training stops; copies 0.258, 0.245, 0.235
+   0.258 [0.211, 0.294]  R1, 1 mm, moves up to 3 mm, where training stops; copies 0.266, 0.251, 0.255
+   0.231 [0.173, 0.266]  R, 2 mm, moves up to 6 mm, at step 20,000; copies 0.233, 0.229, 0.230
+   0.257 [0.209, 0.291]  S, 2 mm, moves up to 3 mm (new), at step 20,000; copies 0.268, 0.251, 0.255
+   0.266 [0.217, 0.303]  R1, 1 mm, moves up to 3 mm, at step 20,000; copies 0.271, 0.260, 0.264
+   +0.013 [+0.004, +0.023]  S minus R where training stops
+   +0.011 [+0.005, +0.019]  R1 minus S where training stops
+   +0.024 [+0.015, +0.034]  R1 minus R where training stops
+   +0.026 [+0.015, +0.040]  S minus R at step 20,000
+   +0.009 [+0.001, +0.016]  R1 minus S at step 20,000
+   +0.035 [+0.022, +0.049]  R1 minus R at step 20,000
+-- own table, cortical thickness (4): held-out M
+   0.195 [0.111, 0.253]  R, 2 mm, moves up to 6 mm, where training stops; copies 0.192, 0.185, 0.199
+   0.189 [0.119, 0.238]  S, 2 mm, moves up to 3 mm (new), where training stops; copies 0.201, 0.180, 0.192
+   0.200 [0.133, 0.248]  R1, 1 mm, moves up to 3 mm, where training stops; copies 0.198, 0.200, 0.199
+   0.193 [0.112, 0.246]  R, 2 mm, moves up to 6 mm, at step 20,000; copies 0.188, 0.189, 0.197
+   0.195 [0.128, 0.240]  S, 2 mm, moves up to 3 mm (new), at step 20,000; copies 0.201, 0.186, 0.198
+   0.201 [0.136, 0.248]  R1, 1 mm, moves up to 3 mm, at step 20,000; copies 0.205, 0.203, 0.197
+   -0.006 [-0.024, +0.020]  S minus R where training stops
+   +0.011 [-0.003, +0.024]  R1 minus S where training stops
+   +0.005 [-0.016, +0.033]  R1 minus R where training stops
+   +0.001 [-0.016, +0.024]  S minus R at step 20,000
+   +0.007 [-0.007, +0.020]  R1 minus S at step 20,000
+   +0.008 [-0.009, +0.032]  R1 minus R at step 20,000
+-- own table, cortical area (4): held-out M
+   0.129 [0.072, 0.176]  R, 2 mm, moves up to 6 mm, where training stops; copies 0.146, 0.111, 0.133
+   0.144 [0.087, 0.185]  S, 2 mm, moves up to 3 mm (new), where training stops; copies 0.144, 0.135, 0.144
+   0.154 [0.099, 0.194]  R1, 1 mm, moves up to 3 mm, where training stops; copies 0.156, 0.146, 0.155
+   0.114 [0.057, 0.160]  R, 2 mm, moves up to 6 mm, at step 20,000; copies 0.115, 0.104, 0.118
+   0.144 [0.088, 0.187]  S, 2 mm, moves up to 3 mm (new), at step 20,000; copies 0.158, 0.128, 0.141
+   0.157 [0.104, 0.195]  R1, 1 mm, moves up to 3 mm, at step 20,000; copies 0.155, 0.149, 0.161
+   +0.015 [-0.009, +0.034]  S minus R where training stops
+   +0.010 [-0.003, +0.025]  R1 minus S where training stops
+   +0.025 [-0.000, +0.046]  R1 minus R where training stops
+   +0.030 [+0.009, +0.054]  S minus R at step 20,000
+   +0.013 [-0.004, +0.028]  R1 minus S at step 20,000
+   +0.043 [+0.019, +0.066]  R1 minus R at step 20,000
+-- own table, other volumes (29): held-out M
+   0.253 [0.190, 0.298]  R, 2 mm, moves up to 6 mm, where training stops; copies 0.257, 0.244, 0.258
+   0.269 [0.212, 0.311]  S, 2 mm, moves up to 3 mm (new), where training stops; copies 0.282, 0.270, 0.254
+   0.280 [0.221, 0.325]  R1, 1 mm, moves up to 3 mm, where training stops; copies 0.291, 0.273, 0.277
+   0.252 [0.180, 0.298]  R, 2 mm, moves up to 6 mm, at step 20,000; copies 0.255, 0.252, 0.250
+   0.282 [0.219, 0.325]  S, 2 mm, moves up to 3 mm (new), at step 20,000; copies 0.292, 0.276, 0.279
+   0.290 [0.227, 0.337]  R1, 1 mm, moves up to 3 mm, at step 20,000; copies 0.296, 0.284, 0.287
+   +0.016 [+0.004, +0.027]  S minus R where training stops
+   +0.011 [+0.004, +0.021]  R1 minus S where training stops
+   +0.027 [+0.016, +0.039]  R1 minus R where training stops
+   +0.029 [+0.015, +0.045]  S minus R at step 20,000
+   +0.008 [-0.000, +0.017]  R1 minus S at step 20,000
+   +0.037 [+0.021, +0.054]  R1 minus R at step 20,000
+-- own table, deep grey (2): held-out M
+   0.153 [0.075, 0.214]  R, 2 mm, moves up to 6 mm, where training stops; copies 0.153, 0.124, 0.157
+   0.162 [0.096, 0.223]  S, 2 mm, moves up to 3 mm (new), where training stops; copies 0.178, 0.167, 0.148
+   0.190 [0.121, 0.252]  R1, 1 mm, moves up to 3 mm, where training stops; copies 0.195, 0.178, 0.204
+   0.134 [0.072, 0.187]  R, 2 mm, moves up to 6 mm, at step 20,000; copies 0.128, 0.138, 0.134
+   0.183 [0.118, 0.242]  S, 2 mm, moves up to 3 mm (new), at step 20,000; copies 0.189, 0.179, 0.193
+   0.202 [0.132, 0.258]  R1, 1 mm, moves up to 3 mm, at step 20,000; copies 0.204, 0.185, 0.202
+   +0.009 [-0.014, +0.042]  S minus R where training stops
+   +0.028 [+0.007, +0.051]  R1 minus S where training stops
+   +0.037 [+0.016, +0.068]  R1 minus R where training stops
+   +0.048 [+0.021, +0.080]  S minus R at step 20,000
+   +0.019 [-0.007, +0.036]  R1 minus S at step 20,000
+   +0.068 [+0.034, +0.095]  R1 minus R at step 20,000
+-- own table, ventricles (6): held-out M
+   0.417 [0.270, 0.521]  R, 2 mm, moves up to 6 mm, where training stops; copies 0.419, 0.422, 0.415
+   0.452 [0.325, 0.549]  S, 2 mm, moves up to 3 mm (new), where training stops; copies 0.468, 0.455, 0.441
+   0.473 [0.339, 0.569]  R1, 1 mm, moves up to 3 mm, where training stops; copies 0.475, 0.490, 0.463
+   0.429 [0.283, 0.526]  R, 2 mm, moves up to 6 mm, at step 20,000; copies 0.433, 0.429, 0.422
+   0.454 [0.313, 0.550]  S, 2 mm, moves up to 3 mm (new), at step 20,000; copies 0.467, 0.451, 0.442
+   0.479 [0.353, 0.576]  R1, 1 mm, moves up to 3 mm, at step 20,000; copies 0.478, 0.496, 0.476
+   +0.035 [+0.014, +0.058]  S minus R where training stops
+   +0.021 [+0.004, +0.036]  R1 minus S where training stops
+   +0.056 [+0.033, +0.079]  R1 minus R where training stops
+   +0.025 [+0.008, +0.042]  S minus R at step 20,000
+   +0.025 [+0.012, +0.045]  R1 minus S at step 20,000
+   +0.050 [+0.029, +0.080]  R1 minus R at step 20,000
+-- memorisation (own-part drop, stage 188; .027 is noise) and agreement between copies (top 20)
+   R, 2 mm, moves up to 6 mm, where training stops: median drop 0.180 (0.180, 0.235, 0.113); agreement 0.969
+   S, 2 mm, moves up to 3 mm (new), where training stops: median drop 0.288 (0.327, 0.288, 0.257); agreement 0.975
+   R1, 1 mm, moves up to 3 mm, where training stops: median drop 0.294 (0.300, 0.294, 0.284); agreement 0.973
+   R, 2 mm, moves up to 6 mm, at step 20,000: median drop 0.305 (0.274, 0.310, 0.305); agreement 0.966
+   S, 2 mm, moves up to 3 mm (new), at step 20,000: median drop 0.307 (0.307, 0.299, 0.360); agreement 0.971
+   R1, 1 mm, moves up to 3 mm, at step 20,000: median drop 0.345 (0.345, 0.345, 0.324); agreement 0.969
+-- held-out matching loss by thousands of steps, mean of three copies
+   R, 2 mm, moves up to 6 mm: 0: 1.794, 2: 0.075, 4: 0.057, 6: 0.056, 8: 0.050, 10: 0.055, 12: 0.068, 14: 0.054, 16: 0.053, 18: 0.056, 20: 0.056
+   S, 2 mm, moves up to 3 mm (new): 0: 1.794, 2: 0.053, 4: 0.046, 6: 0.040, 8: 0.040, 10: 0.040, 12: 0.041, 14: 0.042, 16: 0.040, 18: 0.039, 20: 0.040
+   R1, 1 mm, moves up to 3 mm: 0: 2.151, 2: 0.046, 4: 0.040, 6: 0.033, 8: 0.031, 10: 0.032, 12: 0.030, 14: 0.039, 16: 0.031, 18: 0.031, 20: 0.031
+   S: effective rank at the stop 38.7; training loss did not halve: none

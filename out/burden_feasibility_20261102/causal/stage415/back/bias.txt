@@ -1,0 +1,11 @@
+nothing adjusted 0.633; gate B1 2.2e-10; above 0: many small matches leave less
+  gentler adjustment; many small matches against autoencoder: +0.0289 [+0.0200, +0.0382]; pairs +0.0227 +0.0328 +0.0313
+  gentler adjustment; many small matches against one match: +0.0250 [+0.0165, +0.0350]; pairs +0.0215 +0.0253 +0.0283
+  usual adjustment; many small matches against autoencoder: +0.0201 [+0.0138, +0.0269]; pairs +0.0161 +0.0233 +0.0208
+  usual adjustment; many small matches against one match: +0.0129 [+0.0078, +0.0187]; pairs +0.0107 +0.0139 +0.0142
+  m_bias: 0.402
+  m_usual: 0.469
+  s_bias: 0.427
+  s_usual: 0.482
+  q_bias: 0.431
+  q_usual: 0.489

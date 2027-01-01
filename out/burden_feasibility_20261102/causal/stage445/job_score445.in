@@ -1,0 +1,46 @@
+#!/bin/bash
+# Stage 445, last job (rules: causal/stage445/RULES.md, RULES_ADD.md), one graphics card: draws the study's scans, encodes them, runs both programs and writes one table of group results. Written by make_jobs445.py.
+#   bash out/burden_feasibility_20261102/stage445/job_score445.sh
+# The main rows and their checks come first; no described row is started after 38 of the 45 minutes. Everything that is done is kept if the pod starts again. Always exits 0; the last line says how it ended.
+set -uo pipefail
+cd "$(dirname "$0")/../../.." || exit 0
+D=out/burden_feasibility_20261102; A=$D/adni H=$D/stage445 O=$D/adni/stage445
+LIMIT=${S445_LIMIT:-2700} LAST=${S445_LAST:-2280}
+stop() { echo "$(date '+%F %T') JOB FAILED: $*"; exit 0; }
+check() { [ "$(sha256sum "$1" 2> /dev/null | cut -c1-12)" = "$2" ] || stop "$1 is not the checked $2"; }
+echo "$(date '+%F %T') START stage 445, score, limit $LIMIT s, on $(hostname); gpu $(nvidia-smi --query-gpu=name,memory.total --format=csv,noheader 2>&1 | head -n 1)"
+[ -e "$O/STOP" ] && stop "the stage was stopped"
+[ -e "$O/DONE_score" ] && { echo "$(date '+%F %T') JOB DONE score (done before this start)"; exit 0; }
+for s in 1 2 3; do [ -e "$O/DONE_D_s$s" ] || stop "D, seed $s, is not done: nothing is read before all three are"; done
+@CHECKS@
+used=$(cat "$O/seconds_score" 2> /dev/null || echo 0); used=${used:-0}
+left() { echo $((LIMIT - used - SECONDS)); }
+( while sleep 5; do echo $((used + SECONDS)) > "$O/seconds_score.new" && mv "$O/seconds_score.new" "$O/seconds_score"; done ) & look=$!
+trap 'kill $look 2> /dev/null' EXIT
+mkdir -p "$O"/{logs,codes,out}
+THREADS=${S445_THREADS:-8}
+export PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1 PYTHONWARNINGS=ignore OMP_NUM_THREADS=$THREADS OPENBLAS_NUM_THREADS=$THREADS MKL_NUM_THREADS=$THREADS
+SHIM=out/regional_pilot_20261028/shim:.
+DRAW=$D/stage355:$D/stage345:$D/stage343:$D/stage340:$D/stage330
+ENCODE=$D/stage228:$H:$DRAW:$D/stage317:$D/stage305:$D/stage281:$D/stage260:$D/stage222:$D/stage251:$D/stage187:$D/stage288:$D/stage90:$D:$SHIM
+STUDY=$H:$DRAW:$D/stage371:$D/stage344:$D/stage339:$D/stage328:$D/stage331:$D/stage323:$D/stage318:$D/stage305:$D/stage304/quick:$D/stage281:$D/stage260:$D/stage251:$D/stage187:$D/stage208:$D/stage90:$D:$SHIM:$A/stage115/vendor
+FLAGS="@FLAGS@"
+step() { # NAME PATHS COMMAND...: with what is left of the limit
+    local name=$1 paths=$2 t; shift 2; t=$(left); [ "$t" -gt 0 ] || stop "hour limit: the scoring job has used its $LIMIT s"
+    PYTHONPATH=$paths timeout -k 20 "$t" python "$@" > "$O/logs/$name.log" 2>&1 && { echo "$(date '+%F %T') $name: $(tail -n 1 "$O/logs/$name.log" | cut -c1-200); $((used + SECONDS)) s so far"; return 0; }
+    [ "$(left)" -gt 0 ] || stop "hour limit: the scoring job has used its $LIMIT s"
+    [ "$name" = rest ] && { echo "$(date '+%F %T') rest: stopped early: $(tail -n 1 "$O/logs/rest.log" | cut -c1-200)"; return 0; }
+    stop "$name: $(tail -n 1 "$O/logs/$name.log" | cut -c1-300)"
+}
+if [ ! -e "$O/CODES" ]; then
+    step codes "$ENCODE" "$H/encode445.py" codes "$O/codes" --adni "$A"
+    echo done > "$O/CODES"
+fi
+[ -e "$O/out/main.json" ] || step main "$STUDY" "$H/score445.py" main "$O/out" $FLAGS
+[ -e "$O/out/second.json" ] || step second "$STUDY" "$H/second445.py" "$O/out/second.json" $FLAGS
+table() { step table "$STUDY" "$H/score445.py" table "$O/out"; n=$(cat "$O"/out/*.{json,txt,log} "$O"/logs/*.log 2> /dev/null | grep -a -c -E '[0-9]{3}_S_[0-9]{3,5}'); [ "$n" = 0 ] || { mkdir -p "$O/held_back"; mv "$O"/out/result.* "$O/held_back/"; stop "an output holds a subject ID"; }; }
+table # the verdict is on the disk before any described row
+u=$((LAST - used - SECONDS)); [ "$u" -gt 0 ] && step rest "$STUDY" "$H/score445.py" rest "$O/out" --until "$u" $FLAGS
+table
+echo $((used + SECONDS)) > "$O/seconds_score"; touch "$O/DONE_score"
+echo "$(date '+%F %T') JOB DONE score; $((used + SECONDS)) s of graphics card in all"

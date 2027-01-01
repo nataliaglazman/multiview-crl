@@ -1,0 +1,597 @@
+F16 seed 42: 16 of 16 regions; missing nothing
+F64 seed 42: 64 of 64 regions; missing nothing
+B64 seed 42: 64 of 64 regions; missing nothing
+JOINED 7 codes of 300 training people
+boxes per region [16, 18, 14, 18, 16, 16, 15, 14, 16, 16, 16, 16, 18, 14, 16, 17]
+JOINED 36 codes; people [300, 60, 40]
+read FL_s42
+read FSV_s1
+read FV_s42
+read FS_s1
+read RV_s1
+read RB_s2
+read FF_s422
+read F_s42
+read F_s2
+READ 0/4
+read FL_s1
+read FSV_s2
+read FB_s42
+read FV_s1
+read FS_s2
+read RV_s2
+read RR_s422
+read R_s42
+read R_s2
+READ 1/4
+read FL_s2
+read FFF_s0
+read RB_s42
+read FB_s1
+read FV_s2
+read FF_s421
+read FF_s12
+read F_s1
+read V_s0
+READ 2/4
+read FSV_s42
+read FS_s42
+read RV_s42
+read RB_s1
+read FB_s2
+read RR_s421
+read RR_s12
+read R_s1
+read S_s0
+READ 3/4
+SCORE /tmp/tmpg8qa8juk/score.json
+== Stage 375. {'train': 240, 'heldout': 80}; gate 2, largest distance from saved reads: 0.0e+00
+QUESTION B, 12 medial temporal own parts: big + small regions (512) minus big + a second copy: +0.188 [+0.173, +0.212]: ADDS SOMETHING
+QUESTION A, hippocampus own part, mean of left and right: big + public features (512) minus big + a second copy: +0.301 [+0.257, +0.366]: ADDS SOMETHING
+-- 12 medial temporal own parts (12)
+   0.661 [0.629, 0.679]  big + small regions (2,048)
+   0.799 [0.773, 0.813]  big + small + public
+   0.529 [0.482, 0.552]  big, three copies
+   0.709 [0.676, 0.725]  big + small regions (512)
+   0.789 [0.763, 0.804]  big + public features (512)
+   0.606 [0.566, 0.627]  big + blurred small regions (512)
+   0.517 [0.472, 0.538]  2 mm big + blurred small regions (512)
+   0.756 [0.728, 0.771]  2 mm big + public features (512)
+   0.521 [0.473, 0.544]  big + a second copy
+   0.346 [0.292, 0.372]  2 mm big + a second copy
+   0.490 [0.441, 0.512]  big regions, one copy
+   0.249 [0.196, 0.271]  2 mm big, one copy
+   0.850 [0.827, 0.863]  public features alone
+   0.742 [0.710, 0.759]  small regions alone (512)
+   +0.188 [+0.173, +0.212]  FS - FF
+   +0.268 [+0.251, +0.298]  FV - FF
+   +0.031 [+0.028, +0.035]  FF - F
+   +0.219 [+0.204, +0.243]  FS - F
+   +0.299 [+0.282, +0.330]  FV - F
+   +0.085 [+0.071, +0.104]  FB - FF
+   +0.132 [+0.116, +0.156]  FL - FFF
+   +0.269 [+0.253, +0.300]  FSV - FFF
+   +0.171 [+0.155, +0.194]  RB - RR
+   +0.410 [+0.388, +0.451]  RV - RR
+   +0.097 [+0.088, +0.110]  RR - R
+   +0.193 [+0.179, +0.218]  FS - FF, base 42
+   +0.186 [+0.172, +0.210]  FS - FF, base 1
+   +0.183 [+0.168, +0.209]  FS - FF, base 2
+   +0.268 [+0.251, +0.297]  FV - FF, base 42
+   +0.271 [+0.252, +0.301]  FV - FF, base 1
+   +0.266 [+0.248, +0.297]  FV - FF, base 2
+   +0.188 [+0.164, +0.218]  FS - FF, T1
+   +0.270 [+0.248, +0.301]  FV - FF, T1
+   +0.034 [+0.030, +0.040]  FF - F, T1
+   +0.222 [+0.198, +0.254]  FS - F, T1
+   +0.304 [+0.283, +0.337]  FV - F, T1
+   +0.087 [+0.066, +0.110]  FB - FF, T1
+   +0.128 [+0.101, +0.162]  FL - FFF, T1
+   +0.271 [+0.247, +0.306]  FSV - FFF, T1
+   +0.161 [+0.134, +0.191]  RB - RR, T1
+   +0.412 [+0.382, +0.454]  RV - RR, T1
+   +0.095 [+0.084, +0.110]  RR - R, T1
+   +0.188 [+0.164, +0.221]  FS - FF, FLAIR
+   +0.267 [+0.242, +0.304]  FV - FF, FLAIR
+   +0.028 [+0.024, +0.034]  FF - F, FLAIR
+   +0.216 [+0.195, +0.249]  FS - F, FLAIR
+   +0.295 [+0.271, +0.332]  FV - F, FLAIR
+   +0.083 [+0.061, +0.112]  FB - FF, FLAIR
+   +0.136 [+0.110, +0.173]  FL - FFF, FLAIR
+   +0.268 [+0.242, +0.309]  FSV - FFF, FLAIR
+   +0.181 [+0.156, +0.212]  RB - RR, FLAIR
+   +0.409 [+0.380, +0.456]  RV - RR, FLAIR
+   +0.098 [+0.085, +0.114]  RR - R, FLAIR
+-- hippocampus own part, mean of left and right (2)
+   0.690 [0.634, 0.729]  big + small regions (2,048)
+   0.856 [0.820, 0.876]  big + small + public
+   0.559 [0.472, 0.615]  big, three copies
+   0.750 [0.698, 0.786]  big + small regions (512)
+   0.853 [0.814, 0.875]  big + public features (512)
+   0.649 [0.583, 0.693]  big + blurred small regions (512)
+   0.584 [0.520, 0.625]  2 mm big + blurred small regions (512)
+   0.834 [0.800, 0.854]  2 mm big + public features (512)
+   0.551 [0.463, 0.608]  big + a second copy
+   0.399 [0.319, 0.448]  2 mm big + a second copy
+   0.525 [0.432, 0.581]  big regions, one copy
+   0.290 [0.212, 0.335]  2 mm big, one copy
+   0.918 [0.891, 0.934]  public features alone
+   0.797 [0.750, 0.827]  small regions alone (512)
+   +0.199 [+0.170, +0.240]  FS - FF
+   +0.301 [+0.257, +0.366]  FV - FF
+   +0.027 [+0.020, +0.036]  FF - F
+   +0.226 [+0.196, +0.271]  FS - F
+   +0.328 [+0.284, +0.396]  FV - F
+   +0.097 [+0.068, +0.137]  FB - FF
+   +0.131 [+0.094, +0.181]  FL - FFF
+   +0.297 [+0.255, +0.360]  FSV - FFF
+   +0.185 [+0.151, +0.221]  RB - RR
+   +0.435 [+0.383, +0.506]  RV - RR
+   +0.108 [+0.090, +0.134]  RR - R
+   +0.205 [+0.177, +0.246]  FS - FF, base 42
+   +0.205 [+0.175, +0.251]  FS - FF, base 1
+   +0.188 [+0.158, +0.230]  FS - FF, base 2
+   +0.295 [+0.252, +0.358]  FV - FF, base 42
+   +0.310 [+0.262, +0.378]  FV - FF, base 1
+   +0.299 [+0.254, +0.363]  FV - FF, base 2
+   +0.203 [+0.156, +0.262]  FS - FF, T1
+   +0.303 [+0.247, +0.380]  FV - FF, T1
+   +0.035 [+0.025, +0.050]  FF - F, T1
+   +0.238 [+0.191, +0.300]  FS - F, T1
+   +0.338 [+0.284, +0.417]  FV - F, T1
+   +0.099 [+0.048, +0.158]  FB - FF, T1
+   +0.113 [+0.055, +0.178]  FL - FFF, T1
+   +0.296 [+0.236, +0.374]  FSV - FFF, T1
+   +0.208 [+0.145, +0.270]  RB - RR, T1
+   +0.468 [+0.396, +0.553]  RV - RR, T1
+   +0.113 [+0.089, +0.148]  RR - R, T1
+   +0.196 [+0.154, +0.256]  FS - FF, FLAIR
+   +0.300 [+0.245, +0.372]  FV - FF, FLAIR
+   +0.018 [+0.011, +0.027]  FF - F, FLAIR
+   +0.214 [+0.171, +0.276]  FS - F, FLAIR
+   +0.318 [+0.265, +0.390]  FV - F, FLAIR
+   +0.096 [+0.052, +0.150]  FB - FF, FLAIR
+   +0.148 [+0.094, +0.224]  FL - FFF, FLAIR
+   +0.297 [+0.244, +0.374]  FSV - FFF, FLAIR
+   +0.162 [+0.119, +0.218]  RB - RR, FLAIR
+   +0.402 [+0.347, +0.481]  RV - RR, FLAIR
+   +0.103 [+0.074, +0.135]  RR - R, FLAIR
+-- amygdala, own (2)
+   0.610 [0.527, 0.662]  big + small regions (2,048)
+   0.751 [0.686, 0.792]  big + small + public
+   0.425 [0.300, 0.506]  big, three copies
+   0.653 [0.568, 0.704]  big + small regions (512)
+   0.734 [0.663, 0.781]  big + public features (512)
+   0.488 [0.377, 0.559]  big + blurred small regions (512)
+   0.388 [0.258, 0.468]  2 mm big + blurred small regions (512)
+   0.687 [0.605, 0.739]  2 mm big + public features (512)
+   0.423 [0.293, 0.506]  big + a second copy
+   0.232 [0.094, 0.317]  2 mm big + a second copy
+   0.389 [0.255, 0.471]  big regions, one copy
+   0.140 [0.017, 0.214]  2 mm big, one copy
+   0.816 [0.758, 0.854]  public features alone
+   0.706 [0.637, 0.753]  small regions alone (512)
+   +0.230 [+0.188, +0.292]  FS - FF
+   +0.311 [+0.263, +0.382]  FV - FF
+   +0.034 [+0.026, +0.044]  FF - F
+   +0.264 [+0.221, +0.328]  FS - F
+   +0.345 [+0.296, +0.417]  FV - F
+   +0.065 [+0.023, +0.121]  FB - FF
+   +0.185 [+0.138, +0.258]  FL - FFF
+   +0.327 [+0.276, +0.402]  FSV - FFF
+   +0.156 [+0.093, +0.227]  RB - RR
+   +0.455 [+0.393, +0.538]  RV - RR
+   +0.092 [+0.065, +0.122]  RR - R
+   +0.236 [+0.192, +0.300]  FS - FF, base 42
+   +0.225 [+0.184, +0.285]  FS - FF, base 1
+   +0.229 [+0.187, +0.295]  FS - FF, base 2
+   +0.317 [+0.270, +0.387]  FV - FF, base 42
+   +0.309 [+0.260, +0.377]  FV - FF, base 1
+   +0.308 [+0.260, +0.379]  FV - FF, base 2
+   +0.255 [+0.189, +0.352]  FS - FF, T1
+   +0.340 [+0.286, +0.428]  FV - FF, T1
+   +0.045 [+0.033, +0.060]  FF - F, T1
+   +0.300 [+0.230, +0.402]  FS - F, T1
+   +0.385 [+0.329, +0.477]  FV - F, T1
+   +0.092 [+0.026, +0.166]  FB - FF, T1
+   +0.210 [+0.133, +0.322]  FL - FFF, T1
+   +0.347 [+0.281, +0.452]  FSV - FFF, T1
+   +0.163 [+0.072, +0.267]  RB - RR, T1
+   +0.480 [+0.395, +0.588]  RV - RR, T1
+   +0.080 [+0.042, +0.121]  RR - R, T1
+   +0.206 [+0.155, +0.282]  FS - FF, FLAIR
+   +0.282 [+0.218, +0.376]  FV - FF, FLAIR
+   +0.023 [+0.010, +0.035]  FF - F, FLAIR
+   +0.229 [+0.178, +0.307]  FS - F, FLAIR
+   +0.306 [+0.241, +0.394]  FV - F, FLAIR
+   +0.039 [-0.013, +0.104]  FB - FF, FLAIR
+   +0.161 [+0.098, +0.252]  FL - FFF, FLAIR
+   +0.306 [+0.238, +0.402]  FSV - FFF, FLAIR
+   +0.149 [+0.073, +0.221]  RB - RR, FLAIR
+   +0.430 [+0.353, +0.524]  RV - RR, FLAIR
+   +0.104 [+0.059, +0.148]  RR - R, FLAIR
+-- entorhinal, own (4)
+   0.635 [0.582, 0.667]  big + small regions (2,048)
+   0.777 [0.733, 0.806]  big + small + public
+   0.500 [0.433, 0.546]  big, three copies
+   0.680 [0.625, 0.713]  big + small regions (512)
+   0.770 [0.727, 0.799]  big + public features (512)
+   0.600 [0.548, 0.636]  big + blurred small regions (512)
+   0.525 [0.466, 0.561]  2 mm big + blurred small regions (512)
+   0.744 [0.699, 0.771]  2 mm big + public features (512)
+   0.492 [0.424, 0.539]  big + a second copy
+   0.336 [0.258, 0.383]  2 mm big + a second copy
+   0.458 [0.388, 0.504]  big regions, one copy
+   0.239 [0.162, 0.281]  2 mm big, one copy
+   0.830 [0.791, 0.859]  public features alone
+   0.712 [0.657, 0.747]  small regions alone (512)
+   +0.188 [+0.155, +0.224]  FS - FF
+   +0.277 [+0.244, +0.323]  FV - FF
+   +0.034 [+0.029, +0.042]  FF - F
+   +0.222 [+0.189, +0.260]  FS - F
+   +0.312 [+0.276, +0.358]  FV - F
+   +0.108 [+0.080, +0.142]  FB - FF
+   +0.135 [+0.097, +0.175]  FL - FFF
+   +0.277 [+0.240, +0.321]  FSV - FFF
+   +0.189 [+0.153, +0.229]  RB - RR
+   +0.408 [+0.357, +0.472]  RV - RR
+   +0.097 [+0.081, +0.118]  RR - R
+   +0.193 [+0.161, +0.230]  FS - FF, base 42
+   +0.181 [+0.148, +0.217]  FS - FF, base 1
+   +0.189 [+0.156, +0.226]  FS - FF, base 2
+   +0.277 [+0.241, +0.322]  FV - FF, base 42
+   +0.278 [+0.244, +0.325]  FV - FF, base 1
+   +0.277 [+0.241, +0.323]  FV - FF, base 2
+   +0.184 [+0.146, +0.229]  FS - FF, T1
+   +0.276 [+0.235, +0.327]  FV - FF, T1
+   +0.037 [+0.030, +0.046]  FF - F, T1
+   +0.221 [+0.183, +0.267]  FS - F, T1
+   +0.313 [+0.273, +0.366]  FV - F, T1
+   +0.106 [+0.072, +0.146]  FB - FF, T1
+   +0.131 [+0.083, +0.185]  FL - FFF, T1
+   +0.279 [+0.237, +0.329]  FSV - FFF, T1
+   +0.164 [+0.117, +0.219]  RB - RR, T1
+   +0.394 [+0.334, +0.474]  RV - RR, T1
+   +0.101 [+0.081, +0.126]  RR - R, T1
+   +0.192 [+0.146, +0.243]  FS - FF, FLAIR
+   +0.279 [+0.234, +0.339]  FV - FF, FLAIR
+   +0.031 [+0.023, +0.041]  FF - F, FLAIR
+   +0.223 [+0.180, +0.275]  FS - F, FLAIR
+   +0.310 [+0.267, +0.371]  FV - F, FLAIR
+   +0.110 [+0.064, +0.162]  FB - FF, FLAIR
+   +0.140 [+0.090, +0.198]  FL - FFF, FLAIR
+   +0.275 [+0.227, +0.336]  FSV - FFF, FLAIR
+   +0.213 [+0.168, +0.269]  RB - RR, FLAIR
+   +0.421 [+0.361, +0.492]  RV - RR, FLAIR
+   +0.094 [+0.074, +0.116]  RR - R, FLAIR
+-- parahippocampal, own (4)
+   0.699 [0.652, 0.726]  big + small regions (2,048)
+   0.816 [0.770, 0.842]  big + small + public
+   0.596 [0.529, 0.635]  big, three copies
+   0.745 [0.694, 0.773]  big + small regions (512)
+   0.805 [0.757, 0.834]  big + public features (512)
+   0.650 [0.592, 0.684]  big + blurred small regions (512)
+   0.540 [0.472, 0.578]  2 mm big + blurred small regions (512)
+   0.764 [0.710, 0.795]  2 mm big + public features (512)
+   0.584 [0.517, 0.622]  big + a second copy
+   0.386 [0.307, 0.430]  2 mm big + a second copy
+   0.556 [0.491, 0.592]  big regions, one copy
+   0.293 [0.212, 0.333]  2 mm big, one copy
+   0.854 [0.814, 0.879]  public features alone
+   0.762 [0.713, 0.789]  small regions alone (512)
+   +0.160 [+0.138, +0.190]  FS - FF
+   +0.221 [+0.195, +0.255]  FV - FF
+   +0.029 [+0.023, +0.035]  FF - F
+   +0.189 [+0.167, +0.218]  FS - F
+   +0.250 [+0.225, +0.283]  FV - F
+   +0.066 [+0.045, +0.092]  FB - FF
+   +0.103 [+0.072, +0.144]  FL - FFF
+   +0.220 [+0.194, +0.257]  FSV - FFF
+   +0.153 [+0.128, +0.188]  RB - RR
+   +0.378 [+0.342, +0.429]  RV - RR
+   +0.093 [+0.080, +0.107]  RR - R
+   +0.166 [+0.145, +0.196]  FS - FF, base 42
+   +0.162 [+0.138, +0.195]  FS - FF, base 1
+   +0.152 [+0.127, +0.183]  FS - FF, base 2
+   +0.221 [+0.196, +0.255]  FV - FF, base 42
+   +0.224 [+0.196, +0.258]  FV - FF, base 1
+   +0.218 [+0.191, +0.252]  FV - FF, base 2
+   +0.150 [+0.109, +0.203]  FS - FF, T1
+   +0.212 [+0.173, +0.258]  FV - FF, T1
+   +0.025 [+0.016, +0.033]  FF - F, T1
+   +0.175 [+0.136, +0.224]  FS - F, T1
+   +0.237 [+0.199, +0.284]  FV - F, T1
+   +0.058 [+0.027, +0.095]  FB - FF, T1
+   +0.092 [+0.039, +0.158]  FL - FFF, T1
+   +0.211 [+0.167, +0.266]  FSV - FFF, T1
+   +0.134 [+0.091, +0.178]  RB - RR, T1
+   +0.367 [+0.325, +0.417]  RV - RR, T1
+   +0.088 [+0.071, +0.105]  RR - R, T1
+   +0.171 [+0.143, +0.208]  FS - FF, FLAIR
+   +0.230 [+0.201, +0.271]  FV - FF, FLAIR
+   +0.032 [+0.025, +0.042]  FF - F, FLAIR
+   +0.203 [+0.177, +0.238]  FS - F, FLAIR
+   +0.263 [+0.236, +0.302]  FV - F, FLAIR
+   +0.073 [+0.043, +0.109]  FB - FF, FLAIR
+   +0.113 [+0.077, +0.166]  FL - FFF, FLAIR
+   +0.229 [+0.196, +0.275]  FSV - FFF, FLAIR
+   +0.173 [+0.133, +0.224]  RB - RR, FLAIR
+   +0.389 [+0.344, +0.451]  RV - RR, FLAIR
+   +0.098 [+0.077, +0.121]  RR - R, FLAIR
+-- hippocampus left, own (1)
+   0.710 [0.617, 0.777]  big + small regions (2,048)
+   0.859 [0.803, 0.900]  big + small + public
+   0.591 [0.456, 0.692]  big, three copies
+   0.758 [0.672, 0.823]  big + small regions (512)
+   0.863 [0.809, 0.902]  big + public features (512)
+   0.691 [0.603, 0.762]  big + blurred small regions (512)
+   0.628 [0.540, 0.690]  2 mm big + blurred small regions (512)
+   0.844 [0.794, 0.879]  2 mm big + public features (512)
+   0.581 [0.443, 0.681]  big + a second copy
+   0.430 [0.315, 0.514]  2 mm big + a second copy
+   0.555 [0.410, 0.658]  big regions, one copy
+   0.316 [0.202, 0.392]  2 mm big, one copy
+   0.923 [0.887, 0.947]  public features alone
+   0.791 [0.721, 0.844]  small regions alone (512)
+   +0.178 [+0.126, +0.252]  FS - FF
+   +0.282 [+0.213, +0.377]  FV - FF
+   +0.026 [+0.018, +0.038]  FF - F
+   +0.203 [+0.151, +0.283]  FS - F
+   +0.308 [+0.240, +0.409]  FV - F
+   +0.111 [+0.063, +0.179]  FB - FF
+   +0.118 [+0.065, +0.194]  FL - FFF
+   +0.268 [+0.199, +0.368]  FSV - FFF
+   +0.197 [+0.149, +0.249]  RB - RR
+   +0.414 [+0.345, +0.500]  RV - RR
+   +0.115 [+0.098, +0.141]  RR - R
+   +0.181 [+0.131, +0.254]  FS - FF, base 42
+   +0.186 [+0.136, +0.264]  FS - FF, base 1
+   +0.166 [+0.112, +0.242]  FS - FF, base 2
+   +0.276 [+0.208, +0.370]  FV - FF, base 42
+   +0.294 [+0.222, +0.396]  FV - FF, base 1
+   +0.278 [+0.209, +0.373]  FV - FF, base 2
+   +0.202 [+0.134, +0.292]  FS - FF, T1
+   +0.314 [+0.225, +0.439]  FV - FF, T1
+   +0.029 [+0.018, +0.047]  FF - F, T1
+   +0.231 [+0.159, +0.336]  FS - F, T1
+   +0.343 [+0.253, +0.471]  FV - F, T1
+   +0.126 [+0.050, +0.223]  FB - FF, T1
+   +0.137 [+0.062, +0.236]  FL - FFF, T1
+   +0.300 [+0.208, +0.422]  FSV - FFF, T1
+   +0.228 [+0.131, +0.327]  RB - RR, T1
+   +0.481 [+0.380, +0.603]  RV - RR, T1
+   +0.119 [+0.092, +0.160]  RR - R, T1
+   +0.154 [+0.099, +0.232]  FS - FF, FLAIR
+   +0.251 [+0.182, +0.346]  FV - FF, FLAIR
+   +0.022 [+0.014, +0.032]  FF - F, FLAIR
+   +0.176 [+0.121, +0.258]  FS - F, FLAIR
+   +0.273 [+0.206, +0.369]  FV - F, FLAIR
+   +0.096 [+0.039, +0.173]  FB - FF, FLAIR
+   +0.099 [+0.031, +0.198]  FL - FFF, FLAIR
+   +0.236 [+0.165, +0.339]  FSV - FFF, FLAIR
+   +0.167 [+0.110, +0.242]  RB - RR, FLAIR
+   +0.347 [+0.286, +0.440]  RV - RR, FLAIR
+   +0.110 [+0.086, +0.143]  RR - R, FLAIR
+-- hippocampus right, own (1)
+   0.670 [0.598, 0.713]  big + small regions (2,048)
+   0.852 [0.809, 0.877]  big + small + public
+   0.527 [0.416, 0.590]  big, three copies
+   0.743 [0.676, 0.781]  big + small regions (512)
+   0.842 [0.790, 0.872]  big + public features (512)
+   0.606 [0.515, 0.661]  big + blurred small regions (512)
+   0.540 [0.463, 0.590]  2 mm big + blurred small regions (512)
+   0.824 [0.773, 0.854]  2 mm big + public features (512)
+   0.522 [0.408, 0.587]  big + a second copy
+   0.367 [0.276, 0.428]  2 mm big + a second copy
+   0.494 [0.377, 0.561]  big regions, one copy
+   0.265 [0.167, 0.327]  2 mm big, one copy
+   0.913 [0.879, 0.936]  public features alone
+   0.803 [0.744, 0.837]  small regions alone (512)
+   +0.221 [+0.182, +0.276]  FS - FF
+   +0.320 [+0.267, +0.404]  FV - FF
+   +0.028 [+0.019, +0.039]  FF - F
+   +0.248 [+0.209, +0.309]  FS - F
+   +0.348 [+0.296, +0.430]  FV - F
+   +0.084 [+0.051, +0.136]  FB - FF
+   +0.143 [+0.101, +0.205]  FL - FFF
+   +0.325 [+0.274, +0.405]  FSV - FFF
+   +0.173 [+0.137, +0.215]  RB - RR
+   +0.457 [+0.404, +0.534]  RV - RR
+   +0.102 [+0.077, +0.135]  RR - R
+   +0.228 [+0.190, +0.286]  FS - FF, base 42
+   +0.225 [+0.184, +0.283]  FS - FF, base 1
+   +0.209 [+0.172, +0.266]  FS - FF, base 2
+   +0.314 [+0.263, +0.396]  FV - FF, base 42
+   +0.326 [+0.270, +0.415]  FV - FF, base 1
+   +0.320 [+0.265, +0.400]  FV - FF, base 2
+   +0.204 [+0.150, +0.277]  FS - FF, T1
+   +0.292 [+0.235, +0.373]  FV - FF, T1
+   +0.041 [+0.026, +0.061]  FF - F, T1
+   +0.245 [+0.188, +0.319]  FS - F, T1
+   +0.333 [+0.274, +0.418]  FV - F, T1
+   +0.073 [+0.021, +0.127]  FB - FF, T1
+   +0.089 [+0.022, +0.165]  FL - FFF, T1
+   +0.292 [+0.230, +0.377]  FSV - FFF, T1
+   +0.189 [+0.138, +0.240]  RB - RR, T1
+   +0.456 [+0.389, +0.540]  RV - RR, T1
+   +0.108 [+0.075, +0.150]  RR - R, T1
+   +0.238 [+0.184, +0.317]  FS - FF, FLAIR
+   +0.349 [+0.275, +0.462]  FV - FF, FLAIR
+   +0.014 [+0.004, +0.025]  FF - F, FLAIR
+   +0.252 [+0.200, +0.329]  FS - F, FLAIR
+   +0.363 [+0.291, +0.474]  FV - F, FLAIR
+   +0.096 [+0.040, +0.179]  FB - FF, FLAIR
+   +0.198 [+0.135, +0.292]  FL - FFF, FLAIR
+   +0.358 [+0.286, +0.466]  FSV - FFF, FLAIR
+   +0.157 [+0.107, +0.227]  RB - RR, FLAIR
+   +0.458 [+0.386, +0.555]  RV - RR, FLAIR
+   +0.096 [+0.057, +0.140]  RR - R, FLAIR
+-- whole hippocampus (2)
+   0.826 [0.771, 0.863]  big + small regions (2,048)
+   0.922 [0.894, 0.941]  big + small + public
+   0.745 [0.671, 0.794]  big, three copies
+   0.857 [0.810, 0.888]  big + small regions (512)
+   0.922 [0.895, 0.940]  big + public features (512)
+   0.799 [0.747, 0.838]  big + blurred small regions (512)
+   0.759 [0.703, 0.797]  2 mm big + blurred small regions (512)
+   0.918 [0.893, 0.936]  2 mm big + public features (512)
+   0.738 [0.663, 0.787]  big + a second copy
+   0.653 [0.573, 0.705]  2 mm big + a second copy
+   0.724 [0.647, 0.773]  big regions, one copy
+   0.552 [0.465, 0.609]  2 mm big, one copy
+   0.955 [0.939, 0.966]  public features alone
+   0.881 [0.841, 0.907]  small regions alone (512)
+   +0.119 [+0.093, +0.157]  FS - FF
+   +0.183 [+0.147, +0.236]  FV - FF
+   +0.014 [+0.010, +0.020]  FF - F
+   +0.133 [+0.108, +0.172]  FS - F
+   +0.197 [+0.162, +0.250]  FV - F
+   +0.061 [+0.041, +0.090]  FB - FF
+   +0.081 [+0.056, +0.120]  FL - FFF
+   +0.177 [+0.142, +0.229]  FSV - FFF
+   +0.106 [+0.079, +0.140]  RB - RR
+   +0.266 [+0.225, +0.325]  RV - RR
+   +0.101 [+0.089, +0.122]  RR - R
+   +0.121 [+0.095, +0.159]  FS - FF, base 42
+   +0.123 [+0.097, +0.160]  FS - FF, base 1
+   +0.113 [+0.087, +0.150]  FS - FF, base 2
+   +0.178 [+0.143, +0.230]  FV - FF, base 42
+   +0.190 [+0.154, +0.244]  FV - FF, base 1
+   +0.182 [+0.146, +0.234]  FV - FF, base 2
+   +0.123 [+0.086, +0.171]  FS - FF, T1
+   +0.187 [+0.140, +0.249]  FV - FF, T1
+   +0.016 [+0.011, +0.024]  FF - F, T1
+   +0.139 [+0.102, +0.187]  FS - F, T1
+   +0.203 [+0.158, +0.265]  FV - F, T1
+   +0.063 [+0.031, +0.107]  FB - FF, T1
+   +0.083 [+0.044, +0.127]  FL - FFF, T1
+   +0.181 [+0.134, +0.244]  FSV - FFF, T1
+   +0.125 [+0.077, +0.183]  RB - RR, T1
+   +0.297 [+0.235, +0.383]  RV - RR, T1
+   +0.097 [+0.081, +0.122]  RR - R, T1
+   +0.115 [+0.082, +0.165]  FS - FF, FLAIR
+   +0.179 [+0.141, +0.239]  FV - FF, FLAIR
+   +0.012 [+0.006, +0.019]  FF - F, FLAIR
+   +0.127 [+0.094, +0.175]  FS - F, FLAIR
+   +0.192 [+0.152, +0.250]  FV - F, FLAIR
+   +0.059 [+0.030, +0.101]  FB - FF, FLAIR
+   +0.080 [+0.040, +0.138]  FL - FFF, FLAIR
+   +0.173 [+0.133, +0.235]  FSV - FFF, FLAIR
+   +0.086 [+0.061, +0.116]  RB - RR, FLAIR
+   +0.234 [+0.200, +0.280]  RV - RR, FLAIR
+   +0.105 [+0.089, +0.131]  RR - R, FLAIR
+-- 37 own parts (32)
+   0.664 [0.640, 0.673]  big + small regions (2,048)
+   0.802 [0.782, 0.808]  big + small + public
+   0.515 [0.475, 0.529]  big, three copies
+   0.711 [0.686, 0.719]  big + small regions (512)
+   0.788 [0.766, 0.795]  big + public features (512)
+   0.607 [0.576, 0.618]  big + blurred small regions (512)
+   0.521 [0.487, 0.532]  2 mm big + blurred small regions (512)
+   0.764 [0.741, 0.770]  2 mm big + public features (512)
+   0.506 [0.465, 0.520]  big + a second copy
+   0.342 [0.297, 0.358]  2 mm big + a second copy
+   0.475 [0.435, 0.489]  big regions, one copy
+   0.237 [0.191, 0.251]  2 mm big, one copy
+   0.852 [0.834, 0.860]  public features alone
+   0.740 [0.718, 0.748]  small regions alone (512)
+   +0.204 [+0.194, +0.225]  FS - FF
+   +0.282 [+0.269, +0.307]  FV - FF
+   +0.031 [+0.029, +0.034]  FF - F
+   +0.235 [+0.226, +0.256]  FS - F
+   +0.313 [+0.301, +0.339]  FV - F
+   +0.101 [+0.091, +0.118]  FB - FF
+   +0.149 [+0.137, +0.171]  FL - FFF
+   +0.287 [+0.274, +0.312]  FSV - FFF
+   +0.179 [+0.168, +0.196]  RB - RR
+   +0.422 [+0.406, +0.452]  RV - RR
+   +0.105 [+0.098, +0.115]  RR - R
+   +0.209 [+0.199, +0.229]  FS - FF, base 42
+   +0.203 [+0.193, +0.224]  FS - FF, base 1
+   +0.201 [+0.189, +0.222]  FS - FF, base 2
+   +0.282 [+0.269, +0.307]  FV - FF, base 42
+   +0.284 [+0.271, +0.309]  FV - FF, base 1
+   +0.281 [+0.268, +0.306]  FV - FF, base 2
+   +0.215 [+0.202, +0.242]  FS - FF, T1
+   +0.298 [+0.284, +0.326]  FV - FF, T1
+   +0.032 [+0.029, +0.036]  FF - F, T1
+   +0.247 [+0.234, +0.273]  FS - F, T1
+   +0.329 [+0.316, +0.357]  FV - F, T1
+   +0.111 [+0.099, +0.130]  FB - FF, T1
+   +0.163 [+0.146, +0.194]  FL - FFF, T1
+   +0.304 [+0.289, +0.335]  FSV - FFF, T1
+   +0.181 [+0.163, +0.206]  RB - RR, T1
+   +0.436 [+0.414, +0.472]  RV - RR, T1
+   +0.100 [+0.091, +0.113]  RR - R, T1
+   +0.194 [+0.179, +0.218]  FS - FF, FLAIR
+   +0.267 [+0.251, +0.296]  FV - FF, FLAIR
+   +0.030 [+0.027, +0.034]  FF - F, FLAIR
+   +0.224 [+0.210, +0.247]  FS - F, FLAIR
+   +0.297 [+0.282, +0.325]  FV - F, FLAIR
+   +0.092 [+0.076, +0.114]  FB - FF, FLAIR
+   +0.135 [+0.116, +0.162]  FL - FFF, FLAIR
+   +0.269 [+0.251, +0.300]  FSV - FFF, FLAIR
+   +0.176 [+0.159, +0.199]  RB - RR, FLAIR
+   +0.407 [+0.389, +0.441]  RV - RR, FLAIR
+   +0.110 [+0.101, +0.121]  RR - R, FLAIR
+-- ventricles, own (6) (6)
+   0.637 [0.592, 0.664]  big + small regions (2,048)
+   0.789 [0.753, 0.813]  big + small + public
+   0.484 [0.416, 0.523]  big, three copies
+   0.686 [0.642, 0.712]  big + small regions (512)
+   0.780 [0.743, 0.805]  big + public features (512)
+   0.564 [0.500, 0.603]  big + blurred small regions (512)
+   0.482 [0.413, 0.522]  2 mm big + blurred small regions (512)
+   0.746 [0.706, 0.771]  2 mm big + public features (512)
+   0.479 [0.410, 0.519]  big + a second copy
+   0.320 [0.243, 0.365]  2 mm big + a second copy
+   0.447 [0.377, 0.486]  big regions, one copy
+   0.216 [0.144, 0.253]  2 mm big, one copy
+   0.849 [0.816, 0.871]  public features alone
+   0.733 [0.693, 0.759]  small regions alone (512)
+   +0.207 [+0.184, +0.241]  FS - FF
+   +0.300 [+0.274, +0.341]  FV - FF
+   +0.032 [+0.028, +0.038]  FF - F
+   +0.239 [+0.217, +0.276]  FS - F
+   +0.333 [+0.307, +0.374]  FV - F
+   +0.085 [+0.065, +0.111]  FB - FF
+   +0.153 [+0.127, +0.191]  FL - FFF
+   +0.305 [+0.279, +0.348]  FSV - FFF
+   +0.162 [+0.137, +0.195]  RB - RR
+   +0.427 [+0.390, +0.477]  RV - RR
+   +0.104 [+0.089, +0.122]  RR - R
+   +0.212 [+0.190, +0.247]  FS - FF, base 42
+   +0.204 [+0.182, +0.240]  FS - FF, base 1
+   +0.203 [+0.181, +0.239]  FS - FF, base 2
+   +0.300 [+0.275, +0.342]  FV - FF, base 42
+   +0.301 [+0.274, +0.342]  FV - FF, base 1
+   +0.300 [+0.273, +0.342]  FV - FF, base 2
+   +0.208 [+0.177, +0.251]  FS - FF, T1
+   +0.303 [+0.271, +0.351]  FV - FF, T1
+   +0.040 [+0.035, +0.048]  FF - F, T1
+   +0.248 [+0.216, +0.293]  FS - F, T1
+   +0.343 [+0.313, +0.392]  FV - F, T1
+   +0.094 [+0.064, +0.130]  FB - FF, T1
+   +0.144 [+0.108, +0.192]  FL - FFF, T1
+   +0.306 [+0.273, +0.358]  FSV - FFF, T1
+   +0.165 [+0.125, +0.214]  RB - RR, T1
+   +0.439 [+0.393, +0.497]  RV - RR, T1
+   +0.104 [+0.085, +0.126]  RR - R, T1
+   +0.206 [+0.173, +0.250]  FS - FF, FLAIR
+   +0.297 [+0.264, +0.351]  FV - FF, FLAIR
+   +0.025 [+0.018, +0.031]  FF - F, FLAIR
+   +0.230 [+0.199, +0.275]  FS - F, FLAIR
+   +0.322 [+0.289, +0.375]  FV - F, FLAIR
+   +0.076 [+0.039, +0.117]  FB - FF, FLAIR
+   +0.162 [+0.125, +0.221]  FL - FFF, FLAIR
+   +0.303 [+0.266, +0.360]  FSV - FFF, FLAIR
+   +0.159 [+0.126, +0.201]  RB - RR, FLAIR
+   +0.415 [+0.371, +0.479]  RV - RR, FLAIR
+   +0.104 [+0.083, +0.128]  RR - R, FLAIR
+KEPT {'B': [0.1876, 0.173, 0.2123], 'A': [0.3013, 0.2573, 0.3663]}
+refitted FF
+refitted FS
+refitted FV
+REFIT {"B": {"with": 0.5789132632898591, "second copy": 0.44168287280301916, "gain": [0.13723039048683994, 0.12731588742372543, 0.15218137074177923]}, "A": {"with": 0.7096073450842058, "second copy": 0.47350292266774674, "gain": [0.23610442241645904, 0.2069230546307956, 0.2729652423391083]}}
+verdicts in the made-up world {'B': 'adds something', 'A': 'adds something'}
+TEST 375 PASSES

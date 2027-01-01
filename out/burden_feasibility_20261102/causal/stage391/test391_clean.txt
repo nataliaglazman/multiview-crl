@@ -1,0 +1,32 @@
+MEMORISED; G2 FAILS: R1's saved drops within 0.25568
+READ 117 readings, shuffled people -0.0074 (148 s)
+RECOUNT AGREES: 36 readings within 2.6e-12
+##### clean (313 s)
+== Part 1: own-part drop (stage 188; .027 is noise)
+F16   0.060, 0.045, 0.081; median 0.060: LITTLE
+U16   -0.007, 0.018, 0.021; median 0.018: NO
+R1    0.045, 0.054, 0.053; median 0.053: LITTLE
+P1t   0.012, 0.043, 0.022; median 0.022: NO
+-- plain drop: T1 half against FLAIR half, trained on / new / drop (mean of runs)
+F16   0.847 / 0.845 / +0.002
+Ap    0.744 / 0.741 / +0.003
+U16   0.345 / 0.341 / +0.004
+R1    0.989 / 0.989 / +0.000
+P1t   0.978 / 0.978 / -0.000
+== Part 2, one scan: reading taught on new (N), as many trained on (T), all 710; cost N - T
+F16   0.412 / 0.416 / 0.475; cost -0.004 [-0.007, +0.000]
+Ap    0.407 / 0.409 / 0.469; cost -0.002 [-0.006, +0.002]
+U16   0.355 / 0.360 / 0.429; cost -0.004 [-0.008, -0.001]
+R1    0.413 / 0.416 / 0.475; cost -0.003 [-0.007, +0.001]
+P1t   0.405 / 0.409 / 0.469; cost -0.004 [-0.008, -0.000]
+VERDICT F16 - Ap, one scan: extra cost -0.002 [-0.003, -0.000]: NOT THE REASON; gap N +0.006 [+0.004, +0.007], T +0.007 [+0.006, +0.008], all +0.006 [+0.005, +0.007]
+VERDICT R1 - P1t, one scan: extra cost +0.001 [+0.000, +0.002]: NOT THE REASON; gap N +0.008 [+0.007, +0.008], T +0.007 [+0.006, +0.007], all +0.005 [+0.005, +0.006]
+== Part 2, both scans: reading taught on new (N), as many trained on (T), all 710; cost N - T
+F16   0.415 / 0.419 / 0.479; cost -0.004 [-0.008, -0.000]
+Ap    0.412 / 0.416 / 0.473; cost -0.003 [-0.007, +0.001]
+U16   0.379 / 0.384 / 0.442; cost -0.004 [-0.008, -0.001]
+R1    0.416 / 0.419 / 0.479; cost -0.003 [-0.007, +0.001]
+P1t   0.412 / 0.415 / 0.474; cost -0.004 [-0.007, +0.000]
+VERDICT F16 - Ap, both scans: extra cost -0.001 [-0.002, +0.001]: NOT THE REASON; gap N +0.003 [+0.001, +0.004], T +0.004 [+0.003, +0.005], all +0.005 [+0.004, +0.006]
+VERDICT R1 - P1t, both scans: extra cost +0.000 [-0.001, +0.001]: NOT THE REASON; gap N +0.004 [+0.003, +0.005], T +0.004 [+0.003, +0.004], all +0.005 [+0.004, +0.005]
+

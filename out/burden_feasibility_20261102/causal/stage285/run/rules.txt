@@ -1,0 +1,51 @@
+stage 285: stage 275 with random batches (rules: NOTES.md, 21 Dec 08:25)
+R285g seed 166: g09 missing 0 [] (stage 275: 3); g09 reads lower view brain 0.29 ventricle 0.45 burden 0.29 thickness 0.00 temporal -0.02 lr 0.08 sulcal -0.02
+R285g seed 167: g09 missing 0 [] (stage 275: 3); g09 reads lower view brain 0.24 ventricle 0.45 burden 0.27 thickness -0.01 temporal -0.02 lr 0.07 sulcal -0.02
+R285g seed 168: g09 missing 0 [] (stage 275: 3); g09 reads lower view brain 0.30 ventricle 0.45 burden 0.27 thickness -0.01 temporal -0.02 lr 0.06 sulcal -0.02
+R285g seed 169: g09 missing 1 ['lr'] (stage 275: 3); g09 reads lower view brain 0.25 ventricle 0.45 burden 0.25 thickness 0.01 temporal -0.01 lr 0.07 sulcal -0.02
+R285g seed 170: g09 missing 0 [] (stage 275: 3); g09 reads lower view brain 0.33 ventricle 0.46 burden 0.26 thickness 0.00 temporal -0.05 lr 0.09 sulcal -0.02
+R285g: g09's block trains with random batches
+R285a seed 166: extra 0 {}; described: missing 8 [('g00', 'temporal'), ('g01', 'sulcal'), ('g03', 'sulcal'), ('g06', 'sulcal'), ('g10', 'burden'), ('g11', 'sulcal'), ('g14', 'sulcal'), ('g15', 'sulcal')] (stage 275: 4)
+R285a seed 167: extra 0 {}; described: missing 6 [('g00', 'temporal'), ('g03', 'sulcal'), ('g06', 'sulcal'), ('g10', 'burden'), ('g14', 'sulcal'), ('g15', 'sulcal')] (stage 275: 5)
+R285a seed 168: extra 0 {}; described: missing 8 [('g00', 'temporal'), ('g03', 'temporal'), ('g03', 'sulcal'), ('g06', 'sulcal'), ('g10', 'burden'), ('g11', 'sulcal'), ('g14', 'sulcal'), ('g15', 'sulcal')] (stage 275: 3)
+R285a seed 169: extra 0 {}; described: missing 7 [('g00', 'temporal'), ('g06', 'sulcal'), ('g09', 'lr'), ('g10', 'burden'), ('g11', 'sulcal'), ('g14', 'sulcal'), ('g15', 'sulcal')] (stage 275: 3)
+R285a seed 170: extra 0 {}; described: missing 6 [('g00', 'temporal'), ('g03', 'sulcal'), ('g06', 'sulcal'), ('g10', 'burden'), ('g11', 'sulcal'), ('g14', 'sulcal')] (stage 275: 5)
+R285a: the blocks hold only what their scans show
+   described brain: lower view per parcel, median over seeds, new / stage 275 / stage 171: g00 0.55/0.63/0.62 g01 0.60/0.65/0.64 g02 0.28/0.33/0.47 g03 0.53/0.58/0.62 g04 0.58/0.63/0.60 g05 0.60/0.66/0.64 g06 0.53/0.60/0.62 g07 0.57/0.64/0.62 g08 0.61/0.65/0.63 g09 0.29/-0.01/0.44 g10 0.57/0.63/0.60 g11 0.52/0.55/0.62 g12 0.26/0.31/0.48 g13 0.58/0.63/0.62 g14 0.45/0.55/0.56 g15 0.23/0.29/0.50
+   described ventricle: lower view per parcel, median over seeds, new / stage 275 / stage 171: g00 -0.01/-0.01/-0.00 g01 -0.00/-0.01/-0.01 g02 -0.01/-0.01/-0.01 g03 -0.01/0.00/-0.00 g04 -0.01/-0.00/-0.00 g05 -0.00/-0.01/0.00 g06 -0.01/-0.02/-0.02 g07 -0.01/-0.01/-0.02 g08 -0.01/-0.00/-0.01 g09 0.45/0.32/0.62 g10 -0.00/0.02/0.10 g11 -0.01/-0.02/-0.02 g12 0.00/-0.01/-0.01 g13 -0.01/-0.00/-0.01 g14 -0.01/-0.00/-0.01 g15 -0.01/-0.01/-0.02
+   described burden: lower view per parcel, median over seeds, new / stage 275 / stage 171: g00 -0.02/-0.02/-0.02 g01 -0.02/-0.02/-0.02 g02 -0.02/-0.02/-0.02 g03 -0.02/-0.01/-0.02 g04 -0.02/-0.02/-0.02 g05 -0.02/-0.02/-0.02 g06 -0.02/-0.02/-0.02 g07 -0.02/-0.02/-0.02 g08 -0.02/-0.02/-0.02 g09 0.27/-0.01/0.50 g10 -0.01/0.10/0.54 g11 -0.02/-0.02/-0.02 g12 -0.01/-0.01/-0.02 g13 -0.02/-0.02/-0.02 g14 -0.01/-0.02/-0.02 g15 -0.02/-0.02/-0.02
+   described thickness: lower view per parcel, median over seeds, new / stage 275 / stage 171: g00 0.60/0.77/0.76 g01 0.54/0.66/0.75 g02 0.41/0.46/0.63 g03 0.63/0.77/0.78 g04 0.56/0.64/0.75 g05 0.58/0.65/0.74 g06 0.64/0.75/0.74 g07 0.57/0.68/0.72 g08 0.60/0.68/0.76 g09 0.00/-0.02/0.31 g10 0.51/0.64/0.62 g11 0.60/0.69/0.74 g12 0.51/0.59/0.58 g13 0.54/0.65/0.74 g14 0.45/0.64/0.68 g15 0.51/0.56/0.59
+   described temporal: lower view per parcel, median over seeds, new / stage 275 / stage 171: g00 -0.00/0.06/0.73 g01 -0.01/-0.02/0.68 g02 -0.01/-0.03/0.48 g03 0.24/0.44/0.80 g04 -0.02/-0.02/0.62 g05 -0.01/-0.02/0.65 g06 0.48/0.80/0.81 g07 -0.02/-0.02/0.62 g08 -0.02/-0.02/0.68 g09 -0.02/-0.02/0.08 g10 -0.02/-0.02/0.60 g11 0.44/0.59/0.81 g12 0.25/0.70/0.76 g13 -0.02/-0.02/0.66 g14 0.42/0.68/0.80 g15 0.57/0.82/0.79
+   described lr: lower view per parcel, median over seeds, new / stage 275 / stage 171: g00 0.90/0.94/0.94 g01 0.93/0.95/0.95 g02 0.49/0.51/0.75 g03 0.88/0.91/0.92 g04 0.87/0.90/0.89 g05 0.93/0.95/0.94 g06 0.89/0.93/0.91 g07 0.89/0.92/0.90 g08 0.91/0.93/0.93 g09 0.07/-0.02/0.10 g10 0.91/0.93/0.90 g11 0.89/0.94/0.92 g12 0.47/0.51/0.79 g13 0.89/0.92/0.92 g14 0.73/0.88/0.86 g15 0.49/0.53/0.81
+   described sulcal: lower view per parcel, median over seeds, new / stage 275 / stage 171: g00 0.21/0.43/0.28 g01 0.13/0.58/0.65 g02 0.45/0.54/0.54 g03 0.02/0.36/0.70 g04 0.45/0.56/0.62 g05 0.36/0.60/0.68 g06 -0.00/0.70/0.48 g07 0.31/0.55/0.62 g08 0.25/0.54/0.68 g09 -0.02/-0.03/0.17 g10 0.24/0.55/0.24 g11 0.02/0.30/0.65 g12 0.15/0.62/0.56 g13 0.20/0.57/0.64 g14 -0.01/0.24/0.39 g15 0.04/0.69/0.57
+   described cross-view r at the last record, seed 166, new / stage 275: g00 0.96/0.98 g01 0.97/0.99 g02 0.93/0.99 g03 0.97/1.00 g04 0.96/0.99 g05 0.94/0.99 g06 0.94/0.99 g07 0.93/0.99 g08 0.93/0.99 g09 0.93/0.63 g10 0.91/0.99 g11 0.96/0.97 g12 0.95/0.99 g13 0.95/0.99 g14 0.89/0.99 g15 0.96/0.99
+   described cross-view r at the last record, seed 167, new / stage 275: g00 0.96/0.99 g01 0.97/0.99 g02 0.94/0.99 g03 0.95/0.99 g04 0.95/0.99 g05 0.96/0.99 g06 0.95/1.00 g07 0.96/0.99 g08 0.94/0.99 g09 0.93/0.54 g10 0.93/0.99 g11 0.94/0.96 g12 0.95/0.99 g13 0.95/0.98 g14 0.96/1.00 g15 0.91/0.99
+   described cross-view r at the last record, seed 168, new / stage 275: g00 0.96/0.98 g01 0.95/0.98 g02 0.94/0.99 g03 0.91/0.99 g04 0.93/0.99 g05 0.91/0.98 g06 0.95/0.99 g07 0.95/0.99 g08 0.96/1.00 g09 0.93/0.55 g10 0.95/0.99 g11 0.97/0.96 g12 0.94/1.00 g13 0.96/0.98 g14 0.96/0.99 g15 0.95/0.99
+   described cross-view r at the last record, seed 169, new / stage 275: g00 0.92/0.98 g01 0.93/0.99 g02 0.90/0.99 g03 0.93/0.95 g04 0.91/0.99 g05 0.96/0.99 g06 0.96/0.98 g07 0.95/0.98 g08 0.96/0.99 g09 0.89/0.72 g10 0.95/0.99 g11 0.96/0.98 g12 0.96/0.99 g13 0.96/0.99 g14 0.95/0.99 g15 0.83/0.99
+   described cross-view r at the last record, seed 170, new / stage 275: g00 0.96/0.99 g01 0.94/0.99 g02 0.92/1.00 g03 0.95/0.97 g04 0.94/0.99 g05 0.96/1.00 g06 0.95/0.99 g07 0.96/0.99 g08 0.96/0.99 g09 0.93/0.73 g10 0.90/0.99 g11 0.97/0.99 g12 0.93/0.99 g13 0.93/0.99 g14 0.97/0.98 g15 0.95/1.00
+R285b seed 166: a_all 0.358 (120 readable), a_U 0.212 (80 with U); described: stage 275 0.800 / 0.704, stage 271 0.575 / 0.071
+   described without g09's pairs (amendment 1): a_all 0.410 (105), a_U 0.262 (65)
+   described I seed 166: a_all 0.225, a_U 0.050
+   described F seed 166: a_all 0.000, a_U 0.000
+   described H seed 166: {"kinds": {"others": "35/91", "with g09": "0/15", "with g10": "10/14"}, "missing": {"sulcal": 13, "brain": 10, "thickness": 6, "lr": 3}, "leaking": {"ventricle": 15, "burden": 15, "temporal": 19, "sulcal": 27, "thickness": 3}, "exclusion_reads": {"median": 0.10179581287371686, "p90": 0.21991126089487348, "max": 0.5625029316255075, "share_at_or_above_.05": 0.6818181818181818, "share_at_or_above_.10": 0.512987012987013}, "loss_median": 4.560352087020874}
+R285b seed 167: a_all 0.400 (120 readable), a_U 0.329 (73 with U); described: stage 275 0.638 / 0.407, stage 271 0.592 / 0.585
+   described without g09's pairs (amendment 1): a_all 0.457 (105), a_U 0.414 (58)
+   described I seed 167: a_all 0.250, a_U 0.096
+   described F seed 167: a_all 0.008, a_U 0.000
+   described H seed 167: {"kinds": {"others": "45/91", "with g09": "0/15", "with g10": "5/14"}, "missing": {"sulcal": 22, "brain": 9, "thickness": 6, "lr": 2, "temporal": 2}, "leaking": {"ventricle": 15, "burden": 13, "temporal": 17, "sulcal": 15}, "exclusion_reads": {"median": 0.07107205300367736, "p90": 0.2180786153265794, "max": 0.5475893884142092, "share_at_or_above_.05": 0.5933333333333334, "share_at_or_above_.10": 0.4}, "loss_median": 4.492178201675415}
+R285b seed 168: a_all 0.292 (120 readable), a_U 0.164 (73 with U); described: stage 275 0.714 / 0.554, stage 271 0.550 / 0.250
+   described without g09's pairs (amendment 1): a_all 0.333 (105), a_U 0.207 (58)
+   described I seed 168: a_all 0.192, a_U 0.000
+   described F seed 168: a_all 0.000, a_U 0.000
+   described H seed 168: {"kinds": {"others": "32/91", "with g09": "0/15", "with g10": "4/14"}, "missing": {"brain": 12, "thickness": 9, "sulcal": 21, "lr": 3, "temporal": 1}, "leaking": {"sulcal": 23, "ventricle": 15, "burden": 15, "temporal": 27, "thickness": 2}, "exclusion_reads": {"median": 0.11997833618002463, "p90": 0.2885457188826411, "max": 0.6095049555085714, "share_at_or_above_.05": 0.722972972972973, "share_at_or_above_.10": 0.5540540540540541}, "loss_median": 4.521986961364746}
+R285b seed 169: a_all 0.358 (120 readable), a_U 0.288 (73 with U); described: stage 275 0.667 / 0.482, stage 271 0.650 / 0.321
+   described without g09's pairs (amendment 1): a_all 0.410 (105), a_U 0.362 (58)
+   described I seed 169: a_all 0.233, a_U 0.055
+   described F seed 169: a_all 0.008, a_U 0.000
+   described H seed 169: {"kinds": {"others": "42/91", "with g09": "0/15", "with g10": "5/14"}, "missing": {"sulcal": 23, "thickness": 5, "brain": 7, "lr": 3, "temporal": 2}, "leaking": {"temporal": 17, "sulcal": 20, "ventricle": 15, "burden": 15, "lr": 15, "thickness": 2}, "exclusion_reads": {"median": 0.10321283273551063, "p90": 0.21437457184215175, "max": 0.5109397499925917, "share_at_or_above_.05": 0.6666666666666666, "share_at_or_above_.10": 0.509090909090909}, "loss_median": 4.49376106262207}
+R285b seed 170: a_all 0.533 (120 readable), a_U 0.455 (77 with U); described: stage 275 0.619 / 0.407, stage 271 0.550 / 0.500
+   described without g09's pairs (amendment 1): a_all 0.610 (105), a_U 0.565 (62)
+   described I seed 170: a_all 0.283, a_U 0.078
+   described F seed 170: a_all 0.000, a_U 0.000
+   described H seed 170: {"kinds": {"others": "51/91", "with g09": "0/15", "with g10": "12/14"}, "missing": {"sulcal": 12, "brain": 5, "lr": 3, "temporal": 2, "thickness": 2}, "leaking": {"temporal": 17, "ventricle": 15, "burden": 15, "sulcal": 11, "thickness": 3}, "exclusion_reads": {"median": 0.07617930529456929, "p90": 0.1727540172141006, "max": 0.5871689921791163, "share_at_or_above_.05": 0.6137931034482759, "share_at_or_above_.10": 0.4206896551724138}, "loss_median": 4.465683221817017}
+R285b: they do not

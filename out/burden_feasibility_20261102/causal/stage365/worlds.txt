@@ -1,0 +1,13 @@
+4 data sets, 402 s each
+  right  miss +0.014 [+0.014, +0.019], guess minus rule +0.045 [+0.039, +0.052], signed +0.012 [+0.008, +0.014], correlation 0.99; predicted 73.0, found 75.4: line 1 passes, line 2 passes
+  right  miss +0.015 [+0.015, +0.019], guess minus rule +0.037 [+0.032, +0.044], signed +0.013 [+0.009, +0.015], correlation 0.98; predicted 76.4, found 78.9: line 1 passes, line 2 passes
+  right  miss +0.015 [+0.015, +0.020], guess minus rule +0.040 [+0.033, +0.047], signed +0.013 [+0.008, +0.015], correlation 0.98; predicted 71.8, found 74.1: line 1 passes, line 2 passes
+  right  miss +0.013 [+0.013, +0.018], guess minus rule +0.047 [+0.040, +0.055], signed +0.011 [+0.007, +0.013], correlation 0.99; predicted 74.3, found 76.4: line 1 passes, line 2 passes
+  floor  miss +0.011 [+0.010, +0.014], guess minus rule +0.053 [+0.048, +0.062], signed +0.009 [+0.005, +0.010], correlation 0.99; predicted 73.0, found 74.7: line 1 passes, line 2 passes
+  floor  miss +0.011 [+0.010, +0.014], guess minus rule +0.044 [+0.041, +0.053], signed +0.009 [+0.006, +0.010], correlation 0.99; predicted 76.4, found 78.2: line 1 passes, line 2 passes
+  floor  miss +0.012 [+0.011, +0.015], guess minus rule +0.045 [+0.040, +0.055], signed +0.010 [+0.007, +0.011], correlation 0.99; predicted 71.8, found 73.7: line 1 passes, line 2 passes
+  floor  miss +0.011 [+0.010, +0.013], guess minus rule +0.053 [+0.047, +0.063], signed +0.009 [+0.006, +0.010], correlation 0.99; predicted 74.3, found 76.1: line 1 passes, line 2 passes
+  u only miss +0.026 [+0.025, +0.032], guess minus rule +0.033 [+0.028, +0.040], signed +0.007 [+0.002, +0.009], correlation 0.88; predicted 73.9, found 75.4: line 1 passes, line 2 passes
+  u only miss +0.032 [+0.030, +0.038], guess minus rule +0.020 [+0.016, +0.025], signed +0.018 [+0.013, +0.021], correlation 0.71; predicted 75.6, found 78.9: line 1 passes, line 2 passes
+  u only miss +0.033 [+0.030, +0.039], guess minus rule +0.022 [+0.016, +0.029], signed +0.015 [+0.010, +0.017], correlation 0.83; predicted 71.4, found 74.1: line 1 passes, line 2 passes
+  u only miss +0.030 [+0.029, +0.036], guess minus rule +0.030 [+0.024, +0.037], signed +0.015 [+0.010, +0.017], correlation 0.83; predicted 73.7, found 76.4: line 1 passes, line 2 passes

@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 750" width="680" height="750" role="img" aria-label="How the shared detail network is trained. Step 1: filters measure edges, small blobs and brightness in T1 and in FLAIR, 256 numbers each. Step 2: a linear formula, fitted once on 1,121 people before training, guesses the other scan's detail; what only one scan shows mostly drops out. Step 3: one T1 code of 512 numbers has two tasks, the big match with FLAIR and saying the 256 shared numbers of the same T1 scan. Step 4: after training the extra task is thrown away."><style>:root{--surface-1:#262624;--border:#4a4945}text{font-family:'Liberation Sans',Arial,Helvetica,sans-serif}.t,.th{font-size:14px;fill:#F1EFE8}.th{font-weight:600}.ts{font-size:12px;fill:#B4B2A9}.arr{fill:none;stroke:#B4B2A9;stroke-width:1.5px}rect.c-blue,.c-blue>rect,.c-blue>circle{fill:#0C447C;stroke:#85B7EB}.c-blue>text{fill:#B5D4F4}rect.c-purple,.c-purple>rect,.c-purple>circle{fill:#3C3489;stroke:#AFA9EC}.c-purple>text{fill:#CECBF6}rect.c-green,.c-green>rect,.c-green>circle{fill:#27500A;stroke:#97C459}.c-green>text{fill:#C0DD97}rect.c-gray,.c-gray>rect,.c-gray>circle{fill:#444441;stroke:#B4B2A9}.c-gray>text{fill:#D3D1C7}</style><rect width="680" height="750" fill="#1a1a19"/>
+<defs><marker id="tip" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
+<path id="p" vector-effect="non-scaling-stroke" d="M15.2 0L14.7 1.5L14.6 3.1L14.5 4.7L14.1 6.1L13.7 7.7L13.2 9.2L12.2 10.3L11.2 11.2L10.5 12.6L9.9 14.2L8.8 15L7.4 15.4L6.2 16L5.1 16.9L3.9 17.5L2.6 17.7L1.3 17.5L0 16.8L-1.2 16.8L-2.5 17.3L-4 17.8L-5.3 17.4L-6.3 16.2L-7.3 15.2L-8.6 14.7L-9.8 14L-10.7 12.8L-11.6 11.6L-12.3 10.4L-12.8 8.9L-13.3 7.5L-14.3 6.2L-14.9 4.8L-14.8 3.1L-14.5 1.5L-14.8 0L-15.2 -1.6L-14.9 -3.2L-14.5 -4.7L-14.1 -6.2L-13.5 -7.5L-12.8 -8.8L-12.3 -10.4L-11.8 -11.9L-10.7 -12.8L-9.4 -13.4L-8.4 -14.5L-7.6 -15.8L-6.5 -16.6L-5.1 -16.9L-3.9 -17.3L-2.6 -17.6L-1.2 -17L0 -16.7L1.3 -17.7L2.6 -17.9L3.8 -17L5 -16.5L6.4 -16.5L7.7 -16L8.6 -14.8L9.5 -13.6L10.6 -12.7L11.4 -11.5L12.2 -10.3L13.2 -9.1L13.9 -7.8L13.9 -6.1L14 -4.5L14.8 -3.1L15.4 -1.6Z"/>
+<g id="b" fill="none" stroke="currentColor" stroke-linejoin="round"><use href="#p" fill="currentColor" fill-opacity=".14" stroke-width="1.4"/><path vector-effect="non-scaling-stroke" d="M0-16.6V-9M0 9V16.6"/></g>
+<g id="A"><use href="#b"/><path fill="none" d="M-3.8-5Q-1.4-1-4.6 4M3.8-5Q1.4-1 4.6 4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></g>
+<g id="B"><use href="#b"/><path fill="none" d="M-5-7Q-1.8-1.4-6 6M5-7Q1.8-1.4 6 6" stroke="currentColor" stroke-width="3.6" stroke-linecap="round"/></g>
+<use id="o" href="#p" fill="none" stroke="currentColor" stroke-opacity=".55" stroke-linejoin="round"/>
+<g id="both"><path fill="none" stroke="#7F77DD" stroke-width="1.7" stroke-linecap="round" d="M-10.4-6.4q2.8 1.4 2.2 5M10.4-1.4q-2.9 1.3-2.4 5.2M-7.6 9.6q3-1.2 4.6 1.2"/><circle cx="-3" cy="-10.6" r="1.7" fill="#7F77DD"/><circle cx="4.2" cy="9.8" r="1.7" fill="#7F77DD"/></g>
+<g id="t1only"><path fill="none" stroke="#378ADD" stroke-width="1.7" stroke-linecap="round" d="M5.2-11.6q.6 2.8 3.8 2.6"/><circle cx="-3.6" cy="2.6" r="1.7" fill="#378ADD"/><circle cx="7.4" cy="-3.6" r="1.7" fill="#378ADD"/></g>
+<g id="flaironly"><path fill="none" stroke="#BA7517" stroke-width="1.7" stroke-linecap="round" d="M-1.6-4.6q2.4-1 3.8 1"/><circle cx="2.8" cy="3.4" r="1.7" fill="#BA7517"/><circle cx="-10" cy="4.2" r="1.7" fill="#BA7517"/></g>
+</defs>
+<rect x="12" y="14" width="656" height="254" rx="12" style="fill:var(--surface-1);stroke:var(--border)"/>
+<g class="c-gray"><circle cx="37" cy="38" r="9.5"/><text class="ts" x="37" y="42" text-anchor="middle">1</text></g>
+<text class="th" x="54" y="43">Measure fine detail</text>
+<text class="ts" x="54" y="60">filters for edges, blobs and brightness</text>
+<g class="c-gray"><circle cx="295" cy="38" r="9.5"/><text class="ts" x="295" y="42" text-anchor="middle">2</text></g>
+<text class="th" x="312" y="43">Keep what both scans show</text>
+<text class="ts" x="312" y="60">a formula guesses the other scan's detail</text>
+<use href="#A" transform="translate(54 103)scale(1.35)" color="#378ADD"/>
+<text class="ts" x="54" y="142" text-anchor="middle">T1 scan</text>
+<path class="arr" d="M80 103H114" marker-end="url(#tip)"/>
+<g transform="translate(144 103)scale(1.35)" color="#378ADD"><use href="#o"/><use href="#t1only"/><use href="#both"/></g>
+<path d="M178.5 120v-24M185.5 120v-11M192.5 120v-30M199.5 120v-17M206.5 120v-27M213.5 120v-9M220.5 120v-21M227.5 120v-32" stroke="#378ADD" stroke-width="5"/>
+<text class="ts" x="176" y="142" text-anchor="middle">T1's detail, 256 numbers</text>
+<path class="arr" d="M238 103H277" marker-end="url(#tip)"/>
+<g class="c-purple"><rect x="282" y="84" width="108" height="38" rx="8"/><text class="th" x="336" y="108" text-anchor="middle">linear formula</text></g>
+<path class="arr" d="M390 103H418" marker-end="url(#tip)"/>
+<g transform="translate(446 103)scale(1.35)" color="#378ADD"><use href="#o"/><use href="#both"/></g>
+<path d="M480.5 120v-16M487.5 120v-26M494.5 120v-20M501.5 120v-30M508.5 120v-12M515.5 120v-23M522.5 120v-17M529.5 120v-20" stroke="#7F77DD" stroke-width="5"/>
+<text class="ts" x="544" y="100">FLAIR's detail,</text>
+<text class="ts" x="544" y="116">guessed from T1</text>
+<use href="#A" transform="translate(54 181)scale(1.35)" color="#BA7517"/>
+<text class="ts" x="54" y="220" text-anchor="middle">FLAIR scan</text>
+<path class="arr" d="M80 181H114" marker-end="url(#tip)"/>
+<g transform="translate(144 181)scale(1.35)" color="#BA7517"><use href="#o"/><use href="#flaironly"/><use href="#both"/></g>
+<path d="M178.5 198v-14M185.5 198v-29M192.5 198v-19M199.5 198v-33M206.5 198v-10M213.5 198v-25M220.5 198v-16M227.5 198v-22" stroke="#BA7517" stroke-width="5"/>
+<text class="ts" x="176" y="220" text-anchor="middle">FLAIR's detail, 256 numbers</text>
+<path class="arr" d="M238 181H277" marker-end="url(#tip)"/>
+<g class="c-purple"><rect x="282" y="162" width="108" height="38" rx="8"/><text class="th" x="336" y="186" text-anchor="middle">linear formula</text></g>
+<path class="arr" d="M390 181H418" marker-end="url(#tip)"/>
+<g transform="translate(446 181)scale(1.35)" color="#BA7517"><use href="#o"/><use href="#both"/></g>
+<path d="M480.5 198v-21M487.5 198v-13M494.5 198v-27M501.5 198v-18M508.5 198v-24M515.5 198v-12M522.5 198v-20M529.5 198v-28" stroke="#7F77DD" stroke-width="5"/>
+<text class="ts" x="544" y="178">T1's detail,</text>
+<text class="ts" x="544" y="194">guessed from FLAIR</text>
+<circle cx="32" cy="241" r="4" fill="#7F77DD"/>
+<text class="ts" x="41" y="245">in both scans</text>
+<circle cx="130" cy="241" r="4" fill="#378ADD"/>
+<text class="ts" x="139" y="245">only in T1</text>
+<circle cx="210" cy="241" r="4" fill="#BA7517"/>
+<text class="ts" x="219" y="245">only in FLAIR</text>
+<text class="ts" x="312" y="237">Fitted once on 1,121 people, before training. What only</text>
+<text class="ts" x="312" y="253">one scan shows can't be guessed, so it mostly drops out.</text>
+<g class="c-gray"><circle cx="29" cy="306" r="9.5"/><text class="ts" x="29" y="310" text-anchor="middle">3</text></g>
+<text class="th" x="46" y="311">Train one code, two tasks</text>
+<text class="ts" x="46" y="329">The usual contrastive network.</text>
+<text class="ts" x="46" y="345">Only the lower task is new.</text>
+<g transform="translate(55 474)scale(2.4)" color="#378ADD"><use href="#A"/><path d="M5.9 -15.9l-.4 3.6M10.7 -11.6l-4.2 2.7M13.7 -5.4l-2.9 2.1M14.3 1.8l-5 -2M12.5 8.7l-3.4 -1.3M8.5 14.1l-1.3 -4.4M-5.9 -15.9l2 3M-10.7 -11.6l2.4 4.4M-13.7 -5.4l3.6 .4M-14.3 1.8l5.4 .7M-12.5 8.7l2.4 -2.7M-8.5 14.1l3.3 -3.2" stroke="currentColor" vector-effect="non-scaling-stroke"/></g>
+<text class="th" x="55" y="543" text-anchor="middle">T1 scan</text>
+<text class="ts" x="55" y="561" text-anchor="middle">person A</text>
+<path class="arr" d="M99 474H146" marker-end="url(#tip)"/>
+<text class="ts" x="121" y="462" text-anchor="middle">network</text>
+<rect class="c-blue" x="152" y="446" width="82" height="56" rx="8"/>
+<path d="M160.5 494v-20M167.5 494v-33M174.5 494v-13M181.5 494v-26M188.5 494v-37M195.5 494v-16M202.5 494v-31M209.5 494v-22M216.5 494v-10M223.5 494v-28" stroke="#378ADD" stroke-width="5"/>
+<text class="th" x="193" y="524" text-anchor="middle">code</text>
+<text class="ts" x="193" y="542" text-anchor="middle">512 numbers</text>
+<text class="th" x="20" y="606">Training adds them up:</text>
+<text class="ts" x="20" y="625">big match + 4 × error in the detail</text>
+<text class="ts" x="20" y="648">FLAIR has its own network and</text>
+<text class="ts" x="20" y="664">code, and does the same.</text>
+<g class="c-gray"><circle cx="29" cy="693" r="9.5"/><text class="ts" x="29" y="697" text-anchor="middle">4</text></g>
+<text class="th" x="46" y="698">After training</text>
+<text class="ts" x="46" y="716">The extra task is thrown away.</text>
+<text class="ts" x="46" y="732">The code is used as usual.</text>
+<rect x="258" y="284" width="410" height="204" rx="12" style="fill:var(--surface-1);stroke:var(--border)"/>
+<text class="th" x="276" y="311">Big match, as before</text>
+<text class="ts" x="276" y="329">pick the same person out of 32</text>
+<path class="arr" d="M234 464H239Q246 464 246 457V401Q246 394 253 394H271" marker-end="url(#tip)"/>
+<g class="c-blue"><rect x="276" y="350" width="146" height="88" rx="8"/><text class="th" x="349" y="374" text-anchor="middle">Whose FLAIR fits?</text></g>
+<path d="M317.5 428v-20M324.5 428v-33M331.5 428v-13M338.5 428v-26M345.5 428v-37M352.5 428v-16M359.5 428v-31M366.5 428v-22M373.5 428v-10M380.5 428v-28" stroke="#378ADD" stroke-width="5"/>
+<text class="ts" x="556" y="329" text-anchor="middle">everyone's FLAIR code</text>
+<rect class="c-green" x="452" y="340" width="208" height="46" rx="8"/>
+<use href="#A" x="475" y="363" color="#BA7517"/>
+<path d="M504.5 376v-15M511.5 376v-21M518.5 376v-10M525.5 376v-17M532.5 376v-25M539.5 376v-13M546.5 376v-20M553.5 376v-17M560.5 376v-8M567.5 376v-17" stroke="#BA7517" stroke-width="5"/>
+<g class="c-green"><text class="ts" x="581" y="367">person A</text><text class="th" x="638" y="368">✓</text></g>
+<use href="#B" x="475" y="415" color="#BA7517"/>
+<path d="M504.5 428v-23M511.5 428v-9M518.5 428v-20M525.5 428v-7M532.5 428v-14M539.5 428v-26M546.5 428v-11M553.5 428v-8M560.5 428v-22M567.5 428v-15" stroke="#BA7517" stroke-width="5"/>
+<text class="ts" x="581" y="419">person B</text>
+<text class="ts" x="556" y="454" text-anchor="middle">… 32 people</text>
+<path class="arr" d="M422 394H429Q436 394 436 401V408Q436 415 443 415H455" style="stroke-dasharray:3 4;opacity:.55"/>
+<path class="arr" d="M422 394H429Q436 394 436 387V370Q436 363 443 363H447" marker-end="url(#tip)"/>
+<text class="ts" x="276" y="472">A few strong features can be enough.</text>
+<rect x="258" y="504" width="410" height="232" rx="12" style="fill:var(--surface-1);stroke:var(--border)"/>
+<text class="th" x="276" y="531">Shared detail, the extra task</text>
+<text class="ts" x="276" y="549">say the 256 numbers that step 2 gives for this scan</text>
+<path class="arr" d="M234 484H239Q246 484 246 491V619Q246 626 253 626H271" marker-end="url(#tip)"/>
+<g class="c-purple"><rect x="276" y="582" width="146" height="88" rx="8"/><text class="th" x="349" y="606" text-anchor="middle">What the code says</text></g>
+<path d="M324.5 660v-15M331.5 660v-31M338.5 660v-20M345.5 660v-31M352.5 660v-15M359.5 660v-24M366.5 660v-21M373.5 660v-19" stroke="#7F77DD" stroke-width="5"/>
+<text class="ts" x="556" y="576" text-anchor="middle">right answer, from the same T1 scan</text>
+<rect class="c-green" x="452" y="582" width="208" height="88" rx="8"/>
+<g transform="translate(478 626)scale(1.35)" color="#378ADD"><use href="#o"/><use href="#both"/></g>
+<path d="M509.5 644v-18M516.5 644v-29M523.5 644v-22M530.5 644v-33M537.5 644v-13M544.5 644v-25M551.5 644v-19M558.5 644v-22" stroke="#7F77DD" stroke-width="5"/>
+<g class="c-green"><text class="ts" x="573" y="624">FLAIR's detail,</text><text class="ts" x="573" y="640">guessed</text><text class="th" x="638" y="641">✓</text></g>
+<path class="arr" d="M426 626H447" marker-start="url(#tip)" marker-end="url(#tip)"/>
+<text class="ts" x="276" y="698">All 256 numbers count, so a few strong features are not</text>
+<text class="ts" x="276" y="714">enough. What only one scan shows is hardly asked for.</text>
+</svg>

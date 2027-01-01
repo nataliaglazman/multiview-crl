@@ -1,0 +1,6 @@
+2a: -0.0868 [-0.0953, -0.0784] LOWER; the first program -0.0868 [-0.0953, -0.0784] LOWER
+2b: +0.0530 [+0.0397, +0.0661] READS MORE; the first program +0.0530 [+0.0397, +0.0661] READS MORE
+3: +0.0092 [-0.0018, +0.0191] NO WORSE; the first program +0.0092 [-0.0018, +0.0191] NO WORSE
+words: {'2a': 'LOWER', '2b': 'READS MORE', '3': 'NO WORSE', 'what follows': 'NOT ENOUGH BY ITSELF'}
+largest distance, one value 6.3e-09, differences and intervals 4.6e-14
+RECOUNT AGREES

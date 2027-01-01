@@ -1,0 +1,20 @@
+directions with agreement above .8 | above .6 | above .4 (300 patterns a scan type, moved scans, people not fitted on)
+whole brain: 13 | 31 | 51
+region 0: 1 | 7 | 19
+region 1: 2 | 8 | 23
+region 2: 7 | 16 | 27
+region 3: 1 | 4 | 10
+region 4: 1 | 6 | 17
+region 5: 1 | 4 | 8
+region 6: 2 | 6 | 15
+region 7: 1 | 6 | 16
+region 8: 2 | 6 | 18
+region 9: 2 | 6 | 13
+region 10: 1 | 7 | 14
+region 11: 1 | 6 | 20
+region 12: 1 | 5 | 14
+region 13: 2 | 5 | 19
+region 14: 2 | 6 | 14
+region 15: 1 | 7 | 15
+median region: 1 | 6 | 15.5; smallest 1 | 4 | 8; largest 7 | 16 | 27
+PREDICTION HOLDS

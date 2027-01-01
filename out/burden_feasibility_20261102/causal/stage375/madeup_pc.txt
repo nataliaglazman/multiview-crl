@@ -1,0 +1,3 @@
+made-up, planted against a second copy: +0.159 [+0.120, +0.201]: adds something
+made-up, noise against a second copy: -0.026 [-0.038, -0.012]: nothing worth having
+MADEUP PASSES

@@ -1,0 +1,13 @@
+FROZEN 2026-12-28 19:02:09 GMT, before any network
+2026-12-29 04:36:59 GMT stopped after the fourth pair (seeds 9 and 7) because three misses already decide it: the last pair (512 seed 10, 128 seed 8) is not trained, by the coordinator's note of 04:27 GMT. Part 2 (ADNI) does not open.
+2026-12-29 11:12:54 GMT frozen attempts 33 and 34: rules, run34.sh
+2026-12-29 11:13:02 GMT refrozen attempts 33 and 34: only the clock time in the rules corrected
+2026-12-29 11:17:47 GMT frozen attempt 34 anew: the coordinator's full rules of 11:15 (points 8, 9 new), run34.sh with the kind of batch; the first copy is in superseded34/, nothing had trained
+2026-12-29 11:27:29 GMT frozen fresh30.py (seed 413030), before anything was drawn; the gate of 11:15 was stopped for memory before its answer
+2026-12-29 11:44:57 GMT frozen score34.py, before any network of attempts 33 or 34 was read
+2026-12-29 12:54:50 GMT frozen RULES_fresh31.md, fresh31.py (attempt 31a in the new people)
+2026-12-29 13:24:56 GMT frozen RULES_attempt34b.md (rules 11 to 16)
+2026-12-29 13:25:36 GMT frozen run34s.py, run34s.sh (rule 13)
+2026-12-29 13:40:55 GMT frozen strong34.py (rules 13, 14)
+2026-12-29 13:50:40 GMT frozen RULES_attempt34c.md + cca34.py (rule 17), tried on made-up numbers only
+29 Dec 15:51:59 GMT rule 18 frozen (frozen_34d.sha256)

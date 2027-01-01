@@ -1,0 +1,28 @@
+Amendment 1 (NOTES.md): the PCA directions are described only
+equal  train_zc.npy  28dbc86d4e3b9d28
+equal  train_vox.npy  ff7ad9c6966c6dd9
+equal  train_cells.npy  5787dcf09bd0ea8d
+equal  val_zc.npy  2402e369309e7920
+equal  val_vox.npy  987233c893801959
+equal  val_cells.npy  47a6bddc8b9eda08
+equal  test_zc.npy  f4b085151c6b2a2b
+equal  test_vox.npy  e258f92558043b13
+equal  test_cells.npy  08193a2f4f2c1371
+equal  causal_adj.npy  1801c169523e9cee
+equal  bank283.json (gain, and how the scans differ from the main bank's)  
+equal  basis_t1_04 arrays' names  ['mean', 'basis']
+equal  basis_t1_04 mean (40606,)  
+DIFFERS  basis_t1_04 basis (40606, 64)  largest difference 0.0935
+equal  basis_flair arrays' names  ['mean', 'basis']
+equal  basis_flair mean (40606,)  
+DIFFERS  basis_flair basis (40606, 64)  largest difference 0.137
+equal  train_t1_04 shape  (2000, 64, 64, 64)
+equal  train_flair shape  (2000, 64, 64, 64)
+equal  val_t1_04 shape  (400, 64, 64, 64)
+equal  val_flair shape  (400, 64, 64, 64)
+equal  test_t1_04 shape  (1000, 64, 64, 64)
+equal  test_flair shape  (1000, 64, 64, 64)
+bank H rebuilt _20k_a100_s9 largest difference 0.00e+00 factors equal True
+bank H rebuilt _20k_a100_s6 largest difference 0.00e+00 factors equal True
+bank H rebuilt _20k_a100_s8 largest difference 0.00e+00 factors equal True
+BANK MATCHES

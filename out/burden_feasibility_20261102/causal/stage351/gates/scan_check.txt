@@ -1,0 +1,6 @@
+Test scans of the rebuilt bank H, checked through stage 283's saved networks: saved codes against codes made now from
+the rebuilt scans (residual channel from the SAVED basis). Differences in units of each code column's SD, 1,000 people, both views.
+MAIN bank, untouched scans (control) _20k_a100_s6 largest difference 0.00e+00 factors equal True
+bank H rebuilt _20k_a100_s9 largest difference 0.00e+00 factors equal True
+bank H rebuilt _20k_a100_s6 largest difference 0.00e+00 factors equal True
+bank H rebuilt _20k_a100_s8 largest difference 0.00e+00 factors equal True

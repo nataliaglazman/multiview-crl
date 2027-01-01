@@ -1,0 +1,6 @@
+16 regions (5018-5889 voxels), 57502 places: the best region holds 0.94 of the ball at the median place, at least .99 at 41% of places and at most .60 at 15%; at the spot's place 0.54, lower than at 91% of places
+   the spot in region  9: mean share 0.533, smallest 0.13, largest 0.65; at least .99 of it in 0% of people, .90 in 0%
+   the spot in region  1: mean share 0.465, smallest 0.34, largest 0.87; at least .99 of it in 0% of people, .90 in 0%
+   the spot in region  8: mean share 0.003, smallest 0.00, largest 0.01; at least .99 of it in 0% of people, .90 in 0%
+32 regions (2354-2902 voxels), 57502 places: the best region holds 0.83 of the ball at the median place, at least .99 at 26% of places and at most .60 at 23%; at the spot's place 1.00, lower than at 0% of places
+   the spot in region  4: mean share 1.000, smallest 1.00, largest 1.00; at least .99 of it in 100% of people, .90 in 100%

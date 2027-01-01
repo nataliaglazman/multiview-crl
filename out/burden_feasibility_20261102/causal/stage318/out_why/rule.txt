@@ -1,0 +1,54 @@
+Gate, against the saved results: reads within 8.5e-15, bias with nothing adjusted within 2.2e-16: PASSES
+
+mean of the 84 measures, both scans: regional minus whole-brain
+  the rule says -0.044 [-0.055, -0.031]; learned without noise -0.042 [-0.053, -0.031]; found -0.021 [-0.031, -0.014]
+  shortfall +0.022 [+0.013, +0.028] = noise +0.021 [+0.013, +0.026] + rest +0.001 [-0.002, +0.005]; noise minus rest +0.020 [+0.009, +0.026]: MOSTLY NOISY LEARNING
+    regional     found 0.375 [0.339, 0.426]; without noise 0.345 [0.315, 0.389]; the rule 0.345 [0.313, 0.397]; nothing adjusted 0.630
+    whole-brain  found 0.396 [0.358, 0.447]; without noise 0.387 [0.353, 0.431]; the rule 0.389 [0.353, 0.439]; nothing adjusted 0.630
+
+lesion load, one scan: regional minus whole-brain
+  the rule says -0.065 [-0.091, -0.033]; learned without noise -0.061 [-0.088, -0.029]; found -0.022 [-0.049, +0.003]
+  shortfall +0.043 [+0.014, +0.065] = noise +0.040 [+0.010, +0.061] + rest +0.003 [-0.006, +0.013]; noise minus rest +0.036 [+0.005, +0.061]: MOSTLY NOISY LEARNING
+    regional     found 0.269 [0.217, 0.325]; without noise 0.256 [0.203, 0.308]; the rule 0.222 [0.184, 0.261]; adjusting for one number 0.229 [0.185, 0.280]; nothing adjusted 0.628
+    whole-brain  found 0.290 [0.235, 0.349]; without noise 0.318 [0.260, 0.363]; the rule 0.286 [0.244, 0.326]; adjusting for one number 0.294 [0.245, 0.344]; nothing adjusted 0.628
+    adjusting for one number, regional minus whole-brain -0.065 [-0.094, -0.036]
+
+lesion load, both scans: regional minus whole-brain (described)
+  the rule says -0.019 [-0.062, +0.016]; learned without noise -0.022 [-0.068, +0.015]; found -0.006 [-0.035, +0.023]
+  shortfall +0.013 [-0.019, +0.052] = noise +0.016 [-0.017, +0.058] + rest -0.003 [-0.015, +0.011]; noise minus rest +0.019 [-0.021, +0.066]
+    regional     found 0.272 [0.220, 0.329]; without noise 0.237 [0.183, 0.290]; the rule 0.204 [0.169, 0.242]; adjusting for one number 0.207 [0.162, 0.255]; nothing adjusted 0.628
+    whole-brain  found 0.277 [0.223, 0.332]; without noise 0.259 [0.216, 0.310]; the rule 0.223 [0.191, 0.267]; adjusting for one number 0.242 [0.199, 0.288]; nothing adjusted 0.628
+    adjusting for one number, regional minus whole-brain -0.035 [-0.070, +0.000]
+
+lesion load, T1: regional minus whole-brain (described)
+  the rule says -0.098 [-0.141, -0.058]; learned without noise -0.089 [-0.129, -0.053]; found -0.041 [-0.081, -0.010]
+  shortfall +0.058 [+0.022, +0.089] = noise +0.048 [+0.014, +0.078] + rest +0.009 [-0.004, +0.022]; noise minus rest +0.039 [-0.000, +0.072]
+    regional     found 0.288 [0.231, 0.348]; without noise 0.272 [0.215, 0.323]; the rule 0.238 [0.194, 0.279]; adjusting for one number 0.257 [0.203, 0.308]; nothing adjusted 0.628
+    whole-brain  found 0.328 [0.266, 0.397]; without noise 0.360 [0.295, 0.416]; the rule 0.337 [0.280, 0.391]; adjusting for one number 0.348 [0.283, 0.404]; nothing adjusted 0.628
+    adjusting for one number, regional minus whole-brain -0.091 [-0.132, -0.054]
+
+lesion load, FLAIR: regional minus whole-brain (described)
+  the rule says -0.026 [-0.053, +0.012]; learned without noise -0.030 [-0.058, +0.010]; found +0.001 [-0.024, +0.029]
+  shortfall +0.027 [+0.001, +0.049] = noise +0.032 [+0.004, +0.052] + rest -0.005 [-0.013, +0.007]; noise minus rest +0.036 [+0.002, +0.059]
+    regional     found 0.254 [0.205, 0.310]; without noise 0.243 [0.190, 0.300]; the rule 0.207 [0.170, 0.248]; adjusting for one number 0.216 [0.168, 0.260]; nothing adjusted 0.628
+    whole-brain  found 0.253 [0.197, 0.306]; without noise 0.273 [0.218, 0.322]; the rule 0.232 [0.196, 0.271]; adjusting for one number 0.241 [0.200, 0.291]; nothing adjusted 0.628
+    adjusting for one number, regional minus whole-brain -0.025 [-0.062, +0.002]
+
+right ventricle, both scans: regional minus whole-brain (described)
+  the rule says +0.004 [-0.015, +0.026]; learned without noise -0.003 [-0.020, +0.019]; found +0.026 [+0.008, +0.045]
+  shortfall +0.022 [+0.011, +0.036] = noise +0.029 [+0.012, +0.042] + rest -0.007 [-0.015, +0.007]; noise minus rest +0.036 [+0.006, +0.053]
+    regional     found 0.170 [0.098, 0.297]; without noise 0.127 [0.054, 0.257]; the rule 0.130 [0.058, 0.266]; adjusting for one number 0.123 [0.054, 0.252]; nothing adjusted 0.685
+    whole-brain  found 0.144 [0.078, 0.262]; without noise 0.130 [0.056, 0.246]; the rule 0.126 [0.059, 0.250]; adjusting for one number 0.120 [0.055, 0.241]; nothing adjusted 0.685
+    adjusting for one number, regional minus whole-brain +0.003 [-0.015, +0.017]
+
+right ventricle, one scan: regional minus whole-brain (described)
+  the rule says +0.017 [+0.002, +0.036]; learned without noise +0.018 [+0.002, +0.037]; found +0.030 [+0.012, +0.052]
+  shortfall +0.014 [-0.001, +0.030] = noise +0.013 [-0.002, +0.029] + rest +0.001 [-0.007, +0.009]; noise minus rest +0.012 [-0.007, +0.031]
+    regional     found 0.178 [0.106, 0.304]; without noise 0.142 [0.068, 0.275]; the rule 0.146 [0.072, 0.285]; adjusting for one number 0.133 [0.067, 0.258]; nothing adjusted 0.685
+    whole-brain  found 0.148 [0.081, 0.260]; without noise 0.125 [0.059, 0.240]; the rule 0.129 [0.061, 0.254]; adjusting for one number 0.124 [0.058, 0.242]; nothing adjusted 0.685
+    adjusting for one number, regional minus whole-brain +0.009 [-0.003, +0.022]
+
+Lesion load, mean squared reading error in the lightest, middle and heaviest third (the measure's variance is 1)
+  T1    regional 0.375, 0.176, 0.493; whole-brain 0.527, 0.351, 0.579; saved +0.152, +0.175, +0.086
+  FLAIR regional 0.334, 0.166, 0.450; whole-brain 0.365, 0.274, 0.394; saved +0.030, +0.108, -0.057
+  both  regional 0.301, 0.160, 0.460; whole-brain 0.351, 0.291, 0.358; saved +0.050, +0.132, -0.102

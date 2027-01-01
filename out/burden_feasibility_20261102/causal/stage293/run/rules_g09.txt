@@ -1,0 +1,31 @@
+stage 293: the lesion parcels with E's network (rules: NOTES.md, 21 Dec 13:56)
+gate M (the banks): passes
+gate W (the code and the commands): passes
+gate T and L: eg10_s166 trained, learned (10.179 -> 3.858); eg10_s167 trained, learned (10.76 -> 3.796); eg10_s168 trained, learned (10.478 -> 3.62); eg10_s169 trained, learned (10.551 -> 4.543); eg10_s170 trained, learned (10.635 -> 4.133); eg09_s166 trained, learned (7.973 -> 1.401); eg09_s167 trained, learned (7.847 -> 1.553); eg09_s168 trained, learned (7.58 -> 1.407); eg09_s169 trained, learned (8.034 -> 1.49); eg09_s170 trained, learned (7.651 -> 1.466)
+gate X (rows match stage 151's targets): passes
+rule B eg10 (g10): burden in 5 of 5: E's network reads burden's own part in the parcel
+rule N eg10: E median 0.415 against C's 0.103 (stage275), Δ +0.311: E's network reads more
+ANSWER g10: the network is why
+   described eg10, own parts, lower view, per seed (extra: out in step A, in here; missing: in in step A (['brain', 'burden', 'thickness', 'lr', 'sulcal']), out here):
+     s166: brain +0.46 ventricle +0.06 burden +0.43 thickness +0.32 temporal -0.03 lr +0.90 sulcal +0.49 | burden value +0.86 | extra none, missing none
+     s167: brain +0.49 ventricle +0.03 burden +0.42 thickness +0.31 temporal -0.03 lr +0.91 sulcal +0.53 | burden value +0.85 | extra none, missing none
+     s168: brain +0.47 ventricle +0.06 burden +0.41 thickness +0.40 temporal -0.02 lr +0.89 sulcal +0.53 | burden value +0.85 | extra none, missing none
+     s169: brain +0.44 ventricle +0.04 burden +0.41 thickness +0.29 temporal -0.03 lr +0.88 sulcal +0.52 | burden value +0.84 | extra none, missing none
+     s170: brain +0.41 ventricle +0.04 burden +0.41 thickness +0.24 temporal -0.02 lr +0.90 sulcal +0.50 | burden value +0.85 | extra none, missing none
+   described C partner (stage275 g10) burden own part, lower view: +0.10 -0.02 +0.41 +0.14 +0.02
+   described untrained eg10: burden own part, lower view: +0.01 -0.00 -0.02 +0.01 +0.00
+rule B eg09 (g09): burden in 5 of 5: E's network reads burden's own part in the parcel
+rule N eg09: E median 0.365 against C's 0.274 (stage285), Δ +0.091: E's network reads more
+ANSWER g09: the network is why
+   described eg09, own parts, lower view, per seed (extra: out in step A, in here; missing: in in step A (['brain', 'ventricle', 'burden', 'lr']), out here):
+     s166: brain +0.28 ventricle +0.45 burden +0.34 thickness -0.00 temporal -0.01 lr +0.09 sulcal -0.02 | burden value +0.82 | extra none, missing none
+     s167: brain +0.28 ventricle +0.47 burden +0.37 thickness -0.01 temporal -0.01 lr +0.10 sulcal -0.02 | burden value +0.82 | extra none, missing none
+     s168: brain +0.29 ventricle +0.44 burden +0.37 thickness -0.00 temporal -0.01 lr +0.09 sulcal -0.02 | burden value +0.82 | extra none, missing none
+     s169: brain +0.28 ventricle +0.45 burden +0.33 thickness -0.00 temporal -0.01 lr +0.09 sulcal -0.02 | burden value +0.80 | extra none, missing none
+     s170: brain +0.30 ventricle +0.47 burden +0.36 thickness -0.01 temporal -0.01 lr +0.10 sulcal -0.02 | burden value +0.82 | extra none, missing none
+   described C partner (stage285 g09) burden own part, lower view: +0.29 +0.27 +0.27 +0.25 +0.26
+   described C beside (stage275 g09) burden own part, lower view: -0.00 -0.01 -0.03 -0.01 -0.01
+   described untrained eg09: burden own part, lower view: +0.03 +0.11 -0.00 +0.05 -0.01
+   described swapped regional code (stage 275's with Eg09's and Eg10's blocks; stage 96's readout): complete 5 of 5; burden own part, weaker view: 0.65 0.65 0.64 0.65 0.65
+     beside, stage 286's R (reads.json): complete 1 of 5; burden own part median 0.24
+     beside, E10 (reads.json): complete 10 of 10; burden own part median 0.64

@@ -1,0 +1,74 @@
+turned up, 512 numbers, seed 6: check passes {'DONE': True, 'loss at 50 and 20,000': [3.774, 0.055], 'differs in': ['content_units', 'out'], 'width': '512', 'passes': True, 'finite': True}; numbers with a spread [512, 512]
+  reads T1    brain 0.98 ventricle 0.92 burden 0.72 spot 0.12 thickness 0.80 temporal 0.93 lr 0.93 sulcal 0.86
+  reads FLAIR brain 0.97 ventricle 0.89 burden 0.75 spot 0.50 thickness 0.76 temporal 0.92 lr 0.93 sulcal 0.90
+  layer before the code T1    brain 0.99 ventricle 0.92 burden 0.73 spot 0.31 thickness 0.85 temporal 0.93 lr 0.94 sulcal 0.87
+  layer before the code FLAIR brain 0.98 ventricle 0.88 burden 0.74 spot 0.60 thickness 0.80 temporal 0.92 lr 0.94 sulcal 0.91
+  fitted on the training people T1    brain 0.98 ventricle 0.93 burden 0.74 spot 0.31 thickness 0.83 temporal 0.95 lr 0.96 sulcal 0.89
+  fitted on the training people FLAIR brain 0.98 ventricle 0.91 burden 0.76 spot 0.58 thickness 0.79 temporal 0.94 lr 0.95 sulcal 0.93
+  the spot by step (weaker scan) 2k 0.39 4k 0.41 6k 0.39 8k 0.32 10k 0.30 12k 0.26 14k 0.21 16k 0.21 18k 0.18 20k 0.12
+  agreement, training people 0.922, agreement, new people 0.854, loss, training people 0.021, held-out loss 0.044, right of 32, training people 1.000, right of 32, new people 0.998
+turned up, 512 numbers, seed 7: check passes {'DONE': True, 'loss at 50 and 20,000': [4.094, 0.057], 'differs in': ['content_units', 'out'], 'width': '512', 'passes': True, 'finite': True}; numbers with a spread [512, 512]
+  reads T1    brain 0.98 ventricle 0.92 burden 0.72 spot 0.12 thickness 0.81 temporal 0.92 lr 0.93 sulcal 0.86
+  reads FLAIR brain 0.97 ventricle 0.89 burden 0.74 spot 0.50 thickness 0.75 temporal 0.92 lr 0.93 sulcal 0.90
+  layer before the code T1    brain 0.99 ventricle 0.92 burden 0.73 spot 0.25 thickness 0.85 temporal 0.92 lr 0.95 sulcal 0.87
+  layer before the code FLAIR brain 0.98 ventricle 0.88 burden 0.74 spot 0.58 thickness 0.80 temporal 0.92 lr 0.94 sulcal 0.91
+  fitted on the training people T1    brain 0.99 ventricle 0.94 burden 0.74 spot 0.26 thickness 0.83 temporal 0.95 lr 0.96 sulcal 0.89
+  fitted on the training people FLAIR brain 0.98 ventricle 0.92 burden 0.76 spot 0.60 thickness 0.79 temporal 0.94 lr 0.95 sulcal 0.92
+  the spot by step (weaker scan) 2k 0.43 4k 0.48 6k 0.40 8k 0.38 10k 0.31 12k 0.27 14k 0.22 16k 0.21 18k 0.15 20k 0.12
+  agreement, training people 0.924, agreement, new people 0.855, loss, training people 0.020, held-out loss 0.043, right of 32, training people 1.000, right of 32, new people 0.998
+turned up, 512 numbers, seed 8: check passes {'DONE': True, 'loss at 50 and 20,000': [4.39, 0.05], 'differs in': ['content_units', 'out'], 'width': '512', 'passes': True, 'finite': True}; numbers with a spread [512, 512]
+  reads T1    brain 0.98 ventricle 0.92 burden 0.74 spot 0.09 thickness 0.82 temporal 0.92 lr 0.94 sulcal 0.86
+  reads FLAIR brain 0.97 ventricle 0.90 burden 0.74 spot 0.42 thickness 0.76 temporal 0.92 lr 0.93 sulcal 0.90
+  layer before the code T1    brain 0.99 ventricle 0.92 burden 0.73 spot 0.21 thickness 0.85 temporal 0.93 lr 0.94 sulcal 0.88
+  layer before the code FLAIR brain 0.98 ventricle 0.89 burden 0.74 spot 0.55 thickness 0.80 temporal 0.91 lr 0.94 sulcal 0.91
+  fitted on the training people T1    brain 0.98 ventricle 0.94 burden 0.75 spot 0.24 thickness 0.83 temporal 0.95 lr 0.96 sulcal 0.89
+  fitted on the training people FLAIR brain 0.98 ventricle 0.92 burden 0.76 spot 0.53 thickness 0.79 temporal 0.94 lr 0.95 sulcal 0.92
+  the spot by step (weaker scan) 2k 0.44 4k 0.39 6k 0.34 8k 0.32 10k 0.27 12k 0.26 14k 0.19 16k 0.17 18k 0.10 20k 0.09
+  agreement, training people 0.928, agreement, new people 0.854, loss, training people 0.019, held-out loss 0.042, right of 32, training people 1.000, right of 32, new people 0.998
+turned up, 512 numbers, seed 9: check passes {'DONE': True, 'loss at 50 and 20,000': [3.947, 0.056], 'differs in': ['content_units', 'out'], 'width': '512', 'passes': True, 'finite': True}; numbers with a spread [512, 512]
+  reads T1    brain 0.98 ventricle 0.92 burden 0.73 spot 0.14 thickness 0.82 temporal 0.93 lr 0.93 sulcal 0.86
+  reads FLAIR brain 0.97 ventricle 0.90 burden 0.73 spot 0.42 thickness 0.77 temporal 0.92 lr 0.93 sulcal 0.90
+  layer before the code T1    brain 0.99 ventricle 0.92 burden 0.72 spot 0.31 thickness 0.84 temporal 0.93 lr 0.94 sulcal 0.86
+  layer before the code FLAIR brain 0.98 ventricle 0.88 burden 0.74 spot 0.55 thickness 0.80 temporal 0.91 lr 0.94 sulcal 0.91
+  fitted on the training people T1    brain 0.98 ventricle 0.94 burden 0.74 spot 0.31 thickness 0.85 temporal 0.95 lr 0.96 sulcal 0.89
+  fitted on the training people FLAIR brain 0.98 ventricle 0.93 burden 0.75 spot 0.55 thickness 0.80 temporal 0.94 lr 0.95 sulcal 0.92
+  the spot by step (weaker scan) 2k 0.42 4k 0.44 6k 0.43 8k 0.41 10k 0.38 12k 0.37 14k 0.31 16k 0.26 18k 0.19 20k 0.14
+  agreement, training people 0.927, agreement, new people 0.859, loss, training people 0.020, held-out loss 0.043, right of 32, training people 1.000, right of 32, new people 0.998
+turned up, 128 numbers, seed 6: check passes {'DONE': True, 'loss at 50 and 20,000': [3.97, 0.057], 'differs in': ['content_units', 'out'], 'width': '128', 'passes': True, 'finite': True}; numbers with a spread [128, 128]
+  reads T1    brain 0.97 ventricle 0.91 burden 0.72 spot 0.11 thickness 0.77 temporal 0.92 lr 0.93 sulcal 0.84
+  reads FLAIR brain 0.96 ventricle 0.88 burden 0.74 spot 0.30 thickness 0.73 temporal 0.92 lr 0.92 sulcal 0.89
+  layer before the code T1    brain 0.99 ventricle 0.92 burden 0.72 spot 0.30 thickness 0.83 temporal 0.92 lr 0.94 sulcal 0.87
+  layer before the code FLAIR brain 0.98 ventricle 0.88 burden 0.73 spot 0.58 thickness 0.79 temporal 0.92 lr 0.93 sulcal 0.91
+  fitted on the training people T1    brain 0.98 ventricle 0.93 burden 0.72 spot 0.22 thickness 0.79 temporal 0.95 lr 0.95 sulcal 0.88
+  fitted on the training people FLAIR brain 0.98 ventricle 0.91 burden 0.75 spot 0.45 thickness 0.78 temporal 0.94 lr 0.95 sulcal 0.92
+  the spot by step (weaker scan) 2k 0.24 4k 0.29 6k 0.29 8k 0.27 10k 0.16 12k 0.15 14k 0.14 16k 0.13 18k 0.12 20k 0.11
+  agreement, training people 0.921, agreement, new people 0.848, loss, training people 0.021, held-out loss 0.045, right of 32, training people 1.000, right of 32, new people 0.998
+turned up, 128 numbers, seed 7: check passes {'DONE': True, 'loss at 50 and 20,000': [4.107, 0.065], 'differs in': ['content_units', 'out'], 'width': '128', 'passes': True, 'finite': True}; numbers with a spread [128, 128]
+  reads T1    brain 0.96 ventricle 0.92 burden 0.72 spot 0.10 thickness 0.77 temporal 0.92 lr 0.92 sulcal 0.85
+  reads FLAIR brain 0.96 ventricle 0.89 burden 0.74 spot 0.38 thickness 0.75 temporal 0.93 lr 0.92 sulcal 0.88
+  layer before the code T1    brain 0.99 ventricle 0.92 burden 0.72 spot 0.30 thickness 0.85 temporal 0.92 lr 0.94 sulcal 0.87
+  layer before the code FLAIR brain 0.98 ventricle 0.89 burden 0.73 spot 0.60 thickness 0.80 temporal 0.92 lr 0.94 sulcal 0.90
+  fitted on the training people T1    brain 0.98 ventricle 0.94 burden 0.73 spot 0.21 thickness 0.81 temporal 0.95 lr 0.95 sulcal 0.88
+  fitted on the training people FLAIR brain 0.98 ventricle 0.92 burden 0.75 spot 0.47 thickness 0.78 temporal 0.94 lr 0.95 sulcal 0.92
+  the spot by step (weaker scan) 2k 0.21 4k 0.26 6k 0.31 8k 0.23 10k 0.21 12k 0.16 14k 0.17 16k 0.14 18k 0.14 20k 0.10
+  agreement, training people 0.920, agreement, new people 0.851, loss, training people 0.022, held-out loss 0.046, right of 32, training people 1.000, right of 32, new people 0.998
+as drawn, 512 numbers, seed 6: check passes {'DONE': True, 'loss at 50 and 20,000': [4.972, 0.134], 'differs in': ['content_units', 'out'], 'width': '512', 'passes': True, 'finite': True}; numbers with a spread [512, 512]
+  reads T1    brain 0.99 ventricle 0.94 burden 0.67 spot 0.00 thickness 0.88 temporal 0.95 lr 0.95 sulcal 0.90
+  reads FLAIR brain 0.98 ventricle 0.92 burden 0.73 spot 0.04 thickness 0.83 temporal 0.93 lr 0.94 sulcal 0.91
+  layer before the code T1    brain 0.99 ventricle 0.94 burden 0.68 spot -0.01 thickness 0.89 temporal 0.95 lr 0.95 sulcal 0.92
+  layer before the code FLAIR brain 0.98 ventricle 0.92 burden 0.74 spot 0.62 thickness 0.87 temporal 0.93 lr 0.95 sulcal 0.93
+  fitted on the training people T1    brain 0.99 ventricle 0.96 burden 0.73 spot 0.00 thickness 0.90 temporal 0.96 lr 0.96 sulcal 0.93
+  fitted on the training people FLAIR brain 0.99 ventricle 0.94 burden 0.78 spot 0.42 thickness 0.88 temporal 0.95 lr 0.96 sulcal 0.94
+  the spot by step (weaker scan) 2k 0.19 4k 0.19 6k 0.11 8k -0.01 10k -0.00 12k -0.00 14k 0.00 16k 0.00 18k -0.00 20k 0.00
+  agreement, training people 0.946, agreement, new people 0.937, loss, training people 0.055, held-out loss 0.067, right of 32, training people 1.000, right of 32, new people 0.999
+as drawn, 512 numbers, seed 7: check passes {'DONE': True, 'loss at 50 and 20,000': [5.002, 0.174], 'differs in': ['content_units', 'out'], 'width': '512', 'passes': True, 'finite': True}; numbers with a spread [512, 512]
+  reads T1    brain 0.99 ventricle 0.94 burden 0.66 spot 0.00 thickness 0.87 temporal 0.95 lr 0.95 sulcal 0.90
+  reads FLAIR brain 0.98 ventricle 0.91 burden 0.71 spot 0.24 thickness 0.81 temporal 0.92 lr 0.94 sulcal 0.91
+  layer before the code T1    brain 0.99 ventricle 0.94 burden 0.68 spot 0.41 thickness 0.90 temporal 0.94 lr 0.95 sulcal 0.91
+  layer before the code FLAIR brain 0.98 ventricle 0.91 burden 0.73 spot 0.71 thickness 0.87 temporal 0.93 lr 0.95 sulcal 0.92
+  fitted on the training people T1    brain 0.99 ventricle 0.96 burden 0.71 spot 0.13 thickness 0.90 temporal 0.96 lr 0.96 sulcal 0.92
+  fitted on the training people FLAIR brain 0.98 ventricle 0.93 burden 0.78 spot 0.50 thickness 0.86 temporal 0.95 lr 0.95 sulcal 0.94
+  the spot by step (weaker scan) 2k 0.25 4k 0.25 6k 0.21 8k 0.12 10k 0.04 12k -0.00 14k -0.00 16k 0.00 18k -0.00 20k 0.00
+  agreement, training people 0.936, agreement, new people 0.929, loss, training people 0.065, held-out loss 0.076, right of 32, training people 0.999, right of 32, new people 0.998
+MAIN QUESTION: 0 of 4 read so far (of 5): DOES NOT PASS
+128 NUMBERS: 0 of 2 read so far (of 3): NO

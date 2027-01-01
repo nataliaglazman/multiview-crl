@@ -1,0 +1,7 @@
+step 20,000 autoencoder [0.0635, 0.0511, 0.075]
+step 20,000 one match [0.0451, 0.0352, 0.0564]
+step 20,000 PASS
+stage 333's stopping step autoencoder [0.0614, 0.0504, 0.0733]
+stage 333's stopping step one match [0.0518, 0.0431, 0.0619]
+stage 333's stopping step PASS
+COUNTED AGAIN: agrees (largest distance 1.3e-16)

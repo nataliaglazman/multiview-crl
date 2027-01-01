@@ -1,0 +1,52 @@
+STAGE 349: four tiny spots are the only common cause; the true effect is 1. 1000 simulated studies on 431 new people (1121 training people).
+passes: the simulated studies are the same for every way
+passes: with the true amount no bias is left
+passes: a shuffled code and reader remove nothing
+passes: there is bias to remove
+
+BIAS LEFT (gentler adjustment, as in stages 323 to 344; five runs a code)
+nothing adjusted 0.728 [0.671, 0.787]
+brain volume     0.515 [0.461, 0.575]
+the true amount  -0.003 [-0.009, 0.004]
+
+the contrastive code, and brain volume
+  T1    1 mm 0.520 [0.464, 0.579], 2 mm 0.520 [0.464, 0.580]; 2 mm minus 1 mm -0.000 [-0.004, +0.004]: NO DIFFERENCE THAT COUNTS
+  FLAIR 1 mm 0.522 [0.466, 0.583], 2 mm 0.522 [0.465, 0.583]; 2 mm minus 1 mm -0.000 [-0.005, +0.004]: NO DIFFERENCE THAT COUNTS
+  both  1 mm 0.530 [0.475, 0.589], 2 mm 0.532 [0.475, 0.591]; 2 mm minus 1 mm +0.002 [-0.008, +0.013]: NO DIFFERENCE THAT COUNTS
+
+the code and the labelled reader, and brain volume
+  T1    1 mm 0.173 [0.150, 0.201], 2 mm 0.317 [0.269, 0.369]; 2 mm minus 1 mm +0.144 [+0.105, +0.184]: 1 MM LEAVES LESS BIAS
+  FLAIR 1 mm 0.037 [0.027, 0.047], 2 mm 0.084 [0.066, 0.104]; 2 mm minus 1 mm +0.047 [+0.034, +0.061]: 1 MM LEAVES LESS BIAS
+  both  1 mm 0.035 [0.025, 0.043], 2 mm 0.078 [0.062, 0.095]; 2 mm minus 1 mm +0.043 [+0.032, +0.056]: 1 MM LEAVES LESS BIAS
+
+Beside the rules
+how well the labelled reader reads the amount's own part, new people (training people): t1; sharp 0.61 (0.63), t1; blurred 0.36 (0.45), flair; sharp 0.86 (0.85), flair; blurred 0.79 (0.78)
+
+way | share of the amount read | bias the rule of cost says | bias found | usual adjustment | one study varies by
+truth | 1.000 | 0.000 | -0.003 | -0.004 | 0.103
+volume | 0.322 | 0.493 | 0.515 | 0.512 | 0.124
+shuffled | -0.003 | 0.730 | 0.725 | 0.726 | 0.130
+code_T1_sharp | 0.300 | 0.509 | 0.520 | 0.527 | 0.125
+code_T1_blurred | 0.300 | 0.509 | 0.520 | 0.527 | 0.125
+code_FLAIR_sharp | 0.297 | 0.512 | 0.522 | 0.529 | 0.125
+code_FLAIR_blurred | 0.298 | 0.511 | 0.522 | 0.528 | 0.125
+code_both_sharp | 0.285 | 0.521 | 0.530 | 0.532 | 0.128
+code_both_blurred | 0.283 | 0.522 | 0.532 | 0.534 | 0.130
+reader_T1_sharp | 0.775 | 0.163 | 0.173 | 0.177 | 0.110
+reader_T1_blurred | 0.584 | 0.303 | 0.317 | 0.319 | 0.117
+reader_FLAIR_sharp | 0.950 | 0.036 | 0.037 | 0.040 | 0.105
+reader_FLAIR_blurred | 0.892 | 0.078 | 0.084 | 0.086 | 0.108
+reader_both_sharp | 0.954 | 0.033 | 0.035 | 0.044 | 0.107
+reader_both_blurred | 0.900 | 0.073 | 0.078 | 0.085 | 0.110
+alone_T1_sharp | 0.805 | 0.142 | 0.157 | 0.152 | 0.111
+alone_T1_blurred | 0.648 | 0.256 | 0.273 | 0.270 | 0.117
+alone_FLAIR_sharp | 0.956 | 0.032 | 0.036 | 0.034 | 0.105
+alone_FLAIR_blurred | 0.904 | 0.070 | 0.076 | 0.073 | 0.110
+alone_both_sharp | 0.962 | 0.027 | 0.031 | 0.030 | 0.105
+alone_both_blurred | 0.913 | 0.063 | 0.066 | 0.066 | 0.112
+
+2 mm minus 1 mm: the labelled reader without a code: T1 +0.116 [+0.080, +0.152]; FLAIR +0.039 [+0.027, +0.053]; both +0.036 [+0.025, +0.048]
+the same questions with the usual adjustment: code, T1 +0.000 [-0.004, +0.004]; code, FLAIR -0.000 [-0.004, +0.004]; code, both +0.002 [-0.003, +0.007]; reader, T1 +0.143 [+0.109, +0.176]; reader, FLAIR +0.046 [+0.034, +0.059]; reader, both +0.041 [+0.031, +0.053]
+what the contrastive code removes beyond brain volume: T1; sharp -0.005 [-0.018, +0.009]; T1; blurred -0.005 [-0.019, +0.009]; FLAIR; sharp -0.007 [-0.020, +0.006]; FLAIR; blurred -0.006 [-0.020, +0.007]; both; sharp -0.015 [-0.034, +0.005]; both; blurred -0.017 [-0.036, +0.001]
+what the labelled reader removes beyond the code: T1; sharp +0.348 [+0.291, +0.406]; T1; blurred +0.204 [+0.138, +0.268]; FLAIR; sharp +0.485 [+0.430, +0.546]; FLAIR; blurred +0.438 [+0.381, +0.500]; both; sharp +0.495 [+0.439, +0.554]; both; blurred +0.455 [+0.400, +0.515]
+the five runs: code_T1_sharp 0.518 to 0.524; code_T1_blurred 0.518 to 0.523; code_FLAIR_sharp 0.518 to 0.525; code_FLAIR_blurred 0.519 to 0.524; code_both_sharp 0.525 to 0.535; code_both_blurred 0.528 to 0.541; reader_T1_sharp 0.172 to 0.173; reader_T1_blurred 0.316 to 0.318; reader_FLAIR_sharp 0.037 to 0.038; reader_FLAIR_blurred 0.084 to 0.084; reader_both_sharp 0.034 to 0.037; reader_both_blurred 0.074 to 0.081

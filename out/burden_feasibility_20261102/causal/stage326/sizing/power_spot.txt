@@ -1,0 +1,9 @@
+spot: 20 tasks, 5 seeds, T1
+  true factors: bias without it minus with it: on +0.063, off +0.003; with all of them +0.011
+  alone           bias on +0.107 off +0.047   D (removed when on, less when off) +0.000
+  few             bias on +0.063 off +0.045   D (removed when on, less when off) +0.042
+  all             bias on +0.061 off +0.037   D (removed when on, less when off) +0.036
+  all equal       bias on +0.059 off +0.036   D (removed when on, less when off) +0.036
+  shuffled        bias on +0.114 off +0.057   D (removed when on, less when off) +0.002
+  shuffled equal  bias on +0.111 off +0.052   D (removed when on, less when off) +0.001
+  given           bias on +0.045 off +0.048   D (removed when on, less when off) +0.062

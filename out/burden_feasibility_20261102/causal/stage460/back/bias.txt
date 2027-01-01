@@ -1,0 +1,26 @@
+described only, no rule; penalty chosen: left out; nothing adjusted 0.6563; above 0 in 'less bias': contrastive leaves less
+less bias; gentler; question 1, 1 mm, small matches in both: -0.0017 [-0.0049, +0.0015]; copies -0.0036 -0.0022 +0.0006
+less bias; gentler; question 2, 2 mm, own-scan small matches in both: +0.0084 [+0.0062, +0.0109]; copies +0.0091 +0.0074 +0.0088
+less bias; gentler; question 3, 2 mm, both tuned: +0.0273 [+0.0230, +0.0314]; copies +0.0244 +0.0284 +0.0291
+less bias; usual; question 1, 1 mm, small matches in both: -0.0003 [-0.0025, +0.0019]; copies -0.0021 -0.0002 +0.0014
+less bias; usual; question 2, 2 mm, own-scan small matches in both: +0.0182 [+0.0166, +0.0198]; copies +0.0189 +0.0172 +0.0186
+less bias; usual; question 3, 2 mm, both tuned: +0.0335 [+0.0313, +0.0359]; copies +0.0331 +0.0341 +0.0335
+bias; gentler; 1 mm, contrastive, small T1-FLAIR matches (421): +0.3462 [+0.3397, +0.3531]; copies +0.3461 +0.3476 +0.3449
+bias; gentler; 1 mm, autoencoder, small matches within a scan (427): +0.3445 [+0.3379, +0.3514]; copies +0.3425 +0.3454 +0.3456
+bias; gentler; 2 mm, contrastive, small matches within a scan (420): +0.3314 [+0.3254, +0.3383]; copies +0.3308 +0.3325 +0.3309
+bias; gentler; 2 mm, autoencoder, small matches within a scan (420): +0.3399 [+0.3341, +0.3466]; copies +0.3399 +0.3400 +0.3397
+bias; gentler; 2 mm, contrastive, tuned (404): +0.3698 [+0.3631, +0.3775]; copies +0.3677 +0.3689 +0.3727
+bias; gentler; 2 mm, autoencoder, tuned (353): +0.3971 [+0.3896, +0.4050]; copies +0.3922 +0.3973 +0.4018
+bias; usual; 1 mm, contrastive, small T1-FLAIR matches (421): +0.4288 [+0.4222, +0.4366]; copies +0.4295 +0.4298 +0.4271
+bias; usual; 1 mm, autoencoder, small matches within a scan (427): +0.4285 [+0.4217, +0.4359]; copies +0.4274 +0.4296 +0.4285
+bias; usual; 2 mm, contrastive, small matches within a scan (420): +0.4193 [+0.4126, +0.4269]; copies +0.4190 +0.4198 +0.4189
+bias; usual; 2 mm, autoencoder, small matches within a scan (420): +0.4375 [+0.4310, +0.4449]; copies +0.4379 +0.4370 +0.4376
+bias; usual; 2 mm, contrastive, tuned (404): +0.4445 [+0.4373, +0.4525]; copies +0.4421 +0.4451 +0.4462
+bias; usual; 2 mm, autoencoder, tuned (353): +0.4780 [+0.4705, +0.4858]; copies +0.4752 +0.4792 +0.4797
+halved of 146, gentler; 1 mm, contrastive, small T1-FLAIR matches (421): 39 [38, 39, 39]
+halved of 146, gentler; 1 mm, autoencoder, small matches within a scan (427): 43 [43, 42, 40]
+halved of 146, gentler; 2 mm, contrastive, small matches within a scan (420): 45 [45, 44, 46]
+halved of 146, gentler; 2 mm, autoencoder, small matches within a scan (420): 45 [42, 46, 44]
+halved of 146, gentler; 2 mm, contrastive, tuned (404): 33 [33, 32, 30]
+halved of 146, gentler; 2 mm, autoencoder, tuned (353): 23 [27, 25, 23]
+network n is at most 5.8e-04 from stage 425's saved bias

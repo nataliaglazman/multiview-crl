@@ -1,0 +1,22 @@
+Stage 304, quick check S (simulation, no training). Written 22 Dec 2026 02:36 GMT, before its code and before any result.
+Asked for by: "use the yao theory to see what we gain from the contrastive objective as well", and the story "we identify the code using contrastive
+learning which can be used as a causal tool ... push back on this if you think this is a bad framing".
+
+Question. In simulation the contrastive code leaves less bias than an autoencoder's (stage 123: .08 against .19-.21). Each code was read from ONE scan at a
+time. On ADNI the contrastive lead was no longer clear once each model got both scans (quick checks Q and W). Does the simulation's lead survive both scans?
+
+Codes. Stage 123's 40: 8 units (seeds 6-15) and 10 units (seeds 66-75), autoencoder and contrastive. Described: stage 136's 16 units (seeds 76-80, five each).
+Sets. T1 alone and FLAIR alone (they must repeat the saved estimates), and both: the T1 and FLAIR codes side by side. The two models always have the same number of
+columns, so the comparison is fair at each width.
+Measure. Stage 123's effect task, unchanged (its saved settings; ten simulated studies, true effect 1). Bias = mean estimate - 1, averaged over studies and codes.
+G = autoencoder - contrastive with both scans. Interval: 95%, resampling the ten codes of each model, 10,000 draws.
+
+Gate. Every one-scan estimate equals the saved one to 1e-6.
+Rule (stage 123's own lines).
+  "The lead survives both scans" if G is at least .02 with its interval above 0 at 8 and at 10 units.
+  "The lead is gone" if G is within .01 of 0 at both widths.
+  Otherwise "not decided".
+Described, no rule: how much of the one-scan gap is left; which factors' own parts (stage 96's kernel readout) each model still misses with both scans; 16 units.
+
+Expected (moderate confidence): it survives, at about half the one-scan gap (.05 to .08). The autoencoder misses sulcal width mostly in T1 and the ventricle mostly in
+FLAIR, so the other scan can fill those in. It misses burden and thickness in both.

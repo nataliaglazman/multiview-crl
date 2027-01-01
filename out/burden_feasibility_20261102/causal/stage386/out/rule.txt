@@ -1,0 +1,161 @@
+GATES
+  G1, G2, G3: True (stage 371 again within 1.7e-16; straight line within 6.8e-13)
+  G4: True (shuffled people, largest -0.0051)
+  G5: True
+
+CHOOSING, inside the 710 (R2, the four kinds alike): contrastive (its copies), autoencoder
+  W0 average  0.2939 (0.295, 0.295, 0.292)  0.2752  
+  W0 side     0.2945 (0.296, 0.295, 0.293)  0.2921  
+  W1 average  0.3039 (0.304, 0.302, 0.305)  0.2823  
+  W1 side     0.3044 (0.305, 0.303, 0.305)  0.3077  <- contrastive <- autoencoder
+  W2 average  0.2903 (0.292, 0.287, 0.292)  0.2576  
+  W2 side     0.2914 (0.294, 0.288, 0.293)  0.2935  
+  W3 average  0.2896 (0.290, 0.289, 0.289)  0.2682  
+  W3 side     0.2895 (0.290, 0.289, 0.289)  0.2827  
+  W4 average  0.1447 (0.144, 0.147, 0.143)  0.2736  
+  W4 side     0.1370 (0.137, 0.140, 0.134)  0.2771  
+  W5 average  0.2982 (0.300, 0.298, 0.297)  0.2755  
+  W5 side     0.2986 (0.300, 0.298, 0.297)  0.2916  
+  by the plain mean: {'contrastive': 'W1 side', 'autoencoder': 'W1 side'}
+
+MAIN QUESTION, the 272, both scans, contrastive minus autoencoder
+  W0      +0.016 [+0.006, +0.027], copies 0.019, 0.016, 0.012, copies drawn again too +0.016 [+0.005, +0.028]: EDGE
+  chosen  +0.009 [-0.001, +0.021], copies 0.011, 0.010, 0.005, copies drawn again too +0.009 [-0.002, +0.022]: CANNOT TELL
+  change  -0.007 [-0.010, -0.003]: COMBINING NARROWED THE GAP
+  what the chosen way adds: contrastive +0.008 [+0.005, +0.010], autoencoder +0.014 [+0.010, +0.018]
+  today's curved reader: contrastive 0.318, 0.316, 0.311, autoencoder 0.299, gap +0.017
+
+DESCRIBED: R2 of each code (copies)
+  contrastive; W0; both scans; 253, families alike                            +0.314 [+0.288, +0.333] (0.317, 0.315, 0.310)
+  contrastive; W0; both scans; volumes inside the brain                       +0.463 [+0.416, +0.502] (0.466, 0.465, 0.458)
+  contrastive; W0; both scans; cortical area                                  +0.303 [+0.266, +0.329] (0.307, 0.307, 0.296)
+  contrastive; W0; both scans; cortical volume                                +0.312 [+0.273, +0.340] (0.313, 0.313, 0.311)
+  contrastive; W0; both scans; cortical thickness                             +0.177 [+0.134, +0.205] (0.182, 0.173, 0.176)
+  contrastive; W0; both scans; 253, plain mean                                +0.302 [+0.276, +0.321] (0.305, 0.303, 0.298)
+  contrastive; W0; one scan; 253, families alike                              +0.300 [+0.273, +0.318] (0.303, 0.300, 0.297)
+  contrastive; W0; one scan; volumes inside the brain                         +0.447 [+0.399, +0.485] (0.450, 0.449, 0.441)
+  contrastive; W0; one scan; cortical area                                    +0.290 [+0.253, +0.315] (0.293, 0.294, 0.284)
+  contrastive; W0; one scan; cortical volume                                  +0.296 [+0.258, +0.323] (0.296, 0.296, 0.296)
+  contrastive; W0; one scan; cortical thickness                               +0.166 [+0.122, +0.194] (0.171, 0.161, 0.165)
+  contrastive; W0; one scan; 253, plain mean                                  +0.288 [+0.262, +0.306] (0.291, 0.288, 0.285)
+  contrastive; W0; both scans, fitted on the 710; 253, families alike         +0.305 (0.308, 0.305, 0.302)
+  contrastive; W0; both scans, fitted on the 710; volumes inside the brain    +0.455 (0.458, 0.456, 0.452)
+  contrastive; W0; both scans, fitted on the 710; cortical area               +0.293 (0.295, 0.297, 0.288)
+  contrastive; W0; both scans, fitted on the 710; cortical volume             +0.303 (0.303, 0.303, 0.302)
+  contrastive; W0; both scans, fitted on the 710; cortical thickness          +0.170 (0.176, 0.165, 0.168)
+  contrastive; W0; both scans, fitted on the 710; 253, plain mean             +0.293 (0.296, 0.293, 0.291)
+  contrastive; chosen; both scans; 253, families alike                        +0.322 [+0.295, +0.341] (0.324, 0.323, 0.318)
+  contrastive; chosen; both scans; volumes inside the brain                   +0.483 [+0.433, +0.521] (0.485, 0.485, 0.478)
+  contrastive; chosen; both scans; cortical area                              +0.311 [+0.275, +0.336] (0.315, 0.314, 0.306)
+  contrastive; chosen; both scans; cortical volume                            +0.319 [+0.283, +0.346] (0.318, 0.321, 0.319)
+  contrastive; chosen; both scans; cortical thickness                         +0.173 [+0.128, +0.203] (0.179, 0.171, 0.169)
+  contrastive; chosen; both scans; 253, plain mean                            +0.309 [+0.283, +0.328] (0.311, 0.310, 0.305)
+  contrastive; chosen; one scan; 253, families alike                          +0.306 [+0.279, +0.325] (0.309, 0.306, 0.304)
+  contrastive; chosen; one scan; volumes inside the brain                     +0.467 [+0.418, +0.504] (0.470, 0.469, 0.463)
+  contrastive; chosen; one scan; cortical area                                +0.295 [+0.259, +0.320] (0.298, 0.297, 0.291)
+  contrastive; chosen; one scan; cortical volume                              +0.301 [+0.264, +0.327] (0.300, 0.301, 0.301)
+  contrastive; chosen; one scan; cortical thickness                           +0.162 [+0.117, +0.191] (0.166, 0.159, 0.161)
+  contrastive; chosen; one scan; 253, plain mean                              +0.293 [+0.267, +0.312] (0.296, 0.293, 0.291)
+  contrastive; chosen; both scans, fitted on the 710; 253, families alike     +0.314 (0.317, 0.315, 0.312)
+  contrastive; chosen; both scans, fitted on the 710; volumes inside the brain +0.478 (0.480, 0.480, 0.473)
+  contrastive; chosen; both scans, fitted on the 710; cortical area           +0.303 (0.306, 0.303, 0.300)
+  contrastive; chosen; both scans, fitted on the 710; cortical volume         +0.311 (0.309, 0.313, 0.312)
+  contrastive; chosen; both scans, fitted on the 710; cortical thickness      +0.166 (0.171, 0.164, 0.161)
+  contrastive; chosen; both scans, fitted on the 710; 253, plain mean         +0.301 (0.304, 0.302, 0.299)
+  autoencoder; W0; both scans; 253, families alike                            +0.298 [+0.267, +0.321] (0.298)
+  autoencoder; W0; both scans; volumes inside the brain                       +0.422 [+0.360, +0.469] (0.422)
+  autoencoder; W0; both scans; cortical area                                  +0.310 [+0.264, +0.341] (0.310)
+  autoencoder; W0; both scans; cortical volume                                +0.302 [+0.260, +0.333] (0.302)
+  autoencoder; W0; both scans; cortical thickness                             +0.159 [+0.115, +0.191] (0.159)
+  autoencoder; W0; both scans; 253, plain mean                                +0.288 [+0.258, +0.310] (0.288)
+  autoencoder; W0; one scan; 253, families alike                              +0.270 [+0.240, +0.291] (0.270)
+  autoencoder; W0; one scan; volumes inside the brain                         +0.392 [+0.335, +0.435] (0.392)
+  autoencoder; W0; one scan; cortical area                                    +0.282 [+0.237, +0.311] (0.282)
+  autoencoder; W0; one scan; cortical volume                                  +0.271 [+0.230, +0.300] (0.271)
+  autoencoder; W0; one scan; cortical thickness                               +0.133 [+0.093, +0.162] (0.133)
+  autoencoder; W0; one scan; 253, plain mean                                  +0.260 [+0.231, +0.281] (0.260)
+  autoencoder; W0; both scans, fitted on the 710; 253, families alike         +0.297 (0.297)
+  autoencoder; W0; both scans, fitted on the 710; volumes inside the brain    +0.428 (0.428)
+  autoencoder; W0; both scans, fitted on the 710; cortical area               +0.300 (0.300)
+  autoencoder; W0; both scans, fitted on the 710; cortical volume             +0.299 (0.299)
+  autoencoder; W0; both scans, fitted on the 710; cortical thickness          +0.159 (0.159)
+  autoencoder; W0; both scans, fitted on the 710; 253, plain mean             +0.286 (0.286)
+  autoencoder; chosen; both scans; 253, families alike                        +0.313 [+0.281, +0.335] (0.313)
+  autoencoder; chosen; both scans; volumes inside the brain                   +0.455 [+0.395, +0.502] (0.455)
+  autoencoder; chosen; both scans; cortical area                              +0.325 [+0.280, +0.356] (0.325)
+  autoencoder; chosen; both scans; cortical volume                            +0.319 [+0.277, +0.349] (0.319)
+  autoencoder; chosen; both scans; cortical thickness                         +0.152 [+0.106, +0.183] (0.152)
+  autoencoder; chosen; both scans; 253, plain mean                            +0.302 [+0.270, +0.323] (0.302)
+  autoencoder; chosen; one scan; 253, families alike                          +0.276 [+0.247, +0.297] (0.276)
+  autoencoder; chosen; one scan; volumes inside the brain                     +0.409 [+0.352, +0.453] (0.409)
+  autoencoder; chosen; one scan; cortical area                                +0.284 [+0.240, +0.313] (0.284)
+  autoencoder; chosen; one scan; cortical volume                              +0.278 [+0.238, +0.306] (0.278)
+  autoencoder; chosen; one scan; cortical thickness                           +0.133 [+0.091, +0.162] (0.133)
+  autoencoder; chosen; one scan; 253, plain mean                              +0.266 [+0.236, +0.286] (0.266)
+  autoencoder; chosen; both scans, fitted on the 710; 253, families alike     +0.310 (0.310)
+  autoencoder; chosen; both scans, fitted on the 710; volumes inside the brain +0.453 (0.453)
+  autoencoder; chosen; both scans, fitted on the 710; cortical area           +0.317 (0.317)
+  autoencoder; chosen; both scans, fitted on the 710; cortical volume         +0.318 (0.318)
+  autoencoder; chosen; both scans, fitted on the 710; cortical thickness      +0.151 (0.151)
+  autoencoder; chosen; both scans, fitted on the 710; 253, plain mean         +0.298 (0.298)
+
+DESCRIBED: gaps
+  both scans; 253, families alike                              W0 +0.016 [+0.006, +0.027]; chosen +0.009 [-0.001, +0.021]; change -0.007 [-0.010, -0.003]
+  both scans; 253, plain mean                                  W0 +0.014 [+0.004, +0.025]; chosen +0.007 [-0.003, +0.020]; change -0.006 [-0.010, -0.003]
+  both scans; volumes inside the brain                         W0 +0.041 [+0.025, +0.061]; chosen +0.028 [+0.012, +0.045]; change -0.014 [-0.021, -0.006]
+  both scans; cortical area                                    W0 -0.006 [-0.021, +0.013]; chosen -0.013 [-0.027, +0.005]; change -0.007 [-0.013, -0.002]
+  both scans; cortical volume                                  W0 +0.010 [-0.003, +0.023]; chosen +0.000 [-0.014, +0.015]; change -0.010 [-0.016, -0.004]
+  both scans; cortical thickness                               W0 +0.018 [-0.003, +0.040]; chosen +0.021 [+0.001, +0.043]; change +0.003 [-0.004, +0.010]
+  one scan; 253, families alike                                W0 +0.030 [+0.022, +0.040]; chosen +0.030 [+0.022, +0.041]; change -0.000 [-0.003, +0.003]
+  one scan; 253, plain mean                                    W0 +0.028 [+0.020, +0.038]; chosen +0.028 [+0.019, +0.038]; change -0.000 [-0.003, +0.002]
+  one scan; volumes inside the brain                           W0 +0.055 [+0.041, +0.070]; chosen +0.058 [+0.044, +0.073]; change +0.003 [-0.002, +0.008]
+  one scan; cortical area                                      W0 +0.009 [-0.003, +0.024]; chosen +0.011 [-0.001, +0.026]; change +0.002 [-0.001, +0.007]
+  one scan; cortical volume                                    W0 +0.025 [+0.014, +0.036]; chosen +0.023 [+0.012, +0.034]; change -0.002 [-0.006, +0.002]
+  one scan; cortical thickness                                 W0 +0.032 [+0.016, +0.051]; chosen +0.029 [+0.012, +0.047]; change -0.004 [-0.009, +0.002]
+  both scans, fitted on the 710; 253, families alike           W0 +0.009; chosen +0.005
+  both scans, fitted on the 710; 253, plain mean               W0 +0.007; chosen +0.003
+  both scans, fitted on the 710; volumes inside the brain      W0 +0.028; chosen +0.025
+  both scans, fitted on the 710; cortical area                 W0 -0.007; chosen -0.015
+  both scans, fitted on the 710; cortical volume               W0 +0.003; chosen -0.006
+  both scans, fitted on the 710; cortical thickness            W0 +0.010; chosen +0.015
+
+WHERE, 156 measures, 701 people: right region found, small groups, completely wrong groups, share of named regions right
+  plain      F16_42 T1           105  156   31  0.56
+  plain      F16_42 FLAIR        123  155   16  0.67
+  plain      F16_1 T1            113  156   20  0.64
+  plain      F16_1 FLAIR         114  155   25  0.63
+  plain      F16_2 T1            116  156   23  0.59
+  plain      F16_2 FLAIR         117  156   25  0.60
+  plain      Ap_42 T1            124  155   16  0.70
+  plain      Ap_42 FLAIR          97  148   30  0.49
+  plain      F16 pooled T1       126  152   14  0.65
+  plain      F16 pooled FLAIR    130  152   10  0.68
+  plain      ER pooled T1        123  154   10  0.61
+  sensitive  F16_42 T1            99  154   35  0.44
+  sensitive  F16_42 FLAIR        111  150   24  0.53
+  sensitive  F16_1 T1            116  154   19  0.55
+  sensitive  F16_1 FLAIR         108  152   20  0.51
+  sensitive  F16_2 T1            122  155   14  0.55
+  sensitive  F16_2 FLAIR         110  152   19  0.53
+  sensitive  Ap_42 T1            111  152   19  0.50
+  sensitive  Ap_42 FLAIR         106  142   14  0.46
+  sensitive  F16 pooled T1       129  151    8  0.57
+  sensitive  F16 pooled FLAIR    125  148    8  0.56
+  sensitive  ER pooled T1        115  151   18  0.47
+  current    F16_42 T1           110  146   18  0.51
+  current    F16_42 FLAIR        111  139   19  0.51
+  current    F16_1 T1            126  143    8  0.54
+  current    F16_1 FLAIR         123  143   14  0.54
+  current    F16_2 T1            112  137   15  0.54
+  current    F16_2 FLAIR         110  132   12  0.50
+  current    Ap_42 T1            120  139    7  0.55
+  current    Ap_42 FLAIR          91  117   11  0.58
+  current    F16 pooled T1       118  136    8  0.59
+  current    F16 pooled FLAIR    114  136   16  0.59
+  current    ER pooled T1        105  133   18  0.52
+  gap, plain; T1         right -12.7 [-23.3, -1.7], completely wrong +8.7 [-0.0, +17.0]: NO EDGE THAT COUNTS  <- THE VERDICT
+  gap, plain; FLAIR      right +21.0 [+8.0, +34.0], completely wrong -8.0 [-16.3, +1.3]: EDGE (no verdict)
+  gap, sensitive; T1     right +1.3 [-8.7, +11.7], completely wrong +3.7 [-4.0, +11.3]: CANNOT TELL (beside it)
+  gap, sensitive; FLAIR  right +3.7 [-9.0, +16.7], completely wrong +7.0 [-1.3, +15.0]: CANNOT TELL (no verdict)
+  gap, current; T1       right -4.0 [-14.3, +6.3], completely wrong +6.7 [+0.3, +12.7]: NO EDGE THAT COUNTS (beside it)
+  gap, current; FLAIR    right +23.7 [+11.3, +37.0], completely wrong +4.0 [-2.0, +10.3]: CANNOT TELL (no verdict)

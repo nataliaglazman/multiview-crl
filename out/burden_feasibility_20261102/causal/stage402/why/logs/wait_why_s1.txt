@@ -1,0 +1,49 @@
+[    65 s] in memory bank_n4_192 t1 (1552, 192, 192, 192) torch.float16
+[    79 s] in memory bank_n4_192 flair (1552, 192, 192, 192) torch.float16
+[    79 s] in memory bank_n4_192 flair (1552, 192, 192, 192) torch.float16
+[   159 s] held by the best directions (new people, training people) {'T1_100': (0.0876312385141407, 0.2389040935252363), 'T1_512': (0.15847320624594402, 0.6833240923594571), 'FLAIR_100': (0.07710042686695091, 0.22906802311695965), 'FLAIR_512': (0.14664510397196537, 0.677121981911886)}
+[   159 s] held by the best directions (new people, training people) {'T1_100': (0.0876312385141407, 0.2389040935252363), 'T1_512': (0.15847320624594402, 0.6833240923594571), 'FLAIR_100': (0.07710042686695091, 0.22906802311695965), 'FLAIR_512': (0.14664510397196537, 0.677121981911886)}
+[   159 s] held by the best directions (new people, training people) {'T1_100': (0.0876312385141407, 0.2389040935252363), 'T1_512': (0.15847320624594402, 0.6833240923594571), 'FLAIR_100': (0.07710042686695091, 0.22906802311695965), 'FLAIR_512': (0.14664510397196537, 0.677121981911886)}
+[   159 s] held by the best directions (new people, training people) {'T1_100': (0.0876312385141407, 0.2389040935252363), 'T1_512': (0.15847320624594402, 0.6833240923594571), 'FLAIR_100': (0.07710042686695091, 0.22906802311695965), 'FLAIR_512': (0.14664510397196537, 0.677121981911886)}
+[   159 s] held by the best directions (new people, training people) {'T1_100': (0.0876312385141407, 0.2389040935252363), 'T1_512': (0.15847320624594402, 0.6833240923594571), 'FLAIR_100': (0.07710042686695091, 0.22906802311695965), 'FLAIR_512': (0.14664510397196537, 0.677121981911886)}
+[   313 s] shared 3_and_6mm {'new': [0.2219063639640808, 0.31831687688827515, 0.270111620426178], 'train_chosen_on': [0.2459571808576584, 0.3303787112236023, 0.28816795349121094], 'places': 5603}
+[   313 s] shared 3_and_6mm {'new': [0.2219063639640808, 0.31831687688827515, 0.270111620426178], 'train_chosen_on': [0.2459571808576584, 0.3303787112236023, 0.28816795349121094], 'places': 5603}
+[   409 s] shared 12mm {'new': [0.35093653202056885, 0.35093653202056885], 'train_chosen_on': [0.3506414294242859, 0.3506414294242859], 'places': 358}
+[   409 s] shared 12mm {'new': [0.35093653202056885, 0.35093653202056885], 'train_chosen_on': [0.3506414294242859, 0.3506414294242859], 'places': 358}
+[   409 s] shared 12mm {'new': [0.35093653202056885, 0.35093653202056885], 'train_chosen_on': [0.3506414294242859, 0.3506414294242859], 'places': 358}
+[   409 s] shared 12mm {'new': [0.35093653202056885, 0.35093653202056885], 'train_chosen_on': [0.3506414294242859, 0.3506414294242859], 'places': 358}
+[   409 s] shared 12mm {'new': [0.35093653202056885, 0.35093653202056885], 'train_chosen_on': [0.3506414294242859, 0.3506414294242859], 'places': 358}
+[   409 s] shared 12mm {'new': [0.35093653202056885, 0.35093653202056885], 'train_chosen_on': [0.3506414294242859, 0.3506414294242859], 'places': 358}
+[   607 s] encoded 0 of 1552
+[   649 s] encoded 640 of 1552
+[   670 s] encoded 960 of 1552
+[   710 s] gate, codes {'local': 0.0003255832416471094, 'plain': 2.0466566752475046e-07, 'passed': True}
+[   746 s] encoded 1280 of 1552
+[   773 s] code to code {'local_20000 -> plain_20000': 0.6821551077319394, 'plain_20000 -> local_20000': 0.477215625955079, 'plain_other -> plain_20000': 0.9215903653352815, 'plain_20000 -> plain_other': 0.9264093599806065, 'auto -> plain_20000': 0.7380967407802436, 'plain_20000 -> auto': 0.69501255
+[   798 s] gradients at step 0 {'usual_loss': 4.9376654624938965, 'local_loss': 5.4458140929539995, 'usual_gradient': 61.29585961123052, 'local_gradient': 29.770077762063707, 'cosine': 0.0004600856210776099, 'ratio': 0.4891819355846345, 'clip': 2.0}
+Mon 28 Dec 21:31:24 GMT 2026 fetched gpu.json
+Creating training burden-why402-s1-read...
+To track the workload's status, run 'runai training standard describe burden-why402-s1-read'
+Mon Dec 28 21:31:36 UTC 2026 start on burden-why402-s1-read-wxfrg
+Mon Dec 28 21:31:36 UTC 2026 start on burden-why402-s1-read-wxfrg
+Mon Dec 28 21:31:36 UTC 2026 start on burden-why402-s1-read-wxfrg
+Mon Dec 28 21:31:36 UTC 2026 start on burden-why402-s1-read-wxfrg
+Mon Dec 28 21:31:36 UTC 2026 start on burden-why402-s1-read-wxfrg
+Mon Dec 28 21:31:36 UTC 2026 start on burden-why402-s1-read-wxfrg
+Mon Dec 28 21:31:36 UTC 2026 start on burden-why402-s1-read-wxfrg
+Mon Dec 28 21:31:36 UTC 2026 start on burden-why402-s1-read-wxfrg
+Mon Dec 28 21:31:36 UTC 2026 start on burden-why402-s1-read-wxfrg
+Mon Dec 28 21:31:36 UTC 2026 start on burden-why402-s1-read-wxfrg
+Mon Dec 28 21:31:36 UTC 2026 start on burden-why402-s1-read-wxfrg
+[352 s] read T1, 25 sets of features, 272 people held out
+[352 s] read T1, 25 sets of features, 272 people held out
+[352 s] read T1, 25 sets of features, 272 people held out
+[352 s] read T1, 25 sets of features, 272 people held out
+[352 s] read T1, 25 sets of features, 272 people held out
+[352 s] read T1, 25 sets of features, 272 people held out
+[352 s] read T1, 25 sets of features, 272 people held out
+[352 s] read T1, 25 sets of features, 272 people held out
+[352 s] read T1, 25 sets of features, 272 people held out
+[352 s] read T1, 25 sets of features, 272 people held out
+[352 s] read T1, 25 sets of features, 272 people held out
+Mon 28 Dec 21:43:31 GMT 2026 fetched read.json

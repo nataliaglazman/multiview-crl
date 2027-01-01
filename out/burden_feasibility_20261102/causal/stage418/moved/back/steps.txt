@@ -1,0 +1,11 @@
+710 training people with measures; per line the mean of three copies
+network, step | loss, confusion: training 1,121 | 272 of training | new 272 | pull above room, training (middle pull, room) | new (middle pull, room)
+usual, 2000: 0.0440, 0.0423 | 0.0238, 0.0233 | 0.0766, 0.0710 | 0.8% (0.120, 0.204) | 12.3% (0.269, 0.345); each copy, share on training: 0.4%, 0.4%, 1.6%
+usual, 4000: 0.0265, 0.0247 | 0.0149, 0.0143 | 0.0562, 0.0533 | 1.8% (0.069, 0.129) | 4.9% (0.207, 0.283); each copy, share on training: 3.6%, 0.8%, 1.2%
+usual, 6000: 0.0244, 0.0233 | 0.0127, 0.0126 | 0.0502, 0.0480 | 4.2% (0.063, 0.120) | 2.0% (0.177, 0.258); each copy, share on training: 4.3%, 0.8%, 7.5%
+usual, 8000: 0.0181, 0.0171 | 0.0097, 0.0096 | 0.0433, 0.0417 | 4.1% (0.045, 0.093) | 0.5% (0.154, 0.235); each copy, share on training: 1.6%, 5.5%, 5.1%
+usual, 12000: 0.0200, 0.0159 | 0.0092, 0.0085 | 0.0428, 0.0412 | 10.3% (0.040, 0.081) | 0.0% (0.150, 0.233); each copy, share on training: 10.7%, 7.1%, 13.0%
+usual, 16000: 0.0144, 0.0126 | 0.0069, 0.0068 | 0.0392, 0.0379 | 10.9% (0.033, 0.067) | 0.3% (0.136, 0.220); each copy, share on training: 12.3%, 12.6%, 7.9%
+usual, 20000: 0.0117, 0.0106 | 0.0058, 0.0058 | 0.0392, 0.0379 | 8.6% (0.028, 0.060) | 0.0% (0.136, 0.221); each copy, share on training: 5.9%, 14.6%, 5.1%
+usual, batches of 64, 20000: 0.0158, 0.0149 | 0.0092, 0.0092 | 0.0607, 0.0577 | 4.1% (0.043, 0.096) | 0.0% (0.208, 0.347); each copy, share on training: 2.0%, 7.9%, 2.4%
+batches of 64 look-alikes (404), read in 64, 20000: 0.0097, 0.0090 | 0.0058, 0.0057 | 0.0846, 0.0786 | 11.7% (0.029, 0.062) | 0.0% (0.296, 0.458); each copy, share on training: 16.2%, 10.7%, 8.3%

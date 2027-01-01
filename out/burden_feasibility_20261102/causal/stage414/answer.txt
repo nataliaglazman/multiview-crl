@@ -1,0 +1,2 @@
+Main question, the 2 loudest leftover patterns: IN PART; held in 2 of 3; T1/FLAIR set 1 0.600/0.567, set 2 0.016/0.605, set 3 0.548/0.548
+Second, the 2 best matched pairs: NO; held in 1 of 3; T1/FLAIR set 1 0.151/0.148, set 2 0.405/0.458, set 3 0.277/0.284

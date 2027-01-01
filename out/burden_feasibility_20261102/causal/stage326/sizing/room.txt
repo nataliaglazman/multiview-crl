@@ -1,0 +1,8 @@
+train 1950 2000 sulcal x 0.4: places {(35, 38, 38): 38, (35, 38, 39): 10, (35, 39, 39): 2} | latents that differ from the main bank's: 0 | 53 s
+train 500 550 sulcal x 0.4: places {(35, 38, 38): 39, (35, 39, 39): 4, (35, 38, 39): 7} | latents that differ from the main bank's: 0 | 61 s
+train 1000 1050 sulcal x 0.4: places {(35, 39, 39): 3, (35, 38, 38): 39, (35, 38, 39): 8} | latents that differ from the main bank's: 0 | 63 s
+test 12 62 sulcal x 0.4: places {(35, 38, 38): 39, (35, 38, 39): 8, (35, 39, 39): 3} | latents that differ from the main bank's: 0 | 82 s
+val 0 50 sulcal x 0.4: places {(35, 38, 38): 37, (35, 38, 39): 9, (35, 39, 39): 4} | latents that differ from the main bank's: 0 | 84 s
+test 500 550 sulcal x 0.4: places {(35, 38, 38): 44, (35, 39, 39): 4, (35, 38, 39): 2} | latents that differ from the main bank's: 0 | 88 s
+train 0 12 sulcal x 0.4: places {(35, 38, 39): 4, (35, 38, 38): 6, (35, 39, 39): 2} | latents that differ from the main bank's: 0 | 17 s
+test 0 12 sulcal x 0.4: places {(35, 38, 38): 8, (35, 38, 39): 3, (35, 39, 39): 1} | latents that differ from the main bank's: 0 | 18 s

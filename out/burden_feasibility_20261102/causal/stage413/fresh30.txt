@@ -1,0 +1,21 @@
+look-alikes 6            T1    brain 0.972 ventricle 0.899 burden 0.719 spot 0.526 thickness 0.826 temporal 0.933 lr 0.936 sulcal 0.825
+look-alikes 6            FLAIR brain 0.968 ventricle 0.881 burden 0.745 spot 0.677 thickness 0.781 temporal 0.929 lr 0.928 sulcal 0.880
+look-alikes 7            T1    brain 0.975 ventricle 0.898 burden 0.731 spot 0.543 thickness 0.858 temporal 0.931 lr 0.938 sulcal 0.827
+look-alikes 7            FLAIR brain 0.969 ventricle 0.886 burden 0.730 spot 0.644 thickness 0.788 temporal 0.930 lr 0.932 sulcal 0.886
+look-alikes 8            T1    brain 0.972 ventricle 0.894 burden 0.730 spot 0.524 thickness 0.842 temporal 0.935 lr 0.937 sulcal 0.813
+look-alikes 8            FLAIR brain 0.964 ventricle 0.881 burden 0.726 spot 0.670 thickness 0.764 temporal 0.922 lr 0.925 sulcal 0.880
+random 6                 T1    brain 0.971 ventricle 0.898 burden 0.734 spot 0.106 thickness 0.831 temporal 0.928 lr 0.932 sulcal 0.840
+random 6                 FLAIR brain 0.968 ventricle 0.887 burden 0.737 spot 0.365 thickness 0.749 temporal 0.912 lr 0.928 sulcal 0.885
+random 7                 T1    brain 0.971 ventricle 0.907 burden 0.732 spot 0.155 thickness 0.829 temporal 0.932 lr 0.923 sulcal 0.838
+random 7                 FLAIR brain 0.969 ventricle 0.888 burden 0.736 spot 0.449 thickness 0.773 temporal 0.923 lr 0.925 sulcal 0.878
+random 8                 T1    brain 0.971 ventricle 0.905 burden 0.729 spot 0.080 thickness 0.843 temporal 0.932 lr 0.929 sulcal 0.844
+random 8                 FLAIR brain 0.968 ventricle 0.897 burden 0.739 spot 0.375 thickness 0.769 temporal 0.923 lr 0.925 sulcal 0.882
+attempt 31a 6            T1    brain 0.977 ventricle 0.923 burden 0.709 spot 0.474 thickness 0.885 temporal 0.942 lr 0.942 sulcal 0.892
+attempt 31a 6            FLAIR brain 0.974 ventricle 0.911 burden 0.756 spot 0.787 thickness 0.841 temporal 0.927 lr 0.931 sulcal 0.907
+512 loudest patterns     T1    brain 0.897 ventricle 0.731 burden 0.510 spot 0.489 thickness 0.466 temporal 0.662 lr 0.814 sulcal 0.584
+128 loudest patterns     T1    brain 0.952 ventricle 0.804 burden 0.262 spot -0.024 thickness 0.528 temporal 0.789 lr 0.931 sulcal 0.607
+512 loudest patterns     FLAIR brain 0.913 ventricle 0.667 burden 0.594 spot 0.656 thickness 0.472 temporal 0.766 lr 0.831 sulcal 0.696
+128 loudest patterns     FLAIR brain 0.952 ventricle 0.762 burden 0.523 spot -0.009 thickness 0.475 temporal 0.810 lr 0.932 sulcal 0.781
+shuffled people          T1    brain 0.001 ventricle -0.005 burden -0.005 spot -0.002 thickness 0.001 temporal -0.002 lr -0.001 sulcal -0.005
+weaker scan, look-alikes [0.526, 0.543, 0.524] (.40 needed in 3 of 3); above its random-batch partner [0.42, 0.388, 0.444] (.10 needed in 3 of 3)
+CONFIRMED

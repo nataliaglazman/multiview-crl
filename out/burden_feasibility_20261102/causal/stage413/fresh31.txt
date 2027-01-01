@@ -1,0 +1,18 @@
+seed 6 again within 0.0e+00
+31a 6                  T1    brain 0.977 ventricle 0.923 burden 0.709 spot 0.474 thickness 0.885 temporal 0.942 lr 0.942 sulcal 0.892
+31a 6                  FLAIR brain 0.974 ventricle 0.911 burden 0.756 spot 0.787 thickness 0.841 temporal 0.927 lr 0.931 sulcal 0.907
+31a 7                  T1    brain 0.976 ventricle 0.927 burden 0.725 spot 0.505 thickness 0.877 temporal 0.941 lr 0.939 sulcal 0.891
+31a 7                  FLAIR brain 0.972 ventricle 0.914 burden 0.759 spot 0.802 thickness 0.829 temporal 0.930 lr 0.929 sulcal 0.908
+31a 8                  T1    brain 0.976 ventricle 0.924 burden 0.734 spot 0.584 thickness 0.877 temporal 0.937 lr 0.941 sulcal 0.893
+31a 8                  FLAIR brain 0.971 ventricle 0.915 burden 0.763 spot 0.750 thickness 0.838 temporal 0.925 lr 0.934 sulcal 0.900
+none 6                 T1    brain 0.978 ventricle 0.928 burden 0.709 spot -0.003 thickness 0.896 temporal 0.950 lr 0.951 sulcal 0.887
+none 6                 FLAIR brain 0.975 ventricle 0.923 burden 0.702 spot -0.002 thickness 0.864 temporal 0.936 lr 0.937 sulcal 0.905
+none 7                 T1    brain 0.977 ventricle 0.929 burden 0.692 spot -0.004 thickness 0.871 temporal 0.943 lr 0.946 sulcal 0.886
+none 7                 FLAIR brain 0.972 ventricle 0.907 burden 0.690 spot 0.081 thickness 0.833 temporal 0.925 lr 0.933 sulcal 0.888
+512 loudest patterns   T1    brain 0.897 ventricle 0.731 burden 0.510 spot 0.489 thickness 0.466 temporal 0.662 lr 0.814 sulcal 0.584
+512 loudest patterns   FLAIR brain 0.913 ventricle 0.667 burden 0.594 spot 0.656 thickness 0.472 temporal 0.766 lr 0.831 sulcal 0.696
+seed 6: weaker scan 0.474; falls of the other factors brain +0.001 ventricle +0.008 burden -0.027 thickness +0.016 temporal +0.008 lr +0.007 sulcal -0.004: passes
+seed 7: weaker scan 0.505; falls of the other factors brain +0.000 ventricle -0.002 burden -0.050 thickness -0.001 temporal -0.001 lr +0.006 sulcal -0.012: passes
+seed 8: weaker scan 0.584; falls of the other factors brain +0.002 ventricle +0.002 burden -0.050 thickness +0.008 temporal +0.008 lr +0.004 sulcal -0.005: passes
+mean spot T1 0.521, FLAIR 0.780
+CONFIRMED

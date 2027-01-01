@@ -1,0 +1,44 @@
+
+reader wide: own parts, weaker view, medians (lowest-highest)
+  E10           brain +0.986 (+0.98-+0.99)  ventricle +0.930 (+0.92-+0.94)  burden +0.629 (+0.58-+0.67)  thickness +0.864 (+0.84-+0.88)  temporal +0.949 (+0.94-+0.96)  lr +0.954 (+0.95-+0.96)  sulcal +0.887 (+0.85-+0.90) | complete 10 of 10
+  G128          brain +0.988 (+0.99-+0.99)  ventricle +0.934 (+0.93-+0.94)  burden +0.704 (+0.68-+0.73)  thickness +0.890 (+0.88-+0.90)  temporal +0.956 (+0.95-+0.96)  lr +0.956 (+0.95-+0.96)  sulcal +0.915 (+0.91-+0.92) | complete 5 of 5
+  ER            brain +0.983 (+0.98-+0.98)  ventricle +0.870 (+0.84-+0.89)  burden +0.652 (+0.65-+0.67)  thickness +0.886 (+0.87-+0.90)  temporal +0.936 (+0.93-+0.94)  lr +0.957 (+0.96-+0.96)  sulcal +0.820 (+0.81-+0.82) | complete 5 of 5
+  swapped       brain +0.990 (+0.99-+0.99)  ventricle +0.852 (+0.84-+0.87)  burden +0.647 (+0.64-+0.66)  thickness +0.944 (+0.94-+0.95)  temporal +0.957 (+0.96-+0.96)  lr +0.963 (+0.96-+0.96)  sulcal +0.859 (+0.85-+0.86) | complete 5 of 5
+  R             brain +0.990 (+0.99-+0.99)  ventricle +0.865 (+0.83-+0.91)  burden +0.319 (+0.22-+0.46)  thickness +0.948 (+0.95-+0.95)  temporal +0.956 (+0.95-+0.96)  lr +0.964 (+0.96-+0.97)  sulcal +0.867 (+0.85-+0.87) | complete 1 of 5
+  R+g09 random  brain +0.991 (+0.99-+0.99)  ventricle +0.810 (+0.75-+0.86)  burden +0.422 (+0.40-+0.51)  thickness +0.944 (+0.94-+0.94)  temporal +0.953 (+0.95-+0.95)  lr +0.963 (+0.96-+0.96)  sulcal +0.853 (+0.85-+0.86) | complete 3 of 5
+  R+g09 E       brain +0.991 (+0.99-+0.99)  ventricle +0.846 (+0.83-+0.86)  burden +0.574 (+0.55-+0.60)  thickness +0.945 (+0.94-+0.95)  temporal +0.957 (+0.96-+0.96)  lr +0.963 (+0.96-+0.97)  sulcal +0.852 (+0.85-+0.86) | complete 5 of 5
+  R285          brain +0.985 (+0.98-+0.99)  ventricle +0.406 (+0.33-+0.62)  burden +0.103 (+0.07-+0.15)  thickness +0.933 (+0.92-+0.94)  temporal +0.935 (+0.93-+0.94)  lr +0.955 (+0.95-+0.96)  sulcal +0.773 (+0.76-+0.78) | complete 0 of 5
+  ER - E10: brain -0.003 level; ventricle -0.060 E10 more; burden +0.023 level; thickness +0.022 level; temporal -0.013 level; lr +0.003 level; sulcal -0.068 E10 more
+  ER - G128: brain -0.005 level; ventricle -0.064 G128 more; burden -0.053 G128 more; thickness -0.004 level; temporal -0.020 level; lr +0.002 level; sulcal -0.095 G128 more
+  ER - R: brain -0.007 level; ventricle +0.005 level; burden +0.332 ER more; thickness -0.062 R more; temporal -0.021 level; lr -0.007 level; sulcal -0.047 level
+  ER - R+g09 random: brain -0.008 level; ventricle +0.060 unresolved; burden +0.230 ER more; thickness -0.058 R+g09 random more; temporal -0.017 level; lr -0.006 level; sulcal -0.033 level
+  ER - swapped: brain -0.007 level; ventricle +0.018 level; burden +0.005 level; thickness -0.058 swapped more; temporal -0.021 level; lr -0.005 level; sulcal -0.039 level
+  swapped - E10: brain +0.004 level; ventricle -0.078 E10 more; burden +0.017 level; thickness +0.081 swapped more; temporal +0.008 level; lr +0.008 level; sulcal -0.029 level
+  swapped - G128: brain +0.002 level; ventricle -0.082 G128 more; burden -0.058 G128 more; thickness +0.054 swapped more; temporal +0.001 level; lr +0.007 level; sulcal -0.056 G128 more
+  R - E10: brain +0.004 level; ventricle -0.065 E10 more; burden -0.310 E10 more; thickness +0.084 R more; temporal +0.007 level; lr +0.010 level; sulcal -0.020 level
+  R - G128: brain +0.002 level; ventricle -0.069 G128 more; burden -0.385 G128 more; thickness +0.058 R more; temporal +0.000 level; lr +0.008 level; sulcal -0.048 level
+  R285 - G128: brain -0.004 level; ventricle -0.527 G128 more; burden -0.602 G128 more; thickness +0.043 level; temporal -0.021 level; lr -0.000 level; sulcal -0.142 G128 more
+  R+g09 E - R+g09 random: brain -0.000 level; ventricle +0.036 level; burden +0.152 R+g09 E more; thickness +0.001 level; temporal +0.005 level; lr +0.000 level; sulcal -0.001 level
+  fits at the grid's ends (parts reading at least .10, 3140 fits): smallest c 3%, largest c 0%, smallest penalty 28%, largest penalty 0%
+
+reader blocks: own parts, weaker view, medians (lowest-highest)
+  E10           brain +0.986 (+0.98-+0.99)  ventricle +0.930 (+0.92-+0.94)  burden +0.633 (+0.58-+0.67)  thickness +0.863 (+0.84-+0.88)  temporal +0.949 (+0.94-+0.96)  lr +0.956 (+0.95-+0.96)  sulcal +0.889 (+0.85-+0.90) | complete 10 of 10
+  G128          brain +0.989 (+0.99-+0.99)  ventricle +0.933 (+0.93-+0.94)  burden +0.713 (+0.69-+0.74)  thickness +0.891 (+0.88-+0.90)  temporal +0.957 (+0.95-+0.96)  lr +0.958 (+0.95-+0.96)  sulcal +0.914 (+0.91-+0.92) | complete 5 of 5
+  ER            brain +0.983 (+0.98-+0.99)  ventricle +0.897 (+0.88-+0.91)  burden +0.669 (+0.66-+0.69)  thickness +0.890 (+0.88-+0.90)  temporal +0.937 (+0.93-+0.95)  lr +0.958 (+0.96-+0.96)  sulcal +0.820 (+0.81-+0.83) | complete 5 of 5
+  swapped       brain +0.990 (+0.99-+0.99)  ventricle +0.907 (+0.90-+0.92)  burden +0.670 (+0.65-+0.67)  thickness +0.947 (+0.95-+0.95)  temporal +0.959 (+0.96-+0.96)  lr +0.963 (+0.96-+0.96)  sulcal +0.856 (+0.85-+0.87) | complete 5 of 5
+  R             brain +0.990 (+0.99-+0.99)  ventricle +0.902 (+0.85-+0.92)  burden +0.323 (+0.21-+0.49)  thickness +0.950 (+0.95-+0.95)  temporal +0.959 (+0.95-+0.96)  lr +0.966 (+0.96-+0.97)  sulcal +0.866 (+0.86-+0.87) | complete 1 of 5
+  R+g09 random  brain +0.991 (+0.99-+0.99)  ventricle +0.915 (+0.91-+0.93)  burden +0.443 (+0.43-+0.54)  thickness +0.947 (+0.94-+0.95)  temporal +0.957 (+0.95-+0.96)  lr +0.963 (+0.96-+0.96)  sulcal +0.852 (+0.85-+0.86) | complete 5 of 5
+  R+g09 E       brain +0.990 (+0.99-+0.99)  ventricle +0.910 (+0.91-+0.92)  burden +0.578 (+0.57-+0.61)  thickness +0.948 (+0.94-+0.95)  temporal +0.960 (+0.96-+0.96)  lr +0.964 (+0.96-+0.96)  sulcal +0.853 (+0.85-+0.87) | complete 5 of 5
+  R285          brain +0.985 (+0.98-+0.99)  ventricle +0.821 (+0.78-+0.86)  burden +0.125 (+0.11-+0.17)  thickness +0.933 (+0.93-+0.94)  temporal +0.939 (+0.93-+0.94)  lr +0.955 (+0.95-+0.96)  sulcal +0.781 (+0.76-+0.79) | complete 0 of 5
+  ER - E10: brain -0.003 level; ventricle -0.033 level; burden +0.036 level; thickness +0.028 level; temporal -0.012 level; lr +0.002 level; sulcal -0.069 E10 more
+  ER - G128: brain -0.006 level; ventricle -0.036 level; burden -0.043 level; thickness -0.000 level; temporal -0.020 level; lr +0.000 level; sulcal -0.094 G128 more
+  ER - R: brain -0.007 level; ventricle -0.005 level; burden +0.347 ER more; thickness -0.060 R more; temporal -0.022 level; lr -0.008 level; sulcal -0.046 level
+  ER - R+g09 random: brain -0.008 level; ventricle -0.019 level; burden +0.227 ER more; thickness -0.057 R+g09 random more; temporal -0.020 level; lr -0.005 level; sulcal -0.032 level
+  ER - swapped: brain -0.007 level; ventricle -0.010 level; burden -0.001 level; thickness -0.057 swapped more; temporal -0.022 level; lr -0.005 level; sulcal -0.036 level
+  swapped - E10: brain +0.004 level; ventricle -0.023 level; burden +0.037 level; thickness +0.084 swapped more; temporal +0.010 level; lr +0.007 level; sulcal -0.032 level
+  swapped - G128: brain +0.002 level; ventricle -0.026 level; burden -0.043 level; thickness +0.056 swapped more; temporal +0.002 level; lr +0.005 level; sulcal -0.057 G128 more
+  R - E10: brain +0.004 level; ventricle -0.028 level; burden -0.311 E10 more; thickness +0.087 R more; temporal +0.010 level; lr +0.010 level; sulcal -0.023 level
+  R - G128: brain +0.002 level; ventricle -0.031 level; burden -0.390 G128 more; thickness +0.059 R more; temporal +0.002 level; lr +0.008 level; sulcal -0.048 level
+  R285 - G128: brain -0.004 level; ventricle -0.112 G128 more; burden -0.587 G128 more; thickness +0.042 level; temporal -0.017 level; lr -0.003 level; sulcal -0.133 G128 more
+  R+g09 E - R+g09 random: brain -0.001 level; ventricle -0.006 level; burden +0.135 R+g09 E more; thickness +0.001 level; temporal +0.003 level; lr +0.001 level; sulcal +0.001 level
+  fits at the grid's ends (parts reading at least .10, 3150 fits): smallest c 35%, largest c 0%, smallest penalty 21%, largest penalty 0%

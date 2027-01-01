@@ -1,0 +1,9 @@
+RULE 1, contrastive with small matches T1-FLAIR minus the autoencoder with small matches | faint -> ABOUT THE SAME
+RULE 1, contrastive with small matches T1-FLAIR minus the autoencoder with small matches | all -> ABOUT THE SAME
+RULE 2, contrastive with small matches within a scan minus the same autoencoder | faint -> CAN'T TELL
+RULE 2, contrastive with small matches within a scan minus the same autoencoder | all -> CAN'T TELL
+RULE 3, what small matches bring the contrastive network | faint -> YES
+RULE 3, what small matches bring the contrastive network | all -> YES
+RULE 3, what small matches bring the autoencoder | faint -> YES
+RULE 3, what small matches bring the autoencoder | all -> YES
+agrees, 8 words, largest distance 0.0e+00

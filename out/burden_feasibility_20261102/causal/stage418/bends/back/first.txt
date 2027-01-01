@@ -1,0 +1,20 @@
+D: 55 bends of the ten strongest directions; 25 straight directions between .469 and .705; 1,121 people fit, 431 scored
+usual contrastive: B -0.243, S 0.323, B - S -0.566 [-0.635, -0.518]; copies B/S -0.230/0.322, -0.272/0.341, -0.228/0.306
+contrastive + task: B 0.153, S 0.774, B - S -0.621 [-0.644, -0.607]; copies B/S 0.154/0.775, 0.153/0.773, 0.152/0.774
+autoencoder: B 0.130, S 0.602, B - S -0.472 [-0.498, -0.453]; copies B/S 0.131/0.608, 0.131/0.599, 0.128/0.600
+autoencoder + task: B 0.154, S 0.773, B - S -0.619 [-0.642, -0.604]; copies B/S 0.154/0.772, 0.154/0.772, 0.155/0.775
+512 loudest patterns of each scan: B 0.178, S 0.890, B - S -0.712 [-0.725, -0.704]; copies B/S 0.178/0.890
+(d1) FAILS: -0.552, -0.612, -0.533
+(d2) FAILS: -0.075, -0.145, -0.061; mean -0.094 [-0.147, -0.055]
+VERDICT: neither is said
+described, mean R2 by agreement (number of targets): above .8; 0.6 to 0.8; 0.4 to 0.6; 0.2 to 0.4; below .2
+  usual contrastive, straight: 0.889 (13); 0.594 (18); 0.073 (20); -0.429 (62); -0.061 (187)
+  usual contrastive, bends: -0.277 (26); -0.005 (29); none; none; none
+  contrastive + task, straight: 0.953 (13); 0.857 (18); 0.694 (20); 0.483 (62); 0.304 (187)
+  contrastive + task, bends: 0.274 (26); 0.066 (29); none; none; none
+  autoencoder, straight: 0.923 (13); 0.742 (18); 0.473 (20); 0.216 (62); 0.095 (187)
+  autoencoder, bends: 0.277 (26); 0.032 (29); none; none; none
+  autoencoder + task, straight: 0.956 (13); 0.857 (18); 0.703 (20); 0.492 (62); 0.309 (187)
+  autoencoder + task, bends: 0.279 (26); 0.068 (29); none; none; none
+  512 loudest patterns of each scan, straight: 0.969 (13); 0.921 (18); 0.865 (20); 0.812 (62); 0.715 (187)
+  512 loudest patterns of each scan, bends: 0.248 (26); 0.104 (29); none; none; none

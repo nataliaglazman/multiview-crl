@@ -1,0 +1,14 @@
+Stage 302, the pilot on rung A (whole brain, 11 units, seeds 16-20; these codes never enter a test count)
+Gates:
+   bank: passes: rung A's bank gates B0-B3 and S pass; the spot's own part from the cube 0.83, brain 0.95
+   C: passes: MOCK: gate C not run
+   T: passes: 5 of 5 runs end in DONE after step 20000
+   G: passes: stage 277's E10 codes read complete in 10 of 10
+The spot's own part is held (at 0.4 or more in both views) in 0 of 5 codes
+   per code (T1 / FLAIR): s16 -0.07 / -0.05, s17 -0.07 / -0.05, s18 -0.07 / -0.05, s19 -0.07 / -0.05, s20 -0.07 / -0.05
+THE PILOT'S RULE: the rung is the test bank: at most 1 of 5 pilot codes hold the spot's own part
+   next: the test (arms W, Rn, Rr) on this rung
+Described: complete (stage 96's rule) in 0 of 5; each own part's median lower-view read and how many codes hold it:
+   brain +0.87 (5), ventricle +0.50 (5), burden -0.06 (0), spot -0.07 (0), thickness +0.08 (0), temporal +0.36 (0), lr +0.83 (5), sulcal +0.10 (0)
+   the untrained twins: brain +0.88, ventricle +0.20, burden -0.04, spot -0.07, thickness +0.18, temporal +0.22, lr +0.67, sulcal +0.14
+   training InfoNCE at step 50 -> 20,000: 9.26 -> 2.10, 9.26 -> 2.10, 9.26 -> 2.10, 9.26 -> 2.10, 9.26 -> 2.10

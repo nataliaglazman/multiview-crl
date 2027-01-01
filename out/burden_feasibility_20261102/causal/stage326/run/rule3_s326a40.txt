@@ -1,0 +1,23 @@
+Stage 326, the wide whole-brain code on s326a40: 128 units, 50,000 steps, seeds 6-10, the better of two readings (a read: own-part R2, lower of T1 and FLAIR; held: 0.4 or more)
+  gate, runs: passes: 10 runs, the right trainer and arguments, 50,000 steps
+  gate, training worked, alike: passes: loss at the end at most 0.02 of step 50's (bar 0.6); brain size held in 5 of 5
+  gate, training worked, random: passes: loss at the end at most 0.01 of step 50's (bar 0.6); brain size held in 5 of 5
+  RULE 3, the spot, if the regions give it back: it is the regions
+     alike  20k -0.01 -0.00 -0.00 -0.00 -0.00 (held in 0); 40k -0.01 -0.01 -0.00 -0.01 -0.00 (held in 0); 50k -0.01 -0.01 -0.01 -0.01 -0.01 (held in 0)
+            at 50k with one kernel -0.01 -0.01 -0.01 -0.01 -0.01, with one per 8 units -0.01 -0.02 -0.01 -0.02 -0.01
+     random 20k -0.00 -0.00 -0.00 -0.01 -0.01 (held in 0); 40k -0.00 0.00 -0.00 0.00 0.00 (held in 0); 50k -0.00 -0.00 0.00 -0.00 -0.00 (held in 0)
+            at 50k with one kernel -0.00 -0.00 -0.00 -0.00 -0.00, with one per 8 units -0.01 -0.00 0.00 -0.01 -0.01
+     untrained codes, the highest: -0.00 (must stay below 0.4)
+  RULE 3, sulcal width, if the regions give it back: not read: rule 1 says not lost
+     alike  20k 0.81 0.80 0.80 0.81 0.81 (held in 5); 40k 0.81 0.81 0.81 0.80 0.81 (held in 5); 50k 0.81 0.80 0.80 0.80 0.81 (held in 5)
+            at 50k with one kernel 0.81 0.80 0.80 0.80 0.81, with one per 8 units 0.81 0.80 0.80 0.80 0.81
+     random 20k 0.79 0.77 0.76 0.77 0.76 (held in 5); 40k 0.81 0.79 0.80 0.81 0.79 (held in 5); 50k 0.82 0.81 0.80 0.81 0.81 (held in 5)
+            at 50k with one kernel 0.82 0.81 0.80 0.81 0.81, with one per 8 units 0.82 0.81 0.80 0.81 0.81
+     untrained codes, the highest: 0.23 (must stay below 0.4)
+  described: every own part, median of the five codes, and how many hold it (brain, ventricle, burden, spot, thickness, temporal, lr, sulcal)
+     alike  20k  0.99 (5)  0.94 (5)  0.73 (5)  -0.00 (0)  0.89 (5)  0.96 (5)  0.96 (5)  0.81 (5)
+     alike  40k  0.99 (5)  0.94 (5)  0.75 (5)  -0.01 (0)  0.91 (5)  0.96 (5)  0.95 (5)  0.81 (5)
+     alike  50k  0.99 (5)  0.93 (5)  0.75 (5)  -0.01 (0)  0.91 (5)  0.96 (5)  0.95 (5)  0.80 (5)
+     random 20k  0.98 (5)  0.91 (5)  0.68 (5)  -0.00 (0)  0.82 (5)  0.91 (5)  0.94 (5)  0.77 (5)
+     random 40k  0.98 (5)  0.93 (5)  0.73 (5)  0.00 (0)  0.88 (5)  0.95 (5)  0.94 (5)  0.80 (5)
+     random 50k  0.98 (5)  0.93 (5)  0.73 (5)  -0.00 (0)  0.87 (5)  0.95 (5)  0.94 (5)  0.81 (5)

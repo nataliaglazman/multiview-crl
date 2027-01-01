@@ -1,0 +1,4 @@
+PEOPLE 300 120
+BESIDE /tmp/tmpayquhz17/o.json
+{"bias": {"today": [0.2111, 0.1978, 0.2282], "today + usual": [0.1593, 0.1477, 0.1739], "usual alone": [0.1375, 0.1257, 0.1509], "today + leftright": [0.1706, 0.1583, 0.1857], "leftright alone": [0.1932, 0.1794, 0.2095]}, "difference": {"usual alone": 0.5911, "leftright alone": -0.018}, "check": {"nothing": 0.6806, "plain": 0.1413, "corrected": 0.0185}, "error": {"plain": 0.2509, "corrected": 0.2527}}
+BESIDE TEST PASSES

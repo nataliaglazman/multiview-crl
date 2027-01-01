@@ -1,0 +1,55 @@
+MISSING []
+{"t1_04": {"val_loss": {"0": 0.07611556347968718, "8": 0.00708628846786315, "10": 0.006311993440170014, "16": 0.004865787791333062, "32": 0.0031301632445358287, "64": 0.001982876486048888, "100": 0.001587404028543434, "128": 0.0014304971284844563, "256": 0.0011337340889719038, "512": 0.0009633447154838059}, "share_of_variance": {"8": 0.9272804276896702, "10": 0.9364096046627033, "16": 0.9520712413381939, "32": 0.9710733627131934, "64": 0.9838480003279717, "100": 0.9889925018178157, "128": 0.9911770583304885, "256": 0.9960160420380743, "512": 1.0}, "voxels": 84783, "seconds": 52}, "flair": {"val_loss": {"0": 0.06385104609196172, "8": 0.0069312720440058515, "10": 0.006062770863643306, "16": 0.004571221615548467, "32": 0.002809743543955234, "64": 0.0017270676936581761, "100": 0.0013742295061159255, "128": 0.0012445697932769962, "256": 0.0010046451710412085, "512": 0.000866779192486686}, "share_of_variance": {"8": 0.9006137757419709, "10": 0.9155383359523769, "16": 0.9387353282726671, "32": 0.9659312528281423, "64": 0.9820417517291327, "100": 0.9879667588047403, "128": 0.9903877573222593, "256": 0.9956293715244899, "512": 1.0}, "voxels": 84783, "seconds": 52}}
+['brain', 'ventricle', 'burden', 'thickness', 'temporal', 'lr', 'sulcal']
+BURDEN own part: mean over seeds [min,max]; T1 linear, T1 kernel, FL linear, FL kernel; #seeds kernel>=.40 both
+AE8                                                n=10 steps [20000]  -0.002 [-0.00,-0.00] | -0.014 [-0.02,-0.01] | -0.002 [-0.01,0.00] | -0.008 [-0.01,0.00] | 0
+AE10                                               n=10 steps [20000]  -0.003 [-0.00,-0.00] | -0.016 [-0.03,-0.01] | -0.002 [-0.01,0.00] | -0.010 [-0.02,-0.00] | 0
+AE16                                               n=5 steps [20000]  -0.003 [-0.00,-0.00] | -0.015 [-0.02,-0.00] | -0.002 [-0.00,-0.00] | -0.006 [-0.02,0.00] | 0
+AE64 60k                                           n=5 steps [60000]  -0.005 [-0.01,-0.00] | -0.019 [-0.03,-0.01] | -0.010 [-0.03,-0.00] | -0.002 [-0.01,0.01] | 0
+AE64 20k                                           n=5 steps [20000]  -0.007 [-0.01,-0.00] | -0.021 [-0.02,-0.01] | -0.005 [-0.01,-0.00] | -0.010 [-0.02,-0.00] | 0
+CON8 recipe                                        n=10 steps [20000]  0.483 [0.28,0.64] | 0.565 [0.36,0.70] | 0.490 [0.30,0.64] | 0.573 [0.40,0.70] | 7
+CON10 recipe                                       n=10 steps [20000]  0.592 [0.54,0.64] | 0.657 [0.62,0.68] | 0.591 [0.54,0.64] | 0.660 [0.63,0.68] | 10
+CON10 recipe s36-40                                n=5 steps [20000]  0.617 [0.56,0.64] | 0.674 [0.64,0.70] | 0.621 [0.57,0.65] | 0.682 [0.66,0.70] | 5
+CON16 recipe                                       n=5 steps [20000]  0.623 [0.60,0.65] | 0.679 [0.65,0.70] | 0.646 [0.62,0.68] | 0.689 [0.67,0.72] | 5
+CON8 plain: random, no predict                     n=10 steps [20000]  0.303 [0.24,0.38] | 0.407 [0.33,0.48] | 0.298 [0.20,0.38] | 0.420 [0.32,0.51] | 4
+CON8 plain euclid                                  n=10 steps [20000]  0.304 [0.23,0.38] | 0.408 [0.31,0.47] | 0.295 [0.20,0.38] | 0.423 [0.32,0.48] | 7
+CON10 random, predict                              n=5 steps [20000]  0.476 [0.41,0.56] | 0.527 [0.46,0.63] | 0.470 [0.38,0.53] | 0.546 [0.49,0.65] | 5
+CON10 random, predict (PC)                         n=2 steps [20000]  0.413 [0.37,0.46] | 0.515 [0.51,0.52] | 0.412 [0.37,0.45] | 0.512 [0.50,0.53] | 2
+CON10 random, NO predict                           n=1 steps [20000]  0.257 [0.26,0.26] | 0.437 [0.44,0.44] | 0.277 [0.28,0.28] | 0.441 [0.44,0.44] | 1
+CON10 random, predict, NO shifts                   n=1 steps [20000]  0.001 [0.00,0.00] | 0.011 [0.01,0.01] | 0.003 [0.00,0.00] | 0.028 [0.03,0.03] | 0
+CON10 random, predict, NO residual                 n=1 steps [20000]  0.001 [0.00,0.00] | -0.013 [-0.01,-0.01] | -0.000 [-0.00,-0.00] | -0.016 [-0.02,-0.02] | 0
+OTHER ENC con10 scan-only, lookalike, no predict   n=10 steps [20000]  0.491 [0.41,0.55] | 0.646 [0.60,0.68] | 0.488 [0.38,0.58] | 0.686 [0.65,0.72] | 10
+ALL factors kernel mean T1/FL
+AE8                                                brain 0.97/0.96 ventricl 0.80/0.12 burden -0.01/-0.01 thicknes 0.33/0.35 temporal 0.65/0.58 lr 0.92/0.92 sulcal 0.15/0.47
+AE10                                               brain 0.97/0.95 ventricl 0.80/0.15 burden -0.02/-0.01 thicknes 0.36/0.34 temporal 0.66/0.61 lr 0.92/0.92 sulcal 0.14/0.52
+AE16                                               brain 0.96/0.96 ventricl 0.80/0.18 burden -0.01/-0.01 thicknes 0.45/0.39 temporal 0.71/0.67 lr 0.92/0.92 sulcal 0.20/0.56
+AE64 60k                                           brain 0.97/0.96 ventricl 0.84/0.47 burden -0.02/-0.00 thicknes 0.70/0.59 temporal 0.79/0.78 lr 0.92/0.92 sulcal 0.54/0.66
+AE64 20k                                           brain 0.96/0.96 ventricl 0.80/0.19 burden -0.02/-0.01 thicknes 0.52/0.44 temporal 0.71/0.70 lr 0.92/0.92 sulcal 0.24/0.61
+CON8 recipe                                        brain 0.98/0.98 ventricl 0.83/0.77 burden 0.56/0.57 thicknes 0.83/0.84 temporal 0.91/0.92 lr 0.91/0.91 sulcal 0.72/0.77
+CON10 recipe                                       brain 0.98/0.98 ventricl 0.87/0.82 burden 0.66/0.66 thicknes 0.83/0.84 temporal 0.92/0.91 lr 0.92/0.92 sulcal 0.79/0.83
+CON10 recipe s36-40                                brain 0.98/0.98 ventricl 0.89/0.84 burden 0.67/0.68 thicknes 0.84/0.85 temporal 0.91/0.91 lr 0.93/0.94 sulcal 0.79/0.84
+CON16 recipe                                       brain 0.98/0.98 ventricl 0.89/0.83 burden 0.68/0.69 thicknes 0.84/0.84 temporal 0.92/0.91 lr 0.92/0.93 sulcal 0.79/0.84
+CON8 plain: random, no predict                     brain 0.90/0.90 ventricl 0.57/0.53 burden 0.41/0.42 thicknes 0.61/0.62 temporal 0.85/0.85 lr 0.90/0.91 sulcal 0.47/0.49
+CON8 plain euclid                                  brain 0.89/0.89 ventricl 0.49/0.46 burden 0.41/0.42 thicknes 0.61/0.62 temporal 0.85/0.85 lr 0.90/0.91 sulcal 0.47/0.49
+CON10 random, predict                              brain 0.93/0.93 ventricl 0.65/0.59 burden 0.53/0.55 thicknes 0.68/0.68 temporal 0.89/0.88 lr 0.91/0.92 sulcal 0.63/0.65
+CON10 random, predict (PC)                         brain 0.94/0.94 ventricl 0.71/0.66 burden 0.51/0.51 thicknes 0.69/0.72 temporal 0.90/0.90 lr 0.92/0.92 sulcal 0.64/0.66
+CON10 random, NO predict                           brain 0.96/0.96 ventricl 0.71/0.66 burden 0.44/0.44 thicknes 0.64/0.63 temporal 0.87/0.85 lr 0.89/0.88 sulcal 0.42/0.49
+CON10 random, predict, NO shifts                   brain 0.95/0.94 ventricl 0.26/0.24 burden 0.01/0.03 thicknes 0.57/0.53 temporal 0.76/0.79 lr 0.82/0.81 sulcal 0.37/0.43
+CON10 random, predict, NO residual                 brain 0.96/0.95 ventricl 0.87/0.86 burden -0.01/-0.02 thicknes 0.73/0.74 temporal 0.41/0.40 lr 0.94/0.93 sulcal 0.38/0.42
+OTHER ENC con10 scan-only, lookalike, no predict   brain 0.99/0.99 ventricl 0.95/0.93 burden 0.65/0.69 thicknes 0.88/0.87 temporal 0.96/0.95 lr 0.96/0.96 sulcal 0.89/0.91
+PC 8 t1 burden linear -0.003 kernel -0.026 kernel all [ 0.95  0.8  -0.03  0.34  0.11  0.95  0.12]
+PC 8 flair burden linear -0.002 kernel -0.014 kernel all [ 0.94  0.26 -0.01  0.29  0.19  0.94  0.34]
+PC 10 t1 burden linear -0.004 kernel -0.026 kernel all [ 0.96  0.89 -0.03  0.49  0.41  0.95  0.16]
+PC 10 flair burden linear -0.004 kernel 0.001 kernel all [0.94 0.61 0.   0.46 0.2  0.94 0.35]
+PC 16 t1 burden linear -0.004 kernel -0.033 kernel all [ 0.98  0.91 -0.03  0.62  0.77  0.96  0.31]
+PC 16 flair burden linear 0.005 kernel 0.012 kernel all [0.96 0.69 0.01 0.61 0.39 0.95 0.53]
+PC 32 t1 burden linear -0.010 kernel -0.043 kernel all [ 0.98  0.89 -0.04  0.71  0.84  0.96  0.6 ]
+PC 32 flair burden linear 0.106 kernel 0.401 kernel all [0.97 0.8  0.4  0.7  0.79 0.95 0.78]
+PC 64 t1 burden linear 0.139 kernel 0.152 kernel all [0.98 0.88 0.15 0.62 0.82 0.95 0.65]
+PC 64 flair burden linear 0.426 kernel 0.460 kernel all [0.96 0.76 0.46 0.56 0.85 0.94 0.83]
+PC 128 t1 burden linear 0.573 kernel 0.574 kernel all [0.97 0.85 0.57 0.53 0.77 0.93 0.68]
+PC 128 flair burden linear 0.538 kernel 0.562 kernel all [0.96 0.78 0.56 0.54 0.83 0.93 0.83]
+
+real	2m7.482s
+user	12m40.187s
+sys	0m35.403s

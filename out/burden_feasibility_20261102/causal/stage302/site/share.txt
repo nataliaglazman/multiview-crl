@@ -1,0 +1,7 @@
+t1_04 changed voxels span [32 35 35] [38 42 42] | mean share of the squared change by parcel: {'g09': 0.533, 'g01': 0.465, 'g08': 0.003} outside all parcels 0.0
+   g09: smallest 0.13, 10% 0.26, median 0.65, 90% 0.65, largest 0.65; a person's whole spot (>= .99) in 0%
+   g01: smallest 0.34, 10% 0.35, median 0.35, 90% 0.74, largest 0.87; a person's whole spot (>= .99) in 0%
+flair changed voxels span [32 35 35] [38 42 42] | mean share of the squared change by parcel: {'g09': 0.533, 'g01': 0.465, 'g08': 0.003} outside all parcels 0.0
+   g09: smallest 0.13, 10% 0.26, median 0.65, 90% 0.65, largest 0.65; a person's whole spot (>= .99) in 0%
+   g01: smallest 0.34, 10% 0.35, median 0.35, 90% 0.74, largest 0.87; a person's whole spot (>= .99) in 0%
+parcel sizes: {'g01': 5042, 'g09': 5089} values [-1  0  1]

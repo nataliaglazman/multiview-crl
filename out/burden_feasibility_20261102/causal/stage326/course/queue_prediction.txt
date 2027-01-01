@@ -1,0 +1,11 @@
+Written 24 Dec 2026, 08:16, before these networks were read below step 20,000.
+
+The idea, made up after seeing g01 and g09 (scans at 40%, look-alike batches): features are learned in turn, the strongest first. A small one gets its turn only when
+nothing stronger is still being learned. In g09 there is no thickness, sulcal width, temporal or left-right signal to learn (all under .16), and the spot comes.
+In g01 thickness (.58 to .91) and then sulcal width (.08 to .48) are learned over the whole 50,000 steps, and the spot does not come.
+
+The check: stage 302's cube with look-alike batches, seeds 6-10, networks kept every 2,000 steps to step 20,000. Known so far, step 20,000 only: sulcal width .46,
+thickness .36, the spot 0.
+Prediction: these networks were still learning the fine anatomy when they stopped. The median own part of sulcal width or of thickness (lower of T1 and FLAIR)
+rises by more than .05 from step 12,000 to step 20,000.
+The idea fails in the cube if both are flat there (.05 or less) while the spot still reads zero.

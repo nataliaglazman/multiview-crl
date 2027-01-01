@@ -1,0 +1,14 @@
+gate: reads within 6.7e-08, bias as now within 2.2e-08, nothing adjusted within 0.0e+00: PASSES
+control: 0.6383 against 0.6304 with nothing adjusted: PASSES
+pair 1 (A), lesion load, one scan: 0.3689 against 0.2606, +0.1083 [+0.0721, +0.1444], pairs +0.0933 to +0.1295: MORE BIAS
+pair 1 (A), lesion load, both scans: 0.2306 against 0.2009, +0.0297 [-0.0026, +0.0691], pairs +0.0126 to +0.0640: NO CLEAR DIFFERENCE
+pair 1 (A), 84 measures, both scans: 0.3433 against 0.3504, -0.0071 [-0.0164, +0.0032], pairs -0.0112 to -0.0008: NO CLEAR DIFFERENCE
+pair 2 (W), lesion load, one scan: 0.3479 against 0.2606, +0.0873 [+0.0542, +0.1282], pairs +0.0825 to +0.1054: MORE BIAS
+pair 2 (W), lesion load, both scans: 0.2023 against 0.2009, +0.0014 [-0.0339, +0.0396], pairs -0.0023 to +0.0087: NO CLEAR DIFFERENCE
+pair 2 (W), 84 measures, both scans: 0.3532 against 0.3504, +0.0027 [-0.0078, +0.0146], pairs +0.0009 to +0.0044: NO CLEAR DIFFERENCE
+pair 3 (Praw), lesion load, one scan: 0.3439 against 0.2003, +0.1436 [+0.1044, +0.1834], pairs +0.1367 to +0.1647: MORE BIAS
+pair 3 (P), lesion load, both scans: 0.1875 against 0.1806, +0.0069 [-0.0276, +0.0509], pairs +0.0065 to +0.0233: NO CLEAR DIFFERENCE
+pair 3 (P), 84 measures, both scans: 0.3420 against 0.2878, +0.0542 [+0.0417, +0.0654], pairs +0.0516 to +0.0543: MORE BIAS
+stage 317's W: reads 0.3159 as stored, 0.3576 in natural proportions, +0.0416 [+0.0256, +0.0557]
+stage 317's P: reads 0.3435 as stored, 0.3548 in natural proportions, +0.0112 [+0.0035, +0.0195]
+largest gap to the scorer's own numbers: 4.4e-16: THE SAME

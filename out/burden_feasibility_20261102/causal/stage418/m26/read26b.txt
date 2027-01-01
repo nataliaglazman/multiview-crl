@@ -1,0 +1,73 @@
+as drawn, seed 6: T1 brain 0.99 ventricle 0.94 burden 0.67 spot 0.00 thickness 0.88 temporal 0.95 lr 0.95 sulcal 0.90; FLAIR brain 0.98 ventricle 0.92 burden 0.73 spot 0.04 thickness 0.83 temporal 0.93 lr 0.94 sulcal 0.91
+  own style (gain, offset, noise) T1 [0.95, 0.93, 0.2] FLAIR [0.97, 0.91, 0.32]; the other scan's -0.000; right partner of 32, new people 0.999
+  step 2,000: held-out loss 0.2598, right of 32 0.9739, of 1,000 0.669 | spot T1 0.19 FLAIR 0.50
+  step 4,000: held-out loss 0.2010, right of 32 0.9820, of 1,000 0.743 | spot T1 0.19 FLAIR 0.43
+  step 8,000: held-out loss 0.1490, right of 32 0.9896, of 1,000 0.831 | spot T1 -0.01 FLAIR 0.33
+  step 12,000: held-out loss 0.1182, right of 32 0.9926, of 1,000 0.881 | spot T1 -0.00 FLAIR 0.26
+  step 16,000: held-out loss 0.0823, right of 32 0.9976, of 1,000 0.948 | spot T1 0.00 FLAIR 0.10
+  step 20,000: held-out loss 0.0673, right of 32 0.9987, of 1,000 0.966 | spot T1 0.00 FLAIR 0.04
+as drawn, seed 7: T1 brain 0.99 ventricle 0.94 burden 0.66 spot 0.00 thickness 0.87 temporal 0.95 lr 0.95 sulcal 0.90; FLAIR brain 0.98 ventricle 0.91 burden 0.71 spot 0.24 thickness 0.81 temporal 0.92 lr 0.94 sulcal 0.91
+  own style (gain, offset, noise) T1 [0.96, 0.92, 0.23] FLAIR [0.97, 0.94, 0.33]; the other scan's -0.003; right partner of 32, new people 0.998
+  step 2,000: held-out loss 0.2613, right of 32 0.9763, of 1,000 0.704 | spot T1 0.25 FLAIR 0.50
+  step 4,000: held-out loss 0.2082, right of 32 0.9816, of 1,000 0.772 | spot T1 0.25 FLAIR 0.46
+  step 8,000: held-out loss 0.1523, right of 32 0.9904, of 1,000 0.843 | spot T1 0.12 FLAIR 0.36
+  step 12,000: held-out loss 0.1217, right of 32 0.9943, of 1,000 0.895 | spot T1 -0.00 FLAIR 0.30
+  step 16,000: held-out loss 0.0959, right of 32 0.9963, of 1,000 0.923 | spot T1 0.00 FLAIR 0.32
+  step 20,000: held-out loss 0.0769, right of 32 0.9972, of 1,000 0.948 | spot T1 0.00 FLAIR 0.24
+M-own, seed 6: T1 brain 0.99 ventricle 0.93 burden 0.58 spot 0.15 thickness 0.80 temporal 0.92 lr 0.94 sulcal 0.90; FLAIR brain 0.98 ventricle 0.90 burden 0.71 spot 0.73 thickness 0.79 temporal 0.91 lr 0.94 sulcal 0.90
+  own style (gain, offset, noise) T1 [0.99, 0.98, 0.45] FLAIR [0.99, 0.98, 0.43]; the other scan's -0.002; right partner of 32, new people 0.978
+  step 2,000: held-out loss 0.5248, right of 32 0.8884, of 1,000 0.436 | spot T1 0.25 FLAIR 0.44
+  step 4,000: held-out loss 0.4095, right of 32 0.9285, of 1,000 0.510 | spot T1 0.30 FLAIR 0.45
+  step 8,000: held-out loss 0.2956, right of 32 0.9627, of 1,000 0.639 | spot T1 0.15 FLAIR 0.48
+  step 12,000: held-out loss 0.2495, right of 32 0.9741, of 1,000 0.696 | spot T1 0.16 FLAIR 0.58
+  step 16,000: held-out loss 0.2346, right of 32 0.9752, of 1,000 0.712 | spot T1 0.16 FLAIR 0.69
+  step 20,000: held-out loss 0.2198, right of 32 0.9792, of 1,000 0.740 | spot T1 0.15 FLAIR 0.73
+  step 1000, 400 training people: error T1 1.9341 FLAIR 1.8015
+  step 1000, 400 other people: error T1 2.0015 FLAIR 1.8338
+  step 2000, 400 training people: error T1 1.8757 FLAIR 1.6751
+  step 2000, 400 other people: error T1 1.9697 FLAIR 1.7535
+  step 4000, 400 training people: error T1 1.5469 FLAIR 1.4158
+  step 4000, 400 other people: error T1 1.6004 FLAIR 1.4438
+  step 20000, 400 training people: error T1 1.5218 FLAIR 1.1133
+  step 20000, 400 other people: error T1 1.6360 FLAIR 1.1585
+M-own-2, seed 6: T1 brain 0.98 ventricle 0.92 burden 0.66 spot 0.36 thickness 0.82 temporal 0.92 lr 0.94 sulcal 0.90; FLAIR brain 0.98 ventricle 0.90 burden 0.73 spot 0.78 thickness 0.82 temporal 0.93 lr 0.94 sulcal 0.92
+  own style (gain, offset, noise) T1 [0.99, 0.97, 0.41] FLAIR [0.99, 0.97, 0.5]; the other scan's -0.003; right partner of 32, new people 0.992
+  step 2,000: held-out loss 0.2840, right of 32 0.9625, of 1,000 0.605 | spot T1 0.32 FLAIR 0.55
+  step 4,000: held-out loss 0.2328, right of 32 0.9744, of 1,000 0.698 | spot T1 0.31 FLAIR 0.58
+  step 8,000: held-out loss 0.1771, right of 32 0.9858, of 1,000 0.804 | spot T1 0.34 FLAIR 0.68
+  step 12,000: held-out loss 0.1589, right of 32 0.9889, of 1,000 0.829 | spot T1 0.34 FLAIR 0.73
+  step 16,000: held-out loss 0.1394, right of 32 0.9917, of 1,000 0.867 | spot T1 0.34 FLAIR 0.77
+  step 20,000: held-out loss 0.1335, right of 32 0.9914, of 1,000 0.868 | spot T1 0.36 FLAIR 0.78
+  step 1000, 400 training people: error T1 1.1667 FLAIR 1.0457
+  step 1000, 400 other people: error T1 1.1607 FLAIR 1.0534
+  step 2000, 400 training people: error T1 1.1115 FLAIR 0.9904
+  step 2000, 400 other people: error T1 1.1064 FLAIR 0.9989
+  step 4000, 400 training people: error T1 1.0566 FLAIR 0.9234
+  step 4000, 400 other people: error T1 1.0489 FLAIR 0.9354
+  step 20000, 400 training people: error T1 0.7966 FLAIR 0.6171
+  step 20000, 400 other people: error T1 0.8221 FLAIR 0.6709
+M-other-2, seed 6: T1 brain 0.99 ventricle 0.95 burden 0.70 spot 0.00 thickness 0.89 temporal 0.95 lr 0.95 sulcal 0.91; FLAIR brain 0.99 ventricle 0.92 burden 0.74 spot 0.55 thickness 0.84 temporal 0.94 lr 0.95 sulcal 0.91
+  own style (gain, offset, noise) T1 [0.98, 0.94, 0.27] FLAIR [0.98, 0.95, 0.38]; the other scan's -0.003; right partner of 32, new people 0.999
+  step 2,000: held-out loss 0.2456, right of 32 0.9788, of 1,000 0.706 | spot T1 0.26 FLAIR 0.51
+  step 4,000: held-out loss 0.2064, right of 32 0.9793, of 1,000 0.724 | spot T1 0.20 FLAIR 0.52
+  step 8,000: held-out loss 0.1346, right of 32 0.9930, of 1,000 0.863 | spot T1 0.10 FLAIR 0.53
+  step 12,000: held-out loss 0.0974, right of 32 0.9953, of 1,000 0.913 | spot T1 -0.00 FLAIR 0.58
+  step 16,000: held-out loss 0.0737, right of 32 0.9972, of 1,000 0.945 | spot T1 -0.00 FLAIR 0.62
+  step 20,000: held-out loss 0.0584, right of 32 0.9983, of 1,000 0.966 | spot T1 0.00 FLAIR 0.55
+  step 1000, 400 training people: error T1 1.1266 FLAIR 1.2270
+  step 1000, 400 other people: error T1 1.1331 FLAIR 1.2242
+  step 2000, 400 training people: error T1 1.1173 FLAIR 1.2201
+  step 2000, 400 other people: error T1 1.1283 FLAIR 1.2180
+  step 4000, 400 training people: error T1 1.1125 FLAIR 1.2155
+  step 4000, 400 other people: error T1 1.1208 FLAIR 1.2141
+  step 20000, 400 training people: error T1 1.0363 FLAIR 1.1654
+  step 20000, 400 other people: error T1 1.0652 FLAIR 1.1793
+
+RULE M-own, 1: 0 of 1 read (of 3): open
+RULE M-own, 2: HARM: burden, thickness; falls brain +0.004 ventricle +0.019 burden +0.051 thickness +0.059 temporal +0.025 lr +0.008 sulcal +0.003 (1 seeds)
+RULE M-own-2, 1: 0 of 1 read (of 3): open
+RULE M-own-2, 2: NO HARM; falls brain +0.007 ventricle +0.021 burden +0.002 thickness +0.037 temporal +0.014 lr +0.009 sulcal -0.006 (1 seeds)
+RULE M-other-2, 1: 0 of 1 read (of 3): open
+RULE M-other-2, 2: NO HARM; falls brain -0.002 ventricle -0.004 burden -0.017 thickness -0.009 temporal -0.006 lr -0.003 sulcal -0.005 (1 seeds)
+RULE 3: open: own style read 0.057 worse from M-other-2; by seed [0.057]
+RULE 4: weaker scan at seed 6: M-other-2 0.002, M-own-2 0.359, M-own 0.154; none reaches the bar: M-turned-up

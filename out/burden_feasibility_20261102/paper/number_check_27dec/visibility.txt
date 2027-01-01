@@ -1,0 +1,7 @@
+one scan, 512 units: contrastive 0.0658, autoencoder 0.0753, difference +0.0095 [+0.0031, +0.0160]; read 269 and 243 of 506
+both scans side by side, 512 units: contrastive 0.0867, autoencoder 0.0732, difference -0.0135 [-0.0202, -0.0060]; read 265 and 289 of 506
+both scans, way picked in the training folds, 512 units: contrastive 0.0710, autoencoder 0.0730, difference +0.0020 [-0.0038, +0.0079]; read 296 and 289 of 506
+both scans, way picked in the training folds, 256 units: contrastive 0.0722, autoencoder 0.0831, difference +0.0109 [+0.0042, +0.0174]; read 293 and 267 of 506
+both scans, way picked in the training folds, 128 units: contrastive 0.0778, autoencoder 0.0845, difference +0.0067 [-0.0004, +0.0139]; read 280 and 266 of 506
+both scans, way picked in the training folds, 64 units: contrastive 0.0807, autoencoder 0.0890, difference +0.0083 [+0.0017, +0.0155]; read 273 and 258 of 506
+one scan, untrained copy of the autoencoder: 0.1351 [0.1294, 0.1407]; read 150 of 506

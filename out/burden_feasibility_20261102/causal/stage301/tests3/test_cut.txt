@@ -1,0 +1,19 @@
+PASS T1 tests2/e301on.log at 30: 7 kept, 7 dropped, last step line 26, 576 bytes both
+PASS T1 tests2/e301on.log at 60: 10 kept, 4 dropped, last step line 51, 868 bytes both
+PASS T1 tests2/ekill.log at 30: 7 kept, 13 dropped, last step line 26, 576 bytes both
+PASS T1 tests2/ekill.log at 60: 16 kept, 4 dropped, last step line 51, 1405 bytes both
+PASS T1 tests2/ekill2.log at 30: 13 kept, 13 dropped, last step line 26, 1112 bytes both
+PASS T1 tests2/ekill2.log at 60: 22 kept, 4 dropped, last step line 51, 1941 bytes both
+PASS T1 tests2/eg.log at 30: 5 kept, 0 dropped, last step line 0, 360 bytes both
+FAIL T1 tests2/eg.log at 60: outputs differ
+PASS T1 tests/r301on.log at 120: 12 kept, 10 dropped, last step line 101, 1022 bytes both
+PASS T1 tests2/rkill.log at 120: 19 kept, 10 dropped, last step line 101, 1618 bytes both
+PASS T2 gap at 60: every line kept and the gap line added: 'log lines after step 26 were lost when the job stopped; training continues from the save at step 60'
+PASS T2 no gap at 30 (step 26 >= 50 x floor(30/50) = 0)
+PASS T2 (beyond the list) no step line at all
+PASS T3 cut at the NUL-led step-76 line, no NUL left, equals the clean cut: old cut keeps 7 step lines with the step-76 line among them, new keeps 6
+PASS T3 NULs inside kept lines dropped, nothing else changed
+1 FAILED: ['T1 tests2/eg.log at 60']
+follow-up on T1's failure (eg.log at 60): the log's step lines: step     0 code volume R2 T1 +0.408 FLAI ...
+old output is the new one's start: True | added: 'log lines after step 0 were lost when the job stopped; training continues from the save at step 60\n' | new returns (5, 0, 0, 0, True)
+follow-up verdict: the only difference is the gap line

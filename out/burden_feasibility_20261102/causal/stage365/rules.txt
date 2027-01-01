@@ -1,0 +1,15 @@
+--- RULES (written 27 Dec 2026, 06:20 GMT, https://claude.ai/artifact/7fjAG1a1nhWGSS3hn4HNst) ---
+Question. Our bias rule says: bias left = bias with nothing adjusted x the share of the confounding that the code can't read. With one brain measure at a time this holds on ADNI (average miss .02 to .03). Does it also hold when five measures act together?
+Studies: stage 323's `several` study: 84 sets of five brain measures (each measure once, plus four picked at random) drive a made-up treatment (through u) and outcome (through v). Same seeds.
+Codes: contrastive whole brain (R), contrastive on 16 regions (E), the autoencoder from before tuning (A), three training runs each, both scans, the usual adjustment (way "as now"), the 272 people that no network was trained on.
+Found: `several bias` (way "as now") in adni/stage323d/parts/both_{R,E,A}_*of6.npz. Price: `several price` in the same files = the bias with nothing adjusted.
+Predicted: price x unread share. Read u and v from each code with ways323.fold_fits (own settings), the same five folds, the same 272 people and the same 1,000 resamples. Unread share = sum(u_left * v_left) / (sum(u*v) - sum(u)*sum(v)/n), with u_left = u minus its prediction, v_left = v minus its prediction, weighted by the resample.
+Miss: the mean over the 84 sets of |found - predicted| within a training run, then the median of the three runs. Interval: 2.5 to 97.5 percentiles over the resamples, as in stage 304.
+Guess: price x (mean found / mean price), in the same run and resample.
+Line 1, small miss: the whole interval of the miss is at or below .04.
+Line 2, better than a simple guess: the guess's miss minus the rule's miss (median of the three runs) has its whole interval above 0.
+It holds: all three codes pass both lines. Only on average: all three pass line 1, but not all pass line 2. It fails: for any code, the whole interval of the miss is above .04. Unclear: anything else.
+Already seen: the averages (simple rule with u only 58.5 / 65.1 / 64.9% predicted, 61.8 / 64.9 / 66.5% found; regions, contrastive, autoencoder). Nobody has looked at the 84 sets one by one.
+Checks first: the unread share of u and the price match the saved ones to within .001. The rule says at most 5% is left with the true five measures, and 95 to 105% with the people shuffled. If a check fails, the result doesn't count.
+Shown beside, no verdict: one scan at a time, plain main patterns, the simpler form of the rule (u only), and the gentler adjustment ("a tenth"), where the rule is known to say too much.
+--- END OF RULES ---

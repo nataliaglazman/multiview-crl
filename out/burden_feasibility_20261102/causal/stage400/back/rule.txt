@@ -1,0 +1,54 @@
+GATE R2 passes; largest distance 1.1e-16
+QUESTION 1: GAINS: 4 mm minus last layer +0.0202 [+0.0114, +0.0278]; trained minus untrained +0.0562 [+0.0442, +0.0688]
+QUESTION 2: CAN'T TELL: share 0.506 [0.336, 0.673]; gap +0.0720 [+0.0543, +0.0888]
+
+ARMS: 253, families alike; without thickness; volumes inside the brain; cortical area; cortical volume; cortical thickness; 253, plain mean; the 84; the other 169; 12 medial temporal measures; hippocampus volume, left and right; ventricles; lesion load; 12 medial temporal measures, own parts
+  last layer, contrastive          0.331 0.374 0.484 0.318 0.320 0.202 0.319 0.477 0.240 0.330 0.514 0.734 0.810 0.084  copies 0.3341 0.3295 0.3294
+  last layer, autoencoder          0.288 0.332 0.441 0.278 0.277 0.157 0.276 0.433 0.198 0.276 0.446 0.691 0.762 0.049  copies 0.2884
+  last layer, untrained            0.247 0.289 0.389 0.238 0.241 0.120 0.236 0.380 0.164 0.220 0.396 0.636 0.609 0.025  copies 0.2431 0.2532 0.2449
+  4 mm, contrastive                0.351 0.389 0.497 0.337 0.333 0.237 0.340 0.500 0.260 0.349 0.529 0.735 0.800 0.093  copies 0.3559 0.3484 0.3493
+  4 mm, autoencoder                0.304 0.344 0.447 0.291 0.294 0.186 0.293 0.448 0.216 0.322 0.501 0.666 0.741 0.069  copies 0.3042
+  4 mm, untrained                  0.295 0.335 0.441 0.279 0.287 0.174 0.283 0.439 0.206 0.299 0.478 0.696 0.738 0.062  copies 0.2920 0.3051 0.2879
+  8 mm, contrastive                0.361 0.402 0.512 0.349 0.343 0.240 0.349 0.514 0.267 0.359 0.557 0.765 0.812 0.104  copies 0.3657 0.3592 0.3585
+  8 mm, autoencoder                0.303 0.351 0.459 0.298 0.297 0.160 0.291 0.461 0.207 0.306 0.481 0.709 0.731 0.064  copies 0.3035
+  8 mm, untrained                  0.275 0.318 0.426 0.264 0.264 0.148 0.264 0.419 0.186 0.279 0.443 0.685 0.673 0.050  copies 0.2761 0.2779 0.2724
+  4 mm largest, contrastive        0.346 0.383 0.484 0.334 0.331 0.234 0.335 0.497 0.254 0.334 0.529 0.735 0.786 0.090  copies 0.3494 0.3429 0.3455
+  4 mm largest, autoencoder        0.295 0.334 0.429 0.282 0.290 0.177 0.284 0.442 0.205 0.302 0.484 0.672 0.716 0.068  copies 0.2945
+  4 mm largest, untrained          0.283 0.321 0.419 0.270 0.275 0.169 0.273 0.427 0.196 0.280 0.465 0.689 0.716 0.060  copies 0.2821 0.2934 0.2749
+  SimCLR                           0.409 0.414 0.506 0.361 0.375 0.396 0.402 0.517 0.344 0.405 0.571 0.722 0.851 0.148  copies 0.4094
+  SimCLR's random twin             0.319 0.346 0.454 0.287 0.298 0.237 0.308 0.456 0.235 0.307 0.502 0.698 0.814 0.067  copies 0.3190
+  4 mm cut, contrastive            0.320 0.359 0.467 0.306 0.303 0.205 0.308 0.473 0.227 0.313 0.503 0.724 0.784 0.065  copies 0.3221 0.3199 0.3182
+  4 mm cut, autoencoder            0.294 0.332 0.430 0.281 0.284 0.181 0.283 0.437 0.207 0.299 0.470 0.656 0.724 0.053  copies 0.2939
+  codes, contrastive               0.315 0.361 0.465 0.304 0.313 0.177 0.303 0.462 0.224 0.318 0.543 0.753 0.752 0.096  copies 0.3182 0.3157 0.3113
+  codes, autoencoder               0.299 0.345 0.423 0.310 0.302 0.159 0.289 0.444 0.211 0.274 0.459 0.689 0.703 0.070  copies 0.2985
+  codes + 4 mm cut, contrastive    0.342 0.387 0.496 0.330 0.335 0.207 0.330 0.496 0.247 0.339 0.543 0.776 0.802 0.096  copies 0.3443 0.3422 0.3388
+  codes + 4 mm cut, autoencoder    0.317 0.360 0.450 0.317 0.314 0.186 0.306 0.467 0.227 0.303 0.487 0.687 0.743 0.071  copies 0.3169
+  two copies of the codes          0.321 0.368 0.472 0.313 0.320 0.181 0.309 0.469 0.230 0.327 0.543 0.759 0.774 0.104  copies 0.3230 0.3216 0.3193
+  codes + SimCLR                   0.377 0.402 0.502 0.347 0.356 0.303 0.367 0.511 0.295 0.357 0.561 0.770 0.832 0.120  copies 0.3782 0.3776 0.3751
+  again: last layer, untrained     0.243 0.285 0.385 0.234 0.236 0.117 0.232 0.375 0.161 0.216 0.393 0.629 0.610 0.024  copies 0.2431
+  again: SimCLR's random twin      0.319 0.346 0.454 0.287 0.298 0.237 0.308 0.456 0.235 0.307 0.502 0.698 0.814 0.067  copies 0.3190
+BESIDE (families alike; medial temporal; own parts)
+  4 mm, untrained minus last layer, untrained: +0.0480 [+0.0356, +0.0568]; +0.0787 [+0.0468, +0.1094]; +0.0377 [+0.0179, +0.0574]
+  last layer, contrastive minus last layer, untrained: +0.0840 [+0.0738, +0.0950]; +0.1095 [+0.0831, +0.1354]; +0.0589 [+0.0402, +0.0760]
+  8 mm, contrastive minus 8 mm, untrained: +0.0857 [+0.0753, +0.0975]; +0.0800 [+0.0552, +0.1030]; +0.0534 [+0.0329, +0.0719]
+  8 mm, contrastive minus last layer, contrastive: +0.0301 [+0.0209, +0.0389]; +0.0288 [+0.0102, +0.0470]; +0.0203 [+0.0037, +0.0361]
+  8 mm, contrastive minus 4 mm, contrastive: +0.0099 [+0.0047, +0.0160]; +0.0095 [-0.0025, +0.0218]; +0.0111 [-0.0015, +0.0241]
+  4 mm largest, contrastive minus 4 mm, contrastive: -0.0053 [-0.0100, -0.0007]; -0.0147 [-0.0260, -0.0031]; -0.0032 [-0.0139, +0.0074]
+  4 mm largest, contrastive minus 4 mm largest, untrained: +0.0624 [+0.0501, +0.0749]; +0.0549 [+0.0314, +0.0788]; +0.0301 [+0.0130, +0.0477]
+  SimCLR minus SimCLR's random twin: +0.0904 [+0.0782, +0.1061]; +0.0979 [+0.0761, +0.1213]; +0.0809 [+0.0596, +0.1025]
+  SimCLR minus 4 mm largest, contrastive: +0.0635 [+0.0419, +0.0869]; +0.0709 [+0.0487, +0.0951]; +0.0583 [+0.0349, +0.0813]
+  SimCLR's random twin minus 4 mm largest, untrained: +0.0356 [+0.0194, +0.0538]; +0.0279 [-0.0063, +0.0595]; +0.0074 [-0.0165, +0.0308]
+  4 mm cut, contrastive minus codes, contrastive: +0.0050 [-0.0151, +0.0254]; -0.0043 [-0.0350, +0.0250]; -0.0303 [-0.0539, -0.0106]
+  codes + 4 mm cut, contrastive minus codes, contrastive: +0.0267 [+0.0143, +0.0393]; +0.0218 [+0.0077, +0.0367]; +0.0005 [-0.0103, +0.0106]
+  codes + 4 mm cut, contrastive minus two copies of the codes: +0.0204 [+0.0080, +0.0331]; +0.0121 [-0.0024, +0.0268]; -0.0083 [-0.0206, +0.0022]
+  codes + SimCLR minus codes + 4 mm cut, contrastive: +0.0352 [+0.0216, +0.0491]; +0.0177 [+0.0059, +0.0288]; +0.0241 [+0.0139, +0.0335]
+  last layer, autoencoder minus last layer, contrastive (seed 42): -0.0457 [-0.0564, -0.0370]; -0.0543 [-0.0705, -0.0380]; -0.0374 [-0.0499, -0.0258]
+  4 mm, autoencoder minus 4 mm, contrastive (seed 42): -0.0517 [-0.0613, -0.0436]; -0.0320 [-0.0516, -0.0122]; -0.0197 [-0.0340, -0.0051]
+  8 mm, autoencoder minus 8 mm, contrastive (seed 42): -0.0622 [-0.0830, -0.0464]; -0.0554 [-0.0801, -0.0309]; -0.0430 [-0.0634, -0.0215]
+  4 mm largest, autoencoder minus 4 mm largest, contrastive (seed 42): -0.0548 [-0.0642, -0.0472]; -0.0372 [-0.0571, -0.0156]; -0.0196 [-0.0355, -0.0046]
+  4 mm cut, autoencoder minus 4 mm cut, contrastive (seed 42): -0.0282 [-0.0383, -0.0191]; -0.0144 [-0.0321, +0.0031]; -0.0058 [-0.0194, +0.0064]
+  codes, autoencoder minus codes, contrastive (seed 42): -0.0196 [-0.0321, -0.0097]; -0.0457 [-0.0781, -0.0152]; -0.0252 [-0.0475, -0.0059]
+  codes + 4 mm cut, autoencoder minus codes + 4 mm cut, contrastive (seed 42): -0.0275 [-0.0377, -0.0183]; -0.0387 [-0.0614, -0.0158]; -0.0243 [-0.0443, -0.0077]
+  4 mm, autoencoder minus last layer, autoencoder (seed 42): +0.0158 [+0.0047, +0.0270]; +0.0462 [+0.0181, +0.0748]; +0.0201 [+0.0029, +0.0372]
+  4 mm, autoencoder minus 4 mm, untrained (seed 42): +0.0122 [+0.0045, +0.0195]; +0.0216 [+0.0016, +0.0414]; +0.0074 [-0.0065, +0.0201]
+  8 mm, autoencoder minus 8 mm, untrained (seed 42): +0.0274 [+0.0105, +0.0415]; +0.0248 [+0.0022, +0.0466]; +0.0101 [-0.0070, +0.0258]

@@ -1,0 +1,57 @@
+GATES, bias and graph; largest distance to the saved numbers 7.9e-13
+  ER, R_stop and the measured values repeat the saved numbers: passes
+  shuffled people leave the bias: passes
+  shuffled people give no graph: passes
+  bias of shuffled people: nothing adjusted 0.630, side 0.634, T1 0.635
+
+BIAS LEFT, 84 measures, gentler: the second minus the first (above 0: the first leaves less)
+  ER, 16 regions against W16, 16 whole-brain networks, one scan: 0.306, 0.336, +0.030 [+0.020, +0.037], pairs +0.026 to +0.031, lower in 71: REAL DIFFERENCE: LESS BIAS
+  ER, 16 regions against W16, 16 whole-brain networks, both scans: 0.288, 0.325, +0.037 [+0.027, +0.045], pairs +0.035 to +0.038, lower in 71: REAL DIFFERENCE: LESS BIAS
+  W16, 16 whole-brain networks against R_stop, one whole-brain network, one scan: 0.336, 0.354, +0.018 [+0.013, +0.025], pairs +0.016 to +0.024, lower in 76: CANNOT TELL
+  W16, 16 whole-brain networks against R_stop, one whole-brain network, both scans: 0.325, 0.350, +0.025 [+0.018, +0.034], pairs +0.024 to +0.027, lower in 80: REAL DIFFERENCE: LESS BIAS
+  ER, 16 regions against R_stop, one whole-brain network, one scan: 0.306, 0.354, +0.049 [+0.037, +0.059], pairs +0.043 to +0.055, lower in 82: REAL DIFFERENCE: LESS BIAS
+  ER, 16 regions against R_stop, one whole-brain network, both scans: 0.288, 0.350, +0.063 [+0.048, +0.075], pairs +0.058 to +0.065, lower in 83: REAL DIFFERENCE: LESS BIAS
+
+CAUSAL GRAPH: the first minus the second
+  ER, 16 regions minus W16, 16 whole-brain networks, both scans: +0.051 [-0.007, +0.108], pairs +0.043 to +0.064: NO CLEAR DIFFERENCE
+  W16, 16 whole-brain networks minus R_stop, one whole-brain network, both scans: +0.003 [-0.038, +0.044], pairs -0.001 to +0.009: NO CLEAR DIFFERENCE
+  ER, 16 regions minus R_stop, one whole-brain network, both scans: +0.054 [+0.002, +0.106], pairs +0.042 to +0.073: REAL DIFFERENCE: BETTER GRAPH
+  ER, 16 regions minus W16, 16 whole-brain networks, one scan: +0.035 [-0.015, +0.084], pairs +0.013 to +0.049 (no word)
+  W16, 16 whole-brain networks minus R_stop, one whole-brain network, one scan: +0.000 [-0.034, +0.034], pairs -0.006 to +0.008 (no word)
+  ER, 16 regions minus R_stop, one whole-brain network, one scan: +0.035 [-0.013, +0.083], pairs +0.008 to +0.058 (no word)
+
+Each code: bias left, gentler (runs); R2 of the 84 measures
+  E; one scan: 0.306 [0.283, 0.341] (0.305, 0.310, 0.306); 0.431 [0.391, 0.463]
+  E; both scans: 0.288 [0.267, 0.320] (0.288, 0.290, 0.288); 0.453 [0.413, 0.485]
+  W16; one scan: 0.336 [0.311, 0.369] (0.336); 0.411 [0.373, 0.439]
+  W16; both scans: 0.325 [0.300, 0.358] (0.325); 0.411 [0.370, 0.443]
+  R; one scan: 0.354 [0.328, 0.391] (0.352, 0.359, 0.354); 0.399 [0.360, 0.427]
+  R; both scans: 0.350 [0.321, 0.392] (0.349, 0.350, 0.352); 0.383 [0.344, 0.417]
+Each code: graph score (runs); links found of 2, false links
+  E; both scans: 0.616 [0.555, 0.678] (0.610, 0.609, 0.630); 1.05, 0.12
+  W16; both scans: 0.566 [0.497, 0.634] (0.566); 0.96, 0.11
+  R; both scans: 0.562 [0.498, 0.627] (0.567, 0.557, 0.564); 0.96, 0.15
+  true; both scans: 0.934 [0.912, 0.956] (0.934); 1.88, 0.14
+  XF; both scans: 0.008 [-0.012, 0.028] (0.008); 0.01, 0.14
+  E; one scan: 0.589 [0.533, 0.645] (0.595, 0.568, 0.603); 1.00, 0.11
+  W16; one scan: 0.554 [0.494, 0.615] (0.554); 0.93, 0.11
+  R; one scan: 0.554 [0.495, 0.613] (0.560, 0.546, 0.556); 0.93, 0.13
+No word: the usual adjustment, and lesion load
+  E; W16; one scan; lesion load; a tenth: 0.200, 0.249, +0.049 [+0.022, +0.082]
+  E; W16; one scan; 84 measures; as now: 0.387, 0.380, -0.007 [-0.014, +0.001]
+  E; W16; one scan; lesion load; as now: 0.269, 0.288, +0.019 [-0.006, +0.044]
+  E; W16; both scans; lesion load; a tenth: 0.181, 0.181, -0.000 [-0.038, +0.045]
+  E; W16; both scans; 84 measures; as now: 0.375, 0.381, +0.006 [-0.001, +0.013]
+  E; W16; both scans; lesion load; as now: 0.272, 0.262, -0.009 [-0.038, +0.020]
+  W16; R; one scan; lesion load; a tenth: 0.249, 0.261, +0.011 [-0.017, +0.035]
+  W16; R; one scan; 84 measures; as now: 0.380, 0.394, +0.014 [+0.010, +0.019]
+  W16; R; one scan; lesion load; as now: 0.288, 0.290, +0.003 [-0.013, +0.020]
+  W16; R; both scans; lesion load; a tenth: 0.181, 0.201, +0.020 [-0.014, +0.050]
+  W16; R; both scans; 84 measures; as now: 0.381, 0.396, +0.015 [+0.012, +0.021]
+  W16; R; both scans; lesion load; as now: 0.262, 0.277, +0.015 [-0.002, +0.035]
+  E; R; one scan; lesion load; a tenth: 0.200, 0.261, +0.060 [+0.032, +0.092]
+  E; R; one scan; 84 measures; as now: 0.387, 0.394, +0.007 [-0.000, +0.016]
+  E; R; one scan; lesion load; as now: 0.269, 0.290, +0.022 [-0.003, +0.049]
+  E; R; both scans; lesion load; a tenth: 0.181, 0.201, +0.020 [-0.015, +0.059]
+  E; R; both scans; 84 measures; as now: 0.375, 0.396, +0.021 [+0.014, +0.031]
+  E; R; both scans; lesion load; as now: 0.272, 0.277, +0.006 [-0.023, +0.035]

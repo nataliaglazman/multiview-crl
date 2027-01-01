@@ -1,0 +1,82 @@
+# toy327.py (first worlds: independent features, equal strengths), judge327b.py: the first rules' comparison
+far95: 16 worlds; stops S 10, F 9 of 20 checkpoints
+   L, at the stops +0.0014 (error over worlds 0.0013); below 0 in 0 of 16 (people only: 3), above 0 in 1
+   K, at the stops -0.0146 (error over worlds 0.0023); below 0 in 10 of 16 (people only: 12), above 0 in 0
+   K, equal L      -0.0160 (error over worlds 0.0015); below 0 in 8 of 16 (people only: 15), above 0 in 0
+   C, at the stops -0.0172 (error over worlds 0.0025); below 0 in 2 of 16 (people only: 6), above 0 in 0
+   C, equal L      -0.0183 (error over worlds 0.0028); below 0 in 2 of 16 (people only: 6), above 0 in 0
+far90: 12 worlds; stops S 10, F 7 of 20 checkpoints
+   L, at the stops +0.0020 (error over worlds 0.0016); below 0 in 0 of 12 (people only: 1), above 0 in 0
+   K, at the stops -0.0330 (error over worlds 0.0020); below 0 in 12 of 12 (people only: 12), above 0 in 0
+   K, equal L      -0.0349 (error over worlds 0.0019); below 0 in 12 of 12 (people only: 12), above 0 in 0
+   C, at the stops -0.0298 (error over worlds 0.0025); below 0 in 10 of 12 (people only: 11), above 0 in 0
+   C, equal L      -0.0309 (error over worlds 0.0032); below 0 in 10 of 12 (people only: 11), above 0 in 0
+fewer95: 16 worlds; stops S 10, F 7 of 20 checkpoints
+   L, at the stops -0.0278 (error over worlds 0.0015); below 0 in 16 of 16 (people only: 16), above 0 in 0
+   K, at the stops -0.0283 (error over worlds 0.0017); below 0 in 15 of 16 (people only: 16), above 0 in 0
+   K, equal L      -0.0010 (error over worlds 0.0018); below 0 in 1 of 16 (people only: 4), above 0 in 0
+   C, at the stops -0.0257 (error over worlds 0.0029); below 0 in 6 of 16 (people only: 12), above 0 in 0
+   C, equal L      -0.0046 (error over worlds 0.0025); below 0 in 1 of 16 (people only: 1), above 0 in 0
+noise95: 16 worlds; stops S 10, F 16 of 20 checkpoints
+   L, at the stops -0.0014 (error over worlds 0.0009); below 0 in 0 of 16 (people only: 4), above 0 in 0
+   K, at the stops -0.0016 (error over worlds 0.0016); below 0 in 1 of 16 (people only: 5), above 0 in 1
+   K, equal L      -0.0002 (error over worlds 0.0017); below 0 in 1 of 16 (people only: 2), above 0 in 0
+   C, at the stops -0.0005 (error over worlds 0.0016); below 0 in 0 of 16 (people only: 0), above 0 in 0
+   C, equal L      +0.0012 (error over worlds 0.0017); below 0 in 0 of 16 (people only: 0), above 0 in 0
+twin95: 12 worlds; stops S 11, F 9 of 20 checkpoints
+   L, at the stops -0.0006 (error over worlds 0.0017); below 0 in 0 of 12 (people only: 3), above 0 in 0
+   K, at the stops -0.0030 (error over worlds 0.0030); below 0 in 2 of 12 (people only: 4), above 0 in 0
+   K, equal L      -0.0024 (error over worlds 0.0025); below 0 in 1 of 12 (people only: 1), above 0 in 0
+   C, at the stops -0.0065 (error over worlds 0.0037); below 0 in 0 of 12 (people only: 0), above 0 in 0
+   C, equal L      -0.0054 (error over worlds 0.0042); below 0 in 0 of 12 (people only: 0), above 0 in 0
+
+# toy327b.py (nearer the scans; stops too early for a learning curve), judge327b.py
+b_far95: 12 worlds; stops S 3, F 2 of 20 checkpoints
+   L, at the stops +0.0002 (error over worlds 0.0008); below 0 in 0 of 12 (people only: 1), above 0 in 0
+   K, at the stops -0.0118 (error over worlds 0.0016); below 0 in 3 of 12 (people only: 8), above 0 in 0
+   K, equal L      -0.0122 (error over worlds 0.0017); below 0 in 2 of 12 (people only: 9), above 0 in 0
+   C, at the stops -0.0133 (error over worlds 0.0047); below 0 in 0 of 12 (people only: 2), above 0 in 0
+   C, equal L      -0.0135 (error over worlds 0.0048); below 0 in 0 of 12 (people only: 1), above 0 in 0
+b_fewer95: 12 worlds; stops S 3, F 2 of 20 checkpoints
+   L, at the stops -0.0081 (error over worlds 0.0009); below 0 in 6 of 12 (people only: 11), above 0 in 0
+   K, at the stops -0.0222 (error over worlds 0.0018); below 0 in 10 of 12 (people only: 12), above 0 in 0
+   K, equal L      -0.0114 (error over worlds 0.0019); below 0 in 1 of 12 (people only: 8), above 0 in 0
+   C, at the stops -0.0213 (error over worlds 0.0036); below 0 in 0 of 12 (people only: 6), above 0 in 0
+   C, equal L      -0.0122 (error over worlds 0.0031); below 0 in 0 of 12 (people only: 0), above 0 in 0
+
+# toy327c.py (as b, finer checkpoints, every feature kept), judge327c.py: the final rules' comparison is 'matched'
+c_fewer95: 12 worlds; stops S 10, F 6 of 20 checkpoints
+   at the stops -0.0230 (error over worlds 0.0020); standard error 0.0095; below 0 in 10 of 12, above 0 in 0
+   equal L      -0.0098 (error over worlds 0.0018); standard error 0.0094; below 0 in 1 of 12, above 0 in 0
+   matched      +0.0005 (error over worlds 0.0019); standard error 0.0099; below 0 in 0 of 12, above 0 in 0
+   C            -0.0217 (error over worlds 0.0036); standard error 0.0233; below 0 in 0 of 12, above 0 in 0
+   C, equal L   -0.0103 (error over worlds 0.0029); standard error 0.0230; below 0 in 0 of 12, above 0 in 0
+   L            -0.0086 (error over worlds 0.0008); standard error 0.0037; below 0 in 6 of 12, above 0 in 0
+c_noise95: 12 worlds; stops S 10, F 18 of 20 checkpoints
+   at the stops +0.0235 (error over worlds 0.0016); standard error 0.0082; below 0 in 0 of 12, above 0 in 11
+   equal L      +0.0153 (error over worlds 0.0013); standard error 0.0081; below 0 in 0 of 12, above 0 in 6
+   matched      -0.0005 (error over worlds 0.0016); standard error 0.0085; below 0 in 0 of 12, above 0 in 0
+   C            +0.0158 (error over worlds 0.0036); standard error 0.0207; below 0 in 0 of 12, above 0 in 0
+   C, equal L   +0.0092 (error over worlds 0.0029); standard error 0.0217; below 0 in 0 of 12, above 0 in 0
+   L            +0.0066 (error over worlds 0.0011); standard error 0.0031; below 0 in 0 of 12, above 0 in 6
+c_twin95: 8 worlds; stops S 9, F 9 of 20 checkpoints
+   at the stops -0.0005 (error over worlds 0.0028); standard error 0.0094; below 0 in 0 of 8, above 0 in 0
+   equal L      +0.0017 (error over worlds 0.0022); standard error 0.0106; below 0 in 0 of 8, above 0 in 0
+   matched      -0.0006 (error over worlds 0.0028); standard error 0.0103; below 0 in 0 of 8, above 0 in 0
+   C            -0.0072 (error over worlds 0.0098); standard error 0.0304; below 0 in 0 of 8, above 0 in 0
+   C, equal L   -0.0055 (error over worlds 0.0103); standard error 0.0312; below 0 in 0 of 8, above 0 in 0
+   L            -0.0009 (error over worlds 0.0011); standard error 0.0045; below 0 in 0 of 8, above 0 in 0
+c_far95: 12 worlds; stops S 10, F 8 of 20 checkpoints
+   at the stops -0.0117 (error over worlds 0.0017); standard error 0.0097; below 0 in 4 of 12, above 0 in 0
+   equal L      -0.0118 (error over worlds 0.0017); standard error 0.0091; below 0 in 3 of 12, above 0 in 0
+   matched      -0.0113 (error over worlds 0.0020); standard error 0.0095; below 0 in 3 of 12, above 0 in 0
+   C            -0.0137 (error over worlds 0.0045); standard error 0.0227; below 0 in 0 of 12, above 0 in 0
+   C, equal L   -0.0138 (error over worlds 0.0048); standard error 0.0231; below 0 in 0 of 12, above 0 in 0
+   L            +0.0003 (error over worlds 0.0009); standard error 0.0039; below 0 in 0 of 12, above 0 in 0
+c_far80: 12 worlds; stops S 10, F 7 of 20 checkpoints
+   at the stops -0.0467 (error over worlds 0.0023); standard error 0.0105; below 0 in 12 of 12, above 0 in 0
+   equal L      -0.0507 (error over worlds 0.0024); standard error 0.0100; below 0 in 12 of 12, above 0 in 0
+   matched      -0.0529 (error over worlds 0.0026); standard error 0.0100; below 0 in 12 of 12, above 0 in 0
+   C            -0.0512 (error over worlds 0.0026); standard error 0.0140; below 0 in 12 of 12, above 0 in 0
+   C, equal L   -0.0551 (error over worlds 0.0035); standard error 0.0145; below 0 in 12 of 12, above 0 in 0
+   L            +0.0038 (error over worlds 0.0008); standard error 0.0038; below 0 in 0 of 12, above 0 in 2

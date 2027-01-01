@@ -1,0 +1,26 @@
+nothing adjusted 0.633; gate B1 0.0e+00; above 0: the first leaves less
+  gentler adjustment; contrastive with own-scan small matches against autoencoder with own-scan small matches: +0.0176 [+0.0115, +0.0224]; pairs +0.0162 +0.0213 +0.0153
+  gentler adjustment; contrastive with own-scan small matches against contrastive with small T1-FLAIR matches: +0.0164 [+0.0102, +0.0212]; pairs +0.0170 +0.0192 +0.0129
+  gentler adjustment; contrastive with own-scan small matches against contrastive, one match: +0.0664 [+0.0586, +0.0751]; pairs +0.0646 +0.0728 +0.0619
+  gentler adjustment; contrastive with own-scan small matches against autoencoder: +0.0689 [+0.0613, +0.0757]; pairs +0.0682 +0.0693 +0.0692
+  gentler adjustment; contrastive with small T1-FLAIR matches against autoencoder with own-scan small matches: +0.0012 [-0.0046, +0.0063]; pairs -0.0008 +0.0021 +0.0025
+  usual adjustment; contrastive with own-scan small matches against autoencoder with own-scan small matches: +0.0134 [+0.0106, +0.0159]; pairs +0.0122 +0.0144 +0.0136
+  usual adjustment; contrastive with own-scan small matches against contrastive with small T1-FLAIR matches: +0.0086 [+0.0059, +0.0110]; pairs +0.0079 +0.0093 +0.0086
+  usual adjustment; contrastive with own-scan small matches against contrastive, one match: +0.0384 [+0.0324, +0.0456]; pairs +0.0355 +0.0436 +0.0361
+  usual adjustment; contrastive with own-scan small matches against autoencoder: +0.0469 [+0.0409, +0.0529]; pairs +0.0458 +0.0470 +0.0480
+  usual adjustment; contrastive with small T1-FLAIR matches against autoencoder with own-scan small matches: +0.0048 [+0.0018, +0.0078]; pairs +0.0042 +0.0051 +0.0050
+  g_bias: +0.3594 [+0.3404, +0.3856]
+  g_usual: +0.4410 [+0.4134, +0.4780]
+  n_bias: +0.3758 [+0.3575, +0.3983]
+  n_usual: +0.4496 [+0.4221, +0.4851]
+  b_bias: +0.3771 [+0.3587, +0.4008]
+  b_usual: +0.4544 [+0.4262, +0.4904]
+  c_bias: +0.4259 [+0.4031, +0.4537]
+  c_usual: +0.4794 [+0.4489, +0.5170]
+  a_bias: +0.4284 [+0.4050, +0.4587]
+  a_usual: +0.4879 [+0.4557, +0.5267]
+  halved of 245, contrastive with own-scan small matches: 63 [65, 65, 60]
+  halved of 245, contrastive with small T1-FLAIR matches: 39 [43, 37, 41]
+  halved of 245, autoencoder with own-scan small matches: 42 [48, 38, 41]
+  halved of 245, contrastive, one match: 21 [22, 19, 21]
+  halved of 245, autoencoder: 16 [17, 16, 16]

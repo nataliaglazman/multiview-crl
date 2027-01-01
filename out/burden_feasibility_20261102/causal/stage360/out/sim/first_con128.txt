@@ -1,0 +1,7 @@
+own noise of each factor: SD [0.95 0.98 0.99 0.97 0.98 1.04 0.96] largest correlation between two 0.09
+con128      T1    found                                     1.00   1.00   0.87   0.99   1.00   1.00   0.98 | mean 0.976 lowest 0.87 | shuffled 0.028
+con128      T1    found and named right                     0.85   0.99   0.85   0.93   0.99   1.00   0.97 | mean 0.940 lowest 0.85 | shuffled 0.973
+con128      T1    beyond the list, it is ON the list        0.04   0.50   0.19   0.53   0.15   0.06   0.08 | mean 0.220 lowest 0.04 | shuffled 0.052
+con128      T1    beyond the list, it is NOT on the list    0.69   0.99   0.92   0.97   0.99   1.00   1.00 | mean 0.937 lowest 0.69 | shuffled 0.075
+con128      T1    one unit: found                           1.00   1.00   0.64   0.94   1.00   1.00   0.97 | mean 0.934 lowest 0.64 | shuffled 0.020
+con128      T1    one unit: found and named right           0.44   0.96   0.18   0.50   0.88   0.98   0.82 | mean 0.678 lowest 0.18 | shuffled 0.000

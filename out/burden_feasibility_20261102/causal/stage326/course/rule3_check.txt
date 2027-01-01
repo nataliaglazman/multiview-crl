@@ -1,0 +1,17 @@
+Whole-brain codes of 128 units, seeds 6-10, by two other readers (out-of-fold R2, lower of T1 and FLAIR; shuffled: the higher)
+  kernel alike  the spot                   step 20,000: -0.01 -0.01 -0.00 -0.01 -0.01
+  kernel alike  the spot                   step 50,000: -0.00 -0.00 -0.01 -0.00 -0.01
+  kernel alike  sulcal width               step 50,000:  0.80  0.79  0.80  0.80  0.81
+  kernel alike  the spot, people shuffled  step 50,000: -0.01 -0.01 -0.01 -0.01 -0.01
+  kernel random the spot                   step 20,000: -0.00 -0.00 -0.01 -0.00 -0.01
+  kernel random the spot                   step 50,000: -0.01 -0.01 -0.01 -0.01 -0.01
+  kernel random sulcal width               step 50,000:  0.81  0.81  0.80  0.80  0.80
+  kernel random the spot, people shuffled  step 50,000: -0.01 -0.01 -0.01 -0.01 -0.01
+  line   alike  the spot                   step 20,000: -0.01 -0.00 -0.01 -0.04 -0.01
+  line   alike  the spot                   step 50,000: -0.01 -0.01 -0.03 -0.01 -0.02
+  line   alike  sulcal width               step 50,000:  0.79  0.80  0.79  0.80  0.80
+  line   alike  the spot, people shuffled  step 50,000: -0.00 -0.00 -0.00 -0.00 -0.01
+  line   random the spot                   step 20,000: -0.01 -0.02 -0.00 -0.02 -0.01
+  line   random the spot                   step 50,000: -0.01 -0.01 -0.02 -0.01 -0.01
+  line   random sulcal width               step 50,000:  0.80  0.80  0.80  0.81  0.80
+  line   random the spot, people shuffled  step 50,000: -0.00 -0.01 -0.00 -0.00 -0.00

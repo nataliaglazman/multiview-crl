@@ -1,0 +1,44 @@
+Gate, training worked and untrained networks read nothing: passes
+  labels_full          ok   loss at the end / at first: 0.182 to 0.208
+  match_full           ok   loss at the end / at first: 0.109 to 0.125
+  rebuild_full         ok   loss at the end / at first: 0.023 to 0.041
+  labels_disc10        ok   loss at the end / at first: 0.159 to 0.186
+  match_disc10         ok   loss at the end / at first: 0.110 to 0.126
+  rebuild_disc10       ok   loss at the end / at first: 0.029 to 0.046
+  labels_disc05        ok   loss at the end / at first: 0.162 to 0.192
+  match_disc05         ok   loss at the end / at first: 0.105 to 0.122
+  rebuild_disc05       ok   loss at the end / at first: 0.029 to 0.047
+  labels_disc02        ok   loss at the end / at first: 0.181 to 0.216
+  match_disc02         ok   loss at the end / at first: 0.132 to 0.154
+  rebuild_disc02       ok   loss at the end / at first: 0.029 to 0.046
+  labels_stripes10     ok   loss at the end / at first: 0.153 to 0.167
+  match_stripes10      ok   loss at the end / at first: 0.109 to 0.123
+  rebuild_stripes10    ok   loss at the end / at first: 0.016 to 0.035
+  labels_stripes05     ok   loss at the end / at first: 0.155 to 0.169
+  match_stripes05      ok   loss at the end / at first: 0.108 to 0.120
+  rebuild_stripes05    ok   loss at the end / at first: 0.015 to 0.033
+  labels_stripes02     ok   loss at the end / at first: 0.168 to 0.185
+  match_stripes02      ok   loss at the end / at first: 0.129 to 0.146
+  rebuild_stripes02    ok   loss at the end / at first: 0.016 to 0.033
+Gate, contrastive training holds all eight at full strength: passes
+
+disc, contrastive: full held (10 of 10, median 0.83, 50000 steps); x 0.1 held (10 of 10, median 0.80, 50000 steps); x 0.05 held (10 of 10, median 0.76, 100000 steps); x 0.02 missed (0 of 10, median -0.01, 50000 steps)
+disc, autoencoder: full in part (7 of 10, median 0.82, 100000 steps); x 0.1 missed (0 of 10, median -0.00, 50000 steps); x 0.05 missed (0 of 10, median -0.00, 50000 steps); x 0.02 missed (0 of 10, median -0.01, 50000 steps)
+disc, twins, median of the lower look: full 0.84; x 0.1 0.82; x 0.05 0.78; x 0.02 0.63
+RULE 2, disc: missed outside our simulator, at x 0.02
+RULE 3, disc: the autoencoder does not learn this factor at this width; faintness is not shown to be the cause
+
+stripes, contrastive: full held (10 of 10, median 0.84, 50000 steps); x 0.1 held (10 of 10, median 0.83, 50000 steps); x 0.05 held (10 of 10, median 0.81, 100000 steps); x 0.02 missed (0 of 10, median -0.00, 50000 steps)
+stripes, autoencoder: full still climbing (7 of 10, median 0.59, 100000 steps); x 0.1 missed (0 of 10, median -0.00, 50000 steps); x 0.05 missed (0 of 10, median -0.01, 50000 steps); x 0.02 missed (0 of 10, median -0.01, 50000 steps)
+stripes, twins, median of the lower look: full 0.85; x 0.1 0.84; x 0.05 0.82; x 0.02 0.72
+RULE 2, stripes: missed outside our simulator, at x 0.02
+RULE 3, stripes: the autoencoder does not learn this factor at this width; faintness is not shown to be the cause
+
+The other factors, how many of 10 hold them (contrastive / autoencoder)
+  full       hill 10/10, sun 10/10, house 10/10, tree 10/10, cloud 10/10, boat 10/10, disc 10/7, stripes 10/7
+  disc10     hill 10/10, sun 10/10, house 10/10, tree 10/10, cloud 10/10, boat 10/10, disc 10/0, stripes 10/2
+  disc05     hill 10/10, sun 10/10, house 10/10, tree 10/10, cloud 10/10, boat 10/10, disc 10/0, stripes 10/1
+  disc02     hill 10/10, sun 10/10, house 10/10, tree 10/10, cloud 10/10, boat 10/10, disc 0/0, stripes 10/1
+  stripes10  hill 10/10, sun 10/10, house 10/10, tree 10/10, cloud 10/10, boat 10/10, disc 10/6, stripes 10/0
+  stripes05  hill 10/10, sun 10/10, house 10/10, tree 10/10, cloud 10/10, boat 10/10, disc 10/6, stripes 10/0
+  stripes02  hill 10/10, sun 10/10, house 10/10, tree 10/10, cloud 10/10, boat 10/10, disc 10/7, stripes 0/0

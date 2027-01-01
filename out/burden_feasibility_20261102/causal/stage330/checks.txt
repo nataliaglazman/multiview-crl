@@ -1,0 +1,9 @@
+CHECKED window330.py 4ae52d88c660 curve330.py 4159b12bc8f7 score330.py 978d393ab05b job_cut.sh 9dba5683e521 job_train.sh 22642ca4c9e8 job_score.sh e13ca55fef89 maps330.npz 2b634e72aabc
+23 Dec 2026 13:45 GMT, on this PC, on made-up scans and codes, all on the files named above:
+test_window330.py      14 tests: the cut, the windows of all four arms equal the scans inside the region and 0 outside, blurring, moves, gate M (with and without people who lack the region), refusals
+check330.sh            B16 g11 and F64 g12: training through the windows equals the unchanged trainer on scans cut beforehand, bit for bit, also after a kill and a restart; exports equal
+mock330.sh cut         job_cut.sh, killed part way (with 480 unfinished files and none whole; on window330.py ddfeb33643fd also with 80 whole): training is refused before the cut is done, the second start finishes all 480 files, a third changes nothing
+mock330.sh train       job_train.sh, F64 (g00, g41) and B16 (g05, g14): killed once each run had a save, resumed, finished; a third start changes nothing
+test_score330.py       units (the rules, each word and branch), whole (join, read, score and rules on a made-up world), formats (the made-up exports and curves have the real ones' form)
+mock_job330.sh         job_score.sh, killed three times: the same report (1758 numbers); refuses a log with a subject ID and a changed scorer
+mock_wait330.sh        wait330.sh: round 1, round 2 and a failed job

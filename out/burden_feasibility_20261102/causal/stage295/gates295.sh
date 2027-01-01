@@ -5,6 +5,7 @@
 # stage 279's gates.sh did for its banks. Nothing is trained and nothing leaves the PC. A bank whose readable.json
 # exists is skipped.
 #   bash causal/stage295/gates295.sh [a10 a20 a40]
+# From 22 Dec also a63, the one more dose the rules place (the geometric mean of x 0.4 and x 1): gates295.sh a63
 # Outputs: the bank folders, causal/stage295/gates/b0.log and gates/LETTER/{build.log,residual.log,effect.json,readable.json}.
 set -uo pipefail
 cd "$(dirname "$0")/../../../.."
@@ -17,7 +18,7 @@ echo $$ > $S/gates.pid
 mkdir -p $S/gates
 export PYTHONPATH=$D:out/regional_pilot_20261028/shim:. PYTHONUNBUFFERED=1
 export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
-dose() { case $1 in a10) echo 0.1 ;; a20) echo 0.2 ;; a40) echo 0.4 ;; *) echo "unknown bank $1" >&2; exit 1 ;; esac; }
+dose() { case $1 in a10) echo 0.1 ;; a20) echo 0.2 ;; a40) echo 0.4 ;; a63) echo 0.6324555320336759 ;; *) echo "unknown bank $1" >&2; exit 1 ;; esac; }
 letters=("$@"); [ ${#letters[@]} -gt 0 ] || letters=(a10 a20 a40)
 # B0: the builder is the committed file, and its test passes again (beside the first build; one CPU, about 5 minutes)
 if git diff --quiet HEAD -- $D/causal/stage279/build279.py && git ls-files --error-unmatch $D/causal/stage279/build279.py > /dev/null 2>&1; then

@@ -1,0 +1,46 @@
+Gate G3, the copy on the A100: passes (25 runs finished under the copy; 5 compared with an earlier log by the cluster's trainer, up to step 9100; pairs that differ: 0; 20 continued from a save; no earlier log for 20)
+   no earlier log to compare: ssl_uni_jitter_nopatch_restail_t104_causal_nofield_fixedpos_s295a63_abl_codebatch_predict1_c8_20k_a100_s6
+   no earlier log to compare: ssl_uni_jitter_nopatch_restail_t104_causal_nofield_fixedpos_s295a63_abl_codebatch_predict1_c8_20k_a100_s7
+   no earlier log to compare: ssl_uni_jitter_nopatch_restail_t104_causal_nofield_fixedpos_s295a63_abl_codebatch_predict1_c8_20k_a100_s8
+   no earlier log to compare: ssl_uni_jitter_nopatch_restail_t104_causal_nofield_fixedpos_s295a63_abl_codebatch_predict1_c8_20k_a100_s9
+   no earlier log to compare: ssl_uni_jitter_nopatch_restail_t104_causal_nofield_fixedpos_s295a63_abl_codebatch_predict1_c8_20k_a100_s10
+   no earlier log to compare: ssl_uni_jitter_nopatch_restail_t104_causal_nofield_fixedpos_s295a63_abl_codebatch_predict1_c8_20k_a100_s11
+   no earlier log to compare: ssl_uni_jitter_nopatch_restail_t104_causal_nofield_fixedpos_s295a63_abl_codebatch_predict1_c8_20k_a100_s12
+   no earlier log to compare: ssl_uni_jitter_nopatch_restail_t104_causal_nofield_fixedpos_s295a63_abl_codebatch_predict1_c8_20k_a100_s13
+   no earlier log to compare: ssl_uni_jitter_nopatch_restail_t104_causal_nofield_fixedpos_s295a63_abl_codebatch_predict1_c8_20k_a100_s14
+   no earlier log to compare: ssl_uni_jitter_nopatch_restail_t104_causal_nofield_fixedpos_s295a63_abl_codebatch_predict1_c8_20k_a100_s15
+   no earlier log to compare: ssl_uni_jitter_nopatch_restail_t104_causal_nofield_fixedpos_s295a63_abl_codebatch_predict1_c10_20k_a100_s6
+   no earlier log to compare: ssl_uni_jitter_nopatch_restail_t104_causal_nofield_fixedpos_s295a63_abl_codebatch_predict1_c10_20k_a100_s7
+   no earlier log to compare: ssl_uni_jitter_nopatch_restail_t104_causal_nofield_fixedpos_s295a63_abl_codebatch_predict1_c10_20k_a100_s8
+   no earlier log to compare: ssl_uni_jitter_nopatch_restail_t104_causal_nofield_fixedpos_s295a63_abl_codebatch_predict1_c10_20k_a100_s9
+   no earlier log to compare: ssl_uni_jitter_nopatch_restail_t104_causal_nofield_fixedpos_s295a63_abl_codebatch_predict1_c10_20k_a100_s10
+   no earlier log to compare: ssl_uni_jitter_nopatch_restail_t104_causal_nofield_fixedpos_s295a63_abl_codebatch_predict1_c10_20k_a100_s11
+   no earlier log to compare: ssl_uni_jitter_nopatch_restail_t104_causal_nofield_fixedpos_s295a63_abl_codebatch_predict1_c10_20k_a100_s12
+   no earlier log to compare: ssl_uni_jitter_nopatch_restail_t104_causal_nofield_fixedpos_s295a63_abl_codebatch_predict1_c10_20k_a100_s13
+   no earlier log to compare: ssl_uni_jitter_nopatch_restail_t104_causal_nofield_fixedpos_s295a63_abl_codebatch_predict1_c10_20k_a100_s14
+   no earlier log to compare: ssl_uni_jitter_nopatch_restail_t104_causal_nofield_fixedpos_s295a63_abl_codebatch_predict1_c10_20k_a100_s15
+   a40_c10_s11: continued 0 times; earlier logs: 167 lines up to step 7400, the same
+   a40_c10_s12: continued 0 times; earlier logs: 175 lines up to step 7750, the same
+   a40_c10_s13: continued 0 times; earlier logs: 197 lines up to step 8700, the same
+   a40_c10_s14: continued 0 times; earlier logs: 206 lines up to step 9100, the same
+   a40_c10_s15: continued 0 times; earlier logs: 205 lines up to step 9050, the same
+   a63_c8_s6: continued 1 times; earlier logs: none
+   a63_c8_s7: continued 1 times; earlier logs: none
+   a63_c8_s8: continued 3 times; earlier logs: none
+   a63_c8_s9: continued 1 times; earlier logs: none
+   a63_c8_s10: continued 3 times; earlier logs: none
+   a63_c8_s11: continued 5 times; earlier logs: none
+   a63_c8_s12: continued 5 times; earlier logs: none
+   a63_c8_s13: continued 5 times; earlier logs: none
+   a63_c8_s14: continued 5 times; earlier logs: none
+   a63_c8_s15: continued 5 times; earlier logs: none
+   a63_c10_s6: continued 5 times; earlier logs: none
+   a63_c10_s7: continued 5 times; earlier logs: none
+   a63_c10_s8: continued 5 times; earlier logs: none
+   a63_c10_s9: continued 5 times; earlier logs: none
+   a63_c10_s10: continued 5 times; earlier logs: none
+   a63_c10_s11: continued 1 times; earlier logs: none
+   a63_c10_s12: continued 1 times; earlier logs: none
+   a63_c10_s13: continued 1 times; earlier logs: none
+   a63_c10_s14: continued 1 times; earlier logs: none
+   a63_c10_s15: continued 1 times; earlier logs: none

@@ -1,0 +1,9 @@
+stronger autoencoder 128, seed 6, spot by good step (T1/FLAIR; error on others): 2k -0.01/0.11 0.0142; 4k -0.01/0.33 0.0126; 6k -0.01/0.54 0.0115; 8k -0.01/0.68 0.0109; 10k -0.01/0.74 0.0108; 12k -0.01/0.75 0.0103; 14k 0.01/0.76 0.0101; 16k 0.02/0.77 0.0100; 18k 0.02/0.76 0.0095; 20k 0.03/0.76 0.0095; 22k 0.03/0.76 0.0094; 24k 0.04/0.75 0.0094; 26k 0.04/0.75 0.0093; 28k 0.04/0.74 0.0093
+    at the end (28,000): T1: brain 0.99 ventricle 0.91 burden 0.51 spot 0.04 thickness 0.84 temporal 0.94 lr 0.96 sulcal 0.82; FLAIR: brain 0.98 ventricle 0.85 burden 0.63 spot 0.74 thickness 0.83 temporal 0.92 lr 0.96 sulcal 0.90
+    error 0.0093, plain patterns 0.0092: NOT TRAINED OUT
+    contrastive 128 seed 6 against its best step 26,000: weaker scan +0.498 [+0.442, +0.553] LEADS; T1 +0.498 [+0.442, +0.553]; FLAIR -0.092 [-0.130, -0.054]; seven others 0.862 against 0.863
+    contrastive 128 seed 6 against its last step 28,000: weaker scan +0.501 [+0.447, +0.555] LEADS; T1 +0.501 [+0.447, +0.555]; FLAIR -0.085 [-0.122, -0.046]; seven others 0.862 against 0.862
+    contrastive 128 seed 7 against its best step 26,000: weaker scan +0.493 [+0.438, +0.550] LEADS; T1 +0.493 [+0.438, +0.550]; FLAIR -0.049 [-0.084, -0.014]; seven others 0.861 against 0.863
+    contrastive 128 seed 7 against its last step 28,000: weaker scan +0.496 [+0.443, +0.550] LEADS; T1 +0.496 [+0.443, +0.550]; FLAIR -0.042 [-0.077, -0.006]; seven others 0.861 against 0.862
+    contrastive 128 seed 8 against its best step 26,000: weaker scan +0.486 [+0.431, +0.543] LEADS; T1 +0.486 [+0.431, +0.543]; FLAIR -0.062 [-0.097, -0.028]; seven others 0.861 against 0.863
+    contrastive 128 seed 8 against its last step 28,000: weaker scan +0.489 [+0.436, +0.544] LEADS; T1 +0.489 [+0.436, +0.544]; FLAIR -0.055 [-0.090, -0.020]; seven others 0.861 against 0.862

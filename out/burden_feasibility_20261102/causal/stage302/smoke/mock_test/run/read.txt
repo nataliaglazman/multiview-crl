@@ -1,0 +1,47 @@
+Stage 302, the test on rung A (kernel readout, 1,000 test subjects; a read is the lower of the two views; held = 0.4 or more)
+MOCK: stand-in bundles; no log or run was checked; nothing here is a result
+
+gate bank: passes (rung A's bank gates B0-B3 and S pass; the spot's own part from the cube 0.83, brain 0.95)
+gate pilot: passes (the pilot held the spot in 0 of 5 codes)
+gate M: passes (gate M rung a cube: passes)
+gate C: FAILS (mock: not checked)
+gate T: FAILS (mock: not checked)
+gate G: passes (stage 277's E10 codes read complete in 10 of 10)
+
+== W, whole brain, 11 units, 31-neighbour batches: the spot's own part held in 0 of 10: not learned (complete by stage 96's rule: 0)
+   median read  brain 1.00 ventr 0.96 burde 0.97 spot -0.07 thick 0.96 tempo 0.98 lr 1.00 sulca 0.99
+   codes holding brain 10 ventr 10 burde 10 spot 0 thick 10 tempo 10 lr 10 sulca 10
+   the spot, each code: -0.09 -0.08 -0.07 -0.07 -0.07 -0.07 -0.07 -0.07 -0.06 -0.05
+== Rn, the cube only, 8 units, 31-neighbour batches: the spot's own part held in 0 of 10: not learned (complete by stage 96's rule: 0)
+   median read  brain 0.64 ventr 0.16 burde -0.02 spot -0.01 thick -0.01 tempo -0.02 lr -0.01 sulca -0.02
+   codes holding brain 9 ventr 0 burde 0 spot 0 thick 0 tempo 0 lr 0 sulca 0
+   the spot, each code: -0.02 -0.02 -0.01 -0.01 -0.01 -0.01 -0.01 -0.01 -0.01 -0.00
+   control: the loss halved in 10 of 10 runs, brain held in 9: passes
+== Rr, the cube only, 8 units, random batches: the spot's own part held in 10 of 10: learned (complete by stage 96's rule: 0)
+   median read  brain 1.00 ventr 0.96 burde -0.02 spot 1.00 thick 0.01 tempo -0.01 lr -0.00 sulca -0.01
+   codes holding brain 10 ventr 10 burde 0 spot 10 thick 0 tempo 0 lr 0 sulca 0
+   the spot, each code: 0.99 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00
+   control: the loss halved in 10 of 10 runs, brain held in 10: passes
+
+R2, rn against W: p = 1.0000: does not pass
+R2, rr against W: p = 0.0000: passes
+R3 (the region arm: rr): not read: stage 298's sensitivity gate does not pass on this bank
+   not read: 10 tasks, the gate needs 100
+   T1: bias with the spot on: W alone +0.0805, joined +0.0206, shuffled join +0.0821, W with the true spot +0.0171; off: +0.0167, +0.0182, +0.0204, +0.0159
+      joined   C_on +0.0599 [+0.0398, +0.0796]; C_off -0.0015 [-0.0122, +0.0095]; D +0.0614 [+0.0389, +0.0832]
+      shuffled C_on -0.0017 [-0.0101, +0.0066]; C_off -0.0037 [-0.0120, +0.0044]; D +0.0020 [-0.0053, +0.0092]
+      given    C_on +0.0633 [+0.0412, +0.0858]; C_off +0.0008 [-0.0050, +0.0067]; D +0.0626 [+0.0395, +0.0854]
+   FLAIR: bias with the spot on: W alone +0.0783, joined +0.0210, shuffled join +0.0801, W with the true spot +0.0166; off: +0.0161, +0.0196, +0.0197, +0.0165
+      joined   C_on +0.0574 [+0.0374, +0.0764]; C_off -0.0035 [-0.0145, +0.0080]; D +0.0608 [+0.0385, +0.0824]
+      shuffled C_on -0.0018 [-0.0101, +0.0073]; C_off -0.0037 [-0.0108, +0.0036]; D +0.0019 [-0.0053, +0.0095]
+      given    C_on +0.0617 [+0.0399, +0.0831]; C_off -0.0004 [-0.0065, +0.0060]; D +0.0621 [+0.0395, +0.0844]
+R4, THE READING: not read: a gate fails (mock; the rules would read: only with random batches: a faint local factor that the whole-brain code misses is learned by the code of the region that contains it (R3: not read: stage 298's sensitivity gate does not pass on this bank))
+
+Described, no verdict:
+   w, the spot's value: median read 0.28, codes at .40 or more 0
+   rn, the spot's value: median read 0.21, codes at .40 or more 0
+   rr, the spot's value: median read 1.00, codes at .40 or more 10
+   W joined with rn's code: codes 10, complete alone 0, complete joined 0, the spot held alone 0, the spot held joined 0
+   rn with the true brain value beside it: codes 10, the spot's own part held 0, median read -0.02
+   W joined with rr's code: codes 10, complete alone 0, complete joined 10, the spot held alone 0, the spot held joined 10
+   rr with the true brain value beside it: codes 10, the spot's own part held 10, median read 1.00

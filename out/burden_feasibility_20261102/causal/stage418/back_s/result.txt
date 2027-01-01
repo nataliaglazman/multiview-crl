@@ -1,0 +1,20 @@
+{"people": 1552, "spots, smallest to largest": [2, 3, 7, 17, 40], "people by share of white matter needed": {"0.95": 1552, "0.9": 0, "0.85": 0, "0.8": 0, "0.75": 0}, "worst voxel": 0.0015959739685058594, "different places of 1 mm": 17273, "all spots": 17846}
+people 1121+431; correlation with brain volume -0.040; shuffled, highest 0.005
+local 512: THE DRAW CANNOT TELL; T1 -0.007 [-0.021, -0.003], FLAIR +0.164 [+0.100, +0.221]
+     minus plain patterns 512: T1 -0.002 [-0.005, +0.001], FLAIR +0.164 [+0.103, +0.223]
+     minus three levels 512: T1 -0.002 [-0.005, +0.001], FLAIR +0.149 [+0.090, +0.205]
+three levels 384 + local 128: THE DRAW CANNOT TELL; T1 -0.004 [-0.017, -0.002], FLAIR +0.055 [+0.019, +0.084]
+     minus plain patterns 512: T1 +0.000 [-0.001, +0.001], FLAIR +0.055 [+0.024, +0.086]
+     minus three levels 512: T1 +0.001 [-0.001, +0.002], FLAIR +0.041 [+0.015, +0.068]
+local 128: T1 -0.003, FLAIR 0.034
+local 512: T1 -0.007, FLAIR 0.164
+one layer s1: T1 -0.004, FLAIR 0.005
+one layer s2: T1 -0.004, FLAIR 0.003
+one layer s3: T1 -0.005, FLAIR 0.005
+plain patterns 512: T1 -0.005, FLAIR -0.000
+scan, labels: T1 -0.006, FLAIR 0.002
+seven maps, labels: T1 -0.005, FLAIR 0.207
+simple 128: T1 -0.004, FLAIR 0.104
+three levels, predict other 512: T1 -0.008, FLAIR 0.009
+three levels 384 + local 128: T1 -0.004, FLAIR 0.055
+three levels 512: T1 -0.005, FLAIR 0.014

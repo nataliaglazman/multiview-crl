@@ -1,0 +1,70 @@
+GATES (gate 1 is in sim331.txt)
+  2. reads repeat the saved ones within 3.3e-14, 982 people, 272 held out: passes
+  3. measured values score 0.934 (at least 0.8): passes
+  4. useless code scores 0.007 (at most 0.1): passes
+  5. causal-learn, one graph at a time: 5200 graphs, 0 differ, scores within 3.3e-13: passes
+
+THE VERDICTS, both scans side by side
+  Rule A, contrastive minus autoencoder: +0.013 [-0.037, +0.062]; seed pairs -0.017 to +0.032: NO CLEAR DIFFERENCE
+  Rule B, regions minus contrastive: +0.054 [+0.002, +0.106]; seed pairs +0.042 to +0.073: BETTER GRAPH
+
+Described: one scan (T1 and FLAIR averaged)
+  Rule A, contrastive minus autoencoder: +0.124 [+0.086, +0.163]; seed pairs +0.104 to +0.142: better graph
+  Rule B, regions minus contrastive: +0.035 [-0.013, +0.083]; seed pairs +0.008 to +0.058: no clear difference
+
+  T1 alone
+  Rule A, contrastive minus autoencoder: +0.155 [+0.103, +0.206]; seed pairs +0.115 to +0.185: better graph
+  Rule B, regions minus contrastive: +0.024 [-0.033, +0.081]; seed pairs -0.001 to +0.052: no clear difference
+
+  FLAIR alone
+  Rule A, contrastive minus autoencoder: +0.094 [+0.046, +0.142]; seed pairs +0.070 to +0.119: better graph
+  Rule B, regions minus contrastive: +0.046 [-0.011, +0.103]; seed pairs +0.014 to +0.064: no clear difference
+
+SCORES, both scans: brain-to-table links (seeds) | links found of 2, false links | all known links
+  autoencoder                  0.550 [0.484, 0.615] (0.534, 0.541, 0.573) | 0.92, 0.11 | 0.869 [0.854, 0.883]
+  contrastive                  0.562 [0.498, 0.627] (0.567, 0.557, 0.564) | 0.96, 0.15 | 0.870 [0.855, 0.884]
+  regions                      0.616 [0.555, 0.678] (0.610, 0.609, 0.630) | 1.05, 0.12 | 0.880 [0.867, 0.894]
+  measured values              0.934 [0.912, 0.956] (0.934) | 1.88, 0.14 | 0.949 [0.940, 0.958]
+  useless code                 0.007 [-0.005, 0.020] (0.007, 0.004, 0.011) | 0.01, 0.14 | 0.783 [0.773, 0.793]
+  plain, whole                 0.511 [0.436, 0.586] (0.511) | 0.83, 0.07 | 0.863 [0.848, 0.879]
+  plain, whole, equal sizes    0.532 [0.454, 0.611] (0.532) | 0.90, 0.14 | 0.865 [0.848, 0.882]
+  plain, regions               0.527 [0.456, 0.599] (0.527) | 0.88, 0.09 | 0.866 [0.851, 0.880]
+  plain, regions, equal sizes  0.522 [0.456, 0.587] (0.522) | 0.89, 0.15 | 0.862 [0.848, 0.877]
+  plain, 64 patterns           0.506 [0.438, 0.574] (0.506) | 0.84, 0.13 | 0.861 [0.845, 0.876]
+
+Scores, one scan: brain-to-table links (seeds) | links found of 2, false links | all known links
+  autoencoder                  0.430 [0.374, 0.485] (0.428, 0.418, 0.442) | 0.70, 0.11 | 0.848 [0.836, 0.860]
+  contrastive                  0.554 [0.495, 0.613] (0.560, 0.546, 0.556) | 0.93, 0.13 | 0.868 [0.855, 0.882]
+  regions                      0.589 [0.533, 0.645] (0.595, 0.568, 0.603) | 1.00, 0.11 | 0.876 [0.863, 0.889]
+  plain, whole                 0.386 [0.329, 0.443] (0.386) | 0.61, 0.10 | 0.841 [0.828, 0.854]
+  plain, whole, equal sizes    0.453 [0.389, 0.516] (0.453) | 0.75, 0.19 | 0.848 [0.834, 0.863]
+  plain, regions               0.397 [0.343, 0.452] (0.397) | 0.64, 0.10 | 0.844 [0.831, 0.857]
+  plain, regions, equal sizes  0.384 [0.333, 0.435] (0.384) | 0.62, 0.11 | 0.842 [0.830, 0.854]
+  plain, 64 patterns           0.351 [0.299, 0.403] (0.351) | 0.56, 0.11 | 0.836 [0.823, 0.849]
+
+Whose link is found, both: grey matter | ventricle | lesion load | hippocampus | entorhinal thickness | thalamus | frontal area
+  autoencoder                  0.43 0.85 0.83 0.19 0.11 0.29 0.50   read (R2) 0.52 0.87 0.59 0.37 0.20 0.39 0.33
+  contrastive                  0.46 0.87 0.87 0.26 0.21 0.31 0.36   read (R2) 0.54 0.86 0.63 0.43 0.26 0.43 0.26
+  regions                      0.47 0.86 0.87 0.28 0.09 0.46 0.63   read (R2) 0.61 0.85 0.68 0.49 0.20 0.50 0.40
+  measured values              0.83 0.96 0.98 0.91 0.98 0.91 0.97   read (R2) 1.00 1.00 1.00 1.00 1.00 1.00 1.00
+  useless code                 0.00 0.00 0.01 0.00 0.00 0.01 0.02   read (R2) -0.02 -0.01 -0.01 -0.02 -0.00 -0.02 -0.01
+  plain, whole                 0.38 0.85 0.80 0.11 0.07 0.31 0.38   read (R2) 0.49 0.86 0.62 0.35 0.18 0.39 0.29
+  plain, whole, equal sizes    0.51 0.86 0.72 0.13 0.20 0.22 0.50   read (R2) 0.45 0.83 0.49 0.27 0.19 0.32 0.24
+  plain, regions               0.39 0.86 0.85 0.11 0.12 0.29 0.43   read (R2) 0.48 0.85 0.61 0.34 0.19 0.37 0.29
+  plain, regions, equal sizes  0.43 0.86 0.83 0.07 0.07 0.29 0.52   read (R2) 0.47 0.83 0.59 0.33 0.17 0.35 0.30
+  plain, 64 patterns           0.24 0.85 0.83 0.20 0.08 0.28 0.39   read (R2) 0.44 0.83 0.63 0.35 0.17 0.36 0.27
+
+Whose link is found, one scan: grey matter | ventricle | lesion load | hippocampus | entorhinal thickness | thalamus | frontal area
+  autoencoder                  0.39 0.81 0.43 0.12 0.09 0.22 0.38   read (R2) 0.46 0.85 0.38 0.35 0.18 0.38 0.26
+  contrastive                  0.46 0.88 0.78 0.18 0.25 0.31 0.40   read (R2) 0.58 0.86 0.55 0.44 0.28 0.43 0.30
+  regions                      0.39 0.83 0.86 0.25 0.10 0.43 0.62   read (R2) 0.57 0.83 0.65 0.48 0.21 0.49 0.38
+  plain, whole                 0.31 0.85 0.40 0.06 0.04 0.19 0.29   read (R2) 0.45 0.83 0.41 0.32 0.16 0.37 0.24
+  plain, whole, equal sizes    0.46 0.85 0.48 0.08 0.15 0.28 0.35   read (R2) 0.40 0.81 0.37 0.25 0.14 0.32 0.21
+  plain, regions               0.32 0.85 0.42 0.11 0.07 0.20 0.27   read (R2) 0.42 0.83 0.39 0.32 0.15 0.35 0.22
+  plain, regions, equal sizes  0.29 0.83 0.42 0.04 0.05 0.19 0.34   read (R2) 0.41 0.80 0.38 0.31 0.15 0.35 0.24
+  plain, 64 patterns           0.22 0.82 0.39 0.05 0.02 0.20 0.25   read (R2) 0.39 0.80 0.37 0.31 0.14 0.36 0.20
+200 other picks, both, contrastive minus autoencoder: +0.018 on average (5% to 95%: -0.032 to +0.061), ahead in 75%, by 0.05 or more in 12%, behind by that in 1%
+200 other picks, both, regions minus contrastive: +0.063 on average (5% to 95%: +0.011 to +0.114), ahead in 97%, by 0.05 or more in 63%, behind by that in 0%
+200 other picks, one scan, contrastive minus autoencoder: +0.110 on average (5% to 95%: +0.068 to +0.148), ahead in 100%, by 0.05 or more in 100%, behind by that in 0%
+200 other picks, one scan, regions minus contrastive: +0.038 on average (5% to 95%: -0.009 to +0.084), ahead in 92%, by 0.05 or more in 32%, behind by that in 0%
+Most alike of the seven measured values: grey matter and thalamus, r = 0.59

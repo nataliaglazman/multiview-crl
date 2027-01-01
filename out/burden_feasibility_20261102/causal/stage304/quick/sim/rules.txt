@@ -1,0 +1,35 @@
+Gate: passes (largest gap 5.4e-09, 830 estimates)
+Adjusting for nothing in the image 0.599; for the true factors -0.005
+ 8 units, T1   : bias autoencoder 0.191 [0.185 to 0.197], contrastive 0.090 [0.065 to 0.156]; gap +0.102 [+0.081, +0.119]
+ 8 units, FLAIR: bias autoencoder 0.213 [0.203 to 0.228], contrastive 0.084 [0.049 to 0.164]; gap +0.130 [+0.105, +0.151]
+ 8 units, both : bias autoencoder 0.156 [0.149 to 0.162], contrastive 0.075 [0.043 to 0.148]; gap +0.081 [+0.059, +0.100]
+          share of the one-scan gap left with both scans: 0.70
+10 units, T1   : bias autoencoder 0.185 [0.178 to 0.199], contrastive 0.080 [0.058 to 0.105]; gap +0.105 [+0.095, +0.115]
+10 units, FLAIR: bias autoencoder 0.201 [0.184 to 0.223], contrastive 0.073 [0.056 to 0.099]; gap +0.128 [+0.116, +0.139]
+10 units, both : bias autoencoder 0.143 [0.129 to 0.154], contrastive 0.064 [0.047 to 0.089]; gap +0.079 [+0.068, +0.089]
+          share of the one-scan gap left with both scans: 0.68
+16 units, T1   : bias autoencoder 0.173 [0.160 to 0.180], contrastive 0.083 [0.072 to 0.105]; gap +0.090 [+0.077, +0.101]
+16 units, FLAIR: bias autoencoder 0.180 [0.162 to 0.189], contrastive 0.069 [0.058 to 0.076]; gap +0.111 [+0.101, +0.121]
+16 units, both : bias autoencoder 0.133 [0.114 to 0.146], contrastive 0.067 [0.057 to 0.078]; gap +0.066 [+0.053, +0.078]
+          share of the one-scan gap left with both scans: 0.65
+Rule: THE LEAD SURVIVES BOTH SCANS
+
+Own parts (kernel readout, median over codes; largest gap to stage 135 1.5e-12)
+   8 T1    autoencoder brain 0.96  ventricle 0.78  burden -0.04  thickness 0.31  temporal 0.64  lr 0.91  sulcal 0.15 | directions below .40: median 3; codes with none 0 of 10
+   8 T1    contrastive brain 0.98  ventricle 0.87  burden 0.63  thickness 0.85  temporal 0.92  lr 0.93  sulcal 0.76 | directions below .40: median 0; codes with none 6 of 10
+   8 FLAIR autoencoder brain 0.95  ventricle 0.12  burden -0.02  thickness 0.36  temporal 0.58  lr 0.90  sulcal 0.45 | directions below .40: median 3; codes with none 0 of 10
+   8 FLAIR contrastive brain 0.98  ventricle 0.81  burden 0.62  thickness 0.85  temporal 0.91  lr 0.93  sulcal 0.80 | directions below .40: median 0; codes with none 6 of 10
+   8 both  autoencoder brain 0.97  ventricle 0.77  burden -0.06  thickness 0.47  temporal 0.72  lr 0.92  sulcal 0.50 | directions below .40: median 2; codes with none 0 of 10
+   8 both  contrastive brain 0.99  ventricle 0.89  burden 0.67  thickness 0.88  temporal 0.93  lr 0.94  sulcal 0.85 | directions below .40: median 0; codes with none 6 of 10
+  10 T1    autoencoder brain 0.96  ventricle 0.79  burden -0.05  thickness 0.33  temporal 0.65  lr 0.91  sulcal 0.13 | directions below .40: median 3; codes with none 0 of 10
+  10 T1    contrastive brain 0.98  ventricle 0.89  burden 0.65  thickness 0.83  temporal 0.91  lr 0.94  sulcal 0.78 | directions below .40: median 0; codes with none 10 of 10
+  10 FLAIR autoencoder brain 0.95  ventricle 0.13  burden -0.02  thickness 0.35  temporal 0.60  lr 0.90  sulcal 0.50 | directions below .40: median 3; codes with none 0 of 10
+  10 FLAIR contrastive brain 0.98  ventricle 0.82  burden 0.65  thickness 0.84  temporal 0.90  lr 0.94  sulcal 0.83 | directions below .40: median 0; codes with none 10 of 10
+  10 both  autoencoder brain 0.97  ventricle 0.78  burden -0.04  thickness 0.45  temporal 0.72  lr 0.92  sulcal 0.54 | directions below .40: median 2; codes with none 0 of 10
+  10 both  contrastive brain 0.99  ventricle 0.89  burden 0.67  thickness 0.87  temporal 0.93  lr 0.95  sulcal 0.86 | directions below .40: median 0; codes with none 10 of 10
+  16 T1    autoencoder brain 0.96  ventricle 0.79  burden -0.08  thickness 0.48  temporal 0.70  lr 0.91  sulcal 0.17 | directions below .40: median 3; codes with none 0 of 5
+  16 T1    contrastive brain 0.98  ventricle 0.89  burden 0.66  thickness 0.85  temporal 0.91  lr 0.93  sulcal 0.79 | directions below .40: median 0; codes with none 5 of 5
+  16 FLAIR autoencoder brain 0.95  ventricle 0.18  burden -0.03  thickness 0.39  temporal 0.65  lr 0.90  sulcal 0.54 | directions below .40: median 3; codes with none 0 of 5
+  16 FLAIR contrastive brain 0.98  ventricle 0.82  burden 0.67  thickness 0.85  temporal 0.91  lr 0.94  sulcal 0.83 | directions below .40: median 0; codes with none 5 of 5
+  16 both  autoencoder brain 0.97  ventricle 0.78  burden -0.03  thickness 0.53  temporal 0.77  lr 0.92  sulcal 0.58 | directions below .40: median 2; codes with none 0 of 5
+  16 both  contrastive brain 0.98  ventricle 0.90  burden 0.71  thickness 0.88  temporal 0.93  lr 0.95  sulcal 0.87 | directions below .40: median 0; codes with none 5 of 5

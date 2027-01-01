@@ -1,0 +1,76 @@
+RULE: HOLDS WITH A FITTED READER: L2 minus usual, full moves, reader fitted on moved scans +0.034 [+0.026, +0.043]; the style job's readings come back within 1.4e-06
+as they lie, reader on as they lie
+  L2 (3): R2 0.320
+  usual (3): R2 0.266
+  autoencoder (3): R2 0.247
+  attempt 24 (1): R2 0.293
+  attempt 25 (1): R2 0.319
+  task without the match (1): R2 0.299
+  autoencoder with the task (1): R2 0.311
+  L2 minus usual (3): R2 +0.055 [+0.045, +0.065]
+  attempt 24 minus usual (1): R2 +0.025 [+0.016, +0.035]
+  attempt 24 minus L2 (1): R2 -0.030 [-0.039, -0.021]
+  L2 minus autoencoder (3): R2 +0.073 [+0.059, +0.086]
+  usual minus autoencoder (3): R2 +0.018 [+0.006, +0.029]
+  autoencoder with the task minus autoencoder (1): R2 +0.056 [+0.043, +0.070]
+  L2 minus autoencoder with the task (1): R2 +0.012 [+0.006, +0.018]
+half moves, reader on as they lie
+  L2 (3): R2 0.244
+  usual (3): R2 0.261
+  autoencoder (3): R2 0.247
+  attempt 24 (1): R2 0.288
+  attempt 25 (1): R2 0.260
+  task without the match (1): R2 0.183
+  autoencoder with the task (1): R2 0.249
+  L2 minus usual (3): R2 -0.018 [-0.042, +0.004]
+  attempt 24 minus usual (1): R2 +0.024 [+0.016, +0.035]
+  attempt 24 minus L2 (1): R2 +0.043 [+0.024, +0.067]
+  L2 minus autoencoder (3): R2 -0.004 [-0.029, +0.017]
+  usual minus autoencoder (3): R2 +0.014 [+0.003, +0.024]
+  autoencoder with the task minus autoencoder (1): R2 -0.006 [-0.026, +0.009]
+  L2 minus autoencoder with the task (1): R2 -0.004 [-0.013, +0.004]
+full moves, reader on as they lie
+  L2 (3): R2 0.235
+  usual (3): R2 0.257
+  autoencoder (3): R2 0.242
+  attempt 24 (1): R2 0.282
+  attempt 25 (1): R2 0.250
+  task without the match (1): R2 0.171
+  autoencoder with the task (1): R2 0.237
+  L2 minus usual (3): R2 -0.023 [-0.047, -0.000]
+  attempt 24 minus usual (1): R2 +0.022 [+0.015, +0.032]
+  attempt 24 minus L2 (1): R2 +0.047 [+0.026, +0.073]
+  L2 minus autoencoder (3): R2 -0.008 [-0.035, +0.015]
+  usual minus autoencoder (3): R2 +0.015 [+0.004, +0.026]
+  autoencoder with the task minus autoencoder (1): R2 -0.011 [-0.033, +0.006]
+  L2 minus autoencoder with the task (1): R2 -0.002 [-0.011, +0.005]
+half moves, reader on half moves
+  L2 (3): R2 0.311
+  usual (3): R2 0.264
+  autoencoder (3): R2 0.247
+  attempt 24 (1): R2 0.291
+  attempt 25 (1): R2 0.309
+  task without the match (1): R2 0.283
+  autoencoder with the task (1): R2 0.301
+  L2 minus usual (3): R2 +0.047 [+0.035, +0.058]
+  attempt 24 minus usual (1): R2 +0.025 [+0.016, +0.035]
+  attempt 24 minus L2 (1): R2 -0.022 [-0.032, -0.011]
+  L2 minus autoencoder (3): R2 +0.064 [+0.050, +0.077]
+  usual minus autoencoder (3): R2 +0.017 [+0.006, +0.028]
+  autoencoder with the task minus autoencoder (1): R2 +0.047 [+0.033, +0.061]
+  L2 minus autoencoder with the task (1): R2 +0.012 [+0.005, +0.020]
+full moves, reader on full moves
+  L2 (3): R2 0.295
+  usual (3): R2 0.261
+  autoencoder (3): R2 0.242
+  attempt 24 (1): R2 0.285
+  attempt 25 (1): R2 0.293
+  task without the match (1): R2 0.264
+  autoencoder with the task (1): R2 0.283
+  L2 minus usual (3): R2 +0.034 [+0.026, +0.043]
+  attempt 24 minus usual (1): R2 +0.023 [+0.015, +0.034]
+  attempt 24 minus L2 (1): R2 -0.010 [-0.018, +0.000]
+  L2 minus autoencoder (3): R2 +0.053 [+0.040, +0.066]
+  usual minus autoencoder (3): R2 +0.019 [+0.007, +0.030]
+  autoencoder with the task minus autoencoder (1): R2 +0.035 [+0.021, +0.051]
+  L2 minus autoencoder with the task (1): R2 +0.012 [+0.006, +0.019]

@@ -1,0 +1,5 @@
+
+---
+
+**Amendment, 29 December 2026, 00:09 GMT (repair of a check; no result of either job was read; the coordinator's yes: relay of 00:08 GMT).** RULES_K.md's job stopped because stage 415's bias did not come out again (.152 apart) although its readings did (5e-15). The cause is in the number it was compared with: `read384.joined` takes a set whose block name begins with "m" for a set with one scan type, and stage 415's blocks are called me42, me1 and me2, so its bias was computed from T1 alone. Shown: the readings saved inside stage 415's bias files equal the T1-alone readings of the same networks within 4e-15.
+The check now compares like with like: this stage's bias of stage 415's three networks from T1 alone must equal stage 415's within the same .0005. Wherever stage 415's codes are compared here, their bias is the one from both scans, computed in this job. No block of these two jobs has a name that begins with "m", the only special case in the shared code. Questions, sets, lines and words are the same.

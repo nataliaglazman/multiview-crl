@@ -1,0 +1,46 @@
+# Stage 418, attempt L: the code must also say the local detail. Uses graphics cards. Written before any of it was run and before RULES_LOCAL.md's results were read.
+
+Asked for by the project's coordinator (relays of 28 Dec 2026, 23:02 to 23:14 GMT), within Natalia's 30 GPU hours for the faint factors (typed in this session, 28 Dec, about 20:42 GMT). Known when this was written: on the coordinator's made-up brains one code of 256 numbers reads seven factors, faint sizes and lesion load at .581, .591, .114 with the match only and at .709, .698, .487 with this aim added (a network trained with labels: .725, .713, .523); with small matches and the aim .658 on the seven. On ADNI: stage 415's seed 42 reads the 253 measures at .311, the usual contrastive network (stage 333) lower. Not known: whether local detail helps on ADNI at all.
+
+1. **The aim.** For each of the 1,121 training people, 256 numbers: the 128 loudest local-detail patterns of the T1 scan and the 128 of the FLAIR scan (RULES_LOCAL.md's seven maps), from the unmoved scans, each at mean 0 and spread 1 over the training people. No labels. One straight-line layer a scan type reads them off that scan's 512 numbers (standardised over the batch, as for the match). Loss: mean squared error over the 256, T1's and FLAIR's added. The layers start at 0, so the term starts at about 1 + 1; weight 4, so 8 beside the 6.9 at which the whole-brain match starts (both directions added, 2 ln 32). The layers are thrown away; the code stays 512 numbers a scan.
+   **How many patterns (the coordinator's relay of 23:32 GMT, written here before RULES_LOCAL.md's results were read).** If in that job the 512 loudest local-detail patterns alone, without a network, read the 253 measures better than the 128 loudest by .02 or more in R2 (both scans), the aim takes 256 a scan instead of 128 (512 numbers in all). Otherwise 128. The number is in `patterns.txt`, written from that job's result and frozen with the code. Nothing else changes with it.
+
+2. **Networks.** Stage 415's trainer and small matches byte for byte (warm.py f08825ef319e, local415.py 97ef4359c192), with the aim put beside the small matches from outside (aim418.py); with the aim's weight at 0 it trains the same network as stage 415 (made-up scans, 500 steps: weights within 2e-07; only biases that the next layer takes out again drift). Network, people, scans (`bank_n4_96`, as they are), moves (T1 and FLAIR apart, up to 1.5 voxels and 3 degrees), look-alike batches, learning rate, 20,000 steps: stage 415's. The aim's layers share the small matches' limit on the size of a step's gradient.
+
+| arm | trained on | its base |
+|---|---|---|
+| L1 | whole-brain match + 256 small matches (weight 4) + aim | stage 415, seed 42 |
+| L2 | whole-brain match + aim | stage 333's contrastive network, seed 42 |
+| L3, only if L1 or L2 helps | as the better one, with 256 plain patterns of the scans as they are as targets | the control |
+| L4, the backup, with rules of its own before it is sent | as the better of L1 and L2, with people mixed (i-Mix, as in stage 201: one scan type a step, match and aim mixed with the same share) | |
+| L5, later, described | as L1, each code says only the OTHER scan's 128 numbers | |
+
+L1 and L2 at seed 42 are equal partners, each judged against its own base. L3 for L2 would need its own arm; if it is L2 that helps, that arm is written and rehearsed first.
+
+3. **Launch rule (the coordinator's).** L1 and L2 start only if, in RULES_LOCAL.md's job, local 128 beside the contrastive code raises R2 of the 253 measures by .01 or more over 128 plain patterns beside it. **Second way in:** if all three of that job's ruled questions say no, but the 512 local-detail patterns alone read the 253 measures better than the contrastive code by .02 or more in R2, L2 alone starts, with 256 patterns a scan, and the coordinator is told. Otherwise nothing is sent and the coordinator is told. They wait behind the other threads' graphics-card jobs.
+
+4. **Ruled, for L1 and for L2.** R2 of the 253 whole measures, both scans side by side, last step, the 272 people no network saw, families alike (stage 415's reader), minus the base's, 1,000 resamples of people. **HELPS if .015 or more and the interval lies above 0.** DOES NOT HELP if below .015. CAN'T TELL if .015 or more but the interval holds 0. Two arms, two chances. One seed each: copies of one network differ by about .003 to .008 (standard deviation), which the interval doesn't hold. An arm that HELPS gets seeds 1 and 2 and is judged on all three pairs, with seeds 1 and 2 alone beside it, and then has to hold in people that none of these tests has seen before it is called a fix.
+   Second: the bias left, usual adjustment, .02 less than the base's, words as in RULES_D2.md.
+
+5. **Described.** Against the base's code with the 128 local-detail numbers beside it (the way without a graphics card) and with 128 plain patterns; lesion load (ST128SV; UC Davis's volume from FLAIR); own variation, the faint third, tissue groups, T1 and FLAIR alone; how well the scanner can be told, as in RULES_LOCAL.md; the match in new people; the aim's error over training; every 2,000 steps, the reading and the match in new people.
+   **Earlier steps (the coordinator's relay of 23:30 GMT).** On its made-up brains three times longer training with the aim cost reading (.709 to .666) and matching in new people (.99 to .95): learning by heart. So the codes of everybody are saved at every evaluation, each 2,000 steps, where the base runs are evaluated too. The last step is the ruled one. If an earlier step reads better at seed 42, the rules for seeds 1 and 2 name that step before they are trained; picked on these people, it then has to be judged on seeds 1 and 2 alone.
+
+6. **Stopping.** A run ends if a loss is not finite, or if at step 2,500 the right partner among 32 validation people is found less than half the time; then the coordinator is told. A run that breaks off for another reason goes on from its last save.
+
+7. **Gates.** Each run's settings are its base's but for its name and the aim; its held-out loss before training is the base's within .002; 17 evaluations; all finite; the targets are of the bank's training people, in its order, and unchanged since they were made. In the reading, the bases give their known readings within .0001.
+
+8. **Cost.** Each card is stopped for good at 80 minutes over all its starts. L1 and L2: about 1.6, at most 2.7 GPU hours.
+
+9. **What cannot be concluded.** The aim's numbers are made by hand from the scans; a gain says that the network can be made to hold them, not that contrastive learning finds them. The numbers also carry the scanner's noise and sharpness. The same aim may help an autoencoder as much. These are the study's test people, read before; a gain is to be confirmed on others.
+
+---
+
+**Amendment, 29 December 2026, 00:30 GMT: which step counts (the coordinator's relay of 00:22 GMT). Written before any network of this attempt was trained and before RULES_LOCAL.md's results were read. It takes the place of "Earlier steps" in point 5 and of "last step" in point 4.** Reason: on the coordinator's made-up brains the network with the aim learns the training people by heart (.71 after 4,000 steps, .67 after 12,000); its match loss in held-out people rises after step 2,000, the aim's after step 3,000.
+- **Saved:** steps 1,250, 2,500 and then every 2,500 to 20,000. The trainer evaluates and keeps its weights every 1,250 steps instead of every 2,000. That doesn't change the training (made-up scans: the same run evaluated at other steps ends with the same weights; gap in frozen_at.txt).
+- **The step that counts** is the saved step with the lowest sum of two held-out losses, on unmoved scans, no label used: the whole-brain match (batches of 32, both directions added) + 4 x (the aim's error for T1 + for FLAIR), with the training weights and the layers saved at that step. The small matches' own loss is not in the sum.
+- **On whom:** the 159 of the 431 people outside training who are NOT among the 272 whose measures are read. The trainer's own validation split won't do: some of the 272 are in it. Twenty random orders in batches of 32, the same for every step and network. The match loss worked out this way on the trainer's own batches has to be the trainer's within .002, or the job stops.
+- **Ruled (point 4), R2 and bias, at the step that counts.** The last step and all others are described, and so are both held-out curves.
+- **Bases as they are, at their last step.** Beside them, described: the same base at the step where stage 333's run had its lowest held-out loss (seed 42: 14,000; 1: 12,000; 2: 6,000; the codes were saved then). A step that is chosen can favour the arm over a base at its last step. So if an arm HELPS, a base trained again with the same saves and the same rule (its match loss alone) is part of the confirmation, before anything is called a fix.
+- Only 159 people choose the step, so it can be off by a save or two. The curves are shown.
+- The settings of the reader are chosen inside the people it is fitted on (982 people, five folds), as before. None of the 159 is among them.
+- Rule 6 looks at step 2,500 now, because step 2,000 isn't evaluated any more.

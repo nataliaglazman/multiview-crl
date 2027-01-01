@@ -1,0 +1,10 @@
+O_on 0.097
+all 80: slope through 0, slope, intercept, r 0.1006 0.0935 0.0042 0.993 mean miss of the rule 0.0028 largest 0.0097
+h 9 unread share 0.162 bias removed by the true spot 0.0191 rule says 0.0157
+h 11 unread share 0.154 bias removed by the true spot 0.018 rule says 0.0149
+l 9 unread share 0.725 bias removed by the true spot 0.0727 rule says 0.0703
+l 11 unread share 0.58 bias removed by the true spot 0.0583 rule says 0.0562
+9 T1 D seen 0.0547 rule says 0.0557
+9 FLAIR D seen 0.0533 rule says 0.0534
+11 T1 D seen 0.0413 rule says 0.042
+11 FLAIR D seen 0.0393 rule says 0.0406

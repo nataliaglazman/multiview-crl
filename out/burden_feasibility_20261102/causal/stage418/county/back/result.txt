@@ -1,0 +1,9 @@
+regions, site average out: 31 (32, 32, 29)
+regions + local 512, site average out: 48 (48, 45, 47)
+regions + SimCLR 512, site average out: 78 (78, 75, 76)
+SimCLR 512, site average out: 57
+SimCLR uncut, site average out: 58
+SimCLR 512 + local 512, site average out: 70
+autoencoder, site average out: 11 (12, 12, 11)
+8 mm layer, contrastive 1 mm, site average out: 30 (31, 25, 30)
+8 mm layer, contrastive 1 mm, as it is: 46 (56, 43, 45)

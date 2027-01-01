@@ -1,0 +1,5 @@
+Stage 326, a preview of the estimate for the spot: the whole-brain code (11 units, look-alike batches, 50,000 steps) with 'pair' beside it. Not rule 4's verdict.
+  rule 4's wording for these numbers: repaired
+  T1: bias with the whole-brain code +0.226, with the regions beside it +0.062, with their people shuffled +0.272, with the true feature +0.138; removed of this feature's own bias +0.029 [+0.013, +0.046], shuffled +0.001 [-0.005, +0.006], the true feature +0.069
+  FLAIR: bias with the whole-brain code +0.219, with the regions beside it +0.059, with their people shuffled +0.264, with the true feature +0.133; removed of this feature's own bias +0.031 [+0.014, +0.048], shuffled +0.001 [-0.004, +0.006], the true feature +0.068
+  bias with all eight true factors -0.007, without the spot +0.060; stage 298's check passes: True

@@ -1,0 +1,18 @@
+Stage 333, checks on made-up scans and codes, 24 Dec 00:34 (no real person; nothing on the cluster).
+
+test_whole333.py (4 tests): the scans kept in memory equal the trainer's own on every row asked for; another name, moves or trainer is refused; the curve and the
+    repeat's numbers are read correctly and a wrong report is refused.
+mock333.sh train: R trained for 500 steps by stage 267's own trainer and loader, then job_train.sh, stopped by force and started again (deterministic algorithms):
+    resume lines 1; --jitter 1.5 --resume-every 10 
+    a third start changes nothing
+    refused
+    steps where moves of half the size break gate P: 50, 100, 150
+    S stops at 60 losses [19.604, 0.071, 0.009, 0.007] training loss {'first': 1.742, 'last': None}
+    MOCK TRAIN PASSES
+    So the repeat equals R in every printed loss and every weight, and a stopped and continued run equals an unbroken one with the trainer's own loader.
+test_score333.py units: UNITS PASS
+test_score333.py, two worlds from files to verdict: WORLD moves PASSES;WORLD scans PASSES;
+mock333.sh score (stopped after 5 of 19 reads, started again): second start: 5 reads from before, 14 made;SAME: 998 numbers;MOCK SCORE PASSES;
+mock333.sh wait: MOCK WAIT PASSES;started again: nothing submitted twice;MOCK WAIT failure PASSES;
+
+CHECKED whole333.py 6d8974e37ec5 score333.py 811b1462a894 job_train.sh 4ac66cd417fe job_score.sh 36fdbe0aec28

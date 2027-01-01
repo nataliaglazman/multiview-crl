@@ -1,0 +1,20 @@
+described only, no rule; penalty chosen: left out; nothing adjusted 0.6563; above 0 in 'less bias': contrastive leaves less
+less bias; gentler; 2 mm, equally hard small matches in both: +0.0313 [+0.0290, +0.0335]; copies +0.0306 +0.0323 +0.0309
+less bias; gentler; 2 mm, does the whole-brain T1-FLAIR match add to small matches: -0.0016 [-0.0028, -0.0004]; copies -0.0019 -0.0016 -0.0014
+less bias; gentler; 2 mm, described only, small matches alone minus the autoencoder: +0.0329 [+0.0306, +0.0351]; copies +0.0325 +0.0339 +0.0322
+less bias; usual; 2 mm, equally hard small matches in both: +0.0240 [+0.0226, +0.0255]; copies +0.0235 +0.0249 +0.0236
+less bias; usual; 2 mm, does the whole-brain T1-FLAIR match add to small matches: +0.0051 [+0.0043, +0.0060]; copies +0.0048 +0.0049 +0.0057
+less bias; usual; 2 mm, described only, small matches alone minus the autoencoder: +0.0189 [+0.0173, +0.0203]; copies +0.0187 +0.0200 +0.0179
+bias; gentler; contrastive, one match + small matches (420): +0.3314 [+0.3254, +0.3383]; copies +0.3308 +0.3325 +0.3309
+bias; gentler; autoencoder, equally hard small matches (462): +0.3627 [+0.3562, +0.3697]; copies +0.3614 +0.3648 +0.3618
+bias; gentler; small matches only (462): +0.3298 [+0.3236, +0.3368]; copies +0.3290 +0.3309 +0.3296
+bias; gentler; autoencoder, easier small matches (420): +0.3399 [+0.3341, +0.3466]; copies +0.3399 +0.3400 +0.3397
+bias; usual; contrastive, one match + small matches (420): +0.4193 [+0.4126, +0.4269]; copies +0.4190 +0.4198 +0.4189
+bias; usual; autoencoder, equally hard small matches (462): +0.4433 [+0.4365, +0.4509]; copies +0.4425 +0.4447 +0.4426
+bias; usual; small matches only (462): +0.4244 [+0.4177, +0.4318]; copies +0.4238 +0.4247 +0.4247
+bias; usual; autoencoder, easier small matches (420): +0.4375 [+0.4310, +0.4449]; copies +0.4379 +0.4370 +0.4376
+halved of 146, gentler; contrastive, one match + small matches (420): 45 [45, 44, 46]
+halved of 146, gentler; autoencoder, equally hard small matches (462): 34 [37, 36, 34]
+halved of 146, gentler; small matches only (462): 45 [45, 45, 48]
+halved of 146, gentler; autoencoder, easier small matches (420): 45 [42, 46, 44]
+bias counted here for 6 codes, taken from stage 460 for 6

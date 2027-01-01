@@ -1,0 +1,208 @@
+== Stage 317: what explains the regional code's gain?
+gate R: passes (gates N and V passed when the codes were built)
+VERDICT: no single reading: see each table
+  whole (the gain is +0.044); what the regional code still reads beyond each explanation:
+    (a) many networks: unclear. 21 joined +0.030 [+0.017, +0.045] (not enough; wins back 31%); the line at sixteen +0.010 [-0.026, +0.047] (unclear; 77%)
+    (b) regions without training: not enough. Components a region: 16 +0.131 [+0.118, +0.145] (not enough; wins back -199%); 32 +0.113 [+0.099, +0.125] (not enough; wins back -156%); 64 +0.101 [+0.087, +0.113] (not enough; wins back -130%)
+  own (the gain is +0.050); what the regional code still reads beyond each explanation:
+    (a) many networks: not enough. 21 joined +0.037 [+0.020, +0.054] (not enough; wins back 26%); the line at sixteen +0.042 [+0.022, +0.068] (not enough; 16%)
+    (b) regions without training: not enough. Components a region: 16 +0.133 [+0.106, +0.159] (not enough; wins back -166%); 32 +0.112 [+0.088, +0.139] (not enough; wins back -124%); 64 +0.105 [+0.082, +0.128] (not enough; wins back -111%)
+-- whole table, all readable measures (192): held-out M
+   0.329  regional code (E's network in 16 regions); copies 0.328, 0.328, 0.330
+   0.285  whole-brain code (R_stop); copies 0.288, 0.276, 0.289
+   0.298  21 whole-brain networks joined
+   0.228  one 32-unit whole-brain network; copies 0.231, 0.228, 0.228
+   0.252  two of them joined; copies 0.244, 0.255, 0.253
+   0.264  three of them joined
+   0.216  region components, 16 x 32
+   0.197  region components, 16 x 16
+   0.227  region components, 16 x 64
+   0.196  whole-scan components, 512
+   0.319  regional code + region components (16 x 32); copies 0.319, 0.319, 0.320
+   0.319  sixteen 32-unit whole-brain networks, continued by a straight line in the logarithm
+   0.276  sixteen 32-unit whole-brain networks, continued by a curve that levels off
+   +0.030 [+0.017, +0.045]  regional code (E's network in 16 regions) minus 21 whole-brain networks joined
+   +0.113 [+0.099, +0.125]  regional code (E's network in 16 regions) minus region components, 16 x 32
+   +0.131 [+0.118, +0.145]  regional code (E's network in 16 regions) minus region components, 16 x 16
+   +0.101 [+0.087, +0.113]  regional code (E's network in 16 regions) minus region components, 16 x 64
+   +0.044 [+0.027, +0.060]  regional code (E's network in 16 regions) minus whole-brain code (R_stop)
+   +0.133 [+0.113, +0.149]  regional code (E's network in 16 regions) minus whole-scan components, 512
+   +0.014 [+0.008, +0.019]  21 whole-brain networks joined minus whole-brain code (R_stop)
+   -0.069 [-0.089, -0.047]  region components, 16 x 32 minus whole-brain code (R_stop)
+   +0.020 [+0.006, +0.031]  region components, 16 x 32 minus whole-scan components, 512
+   +0.089 [+0.060, +0.112]  whole-brain code (R_stop) minus whole-scan components, 512
+   -0.009 [-0.016, -0.003]  regional code + region components (16 x 32) minus regional code (E's network in 16 regions)
+   +0.103 [+0.093, +0.113]  regional code + region components (16 x 32) minus region components, 16 x 32
+-- whole table, medial temporal (11): held-out M
+   0.297  regional code (E's network in 16 regions); copies 0.301, 0.289, 0.300
+   0.290  whole-brain code (R_stop); copies 0.294, 0.275, 0.295
+   0.294  21 whole-brain networks joined
+   0.228  one 32-unit whole-brain network; copies 0.232, 0.233, 0.223
+   0.245  two of them joined; copies 0.249, 0.243, 0.244
+   0.254  three of them joined
+   0.198  region components, 16 x 32
+   0.174  region components, 16 x 16
+   0.200  region components, 16 x 64
+   0.165  whole-scan components, 512
+   0.286  regional code + region components (16 x 32); copies 0.288, 0.282, 0.289
+   0.293  sixteen 32-unit whole-brain networks, continued by a straight line in the logarithm
+   0.263  sixteen 32-unit whole-brain networks, continued by a curve that levels off
+   +0.004 [-0.021, +0.028]  regional code (E's network in 16 regions) minus 21 whole-brain networks joined
+   +0.100 [+0.067, +0.127]  regional code (E's network in 16 regions) minus region components, 16 x 32
+   +0.124 [+0.090, +0.153]  regional code (E's network in 16 regions) minus region components, 16 x 16
+   +0.097 [+0.066, +0.124]  regional code (E's network in 16 regions) minus region components, 16 x 64
+   +0.007 [-0.016, +0.031]  regional code (E's network in 16 regions) minus whole-brain code (R_stop)
+   +0.132 [+0.091, +0.167]  regional code (E's network in 16 regions) minus whole-scan components, 512
+   +0.004 [-0.005, +0.013]  21 whole-brain networks joined minus whole-brain code (R_stop)
+   -0.092 [-0.128, -0.052]  region components, 16 x 32 minus whole-brain code (R_stop)
+   +0.033 [+0.009, +0.054]  region components, 16 x 32 minus whole-scan components, 512
+   +0.125 [+0.076, +0.166]  whole-brain code (R_stop) minus whole-scan components, 512
+   -0.011 [-0.024, +0.003]  regional code + region components (16 x 32) minus regional code (E's network in 16 regions)
+   +0.088 [+0.067, +0.108]  regional code + region components (16 x 32) minus region components, 16 x 32
+-- whole table, deep grey (7): held-out M
+   0.318  regional code (E's network in 16 regions); copies 0.315, 0.310, 0.330
+   0.253  whole-brain code (R_stop); copies 0.265, 0.237, 0.254
+   0.256  21 whole-brain networks joined
+   0.207  one 32-unit whole-brain network; copies 0.203, 0.206, 0.206
+   0.205  two of them joined; copies 0.204, 0.211, 0.203
+   0.216  three of them joined
+   0.189  region components, 16 x 32
+   0.185  region components, 16 x 16
+   0.206  region components, 16 x 64
+   0.194  whole-scan components, 512
+   0.307  regional code + region components (16 x 32); copies 0.305, 0.307, 0.315
+   0.225  sixteen 32-unit whole-brain networks, continued by a straight line in the logarithm
+   0.214  sixteen 32-unit whole-brain networks, continued by a curve that levels off
+   +0.062 [+0.033, +0.091]  regional code (E's network in 16 regions) minus 21 whole-brain networks joined
+   +0.128 [+0.089, +0.167]  regional code (E's network in 16 regions) minus region components, 16 x 32
+   +0.133 [+0.094, +0.173]  regional code (E's network in 16 regions) minus region components, 16 x 16
+   +0.112 [+0.076, +0.149]  regional code (E's network in 16 regions) minus region components, 16 x 64
+   +0.065 [+0.036, +0.093]  regional code (E's network in 16 regions) minus whole-brain code (R_stop)
+   +0.124 [+0.079, +0.166]  regional code (E's network in 16 regions) minus whole-scan components, 512
+   +0.003 [-0.012, +0.018]  21 whole-brain networks joined minus whole-brain code (R_stop)
+   -0.063 [-0.101, -0.024]  region components, 16 x 32 minus whole-brain code (R_stop)
+   -0.005 [-0.026, +0.016]  region components, 16 x 32 minus whole-scan components, 512
+   +0.059 [+0.014, +0.104]  whole-brain code (R_stop) minus whole-scan components, 512
+   -0.011 [-0.025, +0.007]  regional code + region components (16 x 32) minus regional code (E's network in 16 regions)
+   +0.118 [+0.092, +0.146]  regional code + region components (16 x 32) minus region components, 16 x 32
+-- whole table, ventricles (6): held-out M
+   0.715  regional code (E's network in 16 regions); copies 0.717, 0.716, 0.714
+   0.702  whole-brain code (R_stop); copies 0.700, 0.707, 0.705
+   0.715  21 whole-brain networks joined
+   0.590  one 32-unit whole-brain network; copies 0.591, 0.579, 0.608
+   0.639  two of them joined; copies 0.619, 0.637, 0.641
+   0.653  three of them joined
+   0.593  region components, 16 x 32
+   0.575  region components, 16 x 16
+   0.611  region components, 16 x 64
+   0.581  whole-scan components, 512
+   0.718  regional code + region components (16 x 32); copies 0.716, 0.715, 0.720
+   0.754  sixteen 32-unit whole-brain networks, continued by a straight line in the logarithm
+   0.679  sixteen 32-unit whole-brain networks, continued by a curve that levels off
+   +0.000 [-0.013, +0.015]  regional code (E's network in 16 regions) minus 21 whole-brain networks joined
+   +0.122 [+0.076, +0.162]  regional code (E's network in 16 regions) minus region components, 16 x 32
+   +0.141 [+0.091, +0.183]  regional code (E's network in 16 regions) minus region components, 16 x 16
+   +0.104 [+0.058, +0.143]  regional code (E's network in 16 regions) minus region components, 16 x 64
+   +0.014 [-0.001, +0.029]  regional code (E's network in 16 regions) minus whole-brain code (R_stop)
+   +0.134 [+0.075, +0.178]  regional code (E's network in 16 regions) minus whole-scan components, 512
+   +0.013 [+0.005, +0.020]  21 whole-brain networks joined minus whole-brain code (R_stop)
+   -0.109 [-0.145, -0.064]  region components, 16 x 32 minus whole-brain code (R_stop)
+   +0.012 [-0.011, +0.031]  region components, 16 x 32 minus whole-scan components, 512
+   +0.120 [+0.064, +0.162]  whole-brain code (R_stop) minus whole-scan components, 512
+   +0.003 [-0.019, +0.030]  regional code + region components (16 x 32) minus regional code (E's network in 16 regions)
+   +0.125 [+0.102, +0.148]  regional code + region components (16 x 32) minus region components, 16 x 32
+-- own table, all readable measures (37): held-out M
+   0.283  regional code (E's network in 16 regions); copies 0.283, 0.281, 0.287
+   0.233  whole-brain code (R_stop); copies 0.238, 0.223, 0.238
+   0.246  21 whole-brain networks joined
+   0.159  one 32-unit whole-brain network; copies 0.158, 0.159, 0.161
+   0.180  two of them joined; copies 0.175, 0.179, 0.181
+   0.191  three of them joined
+   0.172  region components, 16 x 32
+   0.151  region components, 16 x 16
+   0.178  region components, 16 x 64
+   0.166  whole-scan components, 512
+   0.280  regional code + region components (16 x 32); copies 0.279, 0.276, 0.283
+   0.241  sixteen 32-unit whole-brain networks, continued by a straight line in the logarithm
+   0.203  sixteen 32-unit whole-brain networks, continued by a curve that levels off
+   +0.037 [+0.020, +0.054]  regional code (E's network in 16 regions) minus 21 whole-brain networks joined
+   +0.112 [+0.088, +0.139]  regional code (E's network in 16 regions) minus region components, 16 x 32
+   +0.133 [+0.106, +0.159]  regional code (E's network in 16 regions) minus region components, 16 x 16
+   +0.105 [+0.082, +0.128]  regional code (E's network in 16 regions) minus region components, 16 x 64
+   +0.050 [+0.034, +0.066]  regional code (E's network in 16 regions) minus whole-brain code (R_stop)
+   +0.117 [+0.091, +0.142]  regional code (E's network in 16 regions) minus whole-scan components, 512
+   +0.013 [+0.004, +0.021]  21 whole-brain networks joined minus whole-brain code (R_stop)
+   -0.062 [-0.089, -0.032]  region components, 16 x 32 minus whole-brain code (R_stop)
+   +0.005 [-0.006, +0.014]  region components, 16 x 32 minus whole-scan components, 512
+   +0.067 [+0.036, +0.094]  whole-brain code (R_stop) minus whole-scan components, 512
+   -0.003 [-0.019, +0.012]  regional code + region components (16 x 32) minus regional code (E's network in 16 regions)
+   +0.109 [+0.096, +0.122]  regional code + region components (16 x 32) minus region components, 16 x 32
+-- own table, deep grey (2): held-out M
+   0.187  regional code (E's network in 16 regions); copies 0.178, 0.187, 0.202
+   0.153  whole-brain code (R_stop); copies 0.153, 0.124, 0.157
+   0.142  21 whole-brain networks joined
+   0.071  one 32-unit whole-brain network; copies 0.077, 0.068, 0.070
+   0.079  two of them joined; copies 0.069, 0.079, 0.079
+   0.080  three of them joined
+   0.099  region components, 16 x 32
+   0.090  region components, 16 x 16
+   0.092  region components, 16 x 64
+   0.100  whole-scan components, 512
+   0.175  regional code + region components (16 x 32); copies 0.172, 0.175, 0.187
+   0.096  sixteen 32-unit whole-brain networks, continued by a straight line in the logarithm
+   0.085  sixteen 32-unit whole-brain networks, continued by a curve that levels off
+   +0.045 [+0.004, +0.088]  regional code (E's network in 16 regions) minus 21 whole-brain networks joined
+   +0.088 [+0.051, +0.127]  regional code (E's network in 16 regions) minus region components, 16 x 32
+   +0.097 [+0.057, +0.140]  regional code (E's network in 16 regions) minus region components, 16 x 16
+   +0.095 [+0.062, +0.131]  regional code (E's network in 16 regions) minus region components, 16 x 64
+   +0.034 [+0.001, +0.081]  regional code (E's network in 16 regions) minus whole-brain code (R_stop)
+   +0.087 [+0.048, +0.132]  regional code (E's network in 16 regions) minus whole-scan components, 512
+   -0.011 [-0.026, +0.012]  21 whole-brain networks joined minus whole-brain code (R_stop)
+   -0.054 [-0.101, +0.002]  region components, 16 x 32 minus whole-brain code (R_stop)
+   -0.001 [-0.026, +0.022]  region components, 16 x 32 minus whole-scan components, 512
+   +0.053 [-0.004, +0.104]  whole-brain code (R_stop) minus whole-scan components, 512
+   -0.012 [-0.033, +0.008]  regional code + region components (16 x 32) minus regional code (E's network in 16 regions)
+   +0.077 [+0.052, +0.102]  regional code + region components (16 x 32) minus region components, 16 x 32
+-- own table, ventricles (6): held-out M
+   0.471  regional code (E's network in 16 regions); copies 0.474, 0.460, 0.469
+   0.417  whole-brain code (R_stop); copies 0.419, 0.422, 0.415
+   0.443  21 whole-brain networks joined
+   0.327  one 32-unit whole-brain network; copies 0.326, 0.323, 0.343
+   0.354  two of them joined; copies 0.341, 0.351, 0.360
+   0.366  three of them joined
+   0.318  region components, 16 x 32
+   0.272  region components, 16 x 16
+   0.338  region components, 16 x 64
+   0.307  whole-scan components, 512
+   0.461  regional code + region components (16 x 32); copies 0.459, 0.454, 0.465
+   0.427  sixteen 32-unit whole-brain networks, continued by a straight line in the logarithm
+   0.380  sixteen 32-unit whole-brain networks, continued by a curve that levels off
+   +0.027 [+0.000, +0.052]  regional code (E's network in 16 regions) minus 21 whole-brain networks joined
+   +0.152 [+0.099, +0.203]  regional code (E's network in 16 regions) minus region components, 16 x 32
+   +0.199 [+0.142, +0.252]  regional code (E's network in 16 regions) minus region components, 16 x 16
+   +0.132 [+0.079, +0.180]  regional code (E's network in 16 regions) minus region components, 16 x 64
+   +0.054 [+0.022, +0.077]  regional code (E's network in 16 regions) minus whole-brain code (R_stop)
+   +0.164 [+0.103, +0.215]  regional code (E's network in 16 regions) minus whole-scan components, 512
+   +0.027 [+0.008, +0.039]  21 whole-brain networks joined minus whole-brain code (R_stop)
+   -0.099 [-0.156, -0.036]  region components, 16 x 32 minus whole-brain code (R_stop)
+   +0.011 [-0.012, +0.034]  region components, 16 x 32 minus whole-scan components, 512
+   +0.110 [+0.041, +0.168]  whole-brain code (R_stop) minus whole-scan components, 512
+   -0.010 [-0.036, +0.024]  regional code + region components (16 x 32) minus regional code (E's network in 16 regions)
+   +0.143 [+0.112, +0.177]  regional code + region components (16 x 32) minus region components, 16 x 32
+-- each region's 32 units alone: mean held-out R2 over the readable measures, whole and own
+   g00: 0.147, 0.057
+   g01: 0.124, 0.054
+   g02: 0.180, 0.146
+   g03: 0.146, 0.078
+   g04: 0.167, 0.063
+   g05: 0.152, 0.068
+   g06: 0.154, 0.063
+   g07: 0.145, 0.047
+   g08: 0.121, 0.044
+   g09: 0.153, 0.050
+   g10: 0.178, 0.073
+   g11: 0.133, 0.068
+   g12: 0.113, 0.045
+   g13: 0.146, 0.050
+   g14: 0.119, 0.072
+   g15: 0.125, 0.051

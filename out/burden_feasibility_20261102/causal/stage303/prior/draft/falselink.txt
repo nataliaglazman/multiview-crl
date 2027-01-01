@@ -1,0 +1,12 @@
+spot explains 10% of each clinical variable
+  unread share 0    : false link in 5% of studies (leftover correlation 0.025); when the two share nothing 5%
+  unread share 0.16 : false link in 12% of studies (leftover correlation 0.033); when the two share nothing 5%
+  unread share 0.58 : false link in 73% of studies (leftover correlation 0.081); when the two share nothing 6%
+  unread share 0.725: false link in 88% of studies (leftover correlation 0.099); when the two share nothing 5%
+  unread share 1    : false link in 98% of studies (leftover correlation 0.131); when the two share nothing 5%
+spot explains 25% of each clinical variable
+  unread share 0    : false link in 5% of studies (leftover correlation 0.025); when the two share nothing 5%
+  unread share 0.16 : false link in 64% of studies (leftover correlation 0.073); when the two share nothing 6%
+  unread share 0.58 : false link in 100% of studies (leftover correlation 0.220); when the two share nothing 5%
+  unread share 0.725: false link in 100% of studies (leftover correlation 0.261); when the two share nothing 5%
+  unread share 1    : false link in 100% of studies (leftover correlation 0.327); when the two share nothing 5%

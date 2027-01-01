@@ -1,0 +1,65 @@
+CHECK 1: does the code still tell age? (points of the variation in age, 95% interval)
+  normal, known: brain, ventricle, sex: THE GRAPH LEAVES OUT A ROUTE
+    known alone 31.9; the code adds 26.0 [20.5, 31.6], p 0.001, 716 people; volume errors could give 0.9
+    the test itself (400 made-up datasets): false alarms 5.8% at 5%, 1.8% at 1%; finds a 5-point route in 5.0%, 10-point in 12.8%
+  normal, known: brain, ventricle, icv, grey, sex: THE GRAPH LEAVES OUT A ROUTE
+    known alone 33.0; the code adds 22.8 [17.5, 28.4], p 0.001, 716 people; volume errors could give 1.9
+    the test itself (400 made-up datasets): false alarms 6.5% at 5%, 1.8% at 1%; finds a 5-point route in 3.5%, 10-point in 9.0%
+  everyone, known: brain, ventricle, sex: THE GRAPH LEAVES OUT A ROUTE
+    known alone 32.3; the code adds 24.8 [20.8, 28.7], p 0.001, 1291 people; volume errors could give 1.1
+    the test itself (400 made-up datasets): false alarms 5.5% at 5%, 1.0% at 1%; finds a 5-point route in 38.2%, 10-point in 88.8%
+  everyone, known: brain, ventricle, icv, grey, sex: THE GRAPH LEAVES OUT A ROUTE
+    known alone 31.5; the code adds 24.0 [19.8, 28.5], p 0.001, 1291 people; volume errors could give 1.6
+    the test itself (400 made-up datasets): false alarms 7.0% at 5%, 1.5% at 1%; finds a 5-point route in 48.5%, 10-point in 91.8%
+  Beside:
+    normal | brain, ventricle | contrastive T1 | age: 26.0 [20.5, 31.6], p 0.001, known alone 31.9, 716 people
+    normal | brain, ventricle | contrastive FLAIR | age: 25.9 [20.0, 31.8], p 0.001, known alone 31.9, 716 people
+    normal | brain, ventricle | autoencoder T1 | age: 22.0 [17.2, 27.1], p 0.001, known alone 31.9, 716 people
+    normal | brain, ventricle | autoencoder FLAIR | age: 24.3 [19.8, 29.0], p 0.001, known alone 31.9, 716 people
+    normal | brain, ventricle, icv, grey | contrastive T1 | age: 22.8 [17.5, 28.4], p 0.001, known alone 33.0, 716 people
+    normal | brain, ventricle, icv, grey | contrastive FLAIR | age: 22.7 [17.3, 28.4], p 0.001, known alone 33.0, 716 people
+    normal | brain, ventricle, icv, grey | autoencoder T1 | age: 18.9 [14.2, 23.6], p 0.001, known alone 33.0, 716 people
+    normal | brain, ventricle, icv, grey | autoencoder FLAIR | age: 22.5 [18.2, 26.9], p 0.001, known alone 33.0, 716 people
+    everyone | brain, ventricle | contrastive T1 | age: 24.8 [20.8, 28.7], p 0.001, known alone 32.3, 1291 people
+    everyone | brain, ventricle | contrastive FLAIR | age: 25.0 [20.8, 29.1], p 0.001, known alone 32.3, 1291 people
+    everyone | brain, ventricle | autoencoder T1 | age: 21.0 [17.5, 24.2], p 0.001, known alone 32.3, 1291 people
+    everyone | brain, ventricle | autoencoder FLAIR | age: 23.4 [19.9, 26.8], p 0.001, known alone 32.3, 1291 people
+    everyone | brain, ventricle, icv, grey | contrastive T1 | age: 24.0 [19.8, 28.5], p 0.001, known alone 31.5, 1291 people
+    everyone | brain, ventricle, icv, grey | contrastive FLAIR | age: 24.2 [19.6, 29.0], p 0.001, known alone 31.5, 1291 people
+    everyone | brain, ventricle, icv, grey | autoencoder T1 | age: 20.2 [16.5, 24.3], p 0.001, known alone 31.5, 1291 people
+    everyone | brain, ventricle, icv, grey | autoencoder FLAIR | age: 22.7 [18.9, 26.9], p 0.001, known alone 31.5, 1291 people
+    normal, in no training | brain, ventricle | contrastive T1 | age: 15.2 [7.4, 23.1], p 0.001, known alone 26.4, 208 people
+    normal, in no training | brain, ventricle, icv, grey | contrastive T1 | age: 14.0 [7.0, 21.3], p 0.001, known alone 18.0, 208 people
+    normal | brain, ventricle | hippocampus and thickness - | age: 2.1 [-0.0, 4.3], p 0.001, known alone 31.0, 559 people
+    normal | brain, ventricle, icv, grey | hippocampus and thickness - | age: 1.6 [-1.3, 4.3], p 0.006, known alone 27.5, 559 people
+    everyone | brain, ventricle | hippocampus and thickness - | age: 0.7 [-0.2, 1.7], p 0.004, known alone 31.6, 1019 people
+    everyone | brain, ventricle, icv, grey | hippocampus and thickness - | age: 1.9 [0.6, 3.3], p 0.001, known alone 29.5, 1019 people
+    normal | brain, ventricle | contrastive T1 | sites known too | age: 25.7 [20.1, 31.5], p 0.001, known alone 29.5, 716 people
+    normal | brain, ventricle, icv, grey | contrastive T1 | sites known too | age: 23.7 [18.2, 29.4], p 0.001, known alone 29.1, 716 people
+    everyone | brain, ventricle | contrastive T1 | sites known too | age: 23.9 [19.8, 27.8], p 0.001, known alone 31.5, 1291 people
+    everyone | brain, ventricle, icv, grey | contrastive T1 | sites known too | age: 22.5 [18.5, 26.6], p 0.001, known alone 31.3, 1291 people
+    normal | brain, ventricle | contrastive T1 | male: 23.0 [17.4, 28.4], p 0.001, known alone 35.0, 716 people
+    everyone | brain, ventricle | contrastive T1 | male: 30.2 [26.3, 34.3], p 0.001, known alone 32.5, 1291 people
+    normal | brain, ventricle, icv, grey, hippocampus, thickness | contrastive T1 | age: 15.7 [-1.1, 26.2], p 0.001, known alone 30.5, 559 people
+    everyone | brain, ventricle, icv, grey, hippocampus, thickness | contrastive T1 | age: 20.7 [16.3, 24.8], p 0.001, known alone 29.1, 1019 people
+CHECK 2: men's minus women's ventricles, age and brain volume known (SD, 95% interval)
+  normal: THE GRAPH LEAVES OUT A ROUTE
+    +0.44 [+0.28, +0.60], 716 people; volume errors could give 0.17; false alarms 5.7%, finds .10 in 31.0%, .20 in 77.1%
+  normal, head size known too: unclear
+    +0.13 [-0.01, +0.26], 716 people; volume errors could give 0.21; false alarms 5.0%, finds .10 in 35.4%, .20 in 83.9%
+  everyone: THE GRAPH LEAVES OUT A ROUTE
+    +0.48 [+0.37, +0.59], 1291 people; volume errors could give 0.11; false alarms 6.6%, finds .10 in 57.4%, .20 in 97.4%
+  everyone, head size known too: no sign of a missing route
+    +0.09 [-0.00, +0.18], 1291 people; volume errors could give 0.19; false alarms 6.3%, finds .10 in 70.7%, .20 in 99.5%
+  normal, in no training: THE GRAPH LEAVES OUT A ROUTE
+    +0.44 [+0.19, +0.68], 208 people; volume errors could give 0.28; false alarms 4.5%, finds .10 in 11.1%, .20 in 29.4%
+  normal, in no training, head size known too: unclear
+    +0.25 [-0.00, +0.50], 208 people; volume errors could give 0.28; false alarms 4.4%, finds .10 in 14.6%, .20 in 35.8%
+  normal, sites known too: THE GRAPH LEAVES OUT A ROUTE
+    +0.44 [+0.27, +0.61], 716 people; volume errors could give 0.17; false alarms 5.0%, finds .10 in 28.1%, .20 in 74.6%
+  normal, volume not logged: THE GRAPH LEAVES OUT A ROUTE
+    +0.39 [+0.21, +0.57], 716 people; volume errors could give 0.18; false alarms 5.8%, finds .10 in 31.1%, .20 in 74.5%
+  everyone, sites known too: THE GRAPH LEAVES OUT A ROUTE
+    +0.46 [+0.35, +0.58], 1291 people; volume errors could give 0.11; false alarms 5.8%, finds .10 in 54.7%, .20 in 96.6%
+  everyone, volume not logged: THE GRAPH LEAVES OUT A ROUTE
+    +0.43 [+0.31, +0.54], 1291 people; volume errors could give 0.12; false alarms 6.6%, finds .10 in 54.4%, .20 in 96.2%

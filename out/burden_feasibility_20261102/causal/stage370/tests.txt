@@ -1,0 +1,4 @@
+patch term alone: loss 9.584; gradient norm at the first convolution T1 7.5874, FLAIR 7.5332; at the last convolution [None, None]
+true pairs: loss at the start 8.04, after 150 steps 6.29 (guessing 6.93)
+shuffled pairs: loss at the start 8.65, after 150 steps 6.98 (guessing 6.93)
+TESTS PASS

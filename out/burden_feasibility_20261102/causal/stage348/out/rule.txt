@@ -1,0 +1,6 @@
+People: 1121 trained on, 431 new. Not made: nothing
+CHECKS
+  repeats earlier stages within 4.0e-07: passes
+  people shuffled: agreement -0.104 to -0.070: FAILS
+  reads and graph scores repeat the saved ones within 1.0e-12: passes
+A CHECK FAILS: NOTHING IS RULED

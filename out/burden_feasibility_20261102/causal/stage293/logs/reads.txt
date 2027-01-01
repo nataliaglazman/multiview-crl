@@ -1,0 +1,25 @@
+eg10_s166  own parts (lower view) brain +0.46 ventricle +0.06 burden +0.43 thickness +0.32 temporal -0.03 lr +0.90 sulcal +0.49 | burden value +0.86
+feg10_s166 own parts (lower view) brain +0.26 ventricle -0.02 burden +0.01 thickness +0.02 temporal -0.02 lr +0.56 sulcal +0.14 | burden value +0.49
+eg10_s167  own parts (lower view) brain +0.49 ventricle +0.03 burden +0.42 thickness +0.31 temporal -0.03 lr +0.91 sulcal +0.53 | burden value +0.85
+feg10_s167 own parts (lower view) brain +0.25 ventricle +0.01 burden -0.00 thickness +0.07 temporal -0.03 lr +0.56 sulcal +0.00 | burden value +0.47
+eg10_s168  own parts (lower view) brain +0.47 ventricle +0.06 burden +0.41 thickness +0.40 temporal -0.02 lr +0.89 sulcal +0.53 | burden value +0.85
+feg10_s168 own parts (lower view) brain +0.30 ventricle -0.00 burden -0.02 thickness +0.04 temporal -0.03 lr +0.58 sulcal +0.09 | burden value +0.47
+eg10_s169  own parts (lower view) brain +0.44 ventricle +0.04 burden +0.41 thickness +0.29 temporal -0.03 lr +0.88 sulcal +0.52 | burden value +0.84
+feg10_s169 own parts (lower view) brain +0.27 ventricle -0.00 burden +0.01 thickness +0.08 temporal -0.03 lr +0.50 sulcal +0.06 | burden value +0.41
+eg10_s170  own parts (lower view) brain +0.41 ventricle +0.04 burden +0.41 thickness +0.24 temporal -0.02 lr +0.90 sulcal +0.50 | burden value +0.85
+feg10_s170 own parts (lower view) brain +0.31 ventricle -0.01 burden +0.00 thickness +0.13 temporal -0.02 lr +0.49 sulcal +0.04 | burden value +0.49
+eg09_s166  own parts (lower view) brain +0.28 ventricle +0.45 burden +0.34 thickness -0.00 temporal -0.01 lr +0.09 sulcal -0.02 | burden value +0.82
+feg09_s166 own parts (lower view) brain +0.18 ventricle +0.29 burden +0.03 thickness -0.02 temporal -0.03 lr +0.06 sulcal -0.03 | burden value +0.71
+eg09_s167  own parts (lower view) brain +0.28 ventricle +0.47 burden +0.37 thickness -0.01 temporal -0.01 lr +0.10 sulcal -0.02 | burden value +0.82
+feg09_s167 own parts (lower view) brain +0.10 ventricle +0.33 burden +0.11 thickness -0.03 temporal -0.03 lr +0.06 sulcal -0.03 | burden value +0.71
+eg09_s168  own parts (lower view) brain +0.29 ventricle +0.44 burden +0.37 thickness -0.00 temporal -0.01 lr +0.09 sulcal -0.02 | burden value +0.82
+feg09_s168 own parts (lower view) brain +0.15 ventricle +0.37 burden -0.00 thickness -0.03 temporal -0.02 lr +0.05 sulcal -0.01 | burden value +0.63
+eg09_s169  own parts (lower view) brain +0.28 ventricle +0.45 burden +0.33 thickness -0.00 temporal -0.01 lr +0.09 sulcal -0.02 | burden value +0.80
+feg09_s169 own parts (lower view) brain +0.16 ventricle +0.36 burden +0.05 thickness -0.03 temporal -0.04 lr +0.05 sulcal -0.02 | burden value +0.69
+eg09_s170  own parts (lower view) brain +0.30 ventricle +0.47 burden +0.36 thickness -0.01 temporal -0.01 lr +0.10 sulcal -0.02 | burden value +0.82
+feg09_s170 own parts (lower view) brain +0.13 ventricle +0.37 burden -0.01 thickness -0.02 temporal +0.01 lr +0.05 sulcal -0.02 | burden value +0.71
+swap_s166  kernel last +0.63/+0.62 complete | burden own part (weaker view) 0.65
+swap_s167  kernel last +0.62/+0.64 complete | burden own part (weaker view) 0.65
+swap_s168  kernel last +0.63/+0.61 complete | burden own part (weaker view) 0.64
+swap_s169  kernel last +0.62/+0.65 complete | burden own part (weaker view) 0.65
+swap_s170  kernel last +0.62/+0.62 complete | burden own part (weaker view) 0.65

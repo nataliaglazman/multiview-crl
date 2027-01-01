@@ -1,0 +1,19 @@
+Wed 30 Dec 14:06:36 UTC 2026
+11202b24fd1d81aa41bc1d0034aeba4f1b196f1490dc76e0dccad18371c63b94  RULES.md
+c77c6256ca26d210cc3b5e2d985b960bce2ef846ea97d5c0bbea18312ae08512  look471.py
+Wed 30 Dec 14:08:52 UTC 2026 before any reading was seen: codes made again without the card's short rounding, gate 2 having failed for the autoencoders (.012 to .017, at codes of size 5 to 7); readings go to a new folder, work2
+2dd91334be1a04c6f266e505f30315ad4286de516a2a58b61dbc6600c8d21127  look471.py
+0dc87d69bf29dc1d6332d13c32a02a6352a55df8c1c3e078f5022ac2490959cc  look471.py
+Wed 30 Dec 14:20:38 UTC 2026
+19347259a3b043e9ee6ef9c1a49e0b8a0b218d6ad5e7e9171584b1a10293718b  RULES_OUT.md
+e2c7b5fcaf402b97a2ab66c410a813f210104301e5773f9add66acfc04a11da4  out471.py
+Wed 30 Dec 14:32:47 UTC 2026
+9cef10611b29fa366edc85fc82bde536be7a15189b3c5287747facdb2c9c01b1  RULES_PROXY.md
+bd72f07defcf5b6737c9dc7ba7ab142c65dc5081b420f6035c9be8a0e18ac8a2  proxy471.py
+b5974faf7af01034fc5d94f4263e35ddf30a7d23209ebdd8515b880d8a053ea3  headers471.py
+Wed 30 Dec 14:33:04 UTC 2026
+import order mended, nothing had been computed
+2d324a0ff2ff48ac69c63fea331a884158ec0f7b0e76ab58c7492dc73ecc8ecd  proxy471.py
+Wed 30 Dec 14:43:37 UTC 2026
+recount of the third part, written after its results; own code, other split, 32 directions, whole distances
+997a3a982a3a81e53dbd115ad9e7439d2687e2360ba719a746287991c1b82841  recount471.py

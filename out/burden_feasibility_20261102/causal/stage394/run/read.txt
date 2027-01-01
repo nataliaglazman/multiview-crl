@@ -1,0 +1,19 @@
+check, stage 302's readings of the ten Wr codes again: passes (0.0)
+check, untrained P hold the spot: passes (0)
+check, every run ends in DONE after step 20,000: passes (5)
+check, loss at least halved from step 50: passes ([(7.36, 0.256), (7.925, 0.228), (7.607, 0.244), (8.006, 0.234), (8.677, 0.223)])
+check, arguments: passes (Wr's but for bank and seed)
+check, leftovers built and checked: passes (5)
+THE ANSWER: P holds the spot in 0 of 5: does not; Fisher against 0 of 10: p = 1.0000
+held from A + P: 0 of 5; from A + a plain copy: 0 of 5; untrained P: 0; the straight-line list: 0
+P      median (codes holding): brain 0.84 (5) ventr 0.17 (0) burde 0.25 (0) spot -0.10 (0) thick 0.42 (4) tempo 0.58 (5) lr 0.71 (5) sulca 0.54 (5); the spot, each: -0.13 -0.13 -0.10 -0.10 -0.06
+floor  median (codes holding): brain 0.61 (5) ventr -0.03 (0) burde -0.07 (0) spot -0.06 (0) thick 0.05 (0) tempo 0.03 (0) lr 0.34 (2) sulca -0.01 (0); the spot, each: -0.09 -0.06 -0.06 -0.05 -0.05
+A+P    median (codes holding): brain 0.96 (5) ventr 0.88 (5) burde 0.66 (5) spot -0.08 (0) thick 0.74 (5) tempo 0.91 (5) lr 0.93 (5) sulca 0.88 (5); the spot, each: -0.10 -0.08 -0.08 -0.07 -0.07
+A+C    median (codes holding): brain 0.92 (5) ventr 0.89 (5) burde 0.61 (5) spot -0.09 (0) thick 0.73 (5) tempo 0.91 (5) lr 0.91 (5) sulca 0.87 (5); the spot, each: -0.15 -0.14 -0.09 -0.08 -0.08
+list   median (codes holding): brain 0.86 (5) ventr 0.00 (0) burde -0.05 (0) spot -0.07 (0) thick 0.19 (0) tempo 0.17 (0) lr 0.78 (5) sulca 0.12 (0); the spot, each: -0.07 -0.07 -0.07 -0.06 -0.06
+treatment task: does not repair the estimate
+  T1: bias A alone +0.1992, A + P +0.1228, A + C +0.1186, A + the true spot +0.1213, A + P, people shuffled +0.2808; A + C minus A + P -0.0042 [-0.0204, +0.0101]; the spot out of the task -0.0055 [-0.0231, +0.0091]
+  FLAIR: bias A alone +0.2106, A + P +0.1333, A + C +0.1246, A + the true spot +0.1322, A + P, people shuffled +0.2913; A + C minus A + P -0.0087 [-0.0276, +0.0085]; the spot out of the task -0.0106 [-0.0298, +0.0067]
+the first code predicts: {"P": 0.06715189275332481, "C": 0.9287426492360435}
+the spot over training (lower view): {"6": [-0.023, -0.017, -0.016, -0.024, -0.024, -0.011, -0.014, -0.01, -0.016, -0.012], "7": [-0.018, -0.011, -0.005, -0.008, -0.002, -0.005, -0.008, -0.003, -0.006, -0.006], "8": [-0.012, -0.016, -0.016, -0.023, -0.009, -0.006, -0.01, -0.018, -0.01, -0.018], "9": [-0.021, -0.01, -0.003, -0.006, -0.006, -0.007, -0.006, 0.001, -0.0, -0.003], "10": [-0.013, -0.005, -0.008, -0.009, -0.009, -0.013, -0.004, -0.009, -0.002, -0.01]}
+graph: {"A + P": {"true edges": 6.0, "wrong edges": 1.4, "f1": 0.8351648351648351, "wrong at the spot": 1.4}, "A + C": {"true edges": 6.0, "wrong edges": 0.9, "f1": 0.8646153846153846, "wrong at the spot": 0.9}}

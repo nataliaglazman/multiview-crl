@@ -1,0 +1,8 @@
+seed 7, step  2,000: look-alikes: factors 0.813 bends +0.248 spot +0.615 own style 0.553 | random: factors 0.809 bends +0.246 spot +0.546 own style 0.528
+    spread in a batch of look-alikes (random people 0.99): brain 0.12, ventricle 0.35, burden 0.71, spot 1.00, thickness 0.67, temporal 0.44, lr 0.24, sulcal 0.50; bends 0.58
+seed 7, step  8,000: look-alikes: factors 0.858 bends +0.298 spot +0.677 own style 0.532 | random: factors 0.848 bends +0.296 spot +0.555 own style 0.541
+    spread in a batch of look-alikes (random people 0.99): brain 0.13, ventricle 0.35, burden 0.67, spot 0.91, thickness 0.59, temporal 0.40, lr 0.30, sulcal 0.50; bends 0.59
+seed 7, step 20,000: look-alikes: factors 0.866 bends +0.333 spot +0.626 own style 0.467 | random: factors 0.866 bends +0.349 spot +0.360 own style 0.505
+    spread in a batch of look-alikes (random people 0.99): brain 0.34, ventricle 0.66, burden 0.64, spot 0.80, thickness 0.54, temporal 0.45, lr 0.45, sulcal 0.54; bends 0.62
+(h1) FAILS for seeds [7]: bends -0.016
+(h2) HOLDS: factors +0.000

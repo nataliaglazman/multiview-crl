@@ -1,0 +1,12 @@
+pieces 434, voxels lost 0.7551%
+cells sit where the averages take them to be
+E1: right 9.3e-07, moved by a cell 1.0e+00
+whole program: 0 EXPORT COMPLETE
+{'p4': (2, 140, 27, 32), 'p8': (2, 140, 27, 64)} {'E1 made-up maps, largest distance': 9.398529492443686e-07, 'E2 people': 'the same', "E3 largest gap to the saved code, of a unit's spread": {'c0': 0.0, 'c1': 0.0, 'c2': 0.0, 'a': 0.0, 'u0': 0.0, 'u1': 0.0, 'u2': 0.0}, 'E4 finite': True}
+p4 second way 2.6e-08, largest value 0.7
+p8 second way 1.2e-08, largest value 0.1
+other_people: exit 1: STOP: E2: other people than stage 384's, or another order
+wrong_seed: exit 1: STOP: E3: u1 g00 gives its saved code only within 1.7e+01 of a unit's spread
+code_changed: exit 1: STOP: E3: c1 g00 gives its saved code only within 8.4e-02 of a unit's spread
+scan_nan: exit 1: STOP: E4: c0 g00 is not finite
+EXPORT TESTS PASS

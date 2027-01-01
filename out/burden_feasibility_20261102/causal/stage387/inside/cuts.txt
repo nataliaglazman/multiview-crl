@@ -1,0 +1,8 @@
+disc ALL-11 smallest spread ['2.1e-04', '4.1e-04', '1.1e-02'] furthest ['21.0', '9.3', '4.5'] (conv before, last conv, code)
+disc untrained smallest spread ['1.0e-04', '5.7e-05', '1.8e-04'] furthest ['19.4', '9.8', '5.1'] (conv before, last conv, code)
+disc FOUR-11 smallest spread ['4.9e-06', '1.9e-05', '2.3e-02'] furthest ['21.6', '16.8', '4.1'] (conv before, last conv, code)
+disc FOUR-7 smallest spread ['5.3e-06', '1.6e-05', '2.4e-02'] furthest ['17.8', '13.3', '3.8'] (conv before, last conv, code)
+stripes ALL-11 smallest spread ['1.2e-04', '4.1e-04', '1.2e-02'] furthest ['19.3', '9.8', '4.6'] (conv before, last conv, code)
+stripes untrained smallest spread ['8.7e-05', '1.1e-04', '2.0e-04'] furthest ['24.6', '9.8', '4.9'] (conv before, last conv, code)
+stripes FOUR-11 smallest spread ['4.4e-05', '2.5e-05', '1.1e-02'] furthest ['18.3', '10.3', '4.2'] (conv before, last conv, code)
+stripes FOUR-7 smallest spread ['1.1e-04', '1.5e-05', '1.3e-02'] furthest ['18.3', '10.1', '4.0'] (conv before, last conv, code)

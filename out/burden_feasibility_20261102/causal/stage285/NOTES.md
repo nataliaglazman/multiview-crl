@@ -142,3 +142,54 @@ on A100s?", answered "Approve both". `runai/submit285.sh` runs now (log `logs/su
   still run there. Stage 275's trainer, the parcels and `job285.sh` were copied, with checksums matched. All three
   jobs (`burden-s285-s168` to `s170`) started at once on NVIDIA A100-SXM4-40GB. `wait.sh` (PID 223515) was stopped.
   `wait2.sh` (PID in `wait.pid`, log `logs/wait2.log`) watches both clusters.
+- **16:49, one restart:** Run:ai moved seed 169 to another node at 16:49, so it began again from step 0. The job
+  moved the partial run aside (`stage285/preempted/` on the cluster). A restart repeats the same computation, so only
+  time is lost. At 18:35 seed 166 was done on CREATE and 167 was still running there. On Run:ai, seeds 168 and 170
+  were at steps 20,250 and 20,450, and 169 at 12,750, about 0.49 s a step. Expected: 168 and 170 about 21:15, 169
+  about 22:15, then the PC part and stage 286's re-score (about 23:00–23:30).
+
+## Readings, part 1 (22 Dec 05:54): R285g and R285a, from the block reads
+
+The block reads were final at 03:06 (`run/code_reads.json`, all five seeds); the pairwise heads are still running (three
+of five seeds done). R285g and R285a need only the block reads, so `score285.py` was run on them with an empty heads folder,
+into `run/rules_blocks.txt`. The watcher's own `run/rules.txt` follows with R285b.
+
+- **Training:** all five reached step 40,000 and wrote DONE, no tracebacks (166–167 on CREATE, 168–170 on Run:ai).
+- **R285g: g09's block trains with random batches.** Missing 0, 0, 0, 1, 0 of its four step-A factors (stage 275: 3 in
+  every seed). Lower view: brain .24–.33, ventricle .45–.46, burden .25–.29, lr .06–.09. Cross-view r .89–.93 (stage 275
+  .54–.73).
+- **R285a: the blocks hold only what their scans show.** 0 extra in every seed.
+- **Described: random batches cost every other parcel.** Missing 6–8 entries per seed (stage 275: 3–5). Counting falls of
+  at least .05 with every seed on one side: sulcal in all 15 other parcels (g06 .70 to −.00, g15 .69 to .04), thickness
+  in 13, brain in 9, temporal in 7. Burden's own part in g10 is −.02 to −.00 in every seed (stage 275: −.02 to .41).
+  Nothing rises outside g09.
+- So with C's network g09 needs random batches and the other 15 need 31-neighbour ones. Stages 293 and 300 used that
+  mix for E's network.
+- **g09's ventricle is no better:** .45, the same as E's block on random batches (stage 293). Stage 151's step A reads
+  .59 from the scan itself. (Corrected 22 Dec 07:29, part 2: this compares blocks read alone. In the whole code the
+  ventricle is as good as before, or slightly better.)
+- The expectations for these two rules (g09 trains; local) held.
+
+## Readings, part 2 (22 Dec 07:29): the pairwise heads (R285b) and the whole code
+
+The watcher ended 07:03 with no failure (`run/rules.txt`); its block lines equal the 05:54 run's.
+
+- **R285b: they do not** (the heads do not recover the codes' intersections). Both shares are at most .50 in at least 4 of 5
+  seeds:
+
+  | seed | 166 | 167 | 168 | 169 | 170 |
+  |---|---|---|---|---|---|
+  | a_all (stage 275) | .36 (.80) | .40 (.64) | .29 (.71) | .36 (.67) | .53 (.62) |
+  | a_U (stage 275) | .21 (.70) | .33 (.41) | .16 (.55) | .29 (.48) | .46 (.41) |
+  | without g09's pairs: a_all, a_U | .41, .26 | .46, .41 | .33, .21 | .41, .36 | .61, .57 |
+
+- **Not only because g09's pairs became readable** (amendment 1). All 15 of them fail in every seed, but the other 105 give
+  the same words.
+- **How they fail:** the heads miss shared factors (sulcal in 12-23 pairs, brain in 5-12) and leak others (temporal in
+  17-27, sulcal in 11-27; ventricle and burden in g09's pairs). The plain reason for the misses: random batches left less
+  sulcal, thickness and brain in the blocks (part 1).
+- Expectation "unresolved" (low): wrong, it is a clear no.
+- **The whole code** (stage 286's rules): not complete in any seed (stage 275's: 1 of 5).
+- **Stage 285's use:** random batches on g09 alone repair C's regional code; everywhere, they damage it. With stage 285's g09
+  block put into stage 275's code and each block given its own kernel, the code is complete in 5 of 5, with ventricle .92
+  (stage 275's own .90) and burden .44 (.32). See stage 286's post hoc and stage 300's reader check.

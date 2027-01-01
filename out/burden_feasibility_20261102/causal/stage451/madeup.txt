@@ -1,0 +1,17 @@
+second program, 600 people, true change 0.242; as it is: kept 48.0%, left 3.7%
+   MATCH, one encoder for both visits: kept 67.5% [68.9, 69.7, 63.8], left 24.6% [21.8, 24.9, 27.1]
+   MATCH, one encoder per visit: kept 104.3% [103.6, 107.5, 101.7], left 18.8% [18.2, 17.3, 21.1]
+
+== made-up people: 600 people, true change 0.242; nothing adjusted finds 359% of it. (263 s; stopped at steps [450, 450, 450, 450, 500, 550, 600, 600, 600, 600] / [150, 200, 200, 200, 250, 300, 350, 400, 450, 600]; held-out loss 0.01 / 0.01)
+   all measures, as it is                                     kept   48%  confounding left    3%   ESTIMATE   57% of the truth [33, 81]
+   64 main patterns, as it is                                 kept   44%  confounding left    4%   ESTIMATE   54% of the truth [30, 77]
+   all measures, 4 directions of change out                   kept   86%  confounding left   32%   ESTIMATE  169% of the truth [140, 203]
+   late measures translated back to early ones                kept  109%  confounding left    3%   ESTIMATE  118% of the truth [93, 144]
+   straight-line match, one encoder for both visits           kept   58%  confounding left   13%   ESTIMATE   92% of the truth [67, 117]
+   straight-line match, one encoder per visit                 kept  105%  confounding left    5%   ESTIMATE  116% of the truth [92, 143]
+   MATCH, one encoder for both visits (mean of 2)             kept   67%  confounding left   20%   ESTIMATE  117% of the truth [90, 145]  each: [129, 105]
+   MATCH, one encoder per visit (mean of 2)                   kept  102%  confounding left   16%   ESTIMATE  142% of the truth [115, 171]  each: [141, 143]
+   NETWORK MATCH (main): against as it is, kept +54 [45, 65]; against one encoder, kept +35 [30, 43], left -4 [-6, -1]
+      Q1 GIVES THE DECLINE BACK | Q2 MISSES PART OF THE CONFOUNDING | Q3 IT TAKES AN ENCODER FOR EACH VISIT
+   STRAIGHT-LINE MATCH: against as it is, kept +57 [48, 67]; against one encoder, kept +47 [40, 57], left -9 [-11, -7]
+      Q1 GIVES THE DECLINE BACK | Q2 REPAIRS THE STUDY | Q3 IT TAKES AN ENCODER FOR EACH VISIT

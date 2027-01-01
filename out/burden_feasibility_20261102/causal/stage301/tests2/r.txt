@@ -1,0 +1,18 @@
+stage 301 tests (second run), chain r, 2026-12-22 00:36:00, NVIDIA GeForce RTX 3090
+trainers: 301 74919e5963e4, 267 cee2a4d38d02; launcher: /home/ng24/miniconda3/envs/monai_env/bin/python
+2026-12-22 00:45:21 rkill: stopped after the step-150 line; resume.pt holds step 120
+2026-12-22 00:55:46 rkill: continued, exit 0 after 622 s, DONE
+   resume lines: resumed at step 120 from resume.pt (stage 301; trainer 74919e5963e4, NVIDIA GeForce RTX 3090); 20 batches drawn again from the sampler built at its last rebuild 
+   wrapper: out/burden_feasibility_20261102/causal/stage301/tests2/r/logs/rkill.log: kept 12 lines up to step 120, dropped 1 2026-12-22 00:45:28 rkill: continuing from step 120 
+== gate R: rkill against r301on
+model.pt: SAME (file bytes equal)
+report.json (4 evaluation rows): SAME
+log step lines (16 and 16): SAME
+ALL SAME
+2026-12-22 01:09:24 r145: exit 0 after 816 s, DONE
+== gate C145: r145 against r267
+model.pt: SAME (file bytes equal)
+report.json (4 evaluation rows): SAME
+log step lines (16 and 16): SAME
+ALL SAME
+2026-12-22 01:09:26 chain r finished

@@ -1,0 +1,2 @@
+# 2026-12-23 00:11: test_studies323 (4 tests) and mock_s323d.sh (MOCK PASSED) ran on these files; worlds323d: 18 equal pairs and one of the ten data sets (the ten ran before the last changes to the rules; same numbers)
+CHECKED studies323.py d786ae0f8fb0 job_s323d.sh 753010e5c503 wait_s323d.sh 6b7dea5cf127

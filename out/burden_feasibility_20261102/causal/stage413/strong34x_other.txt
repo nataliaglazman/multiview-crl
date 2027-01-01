@@ -1,0 +1,6 @@
+autoencoder that draws the other scan 128, seed 6, spot by good step (T1/FLAIR; error on others): 2k -0.01/-0.00 0.0287; 4k -0.01/-0.00 0.0266; 6k -0.01/0.00 0.0259; 8k -0.01/-0.01 0.0250; 10k -0.00/-0.00 0.0242; 12k -0.01/-0.01 0.0236; 14k 0.00/0.00 0.0236; 16k 0.03/0.01 0.0234; 18k 0.03/0.01 0.0228; 20k 0.04/0.01 0.0227; 22k 0.05/0.01 0.0228; 24k 0.06/0.01 0.0228; 26k 0.06/0.01 0.0228; 28k 0.05/0.01 0.0228
+    best step 28,000: T1: brain 0.98 ventricle 0.81 burden 0.45 spot 0.05 thickness 0.74 temporal 0.86 lr 0.95 sulcal 0.75; FLAIR: brain 0.98 ventricle 0.82 burden 0.38 spot 0.01 thickness 0.73 temporal 0.87 lr 0.96 sulcal 0.78
+    contrastive 128 seed 6 against its best step 28,000: weaker scan +0.523 [+0.474, +0.574] LEADS; T1 +0.484 [+0.428, +0.538]; FLAIR +0.645 [+0.600, +0.689]; seven others 0.862 against 0.791
+    contrastive 128 seed 7 against its best step 28,000: weaker scan +0.518 [+0.471, +0.567] LEADS; T1 +0.479 [+0.425, +0.534]; FLAIR +0.687 [+0.645, +0.729]; seven others 0.861 against 0.791
+    contrastive 128 seed 8 against its best step 28,000: weaker scan +0.511 [+0.461, +0.563] LEADS; T1 +0.472 [+0.417, +0.530]; FLAIR +0.675 [+0.635, +0.715]; seven others 0.861 against 0.791
+RULE 19: only contrastive keeps the spot in both scans, also against an autoencoder that must draw the other scan

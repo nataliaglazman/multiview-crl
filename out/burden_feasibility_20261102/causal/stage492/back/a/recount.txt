@@ -1,0 +1,9 @@
+2a: +0.0130 [+0.0064, +0.0190], the other scan type's reader +0.0147 [+0.0083, +0.0207] CAN'T TELL; the first program CAN'T TELL
+2b: +0.0191 [+0.0112, +0.0270], the other scan type's reader +0.0246 [+0.0171, +0.0331] ADDS; the first program ADDS
+2c: +0.0059 [-0.0016, +0.0127], the other scan type's reader +0.0115 [+0.0054, +0.0179] NOTHING TO ADD; the first program NOTHING TO ADD
+4: +0.0128 [+0.0039, +0.0214], the other scan type's reader +0.0072 [-0.0018, +0.0155] CAN'T TELL; the first program CAN'T TELL
+3: +0.0258 [+0.0188, +0.0332] ADDS; the first program ADDS
+3, 2 mm regions: +0.0195 [+0.0123, +0.0256] ADDS; the first program ADDS
+PARCELS ADD SHARED DETAIL, TRAIN ONE NETWORK WITH IT; REGIONS OR FINER SCANS: CAN'T TELL
+largest distance, one value 5.0e-05, differences and intervals 1.9e-06
+RECOUNT AGREES

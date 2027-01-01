@@ -1,0 +1,3 @@
+as it is: kept differs by 0.0002, left by 0.0019
+4 out: kept differs by 0.0003, left by 0.0019
+SECOND PROGRAM AGREES

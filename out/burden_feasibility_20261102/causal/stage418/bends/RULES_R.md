@@ -1,0 +1,8 @@
+# Part R. What does the inside of the contrastive network hold that its code drops? (the coordinator's words, relay of 10:56:35 GMT, 29 Dec 2026, copied word for word before anything of it was read)
+The 300 shared directions of part F, in five groups by agreement, with part F's main reader (fitted and scored on halves of the 431 people no network saw; kernel form, because the layer has 16,384 numbers a scan; the same grid of penalties, relative to the size of the kernel, for every row). Features: the layer with 8 mm cells averaged in the 256 fixed boxes, T1 and FLAIR side by side, exactly as in reading 3 of this morning (07:51 GMT). Rows: usual contrastive, contrastive + fine-detail task, autoencoder, autoencoder + task (2 mm, three copies each), their codes with the same kernel reader, and the untrained start.
+r1: the usual contrastive network's inside reads the group .4 to .6 at least .08 better than its own code, 3 of 3 copies.
+r2: it reads that group at least .05 better than the inside of the usual autoencoder, 3 of 3 copies.
+r3: the autoencoder's inside is less than .04 better than its own code in that group (mean of three).
+Verdict: r1 and r2 hold = "inside, the contrastive network holds what the two scans half agree on; its last step drops it, and an autoencoder holds less of it". r1 without r2 = "both kinds hold more inside than in their codes". r1 fails = "the last step isn't where it is lost".
+Described: the other groups, thirds by fineness (part Q), the rows with the task. Known limits to print with it: the 8 mm layer was picked on 272 of these 431 people; the 300 directions come from the scans' loud patterns.
+Check first: the codes' rows must come out within .01 of part F's saved group averages.

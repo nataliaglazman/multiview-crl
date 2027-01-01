@@ -1,0 +1,6 @@
+# RULES_moved.md, M6: the match and the pull by training step on ADNI. Written 29 Dec 2026, about 07:58 GMT, before a and b were computed; asked for by the coordinator (relay of 07:49 GMT). Described only, processor only, nothing trained
+Usual 2 mm contrastive network, three copies, at steps 2,000, 4,000, 6,000, 8,000, 12,000, 16,000 and 20,000 (the steps whose readings exist; 10,000, 14,000 and 18,000 are saved but were not read). Codes of unmoved scans.
+- a. Match loss and leftover confusion (mean of 1 - P_ii over rows and columns, T .1) in 400 batches of 32 look-alikes by that step's code: on the 1,121 training people and on the 272 new people. Look-alikes from 272 people are less alike than from 1,121, so also on 272 training people drawn at random (5 draws, mean).
+- b. Share of the 253 measures with pull above room (M4), on the 710 training people who have the measures and on the 272 new people; middle pull and room; readings always from fits without that person.
+- c. KNOWN (five/back/result.txt): R2 of the 253 measures, own parts, the faintest third's own parts, 272 new people.
+- Stage 404's networks with batches of 64 look-alikes, three copies, last step: a (batches of 64) and b (64); c as saved by law/ or stage 404, if there. Beside it the usual network's last step in batches of 64.

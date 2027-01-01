@@ -1,0 +1,7 @@
+gate: reads within 8.5e-15, bias as now within 3.3e-16, nothing adjusted within 0.0e+00: PASSES
+control: 0.6379 against 0.6304 with nothing adjusted: PASSES
+gentler adjustment, 84 measures: 0.2878 against 0.3748 as now, change -0.0870 [-0.1065, -0.0675], seeds [-0.0872 -0.0844 -0.0841]: IT HELPS
+64 numbers, 84 measures: 0.3872 against 0.3748 as now, change +0.0125 [+0.0097, +0.0167], seeds [0.0117 0.0139 0.0154]: IT HURTS
+lesion load, both scans, gentler: regional 0.1806, whole-brain 0.2009, difference -0.0203 [-0.0588, +0.0148], pairs -0.0404 to -0.0126: NO CLEAR DIFFERENCE
+lesion load, one scan, gentler: regional 0.2003, whole-brain 0.2606, difference -0.0603 [-0.0915, -0.0322], pairs -0.0862 to -0.0353: LESS BIAS
+largest gap to the scorer's own numbers: 3.3e-16: THE SAME

@@ -1,0 +1,12 @@
+ALL-11_disc     kept at 20,000:  0/10, at 50,000:  4/10; median R2 -0.00 / 0.12; right of 32 0.924 / 0.933; loss 0.64 / 0.60; bias (two looks) nothing 0.70 0.70, 20,000 0.69 0.71, 50,000 0.59 0.61; first kept [inf, 50000, inf, 50000, inf, 50000, inf, inf, inf, 50000]
+FOUR-11_disc    kept at 20,000:  1/10, at 50,000: 10/10; median R2 0.01 / 0.76; right of 32 0.504 / 0.640; loss 2.62 / 1.94; bias (two looks) nothing 0.70 0.70, 20,000 0.61 0.68, 50,000 0.14 0.18; first kept [30000, 30000, 30000, 30000, 30000, 30000, 30000, 30000, 30000, 20000]
+FOUR-7_disc     kept at 20,000:  0/10, at 50,000: 10/10; median R2 0.00 / 0.76; right of 32 0.503 / 0.638; loss 2.65 / 1.96; bias (two looks) nothing 0.70 0.70, 20,000 0.67 0.70, 50,000 0.14 0.19; first kept [30000, 30000, 30000, 30000, 30000, 30000, 30000, 30000, 30000, 30000]
+ALL-11_stripes  kept at 20,000:  0/10, at 50,000:  6/10; median R2 0.00 / 0.59; right of 32 0.925 / 0.939; loss 0.63 / 0.58; bias (two looks) nothing 0.70 0.70, 20,000 0.69 0.70, 50,000 0.35 0.35; first kept [40000, 50000, inf, inf, inf, 50000, 50000, 50000, 50000, inf]
+FOUR-11_stripes kept at 20,000:  0/10, at 50,000: 10/10; median R2 -0.00 / 0.81; right of 32 0.509 / 0.646; loss 2.59 / 1.91; bias (two looks) nothing 0.70 0.70, 20,000 0.66 0.70, 50,000 0.15 0.15; first kept [30000, 30000, 30000, 30000, 30000, 30000, 30000, 30000, 30000, 40000]
+FOUR-7_stripes  kept at 20,000:  0/10, at 50,000: 10/10; median R2 -0.00 / 0.80; right of 32 0.505 / 0.643; loss 2.62 / 1.93; bias (two looks) nothing 0.70 0.70, 20,000 0.67 0.70, 50,000 0.15 0.15; first kept [30000, 30000, 30000, 30000, 30000, 30000, 30000, 30000, 30000, 40000]
+disc FOUR-11 against ALL-11: p 1.1e-05, earlier
+disc FOUR-7 against ALL-11: p 1.1e-05, earlier
+stripes FOUR-11 against ALL-11: p 2.2e-05, earlier
+stripes FOUR-7 against ALL-11: p 2.2e-05, earlier
+check 1 passes
+VERDICT: shown

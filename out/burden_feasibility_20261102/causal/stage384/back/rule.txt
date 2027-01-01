@@ -1,0 +1,8 @@
+GATES
+  G4 Rc: passes (9.3e-13)
+  G4 Ra: passes (1.2e-13)
+  G4 Rc+O: passes (1.0e-12)
+  G5 both scans: passes (-3.1e-02)
+  G5 one scan: passes (-2.6e-02)
+  G6 counted again: FAILS (largest distance 2.0e-02)
+A GATE FAILS: NOTHING IS COMPARED

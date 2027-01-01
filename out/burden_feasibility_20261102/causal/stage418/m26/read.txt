@@ -1,0 +1,7 @@
+as drawn, seed 6: T1 brain 0.99 ventricle 0.94 burden 0.67 spot 0.00 thickness 0.88 temporal 0.95 lr 0.95 sulcal 0.90; FLAIR brain 0.98 ventricle 0.92 burden 0.73 spot 0.04 thickness 0.83 temporal 0.93 lr 0.94 sulcal 0.91
+  own style (gain, offset, noise) T1 [0.95, 0.93, 0.2] FLAIR [0.97, 0.91, 0.32]; the other scan's -0.000; right partner of 32, new people 0.999
+  the spot by step, weaker scan: 2k 0.19 4k 0.19 6k 0.11 8k -0.01 10k -0.00 12k -0.00 14k 0.00 16k 0.00 18k -0.00 20k 0.00
+as drawn, seed 7: T1 brain 0.99 ventricle 0.94 burden 0.66 spot 0.00 thickness 0.87 temporal 0.95 lr 0.95 sulcal 0.90; FLAIR brain 0.98 ventricle 0.91 burden 0.71 spot 0.24 thickness 0.81 temporal 0.92 lr 0.94 sulcal 0.91
+  own style (gain, offset, noise) T1 [0.96, 0.92, 0.23] FLAIR [0.97, 0.94, 0.33]; the other scan's -0.003; right partner of 32, new people 0.998
+  the spot by step, weaker scan: 2k 0.25 4k 0.25 6k 0.21 8k 0.12 10k 0.04 12k -0.00 14k -0.00 16k 0.00 18k -0.00 20k 0.00
+

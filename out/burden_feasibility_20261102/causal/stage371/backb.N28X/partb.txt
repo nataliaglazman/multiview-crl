@@ -1,0 +1,6 @@
+CHECKS a, gap on the original people minus Part A's -6.2e-14; b, most folds one person is in 1.0e+00; c, shuffled people, original: bias minus nothing adjusted 7.7e-03; c, shuffled people, r000: bias minus nothing adjusted 1.2e-02
+PART A +0.0169 [+0.0027, +0.0269]  CLEAR BUT SMALL, first named better
+REFITTED IN 100 RESAMPLES +0.0169 [+0.0049, +0.0289]
+  SD 0.0061 (people alone, the runs as they are: 0.0049); the resamples' mean gap +0.0105
+THE INTERVAL IS NOT WIDER: IT LEAVES PART A'S
+QUESTION 1 +0.0169 [+0.0027, +0.0269]  CLEAR BUT SMALL, first named better

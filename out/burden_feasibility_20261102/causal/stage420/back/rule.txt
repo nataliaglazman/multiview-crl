@@ -1,0 +1,84 @@
+QUESTION 1, the pairing: 415 minus own-scan answers: CAN'T TELL; -0.0102 [-0.0183, -0.0012], pairs -0.0074 -0.0140 -0.0091
+QUESTION 2, the edge: 415 minus autoencoder with own-scan matches: THE EDGE DOES NOT STAND; +0.0095 [-0.0016, +0.0210], pairs +0.0069 +0.0089 +0.0126
+
+READINGS (253, families alike; volumes inside the brain; cortical area; cortical volume; cortical thickness; 12 medial temporal measures, own parts)
+  m_side   0.311 0.458 0.299 0.305 0.181 0.085  copies 0.311 0.308 0.313
+  m_T1     0.296 0.444 0.285 0.285 0.169 0.086  copies 0.293 0.295 0.299
+  m_FLAIR  0.276 0.418 0.260 0.269 0.158 0.061  copies 0.278 0.272 0.279
+  s_side   0.266 0.406 0.256 0.259 0.143 0.071  copies 0.268 0.265 0.265
+  s_T1     0.269 0.418 0.254 0.260 0.145 0.071  copies 0.269 0.272 0.267
+  s_FLAIR  0.253 0.399 0.240 0.248 0.125 0.060  copies 0.254 0.252 0.252
+  q_side   0.247 0.379 0.236 0.239 0.135 0.057  copies 0.255 0.240 0.248
+  q_T1     0.216 0.338 0.210 0.204 0.114 0.047  copies 0.226 0.206 0.218
+  q_FLAIR  0.215 0.350 0.199 0.206 0.104 0.042  copies 0.217 0.213 0.213
+  a_side   0.321 0.472 0.302 0.308 0.202 0.084  copies 0.318 0.322 0.322
+  a_T1     0.310 0.457 0.291 0.297 0.195 0.085  copies 0.308 0.310 0.312
+  a_FLAIR  0.275 0.422 0.258 0.264 0.156 0.066  copies 0.275 0.276 0.275
+  b_side   0.301 0.439 0.283 0.296 0.187 0.082  copies 0.304 0.300 0.300
+  b_T1     0.283 0.409 0.266 0.278 0.180 0.077  copies 0.284 0.284 0.282
+  b_FLAIR  0.254 0.394 0.236 0.248 0.139 0.062  copies 0.258 0.252 0.253
+
+GAPS
+  side; answers of the other scan (415) minus answers of the own scan: 253, families alike -0.0102 [-0.0183, -0.0012]; volumes inside the brain -0.0131 [-0.0224, -0.0043]; cortical area -0.0030 [-0.0156, +0.0108]; cortical volume -0.0034 [-0.0128, +0.0090]; cortical thickness -0.0212 [-0.0349, -0.0055]; 12 medial temporal measures, own parts +0.0004 [-0.0114, +0.0148]
+  T1; answers of the other scan (415) minus answers of the own scan: 253, families alike -0.0145 [-0.0230, -0.0057]; volumes inside the brain -0.0139 [-0.0237, -0.0047]; cortical area -0.0064 [-0.0177, +0.0075]; cortical volume -0.0122 [-0.0232, -0.0007]; cortical thickness -0.0253 [-0.0406, -0.0093]; 12 medial temporal measures, own parts +0.0009 [-0.0115, +0.0134]
+  FLAIR; answers of the other scan (415) minus answers of the own scan: 253, families alike +0.0011 [-0.0076, +0.0105]; volumes inside the brain -0.0036 [-0.0172, +0.0092]; cortical area +0.0015 [-0.0117, +0.0147]; cortical volume +0.0052 [-0.0059, +0.0175]; cortical thickness +0.0013 [-0.0113, +0.0135]; 12 medial temporal measures, own parts -0.0054 [-0.0179, +0.0073]
+  side; answers of the other scan (415) minus autoencoder with own-scan matches: 253, families alike +0.0095 [-0.0016, +0.0210]; volumes inside the brain +0.0192 [+0.0063, +0.0329]; cortical area +0.0162 [-0.0004, +0.0334]; cortical volume +0.0083 [-0.0068, +0.0274]; cortical thickness -0.0058 [-0.0224, +0.0104]; 12 medial temporal measures, own parts +0.0025 [-0.0116, +0.0188]
+  T1; answers of the other scan (415) minus autoencoder with own-scan matches: 253, families alike +0.0123 [-0.0019, +0.0275]; volumes inside the brain +0.0344 [+0.0182, +0.0506]; cortical area +0.0185 [-0.0027, +0.0415]; cortical volume +0.0064 [-0.0140, +0.0316]; cortical thickness -0.0102 [-0.0304, +0.0093]; 12 medial temporal measures, own parts +0.0089 [-0.0072, +0.0231]
+  FLAIR; answers of the other scan (415) minus autoencoder with own-scan matches: 253, families alike +0.0218 [+0.0116, +0.0328]; volumes inside the brain +0.0248 [+0.0113, +0.0395]; cortical area +0.0236 [+0.0095, +0.0391]; cortical volume +0.0207 [+0.0066, +0.0365]; cortical thickness +0.0182 [+0.0024, +0.0349]; 12 medial temporal measures, own parts -0.0007 [-0.0196, +0.0195]
+  side; answers of the own scan minus one match (333): 253, families alike +0.0552 [+0.0468, +0.0644]; volumes inside the brain +0.0661 [+0.0526, +0.0810]; cortical area +0.0465 [+0.0360, +0.0573]; cortical volume +0.0495 [+0.0371, +0.0632]; cortical thickness +0.0590 [+0.0404, +0.0781]; 12 medial temporal measures, own parts +0.0129 [-0.0050, +0.0322]
+  T1; answers of the own scan minus one match (333): 253, families alike +0.0407 [+0.0332, +0.0512]; volumes inside the brain +0.0391 [+0.0254, +0.0531]; cortical area +0.0368 [+0.0253, +0.0510]; cortical volume +0.0374 [+0.0237, +0.0531]; cortical thickness +0.0494 [+0.0314, +0.0693]; 12 medial temporal measures, own parts +0.0150 [-0.0024, +0.0324]
+  FLAIR; answers of the own scan minus one match (333): 253, families alike +0.0221 [+0.0144, +0.0324]; volumes inside the brain +0.0230 [+0.0112, +0.0384]; cortical area +0.0181 [+0.0047, +0.0316]; cortical volume +0.0160 [+0.0053, +0.0303]; cortical thickness +0.0313 [+0.0146, +0.0487]; 12 medial temporal measures, own parts +0.0064 [-0.0078, +0.0201]
+  side; answers of the own scan minus autoencoder (344): 253, families alike +0.0736 [+0.0607, +0.0870]; volumes inside the brain +0.0923 [+0.0757, +0.1140]; cortical area +0.0659 [+0.0506, +0.0811]; cortical volume +0.0694 [+0.0507, +0.0872]; cortical thickness +0.0669 [+0.0473, +0.0863]; 12 medial temporal measures, own parts +0.0276 [+0.0104, +0.0442]
+  T1; answers of the own scan minus autoencoder (344): 253, families alike +0.0937 [+0.0784, +0.1106]; volumes inside the brain +0.1200 [+0.0964, +0.1468]; cortical area +0.0814 [+0.0647, +0.0980]; cortical volume +0.0929 [+0.0722, +0.1131]; cortical thickness +0.0805 [+0.0600, +0.1015]; 12 medial temporal measures, own parts +0.0383 [+0.0219, +0.0550]
+  FLAIR; answers of the own scan minus autoencoder (344): 253, families alike +0.0604 [+0.0504, +0.0703]; volumes inside the brain +0.0722 [+0.0579, +0.0850]; cortical area +0.0592 [+0.0461, +0.0736]; cortical volume +0.0581 [+0.0427, +0.0731]; cortical thickness +0.0522 [+0.0313, +0.0719]; 12 medial temporal measures, own parts +0.0241 [+0.0080, +0.0381]
+  side; autoencoder with own-scan matches minus autoencoder (344): 253, families alike +0.0540 [+0.0422, +0.0657]; volumes inside the brain +0.0599 [+0.0426, +0.0780]; cortical area +0.0468 [+0.0316, +0.0631]; cortical volume +0.0577 [+0.0398, +0.0758]; cortical thickness +0.0515 [+0.0314, +0.0706]; 12 medial temporal measures, own parts +0.0256 [+0.0102, +0.0410]
+  T1; autoencoder with own-scan matches minus autoencoder (344): 253, families alike +0.0669 [+0.0510, +0.0842]; volumes inside the brain +0.0717 [+0.0497, +0.0959]; cortical area +0.0564 [+0.0366, +0.0784]; cortical volume +0.0743 [+0.0539, +0.0965]; cortical thickness +0.0654 [+0.0445, +0.0850]; 12 medial temporal measures, own parts +0.0303 [+0.0127, +0.0471]
+  FLAIR; autoencoder with own-scan matches minus autoencoder (344): 253, families alike +0.0397 [+0.0291, +0.0488]; volumes inside the brain +0.0438 [+0.0280, +0.0579]; cortical area +0.0371 [+0.0230, +0.0514]; cortical volume +0.0426 [+0.0276, +0.0576]; cortical thickness +0.0352 [+0.0146, +0.0558]; 12 medial temporal measures, own parts +0.0193 [+0.0029, +0.0339]
+  side; answers of the own scan minus autoencoder with own-scan matches: 253, families alike +0.0196 [+0.0119, +0.0274]; volumes inside the brain +0.0323 [+0.0221, +0.0445]; cortical area +0.0191 [+0.0096, +0.0292]; cortical volume +0.0117 [+0.0009, +0.0232]; cortical thickness +0.0154 [-0.0006, +0.0286]; 12 medial temporal measures, own parts +0.0021 [-0.0116, +0.0159]
+  T1; answers of the own scan minus autoencoder with own-scan matches: 253, families alike +0.0267 [+0.0177, +0.0368]; volumes inside the brain +0.0483 [+0.0342, +0.0623]; cortical area +0.0250 [+0.0100, +0.0407]; cortical volume +0.0186 [+0.0045, +0.0353]; cortical thickness +0.0151 [+0.0027, +0.0275]; 12 medial temporal measures, own parts +0.0080 [-0.0064, +0.0218]
+  FLAIR; answers of the own scan minus autoencoder with own-scan matches: 253, families alike +0.0207 [+0.0138, +0.0280]; volumes inside the brain +0.0284 [+0.0199, +0.0383]; cortical area +0.0221 [+0.0136, +0.0314]; cortical volume +0.0155 [+0.0059, +0.0256]; cortical thickness +0.0169 [+0.0024, +0.0302]; 12 medial temporal measures, own parts +0.0048 [-0.0084, +0.0202]
+  side; autoencoder with own-scan matches minus one match (333): 253, families alike +0.0356 [+0.0269, +0.0460]; volumes inside the brain +0.0337 [+0.0170, +0.0495]; cortical area +0.0273 [+0.0149, +0.0415]; cortical volume +0.0378 [+0.0254, +0.0526]; cortical thickness +0.0436 [+0.0262, +0.0652]; 12 medial temporal measures, own parts +0.0108 [-0.0066, +0.0278]
+  T1; autoencoder with own-scan matches minus one match (333): 253, families alike +0.0140 [+0.0028, +0.0268]; volumes inside the brain -0.0091 [-0.0229, +0.0066]; cortical area +0.0118 [-0.0048, +0.0320]; cortical volume +0.0188 [+0.0011, +0.0389]; cortical thickness +0.0343 [+0.0147, +0.0551]; 12 medial temporal measures, own parts +0.0070 [-0.0108, +0.0252]
+  FLAIR; autoencoder with own-scan matches minus one match (333): 253, families alike +0.0014 [-0.0083, +0.0118]; volumes inside the brain -0.0054 [-0.0180, +0.0090]; cortical area -0.0040 [-0.0182, +0.0125]; cortical volume +0.0005 [-0.0132, +0.0159]; cortical thickness +0.0143 [-0.0052, +0.0344]; 12 medial temporal measures, own parts +0.0016 [-0.0157, +0.0181]
+
+PREDICTION CHECK: how well the other scan predicts a code's 64 directions, over how well the same scan does (1: nothing the other scan doesn't show)
+  answers of the other scan (415)      public SimCLR    ratio +0.7480 [+0.7226, +0.7640] copies 0.745 0.752 0.747; other / same: T1's code from FLAIR 0.443, from T1 0.604, FLAIR's code from T1 0.450, from FLAIR 0.590
+  answers of the other scan (415)      random ResEnc-L  ratio +0.7045 [+0.6720, +0.7261] copies 0.699 0.707 0.708; other / same: T1's code from FLAIR 0.386, from T1 0.558, FLAIR's code from T1 0.397, from FLAIR 0.553
+  one match (333)                      public SimCLR    ratio +0.8734 [+0.8596, +0.8829] copies 0.871 0.874 0.876; other / same: T1's code from FLAIR 0.550, from T1 0.634, FLAIR's code from T1 0.539, from FLAIR 0.614
+  one match (333)                      random ResEnc-L  ratio +0.8537 [+0.8355, +0.8674] copies 0.850 0.853 0.858; other / same: T1's code from FLAIR 0.496, from T1 0.579, FLAIR's code from T1 0.490, from FLAIR 0.575
+  autoencoder (344)                    public SimCLR    ratio +0.7491 [+0.7262, +0.7647] copies 0.750 0.748 0.749; other / same: T1's code from FLAIR 0.380, from T1 0.545, FLAIR's code from T1 0.417, from FLAIR 0.520
+  autoencoder (344)                    random ResEnc-L  ratio +0.7192 [+0.6917, +0.7392] copies 0.722 0.718 0.717; other / same: T1's code from FLAIR 0.342, from T1 0.512, FLAIR's code from T1 0.377, from FLAIR 0.488
+  answers of the own scan              public SimCLR    ratio +0.7726 [+0.7541, +0.7840] copies 0.773 0.772 0.774; other / same: T1's code from FLAIR 0.511, from T1 0.669, FLAIR's code from T1 0.512, from FLAIR 0.656
+  answers of the own scan              random ResEnc-L  ratio +0.7386 [+0.7182, +0.7520] copies 0.735 0.743 0.738; other / same: T1's code from FLAIR 0.454, from T1 0.617, FLAIR's code from T1 0.459, from FLAIR 0.618
+  autoencoder with own-scan matches    public SimCLR    ratio +0.7131 [+0.6926, +0.7254] copies 0.716 0.712 0.711; other / same: T1's code from FLAIR 0.485, from T1 0.693, FLAIR's code from T1 0.500, from FLAIR 0.687
+  autoencoder with own-scan matches    random ResEnc-L  ratio +0.6781 [+0.6562, +0.6916] copies 0.678 0.678 0.678; other / same: T1's code from FLAIR 0.445, from T1 0.658, FLAIR's code from T1 0.459, from FLAIR 0.675
+  public SimCLR: 415 minus one match (333): -0.1254 [-0.1445, -0.1128], pairs -0.126 -0.122 -0.128: MORE
+  public SimCLR: 415 minus autoencoder (344): -0.0011 [-0.0228, +0.0160], pairs -0.005 +0.003 -0.002: ABOUT THE SAME
+  public SimCLR: 415 minus answers of the own scan: -0.0246 [-0.0423, -0.0120], pairs -0.028 -0.020 -0.026: ABOUT THE SAME
+  public SimCLR: 415 minus autoencoder with own-scan matches: +0.0348 [+0.0189, +0.0478], pairs +0.029 +0.039 +0.036: ABOUT THE SAME
+  random ResEnc-L: 415 minus one match (333): -0.1492 [-0.1730, -0.1317], pairs -0.151 -0.146 -0.150: MORE
+  random ResEnc-L: 415 minus autoencoder (344): -0.0147 [-0.0431, +0.0106], pairs -0.023 -0.012 -0.009: ABOUT THE SAME
+  random ResEnc-L: 415 minus answers of the own scan: -0.0341 [-0.0567, -0.0152], pairs -0.036 -0.036 -0.031: CAN'T TELL
+  random ResEnc-L: 415 minus autoencoder with own-scan matches: +0.0264 [+0.0029, +0.0467], pairs +0.021 +0.029 +0.030: ABOUT THE SAME
+
+CHANGED SCANS: R2 of the change read from the code; squared distance the code moves, over that between two people; R2 of the 253 measures lost
+  moved  answers of the other scan (415)      read +0.0252 [+0.0080, +0.0335] (T1 0.032, FLAIR 0.019); moved +0.0504 [+0.0484, +0.0528]; lost +0.0122 [+0.0089, +0.0153]
+  moved  one match (333)                      read +0.2605 [+0.0785, +0.4159] (T1 0.284, FLAIR 0.237); moved +0.0270 [+0.0243, +0.0302]; lost +0.0083 [+0.0036, +0.0125]
+  moved  autoencoder (344)                    read -0.0066 [-0.0181, -0.0038] (T1 -0.007, FLAIR -0.006); moved +0.0208 [+0.0196, +0.0223]; lost +0.0051 [+0.0014, +0.0089]
+  moved  answers of the own scan              read +0.0101 [-0.0077, +0.0201] (T1 0.013, FLAIR 0.007); moved +0.0355 [+0.0338, +0.0372]; lost +0.0112 [+0.0076, +0.0146]
+  moved  autoencoder with own-scan matches    read +0.7598 [+0.7362, +0.7789] (T1 0.786, FLAIR 0.733); moved +0.1405 [+0.1359, +0.1454]; lost +0.0283 [+0.0206, +0.0360]
+  moved  untrained                            read +0.5708 [+0.5380, +0.5962] (T1 0.620, FLAIR 0.522); moved +0.5195 [+0.4897, +0.5493]; lost +0.0293 [+0.0158, +0.0449]
+    moved: answers of the own scan minus 415: -0.0151 [-0.0261, -0.0035], pairs -0.020 -0.016 -0.009: 415 carries ABOUT THE SAME
+    moved: autoencoder with own-scan matches minus 415: +0.7345 [+0.7131, +0.7583], pairs +0.731 +0.738 +0.734: 415 carries LESS
+    moved: autoencoder (344) minus 415: -0.0318 [-0.0423, -0.0205], pairs -0.035 -0.032 -0.028: 415 carries ABOUT THE SAME
+    moved: one match (333) minus 415: +0.2352 [+0.0597, +0.3876], pairs +0.395 +0.251 +0.059: 415 carries LESS
+  curve  answers of the other scan (415)      read +0.6846 [+0.6469, +0.7165] (T1 0.783, FLAIR 0.586); moved +0.0165 [+0.0150, +0.0181]; lost +0.0039 [-0.0015, +0.0093]
+  curve  one match (333)                      read +0.6053 [+0.5467, +0.6512] (T1 0.696, FLAIR 0.515); moved +0.0053 [+0.0048, +0.0058]; lost +0.0032 [-0.0004, +0.0071]
+  curve  autoencoder (344)                    read +0.3635 [+0.2971, +0.4160] (T1 0.565, FLAIR 0.162); moved +0.0079 [+0.0071, +0.0087]; lost +0.0039 [-0.0010, +0.0089]
+  curve  answers of the own scan              read +0.7309 [+0.6917, +0.7614] (T1 0.815, FLAIR 0.647); moved +0.0179 [+0.0162, +0.0197]; lost +0.0096 [+0.0014, +0.0176]
+  curve  autoencoder with own-scan matches    read +0.6657 [+0.6175, +0.7045] (T1 0.797, FLAIR 0.534); moved +0.0160 [+0.0146, +0.0175]; lost +0.0087 [+0.0008, +0.0164]
+  curve  untrained                            read +0.1945 [+0.1460, +0.2370] (T1 0.330, FLAIR 0.059); moved +0.0043 [+0.0039, +0.0047]; lost +0.0004 [-0.0020, +0.0030]
+    curve: answers of the own scan minus 415: +0.0463 [+0.0248, +0.0672], pairs +0.040 +0.050 +0.049: 415 carries CAN'T TELL
+    curve: autoencoder with own-scan matches minus 415: -0.0190 [-0.0540, +0.0116], pairs -0.037 -0.017 -0.003: 415 carries CAN'T TELL
+    curve: autoencoder (344) minus 415: -0.3211 [-0.3762, -0.2745], pairs -0.339 -0.306 -0.319: 415 carries MORE
+    curve: one match (333) minus 415: -0.0794 [-0.1274, -0.0398], pairs -0.106 -0.076 -0.056: 415 carries MORE

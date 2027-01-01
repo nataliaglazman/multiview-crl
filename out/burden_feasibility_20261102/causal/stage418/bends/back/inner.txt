@@ -1,0 +1,17 @@
+the codes' averages of part F come out again within 0.0e+00
+mean R2 by agreement: above .8 | .6 to .8 | .4 to .6 | .2 to .4 | below .2; thirds: coarse, middle, fine; .4 to .6 in each copy
+usual contrastive, inside: 0.888 | 0.630 | 0.358 | 0.142 | 0.055; 0.339, 0.100, 0.054; 0.364, 0.365, 0.344
+usual contrastive, code: 0.878 | 0.626 | 0.279 | 0.060 | 0.012; 0.293, 0.041, 0.008; 0.285, 0.276, 0.277
+contrastive + task, inside: 0.887 | 0.629 | 0.358 | 0.144 | 0.063; 0.341, 0.103, 0.063; 0.370, 0.356, 0.347
+contrastive + task, code: 0.883 | 0.698 | 0.419 | 0.187 | 0.062; 0.369, 0.123, 0.065; 0.418, 0.421, 0.418
+autoencoder, inside: 0.861 | 0.532 | 0.246 | 0.071 | 0.027; 0.281, 0.050, 0.020; 0.247, 0.245, 0.247
+autoencoder, code: 0.866 | 0.593 | 0.261 | 0.073 | 0.021; 0.293, 0.050, 0.014; 0.269, 0.255, 0.259
+autoencoder + task, inside: 0.891 | 0.635 | 0.365 | 0.148 | 0.067; 0.346, 0.107, 0.068; 0.368, 0.363, 0.365
+autoencoder + task, code: 0.845 | 0.659 | 0.423 | 0.220 | 0.100; 0.376, 0.158, 0.102; 0.421, 0.424, 0.424
+untrained, inside: 0.803 | 0.492 | 0.283 | 0.156 | 0.131; 0.318, 0.141, 0.132; 0.267, 0.308, 0.274
+untrained, code: 0.507 | 0.188 | 0.099 | 0.079 | 0.109; 0.174, 0.094, 0.105; 0.084, 0.109, 0.105
+r1 FAILS: contrastive, inside minus code: +0.079, +0.089, +0.067
+r2 HOLDS: inside, contrastive minus autoencoder: +0.117, +0.120, +0.098
+r3 HOLDS: autoencoder, inside minus code: mean -0.015 (-0.022, -0.011, -0.013)
+VERDICT: the last step isn't where it is lost
+Known limits: the 8 mm layer was picked on 272 of these 431 people; the 300 directions come from the scans' loud patterns.

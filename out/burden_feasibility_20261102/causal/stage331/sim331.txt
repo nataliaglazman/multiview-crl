@@ -1,0 +1,2 @@
+GATE 1: 21 saved codes, 1050 graphs: scores within 0.0e+00 of the saved ones, 0 links differ between the fast PC and causal-learn: passes
+simulation, mean score [all links, brain to table]: {'true factors': [0.902, 0.901], 'contrastive10': [0.898, 0.875], 'autoencoder10': [0.781, 0.684]} 6 s

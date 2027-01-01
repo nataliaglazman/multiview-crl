@@ -1,0 +1,67 @@
+== Stage 368, step 1: one copy (seed 42) of the four hippocampus regions with the AMIGO people
+gate: stage 330's saved code reads within 4.4e-15 of its saved numbers; {'train': 710, 'heldout': 272}
+STEP 1 DOES NOT PASS: stop: gain +0.002 [-0.018, +0.022] (needs 0.015)
+-- hippocampus own part, mean of left and right (2): R2 on the held-out people
+   0.138 [0.070, 0.193]  with AMIGO, step 48,000
+   0.142 [0.076, 0.197]  with AMIGO, step 20,000
+   0.145 [0.079, 0.200]  with AMIGO, lowest matching loss
+   0.135 [0.071, 0.187]  ADNI only, step 20,000
+   +0.002 [-0.018, +0.022]  with AMIGO, step 48,000, minus ADNI only
+   +0.007 [-0.014, +0.027]  with AMIGO, step 20,000, minus ADNI only
+   +0.010 [-0.011, +0.029]  with AMIGO, lowest matching loss, minus ADNI only
+   +0.006 [-0.018, +0.028]  NEW48, T1
+   -0.001 [-0.026, +0.021]  NEW48, FLAIR
+-- hippocampus own part, left (1): R2 on the held-out people
+   0.119 [0.059, 0.169]  with AMIGO, step 48,000
+   0.125 [0.067, 0.175]  with AMIGO, step 20,000
+   0.129 [0.071, 0.179]  with AMIGO, lowest matching loss
+   0.131 [0.070, 0.182]  ADNI only, step 20,000
+   -0.012 [-0.036, +0.009]  with AMIGO, step 48,000, minus ADNI only
+   -0.006 [-0.031, +0.014]  with AMIGO, step 20,000, minus ADNI only
+   -0.002 [-0.026, +0.018]  with AMIGO, lowest matching loss, minus ADNI only
+   -0.002 [-0.032, +0.022]  NEW48, T1
+   -0.022 [-0.052, +0.005]  NEW48, FLAIR
+-- hippocampus own part, right (1): R2 on the held-out people
+   0.156 [0.056, 0.233]  with AMIGO, step 48,000
+   0.159 [0.063, 0.238]  with AMIGO, step 20,000
+   0.161 [0.060, 0.238]  with AMIGO, lowest matching loss
+   0.139 [0.047, 0.211]  ADNI only, step 20,000
+   +0.017 [-0.009, +0.043]  with AMIGO, step 48,000, minus ADNI only
+   +0.020 [-0.006, +0.046]  with AMIGO, step 20,000, minus ADNI only
+   +0.022 [-0.003, +0.046]  with AMIGO, lowest matching loss, minus ADNI only
+   +0.014 [-0.019, +0.046]  NEW48, T1
+   +0.020 [-0.007, +0.045]  NEW48, FLAIR
+-- whole hippocampus, mean of left and right (2): R2 on the held-out people
+   0.522 [0.452, 0.576]  with AMIGO, step 48,000
+   0.535 [0.465, 0.596]  with AMIGO, step 20,000
+   0.532 [0.465, 0.588]  with AMIGO, lowest matching loss
+   0.537 [0.465, 0.598]  ADNI only, step 20,000
+   -0.015 [-0.038, +0.010]  with AMIGO, step 48,000, minus ADNI only
+   -0.002 [-0.023, +0.022]  with AMIGO, step 20,000, minus ADNI only
+   -0.005 [-0.025, +0.017]  with AMIGO, lowest matching loss, minus ADNI only
+   -0.010 [-0.036, +0.018]  NEW48, T1
+   -0.021 [-0.048, +0.011]  NEW48, FLAIR
+-- 12 medial temporal own parts (12): R2 on the held-out people
+   0.089 [0.056, 0.112]  with AMIGO, step 48,000
+   0.092 [0.059, 0.114]  with AMIGO, step 20,000
+   0.091 [0.058, 0.114]  with AMIGO, lowest matching loss
+   0.089 [0.058, 0.111]  ADNI only, step 20,000
+   +0.000 [-0.008, +0.008]  with AMIGO, step 48,000, minus ADNI only
+   +0.003 [-0.005, +0.011]  with AMIGO, step 20,000, minus ADNI only
+   +0.002 [-0.006, +0.009]  with AMIGO, lowest matching loss, minus ADNI only
+   +0.000 [-0.009, +0.010]  NEW48, T1
+   +0.000 [-0.009, +0.009]  NEW48, FLAIR
+-- 37 own parts (37): R2 on the held-out people
+   0.303 [0.255, 0.337]  with AMIGO, step 48,000
+   0.307 [0.259, 0.341]  with AMIGO, step 20,000
+   0.305 [0.257, 0.340]  with AMIGO, lowest matching loss
+   0.300 [0.254, 0.333]  ADNI only, step 20,000
+   +0.002 [-0.004, +0.009]  with AMIGO, step 48,000, minus ADNI only
+   +0.007 [+0.001, +0.012]  with AMIGO, step 20,000, minus ADNI only
+   +0.005 [-0.001, +0.012]  with AMIGO, lowest matching loss, minus ADNI only
+   +0.005 [-0.004, +0.013]  NEW48, T1
+   -0.000 [-0.007, +0.008]  NEW48, FLAIR
+-- g02: held-out matching loss by thousands of steps: 0: 3.918, 8: 0.050, 16: 0.040, 20: 0.037, 24: 0.039, 32: 0.039, 40: 0.040, 48: 0.039; lowest at 20000
+-- g06: held-out matching loss by thousands of steps: 0: 4.780, 8: 0.094, 16: 0.069, 20: 0.068, 24: 0.063, 32: 0.082, 38: 0.061, 40: 0.064, 48: 0.061; lowest at 38000
+-- g09: held-out matching loss by thousands of steps: 0: 4.588, 8: 0.131, 16: 0.111, 20: 0.098, 24: 0.090, 28: 0.083, 32: 0.087, 40: 0.090, 48: 0.093; lowest at 28000
+-- g10: held-out matching loss by thousands of steps: 0: 5.202, 8: 0.138, 16: 0.095, 20: 0.093, 24: 0.090, 28: 0.081, 32: 0.090, 40: 0.083, 48: 0.084; lowest at 28000

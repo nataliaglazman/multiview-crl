@@ -1,0 +1,28 @@
+ONE-SCAN PART: layer | contrastive | autoencoder | untrained
+boxes | 0.910 (0.913 0.905 0.905 0.916 0.913) | 0.938 (0.936 0.942 0.935 0.940 0.938) | 0.819 (0.814 0.834 0.808 0.807 0.832)
+last | 0.911 (0.915 0.907 0.909 0.916 0.908) | 0.945 (0.943 0.947 0.939 0.949 0.945) | 0.806 (0.798 0.814 0.799 0.797 0.821)
+code | 0.006 (0.002 0.002 0.013 0.004 0.007) | 0.803 (0.804 0.802 0.797 0.809 0.803) | 0.187 (0.177 0.173 0.257 0.152 0.178)
+
+layer | look | target | contrastive | autoencoder | untrained
+boxes | T1 | contrast | 0.951 | 0.964 | 0.912
+boxes | T1 | brightness | 0.893 | 0.912 | 0.729
+boxes | T1 | noise | 0.750 | 0.781 | 0.537
+boxes | FLAIR | contrast | 0.936 | 0.960 | 0.900
+boxes | FLAIR | brightness | 0.862 | 0.917 | 0.735
+boxes | FLAIR | noise | 0.782 | 0.786 | 0.609
+last | T1 | contrast | 0.950 | 0.968 | 0.903
+last | T1 | brightness | 0.895 | 0.919 | 0.702
+last | T1 | noise | 0.733 | 0.769 | 0.463
+last | FLAIR | contrast | 0.937 | 0.964 | 0.896
+last | FLAIR | brightness | 0.862 | 0.926 | 0.720
+last | FLAIR | noise | 0.770 | 0.767 | 0.555
+code | T1 | contrast | 0.014 | 0.911 | 0.341
+code | T1 | brightness | -0.012 | 0.636 | 0.067
+code | T1 | noise | -0.006 | 0.081 | 0.043
+code | FLAIR | contrast | 0.027 | 0.907 | 0.268
+code | FLAIR | brightness | -0.007 | 0.758 | 0.073
+code | FLAIR | noise | -0.002 | 0.088 | 0.031
+
+shuffled people, highest mean: 0.005 (passes)
+RULE a: inside >= .60 in 5 of 5, code at least .30 less in 5 of 5: HOLDS; inside minus code +0.911 +0.903 +0.892 +0.912 +0.906
+RULE b: autoencoder's code minus contrastive code >= .20 in 5 of 5: HOLDS; +0.803 +0.800 +0.784 +0.805 +0.796

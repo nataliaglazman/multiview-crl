@@ -1,0 +1,101 @@
+GATES
+  largest distance to the saved numbers: bias R1 side 4.9e-14, bias P1t T1 3.0e-14, bias F16 side 0.0e+00, graph true both 0.0e+00, graph F16 both 0.0e+00, nothing adjusted 1.2e-15
+  control: nothing adjusted 0.630, side 0.634, T1 0.633, graph 0.005
+  saved numbers repeat: passes
+  shuffled code leaves the bias: passes
+  shuffled code gives no graph: passes
+  every run is its partner but for the loss, from the same start: passes
+
+TRAINING of the 16 region autoencoders: still improving at step 20,000 in 1
+  g00: held-out rebuilding error 0.637 at the start, 0.240 at its best (step 6000), 0.291 at 20,000; partner's step 14000
+  g01: held-out rebuilding error 0.849 at the start, 0.291 at its best (step 6000), 0.349 at 20,000; partner's step 8000
+  g02: held-out rebuilding error 0.585 at the start, 0.137 at its best (step 20000), 0.137 at 20,000; partner's step 12000
+  g03: held-out rebuilding error 0.597 at the start, 0.220 at its best (step 6000), 0.242 at 20,000; partner's step 18000
+  g04: held-out rebuilding error 0.484 at the start, 0.213 at its best (step 6000), 0.249 at 20,000; partner's step 16000
+  g05: held-out rebuilding error 0.552 at the start, 0.203 at its best (step 12000), 0.221 at 20,000; partner's step 16000
+  g06: held-out rebuilding error 0.434 at the start, 0.171 at its best (step 6000), 0.193 at 20,000; partner's step 20000
+  g07: held-out rebuilding error 0.588 at the start, 0.220 at its best (step 6000), 0.261 at 20,000; partner's step 12000
+  g08: held-out rebuilding error 0.446 at the start, 0.179 at its best (step 6000), 0.194 at 20,000; partner's step 18000
+  g09: held-out rebuilding error 0.529 at the start, 0.213 at its best (step 6000), 0.238 at 20,000; partner's step 16000
+  g10: held-out rebuilding error 0.522 at the start, 0.209 at its best (step 6000), 0.231 at 20,000; partner's step 12000
+  g11: held-out rebuilding error 0.578 at the start, 0.254 at its best (step 4000), 0.305 at 20,000; partner's step 16000
+  g12: held-out rebuilding error 0.472 at the start, 0.152 at its best (step 8000), 0.160 at 20,000; partner's step 16000
+  g13: held-out rebuilding error 0.773 at the start, 0.236 at its best (step 6000), 0.287 at 20,000; partner's step 18000
+  g14: held-out rebuilding error 0.537 at the start, 0.139 at its best (step 10000), 0.142 at 20,000; partner's step 18000
+  g15: held-out rebuilding error 0.468 at the start, 0.211 at its best (step 6000), 0.248 at 20,000; partner's step 16000
+
+MAIN: BIAS LEFT, 84 measures, gentler adjustment. Above 0: yes
+  (a) regions help an autoencoder
+     bias, one scan: COUNTS
+        partner's step +0.047 [+0.038, +0.055]; own best step +0.076 [+0.064, +0.089]; step 20,000 +0.048 [+0.039, +0.056]
+     bias, both scans: COUNTS
+        partner's step +0.039 [+0.029, +0.050]; own best step +0.073 [+0.063, +0.084]; step 20,000 +0.041 [+0.031, +0.050]
+  (b) contrastive is better on regions
+     bias, one scan: COUNTS
+        partner's step +0.029 [+0.021, +0.038]; own best step +0.034 [+0.026, +0.042]; step 20,000 +0.027 [+0.018, +0.036]
+     bias, both scans: THE STEPS DISAGREE: NO CLAIM (unclear, counts, unclear)
+        partner's step +0.017 [+0.008, +0.028]; own best step +0.021 [+0.012, +0.030]; step 20,000 +0.015 [+0.006, +0.025]
+  (c) regions help contrastive more than an autoencoder
+     bias, one scan: THE STEPS DISAGREE: NO CLAIM (no difference, counts, the other way, no difference)
+        partner's step -0.001 [-0.011, +0.009]; own best step -0.030 [-0.040, -0.020]; step 20,000 -0.002 [-0.012, +0.008]
+     bias, both scans: THE STEPS DISAGREE: NO CLAIM (unclear, counts, the other way, unclear)
+        partner's step +0.012 [-0.000, +0.026]; own best step -0.022 [-0.032, -0.012]; step 20,000 +0.010 [-0.002, +0.024]
+
+BESIDE IT: reading (R2 of the same measures) and causal graph. Above 0: yes
+  (a) regions help an autoencoder
+     reading, one scan: COUNTS
+        partner's step +0.058 [+0.040, +0.074]; own best step +0.079 [+0.063, +0.097]; step 20,000 +0.062 [+0.046, +0.078]
+     reading, both scans: COUNTS
+        partner's step +0.052 [+0.031, +0.071]; own best step +0.080 [+0.059, +0.101]; step 20,000 +0.057 [+0.037, +0.075]
+     graph, both scans: COUNTS
+        partner's step +0.090 [+0.021, +0.159]; own best step +0.128 [+0.059, +0.197]; step 20,000 +0.098 [+0.028, +0.168]
+  (b) contrastive is better on regions
+     reading, one scan: COUNTS
+        partner's step +0.038 [+0.028, +0.052]; own best step +0.045 [+0.034, +0.060]; step 20,000 +0.034 [+0.024, +0.047]
+     reading, both scans: THE STEPS DISAGREE: NO CLAIM (counts, counts, unclear)
+        partner's step +0.022 [+0.009, +0.039]; own best step +0.026 [+0.013, +0.043]; step 20,000 +0.019 [+0.006, +0.035]
+     graph, both scans: UNCLEAR
+        partner's step -0.017 [-0.069, +0.034]; own best step -0.023 [-0.078, +0.031]; step 20,000 -0.021 [-0.073, +0.031]
+  (c) regions help contrastive more than an autoencoder
+     reading, one scan: COUNTS, THE OTHER WAY
+        partner's step -0.031 [-0.046, -0.009]; own best step -0.052 [-0.066, -0.036]; step 20,000 -0.036 [-0.050, -0.014]
+     reading, both scans: THE STEPS DISAGREE: NO CLAIM (no difference, counts, the other way, unclear)
+        partner's step -0.002 [-0.017, +0.018]; own best step -0.030 [-0.047, -0.015]; step 20,000 -0.007 [-0.022, +0.014]
+     graph, both scans: COUNTS, THE OTHER WAY
+        partner's step -0.091 [-0.170, -0.012]; own best step -0.129 [-0.216, -0.042]; step 20,000 -0.099 [-0.178, -0.019]
+
+Shown only: the graph with one scan. Above 0: yes
+  (a) regions help an autoencoder
+     graph, one scan: COUNTS
+        partner's step +0.094 [+0.039, +0.149]; own best step +0.132 [+0.077, +0.187]; step 20,000 +0.088 [+0.035, +0.142]
+  (b) contrastive is better on regions
+     graph, one scan: COUNTS
+        partner's step +0.065 [+0.022, +0.109]; own best step +0.087 [+0.042, +0.132]; step 20,000 +0.067 [+0.023, +0.110]
+  (c) regions help contrastive more than an autoencoder
+     graph, one scan: COUNTS, THE OTHER WAY
+        partner's step -0.090 [-0.159, -0.022]; own best step -0.128 [-0.196, -0.060]; step 20,000 -0.084 [-0.150, -0.018]
+
+The same for the saved codes, one copy
+  regions help contrastive, bias, one scan: +0.046 [+0.035, +0.058]
+  regions help contrastive, bias, both scans: +0.051 [+0.039, +0.066]
+  regions help contrastive, reading, one scan: +0.026 [+0.009, +0.046]
+  regions help contrastive, reading, both scans: +0.050 [+0.033, +0.070]
+  regions help contrastive, graph, one scan: +0.004 [-0.044, +0.052]
+  regions help contrastive, graph, both scans: -0.001 [-0.056, +0.054]
+  contrastive is better on the whole brain, bias, one scan: +0.030 [+0.022, +0.037]
+  contrastive is better on the whole brain, bias, both scans: +0.006 [-0.003, +0.014]
+  contrastive is better on the whole brain, reading, one scan: +0.069 [+0.052, +0.082]
+  contrastive is better on the whole brain, reading, both scans: +0.025 [+0.011, +0.037]
+  contrastive is better on the whole brain, graph, one scan: +0.155 [+0.101, +0.210]
+  contrastive is better on the whole brain, graph, both scans: +0.074 [+0.007, +0.141]
+
+Each code, seed 42: bias one scan, both; reading one scan, both; graph both scans
+  region autoencoder, partner's step         0.320 [0.294, 0.360]; 0.294 [0.269, 0.333]; 0.409 [0.366, 0.444]; 0.444 [0.398, 0.481]; 0.651 [0.588, 0.713]
+  region autoencoder, own best step          0.325 [0.299, 0.360]; 0.298 [0.274, 0.333]; 0.402 [0.361, 0.437]; 0.441 [0.397, 0.477]; 0.657 [0.592, 0.722]
+  region autoencoder, step 20,000            0.318 [0.291, 0.358]; 0.292 [0.266, 0.330]; 0.413 [0.370, 0.449]; 0.448 [0.402, 0.484]; 0.654 [0.593, 0.716]
+  region contrastive                         0.291 [0.269, 0.324]; 0.277 [0.254, 0.311]; 0.447 [0.409, 0.480]; 0.466 [0.427, 0.500]; 0.633 [0.572, 0.695]
+  whole-brain contrastive                    0.337 [0.309, 0.376]; 0.328 [0.299, 0.367]; 0.421 [0.383, 0.448]; 0.416 [0.379, 0.449]; 0.634 [0.565, 0.703]
+  whole-brain autoencoder, partner's step    0.367 [0.336, 0.408]; 0.334 [0.306, 0.370]; 0.352 [0.316, 0.381]; 0.392 [0.355, 0.424]; 0.560 [0.485, 0.636]
+  whole-brain autoencoder, own best step     0.401 [0.368, 0.446]; 0.371 [0.341, 0.408]; 0.324 [0.283, 0.357]; 0.360 [0.316, 0.394]; 0.529 [0.454, 0.604]
+  whole-brain autoencoder, step 20,000       0.366 [0.335, 0.407]; 0.333 [0.304, 0.369]; 0.351 [0.314, 0.382]; 0.391 [0.353, 0.423]; 0.557 [0.482, 0.631]
+One copy of each code: the intervals cover the choice of people, not training luck.

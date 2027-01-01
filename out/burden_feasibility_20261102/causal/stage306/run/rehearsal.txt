@@ -1,0 +1,43 @@
+# rehearsal.out
+killed with seed 76 at step 20
+second start ended with exit 0
+2026-12-22 09:59:01 START stage 306 on sie114-u-pc (NVIDIA GeForce RTX 3090): 64 units, seeds 76 77
+2026-12-22 09:59:01 ssl_ae_recon_restail_t104_causal_nofield_fixedpos_c64_60k_a100_s77: a partial run without a usable resume.pt; moved to out/burden_feasibility_20261102/stage306/aside/ssl_ae_recon_restail_t104_causal_nofield_fixedpos_c64_60k_a100_s77_1222_095901, training from step 0
+2026-12-22 09:59:01 ssl_ae_recon_restail_t104_causal_nofield_fixedpos_c64_60k_a100_s76: a partial run without a usable resume.pt; moved to out/burden_feasibility_20261102/stage306/aside/ssl_ae_recon_restail_t104_causal_nofield_fixedpos_c64_60k_a100_s76_1222_095901, training from step 0
+2026-12-22 09:59:27 START stage 306 on sie114-u-pc (NVIDIA GeForce RTX 3090): 64 units, seeds 76 77
+out/burden_feasibility_20261102/logs/ssl_ae_recon_restail_t104_causal_nofield_fixedpos_c64_60k_a100_s76.log: kept 5 lines up to the save at step 20 (last step line kept: 20), dropped 0
+out/burden_feasibility_20261102/logs/ssl_ae_recon_restail_t104_causal_nofield_fixedpos_c64_60k_a100_s77.log: kept 4 lines up to the save at step 15 (last step line kept: 10), dropped 0
+2026-12-22 09:59:29 ssl_ae_recon_restail_t104_causal_nofield_fixedpos_c64_60k_a100_s76: continuing from step 20
+2026-12-22 09:59:29 ssl_ae_recon_restail_t104_causal_nofield_fixedpos_c64_60k_a100_s77: continuing from step 15
+2026-12-22 09:59:59 all runs trained; writing the test people's codes
+2026-12-22 10:02:19 stage 306, 64 units: DONE
+/tmp/s306_test/repo/out/burden_feasibility_20261102/stage306/DONE_c64
+/tmp/s306_test/repo/out/burden_feasibility_20261102/stage306/job306.sh
+/tmp/s306_test/repo/out/burden_feasibility_20261102/stage306/train306.py
+
+/tmp/s306_test/repo/out/burden_feasibility_20261102/runs/ssl_ae_recon_restail_t104_causal_nofield_fixedpos_c64_60k_a100_s76:
+model.pt
+report.json
+step_20
+
+/tmp/s306_test/repo/out/burden_feasibility_20261102/runs/ssl_ae_recon_restail_t104_causal_nofield_fixedpos_c64_60k_a100_s77:
+model.pt
+report.json
+step_20
+
+/tmp/s306_test/repo/out/burden_feasibility_20261102/stage306/aside:
+ssl_ae_recon_restail_t104_causal_nofield_fixedpos_c64_60k_a100_s76_1222_095901
+ssl_ae_recon_restail_t104_causal_nofield_fixedpos_c64_60k_a100_s77_1222_095901
+
+/tmp/s306_test/repo/out/burden_feasibility_20261102/stage306/bundles:
+c64_20_s76.npz
+c64_20_s77.npz
+c64_end_s76.npz
+c64_end_s77.npz
+
+/tmp/s306_test/repo/out/burden_feasibility_20261102/stage306/logs:
+bundle_c64_20_s76.log
+bundle_c64_20_s77.log
+bundle_c64_end_s76.log
+bundle_c64_end_s77.log
+exits.txt

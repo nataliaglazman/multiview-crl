@@ -1,0 +1,2 @@
+val 0-400: places {(35, 38, 38): 400} | spot touches the lesion: 0 | another person than stage 326's: 0 [] | 110 s
+test 0-1000: places {(35, 38, 38): 1000} | spot touches the lesion: 0 | another person than stage 326's: 0 [] | 297 s

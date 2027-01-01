@@ -1,0 +1,7 @@
+scanner: AS STEADY, +0.0066 [+0.0042, +0.0089]
+motion: AS STEADY, +0.0007 [-0.0034, +0.0043]
+repeat: AS STEADY, +0.0013 [-0.0007, +0.0027]
+less_motion: AS STEADY, +0.0016 [-0.0003, +0.0035]
+overall: THE FORMULA IS AS STEADY
+largest distance 1.6e-08 (groups of numbers 6.2e-09); the same words
+RECOUNT AGREES

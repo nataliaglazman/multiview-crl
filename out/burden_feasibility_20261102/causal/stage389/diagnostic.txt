@@ -1,0 +1,14 @@
+contrastive original trios with at least one complete member 10
+  Join minus best member, two scans [0.0136, 0.0235, 0.0244, 0.0195, 0.018, 0.0168, 0.0171, 0.0147, 0.0292, 0.0176]
+  Positive 10 mean 0.0194
+  Seeds 7 8 9 complete True worst T1 / FLAIR 0.6733 0.6805 mean both 0.9066
+  Seeds 7 8 14 complete True worst T1 / FLAIR 0.6781 0.6649 mean both 0.9029
+  Seeds 7 9 14 complete True worst T1 / FLAIR 0.6211 0.6014 mean both 0.8935
+  Seeds 8 9 14 complete True worst T1 / FLAIR 0.6783 0.6739 mean both 0.9036
+autoencoder original trios with at least one complete member 0
+  Join minus best member, two scans [0.0457, 0.0457, 0.035, 0.0454, 0.0343, 0.0383, 0.0361, 0.0392, 0.0338, 0.0343]
+  Positive 10 mean 0.0388
+  Seeds 7 8 9 complete False worst T1 / FLAIR -0.0498 -0.0334 mean both 0.6643
+  Seeds 7 8 14 complete False worst T1 / FLAIR -0.1345 -0.0293 mean both 0.6689
+  Seeds 7 9 14 complete False worst T1 / FLAIR -0.1114 -0.0277 mean both 0.6643
+  Seeds 8 9 14 complete False worst T1 / FLAIR -0.1005 -0.0108 mean both 0.6674

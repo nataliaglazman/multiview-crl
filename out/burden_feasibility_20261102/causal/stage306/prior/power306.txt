@@ -1,0 +1,16 @@
+Rule 2, average bias, both scans, 200 studies (contrastive 10: +0.068)
+  simpler 128      5 codes +0.033; gap -0.035 [-0.046, -0.024] -> caught up
+  contrastive 10  10 codes +0.068; gap +0.000 [-0.011, +0.010] -> caught up
+  contrastive 32   5 codes +0.052; gap -0.016 [-0.029, -0.003] -> caught up
+  autoencoder 16   5 codes +0.115; gap +0.047 [+0.036, +0.057] -> still behind
+  pc 32            1 codes +0.107; gap +0.039 [+0.026, +0.052] -> still behind
+  pc 64            1 codes +0.064; gap -0.004 [-0.020, +0.011] -> caught up
+Rule 3, one study's error, 250 people, tuned penalties (contrastive 10: 0.204)
+  contrastive 32  0.208; ratio 1.02 [0.90, 1.16] -> as small
+  simpler 128     0.211; ratio 1.04 [0.86, 1.20] -> as small
+  autoencoder 10  0.276; ratio 1.35 [1.16, 1.56] -> larger
+  autoencoder 16  0.256; ratio 1.26 [1.09, 1.44] -> larger
+  pc 32           0.319; ratio 1.56 [1.32, 1.84] -> larger
+  pc 64           0.319; ratio 1.56 [1.31, 1.86] -> larger
+  pc 128          0.348; ratio 1.71 [1.39, 2.08] -> larger
+63 s

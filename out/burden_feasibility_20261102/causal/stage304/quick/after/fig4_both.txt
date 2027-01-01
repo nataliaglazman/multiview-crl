@@ -1,0 +1,29 @@
+Figure 4's measures by family: {'FreeSurfer whole': 253, 'FreeSurfer own parts': 253, 'fluids and PET': 13, 'white matter': 101, 'cognition and diagnosis': 12, 'prognosis': 3, 'vascular and person': 12, 'hippocampal subfields': 14}
+
+one: visibility = what the image's 64 patterns read with the same scans; 506 measures
+   visibility      n   read by contrastive / autoencoder (R2 .10 or more)
+       -9 to 0.025  113       4%      0%
+    0.025 to 0.05   105      12%      2%
+     0.05 to 0.075   46      54%     35%
+    0.075 to 0.1     41      73%     63%
+      0.1 to 0.15    74      95%     97%
+     0.15 to 0.2     56     100%    100%
+      0.2 to 0.3     42     100%    100%
+      0.3 to 9       29     100%    100%
+   half-point: contrastive 0.066, autoencoder 0.075; difference +0.009 [+0.003, +0.016] over resampled measures
+   rank correlation of visibility with what is read: contrastive 0.93, autoencoder 0.95
+   read only by contrastive 36, only by autoencoder 10
+
+both: visibility = what the image's 64 patterns read with the same scans; 506 measures
+   visibility      n   read by contrastive / autoencoder (R2 .10 or more)
+       -9 to 0.025   84       0%      2%
+    0.025 to 0.05    77       6%      8%
+     0.05 to 0.075   69      25%     29%
+    0.075 to 0.1     48      50%     73%
+      0.1 to 0.15    52      85%     96%
+     0.15 to 0.2     76      99%    100%
+      0.2 to 0.3     53     100%    100%
+      0.3 to 9       47     100%    100%
+   half-point: contrastive 0.087, autoencoder 0.073; difference -0.013 [-0.020, -0.006] over resampled measures
+   rank correlation of visibility with what is read: contrastive 0.92, autoencoder 0.95
+   read only by contrastive 13, only by autoencoder 37

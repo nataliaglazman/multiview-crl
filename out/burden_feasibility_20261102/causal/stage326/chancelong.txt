@@ -1,0 +1,5 @@
+No difference between the arms: 'lost' and yet 'given back', the largest chance over all true rates
+   two independent readings for every code: 0.56% (at a rate of 0.21)
+   two for the regions, one for the whole brain (the worst): 1.78% (at a rate of 0.28)
+'Lost' at a true rate in both arms, two independent readings: 0.00: 100%; 0.05: 95%; 0.10: 75%; 0.20: 21%; 0.30: 2%
+'Given back' when one kind of batches holds it at the rate and the other never: 0.10: 0%; 0.30: 6%; 0.50: 36%; 0.70: 82%; 0.80: 96%; 0.90: 100%

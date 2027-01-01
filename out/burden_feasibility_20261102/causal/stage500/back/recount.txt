@@ -1,0 +1,9 @@
+1, usual reader: +0.0100 [+0.0054, +0.0138]
+1, the other scan type’s reader: +0.0149 [+0.0112, +0.0187]
+2, usual reader: +0.0041 [-0.0011, +0.0086]
+2, the other scan type’s reader: +0.0088 [+0.0042, +0.0125]
+3, usual reader: -0.0063 [-0.0147, +0.0006]
+3, the other scan type’s reader: +0.0018 [-0.0050, +0.0085]
+words: {'1 (i)': 'NOT MORE', '1 (ii)': 'SEEN', '3 (i)': 'NOT MORE', '3 (ii)': 'NOT SEEN', '2': 'NOT SHOWN', 'what follows': 'TOO LITTLE'}
+largest distance, one value 3.1e-09, differences and intervals 1.7e-10
+RECOUNT AGREES

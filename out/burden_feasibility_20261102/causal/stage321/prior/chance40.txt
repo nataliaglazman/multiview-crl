@@ -1,0 +1,4 @@
+the five runs at 0                lognormal  (typical step 26,000, spread 0.38): cannot be read 2%, late 87%, not by 40,000 0%, partly 11%
+the five runs at 0                steady     (2.3% per 1,000 steps): cannot be read 1%, late 18%, not by 40,000 17%, partly 64%
+all fifteen runs at .6, .3 and 0  lognormal  (typical step 21,000, spread 0.27): cannot be read 9%, late 91%, not by 40,000 0%, partly 0%
+all fifteen runs at .6, .3 and 0  steady     (4.6% per 1,000 steps): cannot be read 7%, late 57%, not by 40,000 6%, partly 31%

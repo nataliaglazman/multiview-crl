@@ -1,0 +1,47 @@
+stage 301 tests (second run), chain e, 2026-12-22 00:36:00, NVIDIA GeForce RTX 3090
+trainers: 301 74919e5963e4, 267 cee2a4d38d02; launcher: /home/ng24/miniconda3/envs/monai_env/bin/python out/burden_feasibility_20261102/causal/stage301/det301.py
+2026-12-22 00:40:43 e267: exit 0 after 283 s, DONE
+2026-12-22 00:46:00 e301off: exit 0 after 317 s, DONE
+== gate C: e267 against e301off
+model.pt: SAME (file bytes equal)
+model_00050.pt: SAME (file bytes equal)
+model_00100.pt: SAME (file bytes equal)
+report.json (3 evaluation rows): SAME
+log step lines (9 and 9): SAME
+ALL SAME
+2026-12-22 00:51:16 e301on: exit 0 after 312 s, DONE
+== gate S: e301off against e301on
+model.pt: SAME (file bytes equal)
+model_00050.pt: SAME (file bytes equal)
+model_00100.pt: SAME (file bytes equal)
+report.json (3 evaluation rows): SAME
+log step lines (9 and 9): SAME
+ALL SAME
+2026-12-22 00:55:46 ekill: stopped after the step-76 line; resume.pt holds step 60
+2026-12-22 00:57:21 ekill: continued, exit 0 after 91 s, DONE
+   resume lines: resumed at step 60 from resume.pt (stage 301; trainer 74919e5963e4, NVIDIA GeForce RTX 3090); 10 batches drawn again from the sampler built at its last rebuild 
+   wrapper: out/burden_feasibility_20261102/causal/stage301/tests2/e/logs/ekill.log: kept 10 lines up to step 60, dropped 1 2026-12-22 00:55:52 ekill: continuing from step 60 
+== gate R: ekill against e301on
+model.pt: SAME (file bytes equal)
+model_00050.pt: SAME (file bytes equal)
+model_00100.pt: SAME (file bytes equal)
+report.json (3 evaluation rows): SAME
+log step lines (9 and 9): SAME
+ALL SAME
+2026-12-22 00:59:39 ekill2: stopped after the step-50 line; resume.pt holds step 30
+2026-12-22 01:01:49 ekill2: stopped after the step-76 line; resume.pt holds step 60
+2026-12-22 01:03:20 ekill2: continued, exit 0 after 89 s, DONE
+   resume lines: resumed at step 30 from resume.pt (stage 301; trainer 74919e5963e4, NVIDIA GeForce RTX 3090); 5 batches drawn again from the sampler built at its last rebuild resumed at step 60 from resume.pt (stage 301; trainer 74919e5963e4, NVIDIA GeForce RTX 3090); 10 batches drawn again from the sampler built at its last rebuild 
+   wrapper: out/burden_feasibility_20261102/causal/stage301/tests2/e/logs/ekill2.log: kept 7 lines up to step 30, dropped 1 2026-12-22 00:59:43 ekill2: continuing from step 30 out/burden_feasibility_20261102/causal/stage301/tests2/e/logs/ekill2.log: kept 16 lines up to step 60, dropped 1 2026-12-22 01:01:53 ekill2: continuing from step 60 
+== gate R2: ekill2 against e301on
+model.pt: SAME (file bytes equal)
+model_00050.pt: SAME (file bytes equal)
+model_00100.pt: SAME (file bytes equal)
+report.json (3 evaluation rows): SAME
+log step lines (9 and 9): SAME
+ALL SAME
+== gate G: the trainer on the stand-in copy: exit 3, resume refused: out/burden_feasibility_20261102/causal/stage301/tests2/e/runs/eg/resume.pt was written by trainer 74919e5963e4 on Stand-in GPU; this is trainer 74919e5963e4 on NVIDIA GeForce RTX 3090
+   the wrapper: out/burden_feasibility_20261102/causal/stage301/tests2/e/logs/eg.log: kept 10 lines up to step 60, dropped 1 2026-12-22 01:03:33 eg: continuing from step 60 2026-12-22 01:03:42 eg: resume refused: out/burden_feasibility_20261102/causal/stage301/tests2/e/runs/eg/resume.pt was written by trainer 74919e5963e4 on Stand-in GPU; this is trainer 74919e5963e4 on  
+   the aside log's refusal: resume refused: out/burden_feasibility_20261102/causal/stage301/tests2/e/runs/eg/resume.pt was written by trainer 74919e5963e4 on Stand-in GPU; this is trainer 74919e5963e4 on NVIDIA GeForce RTX 3090
+   the new log starts at step 0 with no resume line: 0 resume lines, first step line: step     0 code volume R2 T1 +0.408 FLAIR +0.243 | GAP +0.40
+2026-12-22 01:04:10 chain e finished

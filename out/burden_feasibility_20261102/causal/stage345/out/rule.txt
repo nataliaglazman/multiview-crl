@@ -1,0 +1,28 @@
+STAGE 345, step 2 of the several-spots test (the single spot stopped twice before it). 1121 training people, 431 that no network trained on.
+All gates pass.
+
+Read: R2 of the amount's own part, brain volume given. Kept: at least .40 from T1 and from FLAIR. Five runs a row.
+
+batches | scans | T1 | FLAIR | kept | T1 at .40 | FLAIR at .40 | T1 and FLAIR untrained | of the labelled reader: T1, FLAIR
+alike | sharp | -.00 (-.00, -.00, -.00, -.00, -.01) | -.00 (-.01, -.00, -.00, -.00, -.01) | 0 of 5 | 0 | 0 | -.00, -.00 | -1%, -1%
+alike | blurred | -.01 (-.01, -.01, -.00, -.01, -.01) | -.01 (-.01, -.01, -.01, -.00, -.01) | 0 of 5 | 0 | 0 | -.00, -.00 | -2%, -1%
+random | sharp | -.00 (-.00, -.00, -.00, -.00, -.00) | -.00 (-.01, -.00, -.00, -.00, -.00) | 0 of 5 | 0 | 0 | -.00, -.00 | -1%, -0%
+random | blurred | -.00 (-.00, -.00, -.00, -.00, -.00) | -.00 (-.01, -.00, -.00, -.00, -.00) | 0 of 5 | 0 | 0 | -.00, -.00 | -1%, -1%
+
+THE KIND OF BATCH FOR THE VERDICT: random (mean read -0.004; the other -0.005)
+sharp minus blurred: +0.000 [-0.001, +0.002]
+VERDICT: LOST EITHER WAY
+
+Beside the rule
+the other kind, alike: sharp minus blurred +0.002 [-0.002, +0.007], kept 0 and 0 of 5
+at step 20000, alike: kept 0 (sharp) and 0 (blurred) of 5; sharp minus blurred +0.002 [-0.002, +0.009]
+at step 20000, random: kept 0 (sharp) and 0 (blurred) of 5; sharp minus blurred -0.001 [-0.003, +0.001]
+
+The mean read of five runs at every saved step (T1 / FLAIR)
+alike, sharp: 0k -.00/-.00  2k -.01/-.00  4k -.01/-.00  6k -.01/-.00  8k -.00/-.00  10k -.00/-.00  12k -.00/-.00  14k -.00/-.00  16k -.00/-.01  18k -.00/-.00  20k -.01/-.00
+alike, blurred: 0k -.00/-.00  2k -.01/-.00  4k -.01/-.00  6k -.01/-.00  8k -.01/-.00  10k -.01/-.01  12k -.01/-.01  14k -.01/-.01  16k -.00/-.01  18k -.01/-.01  20k -.01/-.01
+random, sharp: 0k -.00/-.00  2k -.01/-.00  4k -.00/-.00  6k -.00/-.00  8k -.00/-.00  10k -.00/-.00  12k -.00/-.00  14k -.00/-.01  16k -.00/-.00  18k -.00/-.01  20k -.00/-.00
+random, blurred: 0k -.00/-.00  2k -.00/-.00  4k -.00/-.00  6k -.00/-.00  8k -.00/-.00  10k -.00/-.00  12k -.00/-.00  14k -.00/-.00  16k -.00/-.00  18k -.00/-.00  20k -.00/-.00
+
+stopping points: alike, sharp 14000, 16000, 16000, 16000, 14000; alike, blurred 18000, 12000, 18000, 12000, 14000; random, sharp 10000, 14000, 14000, 16000, 20000; random, blurred 16000, 12000, 20000, 16000, 20000
+networks that never saw a spot: nospot_sharp_s42 -.01/-.00, nospot_sharp_s1 -.01/-.00, nospot_sharp_s2 -.00/-.01, nospot_blurred_s42 -.01/-.01

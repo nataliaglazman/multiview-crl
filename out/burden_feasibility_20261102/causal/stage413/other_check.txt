@@ -1,0 +1,2 @@
+error of the drawing: T1's code against T1 0.0507, against FLAIR 0.0421; FLAIR's code against FLAIR 0.0495, against T1 0.0455
+FAIL

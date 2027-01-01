@@ -1,0 +1,16 @@
+described only, no rule; penalty chosen: left out; nothing adjusted 0.6563; above 0 in 'less bias': contrastive leaves less
+less bias; gentler; 2 mm, both tuned, two other splits: +0.0221 [+0.0176, +0.0270]; copies +0.0208 +0.0277 +0.0187 +0.0211
+less bias; usual; 2 mm, both tuned, two other splits: +0.0311 [+0.0288, +0.0336]; copies +0.0308 +0.0330 +0.0303 +0.0302
+bias; gentler; contrastive, tuned, other splits (438): +0.3757 [+0.3689, +0.3830]; copies +0.3750 +0.3739 +0.3752 +0.3786
+bias; gentler; autoencoder, tuned, other splits (438): +0.3977 [+0.3913, +0.4044]; copies +0.3958 +0.4016 +0.3939 +0.3997
+bias; gentler; contrastive, tuned (404): +0.3698 [+0.3631, +0.3775]; copies +0.3677 +0.3689 +0.3727
+bias; gentler; autoencoder, tuned (353): +0.3971 [+0.3896, +0.4050]; copies +0.3922 +0.3973 +0.4018
+bias; usual; contrastive, tuned, other splits (438): +0.4466 [+0.4396, +0.4546]; copies +0.4459 +0.4469 +0.4453 +0.4484
+bias; usual; autoencoder, tuned, other splits (438): +0.4777 [+0.4707, +0.4857]; copies +0.4767 +0.4799 +0.4756 +0.4785
+bias; usual; contrastive, tuned (404): +0.4445 [+0.4373, +0.4525]; copies +0.4421 +0.4451 +0.4462
+bias; usual; autoencoder, tuned (353): +0.4780 [+0.4705, +0.4858]; copies +0.4752 +0.4792 +0.4797
+halved of 146, gentler; contrastive, tuned, other splits (438): 29 [29, 30, 29, 28]
+halved of 146, gentler; autoencoder, tuned, other splits (438): 24 [25, 23, 25, 23]
+halved of 146, gentler; contrastive, tuned (404): 33 [33, 32, 30]
+halved of 146, gentler; autoencoder, tuned (353): 23 [27, 25, 23]
+bias counted here for 8 codes, taken from stage 460 for 6

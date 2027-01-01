@@ -7,7 +7,7 @@
 # jobs' states by `runai ... list`. Neither list nor describe is trusted (21 Dec: a job training on an A100 was
 # "workload not found" and absent from the list), so the run logs decide. It ends when every run is DONE, on a
 # traceback, after MAXH hours (default 60), or when all of this holds three polls in a row: every job has started at
-# least once, no run log changed for QUIET minutes (default 90), and the list shows no job of this stage running or
+# least once, no run log changed for QUIET minutes (default 360; 90 until 21 Dec 22:20), and the list shows no job of this stage running or
 # waiting. Then it copies the finished runs,
 # their logs and the jobs' logs back (names checked new by submit295.sh), compares each model.pt's checksum, saves
 # each job's eviction events, and, if every run is back and score295.sh exists, starts it.
@@ -26,7 +26,7 @@ for letter in "$@"; do for units in 8 10; do for s in 6 7 8 9 10 11 12 13 14 15;
 done; done; done
 total=${#names[@]}
 jobs_n=$(( $# * 4 ))
-QUIET=${QUIET:-90}
+QUIET=${QUIET:-360}
 began=$(date +%s)
 mkdir -p $S/logs
 idle=0
@@ -35,16 +35,16 @@ while true; do
             [ -f \$n.log ] || continue
             [ \"\$(tail -c 300 \$n.log | tr -d '\\0' | tail -1)\" = DONE ] && done_n=\$((done_n + 1))
             grep -qa Traceback \$n.log && tb=\$((tb + 1))
-        done; echo \"\$done_n \$tb \$(cat stage295_*.log 2> /dev/null | grep -ac ' START ')\"" 2> /dev/null)
-    read -r done_n tb starts <<< "${report:-? ? ?}"
+        done; echo \"\$done_n \$tb \$(cat stage295_*.log 2> /dev/null | grep -ac ' START ') \$(grep -al ' START ' stage295_*.log 2> /dev/null | wc -l)\"" 2> /dev/null)
+    read -r done_n tb starts started <<< "${report:-? ? ? ?}"
     list=$(remote "runai training standard list --project nglazman --page-size 300 2> /dev/null" | grep -a 'burden-s295-' || true)
     states=$(awk '{print $4}' <<< "$list" | sort | uniq -c | awk '{printf "%s %s, ", $1, $2}')
     live=$(grep -cE 'Running|Pending|Creating|Initializing' <<< "$list" || true)
     fresh=$(remote "find $R/logs -name '*fixedpos_s295*' -mmin -$QUIET 2> /dev/null | head -1")
-    echo "$(date '+%F %H:%M') $done_n of $total DONE; tracebacks $tb; job starts $starts (jobs $jobs_n); jobs listed: ${states:-none}"
+    echo "$(date '+%F %H:%M') $done_n of $total DONE; tracebacks $tb; job starts $starts ($started of $jobs_n jobs have started); jobs listed: ${states:-none}"
     [ "$done_n" = "$total" ] && break
     [ "$tb" != "?" ] && [ "$tb" -gt 0 ] && { echo "a run raised a traceback"; break; }
-    if [ "$starts" != "?" ] && [ "$starts" -ge "$jobs_n" ] && [ -z "$fresh" ] && [ "${live:-0}" = 0 ]; then
+    if [ "$started" != "?" ] && [ "$started" -ge "$jobs_n" ] && [ -z "$fresh" ] && [ "${live:-0}" = 0 ]; then
         idle=$((idle + 1))
     else
         idle=0

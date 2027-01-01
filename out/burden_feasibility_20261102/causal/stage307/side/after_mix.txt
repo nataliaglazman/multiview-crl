@@ -1,0 +1,8 @@
+contrastive: telling the scan from the levelled code, AUC 0.76
+  random as it comes bias 0.094, one study's error 0.134; mixing loss +0.020 [+0.015, +0.026]
+  random levelled    bias 0.077, one study's error 0.119; mixing loss +0.003 [+0.001, +0.006]
+  random apart       bias 0.072, one study's error 0.119; mixing loss -0.002 [-0.007, +0.003]
+  linked as it comes bias 0.087, one study's error 0.197; mixing loss +0.013 [-0.009, +0.035]
+  linked levelled    bias 0.076, one study's error 0.119; mixing loss +0.003 [-0.000, +0.006]
+  linked apart       bias 0.076, one study's error 0.154; mixing loss +0.002 [-0.018, +0.022]
+42 s

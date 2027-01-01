@@ -1,0 +1,10 @@
+PC on factors read from the codes: alpha .01, 300 held-out subjects; the true skeleton has 7 edges
+arm               graphs  true edges  wrong edges  F1    brain-spot found  wrong edges at the spot  the spot's value, held-out R2
+true factors           1        6.00         0.00  0.92         1.00                   0.00                      1.00
+W alone               20        5.80         1.40  0.82         1.00                   0.90                      0.26
+W + Rr                20        6.00         0.55  0.89         1.00                   0.00                      0.68
+W + Rr shuffled       20        5.90         1.20  0.84         1.00                   0.70                      0.26
+graphs with each wrong link (of 20: ten seeds, two views)
+W alone           spot-ventricle 14, thickness-burden 10, thickness-spot 3, temporal-spot 1; a wrong link at the spot in 16 graphs, 10 seeds
+W + Rr            thickness-burden 11; a wrong link at the spot in 0 graphs, 0 seeds
+W + Rr shuffled   thickness-burden 10, spot-ventricle 8, thickness-spot 4, temporal-spot 2; a wrong link at the spot in 11 graphs, 7 seeds

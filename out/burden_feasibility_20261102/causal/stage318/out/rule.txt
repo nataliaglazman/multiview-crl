@@ -1,0 +1,48 @@
+Gate 2, the regional code's one-scan reads against stage 305's: largest difference 0.000000 (lesion load 0.647, ventricle 0.786)
+Gate 3, stage 304's own numbers come back: largest difference 0.0e+00 over 186; same studies and people in every part: 4.4e-16
+GATES PASS
+RULE A, lesion load, both scans (the main answer): regional 0.272 [0.220, 0.329], whole-brain 0.277 [0.223, 0.332], difference -0.006 [-0.035, +0.023], seed pairs -0.015 to +0.002: NO CLEAR DIFFERENCE
+RULE A, lesion load, one scan: regional 0.269 [0.217, 0.325], whole-brain 0.290 [0.235, 0.349], difference -0.022 [-0.049, +0.003], seed pairs -0.031 to -0.007: NO CLEAR DIFFERENCE
+RULE B, lesion load, both scans, regional code: bias left 0.272 [0.220, 0.329]: CLEAR BIAS IS LEFT
+RULE C, 84 measures, both scans, regional code: average miss 0.032 [0.025, 0.040]: THE RULE GIVES THE SIZE (signed +0.030 [+0.018, +0.037])
+
+Lesion load, both scans (bias left; the cost rule says; unread share; seeds); nothing adjusted 0.628 [0.527, 0.735]
+  regional code                        0.272 [0.220, 0.329]; 0.204; 0.325; 0.272, 0.275, 0.270
+  whole-brain code (R_stop)            0.277 [0.223, 0.332]; 0.223; 0.355; 0.277, 0.285, 0.272
+  autoencoder (ae512)                  0.304 [0.245, 0.361]; 0.261; 0.415; 0.304, 0.291, 0.322
+  three R_stop seeds joined            0.271 [0.216, 0.324]; 0.209; 0.334; 0.271
+  regional code, a kernel per region   0.271 [0.218, 0.328]; 0.203; 0.323; 0.271, 0.274, 0.269
+  regional minus whole-brain code (R_stop): -0.006 [-0.035, +0.023], seed pairs -0.015 to +0.002
+  regional minus autoencoder (ae512): -0.032 [-0.059, -0.006], seed pairs -0.053 to -0.016
+  regional minus three R_stop seeds joined: +0.000 [-0.026, +0.027], seed pairs -0.001 to +0.004
+  one scan: regional 0.269 [0.217, 0.325], whole-brain code (R_stop) 0.290 [0.235, 0.349], difference -0.022 [-0.049, +0.003]
+  one scan: regional 0.269 [0.217, 0.325], autoencoder (ae512) 0.405 [0.341, 0.474], difference -0.136 [-0.170, -0.104]
+  one scan: regional 0.269 [0.217, 0.325], three R_stop seeds joined 0.298 [0.240, 0.355], difference -0.029 [-0.055, -0.003]
+    T1    regional code 0.288 (unread 0.380); whole-brain code (R_stop) 0.328 (unread 0.536); autoencoder (ae512) 0.462 (unread 0.741); three R_stop seeds joined 0.334 (unread 0.523); regional code, a kernel per region 0.288 (unread 0.380)
+    FLAIR regional code 0.254 (unread 0.329); whole-brain code (R_stop) 0.253 (unread 0.370); autoencoder (ae512) 0.347 (unread 0.497); three R_stop seeds joined 0.262 (unread 0.304); regional code, a kernel per region 0.254 (unread 0.329)
+
+Right lateral ventricle, both scans (bias left; the cost rule says; unread share; seeds); nothing adjusted 0.685 [0.588, 0.775]
+  regional code                        0.170 [0.098, 0.297]; 0.130; 0.190; 0.170, 0.170, 0.174
+  whole-brain code (R_stop)            0.144 [0.078, 0.262]; 0.126; 0.184; 0.150, 0.140, 0.144
+  autoencoder (ae512)                  0.147 [0.086, 0.239]; 0.121; 0.176; 0.147, 0.148, 0.142
+  three R_stop seeds joined            0.144 [0.077, 0.255]; 0.124; 0.181; 0.144
+  regional code, a kernel per region   0.169 [0.097, 0.296]; 0.130; 0.190; 0.169, 0.169, 0.173
+  regional minus whole-brain code (R_stop): +0.026 [+0.008, +0.045], seed pairs +0.020 to +0.033
+  regional minus autoencoder (ae512): +0.023 [+0.001, +0.062], seed pairs +0.022 to +0.032
+  regional minus three R_stop seeds joined: +0.026 [+0.010, +0.049], seed pairs +0.026 to +0.030
+  one scan: regional 0.178 [0.106, 0.304], whole-brain code (R_stop) 0.148 [0.081, 0.260], difference +0.030 [+0.012, +0.052]
+  one scan: regional 0.178 [0.106, 0.304], autoencoder (ae512) 0.160 [0.097, 0.254], difference +0.018 [-0.004, +0.052]
+  one scan: regional 0.178 [0.106, 0.304], three R_stop seeds joined 0.146 [0.080, 0.257], difference +0.032 [+0.015, +0.053]
+    T1    regional code 0.175 (unread 0.212); whole-brain code (R_stop) 0.144 (unread 0.190); autoencoder (ae512) 0.159 (unread 0.179); three R_stop seeds joined 0.144 (unread 0.204); regional code, a kernel per region 0.173 (unread 0.213)
+    FLAIR regional code 0.181 (unread 0.214); whole-brain code (R_stop) 0.148 (unread 0.187); autoencoder (ae512) 0.160 (unread 0.206); three R_stop seeds joined 0.147 (unread 0.181); regional code, a kernel per region 0.179 (unread 0.214)
+
+UC Davis lesion volume, both scans (bias left; the cost rule says; unread share; seeds); nothing adjusted 0.624 [0.551, 0.700]
+  regional code                        0.323 [0.276, 0.372]; 0.280; 0.449; 0.326, 0.323, 0.316
+  whole-brain code (R_stop)            0.342 [0.289, 0.396]; 0.321; 0.514; 0.342, 0.368, 0.335
+  autoencoder (ae512)                  0.354 [0.300, 0.409]; 0.340; 0.546; 0.354, 0.332, 0.363
+  regional minus whole-brain code (R_stop): -0.018 [-0.045, +0.008], seed pairs -0.052 to -0.009
+  regional minus autoencoder (ae512): -0.031 [-0.057, -0.004], seed pairs -0.047 to -0.006
+
+Average bias left over the measures, both scans
+  regional 0.375 [0.339, 0.426], whole-brain code (R_stop) 0.396 [0.358, 0.447], difference -0.021 [-0.031, -0.014], seed pairs -0.028 to -0.020; lower in 75 of 84
+  regional 0.375 [0.339, 0.426], autoencoder (ae512) 0.404 [0.362, 0.462], difference -0.029 [-0.041, -0.020], seed pairs -0.036 to -0.027; lower in 78 of 84

@@ -1,0 +1,10 @@
+same studies and people: largest gap between the two sides' bias with nothing adjusted 0.0
+lesion load, both: regional +0.2715 [+0.2195, +0.3290], whole-brain +0.2772 [+0.2235, +0.3317], difference -0.0056 [-0.0352, +0.0225], pairs -0.0152 to +0.0024: NO CLEAR DIFFERENCE
+lesion load, one: regional +0.2686 [+0.2172, +0.3253], whole-brain +0.2904 [+0.2347, +0.3487], difference -0.0219 [-0.0488, +0.0027], pairs -0.0314 to -0.0074: NO CLEAR DIFFERENCE
+right ventricle, both: regional +0.1701 [+0.0980, +0.2970], whole-brain +0.1441 [+0.0782, +0.2618], difference +0.0260 [+0.0078, +0.0454], pairs +0.0200 to +0.0335: NO CLEAR DIFFERENCE
+right ventricle, one: regional +0.1779 [+0.1061, +0.3040], whole-brain +0.1477 [+0.0813, +0.2603], difference +0.0302 [+0.0120, +0.0518], pairs +0.0257 to +0.0367: NO CLEAR DIFFERENCE
+average miss of the cost rule over 84 measures +0.0322 [+0.0248, +0.0404]
+average bias over 84 measures: regional 0.3748, R 0.3960, difference -0.0212 [-0.0305, -0.0140], lower in 75
+average bias over 84 measures: regional 0.3748, A 0.4037, difference -0.0290 [-0.0407, -0.0198], lower in 78
+UC Davis lesion volume: regional minus whole-brain -0.0185 [-0.0454, +0.0079]
+largest gap to the scorer's own numbers: 2.2e-16: THE SAME

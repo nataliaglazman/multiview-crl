@@ -1,0 +1,3 @@
+Natalia, 29 Dec 2026, 15:41:51 GMT, chose "Run the short job" on the card "Read our tuned contrastive networks inside too, as the fair comparison?" (copied by the server into the relay of 15:42:03 GMT).
+Beside it: "One job of about 30 minutes, no GPU, no training. A clear lead inside between two tuned networks is unlikely, but the paper can then say what is true."
+Covers exactly one job without a graphics card. Not covered: a second try, training, other networks.

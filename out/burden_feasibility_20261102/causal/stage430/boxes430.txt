@@ -1,0 +1,5 @@
+G64 boxes 64 voxels a box: median 4583 smallest 3982 largest 5144 ; a cube of the median volume has an edge of 33.2 mm
+G256 boxes 256 voxels a box: median 1135 smallest 989 largest 1295 ; a cube of the median volume has an edge of 20.9 mm
+G1024 boxes 1024 voxels a box: median 285 smallest 221 largest 336 ; a cube of the median volume has an edge of 13.2 mm
+CELL boxes 4561 voxels a box: median 64 smallest 64 largest 64 ; a cube of the median volume has an edge of 8.0 mm
+share of the voxels that lie in a kept cell 0.9646

@@ -1,0 +1,36 @@
+shared (R2 from the other scan), 100 patterns: T1 middle 0.408, FLAIR 0.425; ten loudest of each scan: mean 0.683, range 0.475 to 0.941 (T1 0.681, FLAIR 0.685); rank correlation of shared with loud T1 0.89, FLAIR 0.90
+MAIN (halves of the 431)
+  usual contrastive, step 2,000: held with shared (loudness out) +0.446 (+0.453, +0.449, +0.436); with loud (sharedness out) +0.291 (+0.255, +0.308, +0.309); mean held: louder+more shared 0.310, louder+less 0.072, quieter+more 0.117, quieter+less 0.048
+  usual contrastive: held with shared (loudness out) +0.507 (+0.503, +0.516, +0.501); with loud (sharedness out) +0.176 (+0.197, +0.147, +0.183); mean held: louder+more shared 0.271, louder+less 0.072, quieter+more 0.128, quieter+less 0.062
+  autoencoder: held with shared (loudness out) +0.398 (+0.420, +0.372, +0.403); with loud (sharedness out) +0.455 (+0.452, +0.461, +0.453); mean held: louder+more shared 0.329, louder+less 0.108, quieter+more 0.119, quieter+less 0.060
+  contrastive + task: held with shared (loudness out) +0.519 (+0.531, +0.519, +0.506); with loud (sharedness out) +0.511 (+0.494, +0.518, +0.522); mean held: louder+more shared 0.477, louder+less 0.234, quieter+more 0.246, quieter+less 0.147
+  autoencoder + task: held with shared (loudness out) +0.447 (+0.425, +0.442, +0.475); with loud (sharedness out) +0.627 (+0.628, +0.634, +0.617); mean held: louder+more shared 0.515, louder+less 0.274, quieter+more 0.261, quieter+less 0.169
+  tuned autoencoder: held with shared (loudness out) +0.402 (+0.369, +0.402, +0.435); with loud (sharedness out) +0.413 (+0.432, +0.403, +0.405); mean held: louder+more shared 0.295, louder+less 0.092, quieter+more 0.110, quieter+less 0.056
+  (e1) HOLDS: contrastive +0.507 (.30 needed); minus autoencoder +0.084, +0.144, +0.098
+  (e2) FAILS: SHARE lost from step 2,000 to 20,000, less shared / more shared half -0.236/+0.102, -0.239/+0.105, -0.242/+0.145; plain loss -0.012/+0.029, -0.012/+0.030, -0.012/+0.043; loss with shared, loudness out +0.091, -0.021, +0.046
+  (e3) HOLDS: autoencoder minus contrastive +0.255, +0.314, +0.270
+BESIDE IT (fitted on the 1,121)
+  usual contrastive, step 2,000: held with shared (loudness out) +0.354 (+0.386, +0.343, +0.334); with loud (sharedness out) +0.641 (+0.609, +0.639, +0.675); mean held: louder+more shared 0.533, louder+less 0.291, quieter+more 0.195, quieter+less 0.070
+  usual contrastive: held with shared (loudness out) +0.406 (+0.407, +0.376, +0.435); with loud (sharedness out) +0.579 (+0.576, +0.601, +0.559); mean held: louder+more shared 0.473, louder+less 0.223, quieter+more 0.149, quieter+less 0.054
+  autoencoder: held with shared (loudness out) +0.416 (+0.367, +0.447, +0.433); with loud (sharedness out) +0.472 (+0.534, +0.425, +0.458); mean held: louder+more shared 0.416, louder+less 0.164, quieter+more 0.131, quieter+less 0.006
+  contrastive + task: held with shared (loudness out) +0.345 (+0.368, +0.327, +0.339); with loud (sharedness out) +0.820 (+0.826, +0.825, +0.810); mean held: louder+more shared 0.767, louder+less 0.578, quieter+more 0.455, quieter+less 0.299
+  autoencoder + task: held with shared (loudness out) +0.316 (+0.317, +0.308, +0.323); with loud (sharedness out) +0.831 (+0.812, +0.850, +0.830); mean held: louder+more shared 0.772, louder+less 0.575, quieter+more 0.442, quieter+less 0.273
+  tuned autoencoder: held with shared (loudness out) +0.399 (+0.421, +0.396, +0.382); with loud (sharedness out) +0.405 (+0.381, +0.408, +0.424); mean held: louder+more shared 0.426, louder+less 0.213, quieter+more 0.215, quieter+less 0.105
+  (e1) FAILS: contrastive +0.406 (.30 needed); minus autoencoder +0.040, -0.071, +0.002
+  (e2) HOLDS: SHARE lost from step 2,000 to 20,000, less shared / more shared half +0.246/+0.105, +0.179/+0.090, +0.225/+0.159; plain loss +0.027/+0.052, +0.017/+0.044, +0.022/+0.079; loss with shared, loudness out -0.017, -0.024, -0.166
+  (e3) FAILS: autoencoder minus contrastive -0.042, -0.175, -0.102
+(e4) contrastive minus autoencoder: HOLDS: per spread of shared +0.017 [+0.008, +0.021], per spread of loud -0.052 [-0.056, -0.042]; mean lead -0.027
+  (e5) more shared, louder: contrastive 0.345, autoencoder 0.435, lead -0.090 [-0.096, -0.084], pairs -0.089, -0.088, -0.092
+  (e5) more shared, fainter: contrastive 0.165, autoencoder 0.177, lead -0.012 [-0.018, -0.006], pairs -0.016, -0.005, -0.015
+  (e5) less shared, louder: contrastive 0.077, autoencoder 0.092, lead -0.014 [-0.019, -0.009], pairs -0.016, -0.012, -0.014
+  (e5) less shared, fainter: contrastive 0.049, autoencoder 0.040, lead +0.009 [+0.005, +0.014], pairs +0.009, +0.010, +0.007
+(e5) FAILS
+(e6, beside) (e4) contrastive minus tuned autoencoder: HOLDS: per spread of shared +0.025 [+0.016, +0.029], per spread of loud -0.045 [-0.049, -0.036]; mean lead -0.008
+  (e6, beside) (e5) more shared, louder: contrastive 0.345, tuned autoencoder 0.394, lead -0.049 [-0.056, -0.044], pairs -0.050, -0.047, -0.050
+  (e6, beside) (e5) more shared, fainter: contrastive 0.165, tuned autoencoder 0.155, lead +0.010 [+0.004, +0.016], pairs +0.010, +0.010, +0.009
+  (e6, beside) (e5) less shared, louder: contrastive 0.077, tuned autoencoder 0.078, lead -0.000 [-0.005, +0.005], pairs +0.002, -0.003, -0.000
+  (e6, beside) (e5) less shared, fainter: contrastive 0.049, tuned autoencoder 0.043, lead +0.006 [+0.002, +0.010], pairs +0.006, +0.004, +0.008
+(e6, beside) (e5) FAILS
+(e6, beside) with shared, contrastive minus tuned: +0.134, +0.114, +0.066; with loud, tuned minus contrastive: +0.235, +0.256, +0.222
+VERDICT 1: CAN'T TELL (the check has another sign)
+VERDICT 2: CAN'T TELL (the check has another sign)

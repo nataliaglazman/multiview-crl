@@ -1,0 +1,9 @@
+read: 68 s: 2026-12-28 15:28:16 JOB DONE reading
+COUNTED AGAIN: agrees (largest distance 4.3e-13)
+question 1: GAINS gain [0.272, 0.2498, 0.3067] trained minus untrained [0.5744, 0.5624, 0.6044]
+question 2: CAN'T TELL share [-8.849, -76.646, 77.478]
+recount exit 0
+SPOILT reference by .0021: 2026-12-28 15:28:32 JOB FAILED: arms: R2 FAILS: stage 384's readings do not come out again: {'last layer, contrastive': {'stage 384': [0.38112382529382527, 0.37878493835279026, 0.3872519448547086], 'here': [0.3811238252940375, 0.37878493835375626, 0.3872519448
+SPOILT order of people: 2026-12-28 15:28:46 JOB FAILED: prepare: R1 FAILS: other people than stage 384's, or another order
+SPOILT a number that is not finite: 2026-12-28 15:29:00 JOB FAILED: grams: R3 FAILS: p4c0 is not finite
+SPOILT rules: 2026-12-28 15:29:00 JOB FAILED: out/burden_feasibility_20261102/stage400/rules_frozen.md is not the checked 7eb2ca55b87a

@@ -1,0 +1,1 @@
+made-up code of 11 + 8 + 8 units: a curve in the second block, noise, a line in the third: [ 0.77 -0.01  1.  ]

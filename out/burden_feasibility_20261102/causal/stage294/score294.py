@@ -316,42 +316,58 @@ def figure(sc, m_fs, desc, path_png, path_csv):
 
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
+    from matplotlib.lines import Line2D
 
     blue, orange, aqua = "#257de0", "#f47230", "#00b894"  # the reference palette's first three slots (all-pairs safe)
     ink, muted, faint = "#1f1f1f", "#6b6b6b", "#d9d9d9"
     colour = {"A": blue, "S": aqua, "R": orange, "SAA": muted, "U": muted}
     order = ["U", "A", "SAA", "S", "R"]
-    fig, (a1, a2) = plt.subplots(1, 2, figsize=(13.5, 5.2), gridspec_kw={"width_ratios": [1, 1.25]})
+
+    def num(x, d=3):
+        return fmt(x, d).replace("-", "\u2212")
+
+    fig, (a1, a2) = plt.subplots(1, 2, figsize=(13.5, 5.6), gridspec_kw={"width_ratios": [1, 1.25]})
     mid = (m_fs["R"][0] + m_fs["A"][0]) / 2
     a1.axvline(mid, color=muted, lw=1, ls="--", zorder=1)
-    a1.text(mid, len(order) - 0.45, "halfway between\nae512 and R_stop", color=muted, fontsize=8.5, ha="center",
-            va="bottom")
+    a1.annotate("halfway between\nae512 and R_stop", xy=(mid, len(order) - 0.35), xytext=(-6, 0),
+                textcoords="offset points", color=muted, fontsize=8.5, ha="right", va="center")
     rows = []
     for i, c in enumerate(order):
         lo, hi = C.interval(m_fs[c][2])
         a1.plot([lo, hi], [i, i], color=colour[c], lw=2.5, solid_capstyle="round", zorder=2)
         a1.plot([m_fs[c][0]], [i], marker="o", ms=9, color=colour[c], mec="white", mew=1.5, zorder=3)
-        a1.text(hi + 0.002, i, fmt(m_fs[c][0]), color=ink, fontsize=9, va="center")
-        rows.append({"panel": "M over the 506 FreeSurfer features", "code": C.NAMES[c], "mean": m_fs[c][0],
-                     "lo": lo, "hi": hi})
+        a1.annotate(num(m_fs[c][0]), xy=(m_fs[c][0], i), xytext=(0, 9), textcoords="offset points", color=ink,
+                    fontsize=9, ha="center", va="bottom")
+        rows.append({"panel": "M over the 506 FreeSurfer features", "row": C.NAMES[c], "code": C.NAMES[c],
+                     "value": m_fs[c][0], "lo": lo, "hi": hi, "share_kept": ""})
     a1.set_yticks(range(len(order)), [C.NAMES[c] for c in order])
-    a1.set_xlabel("mean held-out R² over the 506 FreeSurfer features (95% interval)")
+    a1.set_xlabel("mean held-out R\u00b2 over the 506 FreeSurfer features (95% interval)")
     a1.set_title("Which part of R_stop's code keeps its lead?", loc="left", fontsize=10.5)
-    a1.set_ylim(-0.6, len(order) + 0.4)
+    a1.set_ylim(-0.6, len(order) - 0.05)
+    a1.text(0, -0.2, "Each interval sits about .004 below its dot: R\u00b2 on resampled held-out people runs low by the "
+            "same\namount for every code, so the differences between codes are not affected.",
+            transform=a1.transAxes, color=muted, fontsize=8, va="top", ha="left")
     fams = [r for r in desc["families"] if r["features"] >= 10]
     for j, r in enumerate(fams):
         y = len(fams) - 1 - j
         a2.plot([r["M_A"], r["M_R"]], [y, y], color=faint, lw=3, zorder=1, solid_capstyle="round")
-        for c, mk in (("A", "o"), ("S", "D"), ("R", "o")):
-            a2.plot([r[f"M_{c}"]], [y], marker=mk, ms=8 if mk == "o" else 7, color=colour[c], mec="white", mew=1.2,
-                    zorder=3, label=C.NAMES[c] if j == 0 else None)
-        a2.text(max(r["M_R"], r["M_S"], r["M_A"]) + 0.006, y,
-                f"S keeps {fmt(r['phi'], 2) if r['phi'] is not None else '–'}", color=ink, fontsize=8.5, va="center")
-        rows.append({"panel": "per family", "code": r["family"], "mean": r["M_S"], "lo": r["M_A"], "hi": r["M_R"]})
+        a2.plot([r["M_A"]], [y], marker="o", ms=11, mfc="white", mec=blue, mew=2, zorder=2)
+        a2.plot([r["M_R"]], [y], marker="o", ms=8.5, color=orange, mec="white", mew=1.2, zorder=3)
+        a2.plot([r["M_S"]], [y], marker="D", ms=6.5, color=aqua, mec="white", mew=1, zorder=4)
+        a2.annotate(f"keeps {num(r['phi'], 2) if r['phi'] is not None else '\u2013'}",
+                    xy=(max(r["M_R"], r["M_S"], r["M_A"]), y), xytext=(9, 0), textcoords="offset points", color=ink,
+                    fontsize=8.5, va="center")
+        name = f"{r['family']} ({r['features']})"
+        for c in ("A", "S", "R"):
+            rows.append({"panel": "per family (mean read)", "row": name, "code": C.NAMES[c], "value": r[f"M_{c}"],
+                         "lo": "", "hi": "", "share_kept": r["phi"] if c == "S" else ""})
     a2.set_yticks(range(len(fams)), [f"{r['family']} ({r['features']})" for r in fams][::-1])
-    a2.set_xlabel("mean held-out R² per family (ae512, shared part, R_stop)")
-    a2.set_title("By family: how much of R_stop's lead the shared part keeps", loc="left", fontsize=10.5)
-    a2.legend(frameon=False, loc="lower right", fontsize=8.5)
+    a2.set_xlabel("mean held-out R\u00b2 per family (families with 10 or more features)")
+    a2.set_title("By family: the share of R_stop's lead the shared part keeps", loc="left", fontsize=10.5)
+    handles = [Line2D([], [], ls="", marker="o", ms=10, mfc="white", mec=blue, mew=2, label="ae512"),
+               Line2D([], [], ls="", marker="D", ms=6.5, color=aqua, mec="white", label="shared part (S)"),
+               Line2D([], [], ls="", marker="o", ms=8.5, color=orange, mec="white", label="R_stop")]
+    a2.legend(handles=handles, frameon=False, loc="lower right", fontsize=8.5)
     for ax in (a1, a2):
         ax.spines[["top", "right"]].set_visible(False)
         ax.grid(axis="x", color="#ececec", lw=0.8)
@@ -362,7 +378,7 @@ def figure(sc, m_fs, desc, path_png, path_csv):
     import csv
 
     with open(path_csv, "w", newline="") as fh:
-        w = csv.DictWriter(fh, fieldnames=["panel", "code", "mean", "lo", "hi"])
+        w = csv.DictWriter(fh, fieldnames=["panel", "row", "code", "value", "lo", "hi", "share_kept"])
         w.writeheader()
         w.writerows(rows)
 

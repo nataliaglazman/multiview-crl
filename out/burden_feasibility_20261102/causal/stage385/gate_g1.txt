@@ -1,0 +1,4 @@
+1000 new people; nearest main-bank person 0.169 ; nearest new pair 0.276
+mean differences in standard errors [-0.12, 0.03, 0.04, -0.55, 0.28, 0.13, -0.05] ; SD ratios [0.958, 0.969, 0.981, 0.974, 1.024, 1.031, 1.049]
+lesion voxels, mean 86.9 against 86.5 ; residual SD new / old {'t1_04': [0.436, 0.416], 'flair': [0.4099, 0.413]}
+G1 passes

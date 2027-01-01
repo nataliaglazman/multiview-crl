@@ -1,0 +1,24 @@
+
+== everybody: 1336 people, true change 0.671; nothing adjusted finds 188% of it. (115 s; stopped at steps [450, 450, 450, 500, 550, 550, 550, 550, 600, 600, 600, 600, 600, 600, 600] / [300, 500, 500, 500, 500, 550, 550, 550, 550, 550, 600, 600, 600, 600, 600]; held-out loss 0.04 / 0.06)
+   all measures, as it is                                     kept   60%  confounding left   -3%   ESTIMATE   58% of the truth [48, 66]
+   64 main patterns, as it is                                 kept   63%  confounding left    2%   ESTIMATE   64% of the truth [55, 72]
+   all measures, 4 directions of change out                   kept   92%  confounding left   40%   ESTIMATE  127% of the truth [119, 134]
+   late measures translated back to early ones                kept  105%  confounding left   -3%   ESTIMATE  102% of the truth [95, 109]
+   straight-line match, one encoder for both visits           kept   74%  confounding left   11%   ESTIMATE   83% of the truth [75, 91]
+   straight-line match, one encoder per visit                 kept  102%  confounding left    0%   ESTIMATE  102% of the truth [95, 109]
+   MATCH, one encoder for both visits (mean of 3)             kept   77%  confounding left   18%   ESTIMATE   93% of the truth [84, 100]  each: [96, 92, 90]
+   MATCH, one encoder per visit (mean of 3)                   kept  103%  confounding left    6%   ESTIMATE  108% of the truth [100, 115]  each: [109, 108, 106]
+   NETWORK MATCH (main): against as it is, kept +42 [39, 47]; against one encoder, kept +25 [23, 29], left -12 [-14, -10]
+      Q1 GIVES THE DECLINE BACK | Q2 REPAIRS THE STUDY | Q3 IT TAKES AN ENCODER FOR EACH VISIT
+   STRAIGHT-LINE MATCH: against as it is, kept +42 [38, 46]; against one encoder, kept +29 [26, 32], left -11 [-13, -9]
+      Q1 GIVES THE DECLINE BACK | Q2 REPAIRS THE STUDY | Q3 IT TAKES AN ENCODER FOR EACH VISIT
+
+== 3T only: 804 people, true change 0.450; nothing adjusted finds 203% of it. (61 s; stopped at steps [450, 450, 500, 550, 550, 550, 550, 550, 550, 550, 600, 600, 600, 600, 600] / [200, 300, 300, 350, 350, 400, 400, 500, 500, 550, 550, 550, 550, 600, 600]; held-out loss 0.03 / 0.06)
+   all measures, as it is                                     kept   53%  confounding left   -5%   ESTIMATE   48% of the truth [25, 65]
+   64 main patterns, as it is                                 kept   57%  confounding left    3%   ESTIMATE   60% of the truth [39, 77]
+   all measures, 4 directions of change out                   kept   87%  confounding left   39%   ESTIMATE  127% of the truth [113, 142]
+   late measures translated back to early ones                kept  107%  confounding left   -5%   ESTIMATE  101% of the truth [86, 115]
+   straight-line match, one encoder for both visits           kept   67%  confounding left   11%   ESTIMATE   78% of the truth [58, 93]
+   straight-line match, one encoder per visit                 kept  102%  confounding left   -1%   ESTIMATE  101% of the truth [85, 116]
+   MATCH, one encoder for both visits (mean of 3)             kept   71%  confounding left   21%   ESTIMATE   93% of the truth [75, 108]  each: [97, 92, 90]
+   MATCH, one encoder per visit (mean of 3)                   kept  104%  confounding left    6%   ESTIMATE  110% of the truth [94, 124]  each: [110, 113, 107]

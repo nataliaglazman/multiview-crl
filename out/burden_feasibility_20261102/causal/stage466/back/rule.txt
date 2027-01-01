@@ -1,0 +1,474 @@
+GATES PASS {"1": {"small parcels equal to stage 330's": 19, "likeness, own scan": 0.95371945457633, "other scan": 0.7995325841646264}, "2, Best(42) from .352": 4.339583130108515e-05, "2, mean of Best from .348": 4.429664217464602e-05, "2, to stage 454's readings": 3.7192471324942744e-15, "2, to stage 457's autoencoder": 1.5654144647214707e-14, "3, plain again through the sizes": 8.382183835919932e-15, "3, halves against plain": 4.440892098500626e-15, "4, exchanged people read, plain": -0.012653131976004886, "4, exchanged people read, b2": -0.012057123536076252, "6, largest distance to the second program": 2.3231134897716554e-13, "6, words that differ": 0.0, "5, bias of Best(42) to stage 454's": 1.0312706244519632e-10, "5, made-up studies": 0.0, "5, readings beside the bias": 3.3306690738754696e-16, "pass": true, "7": {"distance to stage 460's W": 0.0, "two ways of choosing the penalty, largest distance": 0.0003903778321641127, "smallest denominator": 6.249497990218345e-07, "largest study mean left": 4.551519303801354e-16, "exchanged people read": {"XBest42, plain": -0.0030110036463270695, "XTwo42, plain": -0.0037973755509771376, "XBest42, b2": -0.0027317082411135287}, "bad": []}}
+RULE 1 (Three less Copies): CAN'T TELL
+  : +0.0059 [+0.0019, +0.0105]; each +0.0082 +0.0051 +0.0045
+RULE 2 (Best, shares per kind less plain): NO GAIN WORTH HAVING
+  : +0.0026 [+0.0014, +0.0038]; each +0.0029 +0.0025 +0.0025
+RULE 3 (bias, Copies less Three): NO CLEAR DIFFERENCE
+  gentler adjustment: +0.0041 [-0.0003, +0.0085]; each +0.0048 +0.0037 +0.0039
+  usual adjustment: -0.0011 [-0.0030, +0.0007]; each -0.0006 -0.0013 -0.0015
+RULE 4 (AMIGO, Best' less each control, plain): JOINING TWO SIZES HOLDS IN NEW PEOPLE
+  two whole-brain copies: +0.0301 [+0.0262, +0.0341]; each +0.0331 +0.0269 +0.0303
+  two parcel copies: +0.0252 [+0.0227, +0.0280]; each +0.0267 +0.0248 +0.0241
+bias left {"nothing adjusted": 0.6327819787569455, "gentler adjustment": {"Best42": [0.3555973116916342, 0.3390589560913557, 0.3764833865614193], "Best1": [0.36009075905702687, 0.34204858365729457, 0.383743917577829], "Best2": [0.3591657998325245, 0.3407188438658931, 0.3812239277026024], "Three42": [0.3483944777382848, 0.3308376243543851, 0.3710809305772854], "Three1": [0.349447067401671, 0.33130055717345525, 0.37315143447580496], "Three2": [0.3492518529604055, 0.3313640600196439, 0.3719908857080888], "Copies": [0.35316238562511015, 0.33585332052565137, 0.3755841747405538]}, "usual adjustment": {"Best42": [0.4411414256667694, 0.414344821515008, 0.4751374074350416], "Best1": [0.4439063236336306, 0.4174586424824686, 0.47814464166095344], "Best2": [0.44354247055326274, 0.4166140887777142, 0.47795554607086754], "Three42": [0.43936887826131615, 0.4125788732047909, 0.4737008378972318], "Three1": [0.44004382771893735, 0.4132148315814175, 0.47457775005992014], "Three2": [0.44030383145142893, 0.4133236822172724, 0.47482292126493636], "Copies": [0.4387847697926963, 0.4125080513856912, 0.472448525703493]}}
+halved, of 245 {"Best42": 69, "Best1": 64, "Best2": 64, "Three42": 75, "Three1": 75, "Three2": 76, "Copies": 74}
+differences
+  Three less Copies; both scans; kind; 253, families alike: +0.0059 [+0.0019, +0.0105]; each +0.0082 +0.0051 +0.0045
+  Three less Best; both scans; kind; 253, families alike: +0.0169 [+0.0134, +0.0209]; each +0.0143 +0.0184 +0.0180
+  Three less Copies; both scans; kind; without thickness: +0.0065 [+0.0021, +0.0118]; each +0.0075 +0.0074 +0.0046
+  Three less Best; both scans; kind; without thickness: +0.0175 [+0.0135, +0.0221]; each +0.0150 +0.0190 +0.0184
+  Three less Copies; both scans; kind; volumes inside the brain: +0.0010 [-0.0026, +0.0047]; each +0.0031 +0.0035 -0.0034
+  Three less Best; both scans; kind; volumes inside the brain: +0.0128 [+0.0098, +0.0162]; each +0.0101 +0.0131 +0.0152
+  Three less Copies; both scans; kind; cortical area: +0.0108 [+0.0030, +0.0200]; each +0.0121 +0.0118 +0.0086
+  Three less Best; both scans; kind; cortical area: +0.0214 [+0.0136, +0.0301]; each +0.0182 +0.0240 +0.0220
+  Three less Copies; both scans; kind; cortical volume: +0.0076 [+0.0018, +0.0134]; each +0.0073 +0.0070 +0.0085
+  Three less Best; both scans; kind; cortical volume: +0.0181 [+0.0124, +0.0237]; each +0.0165 +0.0199 +0.0179
+  Three less Copies; both scans; kind; cortical thickness: +0.0043 [-0.0020, +0.0105]; each +0.0105 -0.0021 +0.0044
+  Three less Best; both scans; kind; cortical thickness: +0.0152 [+0.0094, +0.0216]; each +0.0122 +0.0166 +0.0169
+  Three less Copies; both scans; kind; 253, plain mean: +0.0064 [+0.0021, +0.0112]; each +0.0087 +0.0052 +0.0052
+  Three less Best; both scans; kind; 253, plain mean: +0.0172 [+0.0134, +0.0215]; each +0.0146 +0.0189 +0.0182
+  Three less Copies; both scans; kind; the 84: +0.0006 [-0.0055, +0.0071]; each +0.0009 +0.0015 -0.0008
+  Three less Best; both scans; kind; the 84: +0.0135 [+0.0088, +0.0187]; each +0.0104 +0.0151 +0.0148
+  Three less Copies; both scans; kind; the other 169: +0.0092 [+0.0049, +0.0141]; each +0.0125 +0.0070 +0.0081
+  Three less Best; both scans; kind; the other 169: +0.0191 [+0.0149, +0.0236]; each +0.0167 +0.0207 +0.0199
+  Three less Copies; both scans; kind; 12 medial temporal measures: +0.0360 [+0.0255, +0.0467]; each +0.0352 +0.0335 +0.0393
+  Three less Best; both scans; kind; 12 medial temporal measures: +0.0409 [+0.0309, +0.0502]; each +0.0384 +0.0425 +0.0419
+  Three less Copies; both scans; kind; hippocampus volume, left and right: +0.0161 [+0.0054, +0.0274]; each +0.0147 +0.0155 +0.0180
+  Three less Best; both scans; kind; hippocampus volume, left and right: +0.0247 [+0.0150, +0.0363]; each +0.0222 +0.0283 +0.0236
+  Three less Copies; both scans; kind; ventricles: -0.0052 [-0.0115, +0.0007]; each -0.0065 +0.0051 -0.0141
+  Three less Best; both scans; kind; ventricles: +0.0040 [-0.0035, +0.0114]; each -0.0003 +0.0048 +0.0077
+  Three less Copies; both scans; kind; lesion load: -0.0061 [-0.0150, +0.0030]; each -0.0042 -0.0136 -0.0003
+  Three less Best; both scans; kind; lesion load: +0.0146 [+0.0064, +0.0233]; each +0.0126 +0.0179 +0.0134
+  Three less Copies; both scans; plain; 253, families alike: +0.0017 [-0.0044, +0.0086]; each +0.0030 +0.0014 +0.0008
+  Three less Best; both scans; plain; 253, families alike: +0.0116 [+0.0060, +0.0176]; each +0.0082 +0.0137 +0.0130
+  Three less Copies; both scans; plain; without thickness: +0.0012 [-0.0050, +0.0086]; each +0.0017 +0.0016 +0.0002
+  Three less Best; both scans; plain; without thickness: +0.0118 [+0.0063, +0.0182]; each +0.0088 +0.0129 +0.0135
+  Three less Copies; both scans; plain; volumes inside the brain: -0.0062 [-0.0139, +0.0016]; each -0.0051 -0.0051 -0.0085
+  Three less Best; both scans; plain; volumes inside the brain: +0.0044 [-0.0019, +0.0116]; each +0.0009 +0.0037 +0.0086
+  Three less Copies; both scans; plain; cortical area: +0.0078 [-0.0013, +0.0189]; each +0.0084 +0.0085 +0.0064
+  Three less Best; both scans; plain; cortical area: +0.0184 [+0.0089, +0.0288]; each +0.0146 +0.0207 +0.0198
+  Three less Copies; both scans; plain; cortical volume: +0.0020 [-0.0055, +0.0096]; each +0.0019 +0.0015 +0.0026
+  Three less Best; both scans; plain; cortical volume: +0.0125 [+0.0053, +0.0200]; each +0.0110 +0.0144 +0.0120
+  Three less Copies; both scans; plain; cortical thickness: +0.0034 [-0.0080, +0.0149]; each +0.0068 +0.0008 +0.0027
+  Three less Best; both scans; plain; cortical thickness: +0.0113 [+0.0006, +0.0218]; each +0.0063 +0.0158 +0.0117
+  Three less Copies; both scans; plain; 253, plain mean: +0.0024 [-0.0040, +0.0097]; each +0.0037 +0.0020 +0.0016
+  Three less Best; both scans; plain; 253, plain mean: +0.0122 [+0.0064, +0.0186]; each +0.0088 +0.0145 +0.0134
+  Three less Copies; both scans; plain; the 84: -0.0073 [-0.0163, +0.0020]; each -0.0071 -0.0068 -0.0081
+  Three less Best; both scans; plain; the 84: +0.0051 [-0.0022, +0.0130]; each +0.0014 +0.0060 +0.0079
+  Three less Copies; both scans; plain; the other 169: +0.0072 [+0.0007, +0.0143]; each +0.0090 +0.0064 +0.0063
+  Three less Best; both scans; plain; the other 169: +0.0158 [+0.0096, +0.0224]; each +0.0125 +0.0187 +0.0162
+  Three less Copies; both scans; plain; 12 medial temporal measures: +0.0468 [+0.0307, +0.0632]; each +0.0474 +0.0439 +0.0490
+  Three less Best; both scans; plain; 12 medial temporal measures: +0.0542 [+0.0391, +0.0699]; each +0.0531 +0.0556 +0.0540
+  Three less Copies; both scans; plain; hippocampus volume, left and right: +0.0283 [+0.0065, +0.0525]; each +0.0288 +0.0290 +0.0273
+  Three less Best; both scans; plain; hippocampus volume, left and right: +0.0411 [+0.0214, +0.0639]; each +0.0407 +0.0457 +0.0369
+  Three less Copies; both scans; plain; ventricles: -0.0193 [-0.0355, -0.0062]; each -0.0205 -0.0143 -0.0231
+  Three less Best; both scans; plain; ventricles: -0.0097 [-0.0248, +0.0027]; each -0.0145 -0.0150 +0.0004
+  Three less Copies; both scans; plain; lesion load: -0.0128 [-0.0299, +0.0036]; each -0.0125 -0.0155 -0.0104
+  Three less Best; both scans; plain; lesion load: +0.0106 [-0.0058, +0.0252]; each +0.0076 +0.0180 +0.0063
+  Three less Copies; both scans; measure; 253, families alike: +0.0049 [+0.0014, +0.0089]; each +0.0080 +0.0033 +0.0035
+  Three less Best; both scans; measure; 253, families alike: +0.0159 [+0.0124, +0.0195]; each +0.0143 +0.0171 +0.0162
+  Three less Copies; both scans; all; 253, families alike: +0.0050 [+0.0018, +0.0089]; each +0.0080 +0.0030 +0.0040
+  Three less Best; both scans; all; 253, families alike: +0.0155 [+0.0122, +0.0192]; each +0.0135 +0.0165 +0.0165
+  Best, kind less plain; both scans; 253, families alike: +0.0026 [+0.0014, +0.0038]; each +0.0029 +0.0025 +0.0025
+  Best, kind less plain; both scans; without thickness: -0.0003 [-0.0010, +0.0005]; each -0.0002 -0.0001 -0.0004
+  Best, kind less plain; both scans; volumes inside the brain: -0.0008 [-0.0030, +0.0014]; each -0.0007 -0.0004 -0.0012
+  Best, kind less plain; both scans; cortical area: +0.0000 [+0.0000, +0.0000]; each +0.0000 +0.0000 +0.0000
+  Best, kind less plain; both scans; cortical volume: +0.0000 [-0.0000, +0.0000]; each +0.0000 +0.0000 +0.0000
+  Best, kind less plain; both scans; cortical thickness: +0.0112 [+0.0068, +0.0158]; each +0.0122 +0.0106 +0.0110
+  Best, kind less plain; both scans; 253, plain mean: +0.0029 [+0.0016, +0.0041]; each +0.0031 +0.0028 +0.0027
+  Best, kind less plain; both scans; the 84: +0.0002 [-0.0007, +0.0010]; each -0.0003 -0.0001 +0.0010
+  Best, kind less plain; both scans; the other 169: +0.0042 [+0.0024, +0.0060]; each +0.0048 +0.0042 +0.0036
+  Best, kind less plain; both scans; 12 medial temporal measures: +0.0006 [-0.0027, +0.0037]; each +0.0006 +0.0007 +0.0004
+  Best, kind less plain; both scans; hippocampus volume, left and right: -0.0019 [-0.0076, +0.0038]; each -0.0016 -0.0022 -0.0019
+  Best, kind less plain; both scans; ventricles: -0.0025 [-0.0070, +0.0006]; each -0.0030 -0.0033 -0.0011
+  Best, kind less plain; both scans; lesion load: +0.0003 [-0.0058, +0.0060]; each +0.0008 -0.0005 +0.0005
+  Best, measure less plain; both scans; 253, families alike: +0.0025 [+0.0004, +0.0043]; each +0.0025 +0.0019 +0.0031
+  Best, all less plain; both scans; 253, families alike: +0.0015 [-0.0006, +0.0035]; each +0.0018 +0.0009 +0.0020
+  Three, kind less plain; both scans; 253, families alike: +0.0079 [+0.0046, +0.0109]; each +0.0089 +0.0073 +0.0074
+  Three, kind less plain; both scans; without thickness: +0.0054 [+0.0032, +0.0074]; each +0.0059 +0.0059 +0.0045
+  Three, kind less plain; both scans; volumes inside the brain: +0.0076 [+0.0034, +0.0120]; each +0.0085 +0.0089 +0.0054
+  Three, kind less plain; both scans; cortical area: +0.0030 [+0.0008, +0.0049]; each +0.0037 +0.0033 +0.0022
+  Three, kind less plain; both scans; cortical volume: +0.0056 [+0.0031, +0.0079]; each +0.0055 +0.0055 +0.0059
+  Three, kind less plain; both scans; cortical thickness: +0.0152 [+0.0053, +0.0242]; each +0.0181 +0.0114 +0.0162
+  Three, kind less plain; both scans; 253, plain mean: +0.0079 [+0.0044, +0.0110]; each +0.0089 +0.0072 +0.0076
+  Three, kind less plain; both scans; the 84: +0.0086 [+0.0054, +0.0115]; each +0.0087 +0.0090 +0.0080
+  Three, kind less plain; both scans; the other 169: +0.0075 [+0.0033, +0.0117]; each +0.0090 +0.0062 +0.0074
+  Three, kind less plain; both scans; 12 medial temporal measures: -0.0127 [-0.0216, -0.0043]; each -0.0141 -0.0124 -0.0117
+  Three, kind less plain; both scans; hippocampus volume, left and right: -0.0183 [-0.0314, -0.0062]; each -0.0200 -0.0195 -0.0153
+  Three, kind less plain; both scans; ventricles: +0.0113 [+0.0026, +0.0205]; each +0.0111 +0.0165 +0.0062
+  Three, kind less plain; both scans; lesion load: +0.0043 [-0.0055, +0.0149]; each +0.0058 -0.0006 +0.0076
+  Three, measure less plain; both scans; 253, families alike: +0.0067 [+0.0029, +0.0103]; each +0.0085 +0.0054 +0.0062
+  Three, all less plain; both scans; 253, families alike: +0.0054 [+0.0021, +0.0086]; each +0.0071 +0.0037 +0.0054
+  Copies, kind less plain; both scans; 253, families alike: +0.0037 [+0.0020, +0.0055]
+  Three less Copies; T1; kind; 253, families alike: +0.0089 [+0.0047, +0.0133]; each +0.0103 +0.0065 +0.0099
+  Three less Best; T1; kind; 253, families alike: +0.0197 [+0.0159, +0.0236]; each +0.0165 +0.0222 +0.0203
+  Three less Copies; T1; kind; without thickness: +0.0108 [+0.0065, +0.0150]; each +0.0117 +0.0093 +0.0113
+  Three less Best; T1; kind; without thickness: +0.0208 [+0.0170, +0.0252]; each +0.0179 +0.0227 +0.0219
+  Three less Copies; T1; kind; volumes inside the brain: +0.0084 [+0.0027, +0.0140]; each +0.0087 +0.0099 +0.0068
+  Three less Best; T1; kind; volumes inside the brain: +0.0188 [+0.0136, +0.0242]; each +0.0133 +0.0200 +0.0233
+  Three less Copies; T1; kind; cortical area: +0.0111 [+0.0054, +0.0177]; each +0.0132 +0.0082 +0.0118
+  Three less Best; T1; kind; cortical area: +0.0210 [+0.0149, +0.0274]; each +0.0185 +0.0224 +0.0220
+  Three less Copies; T1; kind; cortical volume: +0.0128 [+0.0069, +0.0191]; each +0.0131 +0.0098 +0.0155
+  Three less Best; T1; kind; cortical volume: +0.0227 [+0.0168, +0.0288]; each +0.0218 +0.0257 +0.0204
+  Three less Copies; T1; kind; cortical thickness: +0.0033 [-0.0053, +0.0119]; each +0.0064 -0.0020 +0.0056
+  Three less Best; T1; kind; cortical thickness: +0.0162 [+0.0080, +0.0242]; each +0.0123 +0.0206 +0.0156
+  Three less Copies; T1; kind; 253, plain mean: +0.0090 [+0.0047, +0.0133]; each +0.0105 +0.0062 +0.0102
+  Three less Best; T1; kind; 253, plain mean: +0.0197 [+0.0158, +0.0238]; each +0.0167 +0.0224 +0.0201
+  Three less Copies; T1; kind; the 84: +0.0060 [+0.0009, +0.0114]; each +0.0069 +0.0053 +0.0059
+  Three less Best; T1; kind; the 84: +0.0159 [+0.0112, +0.0215]; each +0.0115 +0.0180 +0.0183
+  Three less Copies; T1; kind; the other 169: +0.0104 [+0.0057, +0.0153]; each +0.0123 +0.0066 +0.0123
+  Three less Best; T1; kind; the other 169: +0.0216 [+0.0172, +0.0264]; each +0.0193 +0.0245 +0.0210
+  Three less Copies; T1; kind; 12 medial temporal measures: +0.0467 [+0.0323, +0.0607]; each +0.0464 +0.0426 +0.0509
+  Three less Best; T1; kind; 12 medial temporal measures: +0.0552 [+0.0409, +0.0691]; each +0.0543 +0.0580 +0.0533
+  Three less Copies; T1; kind; hippocampus volume, left and right: +0.0405 [+0.0189, +0.0614]; each +0.0403 +0.0389 +0.0423
+  Three less Best; T1; kind; hippocampus volume, left and right: +0.0441 [+0.0230, +0.0640]; each +0.0429 +0.0474 +0.0418
+  Three less Copies; T1; kind; ventricles: -0.0066 [-0.0170, +0.0023]; each -0.0133 +0.0059 -0.0123
+  Three less Best; T1; kind; ventricles: +0.0032 [-0.0055, +0.0117]; each -0.0017 +0.0012 +0.0100
+  Three less Copies; T1; kind; lesion load: +0.0015 [-0.0151, +0.0185]; each +0.0007 -0.0040 +0.0078
+  Three less Best; T1; kind; lesion load: +0.0164 [+0.0008, +0.0337]; each +0.0150 +0.0241 +0.0103
+  Three less Copies; T1; plain; 253, families alike: +0.0060 [+0.0006, +0.0113]; each +0.0069 +0.0045 +0.0065
+  Three less Best; T1; plain; 253, families alike: +0.0160 [+0.0108, +0.0211]; each +0.0126 +0.0191 +0.0164
+  Three less Copies; T1; plain; without thickness: +0.0070 [+0.0014, +0.0127]; each +0.0074 +0.0063 +0.0073
+  Three less Best; T1; plain; without thickness: +0.0171 [+0.0119, +0.0224]; each +0.0136 +0.0198 +0.0178
+  Three less Copies; T1; plain; volumes inside the brain: +0.0040 [-0.0040, +0.0116]; each +0.0038 +0.0051 +0.0030
+  Three less Best; T1; plain; volumes inside the brain: +0.0144 [+0.0072, +0.0218]; each +0.0084 +0.0153 +0.0195
+  Three less Copies; T1; plain; cortical area: +0.0078 [+0.0003, +0.0160]; each +0.0088 +0.0062 +0.0085
+  Three less Best; T1; plain; cortical area: +0.0177 [+0.0104, +0.0257]; each +0.0141 +0.0205 +0.0186
+  Three less Copies; T1; plain; cortical volume: +0.0092 [+0.0011, +0.0175]; each +0.0096 +0.0076 +0.0104
+  Three less Best; T1; plain; cortical volume: +0.0191 [+0.0115, +0.0272]; each +0.0183 +0.0235 +0.0154
+  Three less Copies; T1; plain; cortical thickness: +0.0028 [-0.0088, +0.0144]; each +0.0054 -0.0011 +0.0041
+  Three less Best; T1; plain; cortical thickness: +0.0129 [+0.0019, +0.0241]; each +0.0095 +0.0171 +0.0120
+  Three less Copies; T1; plain; 253, plain mean: +0.0061 [+0.0007, +0.0116]; each +0.0072 +0.0044 +0.0068
+  Three less Best; T1; plain; 253, plain mean: +0.0162 [+0.0108, +0.0214]; each +0.0129 +0.0194 +0.0161
+  Three less Copies; T1; plain; the 84: +0.0007 [-0.0062, +0.0079]; each +0.0009 +0.0005 +0.0008
+  Three less Best; T1; plain; the 84: +0.0104 [+0.0038, +0.0174]; each +0.0053 +0.0129 +0.0130
+  Three less Copies; T1; plain; the other 169: +0.0088 [+0.0025, +0.0149]; each +0.0103 +0.0064 +0.0098
+  Three less Best; T1; plain; the other 169: +0.0190 [+0.0130, +0.0249]; each +0.0167 +0.0226 +0.0177
+  Three less Copies; T1; plain; 12 medial temporal measures: +0.0510 [+0.0342, +0.0682]; each +0.0524 +0.0479 +0.0528
+  Three less Best; T1; plain; 12 medial temporal measures: +0.0597 [+0.0437, +0.0769]; each +0.0601 +0.0619 +0.0572
+  Three less Copies; T1; plain; hippocampus volume, left and right: +0.0449 [+0.0184, +0.0712]; each +0.0466 +0.0432 +0.0449
+  Three less Best; T1; plain; hippocampus volume, left and right: +0.0484 [+0.0228, +0.0737]; each +0.0493 +0.0517 +0.0444
+  Three less Copies; T1; plain; ventricles: -0.0143 [-0.0284, -0.0016]; each -0.0186 -0.0046 -0.0195
+  Three less Best; T1; plain; ventricles: -0.0045 [-0.0167, +0.0078]; each -0.0070 -0.0094 +0.0028
+  Three less Copies; T1; plain; lesion load: -0.0002 [-0.0213, +0.0217]; each -0.0007 -0.0044 +0.0044
+  Three less Best; T1; plain; lesion load: +0.0147 [-0.0060, +0.0368]; each +0.0135 +0.0236 +0.0069
+  Three less Copies; T1; measure; 253, families alike: +0.0067 [+0.0028, +0.0104]; each +0.0096 +0.0030 +0.0075
+  Three less Best; T1; measure; 253, families alike: +0.0190 [+0.0156, +0.0223]; each +0.0170 +0.0203 +0.0196
+  Three less Copies; T1; all; 253, families alike: +0.0097 [+0.0054, +0.0140]; each +0.0113 +0.0072 +0.0105
+  Three less Best; T1; all; 253, families alike: +0.0200 [+0.0161, +0.0242]; each +0.0171 +0.0220 +0.0210
+  Best, kind less plain; T1; 253, families alike: +0.0033 [+0.0022, +0.0044]; each +0.0035 +0.0029 +0.0034
+  Best, kind less plain; T1; without thickness: +0.0000 [+0.0000, +0.0000]; each +0.0000 +0.0000 +0.0000
+  Best, kind less plain; T1; volumes inside the brain: +0.0000 [+0.0000, +0.0000]; each +0.0000 +0.0000 +0.0000
+  Best, kind less plain; T1; cortical area: +0.0000 [+0.0000, +0.0000]; each +0.0000 +0.0000 +0.0000
+  Best, kind less plain; T1; cortical volume: +0.0000 [+0.0000, +0.0000]; each +0.0000 +0.0000 +0.0000
+  Best, kind less plain; T1; cortical thickness: +0.0131 [+0.0089, +0.0177]; each +0.0141 +0.0116 +0.0137
+  Best, kind less plain; T1; 253, plain mean: +0.0035 [+0.0024, +0.0048]; each +0.0038 +0.0031 +0.0037
+  Best, kind less plain; T1; the 84: +0.0001 [-0.0000, +0.0003]; each +0.0001 +0.0001 +0.0001
+  Best, kind less plain; T1; the other 169: +0.0052 [+0.0036, +0.0070]; each +0.0056 +0.0046 +0.0054
+  Best, kind less plain; T1; 12 medial temporal measures: +0.0021 [-0.0007, +0.0050]; each +0.0018 +0.0005 +0.0040
+  Best, kind less plain; T1; hippocampus volume, left and right: +0.0000 [+0.0000, +0.0000]; each +0.0000 +0.0000 +0.0000
+  Best, kind less plain; T1; ventricles: +0.0000 [+0.0000, +0.0000]; each +0.0000 +0.0000 +0.0000
+  Best, kind less plain; T1; lesion load: +0.0000 [+0.0000, +0.0000]; each +0.0000 +0.0000 +0.0000
+  Best, measure less plain; T1; 253, families alike: +0.0012 [-0.0002, +0.0025]; each +0.0017 +0.0008 +0.0013
+  Best, all less plain; T1; 253, families alike: -0.0002 [-0.0005, +0.0002]; each +0.0000 +0.0000 -0.0005
+  Three, kind less plain; T1; 253, families alike: +0.0069 [+0.0050, +0.0091]; each +0.0074 +0.0060 +0.0074
+  Three, kind less plain; T1; without thickness: +0.0038 [+0.0022, +0.0056]; each +0.0043 +0.0030 +0.0041
+  Three, kind less plain; T1; volumes inside the brain: +0.0045 [+0.0022, +0.0070]; each +0.0049 +0.0047 +0.0038
+  Three, kind less plain; T1; cortical area: +0.0032 [+0.0013, +0.0053]; each +0.0044 +0.0020 +0.0033
+  Three, kind less plain; T1; cortical volume: +0.0036 [+0.0013, +0.0061]; each +0.0035 +0.0022 +0.0050
+  Three, kind less plain; T1; cortical thickness: +0.0164 [+0.0104, +0.0228]; each +0.0168 +0.0150 +0.0173
+  Three, kind less plain; T1; 253, plain mean: +0.0071 [+0.0051, +0.0093]; each +0.0076 +0.0061 +0.0076
+  Three, kind less plain; T1; the 84: +0.0056 [+0.0036, +0.0080]; each +0.0063 +0.0052 +0.0054
+  Three, kind less plain; T1; the other 169: +0.0078 [+0.0052, +0.0106]; each +0.0082 +0.0065 +0.0088
+  Three, kind less plain; T1; 12 medial temporal measures: -0.0024 [-0.0079, +0.0028]; each -0.0040 -0.0033 +0.0001
+  Three, kind less plain; T1; hippocampus volume, left and right: -0.0044 [-0.0107, +0.0016]; each -0.0063 -0.0043 -0.0026
+  Three, kind less plain; T1; ventricles: +0.0077 [+0.0036, +0.0115]; each +0.0054 +0.0106 +0.0071
+  Three, kind less plain; T1; lesion load: +0.0018 [-0.0039, +0.0073]; each +0.0014 +0.0004 +0.0034
+  Three, measure less plain; T1; 253, families alike: +0.0042 [+0.0016, +0.0068]; each +0.0061 +0.0020 +0.0045
+  Three, all less plain; T1; 253, families alike: +0.0039 [+0.0026, +0.0055]; each +0.0045 +0.0029 +0.0042
+  Copies, kind less plain; T1; 253, families alike: +0.0040 [+0.0028, +0.0052]
+  Three less Copies; FLAIR; kind; 253, families alike: +0.0014 [-0.0034, +0.0069]; each +0.0031 +0.0020 -0.0009
+  Three less Best; FLAIR; kind; 253, families alike: +0.0116 [+0.0067, +0.0169]; each +0.0102 +0.0114 +0.0133
+  Three less Copies; FLAIR; kind; without thickness: +0.0019 [-0.0041, +0.0085]; each +0.0027 +0.0020 +0.0008
+  Three less Best; FLAIR; kind; without thickness: +0.0120 [+0.0062, +0.0191]; each +0.0116 +0.0104 +0.0141
+  Three less Copies; FLAIR; kind; volumes inside the brain: -0.0052 [-0.0108, +0.0009]; each -0.0014 -0.0071 -0.0071
+  Three less Best; FLAIR; kind; volumes inside the brain: +0.0073 [+0.0021, +0.0131]; each +0.0068 +0.0054 +0.0098
+  Three less Copies; FLAIR; kind; cortical area: +0.0102 [+0.0018, +0.0194]; each +0.0102 +0.0119 +0.0085
+  Three less Best; FLAIR; kind; cortical area: +0.0185 [+0.0095, +0.0285]; each +0.0173 +0.0165 +0.0217
+  Three less Copies; FLAIR; kind; cortical volume: +0.0005 [-0.0067, +0.0087]; each -0.0006 +0.0013 +0.0009
+  Three less Best; FLAIR; kind; cortical volume: +0.0102 [+0.0029, +0.0185]; each +0.0107 +0.0092 +0.0108
+  Three less Copies; FLAIR; kind; cortical thickness: +0.0001 [-0.0068, +0.0079]; each +0.0044 +0.0020 -0.0060
+  Three less Best; FLAIR; kind; cortical thickness: +0.0103 [+0.0039, +0.0173]; each +0.0059 +0.0143 +0.0108
+  Three less Copies; FLAIR; kind; 253, plain mean: +0.0020 [-0.0031, +0.0074]; each +0.0035 +0.0028 -0.0004
+  Three less Best; FLAIR; kind; 253, plain mean: +0.0120 [+0.0068, +0.0174]; each +0.0105 +0.0118 +0.0136
+  Three less Copies; FLAIR; kind; the 84: -0.0048 [-0.0121, +0.0030]; each -0.0038 -0.0060 -0.0046
+  Three less Best; FLAIR; kind; the 84: +0.0049 [-0.0025, +0.0133]; each +0.0043 +0.0027 +0.0078
+  Three less Copies; FLAIR; kind; the other 169: +0.0054 [+0.0010, +0.0103]; each +0.0071 +0.0072 +0.0018
+  Three less Best; FLAIR; kind; the other 169: +0.0155 [+0.0111, +0.0201]; each +0.0136 +0.0164 +0.0164
+  Three less Copies; FLAIR; kind; 12 medial temporal measures: +0.0314 [+0.0202, +0.0421]; each +0.0285 +0.0343 +0.0313
+  Three less Best; FLAIR; kind; 12 medial temporal measures: +0.0421 [+0.0319, +0.0524]; each +0.0396 +0.0463 +0.0403
+  Three less Copies; FLAIR; kind; hippocampus volume, left and right: +0.0122 [-0.0047, +0.0276]; each +0.0110 +0.0194 +0.0062
+  Three less Best; FLAIR; kind; hippocampus volume, left and right: +0.0189 [+0.0021, +0.0345]; each +0.0213 +0.0241 +0.0113
+  Three less Copies; FLAIR; kind; ventricles: -0.0096 [-0.0186, -0.0017]; each -0.0028 -0.0122 -0.0137
+  Three less Best; FLAIR; kind; ventricles: +0.0007 [-0.0071, +0.0072]; each -0.0025 -0.0016 +0.0062
+  Three less Copies; FLAIR; kind; lesion load: -0.0002 [-0.0139, +0.0130]; each +0.0037 -0.0050 +0.0006
+  Three less Best; FLAIR; kind; lesion load: +0.0152 [+0.0006, +0.0296]; each +0.0116 +0.0221 +0.0118
+  Three less Copies; FLAIR; plain; 253, families alike: -0.0011 [-0.0081, +0.0067]; each -0.0003 -0.0005 -0.0025
+  Three less Best; FLAIR; plain; 253, families alike: +0.0084 [+0.0016, +0.0162]; each +0.0061 +0.0082 +0.0109
+  Three less Copies; FLAIR; plain; without thickness: -0.0039 [-0.0119, +0.0052]; each -0.0037 -0.0032 -0.0048
+  Three less Best; FLAIR; plain; without thickness: +0.0064 [-0.0015, +0.0159]; each +0.0053 +0.0052 +0.0085
+  Three less Copies; FLAIR; plain; volumes inside the brain: -0.0135 [-0.0224, -0.0037]; each -0.0113 -0.0141 -0.0150
+  Three less Best; FLAIR; plain; volumes inside the brain: -0.0009 [-0.0092, +0.0085]; each -0.0031 -0.0016 +0.0019
+  Three less Copies; FLAIR; plain; cortical area: +0.0075 [-0.0033, +0.0203]; each +0.0071 +0.0093 +0.0062
+  Three less Best; FLAIR; plain; cortical area: +0.0160 [+0.0049, +0.0290]; each +0.0144 +0.0141 +0.0195
+  Three less Copies; FLAIR; plain; cortical volume: -0.0057 [-0.0146, +0.0047]; each -0.0068 -0.0047 -0.0056
+  Three less Best; FLAIR; plain; cortical volume: +0.0040 [-0.0048, +0.0143]; each +0.0046 +0.0032 +0.0042
+  Three less Copies; FLAIR; plain; cortical thickness: +0.0073 [-0.0046, +0.0200]; each +0.0100 +0.0074 +0.0044
+  Three less Best; FLAIR; plain; cortical thickness: +0.0145 [+0.0036, +0.0262]; each +0.0086 +0.0172 +0.0179
+  Three less Copies; FLAIR; plain; 253, plain mean: -0.0001 [-0.0072, +0.0078]; each +0.0006 +0.0006 -0.0015
+  Three less Best; FLAIR; plain; 253, plain mean: +0.0092 [+0.0020, +0.0172]; each +0.0069 +0.0090 +0.0116
+  Three less Copies; FLAIR; plain; the 84: -0.0133 [-0.0234, -0.0025]; each -0.0133 -0.0133 -0.0134
+  Three less Best; FLAIR; plain; the 84: -0.0036 [-0.0140, +0.0083]; each -0.0054 -0.0044 -0.0010
+  Three less Copies; FLAIR; plain; the other 169: +0.0065 [+0.0002, +0.0136]; each +0.0076 +0.0075 +0.0045
+  Three less Best; FLAIR; plain; the other 169: +0.0155 [+0.0093, +0.0223]; each +0.0130 +0.0157 +0.0179
+  Three less Copies; FLAIR; plain; 12 medial temporal measures: +0.0429 [+0.0267, +0.0587]; each +0.0422 +0.0419 +0.0446
+  Three less Best; FLAIR; plain; 12 medial temporal measures: +0.0528 [+0.0374, +0.0685]; each +0.0518 +0.0531 +0.0534
+  Three less Copies; FLAIR; plain; hippocampus volume, left and right: +0.0226 [+0.0001, +0.0455]; each +0.0203 +0.0251 +0.0223
+  Three less Best; FLAIR; plain; hippocampus volume, left and right: +0.0293 [+0.0073, +0.0522]; each +0.0307 +0.0298 +0.0273
+  Three less Copies; FLAIR; plain; ventricles: -0.0202 [-0.0354, -0.0068]; each -0.0170 -0.0210 -0.0227
+  Three less Best; FLAIR; plain; ventricles: -0.0099 [-0.0241, +0.0009]; each -0.0167 -0.0104 -0.0027
+  Three less Copies; FLAIR; plain; lesion load: -0.0044 [-0.0244, +0.0158]; each -0.0007 -0.0080 -0.0045
+  Three less Best; FLAIR; plain; lesion load: +0.0110 [-0.0103, +0.0325]; each +0.0073 +0.0190 +0.0068
+  Three less Copies; FLAIR; measure; 253, families alike: +0.0018 [-0.0021, +0.0065]; each +0.0043 +0.0019 -0.0007
+  Three less Best; FLAIR; measure; 253, families alike: +0.0119 [+0.0085, +0.0160]; each +0.0112 +0.0109 +0.0137
+  Three less Copies; FLAIR; all; 253, families alike: +0.0027 [-0.0016, +0.0077]; each +0.0038 +0.0034 +0.0009
+  Three less Best; FLAIR; all; 253, families alike: +0.0122 [+0.0081, +0.0169]; each +0.0102 +0.0121 +0.0143
+  Best, kind less plain; FLAIR; 253, families alike: +0.0009 [-0.0003, +0.0020]; each +0.0009 +0.0010 +0.0008
+  Best, kind less plain; FLAIR; without thickness: +0.0000 [+0.0000, +0.0000]; each +0.0000 +0.0000 +0.0000
+  Best, kind less plain; FLAIR; volumes inside the brain: +0.0000 [+0.0000, +0.0000]; each +0.0000 +0.0000 +0.0000
+  Best, kind less plain; FLAIR; cortical area: +0.0000 [+0.0000, +0.0000]; each +0.0000 +0.0000 +0.0000
+  Best, kind less plain; FLAIR; cortical volume: +0.0000 [+0.0000, +0.0000]; each +0.0000 +0.0000 +0.0000
+  Best, kind less plain; FLAIR; cortical thickness: +0.0034 [-0.0010, +0.0079]; each +0.0034 +0.0038 +0.0031
+  Best, kind less plain; FLAIR; 253, plain mean: +0.0009 [-0.0003, +0.0021]; each +0.0009 +0.0010 +0.0008
+  Best, kind less plain; FLAIR; the 84: -0.0000 [-0.0002, +0.0001]; each -0.0002 +0.0001 -0.0000
+  Best, kind less plain; FLAIR; the other 169: +0.0014 [-0.0004, +0.0032]; each +0.0015 +0.0015 +0.0013
+  Best, kind less plain; FLAIR; 12 medial temporal measures: -0.0015 [-0.0046, +0.0015]; each -0.0022 -0.0014 -0.0008
+  Best, kind less plain; FLAIR; hippocampus volume, left and right: +0.0000 [+0.0000, +0.0000]; each +0.0000 +0.0000 +0.0000
+  Best, kind less plain; FLAIR; ventricles: +0.0000 [+0.0000, +0.0000]; each +0.0000 +0.0000 +0.0000
+  Best, kind less plain; FLAIR; lesion load: +0.0000 [+0.0000, +0.0000]; each +0.0000 +0.0000 +0.0000
+  Best, measure less plain; FLAIR; 253, families alike: -0.0007 [-0.0024, +0.0009]; each -0.0006 -0.0004 -0.0010
+  Best, all less plain; FLAIR; 253, families alike: +0.0000 [+0.0000, +0.0000]; each +0.0000 +0.0000 +0.0000
+  Three, kind less plain; FLAIR; 253, families alike: +0.0041 [+0.0007, +0.0072]; each +0.0049 +0.0041 +0.0032
+  Three, kind less plain; FLAIR; without thickness: +0.0057 [+0.0030, +0.0078]; each +0.0063 +0.0051 +0.0055
+  Three, kind less plain; FLAIR; volumes inside the brain: +0.0083 [+0.0042, +0.0119]; each +0.0099 +0.0070 +0.0079
+  Three, kind less plain; FLAIR; cortical area: +0.0025 [-0.0007, +0.0050]; each +0.0030 +0.0024 +0.0022
+  Three, kind less plain; FLAIR; cortical volume: +0.0062 [+0.0038, +0.0083]; each +0.0062 +0.0060 +0.0065
+  Three, kind less plain; FLAIR; cortical thickness: -0.0008 [-0.0107, +0.0093]; each +0.0008 +0.0009 -0.0040
+  Three, kind less plain; FLAIR; 253, plain mean: +0.0037 [+0.0003, +0.0069]; each +0.0045 +0.0038 +0.0028
+  Three, kind less plain; FLAIR; the 84: +0.0085 [+0.0050, +0.0115]; each +0.0095 +0.0072 +0.0088
+  Three, kind less plain; FLAIR; the other 169: +0.0014 [-0.0030, +0.0054]; each +0.0021 +0.0022 -0.0002
+  Three, kind less plain; FLAIR; 12 medial temporal measures: -0.0122 [-0.0206, -0.0038]; each -0.0144 -0.0083 -0.0139
+  Three, kind less plain; FLAIR; hippocampus volume, left and right: -0.0104 [-0.0213, -0.0001]; each -0.0094 -0.0057 -0.0161
+  Three, kind less plain; FLAIR; ventricles: +0.0106 [+0.0046, +0.0184]; each +0.0142 +0.0088 +0.0089
+  Three, kind less plain; FLAIR; lesion load: +0.0042 [-0.0037, +0.0124]; each +0.0043 +0.0031 +0.0051
+  Three, measure less plain; FLAIR; 253, families alike: +0.0029 [-0.0015, +0.0071]; each +0.0045 +0.0024 +0.0018
+  Three, all less plain; FLAIR; 253, families alike: +0.0038 [+0.0007, +0.0067]; each +0.0041 +0.0039 +0.0034
+  Copies, kind less plain; FLAIR; 253, families alike: +0.0016 [+0.0003, +0.0028]
+  W+Q less Best; both scans; kind: +0.0104 [+0.0054, +0.0164]; each +0.0072 +0.0105 +0.0134
+  Best less the autoencoder's; both scans; kind: +0.0127 [+0.0055, +0.0211]; each +0.0157 +0.0120 +0.0105
+  as rule 4, in ADNI: Best' less two whole-brain copies; both scans; kind: +0.0105 [+0.0064, +0.0146]; each +0.0146 +0.0102 +0.0067
+  as rule 4, in ADNI: Best' less two parcel copies; both scans; kind: +0.0282 [+0.0228, +0.0336]; each +0.0306 +0.0284 +0.0256
+  W+Q less Best; both scans; plain: +0.0050 [-0.0015, +0.0126]; each +0.0008 +0.0071 +0.0069
+  Best less the autoencoder's; both scans; plain: +0.0123 [+0.0058, +0.0202]; each +0.0146 +0.0124 +0.0100
+  as rule 4, in ADNI: Best' less two whole-brain copies; both scans; plain: +0.0078 [+0.0030, +0.0129]; each +0.0118 +0.0077 +0.0040
+  as rule 4, in ADNI: Best' less two parcel copies; both scans; plain: +0.0255 [+0.0210, +0.0301]; each +0.0278 +0.0259 +0.0228
+  autoencoder's join, kind less plain; both scans: +0.0022 [+0.0002, +0.0041]; each +0.0018 +0.0029 +0.0020
+  Best(42) with an exchanged Q less Best(42); both scans; kind: +0.0001 [-0.0003, +0.0005]
+R2
+  Best; both scans; plain: +0.3476 [+0.3212, +0.3664]; each +0.3522 +0.3452 +0.3452
+  Best; both scans; kind: +0.3502 [+0.3232, +0.3689]; each +0.3551 +0.3478 +0.3476
+  Best; both scans; measure: +0.3500 [+0.3231, +0.3686]; each +0.3547 +0.3471 +0.3483
+  Best; both scans; all: +0.3491 [+0.3225, +0.3682]; each +0.3541 +0.3461 +0.3472
+  Three; both scans; plain: +0.3592 [+0.3327, +0.3796]; each +0.3604 +0.3589 +0.3582
+  Three; both scans; kind: +0.3671 [+0.3412, +0.3866]; each +0.3694 +0.3662 +0.3657
+  Three; both scans; measure: +0.3659 [+0.3396, +0.3847]; each +0.3690 +0.3642 +0.3645
+  Three; both scans; all: +0.3646 [+0.3383, +0.3843]; each +0.3676 +0.3626 +0.3636
+  Best; T1; plain: +0.3385 [+0.3115, +0.3603]; each +0.3429 +0.3339 +0.3387
+  Best; T1; kind: +0.3418 [+0.3152, +0.3632]; each +0.3464 +0.3368 +0.3421
+  Best; T1; measure: +0.3398 [+0.3133, +0.3613]; each +0.3446 +0.3348 +0.3400
+  Best; T1; all: +0.3384 [+0.3116, +0.3602]; each +0.3429 +0.3339 +0.3382
+  Three; T1; plain: +0.3546 [+0.3279, +0.3759]; each +0.3555 +0.3530 +0.3551
+  Three; T1; kind: +0.3615 [+0.3349, +0.3832]; each +0.3629 +0.3590 +0.3625
+  Three; T1; measure: +0.3588 [+0.3324, +0.3797]; each +0.3616 +0.3550 +0.3596
+  Three; T1; all: +0.3584 [+0.3316, +0.3796]; each +0.3600 +0.3560 +0.3593
+  Best; FLAIR; plain: +0.3232 [+0.2952, +0.3417]; each +0.3263 +0.3239 +0.3193
+  Best; FLAIR; kind: +0.3241 [+0.2960, +0.3428]; each +0.3272 +0.3249 +0.3201
+  Best; FLAIR; measure: +0.3225 [+0.2946, +0.3410]; each +0.3257 +0.3236 +0.3183
+  Best; FLAIR; all: +0.3232 [+0.2952, +0.3417]; each +0.3263 +0.3239 +0.3193
+  Three; FLAIR; plain: +0.3316 [+0.3036, +0.3516]; each +0.3324 +0.3322 +0.3302
+  Three; FLAIR; kind: +0.3357 [+0.3077, +0.3546]; each +0.3374 +0.3363 +0.3333
+  Three; FLAIR; measure: +0.3345 [+0.3068, +0.3528]; each +0.3369 +0.3345 +0.3319
+  Three; FLAIR; all: +0.3354 [+0.3078, +0.3545]; each +0.3365 +0.3361 +0.3336
+  Copies; both scans; plain: +0.3574 [+0.3305, +0.3761]
+  Copies; both scans; kind: +0.3611 [+0.3336, +0.3799]
+  Copies; both scans; measure: +0.3610 [+0.3340, +0.3792]
+  Copies; both scans; all: +0.3596 [+0.3328, +0.3788]
+  Copies; T1; plain: +0.3486 [+0.3218, +0.3705]
+  Copies; T1; kind: +0.3526 [+0.3259, +0.3740]
+  Copies; T1; measure: +0.3520 [+0.3259, +0.3732]
+  Copies; T1; all: +0.3487 [+0.3222, +0.3705]
+  Copies; FLAIR; plain: +0.3327 [+0.3049, +0.3514]
+  Copies; FLAIR; kind: +0.3342 [+0.3065, +0.3530]
+  Copies; FLAIR; measure: +0.3326 [+0.3046, +0.3512]
+  Copies; FLAIR; all: +0.3327 [+0.3049, +0.3514]
+  WQ; both scans; plain: +0.3525 [+0.3260, +0.3731]; each +0.3530 +0.3524 +0.3521
+  WQ; both scans; kind: +0.3605 [+0.3345, +0.3805]; each +0.3623 +0.3583 +0.3610
+  AE; both scans; plain: +0.3352 [+0.3075, +0.3564]; each +0.3377 +0.3329 +0.3352
+  AE; both scans; kind: +0.3375 [+0.3097, +0.3593]; each +0.3394 +0.3358 +0.3372
+  Own; both scans; plain: +0.3468 [+0.3202, +0.3660]; each +0.3508 +0.3452 +0.3445
+  Own; both scans; kind: +0.3495 [+0.3230, +0.3687]; each +0.3536 +0.3477 +0.3472
+  W; both scans; plain: +0.3300 [+0.3041, +0.3490]; each +0.3324 +0.3276 +0.3299
+  P; both scans; plain: +0.3157 [+0.2897, +0.3341]; each +0.3193 +0.3160 +0.3119
+  WW; both scans; plain: +0.3390 [+0.3133, +0.3582]; each +0.3390 +0.3375 +0.3405
+  r; both scans; plain: +0.3151 [+0.2889, +0.3338]; each +0.3182 +0.3157 +0.3113
+  rr; both scans; plain: +0.3213 [+0.2955, +0.3402]; each +0.3230 +0.3193 +0.3216
+  Q; both scans; plain: +0.3329 [+0.3065, +0.3531]
+mean shares chosen, both scans
+  Best (W P); volumes inside the brain: [0.65, 0.35]
+  Best (W P); cortical area: [0.5, 0.5]
+  Best (W P); cortical volume: [0.5, 0.5]
+  Best (W P); cortical thickness: [0.75, 0.25]
+  Best (W P); one set for all: [0.733, 0.267]
+  Three (W P Q); volumes inside the brain: [0.483, 0.25, 0.267]
+  Three (W P Q); cortical area: [0.25, 0.25, 0.5]
+  Three (W P Q); cortical volume: [0.283, 0.25, 0.467]
+  Three (W P Q); cortical thickness: [0.717, 0.0, 0.283]
+  Three (W P Q); one set for all: [0.433, 0.25, 0.317]
+  Copies (W P); volumes inside the brain: [0.7, 0.3]
+  Copies (W P); cortical area: [0.5, 0.5]
+  Copies (W P); cortical volume: [0.5, 0.5]
+  Copies (W P); cortical thickness: [0.8, 0.2]
+  Copies (W P); one set for all: [0.75, 0.25]
+  AE (whole brain, parcels); volumes inside the brain: [0.5, 0.5]
+  AE (whole brain, parcels); cortical area: [0.25, 0.75]
+  AE (whole brain, parcels); cortical volume: [0.25, 0.75]
+  AE (whole brain, parcels); cortical thickness: [0.883, 0.117]
+  AE (whole brain, parcels); one set for all: [0.45, 0.55]
+amigo
+  Best' less two whole-brain copies; plain; both kinds: +0.0301 [+0.0262, +0.0341]; each +0.0331 +0.0269 +0.0303
+  Best' less two parcel copies; plain; both kinds: +0.0252 [+0.0227, +0.0280]; each +0.0267 +0.0248 +0.0241
+  Best' less two whole-brain copies; kind; both kinds: +0.0301 [+0.0262, +0.0341]; each +0.0331 +0.0269 +0.0303
+  Best' less two parcel copies; kind; both kinds: +0.0252 [+0.0227, +0.0280]; each +0.0267 +0.0248 +0.0241
+  Best' less two whole-brain copies; plain; inside the brain: +0.0223 [+0.0178, +0.0267]; each +0.0241 +0.0194 +0.0235
+  Best' less two parcel copies; plain; inside the brain: +0.0320 [+0.0281, +0.0355]; each +0.0316 +0.0334 +0.0311
+  Best' less two whole-brain copies; kind; inside the brain: +0.0223 [+0.0178, +0.0267]; each +0.0241 +0.0194 +0.0235
+  Best' less two parcel copies; kind; inside the brain: +0.0320 [+0.0281, +0.0355]; each +0.0316 +0.0334 +0.0311
+  Best' less two whole-brain copies; plain; cortex: +0.0379 [+0.0335, +0.0427]; each +0.0420 +0.0344 +0.0372
+  Best' less two parcel copies; plain; cortex: +0.0184 [+0.0149, +0.0224]; each +0.0219 +0.0163 +0.0172
+  Best' less two whole-brain copies; kind; cortex: +0.0379 [+0.0335, +0.0427]; each +0.0420 +0.0344 +0.0372
+  Best' less two parcel copies; kind; cortex: +0.0184 [+0.0149, +0.0224]; each +0.0219 +0.0163 +0.0172
+  Best' less two whole-brain copies; plain; hippocampus: +0.0017 [-0.0137, +0.0162]; each -0.0015 +0.0055 +0.0010
+  Best' less two parcel copies; plain; hippocampus: +0.0232 [+0.0106, +0.0360]; each +0.0261 +0.0230 +0.0206
+  Best' less two whole-brain copies; kind; hippocampus: +0.0017 [-0.0137, +0.0162]; each -0.0015 +0.0055 +0.0010
+  Best' less two parcel copies; kind; hippocampus: +0.0232 [+0.0106, +0.0360]; each +0.0261 +0.0230 +0.0206
+  Best' less two whole-brain copies; plain; amygdala: +0.0357 [+0.0201, +0.0533]; each +0.0347 +0.0423 +0.0301
+  Best' less two parcel copies; plain; amygdala: +0.0139 [-0.0002, +0.0287]; each +0.0165 +0.0187 +0.0065
+  Best' less two whole-brain copies; kind; amygdala: +0.0357 [+0.0201, +0.0533]; each +0.0347 +0.0423 +0.0301
+  Best' less two parcel copies; kind; amygdala: +0.0139 [-0.0002, +0.0287]; each +0.0165 +0.0187 +0.0065
+  Best' less two whole-brain copies; plain; lateral ventricles: +0.0017 [-0.0024, +0.0055]; each +0.0011 +0.0023 +0.0016
+  Best' less two parcel copies; plain; lateral ventricles: +0.0122 [+0.0076, +0.0174]; each +0.0124 +0.0101 +0.0143
+  Best' less two whole-brain copies; kind; lateral ventricles: +0.0017 [-0.0024, +0.0055]; each +0.0011 +0.0023 +0.0016
+  Best' less two parcel copies; kind; lateral ventricles: +0.0122 [+0.0076, +0.0174]; each +0.0124 +0.0101 +0.0143
+  Best' less two whole-brain copies; plain; temporal horns: +0.0586 [+0.0461, +0.0714]; each +0.0632 +0.0574 +0.0553
+  Best' less two parcel copies; plain; temporal horns: +0.0003 [-0.0090, +0.0079]; each -0.0038 +0.0035 +0.0014
+  Best' less two whole-brain copies; kind; temporal horns: +0.0586 [+0.0461, +0.0714]; each +0.0632 +0.0574 +0.0553
+  Best' less two parcel copies; kind; temporal horns: +0.0003 [-0.0090, +0.0079]; each -0.0038 +0.0035 +0.0014
+  Best' less two whole-brain copies; plain; entorhinal and parahippocampal: +0.0438 [+0.0312, +0.0565]; each +0.0421 +0.0416 +0.0477
+  Best' less two parcel copies; plain; entorhinal and parahippocampal: +0.0218 [+0.0106, +0.0326]; each +0.0219 +0.0232 +0.0204
+  Best' less two whole-brain copies; kind; entorhinal and parahippocampal: +0.0438 [+0.0312, +0.0565]; each +0.0421 +0.0416 +0.0477
+  Best' less two parcel copies; kind; entorhinal and parahippocampal: +0.0218 [+0.0106, +0.0326]; each +0.0219 +0.0232 +0.0204
+  Best' less two whole-brain copies; plain; caudate, putamen, pallidum: +0.0095 [-0.0030, +0.0220]; each +0.0145 +0.0075 +0.0063
+  Best' less two parcel copies; plain; caudate, putamen, pallidum: +0.0498 [+0.0378, +0.0623]; each +0.0477 +0.0551 +0.0464
+  Best' less two whole-brain copies; kind; caudate, putamen, pallidum: +0.0095 [-0.0030, +0.0220]; each +0.0145 +0.0075 +0.0063
+  Best' less two parcel copies; kind; caudate, putamen, pallidum: +0.0498 [+0.0378, +0.0623]; each +0.0477 +0.0551 +0.0464
+  Best' less two whole-brain copies; plain; thalamus: +0.0161 [-0.0031, +0.0349]; each +0.0206 +0.0071 +0.0208
+  Best' less two parcel copies; plain; thalamus: +0.0220 [+0.0059, +0.0373]; each +0.0312 +0.0199 +0.0150
+  Best' less two whole-brain copies; kind; thalamus: +0.0161 [-0.0031, +0.0349]; each +0.0206 +0.0071 +0.0208
+  Best' less two parcel copies; kind; thalamus: +0.0220 [+0.0059, +0.0373]; each +0.0312 +0.0199 +0.0150
+  Best' less two whole-brain copies; plain; white matter of the lobes: +0.0125 [+0.0052, +0.0199]; each +0.0126 +0.0070 +0.0178
+  Best' less two parcel copies; plain; white matter of the lobes: +0.0434 [+0.0373, +0.0495]; each +0.0421 +0.0444 +0.0437
+  Best' less two whole-brain copies; kind; white matter of the lobes: +0.0125 [+0.0052, +0.0199]; each +0.0126 +0.0070 +0.0178
+  Best' less two parcel copies; kind; white matter of the lobes: +0.0434 [+0.0373, +0.0495]; each +0.0421 +0.0444 +0.0437
+  Best' less two whole-brain copies; plain; cerebellum: +0.0049 [-0.0060, +0.0153]; each +0.0036 +0.0021 +0.0090
+  Best' less two parcel copies; plain; cerebellum: +0.0542 [+0.0447, +0.0646]; each +0.0549 +0.0511 +0.0566
+  Best' less two whole-brain copies; kind; cerebellum: +0.0049 [-0.0060, +0.0153]; each +0.0036 +0.0021 +0.0090
+  Best' less two parcel copies; kind; cerebellum: +0.0542 [+0.0447, +0.0646]; each +0.0549 +0.0511 +0.0566
+  Best' less two whole-brain copies; plain; third ventricle: +0.0623 [+0.0440, +0.0808]; each +0.0510 +0.0683 +0.0676
+  Best' less two parcel copies; plain; third ventricle: -0.0012 [-0.0159, +0.0112]; each -0.0107 +0.0035 +0.0035
+  Best' less two whole-brain copies; kind; third ventricle: +0.0623 [+0.0440, +0.0808]; each +0.0510 +0.0683 +0.0676
+  Best' less two parcel copies; kind; third ventricle: -0.0012 [-0.0159, +0.0112]; each -0.0107 +0.0035 +0.0035
+  Best' less two whole-brain copies; plain; fourth ventricle: +0.0454 [+0.0347, +0.0566]; each +0.0502 +0.0459 +0.0402
+  Best' less two parcel copies; plain; fourth ventricle: +0.0060 [-0.0033, +0.0155]; each +0.0099 +0.0043 +0.0040
+  Best' less two whole-brain copies; kind; fourth ventricle: +0.0454 [+0.0347, +0.0566]; each +0.0502 +0.0459 +0.0402
+  Best' less two parcel copies; kind; fourth ventricle: +0.0060 [-0.0033, +0.0155]; each +0.0099 +0.0043 +0.0040
+  Best' less two whole-brain copies; plain; brain stem and pons: +0.0857 [+0.0712, +0.1000]; each +0.0890 +0.0813 +0.0867
+  Best' less two parcel copies; plain; brain stem and pons: -0.0053 [-0.0147, +0.0036]; each -0.0074 -0.0050 -0.0036
+  Best' less two whole-brain copies; kind; brain stem and pons: +0.0857 [+0.0712, +0.1000]; each +0.0890 +0.0813 +0.0867
+  Best' less two parcel copies; kind; brain stem and pons: -0.0053 [-0.0147, +0.0036]; each -0.0074 -0.0050 -0.0036
+  R2 Best'; kind; both kinds: +0.4474 [+0.4345, +0.4558]; each +0.4494 +0.4449 +0.4479
+  R2 Best'; plain; both kinds: +0.4474 [+0.4345, +0.4558]; each +0.4494 +0.4449 +0.4479
+  R2 two whole-brain copies; plain; both kinds: +0.4173 [+0.4050, +0.4251]; each +0.4163 +0.4180 +0.4176
+  R2 two parcel copies; plain; both kinds: +0.4222 [+0.4094, +0.4303]; each +0.4226 +0.4201 +0.4238
+  R2 W; plain; both kinds: +0.4016 [+0.3891, +0.4098]; each +0.4003 +0.4000 +0.4044
+  R2 16 parcels; plain; both kinds: +0.4107 [+0.3981, +0.4188]; each +0.4131 +0.4091 +0.4100
+  R2 Best'; kind; inside the brain: +0.5525 [+0.5364, +0.5641]; each +0.5532 +0.5514 +0.5529
+  R2 Best'; plain; inside the brain: +0.5525 [+0.5364, +0.5641]; each +0.5532 +0.5514 +0.5529
+  R2 two whole-brain copies; plain; inside the brain: +0.5302 [+0.5143, +0.5417]; each +0.5291 +0.5320 +0.5294
+  R2 two parcel copies; plain; inside the brain: +0.5205 [+0.5035, +0.5325]; each +0.5216 +0.5180 +0.5218
+  R2 W; plain; inside the brain: +0.5118 [+0.4962, +0.5231]; each +0.5081 +0.5124 +0.5149
+  R2 16 parcels; plain; inside the brain: +0.5080 [+0.4910, +0.5199]; each +0.5109 +0.5069 +0.5063
+  R2 Best'; kind; cortex: +0.3423 [+0.3297, +0.3501]; each +0.3456 +0.3385 +0.3429
+  R2 Best'; plain; cortex: +0.3423 [+0.3297, +0.3501]; each +0.3456 +0.3385 +0.3429
+  R2 two whole-brain copies; plain; cortex: +0.3044 [+0.2927, +0.3123]; each +0.3035 +0.3040 +0.3057
+  R2 two parcel copies; plain; cortex: +0.3239 [+0.3122, +0.3313]; each +0.3237 +0.3222 +0.3257
+  R2 W; plain; cortex: +0.2913 [+0.2795, +0.2987]; each +0.2924 +0.2877 +0.2939
+  R2 16 parcels; plain; cortex: +0.3134 [+0.3014, +0.3207]; each +0.3152 +0.3113 +0.3136
+  mean shares (W, parcels); inside the brain: [0.5, 0.5]
+  mean shares (W, parcels); cortex: [0.5, 0.5]
+  bias left, gentler, two whole-brain copies less Best' (plain): +0.0291 [+0.0262, +0.0324]; each +0.0321 +0.0271 +0.0281
+  bias left, gentler, two whole-brain copies: +0.3313 [+0.3252, +0.3381]; each +0.3318 +0.3312 +0.3309
+  bias left, gentler, two parcel copies less Best' (plain): +0.0152 [+0.0129, +0.0176]; each +0.0172 +0.0149 +0.0134
+  bias left, gentler, two parcel copies: +0.3174 [+0.3110, +0.3243]; each +0.3169 +0.3190 +0.3163
+  bias left, gentler, Best': +0.3022 [+0.2956, +0.3091]; each +0.2997 +0.3042 +0.3028
+  bias left, usual, two whole-brain copies less Best' (plain): +0.0156 [+0.0138, +0.0174]; each +0.0172 +0.0141 +0.0154
+  bias left, usual, two whole-brain copies: +0.4177 [+0.4111, +0.4255]; each +0.4187 +0.4171 +0.4175
+  bias left, usual, two parcel copies less Best' (plain): +0.0182 [+0.0169, +0.0196]; each +0.0184 +0.0185 +0.0177
+  bias left, usual, two parcel copies: +0.4204 [+0.4131, +0.4283]; each +0.4199 +0.4215 +0.4197
+  bias left, usual, Best': +0.4022 [+0.3952, +0.4100]; each +0.4014 +0.4030 +0.4020
+  bias, nothing adjusted: 0.6563492366106942
+bias by kind
+  gentler adjustment; 253, families alike: +0.0041 [-0.0003, +0.0085]; each +0.0048 +0.0037 +0.0039
+  gentler adjustment; without thickness: +0.0041 [-0.0006, +0.0084]; each +0.0042 +0.0040 +0.0039
+  gentler adjustment; volumes inside the brain: -0.0014 [-0.0066, +0.0036]; each -0.0010 -0.0013 -0.0020
+  gentler adjustment; cortical area: +0.0078 [+0.0005, +0.0146]; each +0.0082 +0.0080 +0.0073
+  gentler adjustment; cortical volume: +0.0058 [-0.0005, +0.0112]; each +0.0055 +0.0052 +0.0065
+  gentler adjustment; cortical thickness: +0.0044 [-0.0046, +0.0136]; each +0.0064 +0.0029 +0.0038
+  gentler adjustment; 253, plain mean: +0.0046 [-0.0001, +0.0092]; each +0.0052 +0.0041 +0.0044
+  gentler adjustment; the 84: -0.0034 [-0.0092, +0.0017]; each -0.0035 -0.0035 -0.0032
+  gentler adjustment; the other 169: +0.0086 [+0.0034, +0.0136]; each +0.0096 +0.0079 +0.0082
+  gentler adjustment; 12 medial temporal measures: +0.0378 [+0.0256, +0.0509]; each +0.0381 +0.0360 +0.0393
+  gentler adjustment; hippocampus volume, left and right: +0.0347 [+0.0167, +0.0525]; each +0.0351 +0.0345 +0.0346
+  gentler adjustment; ventricles: -0.0110 [-0.0220, -0.0020]; each -0.0119 -0.0089 -0.0121
+  gentler adjustment; lesion load: -0.0003 [-0.0183, +0.0162]; each -0.0009 -0.0032 +0.0033
+  usual adjustment; 253, families alike: -0.0011 [-0.0030, +0.0007]; each -0.0006 -0.0013 -0.0015
+  usual adjustment; without thickness: -0.0013 [-0.0036, +0.0010]; each -0.0010 -0.0012 -0.0016
+  usual adjustment; volumes inside the brain: -0.0050 [-0.0075, -0.0025]; each -0.0048 -0.0048 -0.0055
+  usual adjustment; cortical area: +0.0025 [-0.0005, +0.0055]; each +0.0030 +0.0026 +0.0020
+  usual adjustment; cortical volume: -0.0013 [-0.0043, +0.0015]; each -0.0011 -0.0015 -0.0013
+  usual adjustment; cortical thickness: -0.0007 [-0.0041, +0.0025]; each +0.0006 -0.0013 -0.0013
+  usual adjustment; 253, plain mean: -0.0008 [-0.0027, +0.0010]; each -0.0002 -0.0010 -0.0012
+  usual adjustment; the 84: -0.0061 [-0.0090, -0.0034]; each -0.0059 -0.0060 -0.0065
+  usual adjustment; the other 169: +0.0018 [-0.0001, +0.0038]; each +0.0026 +0.0015 +0.0014
+  usual adjustment; 12 medial temporal measures: +0.0168 [+0.0111, +0.0222]; each +0.0168 +0.0160 +0.0176
+  usual adjustment; hippocampus volume, left and right: +0.0107 [+0.0034, +0.0182]; each +0.0103 +0.0106 +0.0111
+  usual adjustment; ventricles: -0.0139 [-0.0187, -0.0097]; each -0.0146 -0.0119 -0.0151
+  usual adjustment; lesion load: -0.0187 [-0.0279, -0.0106]; each -0.0178 -0.0222 -0.0162

@@ -1,0 +1,27 @@
+Recount from the saved codes (recount351.py). Lower of the T1 and FLAIR reads of the spot.
+kind    units seed   recount   saved    difference   second reading
+new        9  s6     0.8007   0.8007   2.6e-13        0.8116
+new        9  s7     0.8020   0.8020   2.2e-13        0.8081
+new        9  s8     0.8033   0.8033   6.6e-14        0.8071
+new        9  s9     0.8018   0.8018   4.0e-13        0.8108
+new        9  s10    0.8015   0.8015   4.0e-14        0.8101
+new        9  s11    0.7929   0.7929   3.3e-13        0.8012
+new        9  s12    0.7981   0.7981   3.7e-13        0.8082
+new        9  s13    0.8020   0.8020   4.0e-13        0.8041
+new        9  s14    0.7954   0.7954   1.1e-13        0.8024
+new        9  s15    0.7963   0.7963   5.1e-13        0.8012
+new       11  s6     0.7985   0.7985   3.6e-14        0.8018
+new       11  s7     0.7924   0.7924   2.4e-13        0.8078
+new       11  s8     0.8133   0.8133   2.6e-14        0.8124
+new       11  s9     0.7990   0.7990   2.6e-13        0.8052
+new       11  s10    0.7851   0.7851   2.9e-14        0.7898
+new       11  s11    0.7983   0.7983   2.1e-13        0.8089
+new       11  s12    0.8041   0.8041   6.3e-13        0.8150
+new       11  s13    0.7957   0.7957   2.3e-14        0.8010
+new       11  s14    0.7957   0.7957   8.9e-15        0.8063
+new       11  s15    0.8078   0.8078   1.5e-14        0.8111
+dimmed     9  s6     0.6078   0.6078   2.4e-13        0.6124
+dimmed     9  s7    -0.0893  -0.0893   5.1e-13       -0.0091
+9 units, full strength: held in 10 of 10; second reading 10 of 10
+11 units, full strength: held in 10 of 10; second reading 10 of 10
+largest difference from the saved reads, either view: new 6.3e-13, dimmed 5.1e-13

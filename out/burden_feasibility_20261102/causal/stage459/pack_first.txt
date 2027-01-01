@@ -1,0 +1,8 @@
+places 39994 | left out: no age, sex or head size 6 | more than a tenth of the mask missing 5 | both 0 | people 1541
+no missing numbers in the scans
+mean T1 against its mirror image: left-right 0.934 | back-front 0.464 | down-up 0.279
+Traceback (most recent call last):
+  File "/home/ng24/projects/multiview-crl/out/burden_feasibility_20261102/causal/stage459/pack459.py", line 53, in <module>
+    say("mean T1 against its mirror image: left-right", like[0], "| back-front", like[1], "| down-up", like[2]); assert like[0] > .95 and like[0] > max(like[1:]) + .05
+                                                                                                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

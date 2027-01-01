@@ -1,0 +1,50 @@
+THE PREDICTION HALF; 710 training people have measures; loudness from 1.5e-03 to 1.8e-02 of the picture's variance; r of T1's and FLAIR's log loudness 0.98
+
+AGREEMENT FROM ALL VOXELS: middle measure 0.20, quarter 0.11 to 0.26; correlation with log loudness +0.8677 [+0.7820, +0.8707]
+  edge, one scan at a time: slope of agreement +0.0247 [+0.0079, +0.0341], of loudness -0.0050 [-0.0142, +0.0112]; fit R2 0.24; mean +0.0441 [+0.0328, +0.0531]
+  edge, both scans: slope of agreement +0.0106 [-0.0049, +0.0199], of loudness -0.0024 [-0.0111, +0.0114]; fit R2 0.06; mean +0.0178 [+0.0079, +0.0265]
+  contrastive R2, one scan: slope of agreement +0.1365 [+0.1080, +0.1614], of loudness +0.0087 [-0.0040, +0.0339]; fit R2 0.91; mean +0.2495 [+0.2198, +0.2684]
+  autoencoder R2, one scan: slope of agreement +0.1117 [+0.0939, +0.1352], of loudness +0.0137 [+0.0046, +0.0262]; fit R2 0.94; mean +0.2054 [+0.1790, +0.2253]
+  contrastive R2, both scans: slope of agreement +0.1316 [+0.1022, +0.1579], of loudness +0.0090 [-0.0033, +0.0327]; fit R2 0.90; mean +0.2547 [+0.2262, +0.2747]
+  autoencoder R2, both scans: slope of agreement +0.1210 [+0.1009, +0.1461], of loudness +0.0114 [+0.0013, +0.0272]; fit R2 0.92; mean +0.2369 [+0.2096, +0.2584]
+  with the task, one scan (1): slope of agreement +0.0065 [+0.0006, +0.0118], of loudness +0.0001 [-0.0044, +0.0056]; fit R2 0.17; mean +0.0149 [+0.0095, +0.0199]
+  with the task, both scans (1): slope of agreement +0.0039 [-0.0023, +0.0106], of loudness +0.0027 [-0.0029, +0.0084]; fit R2 0.13; mean +0.0114 [+0.0052, +0.0172]
+
+AGREEMENT FROM ALL VOXELS, EQUAL SPREAD: middle measure 0.23, quarter 0.14 to 0.30; correlation with log loudness +0.8561 [+0.7737, +0.8596]
+  edge, one scan at a time: slope of agreement +0.0260 [+0.0109, +0.0355], of loudness -0.0058 [-0.0145, +0.0089]; fit R2 0.26; mean +0.0441 [+0.0328, +0.0531]
+  edge, both scans: slope of agreement +0.0109 [-0.0035, +0.0211], of loudness -0.0025 [-0.0115, +0.0096]; fit R2 0.06; mean +0.0178 [+0.0079, +0.0265]
+  contrastive R2, one scan: slope of agreement +0.1323 [+0.1087, +0.1557], of loudness +0.0138 [+0.0018, +0.0349]; fit R2 0.91; mean +0.2495 [+0.2198, +0.2684]
+  autoencoder R2, one scan: slope of agreement +0.1063 [+0.0908, +0.1282], of loudness +0.0196 [+0.0107, +0.0321]; fit R2 0.94; mean +0.2054 [+0.1790, +0.2253]
+  contrastive R2, both scans: slope of agreement +0.1272 [+0.1034, +0.1522], of loudness +0.0143 [+0.0017, +0.0348]; fit R2 0.91; mean +0.2547 [+0.2262, +0.2747]
+  autoencoder R2, both scans: slope of agreement +0.1163 [+0.0984, +0.1396], of loudness +0.0168 [+0.0074, +0.0328]; fit R2 0.92; mean +0.2369 [+0.2096, +0.2584]
+  with the task, one scan (1): slope of agreement +0.0069 [+0.0009, +0.0127], of loudness -0.0001 [-0.0045, +0.0053]; fit R2 0.18; mean +0.0149 [+0.0095, +0.0199]
+  with the task, both scans (1): slope of agreement +0.0040 [-0.0025, +0.0111], of loudness +0.0027 [-0.0028, +0.0083]; fit R2 0.13; mean +0.0114 [+0.0052, +0.0172]
+
+AGREEMENT FROM 512 LOUDEST PATTERNS: middle measure 0.18, quarter 0.11 to 0.24; correlation with log loudness +0.8683 [+0.7858, +0.8763]
+  edge, one scan at a time: slope of agreement +0.0176 [+0.0027, +0.0273], of loudness +0.0012 [-0.0088, +0.0176]; fit R2 0.20; mean +0.0441 [+0.0328, +0.0531]
+  edge, both scans: slope of agreement +0.0056 [-0.0081, +0.0141], of loudness +0.0019 [-0.0077, +0.0144]; fit R2 0.04; mean +0.0178 [+0.0079, +0.0265]
+  contrastive R2, one scan: slope of agreement +0.1321 [+0.1002, +0.1629], of loudness +0.0124 [-0.0074, +0.0397]; fit R2 0.90; mean +0.2495 [+0.2198, +0.2684]
+  autoencoder R2, one scan: slope of agreement +0.1146 [+0.0936, +0.1419], of loudness +0.0112 [-0.0020, +0.0253]; fit R2 0.95; mean +0.2054 [+0.1790, +0.2253]
+  contrastive R2, both scans: slope of agreement +0.1281 [+0.0978, +0.1596], of loudness +0.0120 [-0.0066, +0.0366]; fit R2 0.89; mean +0.2547 [+0.2262, +0.2747]
+  autoencoder R2, both scans: slope of agreement +0.1225 [+0.0987, +0.1524], of loudness +0.0100 [-0.0062, +0.0280]; fit R2 0.92; mean +0.2369 [+0.2096, +0.2584]
+  with the task, one scan (1): slope of agreement +0.0039 [-0.0006, +0.0098], of loudness +0.0024 [-0.0030, +0.0070]; fit R2 0.15; mean +0.0149 [+0.0095, +0.0199]
+  with the task, both scans (1): slope of agreement +0.0015 [-0.0033, +0.0081], of loudness +0.0048 [-0.0018, +0.0097]; fit R2 0.12; mean +0.0114 [+0.0052, +0.0172]
+
+edge by thirds (rows: agreement low, middle, high; columns: loudness low, middle, high): one scan, both scans (measures)
+  +0.017, +0.003 (64) | +0.022, +0.004 (20) | +0.029, +0.018 (1)
+  +0.056, +0.033 (18) | +0.040, +0.021 (44) | +0.043, +0.015 (22)
+  +0.077, +0.033 (2) | +0.071, +0.028 (20) | +0.069, +0.028 (62)
+
+within each kind of measure, all voxels
+  deep grey (17), edge, one scan at a time: agreement +0.0076 [-0.0200, +0.0417], loudness -0.0036 [-0.0378, +0.0258]; mean edge +0.0559 [+0.0361, +0.0766]
+  deep grey (17), edge, both scans: agreement -0.0159 [-0.0405, +0.0254], loudness +0.0087 [-0.0337, +0.0353]; mean edge +0.0227 [+0.0031, +0.0453]
+  white matter (11), edge, one scan at a time: agreement +0.0208 [-0.0682, +0.1005], loudness -0.0008 [-0.0846, +0.0795]; mean edge +0.0741 [+0.0456, +0.1006]
+  white matter (11), edge, both scans: agreement -0.0129 [-0.0827, +0.0571], loudness +0.0200 [-0.0516, +0.0840]; mean edge +0.0466 [+0.0139, +0.0802]
+  ventricles and fluid (9), edge, one scan at a time: agreement +0.0676 [+0.0184, +0.1046], loudness -0.0852 [-0.1245, -0.0374]; mean edge +0.0673 [+0.0503, +0.0869]
+  ventricles and fluid (9), edge, both scans: agreement +0.0663 [+0.0214, +0.1016], loudness -0.0903 [-0.1337, -0.0431]; mean edge +0.0297 [+0.0127, +0.0468]
+  cortex area (69), edge, one scan at a time: agreement +0.0200 [+0.0025, +0.0284], loudness -0.0058 [-0.0150, +0.0113]; mean edge +0.0428 [+0.0282, +0.0539]
+  cortex area (69), edge, both scans: agreement +0.0140 [-0.0043, +0.0223], loudness -0.0095 [-0.0183, +0.0056]; mean edge +0.0194 [+0.0063, +0.0319]
+  cortex volume (68), edge, one scan at a time: agreement +0.0364 [+0.0096, +0.0434], loudness -0.0167 [-0.0218, +0.0076]; mean edge +0.0488 [+0.0304, +0.0639]
+  cortex volume (68), edge, both scans: agreement +0.0246 [-0.0013, +0.0306], loudness -0.0136 [-0.0196, +0.0069]; mean edge +0.0200 [+0.0034, +0.0351]
+  cortex thickness (68), edge, one scan at a time: agreement +0.0060 [-0.0054, +0.0184], loudness +0.0081 [-0.0054, +0.0212]; mean edge +0.0260 [+0.0078, +0.0429]
+  cortex thickness (68), edge, both scans: agreement +0.0033 [-0.0102, +0.0165], loudness +0.0079 [-0.0066, +0.0239]; mean edge +0.0079 [-0.0129, +0.0256]

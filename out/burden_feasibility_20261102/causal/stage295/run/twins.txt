@@ -1,0 +1,7 @@
+Unbroken copies on CREATE against the runs continued on Run:ai: a63, 8 units, seeds 6 8 11 13 (2026-12-23 10:25)
+ok    commands: 20 runs, each the recipe's with its own bank, width and seed
+ok    training logs: 400 loss lines, 11 evaluations, in order, finite, DONE
+      contrastive loss at step 20,000: a63 8 units 0.27 (0.24-0.31); a63 10 units 0.20 (0.16-0.23)
+ok    models: each equals a finished copy on its cluster; finished on both and equal: 4
+ok    other starts of the same runs print the same lines: 19 starts, 1923 shared lines
+ok    bundles: own run, step 20,000, the main bank's subjects, no dead unit

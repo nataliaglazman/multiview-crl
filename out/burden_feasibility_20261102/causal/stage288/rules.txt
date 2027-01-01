@@ -1,0 +1,293 @@
+Stage 288: E512's best setup at narrower dense codes, beside the autoencoder (rules in causal/stage288/NOTES.md)
+people: {'train': 1121, 'new': 431, 'val': 275}; missing exports: none
+rule L: every seed below (above) every seed at 512; d* 0.027; rule B margin 0.08; rule S margin 0.03; rule A margins 0.03 / 0.01; rules M, B, S at 512, 256, 128, 64, 32 units
+
+gate R (the references, within 0.002): passes (C512 stops {42: 8000, 1: 16000, 2: 8000} ({42: 8000, 1: 16000, 2: 8000}); drops {42: 0.17980854780247096, 1: 0.23497130272714756, 2: 0.11299987436583345} ({42: 0.179809, 1: 0.234971, 2: 0.113}); M {'whole': 0.280703856210964, 'own': 0.2323814276085443} ({'whole': 0.280704, 'own': 0.232381}); a 0.9687155406215608 (0.968716); A512 M {'whole': 0.2404320241513059, 'own': 0.18458641181231597} ({'whole': 0.240432, 'own': 0.184586}); drops {42: 0.017226511616635843, 1: 0.008160176312192614, 2: 0.006072974180511425} ({42: 0.017227, 1: 0.00816, 2: 0.006073}))
+gate G_C (the loss code against the trainer's logged held-out loss, every checkpoint, within 0.0001): passes (largest 7.469432522499986e-08, 210 checkpoints)
+gate G_A (the recomputed validation loss against training.json, within 0.0001): passes (largest 6.935813201547347e-09, 42 views)
+gate T (and L for C): C512 [42, 1, 2]; A512 [42, 1, 2]; C256 [42, 1, 2]; A256 [42, 1, 2]; C128 [42, 1, 2]; A128 [42, 1, 2]; C64 [42, 1, 2]; A64 [42, 1, 2]; C32 [42, 1, 2]; A32 [42, 1, 2]; C16 [42, 1, 2]; A16 [42, 1, 2]; C8 [42, 1, 2]; A8 [42, 1, 2]
+gate A (A512's own part drops by d* in at most one seed): passes
+
+FAMILY C: contrastive (scan-only E512, stopped early) (against C512, seeds [42, 1, 2]; rule L's reference losses s42 0.0534, s1 0.0565, s2 0.0508)
+   256 units: rule L NO CLEAR DIFFERENCE (s42 0.0582, s1 0.0516, s2 0.0517; median change -3.2%)
+      rule A (whole): Δ_A = -0.0046 [-0.0094, -0.0002] → LEVEL
+      rule A (own): Δ_A = -0.0165 [-0.0232, -0.0090] → UNRESOLVED
+      rule M: MEMORISED; rule B: Δ_B = 0.180 − 0.120 = +0.059 → NO DIFFERENCE
+      rule S: D = +0.0047 [+0.0039, +0.0055] → NO DIFFERENT (a 0.973 against 0.969)
+      READING: NO DIFFERENT
+   128 units: rule L NO CLEAR DIFFERENCE (s42 0.0589, s1 0.0609, s2 0.0520; median change +10.3%)
+      rule A (whole): Δ_A = -0.0147 [-0.0206, -0.0075] → UNRESOLVED
+      rule A (own): Δ_A = -0.0155 [-0.0240, -0.0045] → UNRESOLVED
+      rule M: MEMORISED; rule B: Δ_B = 0.180 − 0.232 = -0.052 → NO DIFFERENCE
+      rule S: D = -0.0088 [-0.0096, -0.0081] → NO DIFFERENT (a 0.960 against 0.969)
+      READING: NO DIFFERENT
+   64 units: rule L NO CLEAR DIFFERENCE (s42 0.0698, s1 0.0635, s2 0.0562; median change +18.9%)
+      rule A (whole): Δ_A = -0.0241 [-0.0317, -0.0155] → UNRESOLVED
+      rule A (own): Δ_A = -0.0305 [-0.0413, -0.0195] → COSTS ANATOMY
+      rule M: MEMORISED; rule B: Δ_B = 0.180 − 0.180 = -0.000 → NO DIFFERENCE
+      rule S: D = -0.0093 [-0.0111, -0.0082] → NO DIFFERENT (a 0.959 against 0.969)
+      READING: WORSE (rule A (own): costs anatomy)
+   32 units: rule L HIGHER LOSS (s42 0.0658, s1 0.0643, s2 0.0609; median change +20.4%)
+      rule A (whole): Δ_A = -0.0574 [-0.0712, -0.0430] → COSTS ANATOMY
+      rule A (own): Δ_A = -0.0781 [-0.0963, -0.0591] → COSTS ANATOMY
+      rule M: MEMORISED; rule B: Δ_B = 0.180 − 0.189 = -0.010 → NO DIFFERENCE
+      rule S: D = -0.0372 [-0.0390, -0.0364] → AGREES LESS (a 0.932 against 0.969)
+      READING: WORSE (rule L: higher loss; rule A (whole): costs anatomy; rule A (own): costs anatomy; rule S: agrees less)
+   16 units: rule L HIGHER LOSS (s42 0.1521, s1 0.1247, s2 0.1249; median change +133.8%)
+      rule A (whole): Δ_A = -0.0952 [-0.1127, -0.0750] → COSTS ANATOMY
+      rule A (own): Δ_A = -0.1216 [-0.1453, -0.1005] → COSTS ANATOMY
+      (rules M, B, S not read at 16 units; own-part drops s42 +0.183, s1 +0.154, s2 +0.232)
+      READING: WORSE (rule L: higher loss; rule A (whole): costs anatomy; rule A (own): costs anatomy) (rules L and A only)
+   8 units: rule L HIGHER LOSS (s42 0.3643, s1 0.3638, s2 0.3777; median change +581.9%)
+      rule A (whole): Δ_A = -0.1180 [-0.1401, -0.0952] → COSTS ANATOMY
+      rule A (own): Δ_A = -0.1599 [-0.1875, -0.1294] → COSTS ANATOMY
+      (rules M, B, S not read at 8 units; own-part drops s42 +0.219, s1 +0.249, s2 +0.172)
+      READING: WORSE (rule L: higher loss; rule A (whole): costs anatomy; rule A (own): costs anatomy) (rules L and A only)
+   ANSWER, the loss: NOT OPTIMISED BY NARROWING
+   ANSWER, other measures: better none; mixed none; worse 64, 32, 16, 8; no different 256, 128
+
+FAMILY A: autoencoder (against A512, seeds [42, 1, 2]; rule L's reference losses s42 0.2728, s1 0.2715, s2 0.2713)
+   256 units: rule L NO CLEAR DIFFERENCE (s42 0.2800, s1 0.2702, s2 0.2719; median change +0.1%)
+      rule A (whole): Δ_A = -0.0108 [-0.0165, -0.0063] → UNRESOLVED
+      rule A (own): Δ_A = -0.0131 [-0.0229, -0.0061] → UNRESOLVED
+      rule M: NOT MEMORISED; rule B: Δ_B = 0.008 − 0.000 = +0.008 → NO DIFFERENCE
+      rule S: D = -0.0019 [-0.0029, -0.0010] → NO DIFFERENT (a 0.970 against 0.972)
+      READING: NO DIFFERENT
+   128 units: rule L NO CLEAR DIFFERENCE (s42 0.2750, s1 0.2720, s2 0.2784; median change +1.3%)
+      rule A (whole): Δ_A = -0.0125 [-0.0177, -0.0070] → UNRESOLVED
+      rule A (own): Δ_A = -0.0164 [-0.0243, -0.0100] → UNRESOLVED
+      rule M: NOT MEMORISED; rule B: Δ_B = 0.008 − 0.013 = -0.005 → NO DIFFERENCE
+      rule S: D = -0.0080 [-0.0091, -0.0072] → NO DIFFERENT (a 0.964 against 0.972)
+      READING: NO DIFFERENT
+   64 units: rule L NO CLEAR DIFFERENCE (s42 0.2727, s1 0.2777, s2 0.2762; median change +1.7%)
+      rule A (whole): Δ_A = -0.0191 [-0.0271, -0.0112] → UNRESOLVED
+      rule A (own): Δ_A = -0.0316 [-0.0457, -0.0205] → COSTS ANATOMY
+      rule M: NOT MEMORISED; rule B: Δ_B = 0.008 − 0.012 = -0.004 → NO DIFFERENCE
+      rule S: D = -0.0084 [-0.0099, -0.0076] → NO DIFFERENT (a 0.964 against 0.972)
+      READING: WORSE (rule A (own): costs anatomy)
+   32 units: rule L HIGHER LOSS (s42 0.2831, s1 0.2810, s2 0.2839; median change +4.3%)
+      rule A (whole): Δ_A = -0.0402 [-0.0503, -0.0301] → COSTS ANATOMY
+      rule A (own): Δ_A = -0.0620 [-0.0802, -0.0457] → COSTS ANATOMY
+      rule M: NOT MEMORISED; rule B: Δ_B = 0.008 − 0.013 = -0.004 → NO DIFFERENCE
+      rule S: D = -0.0085 [-0.0097, -0.0076] → NO DIFFERENT (a 0.964 against 0.972)
+      READING: WORSE (rule L: higher loss; rule A (whole): costs anatomy; rule A (own): costs anatomy)
+   16 units: rule L HIGHER LOSS (s42 0.3010, s1 0.3014, s2 0.3011; median change +10.9%)
+      rule A (whole): Δ_A = -0.0714 [-0.0840, -0.0588] → COSTS ANATOMY
+      rule A (own): Δ_A = -0.1136 [-0.1320, -0.0946] → COSTS ANATOMY
+      (rules M, B, S not read at 16 units; own-part drops s42 -0.006, s1 +0.001, s2 +0.001)
+      READING: WORSE (rule L: higher loss; rule A (whole): costs anatomy; rule A (own): costs anatomy) (rules L and A only)
+   8 units: rule L HIGHER LOSS (s42 0.3221, s1 0.3214, s2 0.3203; median change +18.4%)
+      rule A (whole): Δ_A = -0.1040 [-0.1176, -0.0877] → COSTS ANATOMY
+      rule A (own): Δ_A = -0.1272 [-0.1508, -0.1060] → COSTS ANATOMY
+      (rules M, B, S not read at 8 units; own-part drops s42 +0.010, s1 +0.002, s2 +0.024)
+      READING: WORSE (rule L: higher loss; rule A (whole): costs anatomy; rule A (own): costs anatomy) (rules L and A only)
+   ANSWER, the loss: NOT OPTIMISED BY NARROWING
+   ANSWER, other measures: better none; mixed none; worse 64, 32, 16, 8; no different 256, 128
+
+CONTRASTIVE AGAINST AUTOENCODER (held out, M(C_w) − M(A_w)):
+   512 units: whole +0.0403 [+0.0228, +0.0603] → THE CONTRASTIVE CODE READS MORE; own +0.0478 [+0.0307, +0.0645] → THE CONTRASTIVE CODE READS MORE
+   256 units: whole +0.0464 [+0.0274, +0.0701] → THE CONTRASTIVE CODE READS MORE; own +0.0444 [+0.0304, +0.0605] → THE CONTRASTIVE CODE READS MORE
+   128 units: whole +0.0381 [+0.0225, +0.0557] → THE CONTRASTIVE CODE READS MORE; own +0.0487 [+0.0305, +0.0699] → THE CONTRASTIVE CODE READS MORE
+   64 units: whole +0.0352 [+0.0166, +0.0567] → THE CONTRASTIVE CODE READS MORE; own +0.0490 [+0.0313, +0.0691] → THE CONTRASTIVE CODE READS MORE
+   32 units: whole +0.0231 [+0.0053, +0.0442] → UNRESOLVED; own +0.0317 [+0.0159, +0.0502] → THE CONTRASTIVE CODE READS MORE
+   16 units: whole +0.0165 [+0.0010, +0.0315] → UNRESOLVED; own +0.0397 [+0.0177, +0.0570] → THE CONTRASTIVE CODE READS MORE
+   8 units: whole +0.0262 [+0.0078, +0.0421] → UNRESOLVED; own +0.0152 [+0.0017, +0.0297] → UNRESOLVED
+
+described:
+   contrastive loss (the trainer's InfoNCE, fixed random batches of 32; seeds 42 / 1 / 2) at the stopping point → at step 20,000: test | validation | training; top-1 among the 156 test people
+      C512 s42 (stop 8000): test 0.0534 → 0.0580 | val 0.0517 → 0.0578 | train 0.0097 → 0.0062; top-1 test 0.994 → 0.994
+      C512 s1 (stop 16000): test 0.0565 → 0.0643 | val 0.0541 → 0.0599 | train 0.0066 → 0.0061; top-1 test 0.994 → 0.994
+      C512 s2 (stop 8000): test 0.0508 → 0.0573 | val 0.0487 → 0.0571 | train 0.0099 → 0.0059; top-1 test 0.994 → 0.997
+      C256 s42 (stop 6000): test 0.0582 → 0.0617 | val 0.0564 → 0.0598 | train 0.0126 → 0.0058; top-1 test 0.994 → 0.994
+      C256 s1 (stop 8000): test 0.0516 → 0.0596 | val 0.0497 → 0.0571 | train 0.0097 → 0.0060; top-1 test 0.994 → 0.994
+      C256 s2 (stop 8000): test 0.0517 → 0.0640 | val 0.0513 → 0.0633 | train 0.0096 → 0.0062; top-1 test 0.994 → 0.994
+      C128 s42 (stop 12000): test 0.0589 → 0.0573 | val 0.0510 → 0.0550 | train 0.0079 → 0.0066; top-1 test 0.994 → 0.997
+      C128 s1 (stop 18000): test 0.0609 → 0.0671 | val 0.0550 → 0.0594 | train 0.0064 → 0.0057; top-1 test 0.994 → 0.994
+      C128 s2 (stop 12000): test 0.0520 → 0.0669 | val 0.0520 → 0.0681 | train 0.0084 → 0.0081; top-1 test 0.994 → 0.990
+      C64 s42 (stop 8000): test 0.0698 → 0.0682 | val 0.0535 → 0.0638 | train 0.0107 → 0.0096; top-1 test 0.990 → 0.994
+      C64 s1 (stop 12000): test 0.0635 → 0.0610 | val 0.0549 → 0.0592 | train 0.0095 → 0.0068; top-1 test 0.994 → 1.000
+      C64 s2 (stop 10000): test 0.0562 → 0.0608 | val 0.0531 → 0.0564 | train 0.0098 → 0.0062; top-1 test 0.994 → 0.994
+      C32 s42 (stop 8000): test 0.0658 → 0.0626 | val 0.0630 → 0.0688 | train 0.0132 → 0.0125; top-1 test 0.994 → 0.997
+      C32 s1 (stop 8000): test 0.0643 → 0.0667 | val 0.0657 → 0.0671 | train 0.0131 → 0.0097; top-1 test 1.000 → 0.994
+      C32 s2 (stop 18000): test 0.0609 → 0.0618 | val 0.0693 → 0.0720 | train 0.0098 → 0.0096; top-1 test 0.994 → 0.990
+      C16 s42 (stop 6000): test 0.1521 → 0.1313 | val 0.1109 → 0.1153 | train 0.0403 → 0.0299; top-1 test 0.984 → 0.981
+      C16 s1 (stop 4000): test 0.1247 → 0.1392 | val 0.1287 → 0.1239 | train 0.0473 → 0.0294; top-1 test 0.987 → 0.990
+      C16 s2 (stop 8000): test 0.1249 → 0.1600 | val 0.1141 → 0.1286 | train 0.0359 → 0.0298; top-1 test 0.987 → 0.984
+      C8 s42 (stop 8000): test 0.3643 → 0.3637 | val 0.4442 → 0.4535 | train 0.1965 → 0.1627; top-1 test 0.952 → 0.939
+      C8 s1 (stop 14000): test 0.3638 → 0.3956 | val 0.4400 → 0.4784 | train 0.1658 → 0.1606; top-1 test 0.939 → 0.910
+      C8 s2 (stop 6000): test 0.3777 → 0.3850 | val 0.4024 → 0.4543 | train 0.2070 → 0.1675; top-1 test 0.926 → 0.917
+   validation curves (the trainer's held-out InfoNCE on the 275 validation people; lowest marked *):
+      C512 s1: 2000: 0.0780, 4000: 0.0547, 6000: 0.0579, 8000: 0.0520, 10000: 0.0589, 12000: 0.0992, 14000: 0.0592, 16000: 0.0515*, 18000: 0.0555, 20000: 0.0573
+      C512 s2: 2000: 0.0713, 4000: 0.0562, 6000: 0.0544, 8000: 0.0470*, 10000: 0.0490, 12000: 0.0524, 14000: 0.0498, 16000: 0.0551, 18000: 0.0542, 20000: 0.0564
+      C512 s42: 2000: 0.0754, 4000: 0.0600, 6000: 0.0563, 8000: 0.0506*, 10000: 0.0575, 12000: 0.0510, 14000: 0.0518, 16000: 0.0509, 18000: 0.0575, 20000: 0.0551
+      C256 s1: 2000: 0.0752, 4000: 0.0567, 6000: 0.0551, 8000: 0.0495*, 10000: 0.0533, 12000: 0.0507, 14000: 0.0519, 16000: 0.0536, 18000: 0.0546, 20000: 0.0543; effective rank at the stop 31.0 / 30.3
+      C256 s2: 2000: 0.0731, 4000: 0.0549, 6000: 0.0585, 8000: 0.0511*, 10000: 0.0568, 12000: 0.0554, 14000: 0.0528, 16000: 0.0535, 18000: 0.0563, 20000: 0.0621; effective rank at the stop 31.0 / 31.0
+      C256 s42: 2000: 0.0689, 4000: 0.0605, 6000: 0.0536*, 8000: 0.0565, 10000: 0.0552, 12000: 0.0540, 14000: 0.0568, 16000: 0.0562, 18000: 0.0589, 20000: 0.0582; effective rank at the stop 27.8 / 27.6
+      C128 s1: 2000: 0.0784, 4000: 0.0581, 6000: 0.0570, 8000: 0.0527, 10000: 0.0571, 12000: 0.0531, 14000: 0.0602, 16000: 0.0524, 18000: 0.0523*, 20000: 0.0564; effective rank at the stop 37.5 / 37.6
+      C128 s2: 2000: 0.0745, 4000: 0.0579, 6000: 0.0577, 8000: 0.0531, 10000: 0.0571, 12000: 0.0517*, 14000: 0.0539, 16000: 0.0572, 18000: 0.0572, 20000: 0.0693; effective rank at the stop 32.2 / 32.1
+      C128 s42: 2000: 0.0712, 4000: 0.0640, 6000: 0.0526, 8000: 0.0511, 10000: 0.0561, 12000: 0.0499*, 14000: 0.0503, 16000: 0.0528, 18000: 0.0535, 20000: 0.0547; effective rank at the stop 33.3 / 33.5
+      C64 s1: 2000: 0.0808, 4000: 0.0561, 6000: 0.0598, 8000: 0.0532, 10000: 0.0676, 12000: 0.0532*, 14000: 0.0668, 16000: 0.0535, 18000: 0.0556, 20000: 0.0578; effective rank at the stop 30.8 / 30.3
+      C64 s2: 2000: 0.0879, 4000: 0.0617, 6000: 0.0605, 8000: 0.0579, 10000: 0.0529*, 12000: 0.0542, 14000: 0.0555, 16000: 0.0584, 18000: 0.0587, 20000: 0.0605; effective rank at the stop 29.9 / 29.0
+      C64 s42: 2000: 0.0843, 4000: 0.0611, 6000: 0.0577, 8000: 0.0500*, 10000: 0.0521, 12000: 0.0524, 14000: 0.0533, 16000: 0.0545, 18000: 0.0582, 20000: 0.0675; effective rank at the stop 28.5 / 28.2
+      C32 s1: 2000: 0.0899, 4000: 0.0649, 6000: 0.0678, 8000: 0.0643*, 10000: 0.0665, 12000: 0.0648, 14000: 0.0792, 16000: 0.0678, 18000: 0.0707, 20000: 0.0683; effective rank at the stop 24.1 / 24.0
+      C32 s2: 2000: 0.1008, 4000: 0.0855, 6000: 0.0722, 8000: 0.0717, 10000: 0.0990, 12000: 0.0711, 14000: 0.0726, 16000: 0.0715, 18000: 0.0707*, 20000: 0.0730; effective rank at the stop 25.8 / 25.6
+      C32 s42: 2000: 0.0879, 4000: 0.0721, 6000: 0.0623, 8000: 0.0598*, 10000: 0.0635, 12000: 0.0654, 14000: 0.0635, 16000: 0.0609, 18000: 0.0660, 20000: 0.0688; effective rank at the stop 24.2 / 24.1
+      C16 s1: 2000: 0.1826, 4000: 0.1411*, 6000: 0.1499, 8000: 0.1446, 10000: 0.1437, 12000: 0.1464, 14000: 0.1462, 16000: 0.1485, 18000: 0.1443, 20000: 0.1460; effective rank at the stop 13.0 / 13.0
+      C16 s2: 2000: 0.2014, 4000: 0.1529, 6000: 0.1321, 8000: 0.1204*, 10000: 0.1226, 12000: 0.1233, 14000: 0.1406, 16000: 0.1300, 18000: 0.1278, 20000: 0.1383; effective rank at the stop 14.0 / 13.9
+      C16 s42: 2000: 0.1666, 4000: 0.1266, 6000: 0.1160*, 8000: 0.1251, 10000: 0.1239, 12000: 0.1247, 14000: 0.1283, 16000: 0.1229, 18000: 0.1326, 20000: 0.1407; effective rank at the stop 14.0 / 13.9
+      C8 s1: 2000: 0.5517, 4000: 0.4760, 6000: 0.4261, 8000: 0.4206, 10000: 0.4211, 12000: 0.4297, 14000: 0.4153*, 16000: 0.4364, 18000: 0.4415, 20000: 0.4656; effective rank at the stop 7.5 / 7.4
+      C8 s2: 2000: 0.5817, 4000: 0.5101, 6000: 0.4563*, 8000: 0.4803, 10000: 0.4844, 12000: 0.4873, 14000: 0.4738, 16000: 0.4980, 18000: 0.4932, 20000: 0.5072; effective rank at the stop 7.0 / 6.9
+      C8 s42: 2000: 0.6404, 4000: 0.5092, 6000: 0.4946, 8000: 0.4890*, 10000: 0.5027, 12000: 0.4946, 14000: 0.4903, 16000: 0.5175, 18000: 0.5189, 20000: 0.5038; effective rank at the stop 6.9 / 6.9
+   autoencoder reconstruction loss (T1 / FLAIR): train | val (recorded) | test; stopping epoch of epochs run
+      A512 s42: train 0.19389 / 0.22999 | val 0.23974 / 0.29446 | test 0.24751 / 0.29819 (recorded 0.23974 / 0.29446); epochs 52 of 102 / 55 of 105
+      A512 s1: train 0.19977 / 0.24474 | val 0.24046 / 0.29107 | test 0.24798 / 0.29508 (recorded 0.24046 / 0.29107); epochs 63 of 113 / 48 of 98
+      A512 s2: train 0.19450 / 0.24166 | val 0.24045 / 0.29166 | test 0.24731 / 0.29521 (recorded 0.24045 / 0.29166); epochs 72 of 122 / 48 of 98
+      A256 s42: train 0.19819 / 0.25268 | val 0.24919 / 0.29789 | test 0.25760 / 0.30248 (recorded 0.24919 / 0.29789); epochs 60 of 110 / 49 of 99
+      A256 s1: train 0.21286 / 0.23763 | val 0.24112 / 0.28861 | test 0.24863 / 0.29178 (recorded 0.24112 / 0.28861); epochs 32 of 82 / 47 of 97
+      A256 s2: train 0.20191 / 0.24192 | val 0.24046 / 0.29232 | test 0.24804 / 0.29576 (recorded 0.24046 / 0.29232); epochs 42 of 92 / 51 of 101
+      A128 s42: train 0.20683 / 0.23965 | val 0.24390 / 0.29453 | test 0.25132 / 0.29858 (recorded 0.24390 / 0.29453); epochs 45 of 95 / 49 of 99
+      A128 s1: train 0.20666 / 0.24267 | val 0.24203 / 0.29093 | test 0.24926 / 0.29476 (recorded 0.24203 / 0.29093); epochs 49 of 99 / 47 of 97
+      A128 s2: train 0.20821 / 0.24996 | val 0.24599 / 0.29752 | test 0.25520 / 0.30166 (recorded 0.24599 / 0.29752); epochs 61 of 111 / 47 of 97
+      A64 s42: train 0.21256 / 0.24424 | val 0.24299 / 0.29240 | test 0.25020 / 0.29525 (recorded 0.24299 / 0.29240); epochs 44 of 94 / 51 of 101
+      A64 s1: train 0.20086 / 0.25560 | val 0.24491 / 0.29857 | test 0.25303 / 0.30247 (recorded 0.24491 / 0.29857); epochs 55 of 105 / 63 of 113
+      A64 s2: train 0.21163 / 0.24564 | val 0.24395 / 0.29653 | test 0.25193 / 0.30051 (recorded 0.24395 / 0.29653); epochs 71 of 121 / 62 of 112
+      A32 s42: train 0.22467 / 0.26341 | val 0.25032 / 0.30458 | test 0.25758 / 0.30862 (recorded 0.25032 / 0.30458); epochs 45 of 95 / 45 of 95
+      A32 s1: train 0.22546 / 0.26586 | val 0.24951 / 0.30113 | test 0.25677 / 0.30531 (recorded 0.24951 / 0.30113); epochs 46 of 96 / 48 of 98
+      A32 s2: train 0.22643 / 0.25519 | val 0.25252 / 0.30422 | test 0.25974 / 0.30796 (recorded 0.25252 / 0.30422); epochs 46 of 96 / 50 of 100
+      A16 s42: train 0.24470 / 0.29571 | val 0.26532 / 0.32667 | test 0.27294 / 0.32915 (recorded 0.26532 / 0.32667); epochs 86 of 136 / 41 of 91
+      A16 s1: train 0.24951 / 0.29674 | val 0.26799 / 0.32244 | test 0.27560 / 0.32727 (recorded 0.26799 / 0.32244); epochs 106 of 156 / 96 of 146
+      A16 s2: train 0.24388 / 0.28584 | val 0.26659 / 0.32564 | test 0.27405 / 0.32808 (recorded 0.26659 / 0.32564); epochs 51 of 101 / 54 of 104
+      A8 s42: train 0.26287 / 0.32589 | val 0.28277 / 0.35129 | test 0.29087 / 0.35337 (recorded 0.28277 / 0.35129); epochs 67 of 117 / 36 of 86
+      A8 s1: train 0.26586 / 0.32923 | val 0.28148 / 0.35136 | test 0.28911 / 0.35371 (recorded 0.28148 / 0.35136); epochs 75 of 125 / 179 of 229
+      A8 s2: train 0.26107 / 0.32398 | val 0.28245 / 0.34941 | test 0.29009 / 0.35051 (recorded 0.28245 / 0.34941); epochs 51 of 101 / 41 of 91
+   memorisation C512 (top 20; memorised by d* 0.027; median drop 0.180): s42 own 0.320 → 0.140 (drop +0.180, share 0.56); s1 own 0.335 → 0.100 (drop +0.235, share 0.70); s2 own 0.209 → 0.096 (drop +0.113, share 0.54)
+   memorisation C256 (top 20; memorised by d* 0.027; median drop 0.120): s42 own 0.147 → 0.069 (drop +0.078, share 0.53); s1 own 0.195 → 0.075 (drop +0.120, share 0.62); s2 own 0.216 → 0.072 (drop +0.144, share 0.67)
+   memorisation C128 (top 20; memorised by d* 0.027; median drop 0.232): s42 own 0.370 → 0.123 (drop +0.246, share 0.67); s1 own 0.327 → 0.095 (drop +0.232, share 0.71); s2 own 0.380 → 0.157 (drop +0.223, share 0.59)
+   memorisation C64 (top 20; memorised by d* 0.027; median drop 0.180): s42 own 0.264 → 0.101 (drop +0.163, share 0.62); s1 own 0.252 → 0.072 (drop +0.180, share 0.72); s2 own 0.370 → 0.153 (drop +0.217, share 0.59)
+   memorisation C32 (top 20; memorised by d* 0.027; median drop 0.189): s42 own 0.281 → 0.091 (drop +0.189, share 0.67); s1 own 0.341 → 0.153 (drop +0.188, share 0.55); s2 own 0.466 → 0.153 (drop +0.314, share 0.67)
+   memorisation C16 (top 16; partly by d* 0.027, which was set at 20 components; median drop 0.183): s42 own 0.353 → 0.170 (drop +0.183, share 0.52); s1 own 0.387 → 0.233 (drop +0.154, share 0.40); s2 own 0.437 → 0.206 (drop +0.232, share 0.53)
+   memorisation C8 (top 8; partly by d* 0.027, which was set at 20 components; median drop 0.219): s42 own 0.677 → 0.458 (drop +0.219, share 0.32); s1 own 0.621 → 0.372 (drop +0.249, share 0.40); s2 own 0.775 → 0.604 (drop +0.172, share 0.22)
+   memorisation A512 (top 20; not memorised by d* 0.027; median drop 0.008): s42 own 0.025 → 0.008 (drop +0.017, share nan); s1 own 0.009 → 0.001 (drop +0.008, share nan); s2 own 0.011 → 0.005 (drop +0.006, share nan)
+   memorisation A256 (top 20; not memorised by d* 0.027; median drop 0.000): s42 own 0.006 → 0.007 (drop -0.001, share nan); s1 own -0.002 → -0.002 (drop +0.000, share nan); s2 own 0.015 → 0.007 (drop +0.008, share nan)
+   memorisation A128 (top 20; not memorised by d* 0.027; median drop 0.013): s42 own 0.013 → -0.000 (drop +0.013, share nan); s1 own 0.014 → -0.001 (drop +0.015, share nan); s2 own 0.005 → 0.002 (drop +0.003, share nan)
+   memorisation A64 (top 20; not memorised by d* 0.027; median drop 0.012): s42 own 0.011 → -0.002 (drop +0.012, share nan); s1 own 0.009 → 0.010 (drop -0.000, share nan); s2 own 0.018 → 0.004 (drop +0.014, share nan)
+   memorisation A32 (top 20; not memorised by d* 0.027; median drop 0.013): s42 own 0.012 → -0.001 (drop +0.013, share nan); s1 own 0.013 → -0.001 (drop +0.013, share nan); s2 own 0.008 → 0.001 (drop +0.006, share nan)
+   memorisation A16 (top 16; not memorised by d* 0.027, which was set at 20 components; median drop 0.001): s42 own 0.011 → 0.017 (drop -0.006, share nan); s1 own 0.003 → 0.002 (drop +0.001, share nan); s2 own 0.003 → 0.002 (drop +0.001, share nan)
+   memorisation A8 (top 8; not memorised by d* 0.027, which was set at 20 components; median drop 0.010): s42 own 0.012 → 0.002 (drop +0.010, share nan); s1 own -0.003 → -0.004 (drop +0.002, share nan); s2 own 0.035 → 0.010 (drop +0.024, share nan)
+   memorisation C512at20 (top 20; memorised by d* 0.027; median drop 0.305): s42 own 0.392 → 0.118 (drop +0.274, share 0.70); s1 own 0.449 → 0.139 (drop +0.310, share 0.69); s2 own 0.416 → 0.111 (drop +0.305, share 0.73)
+   memorisation C256at20 (top 20; memorised by d* 0.027; median drop 0.310): s42 own 0.480 → 0.171 (drop +0.310, share 0.64); s1 own 0.474 → 0.143 (drop +0.331, share 0.70); s2 own 0.434 → 0.132 (drop +0.302, share 0.70)
+   memorisation C128at20 (top 20; memorised by d* 0.027; median drop 0.288): s42 own 0.409 → 0.121 (drop +0.288, share 0.70); s1 own 0.480 → 0.136 (drop +0.344, share 0.72); s2 own 0.397 → 0.149 (drop +0.248, share 0.62)
+   memorisation C64at20 (top 20; memorised by d* 0.027; median drop 0.281): s42 own 0.427 → 0.171 (drop +0.256, share 0.60); s1 own 0.398 → 0.117 (drop +0.281, share 0.71); s2 own 0.461 → 0.143 (drop +0.318, share 0.69)
+   memorisation C32at20 (top 20; memorised by d* 0.027; median drop 0.358): s42 own 0.494 → 0.129 (drop +0.365, share 0.74); s1 own 0.465 → 0.116 (drop +0.350, share 0.75); s2 own 0.529 → 0.171 (drop +0.358, share 0.68)
+   memorisation C16at20 (top 16; memorised by d* 0.027, which was set at 20 components; median drop 0.523): s42 own 0.661 → 0.168 (drop +0.492, share 0.75); s1 own 0.726 → 0.203 (drop +0.523, share 0.72); s2 own 0.693 → 0.163 (drop +0.531, share 0.77)
+   memorisation C8at20 (top 8; partly by d* 0.027, which was set at 20 components; median drop 0.391): s42 own 0.832 → 0.442 (drop +0.391, share 0.47); s1 own 0.869 → 0.428 (drop +0.441, share 0.51); s2 own 0.893 → 0.558 (drop +0.335, share 0.38)
+   agreement C512 (top 20): a 0.969 (0.962–0.977)
+   agreement C256 (top 20): a 0.973 (0.972–0.974)
+   agreement C128 (top 20): a 0.960 (0.956–0.967)
+   agreement C64 (top 20): a 0.959 (0.956–0.962)
+   agreement C32 (top 20): a 0.932 (0.920–0.953)
+   agreement C16 (top 16): a 0.915 (0.886–0.923)
+   agreement C8 (top 8): a 0.819 (0.777–0.861)
+   agreement A512 (top 20): a 0.972 (0.968–0.974)
+   agreement A256 (top 20): a 0.970 (0.967–0.978)
+   agreement A128 (top 20): a 0.964 (0.961–0.974)
+   agreement A64 (top 20): a 0.964 (0.953–0.970)
+   agreement A32 (top 20): a 0.964 (0.957–0.966)
+   agreement A16 (top 16): a 0.887 (0.869–0.893)
+   agreement A8 (top 8): a 0.919 (0.909–0.935)
+   participation ratio C512: 36.0, 44.8, 35.9
+   participation ratio C256: 32.1, 36.1, 36.2
+   participation ratio C128: 39.7, 46.4, 38.5
+   participation ratio C64: 33.2, 36.4, 34.7
+   participation ratio C32: 27.7, 27.5, 29.5
+   participation ratio C16: 14.9, 14.2, 15.0
+   participation ratio C8: 7.3, 7.8, 7.4
+   participation ratio A512: 43.3, 39.4, 43.3
+   participation ratio A256: 28.0, 31.6, 35.9
+   participation ratio A128: 25.2, 25.4, 21.7
+   participation ratio A64: 18.6, 20.8, 19.3
+   participation ratio A32: 14.2, 12.2, 13.6
+   participation ratio A16: 9.6, 10.5, 9.8
+   participation ratio A8: 5.9, 5.8, 6.3
+   participation ratio C512at20: 47.3, 48.8, 48.5
+   participation ratio C256at20: 49.0, 48.0, 48.9
+   participation ratio C128at20: 44.3, 49.3, 43.7
+   participation ratio C64at20: 37.9, 43.0, 45.2
+   participation ratio C32at20: 29.1, 29.4, 29.7
+   participation ratio C16at20: 15.4, 15.4, 15.4
+   participation ratio C8at20: 7.9, 7.9, 7.8
+   M whole (192 measures), held out / all: C512 0.2807 / 0.2836; C256 0.2761 / 0.2776; C128 0.2660 / 0.2738; C64 0.2566 / 0.2628; C32 0.2233 / 0.2280; C16 0.1855 / 0.1886; C8 0.1627 / 0.1643; A512 0.2404 / 0.2594; A256 0.2297 / 0.2453; A128 0.2280 / 0.2414; A64 0.2213 / 0.2372; A32 0.2003 / 0.2144; A16 0.1691 / 0.1791; A8 0.1364 / 0.1477; C512at20 0.2763 / 0.2823; C256at20 0.2770 / 0.2817; C128at20 0.2674 / 0.2759; C64at20 0.2486 / 0.2598; C32at20 0.2196 / 0.2236; C16at20 0.1839 / 0.1839; C8at20 0.1571 / 0.1601
+      C256-C512: held out -0.0046 [-0.0094, -0.0002]; all -0.0060 [-0.0085, -0.0038]
+      C128-C512: held out -0.0147 [-0.0206, -0.0075]; all -0.0099 [-0.0133, -0.0061]
+      C64-C512: held out -0.0241 [-0.0317, -0.0155]; all -0.0209 [-0.0248, -0.0161]
+      C32-C512: held out -0.0574 [-0.0712, -0.0430]; all -0.0557 [-0.0626, -0.0485]
+      C16-C512: held out -0.0952 [-0.1127, -0.0750]; all -0.0950 [-0.1051, -0.0846]
+      C8-C512: held out -0.1180 [-0.1401, -0.0952]; all -0.1193 [-0.1299, -0.1080]
+      A256-A512: held out -0.0108 [-0.0165, -0.0063]; all -0.0141 [-0.0169, -0.0122]
+      A128-A512: held out -0.0125 [-0.0177, -0.0070]; all -0.0180 [-0.0212, -0.0147]
+      A64-A512: held out -0.0191 [-0.0271, -0.0112]; all -0.0222 [-0.0262, -0.0183]
+      A32-A512: held out -0.0402 [-0.0503, -0.0301]; all -0.0450 [-0.0503, -0.0393]
+      A16-A512: held out -0.0714 [-0.0840, -0.0588]; all -0.0803 [-0.0875, -0.0733]
+      A8-A512: held out -0.1040 [-0.1176, -0.0877]; all -0.1117 [-0.1208, -0.1028]
+      C512-A512: held out +0.0403 [+0.0228, +0.0603]; all +0.0242 [+0.0158, +0.0320]
+      C256-A256: held out +0.0464 [+0.0274, +0.0701]; all +0.0323 [+0.0239, +0.0414]
+      C128-A128: held out +0.0381 [+0.0225, +0.0557]; all +0.0324 [+0.0240, +0.0398]
+      C64-A64: held out +0.0352 [+0.0166, +0.0567]; all +0.0256 [+0.0171, +0.0342]
+      C32-A32: held out +0.0231 [+0.0053, +0.0442]; all +0.0136 [+0.0049, +0.0228]
+      C16-A16: held out +0.0165 [+0.0010, +0.0315]; all +0.0095 [+0.0014, +0.0175]
+      C8-A8: held out +0.0262 [+0.0078, +0.0421]; all +0.0166 [+0.0082, +0.0251]
+      C512at20-C512: held out -0.0044 [-0.0112, +0.0022]; all -0.0014 [-0.0045, +0.0014]
+      C256at20-C256: held out +0.0009 [-0.0043, +0.0076]; all +0.0041 [+0.0003, +0.0076]
+      C128at20-C128: held out +0.0014 [-0.0016, +0.0045]; all +0.0021 [+0.0002, +0.0038]
+      C64at20-C64: held out -0.0080 [-0.0156, +0.0016]; all -0.0030 [-0.0072, +0.0011]
+      C32at20-C32: held out -0.0038 [-0.0090, +0.0000]; all -0.0043 [-0.0071, -0.0022]
+      C16at20-C16: held out -0.0016 [-0.0068, +0.0026]; all -0.0047 [-0.0077, -0.0017]
+      C8at20-C8: held out -0.0056 [-0.0105, -0.0017]; all -0.0042 [-0.0068, -0.0020]
+   M own (37 measures), held out / all: C512 0.2324 / 0.2650; C256 0.2159 / 0.2501; C128 0.2168 / 0.2517; C64 0.2019 / 0.2319; C32 0.1543 / 0.1880; C16 0.1107 / 0.1277; C8 0.0725 / 0.0766; A512 0.1846 / 0.2282; A256 0.1715 / 0.2147; A128 0.1682 / 0.2087; A64 0.1529 / 0.1939; A32 0.1226 / 0.1607; A16 0.0710 / 0.0983; A8 0.0573 / 0.0615; C512at20 0.2308 / 0.2639; C256at20 0.2245 / 0.2618; C128at20 0.2213 / 0.2576; C64at20 0.2067 / 0.2375; C32at20 0.1562 / 0.1859; C16at20 0.1096 / 0.1268; C8at20 0.0694 / 0.0711
+      C256-C512: held out -0.0165 [-0.0232, -0.0090]; all -0.0149 [-0.0181, -0.0106]
+      C128-C512: held out -0.0155 [-0.0240, -0.0045]; all -0.0133 [-0.0166, -0.0076]
+      C64-C512: held out -0.0305 [-0.0413, -0.0195]; all -0.0331 [-0.0383, -0.0264]
+      C32-C512: held out -0.0781 [-0.0963, -0.0591]; all -0.0770 [-0.0865, -0.0674]
+      C16-C512: held out -0.1216 [-0.1453, -0.1005]; all -0.1372 [-0.1499, -0.1246]
+      C8-C512: held out -0.1599 [-0.1875, -0.1294]; all -0.1883 [-0.2022, -0.1724]
+      A256-A512: held out -0.0131 [-0.0229, -0.0061]; all -0.0135 [-0.0191, -0.0106]
+      A128-A512: held out -0.0164 [-0.0243, -0.0100]; all -0.0196 [-0.0250, -0.0152]
+      A64-A512: held out -0.0316 [-0.0457, -0.0205]; all -0.0343 [-0.0417, -0.0282]
+      A32-A512: held out -0.0620 [-0.0802, -0.0457]; all -0.0675 [-0.0762, -0.0602]
+      A16-A512: held out -0.1136 [-0.1320, -0.0946]; all -0.1299 [-0.1412, -0.1200]
+      A8-A512: held out -0.1272 [-0.1508, -0.1060]; all -0.1667 [-0.1802, -0.1553]
+      C512-A512: held out +0.0478 [+0.0307, +0.0645]; all +0.0367 [+0.0245, +0.0453]
+      C256-A256: held out +0.0444 [+0.0304, +0.0605]; all +0.0353 [+0.0273, +0.0448]
+      C128-A128: held out +0.0487 [+0.0305, +0.0699]; all +0.0430 [+0.0337, +0.0520]
+      C64-A64: held out +0.0490 [+0.0313, +0.0691]; all +0.0379 [+0.0286, +0.0472]
+      C32-A32: held out +0.0317 [+0.0159, +0.0502]; all +0.0272 [+0.0177, +0.0357]
+      C16-A16: held out +0.0397 [+0.0177, +0.0570]; all +0.0294 [+0.0187, +0.0395]
+      C8-A8: held out +0.0152 [+0.0017, +0.0297]; all +0.0151 [+0.0075, +0.0240]
+      C512at20-C512: held out -0.0016 [-0.0124, +0.0082]; all -0.0010 [-0.0047, +0.0036]
+      C256at20-C256: held out +0.0086 [+0.0010, +0.0166]; all +0.0117 [+0.0070, +0.0160]
+      C128at20-C128: held out +0.0045 [-0.0003, +0.0086]; all +0.0060 [+0.0026, +0.0076]
+      C64at20-C64: held out +0.0048 [-0.0034, +0.0141]; all +0.0056 [+0.0013, +0.0110]
+      C32at20-C32: held out +0.0019 [-0.0081, +0.0110]; all -0.0021 [-0.0052, +0.0030]
+      C16at20-C16: held out -0.0011 [-0.0055, +0.0046]; all -0.0009 [-0.0042, +0.0023]
+      C8at20-C8: held out -0.0032 [-0.0101, +0.0008]; all -0.0055 [-0.0081, -0.0027]
+   adni_n4_96_codebatch_predict0_c128_20k_j3_aeenc_scanonly_s1: gpu Tesla V100-SXM2-32GB, 32768 MiB
+   adni_n4_96_codebatch_predict0_c128_20k_j3_aeenc_scanonly_s2: gpu Tesla V100-SXM2-32GB, 32768 MiB
+   adni_n4_96_codebatch_predict0_c128_20k_j3_aeenc_scanonly_s42: gpu Tesla V100-SXM2-32GB, 32768 MiB
+   adni_n4_96_codebatch_predict0_c16_20k_j3_aeenc_scanonly_s1: gpu Tesla V100-SXM2-32GB, 32768 MiB
+   adni_n4_96_codebatch_predict0_c16_20k_j3_aeenc_scanonly_s2: gpu Tesla V100-SXM2-32GB, 32768 MiB
+   adni_n4_96_codebatch_predict0_c16_20k_j3_aeenc_scanonly_s42: gpu Tesla V100-SXM2-32GB, 32768 MiB
+   adni_n4_96_codebatch_predict0_c256_20k_j3_aeenc_scanonly_s1: gpu Tesla V100-SXM2-32GB, 32768 MiB
+   adni_n4_96_codebatch_predict0_c256_20k_j3_aeenc_scanonly_s2: gpu Tesla V100-SXM2-32GB, 32768 MiB
+   adni_n4_96_codebatch_predict0_c256_20k_j3_aeenc_scanonly_s42: gpu Tesla V100-SXM2-32GB, 32768 MiB
+   adni_n4_96_codebatch_predict0_c32_20k_j3_aeenc_scanonly_s1: gpu Tesla V100-SXM2-32GB, 32768 MiB
+   adni_n4_96_codebatch_predict0_c32_20k_j3_aeenc_scanonly_s2: gpu Tesla V100-SXM2-32GB, 32768 MiB
+   adni_n4_96_codebatch_predict0_c32_20k_j3_aeenc_scanonly_s42: gpu Tesla V100-SXM2-32GB, 32768 MiB
+   adni_n4_96_codebatch_predict0_c512_20k_j3_aeenc_scanonly_s1: gpu Tesla V100-SXM2-32GB, 32768 MiB
+   adni_n4_96_codebatch_predict0_c512_20k_j3_aeenc_scanonly_s2: gpu Tesla V100-SXM2-32GB, 32768 MiB
+   adni_n4_96_codebatch_predict0_c512_20k_j3_aeenc_scanonly_s42: gpu Tesla V100-SXM2-32GB, 32768 MiB
+   adni_n4_96_codebatch_predict0_c64_20k_j3_aeenc_scanonly_s1: gpu Tesla V100-SXM2-32GB, 32768 MiB
+   adni_n4_96_codebatch_predict0_c64_20k_j3_aeenc_scanonly_s2: gpu Tesla V100-SXM2-32GB, 32768 MiB
+   adni_n4_96_codebatch_predict0_c64_20k_j3_aeenc_scanonly_s42: gpu Tesla V100-SXM2-32GB, 32768 MiB
+   adni_n4_96_codebatch_predict0_c8_20k_j3_aeenc_scanonly_s1: gpu Tesla V100-SXM2-32GB, 32768 MiB
+   adni_n4_96_codebatch_predict0_c8_20k_j3_aeenc_scanonly_s2: gpu Tesla V100-SXM2-32GB, 32768 MiB
+   adni_n4_96_codebatch_predict0_c8_20k_j3_aeenc_scanonly_s42: gpu Tesla V100-SXM2-32GB, 32768 MiB

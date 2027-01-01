@@ -1,0 +1,7 @@
+# RULES_moved.md, M5: mixtures of measures. Written 29 Dec 2026, about 07:50 GMT, before it was computed. Asked for by the coordinator (relay of 07:44 GMT). Described only, processor only
+Same codes and same missing parts as M4 on ADNI (what a straight line on the code doesn't give of each measure's reading, T1 and FLAIR, 272 new people). People split into two halves at random, 10 splits, the same for all networks; averaged over the splits and the swap of halves.
+- a. On one half: (i) the first 10 canonical directions between the T1 and FLAIR missing parts, each side cut to its 20 loudest principal parts; (ii) the first 10 principal parts of the two sides' average.
+- b. On the other half, each mixture at mean 0 and spread 1: agreement of the two scans, pull, room (batches of 32 look-alikes among that half's people, 400 batches). Reported for the usual network and L2, three copies each: largest agreement, largest pull minus room, how many of 10 have pull above room; mean and spread over the 10 splits.
+- c. Zero line: the FLAIR missing parts shuffled among people first.
+- If a mixture has pull above room in more than half of the splits, a second step says what it goes with (group correlations only).
+Known before: single measures, pull below room for 253 of 253 in all three usual networks. Limits: the straight-line fits of M4 crossed the halves; the largest of ten is biased upwards, the zero line shows by how much; batches from 136 people are easier than in training.

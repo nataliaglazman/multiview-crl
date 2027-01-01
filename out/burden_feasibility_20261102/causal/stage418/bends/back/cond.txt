@@ -1,0 +1,15 @@
+C1: 1,121 people fit, 431 that no network saw; C2: 272 new people with measures
+C1 as they are, 300 patterns a scan: ten highest 0.991 0.973 0.965 0.963 0.948 0.945 0.928 0.920 0.892 0.886; above 0.95: 4, above 0.9: 8, above 0.8: 22, above 0.7: 49, above 0.5: 145, above 0.3: 232; square of the highest 0.982
+   ten directions with the highest agreement: squares 0.826 0.932 0.873 0.924 0.913 0.924 0.851 0.841 0.850 0.779; products of two: quartiles 0.858 0.880 0.913, highest 0.955; the rule (product of the two agreements) gives squares 0.982 0.947 0.931 0.927 0.899 0.892 0.862 0.846 0.795 0.784; measured minus rule, mean over 55: -0.004, farthest 0.156
+   cut-off c with sum of max(agreement - c, 0) = 10: directions alone 0.629 (78 above it); with squares and products by the rule 0.786 (154 above it); sum of all positive agreements 143.2
+C1 as they are, 100 patterns a scan (described): ten highest 0.990 0.976 0.968 0.962 0.943 0.931 0.928 0.902 0.899 0.893; above 0.95: 4, above 0.9: 8, above 0.8: 19, above 0.7: 34, above 0.5: 67, above 0.3: 81; square of the highest 0.981
+C1 as they are, 512 patterns a scan (described): ten highest 0.981 0.947 0.917 0.908 0.875 0.870 0.848 0.835 0.821 0.818; above 0.95: 1, above 0.9: 4, above 0.8: 11, above 0.7: 53, above 0.5: 223, above 0.3: 369; square of the highest 0.962
+C1 moved, 300 patterns a scan: ten highest 0.985 0.965 0.945 0.914 0.883 0.880 0.870 0.847 0.846 0.841; above 0.95: 2, above 0.9: 4, above 0.8: 13, above 0.7: 21, above 0.5: 39, above 0.3: 76; square of the highest 0.969
+   ten directions with the highest agreement: squares 0.736 0.916 0.870 0.833 0.782 0.737 0.818 0.726 0.787 0.718; products of two: quartiles 0.754 0.799 0.842, highest 0.932; the rule (product of the two agreements) gives squares 0.969 0.932 0.893 0.836 0.779 0.775 0.758 0.718 0.715 0.707; measured minus rule, mean over 55: -0.010, farthest 0.233
+   cut-off c with sum of max(agreement - c, 0) = 10: directions alone 0.469 (44 above it); with squares and products by the rule 0.705 (116 above it); sum of all positive agreements 64.5
+C1 moved, 100 patterns a scan (described): ten highest 0.979 0.962 0.929 0.876 0.869 0.850 0.824 0.794 0.770 0.768; above 0.95: 2, above 0.9: 3, above 0.8: 7, above 0.7: 14, above 0.5: 25, above 0.3: 38; square of the highest 0.959
+C1 moved, 512 patterns a scan (described): ten highest 0.985 0.966 0.949 0.919 0.895 0.891 0.883 0.857 0.851 0.850; above 0.95: 2, above 0.9: 4, above 0.8: 13, above 0.7: 21, above 0.5: 45, above 0.3: 100; square of the highest 0.970
+C2 as they are, own parts: agreement quartiles 0.569 0.620 0.664, highest 0.893; above 0.982: 0 of 253; middle R2 T1 0.089 FLAIR 0.055: PREDICTION HOLDS
+C2 as they are, whole measures: agreement quartiles 0.686 0.738 0.765, highest 0.944; above 0.982: 0 of 253; middle R2 T1 0.264 FLAIR 0.208
+C2 moved, own parts: agreement quartiles 0.343 0.401 0.464, highest 0.853; above 0.969: 0 of 253; middle R2 T1 0.043 FLAIR 0.025
+C2 moved, whole measures: agreement quartiles 0.540 0.611 0.665, highest 0.918; above 0.969: 0 of 253; middle R2 T1 0.188 FLAIR 0.157

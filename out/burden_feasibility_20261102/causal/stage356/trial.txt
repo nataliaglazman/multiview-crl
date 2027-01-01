@@ -1,0 +1,62 @@
+What the finished script gave on made-up people, 26 December 2026. No real data.
+
+1. How often question 1 says yes. 200 studies per row, 650 people each, 999 chance draws.
+   Command: python made_up.py trial OUT.txt
+
+   no extra: plain scores                                           8.0%
+   no extra: skewed scores, ill people vary more                    3.0%
+   no extra: strong curved effects                                  3.5%
+   no extra: one region copies the three measures that matter most  5.0%
+   no extra: scores and codes differ a lot between sites            5.5%      average of the five: 5.0%
+   no extra: FreeSurfer is 90% reliable, the codes read the truth   8.5%      a second reading, see Limits in RULES.md
+
+   an extra of 2% in one region           yes 29.5%   right region named 35.0%   a wrong one 3.5%
+   an extra of 3% in one region           yes 45.5%   right region named 58.0%   a wrong one 3.0%
+   an extra of 5% in one region           yes 89.0%   right region named 95.0%   a wrong one 6.5%
+   an extra of 5% spread over six regions yes 55.5%   one of the six named 35.5%  a wrong one 3.5%
+
+   The size it reports is rough. It read 2, 3 and 5% as 1.4, 1.6 and 3.4% on average.
+
+2. Checks 2 and 3 at real size (770 people, 200 studies per number, on the people of question 1).
+
+                                   nothing   3%    5%    7%    10% planted
+   made-up study A (677 people)       7     111   162   183   195      smallest size found at least 160 times: 5%
+   made-up study B (660 people)       4     101   152   172   184      smallest size found at least 160 times: 7%
+
+   Both pass. Check 2 allows at most 16 with nothing planted, and check 3 needs 160 at 10%.
+   Check 3 first needed 160 at 5%. RULES.md says why this was changed. An earlier pair of studies, with 700 people each, gave
+   10, 111, 159, 179, 191 and 8, 114, 156, 179, 194.
+   5% is found less often here than in part 1. Check 3 is harder: the pattern comes from one training run, and only the
+   other two are tested.
+
+3. The scoring step at real size, on the same two studies.
+
+   A holds an extra of 5% in region g04: question 1 no (p = .108). A miss. That happens in about one study in ten (part 1).
+     The earlier study of this kind gave a yes (p = .003) and named the right region and no other.
+   B holds no extra: question 1 no (p = .170).
+   Question 4, where nothing was planted, gave one false yes in each: GFAP in A (p = .001) and amyloid PET in B (p = .009).
+     Because that looked wrong, 190 studies were made in the same way, these two included. At least one of the six markers
+     gave a false yes in 7 of them (3.7%). The rule allows 5%. So these two were bad luck.
+
+4. Question 2 against a whole-brain code (60 studies each, an extra of 5% in one region).
+
+   the whole-brain code lacks the extra:              regions show more 45%, cannot tell 55%
+   the whole-brain code holds it, mixed with the rest: regions show more 43%, cannot tell 52%, the other shows more 5%
+
+5. How small an extra question 4 can see (150 studies each, an extra in one region for one marker).
+
+                               yes for that marker alone    after the correction for six
+   400 people, an extra of 5%             35%                          10%
+   400 people, an extra of 10%            68%                          29%
+   600 people, an extra of 5%             83%                          22%
+   600 people, an extra of 10%           100%                          82%
+
+6. The loader and the test on stage 322's own made-up cluster folder (test_graph322.py world), read by the real code of stages
+   320 and 322. There, cognition follows regions g09 and g10, p-tau217 g06, NfL g02, tau PET g09 and g10. Amyloid PET and
+   Aβ42/40 follow no region, and only the scanner moves GFAP.
+
+   With 1,999 chance draws and 20 studies per check, to save time.
+   people: 1,552 with a code, 775 in stage 320 (as that folder's own count says), 714 in question 1
+   question 1: yes (p < .001). Question 3 names g09 and g10 (p = .007 each) and, wrongly, g04 (p = .022)
+   question 4: yes for p-tau217 (p = .003) and NfL (p = .005). Just missed for tau PET (p = .054). No for amyloid PET,
+     Aβ42/40 and GFAP

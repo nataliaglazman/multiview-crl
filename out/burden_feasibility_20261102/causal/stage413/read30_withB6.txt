@@ -1,0 +1,77 @@
+A (turned up, look-alike batches), seed 6
+  T1: brain 0.98 ventricle 0.91 burden 0.71 spot 0.55 thickness 0.80 temporal 0.93 lr 0.94 sulcal 0.84
+  FLAIR: brain 0.97 ventricle 0.87 burden 0.74 spot 0.70 thickness 0.75 temporal 0.93 lr 0.93 sulcal 0.91
+  step  2,000: spot T1 0.52 FLAIR 0.68 (random batches 0.39, 0.61); held-out loss 0.1967, right of 32 0.9817, of 1,000 0.793
+  step  4,000: spot T1 0.55 FLAIR 0.69 (random batches 0.41, 0.58); held-out loss 0.1522, right of 32 0.9910, of 1,000 0.888
+  step  6,000: spot T1 0.62 FLAIR 0.73 (random batches 0.39, 0.59); held-out loss 0.1260, right of 32 0.9954, of 1,000 0.917
+  step  8,000: spot T1 0.62 FLAIR 0.75 (random batches 0.32, 0.57); held-out loss 0.1123, right of 32 0.9954, of 1,000 0.918
+  step 10,000: spot T1 0.63 FLAIR 0.74 (random batches 0.30, 0.56); held-out loss 0.0957, right of 32 0.9956, of 1,000 0.933
+  step 12,000: spot T1 0.60 FLAIR 0.74 (random batches 0.26, 0.53); held-out loss 0.0878, right of 32 0.9956, of 1,000 0.936
+  step 14,000: spot T1 0.59 FLAIR 0.75 (random batches 0.21, 0.53); held-out loss 0.0836, right of 32 0.9953, of 1,000 0.933
+  step 16,000: spot T1 0.59 FLAIR 0.72 (random batches 0.21, 0.52); held-out loss 0.0805, right of 32 0.9950, of 1,000 0.925
+  step 18,000: spot T1 0.57 FLAIR 0.71 (random batches 0.18, 0.52); held-out loss 0.0777, right of 32 0.9948, of 1,000 0.927
+  step 20,000: spot T1 0.55 FLAIR 0.70 (random batches 0.12, 0.50); held-out loss 0.0803, right of 32 0.9937, of 1,000 0.919
+  RULE 1, this seed: at least .40 from both (0.547, 0.702)
+  RULE 2, this seed (described while one seed): weaker scan 0.547 against 0.118 with random batches: +0.429 (at least .10 above)
+  RULE 4: falls by more than .05: none; all falls brain -0.001 ventricle +0.013 burden +0.014 thickness +0.008 temporal -0.004 lr -0.005 sulcal +0.011
+  directions run out at 0.440 (step 2,000), 0.596 (20,000); with random batches 0.756, 0.805; lower by 0.316, 0.209; level of the law 0.464 against 0.579
+  price x 1000 at step 2000: brain 4.28 ventricle 33.69 burden 39.89 spot 25.63 thickness 21.35 temporal 33.27 lr 29.28 sulcal 44.69; spot with random batches 18.17
+  price x 1000 at step 20000: brain 4.87 ventricle 6.86 burden 9.71 spot 8.64 thickness 4.05 temporal 5.31 lr 5.98 sulcal 9.69; spot with random batches 4.23
+A (turned up, look-alike batches), seed 7
+  T1: brain 0.98 ventricle 0.91 burden 0.71 spot 0.56 thickness 0.84 temporal 0.93 lr 0.94 sulcal 0.85
+  FLAIR: brain 0.97 ventricle 0.88 burden 0.73 spot 0.69 thickness 0.78 temporal 0.93 lr 0.94 sulcal 0.89
+  step  2,000: spot T1 0.53 FLAIR 0.66 (random batches 0.43, 0.62); held-out loss 0.2123, right of 32 0.9769, of 1,000 0.778
+  step  4,000: spot T1 0.55 FLAIR 0.70 (random batches 0.48, 0.65); held-out loss 0.1608, right of 32 0.9903, of 1,000 0.860
+  step  6,000: spot T1 0.57 FLAIR 0.73 (random batches 0.40, 0.64); held-out loss 0.1336, right of 32 0.9929, of 1,000 0.900
+  step  8,000: spot T1 0.60 FLAIR 0.74 (random batches 0.38, 0.64); held-out loss 0.1096, right of 32 0.9959, of 1,000 0.931
+  step 10,000: spot T1 0.61 FLAIR 0.74 (random batches 0.31, 0.61); held-out loss 0.0930, right of 32 0.9957, of 1,000 0.929
+  step 12,000: spot T1 0.60 FLAIR 0.74 (random batches 0.27, 0.59); held-out loss 0.0819, right of 32 0.9969, of 1,000 0.940
+  step 14,000: spot T1 0.58 FLAIR 0.75 (random batches 0.22, 0.58); held-out loss 0.0800, right of 32 0.9953, of 1,000 0.933
+  step 16,000: spot T1 0.57 FLAIR 0.72 (random batches 0.21, 0.56); held-out loss 0.0796, right of 32 0.9950, of 1,000 0.925
+  step 18,000: spot T1 0.57 FLAIR 0.70 (random batches 0.15, 0.51); held-out loss 0.0786, right of 32 0.9945, of 1,000 0.923
+  step 20,000: spot T1 0.56 FLAIR 0.69 (random batches 0.12, 0.50); held-out loss 0.0817, right of 32 0.9938, of 1,000 0.915
+  RULE 1, this seed: at least .40 from both (0.559, 0.692)
+  RULE 2, this seed (described while one seed): weaker scan 0.559 against 0.125 with random batches: +0.434 (at least .10 above)
+  RULE 4: falls by more than .05: none; all falls brain -0.003 ventricle +0.011 burden +0.011 thickness -0.030 temporal -0.006 lr -0.012 sulcal +0.009
+  directions run out at 0.362 (step 2,000), 0.605 (20,000); with random batches 0.727, 0.791; lower by 0.365, 0.186; level of the law 0.462 against 0.580
+  price x 1000 at step 2000: brain 6.47 ventricle 38.51 burden 45.49 spot 27.57 thickness 24.04 temporal 37.89 lr 30.67 sulcal 47.79; spot with random batches 17.54
+  price x 1000 at step 20000: brain 4.75 ventricle 7.01 burden 10.49 spot 8.68 thickness 4.95 temporal 5.68 lr 6.49 sulcal 9.84; spot with random batches 3.63
+A (turned up, look-alike batches), seed 8
+  T1: brain 0.98 ventricle 0.91 burden 0.69 spot 0.55 thickness 0.82 temporal 0.92 lr 0.94 sulcal 0.84
+  FLAIR: brain 0.97 ventricle 0.87 burden 0.72 spot 0.69 thickness 0.77 temporal 0.91 lr 0.93 sulcal 0.89
+  step  2,000: spot T1 0.52 FLAIR 0.69 (random batches 0.44, 0.62); held-out loss 0.2014, right of 32 0.9804, of 1,000 0.802
+  step  4,000: spot T1 0.57 FLAIR 0.71 (random batches 0.39, 0.62); held-out loss 0.1570, right of 32 0.9909, of 1,000 0.877
+  step  6,000: spot T1 0.59 FLAIR 0.72 (random batches 0.34, 0.60); held-out loss 0.1301, right of 32 0.9945, of 1,000 0.913
+  step  8,000: spot T1 0.60 FLAIR 0.74 (random batches 0.32, 0.59); held-out loss 0.1100, right of 32 0.9957, of 1,000 0.925
+  step 10,000: spot T1 0.63 FLAIR 0.74 (random batches 0.27, 0.59); held-out loss 0.0972, right of 32 0.9950, of 1,000 0.932
+  step 12,000: spot T1 0.61 FLAIR 0.74 (random batches 0.26, 0.55); held-out loss 0.0865, right of 32 0.9957, of 1,000 0.935
+  step 14,000: spot T1 0.59 FLAIR 0.73 (random batches 0.19, 0.53); held-out loss 0.0811, right of 32 0.9951, of 1,000 0.927
+  step 16,000: spot T1 0.59 FLAIR 0.71 (random batches 0.17, 0.49); held-out loss 0.0779, right of 32 0.9954, of 1,000 0.937
+  step 18,000: spot T1 0.58 FLAIR 0.71 (random batches 0.10, 0.46); held-out loss 0.0792, right of 32 0.9951, of 1,000 0.917
+  step 20,000: spot T1 0.55 FLAIR 0.69 (random batches 0.09, 0.42); held-out loss 0.0815, right of 32 0.9939, of 1,000 0.917
+  RULE 1, this seed: at least .40 from both (0.546, 0.690)
+  RULE 2, this seed (described while one seed): weaker scan 0.546 against 0.094 with random batches: +0.451 (at least .10 above)
+  RULE 4: falls by more than .05: none; all falls brain -0.002 ventricle +0.016 burden +0.031 thickness -0.007 temporal +0.005 lr -0.006 sulcal +0.011
+  directions run out at 0.265 (step 2,000), 0.572 (20,000); with random batches 0.764, 0.800; lower by 0.499, 0.229; level of the law 0.458 against 0.588
+  price x 1000 at step 2000: brain 4.38 ventricle 34.59 burden 42.77 spot 27.38 thickness 24.10 temporal 37.48 lr 28.42 sulcal 44.18; spot with random batches 17.41
+  price x 1000 at step 20000: brain 5.15 ventricle 6.62 burden 9.82 spot 8.62 thickness 4.85 temporal 6.35 lr 6.36 sulcal 9.85; spot with random batches 4.20
+B (as drawn, look-alike batches), seed 6
+  T1: brain 0.99 ventricle 0.95 burden 0.72 spot -0.00 thickness 0.91 temporal 0.97 lr 0.95 sulcal 0.93
+  FLAIR: brain 0.99 ventricle 0.93 burden 0.77 spot 0.08 thickness 0.89 temporal 0.96 lr 0.96 sulcal 0.93
+  step  2,000: spot T1 0.20 FLAIR 0.53 (random batches 0.19, 0.50); held-out loss 0.4823, right of 32 0.9323, of 1,000 0.520
+  step  4,000: spot T1 0.09 FLAIR 0.51 (random batches 0.19, 0.43); held-out loss 0.3663, right of 32 0.9703, of 1,000 0.696
+  step  6,000: spot T1 0.01 FLAIR 0.50 (random batches 0.11, 0.35); held-out loss 0.3123, right of 32 0.9833, of 1,000 0.797
+  step  8,000: spot T1 -0.01 FLAIR 0.44 (random batches -0.01, 0.33); held-out loss 0.2840, right of 32 0.9894, of 1,000 0.842
+  step 10,000: spot T1 -0.00 FLAIR 0.34 (random batches -0.00, 0.29); held-out loss 0.2485, right of 32 0.9941, of 1,000 0.899
+  step 12,000: spot T1 -0.00 FLAIR 0.28 (random batches -0.00, 0.26); held-out loss 0.2251, right of 32 0.9972, of 1,000 0.937
+  step 14,000: spot T1 -0.00 FLAIR 0.22 (random batches 0.00, 0.17); held-out loss 0.2046, right of 32 0.9971, of 1,000 0.935
+  step 16,000: spot T1 -0.00 FLAIR 0.20 (random batches 0.00, 0.10); held-out loss 0.1817, right of 32 0.9978, of 1,000 0.958
+  step 18,000: spot T1 0.00 FLAIR 0.16 (random batches -0.00, 0.08); held-out loss 0.1683, right of 32 0.9979, of 1,000 0.954
+  step 20,000: spot T1 -0.00 FLAIR 0.08 (random batches 0.00, 0.04); held-out loss 0.1517, right of 32 0.9982, of 1,000 0.964
+  RULE 1, this seed: below .40: the arm stops (-0.005, 0.079)
+  RULE 2, this seed (described while one seed): weaker scan -0.005 against 0.000 with random batches: -0.005 (not .10 above)
+  RULE 4: falls by more than .05: none; all falls brain -0.004 ventricle -0.014 burden -0.048 thickness -0.047 temporal -0.023 lr -0.009 sulcal -0.024
+  directions run out at -0.120 (step 2,000), 0.778 (20,000); with random batches 0.701, 0.877; lower by 0.821, 0.099; level of the law 0.282 against 0.468
+  price x 1000 at step 2000: brain 23.56 ventricle 110.90 burden 97.33 spot 75.36 thickness 78.95 temporal 99.29 lr 39.27 sulcal 127.41; spot with random batches 42.90
+  price x 1000 at step 20000: brain 0.96 ventricle 33.99 burden 28.16 spot 20.23 thickness 19.60 temporal 35.84 lr 8.92 sulcal 40.01; spot with random batches 8.48
+RULE 3: FAILS: lower by 0.209 (A), 0.099 (B); .10 needed in both

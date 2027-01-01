@@ -1,0 +1,186 @@
+== Stage 330, the shift check: is the 1 mm arms' gain their closer look or their smaller random shifts?
+gate R and the first round's codes: pass
+gate T: passes
+VERDICT: the smaller moves explain it
+  The moves alone (S16 minus ER): reads more
+     whole: +0.006 [-0.002, +0.014]: the same
+     own: +0.012 [+0.002, +0.023]: more
+  The closer look alone (B16 minus S16): the same
+     whole: +0.010 [+0.002, +0.017]: the same
+     own: +0.007 [-0.002, +0.016]: the same
+-- whole table, all readable measures (192): held-out M
+   0.334 [0.301, 0.359]  2 mm, 16 regions, shifts of 3 mm (new)
+   0.329 [0.295, 0.352]  2 mm, 16 regions, shifts of 6 mm (stage 305); copies 0.328, 0.328, 0.330
+   0.344 [0.315, 0.365]  1 mm blurred to 2 mm detail, closer look, shifts of 3 mm
+   0.345 [0.314, 0.368]  1 mm, closer look, shifts of 3 mm
+   0.285 [0.247, 0.310]  2 mm, whole brain (R_stop); copies 0.288, 0.276, 0.289
+   +0.006 [-0.002, +0.014]  S16 minus ER
+   +0.010 [+0.002, +0.017]  B16 minus S16
+   +0.011 [+0.004, +0.019]  F16 minus S16
+   +0.016 [+0.008, +0.026]  B16 minus ER
+   +0.016 [+0.008, +0.028]  F16 minus ER
+   +0.044 [+0.027, +0.060]  ER minus R_stop
+-- whole table, cortical thickness (33): held-out M
+   0.209 [0.149, 0.252]  2 mm, 16 regions, shifts of 3 mm (new)
+   0.203 [0.147, 0.242]  2 mm, 16 regions, shifts of 6 mm (stage 305); copies 0.202, 0.211, 0.199
+   0.242 [0.186, 0.281]  1 mm blurred to 2 mm detail, closer look, shifts of 3 mm
+   0.238 [0.179, 0.282]  1 mm, closer look, shifts of 3 mm
+   0.171 [0.108, 0.221]  2 mm, whole brain (R_stop); copies 0.168, 0.162, 0.185
+   +0.006 [-0.006, +0.017]  S16 minus ER
+   +0.033 [+0.020, +0.046]  B16 minus S16
+   +0.029 [+0.014, +0.044]  F16 minus S16
+   +0.039 [+0.026, +0.053]  B16 minus ER
+   +0.035 [+0.016, +0.053]  F16 minus ER
+   +0.031 [+0.003, +0.062]  ER minus R_stop
+-- whole table, cortical area (60): held-out M
+   0.309 [0.268, 0.341]  2 mm, 16 regions, shifts of 3 mm (new)
+   0.311 [0.264, 0.342]  2 mm, 16 regions, shifts of 6 mm (stage 305); copies 0.309, 0.310, 0.314
+   0.312 [0.274, 0.340]  1 mm blurred to 2 mm detail, closer look, shifts of 3 mm
+   0.314 [0.275, 0.342]  1 mm, closer look, shifts of 3 mm
+   0.255 [0.195, 0.291]  2 mm, whole brain (R_stop); copies 0.259, 0.247, 0.257
+   -0.001 [-0.013, +0.011]  S16 minus ER
+   +0.003 [-0.008, +0.012]  B16 minus S16
+   +0.005 [-0.004, +0.015]  F16 minus S16
+   +0.002 [-0.011, +0.016]  B16 minus ER
+   +0.004 [-0.008, +0.019]  F16 minus ER
+   +0.055 [+0.029, +0.080]  ER minus R_stop
+-- whole table, cortical volume (55): held-out M
+   0.322 [0.278, 0.353]  2 mm, 16 regions, shifts of 3 mm (new)
+   0.314 [0.267, 0.349]  2 mm, 16 regions, shifts of 6 mm (stage 305); copies 0.314, 0.312, 0.316
+   0.331 [0.292, 0.358]  1 mm blurred to 2 mm detail, closer look, shifts of 3 mm
+   0.331 [0.289, 0.359]  1 mm, closer look, shifts of 3 mm
+   0.270 [0.215, 0.308]  2 mm, whole brain (R_stop); copies 0.273, 0.261, 0.276
+   +0.007 [-0.001, +0.018]  S16 minus ER
+   +0.010 [-0.001, +0.020]  B16 minus S16
+   +0.009 [-0.000, +0.019]  F16 minus S16
+   +0.017 [+0.006, +0.029]  B16 minus ER
+   +0.016 [+0.008, +0.027]  F16 minus ER
+   +0.044 [+0.020, +0.067]  ER minus R_stop
+-- whole table, other volumes (44): held-out M
+   0.477 [0.424, 0.518]  2 mm, 16 regions, shifts of 3 mm (new)
+   0.465 [0.414, 0.505]  2 mm, 16 regions, shifts of 6 mm (stage 305); copies 0.465, 0.462, 0.467
+   0.480 [0.430, 0.518]  1 mm blurred to 2 mm detail, closer look, shifts of 3 mm
+   0.485 [0.431, 0.527]  1 mm, closer look, shifts of 3 mm
+   0.427 [0.382, 0.469]  2 mm, whole brain (R_stop); copies 0.438, 0.418, 0.428
+   +0.012 [+0.005, +0.023]  S16 minus ER
+   +0.003 [-0.007, +0.012]  B16 minus S16
+   +0.007 [-0.001, +0.017]  F16 minus S16
+   +0.015 [+0.007, +0.027]  B16 minus ER
+   +0.020 [+0.011, +0.033]  F16 minus ER
+   +0.038 [+0.024, +0.050]  ER minus R_stop
+-- whole table, medial temporal (11): held-out M
+   0.306 [0.257, 0.343]  2 mm, 16 regions, shifts of 3 mm (new)
+   0.297 [0.236, 0.340]  2 mm, 16 regions, shifts of 6 mm (stage 305); copies 0.301, 0.289, 0.300
+   0.329 [0.274, 0.372]  1 mm blurred to 2 mm detail, closer look, shifts of 3 mm
+   0.323 [0.265, 0.366]  1 mm, closer look, shifts of 3 mm
+   0.290 [0.222, 0.341]  2 mm, whole brain (R_stop); copies 0.294, 0.275, 0.295
+   +0.009 [-0.008, +0.028]  S16 minus ER
+   +0.023 [+0.005, +0.039]  B16 minus S16
+   +0.016 [-0.002, +0.033]  F16 minus S16
+   +0.032 [+0.014, +0.051]  B16 minus ER
+   +0.025 [+0.009, +0.044]  F16 minus ER
+   +0.007 [-0.016, +0.031]  ER minus R_stop
+-- whole table, deep grey (7): held-out M
+   0.339 [0.284, 0.384]  2 mm, 16 regions, shifts of 3 mm (new)
+   0.318 [0.262, 0.367]  2 mm, 16 regions, shifts of 6 mm (stage 305); copies 0.315, 0.310, 0.330
+   0.333 [0.277, 0.378]  1 mm blurred to 2 mm detail, closer look, shifts of 3 mm
+   0.339 [0.287, 0.382]  1 mm, closer look, shifts of 3 mm
+   0.253 [0.190, 0.308]  2 mm, whole brain (R_stop); copies 0.265, 0.237, 0.254
+   +0.021 [+0.005, +0.037]  S16 minus ER
+   -0.006 [-0.026, +0.013]  B16 minus S16
+   +0.000 [-0.018, +0.019]  F16 minus S16
+   +0.015 [-0.006, +0.035]  B16 minus ER
+   +0.021 [+0.000, +0.043]  F16 minus ER
+   +0.065 [+0.036, +0.093]  ER minus R_stop
+-- whole table, ventricles (6): held-out M
+   0.733 [0.617, 0.803]  2 mm, 16 regions, shifts of 3 mm (new)
+   0.715 [0.592, 0.793]  2 mm, 16 regions, shifts of 6 mm (stage 305); copies 0.717, 0.716, 0.714
+   0.737 [0.622, 0.807]  1 mm blurred to 2 mm detail, closer look, shifts of 3 mm
+   0.740 [0.625, 0.811]  1 mm, closer look, shifts of 3 mm
+   0.702 [0.580, 0.778]  2 mm, whole brain (R_stop); copies 0.700, 0.707, 0.705
+   +0.017 [+0.004, +0.033]  S16 minus ER
+   +0.004 [-0.006, +0.014]  B16 minus S16
+   +0.008 [-0.001, +0.017]  F16 minus S16
+   +0.021 [+0.007, +0.040]  B16 minus ER
+   +0.025 [+0.011, +0.044]  F16 minus ER
+   +0.014 [-0.001, +0.029]  ER minus R_stop
+-- own table, all readable measures (37): held-out M
+   0.295 [0.248, 0.327]  2 mm, 16 regions, shifts of 3 mm (new)
+   0.283 [0.239, 0.315]  2 mm, 16 regions, shifts of 6 mm (stage 305); copies 0.283, 0.281, 0.287
+   0.302 [0.257, 0.334]  1 mm blurred to 2 mm detail, closer look, shifts of 3 mm
+   0.300 [0.250, 0.336]  1 mm, closer look, shifts of 3 mm
+   0.233 [0.183, 0.269]  2 mm, whole brain (R_stop); copies 0.238, 0.223, 0.238
+   +0.012 [+0.002, +0.023]  S16 minus ER
+   +0.007 [-0.002, +0.016]  B16 minus S16
+   +0.005 [-0.005, +0.017]  F16 minus S16
+   +0.019 [+0.008, +0.031]  B16 minus ER
+   +0.017 [+0.003, +0.033]  F16 minus ER
+   +0.050 [+0.034, +0.066]  ER minus R_stop
+-- own table, cortical thickness (4): held-out M
+   0.214 [0.153, 0.258]  2 mm, 16 regions, shifts of 3 mm (new)
+   0.216 [0.155, 0.262]  2 mm, 16 regions, shifts of 6 mm (stage 305); copies 0.213, 0.222, 0.217
+   0.219 [0.167, 0.257]  1 mm blurred to 2 mm detail, closer look, shifts of 3 mm
+   0.218 [0.166, 0.258]  1 mm, closer look, shifts of 3 mm
+   0.195 [0.111, 0.253]  2 mm, whole brain (R_stop); copies 0.192, 0.185, 0.199
+   -0.002 [-0.020, +0.015]  S16 minus ER
+   +0.005 [-0.016, +0.028]  B16 minus S16
+   +0.005 [-0.017, +0.030]  F16 minus S16
+   +0.003 [-0.020, +0.028]  B16 minus ER
+   +0.002 [-0.025, +0.030]  F16 minus ER
+   +0.021 [-0.005, +0.060]  ER minus R_stop
+-- own table, cortical area (4): held-out M
+   0.177 [0.125, 0.220]  2 mm, 16 regions, shifts of 3 mm (new)
+   0.173 [0.120, 0.215]  2 mm, 16 regions, shifts of 6 mm (stage 305); copies 0.166, 0.180, 0.176
+   0.174 [0.122, 0.216]  1 mm blurred to 2 mm detail, closer look, shifts of 3 mm
+   0.171 [0.119, 0.214]  1 mm, closer look, shifts of 3 mm
+   0.129 [0.072, 0.176]  2 mm, whole brain (R_stop); copies 0.146, 0.111, 0.133
+   +0.004 [-0.015, +0.022]  S16 minus ER
+   -0.003 [-0.023, +0.018]  B16 minus S16
+   -0.006 [-0.027, +0.015]  F16 minus S16
+   +0.001 [-0.024, +0.023]  B16 minus ER
+   -0.002 [-0.027, +0.019]  F16 minus ER
+   +0.044 [+0.011, +0.076]  ER minus R_stop
+-- own table, other volumes (29): held-out M
+   0.322 [0.260, 0.363]  2 mm, 16 regions, shifts of 3 mm (new)
+   0.308 [0.252, 0.349]  2 mm, 16 regions, shifts of 6 mm (stage 305); copies 0.309, 0.303, 0.312
+   0.331 [0.274, 0.372]  1 mm blurred to 2 mm detail, closer look, shifts of 3 mm
+   0.330 [0.265, 0.375]  1 mm, closer look, shifts of 3 mm
+   0.253 [0.190, 0.298]  2 mm, whole brain (R_stop); copies 0.257, 0.244, 0.258
+   +0.015 [+0.003, +0.027]  S16 minus ER
+   +0.009 [-0.001, +0.020]  B16 minus S16
+   +0.007 [-0.006, +0.020]  F16 minus S16
+   +0.024 [+0.012, +0.038]  B16 minus ER
+   +0.022 [+0.006, +0.040]  F16 minus ER
+   +0.054 [+0.035, +0.073]  ER minus R_stop
+-- own table, deep grey (2): held-out M
+   0.211 [0.154, 0.259]  2 mm, 16 regions, shifts of 3 mm (new)
+   0.187 [0.129, 0.238]  2 mm, 16 regions, shifts of 6 mm (stage 305); copies 0.178, 0.187, 0.202
+   0.226 [0.168, 0.271]  1 mm blurred to 2 mm detail, closer look, shifts of 3 mm
+   0.220 [0.162, 0.266]  1 mm, closer look, shifts of 3 mm
+   0.153 [0.075, 0.214]  2 mm, whole brain (R_stop); copies 0.153, 0.124, 0.157
+   +0.024 [+0.001, +0.044]  S16 minus ER
+   +0.015 [-0.006, +0.038]  B16 minus S16
+   +0.009 [-0.014, +0.032]  F16 minus S16
+   +0.039 [+0.014, +0.061]  B16 minus ER
+   +0.034 [+0.006, +0.060]  F16 minus ER
+   +0.034 [+0.001, +0.081]  ER minus R_stop
+-- own table, ventricles (6): held-out M
+   0.494 [0.370, 0.581]  2 mm, 16 regions, shifts of 3 mm (new)
+   0.471 [0.332, 0.567]  2 mm, 16 regions, shifts of 6 mm (stage 305); copies 0.474, 0.460, 0.469
+   0.510 [0.392, 0.590]  1 mm blurred to 2 mm detail, closer look, shifts of 3 mm
+   0.513 [0.388, 0.598]  1 mm, closer look, shifts of 3 mm
+   0.417 [0.270, 0.521]  2 mm, whole brain (R_stop); copies 0.419, 0.422, 0.415
+   +0.024 [+0.003, +0.050]  S16 minus ER
+   +0.016 [-0.002, +0.037]  B16 minus S16
+   +0.019 [-0.003, +0.042]  F16 minus S16
+   +0.040 [+0.014, +0.070]  B16 minus ER
+   +0.042 [+0.013, +0.077]  F16 minus ER
+   +0.054 [+0.022, +0.077]  ER minus R_stop
+-- 2 mm, 16 regions, shifts of 3 mm (new), 16 runs: mean held-out matching loss by thousands of steps
+   0: 4.366, 2: 0.484, 4: 0.363, 6: 0.300, 8: 0.280, 10: 0.263, 12: 0.249, 14: 0.248, 16: 0.241, 18: 0.236, 20: 0.238
+   stops 12: 2, 14: 3, 16: 3, 18: 5, 20: 3; effective rank at the stop 22.3 (18.3 to 24.8)
+   training loss did not halve: none
+-- 2 mm, 16 regions, shifts of 6 mm (stage 305), 48 runs: mean held-out matching loss by thousands of steps
+   0: 4.158, 2: 0.717, 4: 0.502, 6: 0.400, 8: 0.344, 10: 0.316, 12: 0.293, 14: 0.288, 16: 0.280, 18: 0.278, 20: 0.277
+   stops 8: 1, 10: 1, 12: 6, 14: 4, 16: 8, 18: 13, 20: 15; effective rank at the stop 19.1 (13.6 to 22.8)
+   training loss did not halve: none

@@ -1,0 +1,20 @@
+WHAT EACH CODE ADDS (253 measures, both scans, step 20,000)
+  both codes against stage 415's alone: -0.0004 [-0.0050, +0.0034], pairs -0.0008 +0.0004 -0.0009
+  both codes against the usual one alone: +0.0446 [+0.0368, +0.0529], pairs +0.0423 +0.0441 +0.0475
+  two copies of stage 415's against one: +0.0084 [+0.0050, +0.0116], pairs +0.0076 +0.0109 +0.0068
+  two copies of the usual against one: +0.0080 [+0.0053, +0.0106], pairs +0.0077 +0.0083 +0.0080
+  the usual code, more than a second copy of stage 415's adds to it: -0.0089 [-0.0140, -0.0037], pairs -0.0084 -0.0105 -0.0077
+  stage 415's code, more than a second copy of the usual adds to it: +0.0367 [+0.0293, +0.0440], pairs +0.0345 +0.0358 +0.0396
+  readings: m 0.3109; s 0.2658; q 0.2474; m+m 0.3193; s+s 0.2738; m+s 0.3104
+
+PREDICTION CHECK: how well the other scan predicts a code's 64 directions, over how well the same scan does (1: nothing the other scan doesn't show)
+  answers of the other scan (415)      public SimCLR    ratio +0.7480 [+0.7226, +0.7640] copies 0.745 0.752 0.747; other / same: T1's code from FLAIR 0.443, from T1 0.604, FLAIR's code from T1 0.450, from FLAIR 0.590
+  answers of the other scan (415)      random ResEnc-L  ratio +0.7045 [+0.6720, +0.7261] copies 0.699 0.707 0.708; other / same: T1's code from FLAIR 0.386, from T1 0.558, FLAIR's code from T1 0.397, from FLAIR 0.553
+  one match (333)                      public SimCLR    ratio +0.8734 [+0.8596, +0.8829] copies 0.871 0.874 0.876; other / same: T1's code from FLAIR 0.550, from T1 0.634, FLAIR's code from T1 0.539, from FLAIR 0.614
+  one match (333)                      random ResEnc-L  ratio +0.8537 [+0.8355, +0.8674] copies 0.850 0.853 0.858; other / same: T1's code from FLAIR 0.496, from T1 0.579, FLAIR's code from T1 0.490, from FLAIR 0.575
+  autoencoder (344)                    public SimCLR    ratio +0.7491 [+0.7262, +0.7647] copies 0.750 0.748 0.749; other / same: T1's code from FLAIR 0.380, from T1 0.545, FLAIR's code from T1 0.417, from FLAIR 0.520
+  autoencoder (344)                    random ResEnc-L  ratio +0.7192 [+0.6917, +0.7392] copies 0.722 0.718 0.717; other / same: T1's code from FLAIR 0.342, from T1 0.512, FLAIR's code from T1 0.377, from FLAIR 0.488
+  public SimCLR: 415 minus one match (333): -0.1254 [-0.1445, -0.1128], pairs -0.126 -0.122 -0.128: MORE
+  public SimCLR: 415 minus autoencoder (344): -0.0011 [-0.0228, +0.0160], pairs -0.005 +0.003 -0.002: ABOUT THE SAME
+  random ResEnc-L: 415 minus one match (333): -0.1492 [-0.1730, -0.1317], pairs -0.151 -0.146 -0.150: MORE
+  random ResEnc-L: 415 minus autoencoder (344): -0.0147 [-0.0431, +0.0106], pairs -0.023 -0.012 -0.009: ABOUT THE SAME

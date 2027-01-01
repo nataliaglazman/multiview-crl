@@ -1,0 +1,44 @@
+agreement of the T1 and the FLAIR reading, moved scans, everybody: brain 0.96 ventricle 0.86 burden 0.74 spot 0.60 thickness 0.68 temporal 0.81 lr 0.94 sulcal 0.81
+inside batches of 32 random people: brain 0.96 ventricle 0.86 burden 0.74 spot 0.59 thickness 0.69 temporal 0.81 lr 0.94 sulcal 0.81
+look-alikes, seed 6, step 2000: inside batches of its own look-alikes: brain 0.77 ventricle 0.71 burden 0.65 spot 0.60 thickness 0.50 temporal 0.67 lr 0.82 sulcal 0.69
+    formula from this spread: brain 0.78 ventricle 0.72 burden 0.67 spot 0.60 thickness 0.61 temporal 0.66 lr 0.82 sulcal 0.71
+    price of the spot x 1000: random batches 13.41, look-alike batches 79.99
+look-alikes, seed 6, step 20000: inside batches of its own look-alikes: brain 0.91 ventricle 0.83 burden 0.64 spot 0.56 thickness 0.56 temporal 0.70 lr 0.90 sulcal 0.72
+    formula from this spread: brain 0.90 ventricle 0.80 burden 0.63 spot 0.55 thickness 0.55 temporal 0.68 lr 0.89 sulcal 0.72
+    price of the spot x 1000: random batches 2.73, look-alike batches 27.87
+look-alikes, seed 7, step 2000: inside batches of its own look-alikes: brain 0.78 ventricle 0.71 burden 0.64 spot 0.60 thickness 0.49 temporal 0.66 lr 0.81 sulcal 0.69
+    formula from this spread: brain 0.79 ventricle 0.72 burden 0.66 spot 0.60 thickness 0.61 temporal 0.66 lr 0.82 sulcal 0.71
+    price of the spot x 1000: random batches 15.50, look-alike batches 84.82
+look-alikes, seed 7, step 20000: inside batches of its own look-alikes: brain 0.92 ventricle 0.83 burden 0.65 spot 0.57 thickness 0.56 temporal 0.68 lr 0.90 sulcal 0.73
+    formula from this spread: brain 0.91 ventricle 0.80 burden 0.63 spot 0.55 thickness 0.54 temporal 0.67 lr 0.88 sulcal 0.72
+    price of the spot x 1000: random batches 2.74, look-alike batches 25.09
+look-alikes, seed 8, step 2000: inside batches of its own look-alikes: brain 0.78 ventricle 0.69 burden 0.64 spot 0.60 thickness 0.50 temporal 0.65 lr 0.81 sulcal 0.69
+    formula from this spread: brain 0.79 ventricle 0.71 burden 0.66 spot 0.60 thickness 0.61 temporal 0.66 lr 0.81 sulcal 0.71
+    price of the spot x 1000: random batches 15.66, look-alike batches 84.53
+look-alikes, seed 8, step 20000: inside batches of its own look-alikes: brain 0.92 ventricle 0.83 burden 0.63 spot 0.56 thickness 0.56 temporal 0.69 lr 0.90 sulcal 0.73
+    formula from this spread: brain 0.91 ventricle 0.80 burden 0.63 spot 0.55 thickness 0.54 temporal 0.67 lr 0.89 sulcal 0.72
+    price of the spot x 1000: random batches 2.86, look-alike batches 27.14
+random, seed 6, step 2000: inside batches of its own look-alikes: brain 0.79 ventricle 0.71 burden 0.65 spot 0.60 thickness 0.52 temporal 0.68 lr 0.84 sulcal 0.68
+    formula from this spread: brain 0.78 ventricle 0.73 burden 0.67 spot 0.60 thickness 0.62 temporal 0.68 lr 0.84 sulcal 0.71
+    price of the spot x 1000: random batches 8.86, look-alike batches 69.27
+random, seed 6, step 20000: inside batches of its own look-alikes: brain 0.89 ventricle 0.81 burden 0.64 spot 0.60 thickness 0.54 temporal 0.70 lr 0.89 sulcal 0.70
+    formula from this spread: brain 0.88 ventricle 0.79 burden 0.66 spot 0.59 thickness 0.57 temporal 0.70 lr 0.88 sulcal 0.72
+    price of the spot x 1000: random batches 1.42, look-alike batches 25.17
+random, seed 7, step 2000: inside batches of its own look-alikes: brain 0.78 ventricle 0.70 burden 0.65 spot 0.60 thickness 0.52 temporal 0.68 lr 0.84 sulcal 0.69
+    formula from this spread: brain 0.78 ventricle 0.72 burden 0.67 spot 0.60 thickness 0.62 temporal 0.68 lr 0.83 sulcal 0.72
+    price of the spot x 1000: random batches 9.30, look-alike batches 69.81
+random, seed 7, step 20000: inside batches of its own look-alikes: brain 0.89 ventricle 0.81 burden 0.64 spot 0.59 thickness 0.54 temporal 0.70 lr 0.89 sulcal 0.71
+    formula from this spread: brain 0.88 ventricle 0.79 burden 0.65 spot 0.59 thickness 0.56 temporal 0.69 lr 0.89 sulcal 0.72
+    price of the spot x 1000: random batches 1.31, look-alike batches 22.94
+random, seed 8, step 2000: inside batches of its own look-alikes: brain 0.79 ventricle 0.71 burden 0.66 spot 0.59 thickness 0.52 temporal 0.69 lr 0.84 sulcal 0.68
+    formula from this spread: brain 0.79 ventricle 0.72 burden 0.68 spot 0.60 thickness 0.62 temporal 0.69 lr 0.83 sulcal 0.71
+    price of the spot x 1000: random batches 9.55, look-alike batches 73.57
+random, seed 8, step 20000: inside batches of its own look-alikes: brain 0.88 ventricle 0.81 burden 0.64 spot 0.60 thickness 0.56 temporal 0.72 lr 0.88 sulcal 0.71
+    formula from this spread: brain 0.87 ventricle 0.79 burden 0.65 spot 0.59 thickness 0.57 temporal 0.71 lr 0.88 sulcal 0.72
+    price of the spot x 1000: random batches 1.38, look-alike batches 24.09
+(t1) HOLDS: step 2,000, brain size falls by [0.186, 0.176, 0.18] (.12 needed), the spot by [-0.008, -0.012, -0.012] (.05 allowed)
+(t2) step 2000: FAILS: best minus weakest [0.32, 0.323, 0.304] inside look-alikes, 0.369 in random batches
+(t2) step 20000: FAILS: best minus weakest [0.35, 0.352, 0.357] inside look-alikes, 0.369 in random batches
+(t3) HOLDS: price of the spot, look-alike network against its random partner, step 20,000: {"6": {"own kind of batch": 19.60318645370545, "random batches for both": 1.9219808068355044}, "7": {"own kind of batch": 19.171856276820666, "random batches for both": 2.094463863261077}, "8": {"own kind of batch": 19.678043970520978, "random batches for both": 2.0717721226115837}}
+predicted at step 2000: brain 0.74 ventricle 0.68 burden 0.67 spot 0.60 thickness 0.59 temporal 0.66 lr 0.80 sulcal 0.68 | found, mean of three: brain 0.78 ventricle 0.70 burden 0.65 spot 0.60 thickness 0.50 temporal 0.66 lr 0.81 sulcal 0.69
+predicted at step 20000: brain 0.89 ventricle 0.80 burden 0.65 spot 0.54 thickness 0.53 temporal 0.67 lr 0.88 sulcal 0.70 | found, mean of three: brain 0.91 ventricle 0.83 burden 0.64 spot 0.56 thickness 0.56 temporal 0.69 lr 0.90 sulcal 0.72

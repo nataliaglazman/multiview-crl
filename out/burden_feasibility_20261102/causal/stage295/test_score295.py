@@ -49,7 +49,7 @@ def test_words_and_held():
 
 def test_names():
     assert X.run_name("a10", 8, 6).endswith("_fixedpos_s295a10_abl_codebatch_predict1_c8_20k_a100_s6")
-    assert len({X.run_name(l, u, s) for l in X.DOSE for u in X.WIDTHS for s in X.SEEDS}) == 60
+    assert len({X.run_name(l, u, s) for l in X.DOSE for u in X.WIDTHS for s in X.SEEDS}) == 80
 
 
 def test_log():
@@ -100,6 +100,34 @@ def test_reading_burden_waits_for_the_extra_dose():
 def test_no_dose_qualifies():
     out = X.verdicts(cells(a10=(0, 0, 0, BURDEN), a20=(2, 0, 0, BURDEN), a40=(6, 3, 3, BURDEN)))
     assert out["qualifying"] == [] and abs(out["extra_dose"] - 0.4 ** 0.5) < 1e-9 and out["R4"].startswith(X.UNDECIDED)
+
+
+def test_the_extra_dose():
+    """The dose the first reading's rule places is a63's; with it read, the rules run once more and place no other."""
+    first = dict(a10=(0, 0, 0, SULCAL), a20=(0, 0, 0, SULCAL), a40=(0, 0, 0, SULCAL))
+    out = X.verdicts(cells(**first))
+    assert out["extra_dose"] == X.DOSE[X.EXTRA] and out["qualifying"] == []
+    dose = X.DOSE[X.EXTRA]
+    room = X.verdicts(cells(**first, a63=(10, 10, 6, SULCAL)), extra_done=True)
+    assert room["qualifying"] == [dose] and room["R2"]["word"] == X.ROOM and room["R4"] == X.GENERAL
+    assert room["extra_dose"] is None and room["in_order"]
+    assert X.verdicts(cells(**first, a63=(10, 10, 6, BURDEN)), extra_done=True)["R4"] == X.BURDEN
+    one = X.verdicts(cells(**first, a63=(10, 9, 5, SULCAL)), extra_done=True)  # one dose: 5 against 9 is not decided
+    assert one["R2"]["word"] == X.UNDECIDED and one["R4"].startswith(X.UNDECIDED) and one["extra_dose"] is None
+    some = X.verdicts(cells(**first, a63=(5, 5, 3, SULCAL)), extra_done=True)
+    assert some["qualifying"] == [] and some["R4"].startswith(X.UNDECIDED) and some["extra_dose"] is None
+
+
+def test_first_reading_is_compared():
+    import json
+    import tempfile
+    folder = Path(tempfile.mkdtemp(prefix="s295_"))
+    rows = {"a40_c8_s6": row(0.1, complete=False), "m_c8_s6": row(0.7)}
+    assert X.first_reading_differs(rows, folder) == ["run/first/scores.json is missing"]
+    (folder / "scores.json").write_text(json.dumps({"rows": rows}))
+    assert X.first_reading_differs({**rows, "a63_c8_s6": row(0.5)}, folder) == []
+    assert X.first_reading_differs({**rows, "m_c8_s6": row(0.701)}, folder) == ["m_c8_s6"]
+    assert X.first_reading_differs({"m_c8_s6": rows["m_c8_s6"]}, folder) == ["a40_c8_s6"]
 
 
 def test_absent_and_one_dose():

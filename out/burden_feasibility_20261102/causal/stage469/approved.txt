@@ -1,0 +1,1 @@
+Natalia, 30 Dec 2026, before 12:58 GMT: "yes", on the question "Do you want me to write the rules for this as stage 468, then send those two jobs to the cluster: one short GPU job to run stage 462's six networks on the AMIGO scans, and one scoring job?" (468 was taken at 11:01 GMT by another session, so this is stage 469.)

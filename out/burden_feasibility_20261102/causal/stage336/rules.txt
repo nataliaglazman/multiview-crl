@@ -1,0 +1,92 @@
+GATE, stage 315's one-scan scores repeat within 0.002: largest miss of any measure, run and scan type 0.000000; 192 measures: PASS
+
+RESULT: Contrastive reads better, but the swap is not shown to be a strength
+  Loss gap (the real test): +0.010 [+0.004, +0.016]; pairs of runs +0.008 to +0.012; counts for: neither
+    drop on the swap: contrastive +0.001, autoencoder +0.011
+  Swapped score gap: +0.056 [+0.042, +0.068]; pairs +0.037 to +0.064; counts for: contrastive
+
+DESCRIBED, no rule. Scores (R2, mean of the measures; the middle run): same scan type | swapped with mapping | no mapping | mapping learned from 25, 50, 100, 200 people
+  R1     0.296 | 0.293 | 0.286 | 0.077, 0.153, 0.227, 0.278; by the reader's scan type T1, FLAIR: same 0.298, 0.293; swapped 0.290, 0.295
+  P1     0.227 | 0.216 | -0.428 | 0.068, 0.121, 0.158, 0.183; by the reader's scan type T1, FLAIR: same 0.216, 0.235; swapped 0.218, 0.214
+  P1t    0.248 | 0.236 | -0.047 | 0.099, 0.148, 0.174, 0.203; by the reader's scan type T1, FLAIR: same 0.244, 0.251; swapped 0.244, 0.229
+  R256   0.284 | 0.282 | 0.280 | 0.076, 0.153, 0.228, 0.268; by the reader's scan type T1, FLAIR: same 0.281, 0.288; swapped 0.285, 0.279
+  P256   0.228 | 0.212 | -0.739 | 0.071, 0.134, 0.166, 0.186; by the reader's scan type T1, FLAIR: same 0.225, 0.237; swapped 0.215, 0.210
+  P256t  0.248 | 0.232 | -0.199 | 0.105, 0.153, 0.178, 0.205; by the reader's scan type T1, FLAIR: same 0.244, 0.251; swapped 0.236, 0.229
+  R128   0.287 | 0.285 | 0.282 | 0.077, 0.159, 0.245, 0.275; by the reader's scan type T1, FLAIR: same 0.289, 0.282; swapped 0.280, 0.289
+  P128   0.226 | 0.205 | -0.436 | 0.104, 0.147, 0.166, 0.187; by the reader's scan type T1, FLAIR: same 0.216, 0.231; swapped 0.204, 0.204
+  P128t  0.243 | 0.227 | -0.315 | 0.108, 0.161, 0.182, 0.207; by the reader's scan type T1, FLAIR: same 0.241, 0.245; swapped 0.231, 0.221
+  R64    0.268 | 0.268 | 0.267 | 0.101, 0.187, 0.257, 0.265; by the reader's scan type T1, FLAIR: same 0.271, 0.265; swapped 0.268, 0.267
+  P64    0.211 | 0.191 | -0.487 | 0.077, 0.134, 0.161, 0.174; by the reader's scan type T1, FLAIR: same 0.208, 0.215; swapped 0.193, 0.189
+  P64t   0.227 | 0.208 | -0.335 | 0.096, 0.146, 0.170, 0.190; by the reader's scan type T1, FLAIR: same 0.230, 0.224; swapped 0.210, 0.205
+  image  0.194 | 0.168 | -0.058 | 0.025, 0.060, 0.104, 0.143; by the reader's scan type T1, FLAIR: same 0.199, 0.189; swapped 0.167, 0.169
+Fitted only on new people: same | swapped
+  R1     0.195 | 0.193
+  P1     0.164 | 0.155
+  P1t    0.172 | 0.166
+  R256   0.186 | 0.183
+  P256   0.164 | 0.159
+  P256t  0.173 | 0.169
+  R128   0.193 | 0.193
+  P128   0.168 | 0.158
+  P128t  0.180 | 0.170
+  R64    0.187 | 0.182
+  P64    0.163 | 0.154
+  P64t   0.172 | 0.159
+  image  0.111 | 0.106
+Gaps, contrastive ahead is positive: loss gap; swapped score gap
+  512 | partner's step | main: +0.010 [+0.004, +0.016]; +0.056 [+0.042, +0.068]  (Contrastive reads better, but the swap is not shown to be a strength)
+  512 | partner's step | newonly: +0.007 [+0.001, +0.013]; +0.027 [+0.012, +0.038]  (Contrastive reads better, but the swap is not shown to be a strength)
+  512 | partner's step | nomap: +0.292 [+0.272, +0.320]; +0.333 [+0.312, +0.362]
+  512 | partner's step | few25: -0.056 [-0.077, -0.043]; -0.022 [-0.040, -0.005]
+  512 | partner's step | few50: -0.041 [-0.064, -0.023]; +0.005 [-0.027, +0.029]
+  512 | partner's step | few100: +0.004 [-0.007, +0.018]; +0.053 [+0.037, +0.067]
+  512 | partner's step | few200: +0.025 [+0.016, +0.033]; +0.075 [+0.058, +0.088]
+  512 | own stop | main: +0.010 [+0.002, +0.015]; +0.076 [+0.064, +0.090]  (Contrastive reads better, but the swap is not shown to be a strength)
+  512 | own stop | newonly: +0.008 [+0.001, +0.014]; +0.038 [+0.024, +0.049]  (Contrastive reads better, but the swap is not shown to be a strength)
+  512 | own stop | nomap: +0.648 [+0.597, +0.723]; +0.714 [+0.657, +0.794]
+  512 | own stop | few25: -0.046 [-0.071, -0.029]; +0.009 [-0.007, +0.029]
+  512 | own stop | few50: -0.035 [-0.061, -0.013]; +0.031 [+0.003, +0.056]
+  512 | own stop | few100: +0.001 [-0.011, +0.012]; +0.069 [+0.052, +0.088]
+  512 | own stop | few200: +0.026 [+0.015, +0.034]; +0.095 [+0.080, +0.108]
+  256 | partner's step | main: +0.013 [+0.008, +0.017]; +0.050 [+0.035, +0.062]  (Contrastive reads better, but the swap is not shown to be a strength)
+  256 | partner's step | newonly: +0.004 [-0.002, +0.010]; +0.014 [+0.001, +0.025]  (Unresolved)
+  256 | partner's step | nomap: +0.435 [+0.387, +0.494]; +0.479 [+0.435, +0.532]
+  256 | partner's step | few25: -0.057 [-0.081, -0.041]; -0.030 [-0.055, -0.009]
+  256 | partner's step | few50: -0.040 [-0.063, -0.020]; +0.001 [-0.027, +0.026]
+  256 | partner's step | few100: +0.013 [+0.003, +0.024]; +0.050 [+0.034, +0.062]
+  256 | partner's step | few200: +0.026 [+0.019, +0.033]; +0.063 [+0.045, +0.077]
+  256 | own stop | main: +0.014 [+0.007, +0.021]; +0.069 [+0.057, +0.084]  (Contrastive reads better, but the swap is not shown to be a strength)
+  256 | own stop | newonly: +0.005 [-0.002, +0.011]; +0.024 [+0.013, +0.036]  (Contrastive reads better, but the swap is not shown to be a strength)
+  256 | own stop | nomap: +0.962 [+0.857, +1.099]; +1.019 [+0.905, +1.162]
+  256 | own stop | few25: -0.045 [-0.074, -0.026]; +0.005 [-0.023, +0.025]
+  256 | own stop | few50: -0.035 [-0.064, -0.009]; +0.019 [-0.010, +0.047]
+  256 | own stop | few100: +0.012 [+0.001, +0.022]; +0.062 [+0.048, +0.076]
+  256 | own stop | few200: +0.027 [+0.017, +0.035]; +0.082 [+0.067, +0.094]
+  128 | partner's step | main: +0.015 [+0.010, +0.020]; +0.058 [+0.044, +0.069]  (Contrastive reads better, but the swap is not shown to be a strength)
+  128 | partner's step | newonly: +0.009 [+0.002, +0.016]; +0.023 [+0.007, +0.034]  (Contrastive reads better, but the swap is not shown to be a strength)
+  128 | partner's step | nomap: +0.561 [+0.496, +0.614]; +0.597 [+0.541, +0.652]
+  128 | partner's step | few25: -0.071 [-0.089, -0.052]; -0.031 [-0.050, -0.011]
+  128 | partner's step | few50: -0.044 [-0.072, -0.016]; -0.002 [-0.032, +0.023]
+  128 | partner's step | few100: +0.023 [+0.014, +0.034]; +0.063 [+0.048, +0.079]
+  128 | partner's step | few200: +0.029 [+0.023, +0.036]; +0.069 [+0.055, +0.082]
+  128 | own stop | main: +0.015 [+0.009, +0.021]; +0.080 [+0.063, +0.092]  (Contrastive reads better, but the swap is not shown to be a strength)
+  128 | own stop | newonly: +0.009 [+0.003, +0.015]; +0.035 [+0.019, +0.047]  (Contrastive reads better, but the swap is not shown to be a strength)
+  128 | own stop | nomap: +0.659 [+0.592, +0.744]; +0.718 [+0.647, +0.802]
+  128 | own stop | few25: -0.088 [-0.106, -0.065]; -0.027 [-0.047, -0.005]
+  128 | own stop | few50: -0.048 [-0.078, -0.019]; +0.012 [-0.021, +0.040]
+  128 | own stop | few100: +0.022 [+0.011, +0.033]; +0.079 [+0.062, +0.096]
+  128 | own stop | few200: +0.030 [+0.021, +0.036]; +0.088 [+0.074, +0.103]
+  64 | partner's step | main: +0.018 [+0.013, +0.025]; +0.060 [+0.045, +0.072]  (Contrastive reads better, but the swap is not shown to be a strength)
+  64 | partner's step | newonly: +0.007 [+0.001, +0.014]; +0.023 [+0.008, +0.037]  (Contrastive reads better, but the swap is not shown to be a strength)
+  64 | partner's step | nomap: +0.562 [+0.512, +0.654]; +0.602 [+0.559, +0.683]
+  64 | partner's step | few25: -0.038 [-0.061, -0.023]; +0.005 [-0.021, +0.019]
+  64 | partner's step | few50: +0.007 [-0.008, +0.019]; +0.041 [+0.021, +0.064]
+  64 | partner's step | few100: +0.047 [+0.038, +0.055]; +0.087 [+0.070, +0.100]
+  64 | partner's step | few200: +0.034 [+0.027, +0.039]; +0.075 [+0.056, +0.089]
+  64 | own stop | main: +0.017 [+0.012, +0.023]; +0.077 [+0.062, +0.089]  (Contrastive reads better, but the swap is not shown to be a strength)
+  64 | own stop | newonly: +0.007 [+0.000, +0.014]; +0.028 [+0.016, +0.045]  (Contrastive reads better, but the swap is not shown to be a strength)
+  64 | own stop | nomap: +0.696 [+0.630, +0.793]; +0.754 [+0.684, +0.849]
+  64 | own stop | few25: -0.039 [-0.059, -0.017]; +0.024 [-0.000, +0.042]
+  64 | own stop | few50: +0.004 [-0.012, +0.017]; +0.053 [+0.037, +0.072]
+  64 | own stop | few100: +0.042 [+0.033, +0.050]; +0.096 [+0.081, +0.110]
+  64 | own stop | few200: +0.032 [+0.025, +0.040]; +0.091 [+0.075, +0.104]

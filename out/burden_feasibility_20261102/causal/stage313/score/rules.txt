@@ -1,0 +1,70 @@
+== Stage 313: one change at a time at 1 mm (rules in NOTES.md)
+
+Gates: I (same people, right steps) passes; T (P1 trained) passes; T (contrastive trained) passes; N (simulation) passes; S (no subject ID) passes; check, stage 311's number passes; check, stage 290's memorising passes; check, stage 304's lesion load passes
+f = .0004, L = .0200. Read at steps: R1 16000/10000/12000; P1 4000/2000/4000; R256 12000/10000/20000; R128 14000/18000/16000; R64 12000/18000/20000
+
+RULE 1, does the contrastive loss alone keep fine detail that rebuilding drops? CANNOT TELL (IT READ: YES; BUT THE TEST WOULD MISS A COPY IN THE OTHER CODE)
+    2 mm codes predict .854 [.851, .858]; the other loss adds .000 [.000, .000]; only this loss .037 [.036, .039] (seeds .037, .035, .037; T1 .038, FLAIR .036); changes from run to run .108 [.105, .111]
+    control: after one run of the other loss .034 [.033, .036], after one more of its own .000 [.000, .000], difference +.034 [+.033, +.036]
+    with P1 at R1's step: only .037 [.036, .039], difference +.034 [+.033, +.036]
+    gate P, a copy of it put into the other loss's code: at 1 of its strength 1.00 [1.00, 1.00] of 'only' is left, at 0.5 of its strength 1.00 [1.00, 1.00] of 'only' is left, at 0.25 of its strength 1.00 [1.00, 1.00] of 'only' is left, at 0.125 of its strength 1.00 [1.00, 1.00] of 'only' is left. GATE P FAILS: a copy as strong as the original is missed
+    so the other code may hold it as strongly: this test cannot tell
+
+  mirror, does rebuilding keep fine detail that the contrastive loss drops? CANNOT TELL (IT READ: YES; BUT THE TEST WOULD MISS A COPY IN THE OTHER CODE)
+    2 mm codes predict .933 [.931, .936]; the other loss adds .000 [.000, .000]; only this loss .022 [.021, .023] (seeds .022, .016, .029; T1 .018, FLAIR .026); changes from run to run .045 [.043, .046]
+    control: after one run of the other loss .018 [.017, .019], after one more of its own .000 [.000, .000], difference +.018 [+.017, +.019]
+    with P1 at R1's step: only .068 [.065, .072], difference +.059 [+.056, +.061]
+    gate P, a copy of it put into the other loss's code: at 1 of its strength 1.00 [1.00, 1.00] of 'only' is left, at 0.5 of its strength 1.00 [1.00, 1.00] of 'only' is left, at 0.25 of its strength 1.00 [1.00, 1.00] of 'only' is left, at 0.125 of its strength 1.00 [1.00, 1.00] of 'only' is left. GATE P FAILS: a copy as strong as the original is missed
+    so the other code may hold it as strongly: this test cannot tell
+
+RULE 2, which loss keeps more of its own? NOT READ (GATE P FAILS FOR R1 AND P1). D +.015 [+.013, +.017]; with P1 at R1's step -.031 [-.035, -.027] (rebuilding)
+RULES 3 and 4 are not read. o .08 [.04, .12]; κ 256: .94 [.93, .96], 128: .91 [.90, .92], 64: .65 [.63, .67]
+
+DESCRIBED (no rule)
+Each code: predicted by the 2 mm codes | the other loss adds | only its own kind | from the other scan | run to run
+  contrastive 512: .854 | .000 | .037 [.036, .039] | .003 | .108
+  autoencoder 512: .933 | .000 | .022 [.021, .023] | .000 | .045
+  contrastive 256: .868 | .000 | .031 [.030, .032] | .003 | .101
+  contrastive 128: .843 | -.000 | .033 [.031, .034] | -.004 | .124
+  contrastive 64: .865 | -.000 | .018 [.017, .019] | -.007 | .117
+  contrastive 64, against stage 180's autoencoder 64: .865 | -.000 | .018 [.017, .019] | -.007 | .117
+  stage 180's autoencoder 64, against contrastive 64: .963 | .000 | .003 [.003, .004] | .000 | .035
+Stage 311's pairs again, now with the fair cut (only its own kind; stage 311 read it with the same-scan cut):
+  main contrastive 64, against stage 180's autoencoder 64: .032 [.030, .034] (stage 311: .040); from the other scan .004 [.002, .006], o .11 [.06, .19]; gate P: the other code may hold it as strongly: this test cannot tell
+  stage 180's autoencoder 64, against the main contrastive 64: .009 [.008, .009] (stage 311: .003); from the other scan .000 [.000, .000], o .00 [.00, .00]
+  second contrastive model 512, against stage 180's autoencoder 64: .037 [.036, .039] (stage 311: .031); from the other scan .003 [.002, .005], o .08 [.04, .12]; gate P: the other code may hold it as strongly: this test cannot tell
+Stage 309's gap, P1 at own stop: contrastive +.147 [+.148, +.163], autoencoder +.094 [+.095, +.104]
+Stage 309's gap, P1 at R1's step: contrastive +.120 [+.120, +.132], autoencoder +.087 [+.087, +.096]
+Held-out loss at the stop: contrastive R1 .0292/.0297/.0303; R256 .0274/.0306/.0326; R128 .0313/.0344/.0323; R64 .0329/.0370/.0325; autoencoder .3514/.3466/.3568
+Memorising (own part's drop, seeds 42/1/2): R1 .300/.294/.284; P1 .002/-.006/-.011; P1t .006/.004/-.001; R256 .302/.304/.385; R128 .292/.365/.346; R64 .311/.327/.332
+Reads, R1: lesion load one scan .557 [.458, .632], side by side .640 [.540, .699], averaged .634 [.539, .698]; 192 measures .307, .305, .326
+Reads, P1: lesion load one scan .252 [.131, .343], side by side .423 [.303, .515], averaged .408 [.288, .504]; 192 measures .231, .263, .263
+Reads, P1t: lesion load one scan .325 [.209, .414], side by side .495 [.379, .583], averaged .473 [.352, .566]; 192 measures .250, .283, .276
+Reads, R256: lesion load one scan .523 [.417, .606], side by side .584 [.478, .663], averaged .592 [.488, .673]; 192 measures .296, .297, .320
+Reads, R128: lesion load one scan .460 [.346, .548], side by side .480 [.372, .572], averaged .520 [.416, .606]; 192 measures .292, .303, .309
+Reads, R64: lesion load one scan .459 [.344, .546], side by side .498 [.386, .586], averaged .496 [.385, .582]; 192 measures .278, .288, .292
+Reads, A1: lesion load one scan .293 [.175, .380], side by side .501 [.382, .585], averaged .373 [.256, .460]; 192 measures .228, .266, .238
+Reads, Rstop: lesion load one scan .544 [.458, .625], side by side .645 [.547, .704], averaged .622 [.535, .691]; 192 measures .288, .272, .311
+  R1 - P1: lesion load one scan +.305 [+.233, +.386], side by side +.218 [+.141, +.292], averaged +.226 [+.152, +.293]; 192 measures one scan +.076 [+.063, +.087], side by side +.041 [+.029, +.054], averaged +.063 [+.052, +.079]
+  R1 - P1t: lesion load one scan +.232 [+.171, +.300], side by side +.146 [+.072, +.209], averaged +.162 [+.088, +.232]; 192 measures one scan +.057 [+.042, +.066], side by side +.021 [+.006, +.031], averaged +.051 [+.036, +.061]
+  R256 - R1: lesion load one scan -.034 [-.081, +.011], side by side -.056 [-.108, +.004], averaged -.043 [-.085, +.008]; 192 measures one scan -.011 [-.016, -.005], side by side -.007 [-.016, +.002], averaged -.006 [-.013, +.000]
+  R128 - R1: lesion load one scan -.097 [-.148, -.049], side by side -.160 [-.220, -.082], averaged -.115 [-.158, -.064]; 192 measures one scan -.015 [-.022, -.006], side by side -.002 [-.010, +.006], averaged -.017 [-.026, -.009]
+  R64 - R1: lesion load one scan -.097 [-.167, -.036], side by side -.143 [-.203, -.067], averaged -.139 [-.202, -.074]; 192 measures one scan -.029 [-.039, -.017], side by side -.017 [-.027, -.005], averaged -.034 [-.044, -.023]
+  R64 - A1: lesion load one scan +.166 [+.098, +.233], side by side -.003 [-.097, +.088], averaged +.123 [+.050, +.205]; 192 measures one scan +.050 [+.036, +.061], side by side +.022 [+.006, +.037], averaged +.054 [+.040, +.065]
+Stage 311's white-matter grain, share predicted: R1 .309, P1 .242, P1t .252, R256 .288, R128 .240, R64 .206, Rstop .325, ae512 .274, C1 .782, A1 .138, C2 .138, A2 .150
+  R1_T1_d1: .06 of the part, seeds agree .95, .95, .95, r with the grain -.04, strongest brightness r .17, detail r .13
+  R1_T1_d2: .05 of the part, seeds agree .95, .95, .96, r with the grain -.08, strongest brightness r .16, detail r .16
+  R1_T1_d3: .05 of the part, seeds agree .93, .93, .95, r with the grain +.07, strongest brightness r .17, detail r .14
+  P1_T1_d1: .08 of the part, seeds agree .95, .94, .92, r with the grain +.11, strongest brightness r .37, detail r .33
+  P1_T1_d2: .07 of the part, seeds agree .94, .90, .93, r with the grain -.03, strongest brightness r .25, detail r .20
+  P1_T1_d3: .05 of the part, seeds agree .94, .89, .87, r with the grain -.11, strongest brightness r .37, detail r .33
+  R1_FLAIR_d1: .05 of the part, seeds agree .95, .95, .94, r with the grain -.03, strongest brightness r .20, detail r .13
+  R1_FLAIR_d2: .06 of the part, seeds agree .95, .94, .95, r with the grain -.03, strongest brightness r .14, detail r .14
+  R1_FLAIR_d3: .05 of the part, seeds agree .94, .94, .95, r with the grain +.07, strongest brightness r .15, detail r .14
+  P1_FLAIR_d1: .08 of the part, seeds agree .86, .82, .91, r with the grain -.03, strongest brightness r .17, detail r .17
+  P1_FLAIR_d2: .05 of the part, seeds agree .86, .77, .90, r with the grain +.05, strongest brightness r .24, detail r .16
+  P1_FLAIR_d3: .04 of the part, seeds agree .89, .82, .91, r with the grain -.06, strongest brightness r .24, detail r .20
+  scanner settings predicts R1 only .002, R1 whole .018, P1 only .022, P1 whole .058
+  sharpness predicts R1 only .003, R1 whole .024, P1 only .014, P1 whole .085
+  scanner and sharpness predicts R1 only .004, R1 whole .032, P1 only .029, P1 whole .128
+  FreeSurfer predicts R1 only .051, R1 whole .173, P1 only .029, P1 whole .298

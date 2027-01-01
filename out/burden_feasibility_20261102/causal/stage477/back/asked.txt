@@ -1,0 +1,12 @@
+people 1121 + 431; shuffled amounts read at most 0.013
+R2 of the implanted amount's own part from the numbers that a task asks for (no network): T1; FLAIR
+  A as they are: +0.018 [-0.039, +0.063]; +0.681 [+0.615, +0.734]
+  A one move: -0.010 [-0.062, +0.034]; +0.626 [+0.547, +0.687]
+  A eight moves: +0.004 [-0.052, +0.048]; +0.676 [+0.607, +0.731]
+  A no spots: -0.007 [-0.029, -0.002]; -0.005 [-0.028, +0.009]
+  C as they are: +0.469 [+0.425, +0.505]; +0.834 [+0.800, +0.861]
+  C one move: +0.145 [+0.066, +0.213]; +0.646 [+0.565, +0.705]
+  C eight moves: +0.357 [+0.280, +0.421]; +0.767 [+0.717, +0.808]
+  C no spots: -0.005 [-0.024, +0.001]; -0.005 [-0.028, +0.005]
+CHECKS PASS
+C IS TRAINED

@@ -1,0 +1,36 @@
+TOO LITTLE
+1. present task + regions against the present task, same agreement: NOT MORE, +0.010 [+0.005, +0.014]; the other scan type's reader: SEEN, +0.015 [+0.011, +0.019]
+2. the same against present task + other filters: NOT SHOWN, +0.004 [-0.001, +0.009]; the other scan type's reader +0.009 [+0.004, +0.013]
+3. regions alone against the present task: NOT MORE, -0.006 [-0.015, +0.001]; the other scan type's reader: NOT SEEN, +0.002 [-0.005, +0.009]
+
+list | numbers | loudness kept | agreement | 64 directions | reading, both; T1; FLAIR | the other scan type's reader | own parts | faintest third | count of what is shared | protocol told from T1, FLAIR
+present task, whole brain at once | 292 | 1.000 | 0.645 | 0.617 | 0.308; 0.310; 0.276 | 0.288 | 0.139 | 0.094 | 131.7 | 0.46, 0.35
+region by region, 16 regions | 512 | 0.982 | 0.610 | 0.726 | 0.303; 0.304; 0.280 | 0.290 | 0.154 | 0.123 | 302.8 | 0.32, 0.26
+present task + 16 regions | 512 | 0.995 | 0.639 | 0.710 | 0.318; 0.323; 0.291 | 0.303 | 0.157 | 0.121 | 284.5 | 0.41, 0.32
+present task + the same from other filters | 512 | 1.000 | 0.647 | 0.638 | 0.314; 0.319; 0.280 | 0.294 | 0.143 | 0.101 | 167.8 | 0.48, 0.35
+region by region, 64 regions | 512 | 0.948 | 0.619 | 0.748 | 0.303; 0.306; 0.281 | 0.291 | 0.156 | 0.130 | 339.0 | 0.23, 0.24
+present task + 64 regions | 512 | 0.993 | 0.644 | 0.721 | 0.321; 0.326; 0.292 | 0.306 | 0.160 | 0.123 | 313.6 | 0.35, 0.33
+
+at the same agreement (reading; the other scan type's reader; own parts; faintest third)
+present task + 16 regions minus present task, whole brain at once: +0.010 [+0.005, +0.014]; +0.015 [+0.011, +0.019]; +0.018 [+0.015, +0.021]; +0.026 [+0.021, +0.031]
+present task + 16 regions minus present task + the same from other filters: +0.004 [-0.001, +0.009]; +0.009 [+0.004, +0.013]; +0.013 [+0.011, +0.016]; +0.019 [+0.014, +0.023]
+region by region, 16 regions minus present task, whole brain at once: -0.006 [-0.015, +0.001]; +0.002 [-0.005, +0.009]; +0.014 [+0.009, +0.018]; +0.028 [+0.020, +0.036]
+present task + the same from other filters minus present task, whole brain at once: +0.006 [+0.003, +0.009]; +0.006 [+0.004, +0.009]; +0.005 [+0.003, +0.007]; +0.007 [+0.004, +0.010]
+present task + 64 regions minus present task, whole brain at once: +0.013 [+0.006, +0.019]; +0.018 [+0.012, +0.025]; +0.021 [+0.018, +0.024]; +0.029 [+0.024, +0.034]
+region by region, 64 regions minus present task, whole brain at once: -0.007 [-0.018, +0.003]; +0.003 [-0.008, +0.013]; +0.016 [+0.011, +0.021]; +0.035 [+0.027, +0.043]
+
+as they are (agreement; reading; the other scan type's reader)
+present task + 16 regions minus present task, whole brain at once: -0.006 [-0.010, -0.003]; +0.010 [+0.006, +0.014]; +0.015 [+0.011, +0.019]
+present task + 16 regions minus present task + the same from other filters: -0.008 [-0.011, -0.004]; +0.005 [-0.001, +0.009]; +0.009 [+0.004, +0.013]
+region by region, 16 regions minus present task, whole brain at once: -0.035 [-0.042, -0.028]; -0.005 [-0.014, +0.002]; +0.002 [-0.006, +0.009]
+present task + the same from other filters minus present task, whole brain at once: +0.002 [-0.000, +0.004]; +0.006 [+0.003, +0.009]; +0.006 [+0.004, +0.009]
+present task + 64 regions minus present task, whole brain at once: -0.001 [-0.005, +0.004]; +0.013 [+0.005, +0.019]; +0.018 [+0.011, +0.025]
+region by region, 64 regions minus present task, whole brain at once: -0.026 [-0.034, -0.018]; -0.005 [-0.018, +0.006]; +0.003 [-0.009, +0.014]
+
+trained networks joined (stage 492, seed 42) minus present task + regions, at the same agreement (reading; the other scan type's reader)
+NN42: -0.010 [-0.015, -0.005]; -0.017 [-0.022, -0.012]
+NP42: +0.011 [+0.005, +0.018]; +0.008 [+0.002, +0.016]
+
+shared in people left out, 16 regions: 48.7 to 126.5 each, 1417 in all; numbers a region 512 to 512; turned down t 2.25, 64 regions 2.25
+mixed-up pairs share at most 0.009 of that
+gates: {"E as before (.002)": 2.5146551507759796e-14}

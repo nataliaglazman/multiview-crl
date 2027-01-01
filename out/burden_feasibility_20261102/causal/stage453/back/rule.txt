@@ -1,0 +1,103 @@
+Gates: 1 and 4 pass; 2, 0e+00; 3, 4e-09
+A: WORTH TRAINING  +0.0182 [+0.0134, +0.0227]
+B: ADDS  +0.0237 [+0.0184, +0.0296]
+Differences (line .015)
+  A, main: P42+S less P42 with a second plain copy; both scans; 253, families alike: +0.0182 [+0.0134, +0.0227]
+  A, main: P42+S less P42 with a second plain copy; both scans; without thickness: +0.0139 [+0.0091, +0.0185]
+  A, main: P42+S less P42 with a second plain copy; both scans; volumes inside the brain: +0.0119 [+0.0054, +0.0173]
+  A, main: P42+S less P42 with a second plain copy; both scans; cortical area: +0.0154 [+0.0089, +0.0220]
+  A, main: P42+S less P42 with a second plain copy; both scans; cortical volume: +0.0145 [+0.0082, +0.0210]
+  A, main: P42+S less P42 with a second plain copy; both scans; cortical thickness: +0.0310 [+0.0202, +0.0409]
+  A, main: P42+S less P42 with a second plain copy; both scans; 253, plain mean: +0.0187 [+0.0138, +0.0232]
+  A, main: P42+S less P42 with a second plain copy; both scans; the 84: +0.0186 [+0.0121, +0.0249]
+  A, main: P42+S less P42 with a second plain copy; both scans; the other 169: +0.0187 [+0.0133, +0.0238]
+  A, main: P42+S less P42 with a second plain copy; both scans; 12 medial temporal measures: +0.0049 [-0.0075, +0.0163]
+  A, main: P42+S less P42 with a second plain copy; both scans; hippocampus volume, left and right: +0.0085 [-0.0110, +0.0245]
+  A, main: P42+S less P42 with a second plain copy; both scans; ventricles: +0.0205 [+0.0097, +0.0334]
+  A, main: P42+S less P42 with a second plain copy; both scans; lesion load: +0.0527 [+0.0323, +0.0772]
+  A, main: P42+S less P42 with a second plain copy; one scan; 253, families alike: +0.0139 [+0.0096, +0.0179]
+  A: P42+T less P42 with a second plain copy; both scans; 253, families alike: +0.0051 [-0.0011, +0.0102]
+  A: P42+T less P42 with a second plain copy; one scan; 253, families alike: +0.0027 [-0.0033, +0.0074]
+  A: P1+S and P2+S less P1+P2; both scans; 253, families alike: +0.0187 [+0.0139, +0.0234]
+  A: P1+S and P2+S less P1+P2; one scan; 253, families alike: +0.0140 [+0.0096, +0.0182]
+  A: P1+T and P2+T less P1+P2; both scans; 253, families alike: +0.0049 [-0.0005, +0.0093]
+  A: P1+T and P2+T less P1+P2; one scan; 253, families alike: +0.0022 [-0.0034, +0.0066]
+  A: P42+S less P42; both scans; 253, families alike: +0.0216 [+0.0163, +0.0266]
+  A: P42+S less P42; one scan; 253, families alike: +0.0176 [+0.0122, +0.0228]
+  A: P42 with a second plain copy less P42; both scans; 253, families alike: +0.0033 [+0.0002, +0.0066]
+  A: P42 with a second plain copy less P42; one scan; 253, families alike: +0.0037 [+0.0005, +0.0072]
+  B, main: R42+n42 less R42+d42; both scans; 253, families alike: +0.0237 [+0.0184, +0.0296]
+  B, main: R42+n42 less R42+d42; both scans; without thickness: +0.0180 [+0.0121, +0.0244]
+  B, main: R42+n42 less R42+d42; both scans; volumes inside the brain: +0.0171 [+0.0109, +0.0237]
+  B, main: R42+n42 less R42+d42; both scans; cortical area: +0.0172 [+0.0080, +0.0265]
+  B, main: R42+n42 less R42+d42; both scans; cortical volume: +0.0197 [+0.0123, +0.0283]
+  B, main: R42+n42 less R42+d42; both scans; cortical thickness: +0.0408 [+0.0296, +0.0515]
+  B, main: R42+n42 less R42+d42; both scans; 253, plain mean: +0.0242 [+0.0187, +0.0303]
+  B, main: R42+n42 less R42+d42; both scans; the 84: +0.0156 [+0.0085, +0.0232]
+  B, main: R42+n42 less R42+d42; both scans; the other 169: +0.0285 [+0.0227, +0.0348]
+  B, main: R42+n42 less R42+d42; both scans; 12 medial temporal measures: +0.0134 [+0.0012, +0.0264]
+  B, main: R42+n42 less R42+d42; both scans; hippocampus volume, left and right: +0.0023 [-0.0207, +0.0240]
+  B, main: R42+n42 less R42+d42; both scans; ventricles: +0.0009 [-0.0087, +0.0102]
+  B, main: R42+n42 less R42+d42; both scans; lesion load: +0.0455 [+0.0255, +0.0703]
+  B, main: R42+n42 less R42+d42; one scan; 253, families alike: +0.0210 [+0.0164, +0.0263]
+  B: R1+n1 less R1+d1; both scans; 253, families alike: +0.0244 [+0.0173, +0.0321]
+  B: R1+n1 less R1+d1; one scan; 253, families alike: +0.0206 [+0.0148, +0.0273]
+  B: R2+n2 less R2+d2; both scans; 253, families alike: +0.0222 [+0.0174, +0.0279]
+  B: R2+n2 less R2+d2; one scan; 253, families alike: +0.0193 [+0.0146, +0.0247]
+  B: mean of the three seeds; both scans; 253, families alike: +0.0234 [+0.0187, +0.0287]
+  B: mean of the three seeds; one scan; 253, families alike: +0.0203 [+0.0165, +0.0248]
+  B: R42+n42 less n42; both scans; 253, families alike: +0.0199 [+0.0140, +0.0256]
+  B: R42+n42 less n42; one scan; 253, families alike: +0.0276 [+0.0227, +0.0331]
+  B: R42+n42 less R42; both scans; 253, families alike: +0.0329 [+0.0272, +0.0383]
+  B: R42+n42 less R42; one scan; 253, families alike: +0.0300 [+0.0250, +0.0347]
+  B: R42+d42 less R42; both scans; 253, families alike: +0.0093 [+0.0027, +0.0159]
+  B: R42+d42 less R42; one scan; 253, families alike: +0.0091 [+0.0029, +0.0150]
+R2 alone and joined
+  P42: both scans +0.2355 [+0.2098, +0.2534]; one scan +0.2218 [+0.1958, +0.2394]
+  P1: both scans +0.2307 [+0.2034, +0.2502]; one scan +0.2174 [+0.1898, +0.2369]
+  P2: both scans +0.2223 [+0.1930, +0.2434]; one scan +0.2100 [+0.1805, +0.2312]
+  S: both scans +0.2426 [+0.2136, +0.2637]; one scan +0.2232 [+0.1939, +0.2448]
+  T: both scans +0.2108 [+0.1832, +0.2298]; one scan +0.1950 [+0.1680, +0.2134]
+  n42: both scans +0.3324 [+0.3069, +0.3514]; one scan +0.3070 [+0.2814, +0.3263]
+  n1: both scans +0.3276 [+0.3000, +0.3492]; one scan +0.3022 [+0.2748, +0.3231]
+  n2: both scans +0.3299 [+0.3042, +0.3487]; one scan +0.3067 [+0.2815, +0.3250]
+  d42: both scans +0.2763 [+0.2450, +0.2974]; one scan +0.2706 [+0.2395, +0.2902]
+  d1: both scans +0.2588 [+0.2284, +0.2791]; one scan +0.2591 [+0.2289, +0.2785]
+  d2: both scans +0.2720 [+0.2420, +0.2933]; one scan +0.2707 [+0.2407, +0.2912]
+  R42: both scans +0.3193 [+0.2928, +0.3381]; one scan +0.3046 [+0.2783, +0.3228]
+  R1: both scans +0.3160 [+0.2906, +0.3339]; one scan +0.3011 [+0.2755, +0.3194]
+  R2: both scans +0.3119 [+0.2841, +0.3322]; one scan +0.2977 [+0.2701, +0.3180]
+  P42+S: both scans +0.2571 [+0.2291, +0.2766]; one scan +0.2395 [+0.2115, +0.2586]
+  P42+T: both scans +0.2440 [+0.2183, +0.2616]; one scan +0.2283 [+0.2017, +0.2453]
+  P42+P1: both scans +0.2401 [+0.2135, +0.2584]; one scan +0.2272 [+0.2003, +0.2458]
+  P42+P2: both scans +0.2376 [+0.2105, +0.2573]; one scan +0.2239 [+0.1965, +0.2433]
+  P1+P2: both scans +0.2342 [+0.2065, +0.2545]; one scan +0.2212 [+0.1931, +0.2417]
+  P1+S: both scans +0.2537 [+0.2245, +0.2750]; one scan +0.2368 [+0.2073, +0.2582]
+  P1+T: both scans +0.2416 [+0.2148, +0.2604]; one scan +0.2262 [+0.1987, +0.2451]
+  P2+S: both scans +0.2520 [+0.2229, +0.2739]; one scan +0.2337 [+0.2045, +0.2545]
+  P2+T: both scans +0.2364 [+0.2079, +0.2565]; one scan +0.2207 [+0.1924, +0.2401]
+  R42+n42: both scans +0.3522 [+0.3260, +0.3715]; one scan +0.3346 [+0.3088, +0.3534]
+  R42+d42: both scans +0.3286 [+0.3017, +0.3465]; one scan +0.3137 [+0.2868, +0.3315]
+  R1+n1: both scans +0.3452 [+0.3189, +0.3646]; one scan +0.3289 [+0.3024, +0.3482]
+  R1+d1: both scans +0.3209 [+0.2947, +0.3388]; one scan +0.3084 [+0.2815, +0.3261]
+  R2+n2: both scans +0.3452 [+0.3198, +0.3651]; one scan +0.3290 [+0.3026, +0.3490]
+  R2+d2: both scans +0.3230 [+0.2954, +0.3433]; one scan +0.3097 [+0.2818, +0.3297]
+C (272 people, chance 0.031); outside = fit 1, everybody outside the 272, unseen = fit 2, only people the networks never saw
+  found, T1 to FLAIR, whole: +0.9783 [+0.9717, +0.9847]; seeds 0.980 0.977 0.978
+    parcels g00 0.983 g01 0.978 g02 1.000 g03 0.946 g04 0.993 g05 0.931 g06 0.988 g07 0.973 g08 0.977 g09 0.989 g10 0.982 g11 0.987 g12 0.979 g13 0.966 g14 0.994 g15 0.989
+  found, T1 to FLAIR, outside: +0.9148 [+0.9012, +0.9275]; seeds 0.912 0.913 0.919
+    parcels g00 0.952 g01 0.933 g02 0.958 g03 0.790 g04 0.963 g05 0.811 g06 0.940 g07 0.939 g08 0.876 g09 0.935 g10 0.940 g11 0.950 g12 0.881 g13 0.919 g14 0.917 g15 0.931
+  found, T1 to FLAIR, unseen: +0.9265 [+0.9140, +0.9384]; seeds 0.927 0.926 0.926
+    parcels g00 0.958 g01 0.947 g02 0.964 g03 0.814 g04 0.983 g05 0.844 g06 0.953 g07 0.955 g08 0.902 g09 0.939 g10 0.934 g11 0.944 g12 0.885 g13 0.930 g14 0.939 g15 0.934
+  found, FLAIR to T1, whole: +0.9781 [+0.9706, +0.9846]; seeds 0.978 0.978 0.978
+    parcels g00 0.980 g01 0.971 g02 0.996 g03 0.940 g04 0.999 g05 0.946 g06 0.991 g07 0.979 g08 0.973 g09 0.988 g10 0.988 g11 0.984 g12 0.985 g13 0.953 g14 0.991 g15 0.984
+  found, FLAIR to T1, outside: +0.9131 [+0.8994, +0.9259]; seeds 0.913 0.910 0.916
+    parcels g00 0.962 g01 0.929 g02 0.952 g03 0.792 g04 0.968 g05 0.820 g06 0.940 g07 0.939 g08 0.875 g09 0.931 g10 0.934 g11 0.947 g12 0.874 g13 0.909 g14 0.925 g15 0.913
+  found, FLAIR to T1, unseen: +0.9254 [+0.9134, +0.9367]; seeds 0.923 0.926 0.927
+    parcels g00 0.952 g01 0.956 g02 0.962 g03 0.793 g04 0.975 g05 0.837 g06 0.947 g07 0.955 g08 0.896 g09 0.950 g10 0.935 g11 0.950 g12 0.896 g13 0.922 g14 0.949 g15 0.933
+  leftover less whole, T1 to FLAIR, outside: -0.0636 [-0.0725, -0.0548]
+  told by the other 15, outside: 0.356 (T1 0.355, FLAIR 0.358); seeds 0.359 0.357 0.353
+    parcels g00 0.307 g01 0.239 g02 0.430 g03 0.418 g04 0.342 g05 0.379 g06 0.406 g07 0.303 g08 0.399 g09 0.377 g10 0.389 g11 0.327 g12 0.420 g13 0.251 g14 0.379 g15 0.338
+  leftover less whole, T1 to FLAIR, unseen: -0.0518 [-0.0591, -0.0443]
+  told by the other 15, unseen: 0.265 (T1 0.262, FLAIR 0.268); seeds 0.268 0.265 0.261
+    parcels g00 0.228 g01 0.170 g02 0.335 g03 0.316 g04 0.258 g05 0.286 g06 0.310 g07 0.235 g08 0.285 g09 0.268 g10 0.301 g11 0.238 g12 0.319 g13 0.181 g14 0.265 g15 0.244

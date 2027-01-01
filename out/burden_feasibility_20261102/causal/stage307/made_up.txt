@@ -1,0 +1,32 @@
+
+Made-up codes: loses two
+  brain      own part fixed 0.97, random 0.97; lower by +0.001 [-0.009, +0.010]
+  ventricle  own part fixed 0.79, random 0.76; lower by +0.024 [-0.003, +0.049]
+  burden     own part fixed 0.59, random 0.58; lower by +0.013 [-0.005, +0.030]  (not in the rule)
+  thickness  own part fixed 0.77, random 0.61; lower by +0.167 [+0.148, +0.186]  HELD LESS
+  temporal   own part fixed 0.85, random 0.82; lower by +0.032 [+0.017, +0.047]
+  lr         own part fixed 0.95, random 0.93; lower by +0.018 [+0.003, +0.032]
+  sulcal     own part fixed 0.81, random 0.43; lower by +0.379 [+0.360, +0.396]  HELD LESS
+R1: several: thickness, sulcal
+R2: bias random 0.076, fixed 0.039; G = +0.037 [+0.031, +0.044]: passes
+R3: price 0.621, unread share random 0.124, fixed 0.061; predicted +0.039 [+0.034, +0.044]; observed minus predicted -0.002 [-0.007, +0.002]: passes
+R4: with thickness, sulcal given, bias random 0.024, fixed 0.023; G = +0.001 [-0.004, +0.005]: passes
+Verdict: THE SHORTCUT COSTS, AND THE RULE PRICES IT (several)
+
+Made-up codes: loses two, unread share wrong by .04 of bias
+R3: price 0.621, unread share random 0.188, fixed 0.061; predicted +0.079 [+0.074, +0.084]; observed minus predicted -0.042 [-0.047, -0.037]: costs less than the rule
+
+Made-up codes: alike
+  brain      own part fixed 0.97, random 0.96; lower by +0.005 [-0.007, +0.018]
+  ventricle  own part fixed 0.79, random 0.78; lower by +0.009 [-0.020, +0.037]
+  burden     own part fixed 0.59, random 0.59; lower by +0.006 [-0.017, +0.029]  (not in the rule)
+  thickness  own part fixed 0.77, random 0.74; lower by +0.033 [+0.001, +0.075]
+  temporal   own part fixed 0.85, random 0.85; lower by -0.001 [-0.016, +0.014]
+  lr         own part fixed 0.95, random 0.93; lower by +0.017 [+0.000, +0.034]
+  sulcal     own part fixed 0.81, random 0.80; lower by +0.012 [-0.003, +0.028]
+R1: none
+R2: bias random 0.040, fixed 0.039; G = +0.001 [-0.004, +0.007]: does not pass
+R3: price 0.621, unread share random 0.066, fixed 0.061; predicted +0.003 [-0.001, +0.008]; observed minus predicted -0.002 [-0.006, +0.002]: passes
+Verdict: NO CLEAR COST
+
+gate 5: passes (101 s)

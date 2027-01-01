@@ -1,0 +1,1 @@
+rules frozen 2026-12-29 08:02:50 GMT, before any code

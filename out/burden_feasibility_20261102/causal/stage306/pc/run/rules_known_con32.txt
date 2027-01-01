@@ -1,0 +1,21 @@
+Stage 306, set known_con32: 5 autoencoder codes of 32 units a scan (known case: contrastive codes placed as if autoencoders)
+
+Gate T, trained enough: no training reports for this set
+Gate R, the reader copes: passes. Burden read with a contrastive code beside: lowest 0.71
+Gate S, the adjustment copes: passes. Average bias with the true factors added: -0.001
+Gate P, the scorer repeats: FAILS (largest difference 8.1e-04)
+
+Rule 1, lesion burden's own part, both scans: 0.70, 0.72, 0.73, 0.72, 0.74: HOLDS IT
+Rule 2, average bias, both scans: 0.047 against 0.067, gap -0.020 [-0.033, -0.007]: CAUGHT UP
+Rule 3, one study's error, 250 people: 0.205 against 0.199, ratio 1.03 [0.96, 1.10]: AS EASY
+Rule 4, one scan: T1 0.062 against 0.081, gap -0.019 [-0.034, -0.002] (caught up); FLAIR 0.058 against 0.078, gap -0.020 [-0.035, -0.004] (caught up): THE ONE-SCAN LEAD IS GONE
+
+READING: NOT READ: the scorer does not repeat (gate P)
+
+Described, no rule
+  own parts, both scans (better reader, median): brain 0.98, ventricle 0.91, burden 0.72, thickness 0.89, temporal 0.94, left-right 0.95, sulcal 0.87; codes with no own-part direction below .40 (kernel): 5 of 5
+  own parts, T1 (better reader, median): brain 0.98, ventricle 0.88, burden 0.69, thickness 0.84, temporal 0.92, left-right 0.94, sulcal 0.80; codes with no own-part direction below .40 (kernel): 5 of 5
+  own parts, FLAIR (better reader, median): brain 0.98, ventricle 0.85, burden 0.69, thickness 0.86, temporal 0.91, left-right 0.94, sulcal 0.82; codes with no own-part direction below .40 (kernel): 5 of 5
+  one study's error, 1,000 people: 0.134 against 0.145; graph F1, 50 studies: 0.893 against 0.898; spread the other scan's code predicts: 0.94 against 0.98
+  contrastive 32: average bias 0.047, gap -0.020 [-0.033, -0.007]; one study's error 0.205, ratio 1.03; spread the other scan predicts 0.94
+  contrastive 128, simpler network: average bias 0.024, gap -0.043 [-0.054, -0.032]; one study's error 0.182, ratio 0.91; spread the other scan predicts 0.98

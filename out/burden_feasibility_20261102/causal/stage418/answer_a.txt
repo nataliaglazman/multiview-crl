@@ -1,0 +1,13 @@
+people 1121+431; largest gap to stage 409 0.0000; shuffled .05 or more: none
+ATTEMPT A, 512 loudest patterns of the equal-spread scans: IN PART; T1 0.345, FLAIR 0.854
+HELPS? HELPS: T1 +0.318 [+0.282, +0.352]; FLAIR (described) +0.327 [+0.295, +0.368]
+spread under the spots, t1: {"voxels under spots": 2775, "of them brain": 2775, "brain voxels": 181970, "mean spread under spots": 0.21553432729649669, "median spread of the brain": 0.6482229736032807, "ratio": 0.33250029090824224, "share of brain voxels with less spread than the mean under the spots": 0.020360498983348903}
+spread under the spots, flair: {"voxels under spots": 2779, "of them brain": 2779, "brain voxels": 189561, "mean spread under spots": 0.3002345438318384, "median spread of the brain": 0.692741886245659, "ratio": 0.43340030362386617, "share of brain voxels with less spread than the mean under the spots": 0.05104953023037439}
+as drawn patterns512: T1 0.027, FLAIR 0.526 | training people's fit 0.018, 0.487 | edge [0.0, 0.0, 0.0, 0.6], [0.0, 0.0, 1.0, 0.0]
+as drawn scan, not standardised: T1 0.067, FLAIR 0.589 | training people's fit -0.005, 0.572 | edge [0.0, 0.0, 0.0, 1.0], [1.0, 0.0, 0.0, 0.8]
+equal, no cut patterns512: T1 0.338, FLAIR 0.852 | training people's fit 0.306, 0.824 | edge [0.0, 0.0, 0.0, 0.6], [0.0, 0.0, 0.8, 0.0]
+equal pairs512: T1 0.388, FLAIR 0.841 | training people's fit 0.401, 0.771 | edge [0.0, 0.0, 0.0, 0.6], [0.0, 0.0, 0.6, 0.0]
+equal patterns128: T1 0.046, FLAIR 0.851 | training people's fit 0.043, 0.812 | edge [0.0, 0.0, 0.0, 1.0], [0.0, 0.0, 1.0, 0.0]
+equal patterns256: T1 0.200, FLAIR 0.872 | training people's fit 0.174, 0.832 | edge [0.0, 0.0, 0.0, 1.0], [0.0, 0.0, 0.8, 0.0]
+equal patterns512: T1 0.345, FLAIR 0.854 | training people's fit 0.310, 0.844 | edge [0.0, 0.0, 0.0, 0.6], [0.0, 0.0, 0.8, 0.0]
+equal patterns64: T1 -0.001, FLAIR 0.809 | training people's fit -0.006, 0.768 | edge [0.0, 0.0, 0.0, 1.0], [0.0, 0.0, 0.0, 0.0]

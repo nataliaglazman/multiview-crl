@@ -1,0 +1,11 @@
+gate 1: passes. 45 files, the same 1000 people in the same order, sulcal width is factor 7 of 7
+gate 3: passes. 100 studies; largest departures: on is the simulator's own study 2e-15, the six other weights 3e-15, sulcal width's weight when off 1e-15, the true effect minus 1 9e-16; sulcal width's weight when on is 0.21 or more
+gate 4: passes. the true factors in place of a code
+  on  bias: none +1.1517, tabular +0.6169, six +0.0701, seven -0.0058; leaving sulcal width out adds +0.0759 [+0.0665, +0.0862]
+  off bias: none +1.0829, tabular +0.5395, six -0.0081, seven -0.0078; leaving sulcal width out adds -0.0004 [-0.0030, +0.0023]
+gate 2: passes. sulcal width's own part in the 20 S1 codes: highest -0.051 (bar below .40), largest gap to stage 279 3.9e-12 over 40 readings
+  s1_c8    sulcal width, T1 / FLAIR: own part -0.087 / -0.084, unread share of the whole 0.719 / 0.719
+  s1_c10   sulcal width, T1 / FLAIR: own part -0.096 / -0.096, unread share of the whole 0.728 / 0.725
+  main_c8  sulcal width, T1 / FLAIR: own part +0.720 / +0.763, unread share of the whole 0.198 / 0.166
+  main_c10 sulcal width, T1 / FLAIR: own part +0.785 / +0.826, unread share of the whole 0.151 / 0.118
+  the six other true factors leave 0.655 of sulcal width unpredicted; all four gates pass: True

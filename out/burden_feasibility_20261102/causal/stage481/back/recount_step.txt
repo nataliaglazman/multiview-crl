@@ -1,0 +1,5 @@
+1a: +0.0361 [+0.0262, +0.0469] READS MORE; the first program +0.0361 [+0.0262, +0.0469] READS MORE
+1b: -0.0053 [-0.0120, +0.0024] CAN'T TELL; the first program -0.0053 [-0.0120, +0.0024] CAN'T TELL
+words: {'1a': 'READS MORE', '1b': "CAN'T TELL"}
+largest distance, one value 6.3e-09, differences and intervals 8.6e-14
+RECOUNT AGREES

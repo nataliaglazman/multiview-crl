@@ -1,0 +1,26 @@
+IT HOLDS AT 1 MM, THE 2 MM NETWORK STAYS
+1a. agreement, answers at 1 mm minus the usual 1 mm network: KEPT, +0.002 [-0.011, +0.016] (-0.005, +0.013, -0.002)
+1b. reading, the same: READS MORE, +0.047 [+0.034, +0.062] (+0.040, +0.058, +0.044)
+2. reading, answers at 1 mm minus answers at 2 mm, at the same agreement: NOT MORE, +0.011 [+0.006, +0.015] (+0.008, +0.012, +0.012)
+
+mean over copies 42, 1, 2
+network | agreement | number by number | 64 directions | reading, both scans | T1 | FLAIR | own parts | faintest third | reader swapped T1 to FLAIR, FLAIR to T1 | count | protocol told from T1, FLAIR
+new network's answers, 1 mm | 0.641 | 0.858 | 0.606 | 0.316 | 0.318 | 0.284 | 0.141 | 0.095 | 0.281, 0.307 | 147.6 | 0.48, 0.35
+new network's code, 1 mm | 0.507 | 0.803 | 0.620 | 0.331 | 0.327 | 0.294 | 0.158 | 0.118 | 0.291, 0.316 | 171.1 | 0.54, 0.41
+usual contrastive, 1 mm | 0.639 | 0.841 | 0.568 | 0.269 | 0.269 | 0.264 | 0.114 | 0.075 | 0.254, 0.264 | 93.4 | 0.43, 0.33
+new network's answers, 2 mm | 0.641 | 0.859 | 0.605 | 0.306 | 0.306 | 0.273 | 0.136 | 0.091 | 0.270, 0.295 | 125.1 | nan, nan
+the numbers asked for at 1 mm, no network | 0.651 | 0.867 | 0.622 | 0.318 | 0.322 | 0.287 | 0.143 | 0.097 | nan, nan | 157.5 | nan, nan
+
+at the same agreement
+new network's answers, 1 mm minus new network's answers, 2 mm: read +0.011 [+0.006, +0.015] (+0.008, +0.012, +0.012); own +0.005 [+0.002, +0.008] (+0.005, +0.005, +0.005); faint +0.004 [-0.001, +0.009] (+0.004, +0.004, +0.005)
+new network's answers, 1 mm minus the numbers asked for at 1 mm, no network: read -0.003 [-0.006, -0.000] (-0.004, -0.003, -0.003); own -0.003 [-0.005, -0.001] (-0.003, -0.003, -0.003); faint -0.004 [-0.007, -0.001] (-0.004, -0.004, -0.004)
+
+as they are
+new network's answers, 1 mm minus usual contrastive, 1 mm: agree +0.002 [-0.011, +0.016] (-0.005, +0.013, -0.002); read +0.047 [+0.034, +0.062] (+0.040, +0.058, +0.044); own +0.027 [+0.019, +0.033] (+0.026, +0.027, +0.027); faint +0.020 [+0.010, +0.030] (+0.022, +0.019, +0.019)
+new network's answers, 1 mm minus new network's answers, 2 mm: agree +0.000 [-0.004, +0.004] (-0.002, +0.002, +0.000); read +0.011 [+0.007, +0.015] (+0.009, +0.011, +0.012); own +0.005 [+0.002, +0.008] (+0.005, +0.005, +0.005); faint +0.004 [-0.000, +0.009] (+0.004, +0.004, +0.005)
+new network's answers, 1 mm minus the numbers asked for at 1 mm, no network: agree -0.010 [-0.014, -0.005] (-0.012, -0.010, -0.008); read -0.002 [-0.005, +0.001] (-0.002, -0.001, -0.001); own -0.002 [-0.004, +0.000] (-0.002, -0.002, -0.001); faint -0.002 [-0.005, +0.000] (-0.002, -0.003, -0.003)
+new network's code, 1 mm minus new network's answers, 1 mm: agree -0.134 [-0.140, -0.128] (-0.135, -0.135, -0.133); read +0.014 [+0.009, +0.021] (+0.014, +0.015, +0.014); own +0.017 [+0.014, +0.020] (+0.016, +0.018, +0.017); faint +0.023 [+0.019, +0.028] (+0.022, +0.023, +0.025)
+
+gate 2, how far apart: seed 42 0.0001, seed 1 0.0001, seed 2 0.0002
+gate 3: {"plain1": 0.0, "said": 0.0, "D": 0.0}
+right scan found among all held-out people, new and usual 1 mm network: seed 42 1.000 and 1.000, seed 1 1.000 and 1.000, seed 2 1.000 and 1.000

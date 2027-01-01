@@ -1,0 +1,13 @@
+Stage 327 rules
+gate 1 codes as stage 319's: largest difference 1.1e-06 (at most 0.01): passes
+gate 2 anatomy as stage 319's: largest difference 0.0000 (at most 0.005): passes
+gate 3 change slopes as stage 319's: largest difference 0.0000 (at most 0.02): passes
+gate 4 new people's first visits prepared again: lowest correlation 0.983 (at least 0.9): passes
+near the stops, S F (untrained): L 0.217 0.207 (0.071); K 0.328 0.307 (0.160); C 0.592 0.503 (0.337); C, new people 0.480 0.416 (0.281)
+A, change slope, F minus S: new people -0.064 [-0.115, -0.014], seeds -0.060, -0.090, -0.044
+   stage 319's people -0.103 [-0.147, -0.060], seeds -0.129, -0.100, -0.080; same scanner -0.077 [-0.111, -0.043], seeds -0.091, -0.086, -0.053
+B, extra loss of what changes at equal strength: -0.007 [-0.011, -0.002], seeds -0.009, -0.005, -0.006
+   what lasts, F minus S -0.010 [-0.022, +0.001], seeds -0.009, -0.013, -0.009; what changes -0.021 [-0.031, -0.011], seeds -0.024, -0.022, -0.017
+less training? S reads what lasts as well as F from step 3000, 2750, 1750; there, F minus S: C -0.060 [-0.098, -0.022], seeds -0.079, -0.069, -0.032; K -0.011 [-0.016, -0.005], seeds -0.013, -0.011, -0.007
+VERDICT A: the fall is there in the new people too
+VERDICT B: F loses a little more of what changes, too little to be the main reason

@@ -1,0 +1,19 @@
+The pilot (five whole-brain codes; the strength stays if at most 1 holds sulcal width's own part):
+   true rate 0.05: stays in 98%; true rate 0.10: stays in 92%; true rate 0.20: stays in 74%; true rate 0.30: stays in 53%; true rate 0.50: stays in 19%; true rate 0.70: stays in 3%
+'Lost' (each whole-brain arm at most 2 of 10) at a true rate in both arms:
+   0.00: 100%; 0.05: 98%; 0.10: 86%; 0.20: 46%; 0.30: 15%; 0.50: 0%
+No difference: 'lost' and yet 'given back', when every arm holds it at the same true rate:
+   0.05: 0.01%; 0.10: 0.08%; 0.15: 0.30%; 0.20: 0.62%; 0.25: 0.86%; 0.30: 0.90%; 0.35: 0.73%; 0.40: 0.48%; 0.50: 0.11%
+   the largest over all rates: 0.91%
+The regions' word (given back / in some seeds / not given back) when one kind of batches holds it at the first rate and the other at the second:
+   0.00 and 0.00: 0% / 0% / 100%
+   0.10 and 0.10: 0% / 7% / 93%
+   0.30 and 0.00: 3% / 39% / 58%
+   0.50 and 0.00: 20% / 61% / 20%
+   0.70 and 0.00: 58% / 39% / 3%
+   0.80 and 0.00: 80% / 19% / 1%
+   0.90 and 0.00: 96% / 4% / 0%
+   0.95 and 0.00: 99% / 1% / 0%
+   0.70 and 0.70: 81% / 19% / 0%
+If either of two regions is enough, each learning it at rate q on its own, a joined code holds it at 1 - (1 - q)^2:
+   q 0.30 -> 0.51; q 0.50 -> 0.75; q 0.70 -> 0.91

@@ -1,0 +1,41 @@
+Stage 294: does R_stop's lead on labels come from content ae512 lacks, or from its layout? (rules: causal/stage294/NOTES.md)
+
+Gates: R passes, T passes, P passes, N passes, S passes
+  R: 665 features, worst |difference| from stage 281 6.7e-16; M_R 0.1563, M_A 0.1361 (stage 281: .1563, .1361)
+  T: steps {'42': 8000, '1': 16000, '2': 8000}; P: folds True, S + U - z 8.9e-16
+Null check N: c_A 3.0, q 0.1; layout worlds 10 of 10 layout, 0 content (passes True); content worlds 10 of 10 content, 0 layout (passes True)
+
+Rule A (the 506 FreeSurfer features)
+  M: R_stop .1563, ae512 .1361, shared part .1345
+  L (R_stop's lead) +.0202 [+.0111, +.0288]
+  d (S against the midpoint) -.0117 [-.0151, -.0083]; seeds -.0134, -.0069, -.0138
+  phi (the share of the lead S keeps) -.08 [-.57, .13]
+  Reading: **content: R_stop's lead needs content ae512 lacks**
+
+Described
+  M R_stop: .1563 [.1360, .1664]; seeds .1574, .1516, .1593
+  M ae512: .1361 [.1189, .1455]; seeds .1351, .1356, .1378
+  M shared part (S): .1345 [.1176, .1428]; seeds .1328, .1367, .1347
+  M extra part (U): -.0016 [-.0090, -.0023]; seeds -.0018, -.0020, -.0007
+  M ae512 projected (S_AA): .1324 [.1154, .1413]; seeds .1332, .1297, .1344
+  S - R (what dropping U costs): -.0218 [-.0273, -.0154]
+  S_AA - A (projection alone): -.0037 [-.0049, -.0026]
+  S - S_AA: +.0021 [-.0028, +.0072]
+  FreeSurfer whole: L +.0314, d -.0164 [-.0213, -.0114], phi -.02
+  FreeSurfer own: L +.0090, d -.0069 [-.0099, -.0034], phi -.27
+  clinical labels (in the rules): L +.0360 [+.0249, +.0466], d -.0197 [-.0257, -.0139], phi -.05; seeds -.0178, -.0216, -.0205
+  U alone: FreeSurfer -.0016 [-.0090, -.0023], clinical .0109 [+.0012, +.0128]; features where U reads at least .10: 0
+  By family (mean read: ae512, S, R_stop, U; S's share of the lead):
+    FreeSurfer whole (253): .203, .202, .235, .000; phi -.02
+    FreeSurfer own parts (253): .069, .067, .078, -.003; phi -.27
+    cognition and diagnosis (12): .160, .160, .201, .012; phi .01
+    prognosis (3): .005, .009, .007, -.015; phi 1.81
+    fluids and PET (13): .078, .093, .104, .002; phi .58
+    white matter (101): .232, .228, .276, .015; phi -.10
+    vascular and person (12): .109, .110, .117, .001; phi .09
+    hippocampal subfields (14): .121, .117, .138, -.001; phi -.24
+  S's held-out R² of z (per seed and view): s42_T1 .804, s42_FLAIR .795, s1_T1 .743, s1_FLAIR .744, s2_T1 .812, s2_FLAIR .805
+  S_AA's: s42_T1 .902, s42_FLAIR .932, s1_T1 .903, s1_FLAIR .918, s2_T1 .903, s2_FLAIR .918
+  Largest S above ae512: RightInferiorParietal vol +.044; RightVentralDC +.044; RightInferiorParietal area +.043; RightHippocampus +.041; LeftCorticalWM +.041
+  Largest R_stop above S: WMHypoIntensities +.221; FourthVentricle +.216; FourthVentricle +.209; WMHypoIntensities +.189; md_pcr_r +.177
+  Shares over FreeSurfer features: S > ae512 .47, R_stop > ae512 .69; where R_stop leads, S above the midpoint .20

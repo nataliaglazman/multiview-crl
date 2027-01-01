@@ -1,0 +1,60 @@
+Stage 302, the test on rung A (kernel readout, 1,000 test subjects; a read is the lower of the two views; held = 0.4 or more)
+
+gate bank: passes (rung A's bank gates B0-B3 and S pass; the spot's own part from the cube 0.83, brain 0.95)
+gate pilot: passes (the pilot held the spot in 0 of 5 codes)
+gate M: passes (gate M rung a cube: passes)
+gate C: passes (warm.py cee2a4d38d02; 30 of 30 runs' arguments are stage 277's E10 command but for the bank, width, seed, neighbours and kept checkpoints)
+gate T: passes (30 of 30 runs end in DONE after step 20000)
+gate G: passes (stage 277's E10 codes read complete in 10 of 10)
+
+== W, whole brain, 11 units, 31-neighbour batches: the spot's own part held in 0 of 10: not learned (complete by stage 96's rule: 0)
+   median read  brain 0.98 ventr 0.93 burde 0.64 spot -0.09 thick 0.87 tempo 0.94 lr 0.94 sulca 0.89
+   codes holding brain 10 ventr 10 burde 10 spot 0 thick 10 tempo 10 lr 10 sulca 10
+   the spot, each code: -0.10 -0.09 -0.09 -0.09 -0.09 -0.09 -0.08 -0.08 -0.08 -0.08
+   untrained    brain 0.85 ventr 0.08 burde -0.07 spot -0.07 thick 0.12 tempo 0.18 lr 0.70 sulca 0.05
+== Rn, the cube only, 8 units, 31-neighbour batches: the spot's own part held in 0 of 10: not learned (complete by stage 96's rule: 0)
+   median read  brain 0.97 ventr 0.91 burde -0.04 spot -0.01 thick 0.36 tempo 0.12 lr 0.93 sulca 0.46
+   codes holding brain 10 ventr 10 burde 0 spot 0 thick 2 tempo 0 lr 10 sulca 9
+   the spot, each code: -0.03 -0.02 -0.02 -0.02 -0.01 -0.01 0.00 0.01 0.01 0.01
+   untrained    brain 0.82 ventr 0.35 burde -0.04 spot -0.02 thick 0.05 tempo -0.03 lr 0.61 sulca 0.03
+   control: the loss halved in 10 of 10 runs, brain held in 10: passes
+== Rr, the cube only, 8 units, random batches: the spot's own part held in 7 of 10: learned in some seeds (complete by stage 96's rule: 0)
+   median read  brain 0.90 ventr 0.85 burde -0.06 spot 0.53 thick 0.18 tempo 0.08 lr 0.85 sulca 0.38
+   codes holding brain 10 ventr 10 burde 0 spot 7 thick 0 tempo 0 lr 10 sulca 1
+   the spot, each code: 0.25 0.31 0.34 0.48 0.52 0.54 0.58 0.58 0.63 0.68
+   untrained    brain 0.82 ventr 0.35 burde -0.04 spot -0.02 thick 0.05 tempo -0.03 lr 0.61 sulca 0.03
+   control: the loss halved in 10 of 10 runs, brain held in 10: passes
+
+R2, rn against W: p = 1.0000: does not pass
+R2, rr against W: p = 0.0015: passes
+R3 (the region arm: rr): repaired
+   Controls             mean ATE     bias      MAE    clipped
+   on   none             2.14568  1.14568  1.14568        NA
+   on   tabular          1.61340  0.61340  0.61340   0.00002
+   on   seven            1.06049  0.06049  0.09158   0.00048
+   on   eight            0.99325 -0.00675  0.07033   0.00065
+   O_on +0.067245 [+0.059110, +0.075705]
+   off  none             2.09342  1.09342  1.09342        NA
+   off  tabular          1.55438  0.55438  0.55438   0.00002
+   off  seven            0.99060 -0.00940  0.06327   0.00062
+   off  eight            0.99000 -0.01000  0.06550   0.00073
+   O_off +0.000594 [-0.001929, +0.003158]
+   Sensitivity passes
+   T1: bias with the spot on: W alone +0.0925, joined +0.0490, shuffled join +0.0958, W with the true spot +0.0258; off: +0.0241, +0.0218, +0.0272, +0.0244
+      joined   C_on +0.0435 [+0.0358, +0.0511]; C_off +0.0023 [-0.0014, +0.0059]; D +0.0412 [+0.0342, +0.0485]
+      shuffled C_on -0.0033 [-0.0071, +0.0006]; C_off -0.0031 [-0.0067, +0.0006]; D -0.0002 [-0.0026, +0.0022]
+      given    C_on +0.0667 [+0.0595, +0.0741]; C_off -0.0003 [-0.0023, +0.0018]; D +0.0670 [+0.0597, +0.0747]
+   FLAIR: bias with the spot on: W alone +0.0936, joined +0.0500, shuffled join +0.0970, W with the true spot +0.0281; off: +0.0263, +0.0255, +0.0292, +0.0261
+      joined   C_on +0.0435 [+0.0359, +0.0510]; C_off +0.0008 [-0.0032, +0.0047]; D +0.0427 [+0.0356, +0.0500]
+      shuffled C_on -0.0035 [-0.0073, +0.0004]; C_off -0.0029 [-0.0065, +0.0007]; D -0.0006 [-0.0031, +0.0019]
+      given    C_on +0.0654 [+0.0583, +0.0727]; C_off +0.0002 [-0.0018, +0.0023]; D +0.0652 [+0.0579, +0.0728]
+R4, THE READING: the region learns it more often than the whole-brain code with spare units (R3: repaired)
+
+Described, no verdict:
+   w, the spot's value: median read 0.27, codes at .40 or more 0
+   rn, the spot's value: median read 0.34, codes at .40 or more 0
+   rr, the spot's value: median read 0.72, codes at .40 or more 10
+   W joined with rn's code: codes 10, complete alone 0, complete joined 0, the spot held alone 0, the spot held joined 0
+   rn with the true brain value beside it: codes 10, the spot's own part held 0, median read 0.11
+   W joined with rr's code: codes 10, complete alone 0, complete joined 10, the spot held alone 0, the spot held joined 10
+   rr with the true brain value beside it: codes 10, the spot's own part held 10, median read 0.61

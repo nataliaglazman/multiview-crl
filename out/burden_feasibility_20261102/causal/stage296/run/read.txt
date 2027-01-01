@@ -1,0 +1,38 @@
+Stage 296 (kernel readout, 1,000 test subjects; a read is the lower of the two views; held = .40 or more)
+
+gate C: passes (warm.py cee2a4d38d02; 40 of 40 runs' arguments are stage 277's E10 command but for the bank, width, seed, neighbours and kept checkpoints)
+gate T: passes (40 runs end in DONE after step 20000)
+gate G: passes (stage 277's E10 codes read complete in 10 of 10)
+gate S: passes (the supervised reader finds the spot in the masked bank at 0.77)
+gate M: passes (gate M g09: passes)
+
+== W9, whole brain, 9 units: the spot's own part held in 2 of 10: not learned (complete by stage 96's rule: 2)
+   median read  brain 0.98 ventr 0.93 burde 0.60 spot -0.07 thick 0.86 tempo 0.94 lr 0.94 sulca 0.88
+   codes holding brain 10 ventr 10 burde 10 spot 2 thick 10 tempo 10 lr 10 sulca 10
+   the spot, each code: -0.09 -0.09 -0.08 -0.08 -0.07 -0.06 -0.06 0.25 0.59 0.61 (at stage 151's line of 0.13: 3)
+   untrained    brain 0.81 ventr 0.08 burde -0.05 spot -0.04 thick 0.09 tempo 0.15 lr 0.64 sulca 0.03
+== W11, whole brain, 11 units: the spot's own part held in 7 of 10: learned in some seeds (complete by stage 96's rule: 7)
+   median read  brain 0.99 ventr 0.93 burde 0.64 spot 0.69 thick 0.87 tempo 0.95 lr 0.95 sulca 0.89
+   codes holding brain 10 ventr 10 burde 10 spot 7 thick 10 tempo 10 lr 10 sulca 10
+   the spot, each code: -0.07 0.18 0.34 0.67 0.68 0.69 0.72 0.76 0.78 0.78 (at stage 151's line of 0.13: 9)
+   untrained    brain 0.85 ventr 0.11 burde -0.07 spot -0.06 thick 0.12 tempo 0.18 lr 0.70 sulca 0.05
+== Rn, g09 only, 8 units, 31-neighbour batches: the spot's own part held in 8 of 10: not trained (complete by stage 96's rule: 0)
+   median read  brain 0.81 ventr 0.52 burde 0.23 spot 0.55 thick -0.03 tempo -0.03 lr 0.19 sulca -0.06
+   codes holding brain 10 ventr 10 burde 0 spot 8 thick 0 tempo 0 lr 0 sulca 0
+   the spot, each code: 0.02 0.40 0.52 0.53 0.54 0.56 0.59 0.60 0.62 0.63 (at stage 151's line of 0.13: 9)
+   untrained    brain 0.66 ventr 0.37 burde 0.02 spot 0.03 thick -0.02 tempo -0.02 lr 0.08 sulca -0.04
+   control: the loss halved in 0 of 10 runs, brain held in 10: FAILS (the arm reads not trained)
+== Rr, g09 only, 8 units, random batches: the spot's own part held in 10 of 10: learned (complete by stage 96's rule: 0)
+   median read  brain 0.81 ventr 0.53 burde 0.31 spot 0.64 thick -0.02 tempo -0.04 lr 0.26 sulca -0.05
+   codes holding brain 10 ventr 10 burde 0 spot 10 thick 0 tempo 0 lr 0 sulca 0
+   the spot, each code: 0.59 0.60 0.61 0.63 0.63 0.64 0.64 0.64 0.65 0.65 (at stage 151's line of 0.13: 10)
+   untrained    brain 0.66 ventr 0.37 burde 0.02 spot 0.03 thick -0.02 tempo -0.02 lr 0.08 sulca -0.04
+   control: the loss halved in 10 of 10 runs, brain held in 10: passes
+
+R2, rn against W11: p = 0.5000: does not pass
+R2, rr against W11: p = 0.1053: does not pass
+R3: not decided
+
+Described, the join (a W9 code with the same seed's region block beside it; stage 96's rule):
+   W9 alone complete in 2 of 10; with rn's block 9; the spot held alone 2, joined 9
+   W9 alone complete in 2 of 10; with rr's block 10; the spot held alone 2, joined 10

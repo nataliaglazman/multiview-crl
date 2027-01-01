@@ -1,0 +1,35 @@
+Stage 385: the autoencoder with the contrastive model's shifts, and both models on 1,000 newly simulated people
+
+Gate, contrastive keeps burden on the new people: 10 of 10 (needs 8): passes
+Gate, AE-shift's loss is finite and falls: passes
+
+AE-shift keeps burden in 0 of 5 runs; the old autoencoder in 0 of 10
+Contrastive minus AE-shift, burden, kernel reader, seeds 66-70 paired: T1 +0.697 [+0.652, +0.739]; FLAIR +0.673 [+0.620, +0.721]
+WORD: THE GAP HOLDS WITH SHIFTS
+This never shows that the loss alone is the reason: similar batches and the prediction loss still differ.
+Beside the word: AE-shift's validation error was still falling by over 5% in the last 4,000 steps (T1 -1.8%, FLAIR 8.6%).
+
+Burden's own part on the new people, R2: mean over runs [lowest, highest]
+  contrastive      T1 linear +0.618 [+0.58, +0.66] | T1 kernel +0.684 [+0.65, +0.71] | FLAIR linear +0.625 [+0.56, +0.68] | FLAIR kernel +0.683 [+0.63, +0.72]
+  old autoencoder  T1 linear -0.004 [-0.01, -0.00] | T1 kernel -0.018 [-0.03, -0.01] | FLAIR linear +0.000 [-0.00, +0.00] | FLAIR kernel +0.001 [-0.02, +0.01]
+  AE-shift         T1 linear -0.004 [-0.01, -0.00] | T1 kernel -0.016 [-0.02, -0.01] | FLAIR linear -0.002 [-0.01, +0.00] | FLAIR kernel +0.009 [-0.00, +0.02]
+
+AE-shift, each run, kernel, T1 / FLAIR: s66 -0.017 / +0.018; s67 -0.017 / +0.003; s68 -0.014 / +0.009; s69 -0.011 / -0.000; s70 -0.020 / +0.017
+
+All seven own parts, kernel reader, mean over runs, T1 / FLAIR
+  contrastive      brain 0.98/0.98  ventricle 0.86/0.81  burden 0.68/0.68  thickness 0.84/0.82  temporal 0.91/0.90  lr 0.91/0.92  sulcal 0.77/0.82
+  old autoencoder  brain 0.96/0.95  ventricle 0.80/0.18  burden -0.02/0.00  thickness 0.38/0.33  temporal 0.66/0.57  lr 0.93/0.92  sulcal 0.12/0.50
+  AE-shift         brain 0.97/0.96  ventricle 0.83/0.25  burden -0.02/0.01  thickness 0.44/0.34  temporal 0.72/0.65  lr 0.95/0.94  sulcal 0.13/0.62
+
+Bias left in the simulated causal test (true effect 1; 200 studies), mean over runs, T1 / FLAIR / both scans
+  contrastive      0.086 / 0.084 / 0.071   (seeds 66-70: 0.084 / 0.082 / 0.069)
+  old autoencoder  0.183 / 0.186 / 0.137   (seeds 66-70: 0.184 / 0.184 / 0.137)
+  AE-shift         0.174 / 0.166 / 0.122   (seeds 66-70: 0.174 / 0.166 / 0.122)
+
+Rebuilding error on the new people, unmoved input, x1e-4, T1 / FLAIR
+  old autoencoder  51.1 / 56.7   (seeds 66-70: 52.6 / 54.4)
+  AE-shift         84.5 / 76.0   (seeds 66-70: 84.5 / 76.0)
+  10 components    63.6 / 62.2
+
+AE-shift's validation error by step, mean of five runs, x1e-4, T1 / FLAIR: 0 1199.5/916.8; 2000 151.5/193.9; 4000 141.4/127.4; 6000 106.1/112.6; 8000 119.3/101.3; 10000 101.7/86.5; 12000 108.1/86.3; 14000 92.3/76.2; 16000 81.2/85.0; 18000 91.6/74.6; 20000 82.6/77.7
+  change over the last 4,000 steps: T1 +1.8%, FLAIR -8.6%

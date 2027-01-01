@@ -1,0 +1,7 @@
+zc equal max 0.0 mean 0.0
+vox equal max 0.0 mean 0.0
+cells equal max 0.0 mean 0.0
+t1_04 equal max 0.0 mean 0.0
+flair equal max 0.0 mean 0.0
+t1_04_res DIFFERS max 0.00390625 mean 7.304269615815429e-07
+flair_res DIFFERS max 0.00390625 mean 6.772518531761307e-07

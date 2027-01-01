@@ -1,0 +1,8 @@
+CHECKED window368.py 9e89f91e16cb job_cut.sh 25554ae35c41 job_train.sh f824756adb68 score368.py aefa7002cd3c job_score.sh e0b7e630f0b6
+27 Dec 2026 09:02 GMT, on this PC (RTX 3090), on made-up scans and codes:
+check368.sh            check 1: with no extra people, this stage's launcher on stage 276's trainer = stage 330's launcher and trainer, bit for bit (weights, evaluations, codes; 30 steps, g09).
+                       check 2: with extra people, regions cut on the fly = stage 276's trainer on scans cut and stored beforehand by other code; the same after a kill and a restart. The extra people do change the result.
+                       Refused: a changed cut file; a run whose name does not say it has extra people. One network: at most 2.3 GB used, 3.4 GB held.
+mock368.sh             job_cut.sh and job_train.sh (g02, g09): no training before the cut; seeds other than 42 refused; the minute limit; killed and continued; a third start changes nothing.
+test_score368.py       the joins, the three shares, the main number worked out a second way, the pass mark, refusals (the saved code reads differently; a file of another region).
+On the cluster (read only): exports and weights at step 20,000 exist for all 16 regions of seeds 42, 1 and 2.

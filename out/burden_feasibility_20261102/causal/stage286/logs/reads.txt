@@ -28,3 +28,13 @@ r275_s169   128 units  kernel last +0.36/+0.37 pair +0.36/+0.37 not complete | o
 fr275_s169  128 units  kernel last -0.15/-0.04 pair -0.14/-0.04 not complete | own parts (weaker view) brain 0.64 ventricle 0.09 burden -0.14 thickness 0.16 temporal 0.19 lr 0.66 sulcal 0.05
 r275_s170   128 units  kernel last +0.24/+0.32 pair +0.24/+0.32 not complete | own parts (weaker view) brain 0.99 ventricle 0.86 burden 0.24 thickness 0.94 temporal 0.95 lr 0.96 sulcal 0.86
 fr275_s170  128 units  kernel last -0.16/-0.11 pair -0.15/-0.10 not complete | own parts (weaker view) brain 0.64 ventricle 0.05 burden -0.15 thickness 0.14 temporal 0.21 lr 0.65 sulcal 0.04
+r285_s166   128 units  kernel last +0.07/+0.08 pair +0.08/+0.09 not complete | own parts (weaker view) brain 0.98 ventricle 0.35 burden 0.10 thickness 0.93 temporal 0.92 lr 0.95 sulcal 0.76
+fr285_s166  128 units  kernel last -0.17/-0.10 pair -0.15/-0.09 not complete | own parts (weaker view) brain 0.64 ventricle 0.16 burden -0.15 thickness 0.12 temporal 0.16 lr 0.68 sulcal 0.03
+r285_s167   128 units  kernel last +0.08/+0.09 pair +0.09/+0.10 not complete | own parts (weaker view) brain 0.98 ventricle 0.30 burden 0.14 thickness 0.92 temporal 0.93 lr 0.95 sulcal 0.77
+fr285_s167  128 units  kernel last -0.11/-0.08 pair -0.09/-0.06 not complete | own parts (weaker view) brain 0.65 ventricle 0.13 burden -0.09 thickness 0.20 temporal 0.20 lr 0.66 sulcal 0.00
+r285_s168   128 units  kernel last +0.12/+0.12 pair +0.13/+0.13 not complete | own parts (weaker view) brain 0.98 ventricle 0.30 burden 0.16 thickness 0.93 temporal 0.92 lr 0.95 sulcal 0.77
+fr285_s168  128 units  kernel last -0.05/-0.07 pair -0.04/-0.07 not complete | own parts (weaker view) brain 0.64 ventricle 0.13 burden -0.07 thickness 0.18 temporal 0.23 lr 0.67 sulcal 0.03
+r285_s169   128 units  kernel last +0.14/+0.12 pair +0.15/+0.13 not complete | own parts (weaker view) brain 0.98 ventricle 0.57 burden 0.13 thickness 0.92 temporal 0.92 lr 0.95 sulcal 0.78
+fr285_s169  128 units  kernel last -0.15/-0.04 pair -0.14/-0.04 not complete | own parts (weaker view) brain 0.64 ventricle 0.09 burden -0.14 thickness 0.16 temporal 0.19 lr 0.66 sulcal 0.05
+r285_s170   128 units  kernel last +0.10/+0.13 pair +0.10/+0.14 not complete | own parts (weaker view) brain 0.98 ventricle 0.29 burden 0.14 thickness 0.93 temporal 0.92 lr 0.95 sulcal 0.78
+fr285_s170  128 units  kernel last -0.16/-0.11 pair -0.15/-0.10 not complete | own parts (weaker view) brain 0.64 ventricle 0.05 burden -0.15 thickness 0.14 temporal 0.21 lr 0.65 sulcal 0.04

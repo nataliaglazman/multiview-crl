@@ -1,0 +1,1 @@
+GPU [ 0.787 -0.011  1.     0.385] in 4.1 s, CPU [ 0.787 -0.011  1.     0.385] in 37.1 s, largest difference 5.0e-15

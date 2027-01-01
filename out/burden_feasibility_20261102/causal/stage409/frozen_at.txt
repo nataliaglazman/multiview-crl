@@ -1,0 +1,1 @@
+second version frozen 2026-12-28 18:50:39 GMT, after two rehearsals on simulated brains (trial2.log), before any ADNI spot was read; the first version is in first/

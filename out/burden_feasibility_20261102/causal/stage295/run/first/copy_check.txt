@@ -1,0 +1,6 @@
+Gate G3, the copy on the A100: passes (5 runs finished under the copy; 5 compared with an earlier log by the cluster's trainer, up to step 9100; pairs that differ: 0; 0 continued from a save)
+   a40_c10_s11: continued 0 times; earlier logs: 167 lines up to step 7400, the same
+   a40_c10_s12: continued 0 times; earlier logs: 175 lines up to step 7750, the same
+   a40_c10_s13: continued 0 times; earlier logs: 197 lines up to step 8700, the same
+   a40_c10_s14: continued 0 times; earlier logs: 206 lines up to step 9100, the same
+   a40_c10_s15: continued 0 times; earlier logs: 205 lines up to step 9050, the same

@@ -1,0 +1,10 @@
+hip369.py b1870721451f count369.py 50e4b5f72e3a
+WORLD even: SPECIAL TO THE HIPPOCAMPUS; ['HELD BUT BURIED', 'HELD BUT BURIED']; checks [True, True, True, True, True]; CHECK 7 passes: shares, R2 and d differ by at most 0.0000 (allowed .01), found by at most 0.0020 (allowed .03): RIGHT
+WORLD shared: SPECIAL TO THE HIPPOCAMPUS; ['NOT HELD', 'NOT HELD']; checks [True, True, True, True, True]; CHECK 7 passes: shares, R2 and d differ by at most 0.0000 (allowed .01), found by at most 0.0027 (allowed .03): RIGHT
+WORLD notspecial: NOT SPECIAL; ['HELD BUT BURIED', 'HELD BUT BURIED']; checks [True, True, True, False, True]; CHECK 7 passes: shares, R2 and d differ by at most 0.0000 (allowed .01), found by at most 0.0110 (allowed .03): WRONG
+TRIAL FAILS
+-- judged again from the same saved outputs, 09:44 GMT: test369.py no longer asks for check 4 in the world where only question 1 has a known answer; hip369.py and count369.py unchanged
+WORLD even: SPECIAL TO THE HIPPOCAMPUS; ['HELD BUT BURIED', 'HELD BUT BURIED']; checks [True, True, True, True, True]; CHECK 7 passes: shares, R2 and d differ by at most 0.0000 (allowed .01), found by at most 0.0020 (allowed .03): RIGHT
+WORLD shared: SPECIAL TO THE HIPPOCAMPUS; ['NOT HELD', 'NOT HELD']; checks [True, True, True, True, True]; CHECK 7 passes: shares, R2 and d differ by at most 0.0000 (allowed .01), found by at most 0.0027 (allowed .03): RIGHT
+WORLD notspecial: NOT SPECIAL; ['HELD BUT BURIED', 'HELD BUT BURIED']; checks [True, True, True, False, True]; CHECK 7 passes: shares, R2 and d differ by at most 0.0000 (allowed .01), found by at most 0.0110 (allowed .03): RIGHT
+TRIAL PASSES

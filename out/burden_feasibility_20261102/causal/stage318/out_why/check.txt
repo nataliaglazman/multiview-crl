@@ -1,0 +1,6 @@
+mean of the 84 measures, both scans (84 measures): shortfall +0.0224 [+0.0135, +0.0280] = noise +0.0212 [+0.0125, +0.0264] + rest +0.0012 [-0.0023, +0.0051]
+  noise minus rest +0.0200 [+0.0091, +0.0264], nine seed pairs +0.0153 to +0.0193: MOSTLY NOISY LEARNING
+lesion load, one scan (1 measure): shortfall +0.0429 [+0.0144, +0.0649] = noise +0.0395 [+0.0099, +0.0608] + rest +0.0034 [-0.0060, +0.0135]
+  noise minus rest +0.0361 [+0.0048, +0.0611], nine seed pairs +0.0214 to +0.0454: MOSTLY NOISY LEARNING
+gate: reads within 8.5e-15, bias with nothing adjusted within 2.2e-16: PASSES
+largest gap to the scorer's own numbers: 5.4e-16: THE SAME

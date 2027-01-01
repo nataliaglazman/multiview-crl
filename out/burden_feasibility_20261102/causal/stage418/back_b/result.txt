@@ -1,0 +1,14 @@
+people 1121+431; gap to the first job 0.00000; shuffled amounts, highest -0.001
+ATTEMPT C, 512 numbers that predict the other scan: HOLDS; T1 0.413, FLAIR 0.839
+against the 512 loudest patterns, t1: +0.068 [+0.049, +0.087]
+against the 512 loudest patterns, flair: -0.015 [-0.023, -0.007]
+predict other 512: T1 0.413, FLAIR 0.839
+predict other 256: T1 0.410, FLAIR 0.813
+predict other 128: T1 0.357, FLAIR 0.738
+predict other 64: T1 0.216, FLAIR 0.151
+predict other, partners shuffled 512: T1 0.324, FLAIR 0.847
+equal patterns512: T1 0.345, FLAIR 0.854
+predict other, from t1: {"penalty step of 0-14": 6, "share of the other scan predicted, leave-one-out": 0.16230242224165048}
+predict other, from flair: {"penalty step of 0-14": 6, "share of the other scan predicted, leave-one-out": 0.20734301809226197}
+predict other, partners shuffled, from t1: {"penalty step of 0-14": 14, "share of the other scan predicted, leave-one-out": -0.0017874290392754233}
+predict other, partners shuffled, from flair: {"penalty step of 0-14": 14, "share of the other scan predicted, leave-one-out": -0.0017889254626481943}

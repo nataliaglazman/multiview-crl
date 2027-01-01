@@ -1,0 +1,23 @@
+people 1121+431; attempt C again, gap 0.00000; shuffled, highest 0.001
+ATTEMPT D1: HOLDS; T1 0.554, FLAIR 0.853; T1 higher than C? YES: +0.141 [+0.120, +0.163]; FLAIR +0.014 [+0.005, +0.024]
+ATTEMPT D2: HOLDS; T1 0.599, FLAIR 0.843; T1 higher than C? YES: +0.186 [+0.170, +0.204]; FLAIR +0.004 [-0.003, +0.010]
+fine alone, loudest 128: T1 0.583, FLAIR 0.913
+fine alone, loudest 256: T1 0.662, FLAIR 0.911
+fine alone, loudest 512: T1 0.696, FLAIR 0.892
+fine alone, loudest 64: T1 0.316, FLAIR 0.906
+fine alone, predict other 128: T1 0.719, FLAIR 0.911
+fine alone, predict other 256: T1 0.731, FLAIR 0.900
+fine alone, predict other 512: T1 0.720, FLAIR 0.891
+fine alone, predict other 64: T1 0.694, FLAIR 0.907
+predict other 128: T1 0.357, FLAIR 0.738
+predict other 256: T1 0.410, FLAIR 0.813
+predict other 512: T1 0.413, FLAIR 0.839
+predict other 64: T1 0.216, FLAIR 0.151
+three levels, loudest 128: T1 0.163, FLAIR 0.842
+three levels, loudest 256: T1 0.381, FLAIR 0.871
+three levels, loudest 512: T1 0.554, FLAIR 0.853
+three levels, loudest 64: T1 0.009, FLAIR 0.734
+three levels, predict other 128: T1 0.492, FLAIR 0.792
+three levels, predict other 256: T1 0.588, FLAIR 0.831
+three levels, predict other 512: T1 0.599, FLAIR 0.843
+three levels, predict other 64: T1 0.302, FLAIR 0.261

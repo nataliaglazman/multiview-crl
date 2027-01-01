@@ -1,0 +1,30 @@
+The twelve scan arrays of this bank (stage 295, sulcal x 0.1) were removed from the PC on 2026-12-22 15:16:39 to make room for the x 0.63 bank
+(the user, 22 Dec: "build and queue the new bank", answering the question that named this removal).
+Full copies, all 25 files equal to these checksums (compared 22 Dec 15:10): Run:ai checkout and CREATE scratch, same folder name.
+Rebuild: causal/stage279/build279.py BANK --workers 6 --amp sulcal=0.1, then residual_bank.py BANK t1_04 flair.
+
+c469387c8eec3c50f014368e5aeaf18d3109b52a0fd3b89cb7bd834dbededa7a  bank279.json
+6bb4e5b58bdabe2257abbae3f4a8f826aa1203ddf0175595ff2e30e130dbd561  basis_flair.npz
+2e7e8e44262f240f1ef098b9c4528b49c7e54af878bc0a258b2d23653caf54e7  basis_t1_04.npz
+1801c169523e9cee537c066fbf38ea4370b07c3ff5be734474ba267d7fa3a4f5  causal_adj.npy
+08193a2f4f2c1371c7b192e79671d1bee9c62b5272fea51a9615ff2a7e3f0dcd  test_cells.npy
+eb13f8adbb3a64b786f18dc6aff8329f111b3d9a250b96f6fcb9e993e87b82f0  test_flair.npy
+1a32f34f2d480ac7fd38ad40e2c943a2ef59a50bebfb99eef5a139a288381d9a  test_flair_res.npy
+72973562cf80477450d6e216d3786971261093c49eaa0bdab46d65b4617fcf7f  test_t1_04.npy
+cdbb2c7a3008f735d20ec42a1b88c59e7045b6c6e4cb1073d9150c2c98f78601  test_t1_04_res.npy
+e258f92558043b1301959d0c64ba126d5e3be37d16afa630d0bf4b2579b5cec6  test_vox.npy
+f4b085151c6b2a2ba049dc93f8934a74b1bc9e9ad6232f48268390112f724edb  test_zc.npy
+5787dcf09bd0ea8de92c44fbe75f483c51bab37e4e9a2645bba8d0a16337633b  train_cells.npy
+59aa706dfae26d4c886204cf0b8b0f98508a733574c83608639571e2b0002d86  train_flair.npy
+59dadf28d2c02ed390bacab011c2d97fd70a740a2f7dec461b9d48ee19094002  train_flair_res.npy
+0f9b713a6d21b31ee29f3ce9ab4cabae7551d857caf692e4ad8be95d26c6faf7  train_t1_04.npy
+9716c437d0a460445aabc53aff394efb5d9bdae98883c0e8c8e2bbc688ee2af3  train_t1_04_res.npy
+ff7ad9c6966c6dd9f11a85f541add9d76cc83f79c19856a27dd333d71475b95a  train_vox.npy
+28dbc86d4e3b9d286f5177c55a276cd38286ffe900c57cfa41ce09575cb1cd7a  train_zc.npy
+47a6bddc8b9eda08180ea56ac335771f372fd198ad07cd2f9e60a2917e887b77  val_cells.npy
+86d001ba3a205404bdc74e5c852d82ef1e810645fe1970aededa702ebf04f6de  val_flair.npy
+9d8e7961e5e4159272a6d34d75eb6200bf26850d06cc9eb854c8f2004091a913  val_flair_res.npy
+e13281407132b064619c770b0e3c462a16bd179917a8bc8715df381f6003b268  val_t1_04.npy
+8fc65d6b327af6ae91728fd1e5479920c6a9d1aff9f3425945ebe24d955f1027  val_t1_04_res.npy
+987233c893801959fddff9895599403dfabe4b3d9cad7f1e6091253fd68ea04b  val_vox.npy
+2402e369309e79205f107e4ff33422f1837af1b5aa764b53529f243d41b373c3  val_zc.npy

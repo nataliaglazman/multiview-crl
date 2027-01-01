@@ -1,0 +1,27 @@
+Gate 3 (25 finished runs, one GPU type a seed): passes
+Gate 4 (stage 97's codes read as stored): largest difference 0.0e+00, passes
+Gate 5 (S holds all seven factors in at least 4 of 5 seeds): 5 of 5, passes
+
+Own-part R2, lower of T1 and FLAIR, mean over five seeds (seeds that hold it, of 5)
+                                  brain    ventricle       burden    thickness     temporal           lr       sulcal
+stage 97, same seeds           0.98 (5)     0.82 (5)     0.64 (5)     0.84 (5)     0.91 (5)     0.92 (5)     0.79 (5)
+S, same visit                  0.99 (5)     0.85 (5)     0.65 (5)     0.88 (5)     0.94 (5)     0.92 (5)     0.82 (5)
+F, correlation 0.9             0.99 (5)     0.86 (5)     0.67 (5)     0.86 (5)     0.93 (5)     0.89 (5)     0.63 (4)
+F, correlation 0.6             0.98 (5)     0.88 (5)     0.32 (2)     0.85 (5)     0.92 (5)     0.76 (5)     0.04 (0)
+F, correlation 0.3             0.98 (5)     0.89 (5)     0.22 (2)     0.88 (5)     0.92 (5)     0.08 (0)    -0.04 (0)
+F, correlation 0.0             0.98 (5)     0.87 (5)     0.11 (1)     0.86 (5)     0.92 (5)    -0.01 (0)    -0.03 (0)
+
+Words (kept: held in at least 4 of 5 seeds and at most .10 below S; dropped: held in at most 1)
+                                  brain    ventricle       burden    thickness     temporal           lr       sulcal
+F, correlation 0.9                 kept         kept         kept         kept         kept         kept       fading
+F, correlation 0.6                 kept         kept       fading         kept         kept       fading      dropped
+F, correlation 0.3                 kept         kept       fading         kept         kept      dropped      dropped
+F, correlation 0.0                 kept         kept      dropped         kept         kept      dropped      dropped
+
+Rule 1, at a correlation of 0: drops what changes, at a cost (burden dropped)
+Rule 2, how large must the change be?
+  lr: dropped from a correlation of 0.3 (a typical change of 1.18 times the spread between people) down; still kept at 0.9 (a typical change of 0.45 times the spread between people)
+  sulcal: dropped from a correlation of 0.6 (a typical change of 0.89 times the spread between people) down; kept at no size
+  lasting factors not kept at some size: burden fading at 0.6, burden fading at 0.3, burden dropped at 0
+
+Described: the most a lasting factor loses against S is 0.55 (burden, correlation 0); S minus stage 97's codes of the same seeds: brain +0.00, ventricle +0.03, burden +0.01, thickness +0.04, temporal +0.03, lr +0.00, sulcal +0.03

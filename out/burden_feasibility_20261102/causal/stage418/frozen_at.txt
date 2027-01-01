@@ -1,0 +1,187 @@
+2026-12-28 20:54 GMT: RULES.md, look418.py, job418.sh frozen; rehearsed on made-up people (trial418.sh), nothing read on ADNI
+2026-12-28 20:59:22 GMT AMENDMENT.md frozen
+bb76a627a7facdee7706a247e04ff0bf8432976b4bc59f329c4dbff83d0c3db4  AMENDMENT.md
+2026-12-28 20:59:57 GMT attempt C: code frozen, rehearsed; attempt A not yet looked at
+2026-12-28 21:02:45 GMT RULES_D.md frozen
+4913bac8f779410716c2922a7f624761d6f95869a001a2a91605231871e664e1  RULES_D.md
+2026-12-28 21:05:19 GMT RULES_D2.md frozen, replaces RULES_D.md; nothing sent or read under either
+b2180c9804b289a851aeeaba8f4a0569267602273f8335743d498e8ffd19a188  RULES_D2.md
+2026-12-28 21:14:13 GMT attempt D (real measures): code frozen, rehearsed; nothing read
+2026-12-28 21:15:38 GMT RULES_E.md frozen; nothing of it run
+df8c88d27caac342c85c9f9a556440003f880e4f50425f53a91175c0fe238537  RULES_E.md
+2026-12-28 21:21:11 GMT D1, D2 and the fresh draws: code frozen, rehearsed; nothing read
+2026-12-28 21:33:40 GMT RULES_G.md written; nothing of attempt E run, nothing of the fresh draw read
+2026-12-28 21:44:16 GMT attempt E: rules, code and job frozen; rehearsed; nothing of the fresh draw read
+2026-12-28 21:44:52 GMT RULES_H.md written; nothing of attempt B2 run
+2026-12-28 21:50:22 GMT attempt B2: code and job frozen, rehearsed; fresh draw back but not yet read
+2026-12-28 22:05:35 GMT RULES_J.md and g1/RULES_I.md (second version, crossed arms) written; nothing of the real-measure check read
+2026-12-28 22:15:44 GMT RULES_J.md with attempt H is final; real-measure check is back, not yet read
+2026-12-28 22:20:44 GMT frozen_j.sha256 04fd29dc2f18 (before the job was sent)
+2026-12-28 22:30:38 GMT attempt F: RULES_F.md and code frozen (sim/frozen_f.sha256 e0a9f2268c29); nothing of it run; real-measure addition (RULES_J.md) sent, not back
+2026-12-28 22:30:38 GMT RULES_K.md written (722fd692bfb1); RULES_J.md's results not back
+2026-12-28 22:33:32 GMT second real-measure addition: code and job frozen (frozen_k.sha256 d23d1823943f), rehearsed; RULES_J.md's results not back
+2026-12-28 22:36:40 GMT attempt F: the PC ran out of memory at 22:34 before set 1 gave any number; sim418.py now makes the same codes one scan type at a time (gap 0 on 60 people), refrozen (7c26935cc73d); rules unchanged
+2026-12-28 23:10:50 GMT scattered draw: rules, code and job frozen (frozen_s.sha256 cf7643d87648), rehearsed; nothing drawn or read on ADNI
+2026-12-28 23:16:19 GMT attempt J (local detail): rules, code and job frozen (frozen_l.sha256 b45cc8f2f78b), rehearsed; RULES_J.md's and RULES_K.md's results not read
+2026-12-28 23:25:14 GMT graph/RULES_G.md written (2f596bec7720); RULES_LOCAL.md's results not back
+2026-12-28 23:32:31 GMT l1/RULES_L.md written, with the number of patterns, the second way in and the codes every 2,000 steps (04a9176b06dd); RULES_LOCAL.md's results not back
+2026-12-28 23:42:11 GMT graph test: code and job frozen (graph/frozen_g.sha256 062023c61cb5), rehearsed (stage 331's own reader gives the same readings within 1e-13); RULES_LOCAL.md's results not back
+2026-12-28 23:42:32 GMT graph test: cluster folder renamed (stage418graph; stage418g was taken), refrozen (20b569d6ae7e); nothing else changed
+2026-12-29 00:05:58 GMT attempt G1: rules (a7b5c32c7a14), code and jobs frozen (g1/frozen_i.sha256 327958b3c8cd), rehearsed small and at full size; only arm a, seed 42 is sent; RULES_LOCAL.md's and RULES_K.md's results not back
+2026-12-29 00:07:56 GMT RULES_K.md's job stopped at its check on stage 415's bias (.152): stage 415's bias took T1 alone (read384.joined: a block name that starts with m has one scan type; its blocks are called me42, me1, me2). Told; nothing read
+2026-12-29 00:12:42 GMT corrected check: kf frozen (fix/kf/frozen_fix.sha256 ada4792610ad), rehearsed (fails against a wrong reference, passes against the T1-alone one); coordinator's yes in the relay of 00:08 GMT; no result read
+2026-12-29 00:12:42 GMT corrected check: lf frozen (fix/lf/frozen_fix.sha256 560a06f6f47d), rehearsed (fails against a wrong reference, passes against the T1-alone one); coordinator's yes in the relay of 00:08 GMT; no result read
+2026-12-29 00:31:35 GMT attempt L: which step counts (amendment of RULES_L.md); saving every 125 instead of every 100 steps trains the same network (made-up scans, 500 steps: largest gap of the weights 0)
+2026-12-29 00:40:40 GMT attempt L: second amendment (aim from the scan as shown; last step counts); fly418.py equals local418.seven on made-up scans of 96 voxels (numbers within 3e-6 on processor and card; .06 s for 64 scans on the 3090)
+2026-12-29 00:56:17 GMT RULES_LOCAL.md's result read (HELPS on two of three): the graph test is sent; patterns.txt = 256 (512 alone .030 above 128 alone)
+2026-12-29 00:56:39 GMT RULES_1MM.md's test (made-up sheet 2 to 3 mm thick, 3 x 900 volumes): R2 of the thickness, local detail .964 at 1 mm, .762 at 2 mm; plain patterns .257, .258
+2026-12-29 01:01:54 GMT attempt L frozen (l1/frozen_p.sha256 b4e10aba2031) and sent: launch rule met (+.017, .01 needed), 256 patterns; rehearsed at 96 voxels on a graphics card; aim at weight 0 against stage 415: weights within 4e-07 but for the last layer's bias, which the match takes out
+2026-12-29 01:13:35 GMT attempt K (1 mm, whole brain and by region) frozen (frozen_fine.sha256 bd830057f723), rehearsed, sent
+2026-12-29 01:17:57 GMT attempt G1's answer frozen (g1/frozen_m.sha256 4f7888f5ed49), rehearsed with one network, sent
+2026-12-29 01:23:23 GMT attempt F: the first run was cut off at 00:37 GMT by the two-hour limit on background commands, during set 3's readings. Rules and code unchanged (frozen_f.sha256). Set 3 is read again from the start on the lab PC, nothing of the ruled comparison was looked at.
+2026-12-29 01:41:39 GMT attempt M (new splits) frozen (splits/frozen_n2.sha256 856d38f130b0), rehearsed end to end; it is sent when both networks of attempt L have ended
+2026-12-29 01:42:53 GMT the described job (side by side, the scanner and its cure, the paper's count) frozen (frozen_s2.sha256 ecfe58b3b0f5), rehearsed, sent
+2026-12-29 01:49:53 GMT yardstick 3 (trained with labels) frozen (labels/frozen_y.sha256 cf82653fcf29), rehearsed end to end; sent after the splits' networks
+2026-12-29 02:05:47 GMT the random filters (RULES_R.md) frozen (frozen_r.sha256 b3a7e06e13d7), rehearsed; sent after K and the scanner job have ended. Attempt L's control without the match frozen (l5/frozen_p5.sha256 1848da3d6ef6), rehearsed at 32 voxels; not sent
+2026-12-29 02:20:48 GMT attempt L: networks ended (4,279 + 4,105 s of graphics card = 2.33 h; tally 3.92 of 30); scoring sent
+2026-12-29 02:20:48 GMT attempt M, question 1 (new splits a and b) sent; both L networks have ended
+2026-12-29 02:21:42 GMT the scanner question with stage 384's repaired reader frozen (frozen_c.sha256 7756c9a73731), rehearsed on made-up people, sent; written after the 1 mm job's void table was seen, before any reading of the S job
+2026-12-29 02:52:36 GMT attempt L read (l1/back_q): arm 2 HELPS (+.055), so by rule 4 its seeds 1 and 2 are sent; arm 1 does not help
+2026-12-29 02:56:20 GMT the control without the match (l5) sent: the coordinator's yes, relay of 02:54 GMT
+2026-12-29 03:01:00 GMT the control with plain patterns (l6, frozen_p6.sha256 e52acb6e7c16) rehearsed and sent
+2026-12-29 03:11:52 GMT yardstick 3 version 2 (l7, frozen_p7.sha256 6008d24a661d) rehearsed and sent
+2026-12-29 03:15:42 GMT the autoencoder with the task (l8, frozen_p8.sha256 cff197e26dee) rehearsed and sent
+2026-12-29 03:28:15 GMT the target check (both, frozen_t.sha256 44ecdccc5ef7) rehearsed on made-up people and sent; described only
+2026-12-29 03:31:14 GMT attempt 24's lines (l9/shared418.py, frozen_ps.sha256 532ba1725487) sent: processor only
+2026-12-29 03:32:11 GMT attempt 24's lines: R2 in 272 new people .283 (T1 to FLAIR), .290 (FLAIR to T1); loudest 10 .643/.619; no network of it sent yet
+2026-12-29 03:38:59 GMT attempts 24 (other scan as its own network sees it) and 25 (the shared part of its own detail) (l9, frozen_p9.sha256 7a6ba67ee927) rehearsed and sent; two attempts, 24 the main one; the coordinator's note of 03:32 GMT
+2026-12-29 03:45:10 GMT question 2, L2 on the new splits (splits2: frozen_n3.sha256 1ec81aaf37e0, score/frozen_n3s.sha256 241567d62fdd), rehearsed and sent, before question 1 and before the copies of L2 were read
+2026-12-29 03:46:33 GMT attempt N (simn/frozen_n.sha256 39ad11f2e9d1) tested on made-up added numbers, frozen, started on the lab PC
+2026-12-29 03:53:32 GMT attempt M question 1 read: CONFIRMED (bias .029 [.024, .034] less, R2 +.063 [.050, .077])
+2026-12-29 03:59:25 GMT the scanner job's check failed (.188 against .001); diagnosis diag/: both programs agree exactly, stage 384's program does not return its own saved file (132 of 253 measures over .001, mean .0002); nothing read; the coordinator asked
+2026-12-29 04:01:23 GMT the copies and controls, round 1 (after/frozen_u.sha256 cca0f9270245) rehearsed three times on made-up people and sent
+2026-12-29 04:07:19 GMT the check without labels (blind/frozen_b.sha256 2669e4e61ed4) frozen after a rehearsal on made-up people; nothing real computed; sent when the copies of L2 are read
+2026-12-29 04:08:58 GMT the scanner table's new check (scanner2/frozen_c2.sha256 81d441013c9f) frozen after a rehearsal; the first check's failure is written in the rules
+2026-12-29 04:09:20 GMT the scoring of yardstick 3 (l7/score/frozen_p7s.sha256 99c07885470d) frozen after a rehearsal, sent when label network b and the copies are done
+2026-12-29 04:16:15 GMT the side-by-side job stopped at its count of people: a number type that json refuses. Repaired copy (aside_fix/frozen_s3.sha256 cc144b9e39ec), rules and all numbers unchanged; only count and result run again
+2026-12-29 04:27:16 GMT attempt 26 (m26/frozen_26.sha256 f1c0080365bf) rules frozen, program tried on made-up scans; NOTHING trained, waits for Natalia's own yes
+2026-12-29 04:37:59 GMT the count's corrected check (count2/frozen_n.sha256 9eb89c970444) sent
+2026-12-29 04:41:37 GMT node dgxa100-c: my two processor jobs (new splits' targets, target check) stood still there for an hour (97% waiting for memory). Ended by me, sent again without that node, same frozen files
+2026-12-29 04:43:14 GMT attempt 26 refrozen before any training (m26/frozen_26.sha256 678b99ffd497): score26.py and the start-check line of RULES_26.md were amended after the first freeze; nothing trained; waits for Natalia's own yes
+2026-12-29 04:45:50 GMT the check without labels on the simulated codes: rules and program frozen before anything was computed on the real files (simb/frozen_sb.sha256 7cb400485ac9); all three worlds' scans are there, nothing rebuilt
+2026-12-29 04:47:06 GMT the count with site averages out (county/frozen_y.sha256 3eadb58502a3): rules and program frozen before anything was computed; sent after the check without labels
+2026-12-29 04:47:34 GMT county refrozen with h512N's bias added, before sending (6e86a9b9c758)
+2026-12-29 04:53:57 GMT ranking of ADNI codes by the check without labels (order/frozen_o.sha256 841bff6294a6): frozen before any number of the check on ADNI was seen
+2026-12-29 04:54:24 GMT the table of codes on three splits (tab/frozen_tab.sha256 c22ff8113350): frozen before L2 was read on a new split
+2026-12-29 05:23:11 GMT the copies' reading, round 2 (attempts 24, 25, L5, autoencoder with the task), same frozen files, sent
+2026-12-29 05:29:05 GMT target check part 2 (both2/frozen_t2.sha256) frozen before running: rehearsed on made-up people; its ridge line tested on made-up shared content (left out .4717, by hand .4717, new people .48 of .5 possible)
+2026-12-29 05:34:04 GMT worst mixture (worst/frozen_w.sha256) frozen before running, described only; rehearsed on made-up people twice (after the first one the 710 people's line is centred on its own people)
+2026-12-29 06:17:49 GMT attempt 26: Natalia's own yes (06:16:18 GMT card), AMENDMENT_26.md frozen (m26/frozen_26a.sha256) before training; own:6 and other:6 started on the lab PC
+2026-12-29 06:21:37 GMT attempt 26, seen after the start, no factor read: the patterns' mean square is 20 on moved simulated scans (1 on unmoved, 1.1 on ADNI at the start), so the task asks mostly for the random move; the coordinator asked
+2026-12-29 06:22:34 GMT two more copies of the autoencoder with the task (l8b/frozen_p8b.sha256, RULES_L8B.md) frozen and sent; same files as l8 but for the folder's name
+2026-12-29 06:23:50 GMT attempt 26: M-other, seed 6, stopped by me on the coordinator's decision (relay 06:22 GMT) after step 2150; no factor read; counts as a try
+2026-12-29 06:33:03 GMT attempt 26: corrected numbers made, look says GO (spot .02 T1, .37 FLAIR; median share .11/.14); run26b.sh frozen (m26/frozen_26b_run.sha256); M-other-2 and M-own-2, seed 6, started
+2026-12-29 06:48:20 GMT share of variance between people on ADNI (share/frozen_share.sha256), processor job, described
+2026-12-29 06:51:06 GMT five readings of existing networks, items 2, 3, 4 (five/frozen_five.sha256) frozen before scoring; processor job sent
+2026-12-29 06:51:29 GMT random filters: AMENDMENT_R.md frozen (frozen_r2.sha256), go418r.sh sent
+2026-12-29 06:52:08 GMT three against three (three/frozen_three.sha256) frozen; first part (codes that exist) sent
+2026-12-29 07:05:57 GMT RULES_law.md frozen (law/frozen_law.sha256) before any code was opened for it
+2026-12-29 07:07:21 GMT law/law418.py: where the spot's own part is stored corrected (a check stopped it, nothing read); frozen again
+2026-12-29 07:10:49 GMT RULES_styleout.md, styleout/ frozen (styleout/frozen_style.sha256) before anything was computed; processor job sent
+2026-12-29 07:13:33 GMT RULES_where.md, where/ frozen (where/frozen_where.sha256) before anything was computed; processor job sent
+2026-12-29 07:24:40 GMT price of a factor (RULES_price.md, price/frozen_price.sha256) frozen before anything was computed; made-up numbers only until now
+2026-12-29 07:26:17 GMT price: the job stopped at once, my list of frozen files named the sending script, which is not copied; list without it, same rules and program, sent as price2; nothing had been computed
+2026-12-29 07:33:03 GMT price by agreement (price/RULES_groups.md, frozen_groups.sha256) frozen and sent; described only
+2026-12-29 07:35:14 GMT attempt 30: the coordinator's rules (relay of 07:34 GMT) frozen word for word in stage413/RULES_attempt30.md, before any code; not started
+2026-12-29 07:35:54 GMT which numbers show the spot after a move (m26/sets/RULES.md, frozen_sets.sha256) frozen; simulated scans only; sent as a processor job
+2026-12-29 07:40:00 GMT law and price on moved scans (RULES_moved.md, moved/frozen_moved.sha256) frozen before anything was computed; made-up numbers only until now
+2026-12-29 07:43:09 GMT moved/sim_moved.py starts (card, beside training)
+2026-12-29 07:47:46 GMT moved/sim_moved.py stopped before its first number: the PC had 1 GB of memory left; runs again when the corrected pair has ended
+2026-12-29 07:47:55 GMT attempt 30: script frozen (stage413/frozen_30_run.sha256), not started. Rehearsal on noise scans: the fast trainer against stage 413's own, same start, match loss at step 60 .33095 against .33087 (rounding; it is not bit-exact on this card)
+2026-12-29 07:47:55 GMT mixtures of measures (moved/RULES_M5.md, frozen_mix.sha256) frozen; made-up numbers only until now
+2026-12-29 07:50:01 GMT attempt 30: Natalia's yes (card, 29 Dec 07:47:59 GMT: 'Yes, inside the 30 hours'; at most 6 networks, 4 hours; copied by the server into the relay of 07:48 GMT). Queue started: A, then B, as soon as the PC's memory allows
+2026-12-29 07:52:34 GMT how attempt 30 is read (stage413/RULES_attempt30_reading.md, frozen_30_reading.sha256) frozen; neither network has started
+2026-12-29 07:53:19 GMT match and pull by training step on ADNI (moved/RULES_M6.md, frozen_steps.sha256) frozen and sent
+2026-12-29 07:55:27 GMT attempt 30: queue stopped before anything had started; change of order (A alone, B held) written into RULES_attempt30.md and frozen again; queue started for A only
+2026-12-29 08:06:25 GMT half moves and a reader fitted on moved scans (RULES_half.md, half/frozen_half.sha256) frozen and sent
+2026-12-29 08:06:44 GMT m26/sets: reading repeated after the PC ran out of memory (sets26_r.py = sets26.py with 3 workers in place of 4); nothing had been printed before
+2026-12-29 08:14:20 GMT half2: d42fd77ddac1 04d5a92756bc c11fed58c1d2 
+2026-12-29 08:14:39 GMT moved M1/M2 d5bad45098fb 2e13e90e1ca4  M7 823514932ecb b04bda44ce67 
+2026-12-29 08:14:47 GMT refrozen (time of writing corrected) RULES_moved.md e481b1ea5fd6 M7 9c8a02beb3ec b04bda44ce67 
+2026-12-29 08:19:18 GMT attempt 31 30dfc76396c3 88b82ff4bb14 30ebb76aa7ed ; moved M2 second addition e0c23923a62c 3a0809690e08 
+2026-12-29 08:19:27 GMT RULES_moved.md, time of writing corrected 1ab2c72c7cbd
+2026-12-29 08:21:43 GMT attempt 31a programs, before any run: 30dfc76396c3 9ba357520352 d4418f529345 30ebb76aa7ed 
+2026-12-29 08:26:05 GMT attempt 31a and 31b programs 30dfc76396c3 9ba357520352 c1dc4343b39a 30ebb76aa7ed 30dfc76396c3 a5887a0f0fba 299c41162b95 97ef4359c192 9cce71c2d546 c1dc4343b39a bf835e4c9446 f08825ef319e 14358d1b0e64 
+2026-12-29 08:28:33 GMT 31b first job stopped before training (name clash in my program), runl418.py mended 6111767a6b46
+2026-12-29 08:30:48 GMT read31 d519017512b7 f5dfceff78e9 31a3fccef729 
+2026-12-29 08:39:53 GMT attempt 31a, line stored, decided after the pair was read: f36d5a86ba26 2c076ad822f2 00ca24fff64f 772304d4fa9c 
+2026-12-29 08:40:38 GMT 31a reading 28d3ad12fa15, before the network ended
+2026-12-29 08:56:51 GMT bends/RULES.md f3deffa39390, before any reading
+2026-12-29 08:58:36 GMT bends/RULES.md with part C 9c81eaff0738, before any reading of A, B or C
+2026-12-29 09:00:11 GMT bends/frozen_bends.sha256 44e2b2c91ea5 (programs of part A, C1, C2)
+2026-12-29 09:02:49 GMT bends/RULES.md with moved scans and order 96b68516775d; part A unread
+2026-12-29 09:03:08 GMT bends/frozen_cond.sha256 d0e18542bfa9
+2026-12-29 09:13:36 GMT bends/RULES.md with part D 365a8037555c; part A still unopened
+2026-12-29 09:13:37 GMT bends/frozen_first.sha256 df0638dfc8b3, part A unopened
+2026-12-29 09:17:00 GMT bends/RULES.md with part E 0aa227a260ab, D unread
+2026-12-29 09:17:06 GMT bends/frozen_thrown.sha256 1b97203e851f, D unread
+2026-12-29 09:18:58 GMT bends/RULES.md, e2 by share 426e797230e8, E unread
+2026-12-29 09:18:59 GMT bends/frozen_thrown2.sha256 65d2e270fff9
+2026-12-29 09:22:16 GMT bends/RULES.md, E added to, part F 3c8dc0e50f68, E unopened
+2026-12-29 09:23:29 GMT bends/frozen_thrown3.sha256 3999d0ca9906, E unopened
+2026-12-29 09:23:29 GMT bends/frozen_level.sha256 e0552314f2f9, E unopened
+2026-12-29 09:28:36 GMT bends/RULES.md, f3 to .70, part G 6ac5619d06b7; F unopened
+2026-12-29 09:29:06 GMT bends/sim_level.py 978c005f106b
+2026-12-29 09:34:36 GMT bends/frozen_fine.sha256 bb0e57354f52
+2026-12-29 09:40:24 GMT s189/frozen_189.sha256 0df4e9cb3de6, rules of 09:37 with the 272 people, stage 189's codes unread for this
+2026-12-29 09:42:21 GMT bends/RULES.md with part H f32bcc0e930c, bends/sim_alike.py 3337a7d259e0, unread
+2026-12-29 09:43:42 GMT bends/sim_alike.py d04fcc08d385: axis of the style file corrected after a stop without output
+2026-12-29 09:59:18 GMT bends/frozen_near.sha256 70786f7ac013, part K, nothing read
+2026-12-29 10:05:13 GMT bends/frozen_near.sha256 b06ee50211e3 (rules file now holds part L too), frozen_grow.sha256 92d35c7861eb, nothing of K or L read
+2026-12-29 10:17:58 GMT bends/frozen_near.sha256 fb78d87c1230, rules hold K to N, nothing of them read
+2026-12-29 10:17:58 GMT bends/frozen_grow.sha256 8fb285191220, rules hold K to N, nothing of them read
+2026-12-29 10:17:58 GMT bends/frozen_things.sha256 f655c50c83b0, rules hold K to N, nothing of them read
+2026-12-29 10:17:58 GMT bends/frozen_loud.sha256 9a3ea69a1455, rules hold K to N, nothing of them read
+2026-12-29 10:22:02 GMT bends/frozen_near.sha256 9fc9766885e8, with the additions of 10:22, nothing of K to N read
+2026-12-29 10:22:02 GMT bends/frozen_loud.sha256 e2aaa7f6b5ed, with the additions of 10:22, nothing of K to N read
+2026-12-29 10:22:02 GMT bends/frozen_things.sha256 edab2df96ee0, with the additions of 10:22, nothing of K to N read
+2026-12-29 10:22:02 GMT bends/frozen_grow.sha256 293e803a22eb, with the additions of 10:22, nothing of K to N read
+2026-12-29 10:22:34 GMT bends/frozen_near.sha256 6bbc28d57f43, own-scan networks added to N, nothing of K to N read
+2026-12-29 10:22:34 GMT bends/frozen_loud.sha256 9451cf992585, own-scan networks added to N, nothing of K to N read
+2026-12-29 10:22:34 GMT bends/frozen_things.sha256 ef9ecd2637c0, own-scan networks added to N, nothing of K to N read
+2026-12-29 10:22:34 GMT bends/frozen_grow.sha256 cf73e5be0c38, own-scan networks added to N, nothing of K to N read
+2026-12-29 10:37:09 GMT part P's rules written into bends/RULES.md, 2cc5eb93d29b, nothing of it read
+2026-12-29 10:42:47 GMT bends/frozen_loud.sha256 b07001d10566: the first sending refused because part P's rules had been added to RULES.md; only that file changed; nothing of M or L read
+2026-12-29 10:42:47 GMT bends/frozen_grow.sha256 3f89901a0536: the first sending refused because part P's rules had been added to RULES.md; only that file changed; nothing of M or L read
+2026-12-29 10:43:38 GMT bends/RULES_Q.md 347f87d44a25, nothing of it read
+2026-12-29 10:46:09 GMT bends/frozen_fineness.sha256 38b6547e44e0, nothing of Q read
+2026-12-29 10:57:34 GMT bends/RULES_R.md 0063d1702da8; ../stage413/RULES_attempt33.md e1453bd78c2f, arm B unread
+2026-12-29 10:59:40 GMT bends/RULES_S.md 4fa9fe6fdb72, nothing of it read
+2026-12-29 11:05:20 GMT ../stage413/RULES_fresh30.md 602c8bfa52a1, nothing drawn
+2026-12-29 11:18:28 GMT frozen m31/score31b.py: copies 7 and 8 of attempt 31a, before their codes were made
+2026-12-29 11:26:46 GMT frozen bends/RULES_T.md (part T)
+2026-12-29 11:29:05 GMT frozen bends/inbatch_T.py (part T)
+2026-12-29 11:35:40 GMT frozen bends/RULES_U.md (part U)
+2026-12-29 11:43:09 GMT frozen bends/inner_bends.py (part R); bends/study_U.py written, not frozen yet
+2026-12-29 11:55:17 GMT frozen bends/regions_bends.py (part P, a second look after N failed); tried on made-up scans only
+2026-12-29 11:58:55 GMT frozen bends/study_U.py, job_study.sh (part U); tried on made-up codes and made-up estimates only
+2026-12-29 12:14:52 GMT frozen bends/RULES_V.md + trace_bends.py (part V), bends/RULES_W.md + inside_W.py (part W)
+2026-12-29 12:15:01 GMT RULES_W.md refrozen: a wrong clock time corrected (12:20 -> 12:14), nothing read
+2026-12-29 12:18:37 GMT frozen bends/RULES_X.md + cross_bends.py (part X)
+2026-12-29 12:50:29 GMT frozen bends/RULES_Y.md + share_bends.py (part Y); 'one' tried on made-up numbers only
+2026-12-29 13:31:31 GMT frozen bends/RULES_Z.md + second_bends.py (part Z), before any number of part Y's lookup was seen
+2026-12-29 13:46:17 GMT part Z frozen again with additions (described only; z1 to z3 unchanged, first version kept as *_first.*)
+2026-12-29 13:57:33 GMT frozen bends/RULES_AA.md + scanner_bends.py (part AA), parts tried on made-up numbers only
+29 Dec 14:32:36 GMT parts U2 and U3 frozen (bends/frozen_U2.sha256) before any study or graph in the new people
+29 Dec 14:33:32 GMT penalty check of part AA frozen (bends/frozen_penalty.sha256)
+29 Dec 15:03:55 GMT parts U2/U3 frozen again: only the packing step was changed (the spot's hidden value is .6 brain + .8 own column; the old line stopped at its own check). No study or graph had run
+29 Dec 15:15:04 GMT parts U2/U3: graphs and R2 column are made from the codes' own numbers (plain_U2.py), not the turned ones: the reader and graph program scale each number by itself. The first graph run was stopped unread; the studies are not touched
+29 Dec 16:09:33 GMT second round of U3 and part U4 frozen (bends/frozen_U4.sha256): no study with the stronger autoencoder or with both scans had been made
+29 Dec 16:19:07 GMT bends/RULES_AB.md written (eb147eb9917b), nothing of it read; the rebuilding errors by step were known (sent 16:17)
+29 Dec 16:21:44 GMT part AB frozen (bends/frozen_ab.sha256)
+29 Dec 16:24:25 GMT part AB frozen again: an indentation error stopped the first job before it read anything
+29 Dec 16:37:48 GMT rule 19 frozen (stage413/frozen_34e.sha256) before any training of it
+29 Dec 16:47:02 GMT rule 19 frozen again with the replaced check (see RULES_attempt34e.md)
+29 Dec 16:53:31 GMT strong34x.py (readings of seed 7 and rule 19) frozen before either run's codes exist
+29 Dec 18:40:05 GMT seed 7 (step 16,000, its best weaker scan) and rule 19's network (step 28,000) go into U3 and U4: bends/export_U2d.py, no study with them had been made
+29 Dec 19:05:02 GMT fresh-people check of 'only contrastive keeps the spot in both scans' (coordinator, relay of 19:04:41): weaker scan at least .15 above, 3 of 3, interval over people above 0; line written before looking (single numbers R2 of the spot in these people were known from U3)

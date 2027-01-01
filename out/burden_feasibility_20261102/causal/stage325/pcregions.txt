@@ -1,0 +1,39 @@
+# one region at a time (pcregions325.py one)
+checked against score.json: 160 region graphs; the regions' p values differ by at most 2.1e-04 in log10 p, the pairs' by 2.1e-04
+tau PET, cutoff 0.01 | T1: PC 2 [2, 15], every set 0 [] | FLAIR: PC 1 [3], every set 1 [3] | one year: PC 0 [], every set 0 [] | FreeSurfer: PC 11 [0, 1, 2, 3, 4, 6, 9, 10, 11, 12, 15], every set 10 [0, 2, 3, 4, 6, 9, 10, 11, 12, 15]
+tau PET, cutoff 0.05 | T1: PC 7 [1, 2, 3, 4, 7, 10, 15], every set 5 [2, 3, 4, 10, 15] | FLAIR: PC 5 [1, 2, 3, 4, 15], every set 3 [3, 4, 15] | one year: PC 3 [1, 3, 15], every set 1 [1] | FreeSurfer: PC 12 [0, 1, 2, 3, 4, 6, 8, 9, 10, 11, 12, 15], every set 12 [0, 1, 2, 3, 4, 6, 8, 9, 10, 11, 12, 15]
+NfL, cutoff 0.01 | T1: PC 3 [3, 12, 13], every set 1 [13] | FLAIR: PC 3 [2, 3, 13], every set 3 [2, 3, 13] | one year: PC 0 [], every set 0 [] | FreeSurfer: PC 1 [10], every set 1 [10]
+NfL, cutoff 0.05 | T1: PC 9 [2, 3, 7, 8, 9, 10, 11, 12, 13], every set 6 [2, 3, 8, 10, 12, 13] | FLAIR: PC 9 [0, 2, 3, 5, 7, 10, 12, 13, 15], every set 9 [0, 2, 3, 5, 7, 10, 12, 13, 15] | one year: PC 0 [], every set 0 [] | FreeSurfer: PC 3 [3, 10, 12], every set 2 [10, 12]
+p-tau217, cutoff 0.01 | T1: PC 0 [], every set 0 [] | FLAIR: PC 0 [], every set 0 [] | one year: PC 0 [], every set 0 [] | FreeSurfer: PC 0 [], every set 0 []
+p-tau217, cutoff 0.05 | T1: PC 1 [9], every set 0 [] | FLAIR: PC 0 [], every set 0 [] | one year: PC 0 [], every set 0 [] | FreeSurfer: PC 1 [10], every set 0 []
+GFAP, cutoff 0.01 | T1: PC 0 [], every set 0 [] | FLAIR: PC 0 [], every set 0 [] | one year: PC 0 [], every set 0 [] | FreeSurfer: PC 0 [], every set 0 []
+GFAP, cutoff 0.05 | T1: PC 1 [4], every set 1 [4] | FLAIR: PC 1 [15], every set 1 [15] | one year: PC 1 [4], every set 0 [] | FreeSurfer: PC 1 [7], every set 0 []
+amyloid PET, cutoff 0.01 | T1: PC 0 [], every set 0 [] | FLAIR: PC 0 [], every set 0 [] | one year: PC 0 [], every set 0 [] | FreeSurfer: PC 2 [12, 14], every set 2 [12, 14]
+amyloid PET, cutoff 0.05 | T1: PC 0 [], every set 0 [] | FLAIR: PC 0 [], every set 0 [] | one year: PC 0 [], every set 0 [] | FreeSurfer: PC 3 [10, 12, 14], every set 3 [10, 12, 14]
+Ab42/40, cutoff 0.01 | T1: PC 0 [], every set 0 [] | FLAIR: PC 0 [], every set 0 [] | one year: PC 0 [], every set 0 [] | FreeSurfer: PC 1 [5], every set 1 [5]
+Ab42/40, cutoff 0.05 | T1: PC 0 [], every set 0 [] | FLAIR: PC 0 [], every set 0 [] | one year: PC 0 [], every set 0 [] | FreeSurfer: PC 1 [5], every set 1 [5]
+APOE4, cutoff 0.01 | T1: PC 0 [], every set 0 [] | FLAIR: PC 0 [], every set 0 [] | one year: PC 0 [], every set 0 [] | FreeSurfer: PC 0 [], every set 0 []
+APOE4, cutoff 0.05 | T1: PC 0 [], every set 0 [] | FLAIR: PC 0 [], every set 0 [] | one year: PC 0 [], every set 0 [] | FreeSurfer: PC 0 [], every set 0 []
+cognition, cutoff 0.01 | T1: PC 16 [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15], every set 15 [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 15] | FLAIR: PC 15 [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 15], every set 14 [0, 1, 2, 3, 4, 5, 6, 7, 9, 10, 11, 12, 13, 15] | one year: PC 0 [], every set 0 [] | FreeSurfer: PC 0 [], every set 0 []
+cognition, cutoff 0.05 | T1: PC 16 [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15], every set 16 [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15] | FLAIR: PC 16 [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15], every set 16 [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15] | one year: PC 0 [], every set 0 [] | FreeSurfer: PC 0 [], every set 0 []
+
+# all 16 regions in one graph (all)
+all 16 regions in one graph, T1, cutoff 0.01 (in how many of 3 networks): tau PET: amyloid PET (3), p-tau217 (3), cognition (3); NfL: p-tau217 (3), GFAP (3); p-tau217: amyloid PET (3), Ab42/40 (3), tau PET (3), NfL (3), GFAP (3), cognition (3); GFAP: p-tau217 (3), NfL (3); amyloid PET: APOE4 (3), Ab42/40 (3), p-tau217 (3), tau PET (3); Ab42/40: APOE4 (3), amyloid PET (3), p-tau217 (3); APOE4: amyloid PET (3), Ab42/40 (3); cognition: g09 (1), p-tau217 (3), tau PET (3); links between regions in at least 2: 101 of 120
+all 16 regions in one graph, FLAIR, cutoff 0.01 (in how many of 3 networks): tau PET: amyloid PET (3), p-tau217 (3), cognition (3); NfL: p-tau217 (3), GFAP (3); p-tau217: amyloid PET (3), Ab42/40 (3), tau PET (3), NfL (3), GFAP (3), cognition (3); GFAP: p-tau217 (3), NfL (3); amyloid PET: APOE4 (3), Ab42/40 (3), p-tau217 (3), tau PET (3); Ab42/40: APOE4 (3), amyloid PET (3), p-tau217 (3); APOE4: amyloid PET (3), Ab42/40 (3); cognition: g04 (1), g09 (3), p-tau217 (3), tau PET (3); links between regions in at least 2: 100 of 120
+all 16 regions in one graph, T1, cutoff 0.05 (in how many of 3 networks): tau PET: g02 (1), g04 (1), g10 (1), amyloid PET (3), p-tau217 (3), cognition (3); NfL: p-tau217 (3), GFAP (3); p-tau217: APOE4 (3), amyloid PET (3), Ab42/40 (3), tau PET (3), NfL (3), GFAP (3), cognition (3); GFAP: p-tau217 (3), NfL (3); amyloid PET: APOE4 (3), Ab42/40 (3), p-tau217 (3), tau PET (3); Ab42/40: APOE4 (3), amyloid PET (3), p-tau217 (3); APOE4: amyloid PET (3), Ab42/40 (3), p-tau217 (3); cognition: g04 (1), g09 (2), p-tau217 (3), tau PET (3); links between regions in at least 2: 107 of 120
+all 16 regions in one graph, FLAIR, cutoff 0.05 (in how many of 3 networks): tau PET: amyloid PET (3), p-tau217 (3), cognition (3); NfL: p-tau217 (3), GFAP (3); p-tau217: APOE4 (3), amyloid PET (3), Ab42/40 (3), tau PET (3), NfL (3), GFAP (3), cognition (3); GFAP: p-tau217 (3), NfL (3); amyloid PET: APOE4 (3), Ab42/40 (3), p-tau217 (3), tau PET (3); Ab42/40: APOE4 (3), amyloid PET (3), p-tau217 (3); APOE4: amyloid PET (3), Ab42/40 (3), p-tau217 (3); cognition: g04 (3), g09 (3), p-tau217 (3), tau PET (3); links between regions in at least 2: 105 of 120
+
+# made-up people without a link (null)
+tau PET, 320 made-up studies without a link to the region: PC leaves one in 0.0% (cutoff .01) and 1.6% (.05); every set in 0.0% and 1.2%
+NfL, 320 made-up studies without a link to the region: PC leaves one in 0.3% (cutoff .01) and 1.6% (.05); every set in 0.3% and 0.9%
+
+# one year's people against random groups (fewer)
+tau PET, cutoff 0.01: regions PC keeps in one network, all 510 people 2.0, the 424 within one year 0.7; random groups of 424 1.6 (nine in ten between 0 and 3); as few as one year's in 7% of 42
+tau PET, cutoff 0.05: regions PC keeps in one network, all 510 people 6.3, the 424 within one year 3.3; random groups of 424 4.9 (nine in ten between 2 and 8); as few as one year's in 21% of 42
+NfL, cutoff 0.01: regions PC keeps in one network, all 510 people 4.0, the 424 within one year 0.0; random groups of 424 1.8 (nine in ten between 0 and 4); as few as one year's in 19% of 42
+NfL, cutoff 0.05: regions PC keeps in one network, all 510 people 8.7, the 424 within one year 1.3; random groups of 424 6.4 (nine in ten between 3 and 10); as few as one year's in 0% of 42
+
+# checks (checkpc325.py)
+one region at a time: the second PC gives the same graph in 96 of 96 (both cutoffs)
+300 random tests of the graph with all regions against plain regressions: largest difference in log10 p 6.5e-13
+all regions in one graph: the second PC gives the same graph in 3 of 3

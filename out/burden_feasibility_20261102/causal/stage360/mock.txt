@@ -1,0 +1,74 @@
+  each thing's own part, share of its spread: {'brain volume': 0.76, 'ventricles': 0.8, 'hippocampus': 0.71, 'amygdala': 0.8, 'entorhinal thickness': 0.74, 'deep grey matter': 0.76, 'temporal thickness': 0.72, 'frontal thickness': 0.82, 'parietal thickness': 0.69, 'occipital thickness': 0.76, 'white matter lesions': 0.82, 'left minus right ventricle': 0.88}
+  share of a code's spread in its first 128 components: lowest 0.80, highest 0.86
+  scans: 5 T1, 64 main patterns and 4224 cubes each
+  scans: 5 FLAIR, 64 main patterns and 4224 cubes each
+scans: as stage 105 reads them
+own noise of each factor: SD [0.95 0.98 0.99 0.97 0.98 1.04 0.96] largest correlation between two 0.09
+looks, own parts, unit search, turning: as they should be
+TESTS PASS
+538 parts, 6 at a time
+  25 of 538 parts, 24 s (the last: trials_6_0_600, 3 s)
+  50 of 538 parts, 34 s (the last: held_A2_both_2, 0 s)
+  75 of 538 parts, 36 s (the last: held_R1_FLAIR_2, 0 s)
+  100 of 538 parts, 39 s (the last: nature_0_A2_T1_42, 1 s)
+  125 of 538 parts, 44 s (the last: nature_0_P_T1_0, 1 s)
+  150 of 538 parts, 48 s (the last: nature_0_V2_both_42, 0 s)
+  175 of 538 parts, 56 s (the last: nature_1_C1_FLAIR_2, 1 s)
+  200 of 538 parts, 61 s (the last: nature_1_R1_FLAIR_1, 1 s)
+  225 of 538 parts, 65 s (the last: nature_1_U2_both_2, 2 s)
+  250 of 538 parts, 72 s (the last: nature_2_C1_T1_2, 1 s)
+  275 of 538 parts, 76 s (the last: nature_2_R1_T1_1, 1 s)
+  300 of 538 parts, 81 s (the last: nature_3_A1_FLAIR_2, 1 s)
+  325 of 538 parts, 88 s (the last: nature_3_C1_both_1, 1 s)
+  350 of 538 parts, 93 s (the last: nature_3_R1_both_1, 1 s)
+  375 of 538 parts, 98 s (the last: nature_4_A1_T1_42, 1 s)
+  400 of 538 parts, 104 s (the last: nature_4_C2_FLAIR_1, 1 s)
+  425 of 538 parts, 108 s (the last: nature_4_R1_both_42, 1 s)
+  450 of 538 parts, 116 s (the last: nature_4_X_T1_0, 7 s)
+  475 of 538 parts, 126 s (the last: trials_5_1_400, 3 s)
+  500 of 538 parts, 131 s (the last: where_1_FLAIR_2, 0 s)
+  525 of 538 parts, 131 s (the last: where_3_both_1, 0 s)
+  538 of 538 parts, 131 s (the last: trials_9_2_400, 2 s)
+RUN DONE
+JOINED 538 parts
+CHECKS
+  FAILS   nothing differs, 40 trials: every whole code finds a change in 3 to 7% (lowest 0.025, highest 0.150)
+  FAILS   the unit search and the cubes at most 7% (highest 0.150)
+  passes  the twelve measures themselves name the change in at least 90% (1.000)
+A CHECK FAILS: NO VERDICT
+
+QUESTION 1. Found AND named right, mean over the twelve things (400 people a trial, 400 trials a thing)
+  T1    contrastive, 2 mm                                    0.861 [0.758, 0.964]   lowest thing 0.58
+  T1    autoencoder, 2 mm                                    0.802 [0.598, 1.006]   lowest thing 0.42
+  T1    plain main patterns of the scans                     0.927 [0.886, 0.968]   lowest thing 0.75
+  T1    contrastive, 2 mm, one unit at a time                0.410 [0.267, 0.553]   lowest thing 0.17
+  T1      contrastive ahead of autoencoder, 2 mm                              +0.059 [-0.044, +0.162]
+  T1      contrastive ahead of plain main patterns of the scans               -0.066 [-0.129, -0.003]
+  T1      contrastive ahead of contrastive, 2 mm, one unit at a time          +0.451 [+0.410, +0.493]
+  FLAIR contrastive, 2 mm                                    0.851 [0.748, 0.953]   lowest thing 0.54
+  FLAIR autoencoder, 2 mm                                    0.799 [0.744, 0.853]   lowest thing 0.50
+  FLAIR plain main patterns of the scans                     0.917 [0.855, 0.978]   lowest thing 0.62
+  FLAIR contrastive, 2 mm, one unit at a time                0.375 [0.225, 0.525]   lowest thing 0.17
+  FLAIR   contrastive ahead of autoencoder, 2 mm                              +0.052 [+0.004, +0.100]
+  FLAIR   contrastive ahead of plain main patterns of the scans               -0.066 [-0.229, +0.098]
+  FLAIR   contrastive ahead of contrastive, 2 mm, one unit at a time          +0.476 [+0.294, +0.658]
+  both  contrastive, 2 mm                                    0.878 [0.844, 0.913]   lowest thing 0.54
+  both  autoencoder, 2 mm                                    0.802 [0.713, 0.891]   lowest thing 0.38
+  both  plain main patterns of the scans                     0.917 [0.815, 1.019]   lowest thing 0.75
+  both  contrastive, 2 mm, one unit at a time                0.434 [0.321, 0.547]   lowest thing 0.21
+  both    contrastive ahead of autoencoder, 2 mm                              +0.076 [+0.020, +0.133]
+  both    contrastive ahead of plain main patterns of the scans               -0.038 [-0.174, +0.098]
+  both    contrastive ahead of contrastive, 2 mm, one unit at a time          +0.444 [+0.353, +0.536]
+
+QUESTION 2. The changed thing is NOT on the list: how often is a difference beyond the list found?
+  T1    contrastive, 2 mm                                    0.958 [0.938, 0.979]   false alarms when it IS on the list 0.066
+  T1    autoencoder, 2 mm                                    0.913 [0.830, 0.996]   false alarms when it IS on the list 0.056
+  T1    plain main patterns of the scans                     0.969 [0.948, 0.989]   false alarms when it IS on the list 0.021
+  T1      contrastive ahead of the autoencoder +0.045 [-0.032, +0.122]
+  FLAIR contrastive, 2 mm                                    0.962 [0.946, 0.977]   false alarms when it IS on the list 0.052
+  FLAIR autoencoder, 2 mm                                    0.917 [0.868, 0.966]   false alarms when it IS on the list 0.056
+  FLAIR plain main patterns of the scans                     0.969 [0.948, 0.989]   false alarms when it IS on the list 0.052
+  FLAIR   contrastive ahead of the autoencoder +0.045 [-0.013, +0.103]
+  both  contrastive, 2 mm                                    0.965 [0.931, 0.999]   false alarms when it IS on the list 0.056
+  both  autoencoder, 2 mm                                    0.924 [0.866, 0.982]   false alarms when it IS on the list 0.049
+MOCK PASSES

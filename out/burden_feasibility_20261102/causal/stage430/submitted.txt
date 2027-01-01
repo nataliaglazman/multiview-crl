@@ -1,0 +1,13 @@
+burden-s430-net-1024-s42
+burden-s430-net-1024-s1
+burden-s430-net-1024-s2
+burden-s430-net-64-s42
+burden-s430-net-64-s1
+burden-s430-net-64-s2
+burden-s430-net-avg-s42
+burden-s430-net-avg-s1
+burden-s430-net-avg-s2
+burden-s430-net-cell-s42
+burden-s430-net-cell-s1
+burden-s430-net-cell-s2
+burden-s430-compare

@@ -1,0 +1,7 @@
+1a: +0.0358 [+0.0251, +0.0466] KEPT; the first program KEPT
+1b: +0.0401 [+0.0266, +0.0524] READS MORE; the first program READS MORE
+2: +0.0029 [-0.0104, +0.0152] NO WORSE; the first program NO WORSE
+3: -0.0017 [-0.0081, +0.0040] NO WORSE; the first program NO WORSE
+words: {'1a': 'KEPT', '1b': 'READS MORE', 'both new copies by themselves': True, '2': 'NO WORSE', '3': 'NO WORSE', 'what follows': 'IT HOLDS, USE IT IN PLACE OF THE HAND-MADE TASK'}
+largest distance, one value 2.5e-04, differences and intervals 2.6e-04
+RECOUNT AGREES

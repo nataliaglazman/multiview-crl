@@ -1,0 +1,14 @@
+STAND-IN: stage 302's region codes in P's place; nothing here is a result
+check, stage 302's readings of the ten Wr codes again: passes (0.0)
+check, untrained P hold the spot: passes (0)
+THE ANSWER: P holds the spot in 4 of 5: finds the missed factor; Fisher against 0 of 10: p = 0.0037
+held from A + P: 5 of 5; from A + a plain copy: 0 of 5; untrained P: 0
+P      median (codes holding): brain 0.89 (5) ventr 0.85 (5) burde -0.05 (0) spot 0.52 (4) thick 0.18 (0) tempo 0.08 (0) lr 0.87 (5) sulca 0.39 (0); the spot, each: 0.31 0.48 0.52 0.54 0.58
+floor  median (codes holding): brain 0.83 (5) ventr 0.32 (0) burde -0.04 (0) spot -0.02 (0) thick 0.06 (0) tempo -0.03 (0) lr 0.59 (5) sulca 0.02 (0); the spot, each: -0.06 -0.03 -0.02 -0.01 -0.00
+A+P    median (codes holding): brain 0.95 (5) ventr 0.90 (5) burde 0.66 (5) spot 0.60 (5) thick 0.76 (5) tempo 0.90 (5) lr 0.92 (5) sulca 0.86 (5); the spot, each: 0.51 0.52 0.60 0.64 0.67
+A+C    median (codes holding): brain 0.92 (5) ventr 0.89 (5) burde 0.61 (5) spot -0.09 (0) thick 0.73 (5) tempo 0.91 (5) lr 0.91 (5) sulca 0.87 (5); the spot, each: -0.15 -0.14 -0.09 -0.08 -0.08
+treatment task: repairs the estimate
+  T1: bias A alone +0.1922, A + P +0.0732, A + C +0.1251, A + the true spot +0.1234, A + P, people shuffled +0.2471; A + C minus A + P +0.0519 [+0.0291, +0.0715]; the spot out of the task +0.0069 [-0.0064, +0.0198]
+  FLAIR: bias A alone +0.2024, A + P +0.0760, A + C +0.1414, A + the true spot +0.1287, A + P, people shuffled +0.2525; A + C minus A + P +0.0654 [+0.0378, +0.0945]; the spot out of the task +0.0146 [-0.0040, +0.0360]
+the first code predicts: {"P": 0.765063942673172, "C": 0.9287426492360435}
+graph: {"A + P": {"true edges": 6.0, "wrong edges": 0.1, "f1": 0.9164835164835164, "wrong at the spot": 0.0}, "A + C": {"true edges": 6.0, "wrong edges": 0.9, "f1": 0.8646153846153846, "wrong at the spot": 0.9}}

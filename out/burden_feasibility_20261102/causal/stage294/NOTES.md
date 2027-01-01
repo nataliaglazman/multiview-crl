@@ -248,3 +248,115 @@
   passed. `wait_s294.sh` (PID 457449) is watching.
 - First lines (described): for seed 2, S's held-out R² of R_stop's code is .812 (T1) / .805 (FLAIR), and S_AA's is
   .903 / .918. These are higher than in null check N's worlds (.55–.58). The rules do not depend on this value.
+
+#### Result (21 Dec, 17:25): content. R_stop's lead needs content ae512 lacks
+
+- **The job.** burden-s294 ran 15:12–17:17 (7,483 s) on dgxa100-d: one pod, one exit (exit 0), "stage 294 DONE". It
+  used score294.py add13e68870e and core294.py eba8b9efb0b5. The watcher copied back score.json and the logs, with no
+  subject IDs in either, and read the rules at 17:19 (`rules.txt`, `rules.json`, `labels.png`, `labels.csv`).
+- **Gates.** All pass:
+  - R: all 665 features (the 661 in the rules and the 4 clinical labels outside them) match stage 281's R_stop and
+    ae512 reads within 6.7e-16. M_R .1563 and M_A .1361 are stage 281's.
+  - T: the stops are 8,000 / 16,000 / 8,000.
+  - P: the folds partition the people, and S + U − z is at most 8.9e-16.
+  - N: 10 of 10 each.
+  - S: no subject IDs.
+- **Rule A** (the 506 FreeSurfer features):
+  - L = +.0202 [+.0111, +.0288], so rule A is read.
+  - d = −.0117 [−.0151, −.0083]. Every seed is below 0: −.0134, −.0069, −.0138.
+  - **Reading: "content: R_stop's lead needs content ae512 lacks".**
+- **Described:**
+  - M (95% interval):
+    - R_stop .1563 [.1360, .1664]
+    - ae512 .1361 [.1189, .1455]
+    - shared part S .1345 [.1176, .1428]
+    - extra part U −.0016 [−.0090, −.0023]
+    - ae512 projected (S_AA) .1324 [.1154, .1413]
+  - φ = −.08 [−.57, .13]. S keeps none of the lead; it reads like ae512 itself. In null check N's content worlds φ
+    was .28 to .34, and in its layout worlds .74 to .81.
+  - The control:
+    - On ADNI, projection costs a little; it does not lift reads. S_AA − A = −.0037 [−.0049, −.0026].
+    - S − S_AA = +.0021 [−.0028, +.0072], so S reads like any projection of ae512.
+    - Even if S is credited back the projection's cost, it keeps about a tenth of the lead, not half.
+  - **Dropping U costs the whole lead** (S − R = −.0218 [−.0273, −.0154]), **yet U alone reads about nothing**
+    (FreeSurfer −.0016; the clinical labels .0109 [+.0012, +.0128]). No feature reaches .10 from U alone.
+  - The intervals of single codes sit about .004 below their points (resample means: R .1515, A .1319, S .1301,
+    U −.0055, S_AA .1282). This is because R² computed on resamples of the held-out people runs low by the same amount
+    for every code. The reader's resamples are stage 281's (`core281.code_boot`). The bias cancels in L and d, whose
+    intervals sit around their points. It shows only where an interval is narrow: U's lies below its point.
+  - Tables:
+    - FreeSurfer whole: L +.0314, d −.0164 [−.0213, −.0114], φ −.02.
+    - FreeSurfer own parts: L +.0090, d −.0069 [−.0099, −.0034], φ −.27.
+    - The 155 clinical labels in the rules, adjusted for acquisition: L +.0360 [+.0249, +.0466], d −.0197
+      [−.0257, −.0139], seeds −.0178, −.0216, −.0205, φ −.05. The clinical labels give the same reading.
+  - Families (ae512, S, R_stop; φ):
+    - white matter (101): .232, .228, .276; −.10
+    - cognition and diagnosis (12): .160, .160, .201; .01
+    - hippocampal subfields (14): .121, .117, .138; −.24
+    - vascular and person (12): .109, .110, .117; .09
+    - fluids and PET (13): .078, .093, .104; .58. This is the one family where S keeps over half of the lead, and
+      it has 13 labels.
+    - prognosis (3): no lead.
+  - How much of R_stop's code ae512 predicts: S's held-out R² is .74 to .81 (s42 .804 / .795, s1 .743 / .744, s2
+    .812 / .805). So U is about a fifth to a quarter of the code. Seed 1, which stopped at 16,000 steps, is the least
+    predictable and has the smallest d (−.0069). S_AA's R² is .90 to .93.
+  - **The lead is broad.** R_stop is above ae512 on .69 of the FreeSurfer features (215 by more than .02, 46 below by
+    more than .02). The top 10 features carry .16 of the summed lead, and the top 100 carry .75. Where R_stop leads,
+    S is above the midpoint on .20 of the features.
+  - The largest leads (R_stop, ae512, S, U):
+    - fourth ventricle (whole) .721, .479, .505, .045
+    - WM hypointensities (whole) .544, .381, .355, .089
+    - WM hypointensities (own part) .368, .175, .147, .082
+    - third ventricle (own part) .393, .239, .247, .035
+    - cortical WM (own part) .299, .154, .176, .001
+    - cortical GM (whole) .599, .483, .507, .002
+    - Clinical: mean diffusivity in the posterior corona radiata (right .497, .304, .320, .066; left .459, .286,
+      .302, .076) and UC Davis WMH volume (.393, .279, .260, .067).
+  - U alone reads .05 or more only on white-matter lesion and diffusion labels (WM hypointensities .089 / .082,
+    md_pcr .066 / .076, wmh_ucd .067, fa_pcr_r .052). Elsewhere it reads about 0, the ventricles and cortex included.
+- **What it means, in plain words:**
+  - About three quarters of R_stop's code is what ae512's code predicts (linearly). That part reads FreeSurfer and
+    the clinical labels just as ae512 does, no better. All of R_stop's lead over ae512 needs the remaining quarter.
+  - So the lead is not a better arrangement of what both models hold. R_stop's code holds information about these
+    features that ae512's code does not.
+  - That information is not a separate block that reads labels on its own. Read alone, the extra quarter gives
+    about nothing. It adds only alongside the shared part, as a more exact version of the same reads.
+  - This is why "extra" parts read alone have never shown R_stop's lead: stage 287's top-20 content, stage 291's
+    distinctive parts, and U here.
+  - The one place the extra quarter reads something by itself is white-matter lesion and diffusion labels. There, R_stop
+    holds a little lesion content that ae512 lacks outright.
+- **Limits and plain explanations (named before the results, read now):**
+  - 1, S is linear. "Lacks" means lacks in a form a linear map from ae512's code gets. Against a curved form:
+    - Stage 289 found R_stop's top-20 lead is not a smooth bend.
+    - The reader's kernel stage reads ae512's code no better than its ridge stage (stage 281).
+    - A curve too complex for either reader at this n would still count as "lacks".
+  - 2, projection. On ADNI it costs reads; it does not lift them (S_AA − A −.004). So it cannot have hidden a layout
+    reading. Credited back, S keeps about .1 of the lead.
+  - 3 and 4, estimation at this n. S is fitted on about 1,240 people per fold, and in the layout worlds that cost
+    left φ at .74 to .81. On ADNI φ is −.08.
+  - 5, the pairing. All three seeds agree.
+  - 6, acquisition. FreeSurfer is read unadjusted, but the clinical labels are adjusted for acquisition and give the
+    same reading.
+  - 7, the features. Both tables and every family but fluids and PET (13 labels) agree.
+  - **Written after the result:** the rule's "content" means information, not necessarily new anatomy. R_stop's
+    extra quarter may measure the same anatomy (ventricles, cortex) more exactly, which matches U reading nothing
+    alone there. The white-matter labels are the only place it looks like content ae512 lacks outright. This stage
+    cannot tell those two apart elsewhere.
+- **Expectation against the result:** I expected "layout" (S keeping .7 to 1 of the lead). That was wrong: S keeps
+  none. U reads about 0, as expected. S_AA costs .004, where I expected a lift of 0 to .01.
+
+#### The figure, redrawn (21 Dec, 17:30; presentation only)
+
+- The first draw had four faults:
+  - The extra part's value label hid its minus sign, so it read ".002".
+  - Value labels ran into the dashed midpoint line.
+  - In three families, ae512's dot was hidden behind S's diamond.
+  - The CSV twin put S, ae512 and R_stop under columns named "mean", "lo" and "hi".
+- Redrawn:
+  - Value labels sit above the dots, with true minus signs.
+  - ae512 is a hollow ring, so the diamond shows inside it.
+  - A note explains why each interval sits about .004 below its dot.
+  - The CSV twin is long-format: panel, row, code, value, lo, hi, share_kept.
+- Nothing else changed: rules.txt, rules.json and score.json are byte-identical, and the 12 tests pass.
+- The PC's score294.py is now 03ce2d0d0b9f (the figure function only). The cluster's copy that ran `score` stays
+  add13e68870e.

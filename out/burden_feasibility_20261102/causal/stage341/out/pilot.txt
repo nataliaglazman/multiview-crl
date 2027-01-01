@@ -1,0 +1,10 @@
+match: held in how many of 3: hill 3, sun 3, house 3, tree 3, cloud 3, boat 3, disc 3, stripes 3; median at 50,000: 0.90 0.90 0.83 0.78 0.83 0.91 0.84 0.84
+rebuild: held in how many of 3: hill 3, sun 3, house 3, tree 3, cloud 3, boat 3, disc 2, stripes 0; median at 50,000: 0.92 0.92 0.84 0.78 0.84 0.89 0.69 -0.00
+twin, disc10: painted 0.83, ink 0.82
+twin, disc05: painted 0.82, ink 0.78
+twin, disc02: painted 0.75, ink 0.62
+twin, stripes10: painted 0.84, ink 0.84
+twin, stripes05: painted 0.82, ink 0.82
+twin, stripes02: painted 0.72, ink 0.75
+seconds: {'pilot_match_full': 176.2, 'pilot_rebuild_full': 225.9, 'pilot_labels_full': 130.9, 'pilot_labels_disc10': 130.5, 'pilot_labels_disc05': 131.8, 'pilot_labels_disc02': 130.6, 'pilot_labels_stripes10': 129.5, 'pilot_labels_stripes05': 129.9, 'pilot_labels_stripes02': 130.4}
+the pilot passes

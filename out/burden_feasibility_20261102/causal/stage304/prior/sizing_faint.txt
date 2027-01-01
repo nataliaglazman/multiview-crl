@@ -1,0 +1,14 @@
+
+faint (strength 0.15): 5 made-up data sets; bias with nothing adjusted 0.654
+  unread share       1.01  0.98  0.93  0.87  0.83  0.72  0.64  0.54  0.50  0.43  0.39  0.30
+  bias left          0.63  0.63  0.64  0.59  0.57  0.48  0.48  0.43  0.36  0.34  0.29  0.25
+  minus the rule    -0.01 +0.00 +0.00 +0.00 +0.01 +0.03 +0.05 +0.07 +0.05 +0.05 +0.04 +0.05
+  average size of the miss 0.035 (range 0.029 to 0.040), interval 0.027 to 0.046; whole interval at most .05 in 0.60 of data sets, at most .06 in 1.00, above .05 in 0.00; a flat line would miss by 0.124
+  unread .28 to .50, like lesion load: 17 cases, bias 0.300, interval +-0.065; whole interval above .10 in 1.00, below .10 in 0.00; miss +0.046
+
+faint (strength 0.08): 5 made-up data sets; bias with nothing adjusted 0.661
+  unread share       1.00  1.01  1.00  0.97  0.96  0.91  0.85  0.86  0.78  0.76  0.70  0.65
+  bias left          0.64  0.64  0.64  0.67  0.62  0.64  0.60  0.60  0.58  0.55  0.48  0.47
+  minus the rule    -0.00 -0.01 -0.01 +0.01 +0.01 +0.02 +0.04 +0.03 +0.05 +0.03 +0.03 +0.04
+  average size of the miss 0.024 (range 0.021 to 0.027), interval 0.018 to 0.035; whole interval at most .05 in 1.00 of data sets, at most .06 in 1.00, above .05 in 0.00; a flat line would miss by 0.061
+14 s

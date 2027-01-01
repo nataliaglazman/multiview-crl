@@ -1,0 +1,23 @@
+the 84 best-read measures: real reads 0.27 to 0.87, median 0.34; lesion load 0.61, right lateral ventricle 0.82
+
+strength 1.0: 7 made-up data sets, reads 0.21 to 0.86, median 0.31; bias with nothing adjusted 0.667
+  as it comes out: average miss 0.018 (0.017 to 0.019), interval 0.018 to 0.024: gives the size 7, unclear 0, does not 0
+    bias minus the rule: +0.015
+  wrong shape, square root: average miss 0.121 (0.116 to 0.124), interval 0.110 to 0.127: gives the size 0, unclear 0, does not 7
+  wrong shape, square: average miss 0.132 (0.129 to 0.135), interval 0.128 to 0.136: gives the size 0, unclear 0, does not 7
+  wrong shape, the same for every measure: average miss 0.064 (0.062 to 0.067), interval 0.066 to 0.080: gives the size 0, unclear 0, does not 7
+  lesion load: unread 0.44, bias left 0.292, interval +-0.074; clear bias 7, unclear 0, little 0; minus the rule +0.015, interval +-0.038
+  ventricle: unread 0.20, bias left 0.186, interval +-0.054; clear bias 6, unclear 1, little 0; minus the rule +0.049, interval +-0.041
+
+strength 0.3: 7 made-up data sets, reads 0.16 to 0.81, median 0.27; bias with nothing adjusted 0.662
+  as it comes out: average miss 0.019 (0.016 to 0.020), interval 0.020 to 0.026: gives the size 7, unclear 0, does not 0
+    bias minus the rule: +0.015
+  lesion load: unread 0.49, bias left 0.346, interval +-0.075; clear bias 7, unclear 0, little 0; minus the rule +0.030, interval +-0.040
+  ventricle: unread 0.23, bias left 0.243, interval +-0.061; clear bias 7, unclear 0, little 0; minus the rule +0.091, interval +-0.044
+
+strength 0.15: 7 made-up data sets, reads 0.13 to 0.62, median 0.21; bias with nothing adjusted 0.661
+  as it comes out: average miss 0.032 (0.028 to 0.036), interval 0.030 to 0.039: gives the size 7, unclear 0, does not 0
+    bias minus the rule: +0.028
+  lesion load: unread 0.50, bias left 0.413, interval +-0.079; clear bias 7, unclear 0, little 0; minus the rule +0.064, interval +-0.041
+  ventricle: unread 0.40, bias left 0.324, interval +-0.072; clear bias 7, unclear 0, little 0; minus the rule +0.053, interval +-0.046
+82 s

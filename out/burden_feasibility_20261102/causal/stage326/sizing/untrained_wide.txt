@@ -1,0 +1,6 @@
+untrained_a40.npz untrained whole brain, 128 units, one kernel: sulcal 0.23 0.11 0.24
+untrained_a40.npz untrained whole brain, 128 units, 16 blocks of 8: sulcal 0.23 0.11 0.24
+untrained_a40.npz untrained, three 11-unit networks joined: sulcal 0.00
+untrained_s302a.npz untrained whole brain, 128 units, one kernel: sulcal 0.55 0.41 0.55; spot -0.01 -0.01 -0.01
+untrained_s302a.npz untrained whole brain, 128 units, 16 blocks of 8: sulcal 0.55 0.41 0.55; spot -0.01 -0.01 -0.01
+untrained_s302a.npz untrained, three 11-unit networks joined: sulcal 0.24; spot -0.01

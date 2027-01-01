@@ -1,0 +1,2 @@
+Natalia, 30 Dec 2026 06:52:31 GMT: chose "Both tests" on the card "Run two more tests to settle contrastive's lead over the autoencoder?"
+Beside it: "Train three 1 mm networks (at most 40 GPU hours, three at a time, after tonight's jobs); read eight saved tuned ones on AMIGO. Plus at most 2 GPU hours and three scoring jobs, crash repeats included."

@@ -1,0 +1,9 @@
+ok   flip: voxel j goes to 190 - j, the midline stays, twice gives the scan back
+ok   cut: the right boxes are the flipped scans inside g09's mask, the left ones stage 330's
+ok   usual arm, left rows: exactly the images today's trainer gets
+ok   left-right arm: T1 of a side comes with the SAME person's FLAIR of the other side, from the scans themselves
+ok   held-out loss: every block of 32 holds one side and 32 different people
+ok   batches: 1200 drawn, one side each, nobody twice; left 600, right 600
+ok   guard: a batch with two sides, or a person twice, stops the run
+ok   one step: usual arm's loss 17.9894 and gradients equal today's trainer's exactly; the left-right arm's differ (14.5026)
+ALL TESTS PASS

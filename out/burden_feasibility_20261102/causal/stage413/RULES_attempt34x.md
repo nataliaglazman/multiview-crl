@@ -1,0 +1,3 @@
+# One more copy of the stronger autoencoder, 128 numbers, seed 7 (the coordinator's words, relay of 16:03:46 GMT, 29 Dec 2026)
+"If contrastive's weaker scan is still at least .15 ahead of its best step, start ONE more copy of the stronger autoencoder with 128 numbers (seed 7, same recipe, the lower rate from the same step on), if it can start before 18:30 GMT and stay inside the 8 hours for this comparison and 37.5 in all. Otherwise start nothing."
+Settled before starting: rate 1e-3, unmoved scans, random people up to step 16,000 (if its error jumps by more than 5% before that: up to its last good step), then rule 18 as for seed 6 (3e-4, fresh optimiser, warm-up of 500 steps, the same end). Read at all good steps by the same program against the three contrastive copies.

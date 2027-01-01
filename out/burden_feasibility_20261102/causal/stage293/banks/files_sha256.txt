@@ -1,0 +1,34 @@
+g09  9e4633580493be62fddbf661f437a3b98d1ce0b9cb7dd8786a3eed3bb8599ddf  ./manifest.json
+g09  0100612e6a9b70daa443aca1e358a2cd32754edf85540bc896d656e7f341af38  ./test_flair.npy
+g09  54c1023f477f2600558d00ae5837c09d2fd24aef7dff8f2c1c01a50ec7e625a1  ./test_t1_04.npy
+g09  61479af3344aa975a797647a62bb98dc48063bd4c3877ea0eff19afbf8dc2b9e  ./train_flair.npy
+g09  5c45eaacbc8bfb55821bc285fbc51633d39e802d3c1687342ea6ea57480a1405  ./train_t1_04.npy
+g09  5d5b5ad233718c1907edfc73dd67237a7d340f5863db2fc982d0f8d8950318d4  ./val_flair.npy
+g09  4cba221300763c8093de289176a6e264e84ae27314c0f25a9b2f8b490a7e96b9  ./val_t1_04.npy
+g09  link  causal_adj.npy -> ../bank_causal_nofield_fixedpos/causal_adj.npy
+g09  link  test_cells.npy -> ../bank_causal_nofield_fixedpos/test_cells.npy
+g09  link  test_vox.npy -> ../bank_causal_nofield_fixedpos/test_vox.npy
+g09  link  test_zc.npy -> ../bank_causal_nofield_fixedpos/test_zc.npy
+g09  link  train_cells.npy -> ../bank_causal_nofield_fixedpos/train_cells.npy
+g09  link  train_vox.npy -> ../bank_causal_nofield_fixedpos/train_vox.npy
+g09  link  train_zc.npy -> ../bank_causal_nofield_fixedpos/train_zc.npy
+g09  link  val_cells.npy -> ../bank_causal_nofield_fixedpos/val_cells.npy
+g09  link  val_vox.npy -> ../bank_causal_nofield_fixedpos/val_vox.npy
+g09  link  val_zc.npy -> ../bank_causal_nofield_fixedpos/val_zc.npy
+g10  cadfaf5a82e9661cba6b8526f7e189ad778e48532e36760b02fc3196680e3996  ./manifest.json
+g10  5570a147ac2e0e26bb7f8b92461841b939e8722080ddb2341f70277499b9fe6e  ./test_flair.npy
+g10  26fcd7ab2018a12dcd4b14eace65b908d987d1764b4197a24d3d84a048fc57b8  ./test_t1_04.npy
+g10  b18fab4ce7b3eef76c24feb9357e0d2a0268b64c95b6cdc176ba3e74e7feab4d  ./train_flair.npy
+g10  8fa18baf09886c83609c3b9c6b9d02b53a94dfc28520ac05ed204243ba386b43  ./train_t1_04.npy
+g10  a02bce99dc802a525be53da65ddc2134ad6b9bbe64c457bf7d7fca781abca980  ./val_flair.npy
+g10  5221be004068358e81bdd61d01bb72dd9785bdc0b9b5cb811e28bd4083c73078  ./val_t1_04.npy
+g10  link  causal_adj.npy -> ../bank_causal_nofield_fixedpos/causal_adj.npy
+g10  link  test_cells.npy -> ../bank_causal_nofield_fixedpos/test_cells.npy
+g10  link  test_vox.npy -> ../bank_causal_nofield_fixedpos/test_vox.npy
+g10  link  test_zc.npy -> ../bank_causal_nofield_fixedpos/test_zc.npy
+g10  link  train_cells.npy -> ../bank_causal_nofield_fixedpos/train_cells.npy
+g10  link  train_vox.npy -> ../bank_causal_nofield_fixedpos/train_vox.npy
+g10  link  train_zc.npy -> ../bank_causal_nofield_fixedpos/train_zc.npy
+g10  link  val_cells.npy -> ../bank_causal_nofield_fixedpos/val_cells.npy
+g10  link  val_vox.npy -> ../bank_causal_nofield_fixedpos/val_vox.npy
+g10  link  val_zc.npy -> ../bank_causal_nofield_fixedpos/val_zc.npy

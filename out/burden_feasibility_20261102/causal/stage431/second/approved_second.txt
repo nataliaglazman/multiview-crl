@@ -1,0 +1,3 @@
+Natalia, 29 Dec 2026 12:43:00 GMT, card "Repeat one scoring job, after a mistake in the check in new people?": "Run the corrected job"
+Beside it: "About 30 minutes, no GPU. Same people, networks and rules; only the faulty step changes. It also re-reads this morning's SABRE test, probably hit by the same fault."
+Covers one scoring job without a graphics card.

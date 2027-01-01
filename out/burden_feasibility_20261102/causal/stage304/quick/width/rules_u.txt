@@ -1,0 +1,31 @@
+Gate: FAILS (one scan, 1,000 people: largest difference 1.1e-05 over 132 code-scans' estimates, 0.0e+00 over 30 code-scans' graphs)
+Bias (true effect 1), 1,000 / 250 people: nothing from the scans 0.599 / 0.634; true factors -0.005 / +0.002; true factors' error size (RMSE) 0.078 / 0.194
+Graph F1 with the true factors: all edges 0.923, factor-table edges 0.975, edges among factors 0.841
+
+Both scans                             codes | bias 1,000   bias 250 | RMSE 1,000  RMSE 250 | F1 all  F1 factor-table  F1 among factors
+contrastive                     8 units   10  |    0.075      0.070  |    0.122      0.211  | 0.890  0.923         0.820       
+contrastive                    10 units   10  |    0.064      0.049  |    0.115      0.203  | 0.912  0.955         0.850       
+contrastive                    12 units    3  |    0.066      0.050  |    0.107      0.221  | 0.908  0.955         0.841       
+contrastive                    16 units    8  |    0.079      0.028  |    0.120      0.238  | 0.912  0.953         0.850       
+contrastive                    24 units    5  |    0.065      0.007  |    0.117      0.375  | 0.923  0.964         0.868       
+contrastive                    32 units    5  |    0.070      0.011  |    0.122      0.469  | 0.907  0.954         0.837       
+autoencoder                     8 units   10  |    0.156      0.143  |    0.197      0.254  | 0.783  0.662         0.734       
+autoencoder                    10 units   10  |    0.143      0.112  |    0.186      0.259  | 0.772  0.666         0.706       
+autoencoder                    16 units    5  |    0.133      0.084  |    0.174      0.295  | 0.787  0.690         0.726       
+contrastive, simpler network    8 units   20  |    0.047      0.044  |    0.090      0.218  | 0.908  0.932         0.842       
+contrastive, simpler network   10 units   10  |    0.039      0.034  |    0.087      0.225  | 0.914  0.946         0.848       
+contrastive, simpler network  128 units    5  |    0.032      0.010  |    0.114      0.384  | 0.906  0.946         0.836       
+10 units + noise units         32 units   10  |    0.076      0.001  |    0.133      0.730  | 0.886  0.934         0.802       
+10 units + noise units        128 units   10  |    0.020     -1.973  |    0.625      2.464  | 0.747  0.599         0.688       
+
+Rule, both scans (positive = the wide codes do worse): THE GATE FAILS, no verdict
+  A, 24 and 32 units against 10; effect, 1,000 people: +0.003 [-0.008, +0.015]: extra width costs nothing
+  A, 24 and 32 units against 10; effect, 250 people: -0.041 [-0.060, -0.021]: extra width costs nothing
+  A, 24 and 32 units against 10; graph, 1,000 people: -0.002 [-0.013, +0.008]: extra width costs nothing
+  B, 128 units against 10 (simpler network); effect, 1,000 people: -0.007 [-0.013, -0.001]: extra width costs nothing
+  B, 128 units against 10 (simpler network); effect, 250 people: -0.024 [-0.039, -0.007]: extra width costs nothing
+  B, 128 units against 10 (simpler network); graph, 1,000 people: +0.008 [+0.002, +0.014]: extra width costs nothing
+
+Described: noise units added to the ten 10-unit codes
+  up to 32 units: bias +0.011 [-0.007, +0.029] at 1,000 people, -0.049 [-0.102, +0.005] at 250; graph F1 lower by +0.027 [+0.012, +0.042]
+  up to 128 units: bias -0.044 [-0.175, +0.084] at 1,000 people, -2.022 [-2.145, -1.902] at 250; graph F1 lower by +0.165 [+0.146, +0.185]

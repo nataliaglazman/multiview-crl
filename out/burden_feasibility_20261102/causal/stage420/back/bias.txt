@@ -1,0 +1,19 @@
+nothing adjusted 0.633; gate B1 0.0e+00; above 0: the first leaves less
+  gentler adjustment; answers of the other scan (415) against answers of the own scan: -0.0106 [-0.0162, -0.0044]; pairs -0.0084 -0.0129 -0.0103
+  gentler adjustment; answers of the other scan (415) against autoencoder with own-scan matches: -0.0063 [-0.0133, +0.0008]; pairs -0.0083 -0.0049 -0.0056
+  gentler adjustment; answers of the own scan against one match (333): +0.0496 [+0.0418, +0.0589]; pairs +0.0454 +0.0525 +0.0509
+  gentler adjustment; autoencoder with own-scan matches against autoencoder (344): +0.0493 [+0.0410, +0.0582]; pairs +0.0465 +0.0520 +0.0493
+  usual adjustment; answers of the other scan (415) against answers of the own scan: -0.0081 [-0.0107, -0.0053]; pairs -0.0078 -0.0090 -0.0074
+  usual adjustment; answers of the other scan (415) against autoencoder with own-scan matches: +0.0023 [-0.0018, +0.0067]; pairs +0.0005 +0.0025 +0.0039
+  usual adjustment; answers of the own scan against one match (333): +0.0281 [+0.0229, +0.0335]; pairs +0.0268 +0.0293 +0.0280
+  usual adjustment; autoencoder with own-scan matches against autoencoder (344): +0.0248 [+0.0195, +0.0305]; pairs +0.0240 +0.0271 +0.0233
+  m_bias: 0.388
+  m_usual: 0.462
+  s_bias: 0.427
+  s_usual: 0.482
+  q_bias: 0.431
+  q_usual: 0.489
+  a_bias: 0.377
+  a_usual: 0.454
+  b_bias: 0.382
+  b_usual: 0.464

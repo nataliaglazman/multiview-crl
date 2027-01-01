@@ -1,0 +1,195 @@
+GATES PASS {"1": "pass (prepare)", "2, largest distance to stage 454's readings": 0.0, "2, to its bias of OURS": 0.0, "2, made-up studies": 0.0, "3, to stage 384's region autoencoder": 0.0, "4, to stage 427's readings": 5.551115123125783e-16, "4, to its bias": 0.0, "5, readings beside the bias": 4.440892098500626e-16, "pass": true}
+1, READING: CAN'T TELL   2, BIAS: NO CLEAR DIFFERENCE
+reading, OURS less AE
+  both scans; 253, families alike: +0.0123 [+0.0058, +0.0202]; pairs +0.0146 +0.0124 +0.0100
+  both scans; without thickness: +0.0148 [+0.0079, +0.0227]
+  both scans; volumes inside the brain: +0.0226 [+0.0102, +0.0367]
+  both scans; cortical area: +0.0104 [+0.0016, +0.0220]
+  both scans; cortical volume: +0.0113 [+0.0026, +0.0199]
+  both scans; cortical thickness: +0.0049 [-0.0110, +0.0209]
+  both scans; 253, plain mean: +0.0115 [+0.0050, +0.0191]
+  both scans; the 84: +0.0137 [+0.0035, +0.0247]
+  both scans; the other 169: +0.0104 [+0.0026, +0.0184]
+  both scans; 12 medial temporal measures: +0.0393 [+0.0199, +0.0599]
+  both scans; hippocampus volume, left and right: +0.0352 [-0.0014, +0.0696]
+  both scans; ventricles: +0.0373 [+0.0240, +0.0543]
+  both scans; lesion load: +0.0416 [+0.0098, +0.0737]
+  T1; 253, families alike: +0.0153 [+0.0085, +0.0223]; pairs +0.0158 +0.0138 +0.0163
+  T1; without thickness: +0.0193 [+0.0123, +0.0273]
+  T1; volumes inside the brain: +0.0330 [+0.0232, +0.0438]
+  T1; cortical area: +0.0146 [+0.0066, +0.0254]
+  T1; cortical volume: +0.0103 [+0.0001, +0.0205]
+  T1; cortical thickness: +0.0033 [-0.0113, +0.0174]
+  T1; 253, plain mean: +0.0139 [+0.0069, +0.0211]
+  T1; the 84: +0.0233 [+0.0135, +0.0346]
+  T1; the other 169: +0.0093 [+0.0018, +0.0171]
+  T1; 12 medial temporal measures: +0.0293 [+0.0060, +0.0513]
+  T1; hippocampus volume, left and right: +0.0352 [+0.0002, +0.0701]
+  T1; ventricles: +0.0489 [+0.0359, +0.0658]
+  T1; lesion load: +0.1882 [+0.1391, +0.2506]
+  FLAIR; 253, families alike: +0.0419 [+0.0338, +0.0507]; pairs +0.0431 +0.0449 +0.0378
+  FLAIR; without thickness: +0.0448 [+0.0354, +0.0550]
+  FLAIR; volumes inside the brain: +0.0449 [+0.0285, +0.0642]
+  FLAIR; cortical area: +0.0395 [+0.0310, +0.0493]
+  FLAIR; cortical volume: +0.0501 [+0.0387, +0.0614]
+  FLAIR; cortical thickness: +0.0333 [+0.0145, +0.0505]
+  FLAIR; 253, plain mean: +0.0417 [+0.0337, +0.0505]
+  FLAIR; the 84: +0.0469 [+0.0330, +0.0615]
+  FLAIR; the other 169: +0.0391 [+0.0300, +0.0483]
+  FLAIR; 12 medial temporal measures: +0.0494 [+0.0252, +0.0743]
+  FLAIR; hippocampus volume, left and right: +0.0629 [+0.0176, +0.1127]
+  FLAIR; ventricles: +0.0229 [+0.0091, +0.0379]
+  FLAIR; lesion load: +0.0512 [+0.0269, +0.0776]
+bias, AE less OURS (above 0: ours leaves less)
+  both scans; gentler adjustment; 253, families alike: +0.0057 [+0.0010, +0.0104]; pairs +0.0066 +0.0060 +0.0044
+  both scans; gentler adjustment; without thickness: +0.0086 [+0.0042, +0.0134]
+  both scans; gentler adjustment; volumes inside the brain: +0.0135 [+0.0060, +0.0220]
+  both scans; gentler adjustment; cortical area: +0.0081 [+0.0020, +0.0138]
+  both scans; gentler adjustment; cortical volume: +0.0043 [-0.0019, +0.0102]
+  both scans; gentler adjustment; cortical thickness: -0.0032 [-0.0143, +0.0084]
+  both scans; gentler adjustment; 253, plain mean: +0.0051 [+0.0001, +0.0098]
+  both scans; gentler adjustment; the 84: +0.0080 [+0.0023, +0.0140]
+  both scans; gentler adjustment; the other 169: +0.0036 [-0.0024, +0.0092]
+  both scans; gentler adjustment; 12 medial temporal measures: +0.0142 [-0.0007, +0.0280]
+  both scans; gentler adjustment; hippocampus volume, left and right: +0.0191 [-0.0071, +0.0430]
+  both scans; gentler adjustment; ventricles: +0.0234 [+0.0137, +0.0341]
+  both scans; gentler adjustment; lesion load: +0.0333 [+0.0103, +0.0577]
+  both scans; usual adjustment; 253, families alike: +0.0029 [-0.0002, +0.0058]; pairs +0.0040 +0.0027 +0.0021
+  both scans; usual adjustment; without thickness: +0.0037 [+0.0001, +0.0072]
+  both scans; usual adjustment; volumes inside the brain: +0.0085 [+0.0036, +0.0143]
+  both scans; usual adjustment; cortical area: +0.0015 [-0.0029, +0.0059]
+  both scans; usual adjustment; cortical volume: +0.0011 [-0.0033, +0.0052]
+  both scans; usual adjustment; cortical thickness: +0.0006 [-0.0053, +0.0056]
+  both scans; usual adjustment; 253, plain mean: +0.0025 [-0.0007, +0.0054]
+  both scans; usual adjustment; the 84: +0.0028 [-0.0020, +0.0072]
+  both scans; usual adjustment; the other 169: +0.0023 [-0.0009, +0.0053]
+  both scans; usual adjustment; 12 medial temporal measures: +0.0138 [+0.0060, +0.0214]
+  both scans; usual adjustment; hippocampus volume, left and right: +0.0205 [+0.0051, +0.0342]
+  both scans; usual adjustment; ventricles: +0.0189 [+0.0095, +0.0292]
+  both scans; usual adjustment; lesion load: +0.0366 [+0.0224, +0.0517]
+  T1; gentler adjustment; 253, families alike: +0.0105 [+0.0057, +0.0157]; pairs +0.0110 +0.0090 +0.0117
+  T1; gentler adjustment; without thickness: +0.0130 [+0.0079, +0.0184]
+  T1; gentler adjustment; volumes inside the brain: +0.0217 [+0.0152, +0.0281]
+  T1; gentler adjustment; cortical area: +0.0112 [+0.0047, +0.0184]
+  T1; gentler adjustment; cortical volume: +0.0061 [-0.0013, +0.0130]
+  T1; gentler adjustment; cortical thickness: +0.0032 [-0.0082, +0.0141]
+  T1; gentler adjustment; 253, plain mean: +0.0097 [+0.0046, +0.0149]
+  T1; gentler adjustment; the 84: +0.0150 [+0.0084, +0.0221]
+  T1; gentler adjustment; the other 169: +0.0070 [+0.0012, +0.0130]
+  T1; gentler adjustment; 12 medial temporal measures: +0.0109 [-0.0046, +0.0257]
+  T1; gentler adjustment; hippocampus volume, left and right: +0.0286 [+0.0003, +0.0548]
+  T1; gentler adjustment; ventricles: +0.0339 [+0.0219, +0.0477]
+  T1; gentler adjustment; lesion load: +0.0799 [+0.0523, +0.1076]
+  T1; usual adjustment; 253, families alike: +0.0073 [+0.0037, +0.0108]; pairs +0.0076 +0.0061 +0.0082
+  T1; usual adjustment; without thickness: +0.0079 [+0.0037, +0.0121]
+  T1; usual adjustment; volumes inside the brain: +0.0154 [+0.0097, +0.0211]
+  T1; usual adjustment; cortical area: +0.0066 [+0.0021, +0.0111]
+  T1; usual adjustment; cortical volume: +0.0016 [-0.0036, +0.0066]
+  T1; usual adjustment; cortical thickness: +0.0055 [+0.0002, +0.0107]
+  T1; usual adjustment; 253, plain mean: +0.0066 [+0.0030, +0.0101]
+  T1; usual adjustment; the 84: +0.0102 [+0.0045, +0.0161]
+  T1; usual adjustment; the other 169: +0.0049 [+0.0018, +0.0081]
+  T1; usual adjustment; 12 medial temporal measures: +0.0164 [+0.0059, +0.0260]
+  T1; usual adjustment; hippocampus volume, left and right: +0.0290 [+0.0098, +0.0462]
+  T1; usual adjustment; ventricles: +0.0325 [+0.0174, +0.0519]
+  T1; usual adjustment; lesion load: +0.1050 [+0.0788, +0.1355]
+  FLAIR; gentler adjustment; 253, families alike: +0.0306 [+0.0252, +0.0369]; pairs +0.0307 +0.0316 +0.0296
+  FLAIR; gentler adjustment; without thickness: +0.0326 [+0.0261, +0.0406]
+  FLAIR; gentler adjustment; volumes inside the brain: +0.0309 [+0.0210, +0.0439]
+  FLAIR; gentler adjustment; cortical area: +0.0315 [+0.0248, +0.0387]
+  FLAIR; gentler adjustment; cortical volume: +0.0355 [+0.0279, +0.0440]
+  FLAIR; gentler adjustment; cortical thickness: +0.0246 [+0.0114, +0.0370]
+  FLAIR; gentler adjustment; 253, plain mean: +0.0306 [+0.0252, +0.0364]
+  FLAIR; gentler adjustment; the 84: +0.0300 [+0.0220, +0.0395]
+  FLAIR; gentler adjustment; the other 169: +0.0309 [+0.0245, +0.0370]
+  FLAIR; gentler adjustment; 12 medial temporal measures: +0.0365 [+0.0206, +0.0520]
+  FLAIR; gentler adjustment; hippocampus volume, left and right: +0.0333 [+0.0013, +0.0661]
+  FLAIR; gentler adjustment; ventricles: +0.0153 [+0.0058, +0.0245]
+  FLAIR; gentler adjustment; lesion load: +0.0318 [+0.0089, +0.0552]
+  FLAIR; usual adjustment; 253, families alike: +0.0211 [+0.0164, +0.0268]; pairs +0.0214 +0.0229 +0.0190
+  FLAIR; usual adjustment; without thickness: +0.0211 [+0.0155, +0.0282]
+  FLAIR; usual adjustment; volumes inside the brain: +0.0207 [+0.0131, +0.0301]
+  FLAIR; usual adjustment; cortical area: +0.0198 [+0.0146, +0.0257]
+  FLAIR; usual adjustment; cortical volume: +0.0230 [+0.0168, +0.0305]
+  FLAIR; usual adjustment; cortical thickness: +0.0210 [+0.0133, +0.0285]
+  FLAIR; usual adjustment; 253, plain mean: +0.0211 [+0.0165, +0.0266]
+  FLAIR; usual adjustment; the 84: +0.0210 [+0.0139, +0.0304]
+  FLAIR; usual adjustment; the other 169: +0.0212 [+0.0172, +0.0257]
+  FLAIR; usual adjustment; 12 medial temporal measures: +0.0245 [+0.0134, +0.0372]
+  FLAIR; usual adjustment; hippocampus volume, left and right: +0.0301 [+0.0095, +0.0537]
+  FLAIR; usual adjustment; ventricles: +0.0107 [+0.0031, +0.0179]
+  FLAIR; usual adjustment; lesion load: +0.0073 [-0.0091, +0.0245]
+  described: AE whole brain less AE; both scans; gentler adjustment; 253, families alike: +0.0131 [+0.0103, +0.0157]; pairs +0.0119 +0.0135 +0.0139
+  described: AE parcels less AE; both scans; gentler adjustment; 253, families alike: +0.0239 [+0.0189, +0.0291]; pairs +0.0257 +0.0218 +0.0243
+  described: AE whole brain less AE; both scans; usual adjustment; 253, families alike: +0.0086 [+0.0066, +0.0107]; pairs +0.0077 +0.0090 +0.0090
+  described: AE parcels less AE; both scans; usual adjustment; 253, families alike: +0.0120 [+0.0091, +0.0147]; pairs +0.0126 +0.0112 +0.0122
+other readings
+  our whole brain less AE whole brain; both scans; 253, families alike: +0.0106 [+0.0039, +0.0169]; pairs +0.0092 +0.0108 +0.0118
+  our parcels less AE parcels; both scans; 253, families alike: +0.0139 [+0.0043, +0.0256]; pairs +0.0174 +0.0141 +0.0100
+  OURS less our whole brain; both scans; 253, families alike: +0.0176 [+0.0127, +0.0227]; pairs +0.0199 +0.0176 +0.0153
+  OURS less our parcels; both scans; 253, families alike: +0.0318 [+0.0270, +0.0370]; pairs +0.0329 +0.0292 +0.0333
+  AE less AE whole brain; both scans; 253, families alike: +0.0159 [+0.0115, +0.0197]; pairs +0.0145 +0.0161 +0.0171
+  AE less AE parcels; both scans; 253, families alike: +0.0334 [+0.0266, +0.0414]; pairs +0.0358 +0.0310 +0.0333
+  OURS less AE, parcels at the partner's step; both scans; 253, families alike: +0.0136 [+0.0070, +0.0216]; pairs +0.0159 +0.0138 +0.0111
+  our whole brain less AE whole brain; T1; 253, families alike: +0.0171 [+0.0096, +0.0244]; pairs +0.0143 +0.0131 +0.0238
+  our parcels less AE parcels; T1; 253, families alike: +0.0157 [+0.0041, +0.0303]; pairs +0.0181 +0.0156 +0.0132
+  OURS less our whole brain; T1; 253, families alike: +0.0222 [+0.0174, +0.0279]; pairs +0.0212 +0.0265 +0.0189
+  OURS less our parcels; T1; 253, families alike: +0.0356 [+0.0301, +0.0406]; pairs +0.0376 +0.0311 +0.0383
+  AE less AE whole brain; T1; 253, families alike: +0.0240 [+0.0193, +0.0282]; pairs +0.0197 +0.0258 +0.0264
+  AE less AE parcels; T1; 253, families alike: +0.0360 [+0.0279, +0.0464]; pairs +0.0399 +0.0329 +0.0352
+  OURS less AE, parcels at the partner's step; T1; 253, families alike: +0.0165 [+0.0096, +0.0235]; pairs +0.0169 +0.0149 +0.0175
+  our whole brain less AE whole brain; FLAIR; 253, families alike: +0.0262 [+0.0164, +0.0353]; pairs +0.0223 +0.0311 +0.0253
+  our parcels less AE parcels; FLAIR; 253, families alike: +0.0399 [+0.0306, +0.0505]; pairs +0.0443 +0.0399 +0.0355
+  OURS less our whole brain; FLAIR; 253, families alike: +0.0289 [+0.0219, +0.0357]; pairs +0.0340 +0.0271 +0.0256
+  OURS less our parcels; FLAIR; 253, families alike: +0.0238 [+0.0178, +0.0298]; pairs +0.0225 +0.0246 +0.0244
+  AE less AE whole brain; FLAIR; 253, families alike: +0.0132 [+0.0091, +0.0166]; pairs +0.0133 +0.0133 +0.0131
+  AE less AE parcels; FLAIR; 253, families alike: +0.0218 [+0.0160, +0.0290]; pairs +0.0238 +0.0196 +0.0220
+  OURS less AE, parcels at the partner's step; FLAIR; 253, families alike: +0.0428 [+0.0347, +0.0515]; pairs +0.0439 +0.0460 +0.0385
+R2
+  OURS; both scans: +0.3476 [+0.3212, +0.3664]; each +0.3522 +0.3452 +0.3452
+  AE; both scans: +0.3352 [+0.3075, +0.3564]; each +0.3377 +0.3329 +0.3352
+  our parcels; both scans: +0.3157 [+0.2897, +0.3341]; each +0.3193 +0.3160 +0.3119
+  our whole brain; both scans: +0.3300 [+0.3041, +0.3490]; each +0.3324 +0.3276 +0.3299
+  AE parcels; both scans: +0.3019 [+0.2707, +0.3246]; each +0.3019 +0.3019 +0.3019
+  AE whole brain; both scans: +0.3194 [+0.2931, +0.3391]; each +0.3232 +0.3168 +0.3181
+  AE, parcels at the partner's step; both scans: +0.3340 [+0.3062, +0.3550]; each +0.3364 +0.3315 +0.3341
+  OURS; T1: +0.3385 [+0.3115, +0.3603]; each +0.3429 +0.3339 +0.3387
+  AE; T1: +0.3232 [+0.2943, +0.3458]; each +0.3271 +0.3202 +0.3224
+  our parcels; T1: +0.3029 [+0.2744, +0.3244]; each +0.3054 +0.3028 +0.3005
+  our whole brain; T1: +0.3163 [+0.2907, +0.3370]; each +0.3217 +0.3075 +0.3198
+  AE parcels; T1: +0.2872 [+0.2557, +0.3109]; each +0.2872 +0.2872 +0.2872
+  AE whole brain; T1: +0.2992 [+0.2717, +0.3209]; each +0.3074 +0.2943 +0.2960
+  AE, parcels at the partner's step; T1: +0.3221 [+0.2929, +0.3448]; each +0.3260 +0.3190 +0.3212
+  OURS; FLAIR: +0.3232 [+0.2952, +0.3417]; each +0.3263 +0.3239 +0.3193
+  AE; FLAIR: +0.2813 [+0.2526, +0.3013]; each +0.2832 +0.2790 +0.2815
+  our parcels; FLAIR: +0.2993 [+0.2727, +0.3180]; each +0.3038 +0.2994 +0.2949
+  our whole brain; FLAIR: +0.2943 [+0.2664, +0.3142]; each +0.2923 +0.2969 +0.2937
+  AE parcels; FLAIR: +0.2594 [+0.2294, +0.2799]; each +0.2594 +0.2594 +0.2594
+  AE whole brain; FLAIR: +0.2680 [+0.2411, +0.2881]; each +0.2700 +0.2658 +0.2684
+  AE, parcels at the partner's step; FLAIR: +0.2804 [+0.2518, +0.3009]; each +0.2824 +0.2780 +0.2808
+bias left (nothing adjusted 0.633)
+  OURS; both scans; gentler adjustment: +0.3583 [+0.3407, +0.3806]; each +0.3556 +0.3601 +0.3592
+  OURS; both scans; usual adjustment: +0.4429 [+0.4161, +0.4769]; each +0.4411 +0.4439 +0.4435
+  AE; both scans; gentler adjustment: +0.3640 [+0.3462, +0.3880]; each +0.3622 +0.3661 +0.3636
+  AE; both scans; usual adjustment: +0.4458 [+0.4188, +0.4815]; each +0.4452 +0.4466 +0.4456
+  AE parcels; both scans; gentler adjustment: +0.3879 [+0.3679, +0.4140]; each +0.3879 +0.3879 +0.3879
+  AE parcels; both scans; usual adjustment: +0.4578 [+0.4295, +0.4940]; each +0.4578 +0.4578 +0.4578
+  AE whole brain; both scans; gentler adjustment: +0.3771 [+0.3592, +0.4006]; each +0.3741 +0.3796 +0.3775
+  AE whole brain; both scans; usual adjustment: +0.4544 [+0.4264, +0.4904]; each +0.4528 +0.4556 +0.4546
+  OURS; T1; gentler adjustment: +0.3630 [+0.3448, +0.3871]; each +0.3606 +0.3665 +0.3618
+  OURS; T1; usual adjustment: +0.4469 [+0.4192, +0.4829]; each +0.4453 +0.4492 +0.4463
+  AE; T1; gentler adjustment: +0.3735 [+0.3534, +0.3996]; each +0.3716 +0.3754 +0.3736
+  AE; T1; usual adjustment: +0.4542 [+0.4253, +0.4919]; each +0.4529 +0.4552 +0.4545
+  OURS; FLAIR; gentler adjustment: +0.3739 [+0.3560, +0.3958]; each +0.3723 +0.3741 +0.3753
+  OURS; FLAIR; usual adjustment: +0.4524 [+0.4256, +0.4862]; each +0.4511 +0.4520 +0.4540
+  AE; FLAIR; gentler adjustment: +0.4045 [+0.3852, +0.4303]; each +0.4030 +0.4057 +0.4049
+  AE; FLAIR; usual adjustment: +0.4735 [+0.4447, +0.5102]; each +0.4724 +0.4749 +0.4731
+halved, of 245
+  OURS; both scans: 66 [69, 64, 64]
+  AE; both scans: 63 [66, 64, 62]
+  AE parcels; both scans: 39 [39, 39, 39]
+  AE whole brain; both scans: 42 [48, 38, 41]
+  OURS; T1: 55 [62, 53, 57]
+  AE; T1: 44 [50, 46, 44]
+  OURS; FLAIR: 48 [49, 50, 49]
+  AE; FLAIR: 29 [30, 28, 30]

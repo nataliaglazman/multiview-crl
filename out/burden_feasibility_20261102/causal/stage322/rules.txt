@@ -1,0 +1,30 @@
+== Stage 322: biomarkers and later cognition with the 16 regional codes
+people: 1129 with both scans, age, sex and APOE4; 1000 with the ten scores (724 trained on; 299 new to stage 320)
+cognition with everyone: T1 g04 (left), g09 (left, bottom); FLAIR g04 (left), g07 (left, front, top), g09 (left, bottom); with the scan protocol also adjusted for g04 (left), g07 (left, front, top), g09 (left, bottom)
+the 299 new people, one number a region learned in stage 320's: g09 (left, bottom) linked before others True; at the end T1 g04 (left); FLAIR g09 (left, bottom)
+A. biomarkers
+   amyloid PET (914 people): linked directly to none; firm: none; FLAIR none; gone once the scan protocol is adjusted for (the scanner could explain it): none; shuffled: a region named in 0 of 100; planted found: {0.04: 0.312, 0.08: 0.833, 0.16: 0.979}
+      beside cognition (818 people): the marker links to cognition: YES (1.00/1.00/1.00); the left bottom region's link: STAYS (1.00/1.00/1.00 without the marker, 1.00/1.00/1.00 with it)
+      shares by seed: g04 (left) 0.44/0.37/0.19; g14 (right, back, bottom) 0.08/0.30/0.04; g02 (centre) 0.30/0.01/0.01
+   plasma Aβ42/40 (831 people): linked directly to none; firm: none; FLAIR none; gone once the scan protocol is adjusted for (the scanner could explain it): none; shuffled: a region named in 0 of 100
+      beside cognition (737 people): the marker links to cognition: no (0.09/0.09/0.11); the left bottom region's link: STAYS (0.95/1.00/0.97 without the marker, 0.95/1.00/0.97 with it)
+      shares by seed: all under .30
+   plasma p-tau217 (831 people): linked directly to none; firm: none; FLAIR none; gone once the scan protocol is adjusted for (the scanner could explain it): none; shuffled: a region named in 0 of 100
+      beside cognition (737 people): the marker links to cognition: YES (1.00/1.00/1.00); the left bottom region's link: STAYS (0.93/1.00/0.99 without the marker, 0.90/1.00/0.99 with it)
+      shares by seed: g09 (left, bottom) 0.13/0.83/0.19; g04 (left) 0.25/0.45/0.01
+   tau PET (607 people): linked directly to g04 (left); firm: none; FLAIR none; gone once the scan protocol is adjusted for (the scanner could explain it): g04 (left); shuffled: a region named in 0 of 100; planted found: {0.04: 0.167, 0.08: 0.604, 0.16: 0.896}
+      beside cognition (542 people): the marker links to cognition: YES (1.00/1.00/1.00); the left bottom region's link: STAYS (0.59/0.87/0.94 without the marker, 0.59/0.87/0.94 with it)
+      shares by seed: g04 (left) 0.97/0.92/0.51; g14 (right, back, bottom) 0.05/0.32/0.08
+   plasma NfL (607 people): linked directly to none; firm: none; FLAIR none; gone once the scan protocol is adjusted for (the scanner could explain it): none; shuffled: a region named in 1 of 100
+      beside cognition (536 people): the marker links to cognition: YES (1.00/1.00/1.00); the left bottom region's link: STAYS (0.36/0.98/0.71 without the marker, 0.29/0.97/0.71 with it)
+      shares by seed: g13 (middle, front, top) 0.02/0.67/0.04
+   plasma GFAP (607 people): linked directly to none; firm: none; FLAIR none; gone once the scan protocol is adjusted for (the scanner could explain it): none; shuffled: a region named in 0 of 100
+      beside cognition (536 people): the marker links to cognition: YES (1.00/1.00/1.00); the left bottom region's link: STAYS (0.37/1.00/0.76 without the marker, 0.34/1.00/0.76 with it)
+      shares by seed: all under .30
+   all six at once (379 people): linked to cognition: regions g04 (left); markers tau PET
+B. later cognition (437 people, 319 trained on; learned from 563 others; years later [0.84, 1.7, 2.66, 4.02, 4.97]; change [0.229, 0.493]): YES, BUT NO MORE THAN OTHER REGIONS (noise in today's scores could explain it)
+   the left bottom region: today's cognition in the same people (control) True; later cognition before other regions True, directly False; the same with today's scores taken as 94% reliable [False, False], with the scan protocol also adjusted for [True, False]; FLAIR [True, False]
+   regions linked to later cognition: before others g07 (left, front, top), g09 (left, bottom); directly none; shuffled: the left bottom region named in 0 of 100; planted found {0.02: 0.182, 0.04: 0.636, 0.08: 0.939}
+   partial correlation of its number with the change, by seed: 0.17/0.15/0.18
+   shares by seed, before: g09 (left, bottom) 0.78/0.57/0.95; g07 (left, front, top) 0.75/0.90/0.26; g11 (right, back, top) 0.62/0.70/0.50; g04 (left) 0.88/0.22/0.53; g01 (middle, top) 0.07/0.65/0.76; g03 (left, front) 0.30/0.54/0.40
+   shares by seed, end: all under .30

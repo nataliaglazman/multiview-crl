@@ -1,0 +1,41 @@
+stage 301 tests, chain r, 2026-12-21 23:41:50, NVIDIA GeForce RTX 3090
+trainers: 301 74919e5963e4, 267 cee2a4d38d02, 145 69506dc92387
+2026-12-21 23:41:59 r145: exit 1 after 9 s, FileNotFoundError: [Errno 2] No such file or directory: '/home/ng24/projects/multiview-crl/out/burden_feasibility_20261102/causal/stage145/reference/flags.txt'
+2026-12-21 23:55:14 r267: exit 0 after 795 s, DONE
+== gate C145: r145 against r267
+checkpoints: DIFFERENT names [] ['model.pt']
+Traceback (most recent call last):
+  File "/home/ng24/projects/multiview-crl/out/burden_feasibility_20261102/causal/stage301/compare301.py", line 92, in <module>
+    sys.exit(main(*sys.argv[1:]))
+             ^^^^^^^^^^^^^^^^^^^
+  File "/home/ng24/projects/multiview-crl/out/burden_feasibility_20261102/causal/stage301/compare301.py", line 67, in main
+    report_a = json.loads((run_a / "report.json").read_text())
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ng24/miniconda3/envs/monai_env/lib/python3.12/pathlib.py", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ng24/miniconda3/envs/monai_env/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'out/burden_feasibility_20261102/causal/stage301/tests/r/runs/r145/report.json'
+2026-12-22 00:05:40 r301off: exit 0 after 624 s, DONE
+== gate C: r267 against r301off
+model.pt: SAME (file bytes equal)
+report.json (4 evaluation rows): SAME
+log step lines (16 and 16): SAME
+ALL SAME
+2026-12-22 00:15:49 r301on: exit 0 after 607 s, DONE
+== gate S: r301off against r301on
+model.pt: SAME (file bytes equal)
+report.json (4 evaluation rows): SAME
+log step lines (16 and 16): SAME
+ALL SAME
+2026-12-22 00:20:01 rkill: stopped after the step-150 line; resume.pt holds step 120
+2026-12-22 00:32:57 rkill: continued, exit 0 after 776 s, DONE
+   0 resume line(s): 
+== gate R: rkill against r301on
+model.pt: SAME (file bytes equal)
+report.json (4 evaluation rows): SAME
+log step lines (16 and 16): SAME
+ALL SAME
+2026-12-22 00:33:01 chain r finished

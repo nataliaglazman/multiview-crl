@@ -1,0 +1,295 @@
+stage 301 tests, chain e, 2026-12-21 23:41:50, NVIDIA GeForce RTX 3090
+trainers: 301 74919e5963e4, 267 cee2a4d38d02, 145 69506dc92387
+2026-12-21 23:48:18 e267: exit 0 after 388 s, DONE
+2026-12-21 23:54:49 e301off: exit 0 after 391 s, DONE
+== gate C: e267 against e301off
+model.pt: DIFFERENT (file bytes differ)
+    /model/encoder.net.0.weight: values differ (largest gap 0.0024995580315589905)
+    /model/encoder.net.0.bias: values differ (largest gap 0.0014794990420341492)
+    /model/encoder.net.2.weight: values differ (largest gap 0.003488572547212243)
+    /model/encoder.net.2.bias: values differ (largest gap 0.0017312094569206238)
+    /model/encoder.net.4.weight: values differ (largest gap 0.004245299845933914)
+    /model/encoder.net.4.bias: values differ (largest gap 0.0020734351128339767)
+    /model/encoder.net.6.weight: values differ (largest gap 0.0037346722092479467)
+    /model/encoder.net.6.bias: values differ (largest gap 0.0016667470335960388)
+model_00100.pt: DIFFERENT (file bytes differ)
+    /model/encoder.net.0.weight: values differ (largest gap 0.00030671805143356323)
+    /model/encoder.net.0.bias: values differ (largest gap 0.00013948231935501099)
+    /model/encoder.net.2.weight: values differ (largest gap 0.00037916472501819953)
+    /model/encoder.net.2.bias: values differ (largest gap 0.00022223033010959625)
+    /model/encoder.net.4.weight: values differ (largest gap 0.00042088888585567474)
+    /model/encoder.net.4.bias: values differ (largest gap 0.00023721903562545776)
+    /model/encoder.net.6.weight: values differ (largest gap 0.0005119135603308678)
+    /model/encoder.net.6.bias: values differ (largest gap 0.0002008313313126564)
+model_00200.pt: DIFFERENT (file bytes differ)
+    /model/encoder.net.0.weight: values differ (largest gap 0.002063646912574768)
+    /model/encoder.net.0.bias: values differ (largest gap 0.000991031527519226)
+    /model/encoder.net.2.weight: values differ (largest gap 0.0029140395345166326)
+    /model/encoder.net.2.bias: values differ (largest gap 0.001090074423700571)
+    /model/encoder.net.4.weight: values differ (largest gap 0.0027999188750982285)
+    /model/encoder.net.4.bias: values differ (largest gap 0.0015443749725818634)
+    /model/encoder.net.6.weight: values differ (largest gap 0.0026344694197177887)
+    /model/encoder.net.6.bias: values differ (largest gap 0.0015033455565571785)
+model_00300.pt: DIFFERENT (file bytes differ)
+    /model/encoder.net.0.weight: values differ (largest gap 0.0024995580315589905)
+    /model/encoder.net.0.bias: values differ (largest gap 0.0014794990420341492)
+    /model/encoder.net.2.weight: values differ (largest gap 0.003488572547212243)
+    /model/encoder.net.2.bias: values differ (largest gap 0.0017312094569206238)
+    /model/encoder.net.4.weight: values differ (largest gap 0.004245299845933914)
+    /model/encoder.net.4.bias: values differ (largest gap 0.0020734351128339767)
+    /model/encoder.net.6.weight: values differ (largest gap 0.0037346722092479467)
+    /model/encoder.net.6.bias: values differ (largest gap 0.0016667470335960388)
+report.json (4 evaluation rows): DIFFERENT
+    /history[1]/loss/global: 7.382233800888062 against 7.407829952239989
+    /history[1]/test/t1/code_volume_r2: 0.4713059631919998 against 0.4706226336495404
+    /history[1]/test/t1/gap_volume_r2: 0.4713059631919998 against 0.4706226336495404
+    /history[1]/test/t1/code_latent_r2: 0.5562870157832144 against 0.5447395606012527
+    /history[1]/test/t1/pooled_volume_r2: 0.4713059631919998 against 0.4706226336495404
+    /history[1]/test/t1/code_brain: 0.8413287908939006 against 0.8384860447099804
+    /history[1]/test/t1/code_ventricle: 0.7605603395059399 against 0.7616366934917856
+    /history[1]/test/t1/code_thickness: 0.6965579629209884 against 0.6864020011525234
+log step lines (16 and 16): DIFFERENT
+    A: step    51 code neighbourhoods rebuilt, spread {'anatomy': 0.71, 'lesion_position': 0.615, 'burden': 0.79}
+    B: step    51 code neighbourhoods rebuilt, spread {'anatomy': 0.71, 'lesion_position': 0.614, 'burden': 0.79}
+    A: step   100 global 7.382
+    B: step   100 global 7.408
+    A: step   100 code volume R2 T1 +0.471 FLAIR +0.476 | GAP +0.471 +0.476 | T1 brain 0.84 vent 0.76 thick 0.70 temp 0.31 | {'global': 7.382233800888062}
+    B: step   100 code volume R2 T1 +0.471 FLAIR +0.467 | GAP +0.471 +0.467 | T1 brain 0.84 vent 0.76 thick 0.69 temp 0.31 | {'global': 7.407829952239989}
+    A: step   101 code neighbourhoods rebuilt, spread {'anatomy': 0.686, 'lesion_position': 0.602, 'burden': 0.77}
+    B: step   101 code neighbourhoods rebuilt, spread {'anatomy': 0.688, 'lesion_position': 0.613, 'burden': 0.773}
+DIFFERENT
+2026-12-22 00:00:20 e301on: exit 0 after 329 s, DONE
+== gate S: e301off against e301on
+model.pt: DIFFERENT (file bytes differ)
+    /model/encoder.net.0.weight: values differ (largest gap 0.002798768109641969)
+    /model/encoder.net.0.bias: values differ (largest gap 0.0018046721816062927)
+    /model/encoder.net.2.weight: values differ (largest gap 0.004246236756443977)
+    /model/encoder.net.2.bias: values differ (largest gap 0.0021180789917707443)
+    /model/encoder.net.4.weight: values differ (largest gap 0.00367637537419796)
+    /model/encoder.net.4.bias: values differ (largest gap 0.002035093493759632)
+    /model/encoder.net.6.weight: values differ (largest gap 0.003545030951499939)
+    /model/encoder.net.6.bias: values differ (largest gap 0.0021079154685139656)
+model_00100.pt: DIFFERENT (file bytes differ)
+    /model/encoder.net.0.weight: values differ (largest gap 0.00038498174399137497)
+    /model/encoder.net.0.bias: values differ (largest gap 0.0002752766013145447)
+    /model/encoder.net.2.weight: values differ (largest gap 0.0004186667501926422)
+    /model/encoder.net.2.bias: values differ (largest gap 0.0002615954726934433)
+    /model/encoder.net.4.weight: values differ (largest gap 0.0005153734236955643)
+    /model/encoder.net.4.bias: values differ (largest gap 0.00025910884141921997)
+    /model/encoder.net.6.weight: values differ (largest gap 0.000505886971950531)
+    /model/encoder.net.6.bias: values differ (largest gap 0.0002692373818717897)
+model_00200.pt: DIFFERENT (file bytes differ)
+    /model/encoder.net.0.weight: values differ (largest gap 0.0018992498517036438)
+    /model/encoder.net.0.bias: values differ (largest gap 0.0009303588303737342)
+    /model/encoder.net.2.weight: values differ (largest gap 0.00281831668689847)
+    /model/encoder.net.2.bias: values differ (largest gap 0.0014597252011299133)
+    /model/encoder.net.4.weight: values differ (largest gap 0.0027741771191358566)
+    /model/encoder.net.4.bias: values differ (largest gap 0.0016771266236901283)
+    /model/encoder.net.6.weight: values differ (largest gap 0.0027729826979339123)
+    /model/encoder.net.6.bias: values differ (largest gap 0.0012577436864376068)
+model_00300.pt: DIFFERENT (file bytes differ)
+    /model/encoder.net.0.weight: values differ (largest gap 0.002798768109641969)
+    /model/encoder.net.0.bias: values differ (largest gap 0.0018046721816062927)
+    /model/encoder.net.2.weight: values differ (largest gap 0.004246236756443977)
+    /model/encoder.net.2.bias: values differ (largest gap 0.0021180789917707443)
+    /model/encoder.net.4.weight: values differ (largest gap 0.00367637537419796)
+    /model/encoder.net.4.bias: values differ (largest gap 0.002035093493759632)
+    /model/encoder.net.6.weight: values differ (largest gap 0.003545030951499939)
+    /model/encoder.net.6.bias: values differ (largest gap 0.0021079154685139656)
+report.json (4 evaluation rows): DIFFERENT
+    /history[1]/loss/global: 7.407829952239989 against 7.421783742904662
+    /history[1]/test/t1/code_volume_r2: 0.4706226336495404 against 0.47868342659705376
+    /history[1]/test/t1/gap_volume_r2: 0.4706226336495404 against 0.47868342659705376
+    /history[1]/test/t1/code_latent_r2: 0.5447395606012527 against 0.5566871699718585
+    /history[1]/test/t1/pooled_volume_r2: 0.4706226336495404 against 0.47868342659705376
+    /history[1]/test/t1/code_brain: 0.8384860447099804 against 0.8394465099282078
+    /history[1]/test/t1/code_ventricle: 0.7616366934917856 against 0.7768748774311123
+    /history[1]/test/t1/code_thickness: 0.6864020011525234 against 0.6941523146330606
+log step lines (16 and 16): DIFFERENT
+    A: step    50 global 9.566
+    B: step    50 global 9.567
+    A: step   100 global 7.408
+    B: step   100 global 7.422
+    A: step   100 code volume R2 T1 +0.471 FLAIR +0.467 | GAP +0.471 +0.467 | T1 brain 0.84 vent 0.76 thick 0.69 temp 0.31 | {'global': 7.407829952239989}
+    B: step   100 code volume R2 T1 +0.479 FLAIR +0.463 | GAP +0.479 +0.463 | T1 brain 0.84 vent 0.78 thick 0.69 temp 0.30 | {'global': 7.421783742904662}
+    A: step   101 code neighbourhoods rebuilt, spread {'anatomy': 0.688, 'lesion_position': 0.613, 'burden': 0.773}
+    B: step   101 code neighbourhoods rebuilt, spread {'anatomy': 0.687, 'lesion_position': 0.604, 'burden': 0.773}
+DIFFERENT
+2026-12-22 00:02:47 ekill: stopped after the step-150 line; resume.pt holds step 120
+2026-12-22 00:08:31 ekill: continued, exit 0 after 341 s, DONE
+   0 resume line(s): 
+== gate R: ekill against e301on
+model.pt: DIFFERENT (file bytes differ)
+    /model/encoder.net.0.weight: values differ (largest gap 0.0021938346326351166)
+    /model/encoder.net.0.bias: values differ (largest gap 0.0015615560114383698)
+    /model/encoder.net.2.weight: values differ (largest gap 0.004608172923326492)
+    /model/encoder.net.2.bias: values differ (largest gap 0.0022546397522091866)
+    /model/encoder.net.4.weight: values differ (largest gap 0.00359985139220953)
+    /model/encoder.net.4.bias: values differ (largest gap 0.0016439557075500488)
+    /model/encoder.net.6.weight: values differ (largest gap 0.0032500552479177713)
+    /model/encoder.net.6.bias: values differ (largest gap 0.0015823926660232246)
+model_00100.pt: DIFFERENT (file bytes differ)
+    /model/encoder.net.0.weight: values differ (largest gap 0.000273033045232296)
+    /model/encoder.net.0.bias: values differ (largest gap 9.310245513916016e-05)
+    /model/encoder.net.2.weight: values differ (largest gap 0.0003286227583885193)
+    /model/encoder.net.2.bias: values differ (largest gap 0.00021264143288135529)
+    /model/encoder.net.4.weight: values differ (largest gap 0.0003535095602273941)
+    /model/encoder.net.4.bias: values differ (largest gap 0.00020836712792515755)
+    /model/encoder.net.6.weight: values differ (largest gap 0.00032922718673944473)
+    /model/encoder.net.6.bias: values differ (largest gap 0.00016679195687174797)
+model_00200.pt: DIFFERENT (file bytes differ)
+    /model/encoder.net.0.weight: values differ (largest gap 0.0017118006944656372)
+    /model/encoder.net.0.bias: values differ (largest gap 0.0007871687412261963)
+    /model/encoder.net.2.weight: values differ (largest gap 0.0023678410798311234)
+    /model/encoder.net.2.bias: values differ (largest gap 0.0011023953557014465)
+    /model/encoder.net.4.weight: values differ (largest gap 0.0023639043793082237)
+    /model/encoder.net.4.bias: values differ (largest gap 0.0010479046031832695)
+    /model/encoder.net.6.weight: values differ (largest gap 0.002239968627691269)
+    /model/encoder.net.6.bias: values differ (largest gap 0.000966385006904602)
+model_00300.pt: DIFFERENT (file bytes differ)
+    /model/encoder.net.0.weight: values differ (largest gap 0.0021938346326351166)
+    /model/encoder.net.0.bias: values differ (largest gap 0.0015615560114383698)
+    /model/encoder.net.2.weight: values differ (largest gap 0.004608172923326492)
+    /model/encoder.net.2.bias: values differ (largest gap 0.0022546397522091866)
+    /model/encoder.net.4.weight: values differ (largest gap 0.00359985139220953)
+    /model/encoder.net.4.bias: values differ (largest gap 0.0016439557075500488)
+    /model/encoder.net.6.weight: values differ (largest gap 0.0032500552479177713)
+    /model/encoder.net.6.bias: values differ (largest gap 0.0015823926660232246)
+report.json (4 evaluation rows): DIFFERENT
+    /history[1]/loss/global: 7.398875904083252 against 7.421783742904662
+    /history[1]/test/t1/code_volume_r2: 0.47798283492662863 against 0.47868342659705376
+    /history[1]/test/t1/gap_volume_r2: 0.47798283492662863 against 0.47868342659705376
+    /history[1]/test/t1/code_latent_r2: 0.5609818285765092 against 0.5566871699718585
+    /history[1]/test/t1/pooled_volume_r2: 0.47798283492662863 against 0.47868342659705376
+    /history[1]/test/t1/code_brain: 0.8387124992019515 against 0.8394465099282078
+    /history[1]/test/t1/code_ventricle: 0.7703297902571086 against 0.7768748774311123
+    /history[1]/test/t1/code_thickness: 0.692433713466475 against 0.6941523146330606
+log step lines (16 and 16): DIFFERENT
+    A: step    50 global 9.566
+    B: step    50 global 9.567
+    A: step    51 code neighbourhoods rebuilt, spread {'anatomy': 0.71, 'lesion_position': 0.615, 'burden': 0.79}
+    B: step    51 code neighbourhoods rebuilt, spread {'anatomy': 0.71, 'lesion_position': 0.614, 'burden': 0.79}
+    A: step   100 global 7.399
+    B: step   100 global 7.422
+    A: step   100 code volume R2 T1 +0.478 FLAIR +0.444 | GAP +0.478 +0.444 | T1 brain 0.84 vent 0.77 thick 0.69 temp 0.29 | {'global': 7.398875904083252}
+    B: step   100 code volume R2 T1 +0.479 FLAIR +0.463 | GAP +0.479 +0.463 | T1 brain 0.84 vent 0.78 thick 0.69 temp 0.30 | {'global': 7.421783742904662}
+DIFFERENT
+2026-12-22 00:12:01 ekill2: stopped after the step-150 line; resume.pt holds step 120
+2026-12-22 00:15:08 ekill2: stopped after the step-250 line; resume.pt holds step 240
+2026-12-22 00:18:50 ekill2: continued, exit 0 after 222 s, DONE
+   0 resume line(s): 
+== gate R2: ekill2 against e301on
+model.pt: DIFFERENT (file bytes differ)
+    /model/encoder.net.0.weight: values differ (largest gap 0.0023266710340976715)
+    /model/encoder.net.0.bias: values differ (largest gap 0.000956319272518158)
+    /model/encoder.net.2.weight: values differ (largest gap 0.0038048108108341694)
+    /model/encoder.net.2.bias: values differ (largest gap 0.0014777351170778275)
+    /model/encoder.net.4.weight: values differ (largest gap 0.0037031667307019234)
+    /model/encoder.net.4.bias: values differ (largest gap 0.00242592953145504)
+    /model/encoder.net.6.weight: values differ (largest gap 0.003529907204210758)
+    /model/encoder.net.6.bias: values differ (largest gap 0.001691244076937437)
+model_00100.pt: DIFFERENT (file bytes differ)
+    /model/encoder.net.0.weight: values differ (largest gap 0.00030381232500076294)
+    /model/encoder.net.0.bias: values differ (largest gap 0.00025937706232070923)
+    /model/encoder.net.2.weight: values differ (largest gap 0.00045545236207544804)
+    /model/encoder.net.2.bias: values differ (largest gap 0.00024069822393357754)
+    /model/encoder.net.4.weight: values differ (largest gap 0.00047562457621097565)
+    /model/encoder.net.4.bias: values differ (largest gap 0.000248592346906662)
+    /model/encoder.net.6.weight: values differ (largest gap 0.0004881857894361019)
+    /model/encoder.net.6.bias: values differ (largest gap 0.0002343994565308094)
+model_00200.pt: DIFFERENT (file bytes differ)
+    /model/encoder.net.0.weight: values differ (largest gap 0.0020405184477567673)
+    /model/encoder.net.0.bias: values differ (largest gap 0.0008342918008565903)
+    /model/encoder.net.2.weight: values differ (largest gap 0.002833697944879532)
+    /model/encoder.net.2.bias: values differ (largest gap 0.001612153835594654)
+    /model/encoder.net.4.weight: values differ (largest gap 0.0024744344409555197)
+    /model/encoder.net.4.bias: values differ (largest gap 0.0012539327144622803)
+    /model/encoder.net.6.weight: values differ (largest gap 0.0024326248094439507)
+    /model/encoder.net.6.bias: values differ (largest gap 0.0011431905440986156)
+model_00300.pt: DIFFERENT (file bytes differ)
+    /model/encoder.net.0.weight: values differ (largest gap 0.0023266710340976715)
+    /model/encoder.net.0.bias: values differ (largest gap 0.000956319272518158)
+    /model/encoder.net.2.weight: values differ (largest gap 0.0038048108108341694)
+    /model/encoder.net.2.bias: values differ (largest gap 0.0014777351170778275)
+    /model/encoder.net.4.weight: values differ (largest gap 0.0037031667307019234)
+    /model/encoder.net.4.bias: values differ (largest gap 0.00242592953145504)
+    /model/encoder.net.6.weight: values differ (largest gap 0.003529907204210758)
+    /model/encoder.net.6.bias: values differ (largest gap 0.001691244076937437)
+report.json (4 evaluation rows): DIFFERENT
+    /history[1]/loss/global: 7.413990154266356 against 7.421783742904662
+    /history[1]/test/t1/code_volume_r2: 0.46973139926715357 against 0.47868342659705376
+    /history[1]/test/t1/gap_volume_r2: 0.46973139926715357 against 0.47868342659705376
+    /history[1]/test/t1/code_latent_r2: 0.5524191569028937 against 0.5566871699718585
+    /history[1]/test/t1/pooled_volume_r2: 0.46973139926715357 against 0.47868342659705376
+    /history[1]/test/t1/code_brain: 0.8384233066876565 against 0.8394465099282078
+    /history[1]/test/t1/code_ventricle: 0.7618685258360716 against 0.7768748774311123
+    /history[1]/test/t1/code_thickness: 0.6986865396100465 against 0.6941523146330606
+log step lines (16 and 16): DIFFERENT
+    A: step    50 global 9.566
+    B: step    50 global 9.567
+    A: step   100 global 7.414
+    B: step   100 global 7.422
+    A: step   100 code volume R2 T1 +0.470 FLAIR +0.460 | GAP +0.470 +0.460 | T1 brain 0.84 vent 0.76 thick 0.70 temp 0.29 | {'global': 7.413990154266356}
+    B: step   100 code volume R2 T1 +0.479 FLAIR +0.463 | GAP +0.479 +0.463 | T1 brain 0.84 vent 0.78 thick 0.69 temp 0.30 | {'global': 7.421783742904662}
+    A: step   101 code neighbourhoods rebuilt, spread {'anatomy': 0.687, 'lesion_position': 0.611, 'burden': 0.773}
+    B: step   101 code neighbourhoods rebuilt, spread {'anatomy': 0.687, 'lesion_position': 0.604, 'burden': 0.773}
+DIFFERENT
+2026-12-22 00:22:46 eg: exit 0; wrapper: 2026-12-22 00:18:53 eg: a partial run without a usable resume.pt; moved to out/burden_feasibility_20261102/causal/stage301/tests/e/aside/eg_1222_001853, training from step 0 
+   refused in the aside log: 
+== gate G: eg against e301on
+model.pt: DIFFERENT (file bytes differ)
+    /model/encoder.net.0.weight: values differ (largest gap 0.0020043309777975082)
+    /model/encoder.net.0.bias: values differ (largest gap 0.0016415417194366455)
+    /model/encoder.net.2.weight: values differ (largest gap 0.003488738089799881)
+    /model/encoder.net.2.bias: values differ (largest gap 0.0012091915123164654)
+    /model/encoder.net.4.weight: values differ (largest gap 0.0037994515150785446)
+    /model/encoder.net.4.bias: values differ (largest gap 0.002198781818151474)
+    /model/encoder.net.6.weight: values differ (largest gap 0.003701097797602415)
+    /model/encoder.net.6.bias: values differ (largest gap 0.001884719356894493)
+model_00100.pt: DIFFERENT (file bytes differ)
+    /model/encoder.net.0.weight: values differ (largest gap 0.0005205534398555756)
+    /model/encoder.net.0.bias: values differ (largest gap 0.00034227967262268066)
+    /model/encoder.net.2.weight: values differ (largest gap 0.0005590292857959867)
+    /model/encoder.net.2.bias: values differ (largest gap 0.0003106710792053491)
+    /model/encoder.net.4.weight: values differ (largest gap 0.0005653463304042816)
+    /model/encoder.net.4.bias: values differ (largest gap 0.000316595658659935)
+    /model/encoder.net.6.weight: values differ (largest gap 0.0006409420166164637)
+    /model/encoder.net.6.bias: values differ (largest gap 0.00025226175785064697)
+model_00200.pt: DIFFERENT (file bytes differ)
+    /model/encoder.net.0.weight: values differ (largest gap 0.001721113920211792)
+    /model/encoder.net.0.bias: values differ (largest gap 0.0008300021290779114)
+    /model/encoder.net.2.weight: values differ (largest gap 0.0025547672994434834)
+    /model/encoder.net.2.bias: values differ (largest gap 0.0010112226009368896)
+    /model/encoder.net.4.weight: values differ (largest gap 0.002787793055176735)
+    /model/encoder.net.4.bias: values differ (largest gap 0.0014046821743249893)
+    /model/encoder.net.6.weight: values differ (largest gap 0.002869523668778129)
+    /model/encoder.net.6.bias: values differ (largest gap 0.0012054193211952224)
+model_00300.pt: DIFFERENT (file bytes differ)
+    /model/encoder.net.0.weight: values differ (largest gap 0.0020043309777975082)
+    /model/encoder.net.0.bias: values differ (largest gap 0.0016415417194366455)
+    /model/encoder.net.2.weight: values differ (largest gap 0.003488738089799881)
+    /model/encoder.net.2.bias: values differ (largest gap 0.0012091915123164654)
+    /model/encoder.net.4.weight: values differ (largest gap 0.0037994515150785446)
+    /model/encoder.net.4.bias: values differ (largest gap 0.002198781818151474)
+    /model/encoder.net.6.weight: values differ (largest gap 0.003701097797602415)
+    /model/encoder.net.6.bias: values differ (largest gap 0.001884719356894493)
+report.json (4 evaluation rows): DIFFERENT
+    /history[1]/loss/global: 7.397440996170043 against 7.421783742904662
+    /history[1]/test/t1/code_volume_r2: 0.4847821230163659 against 0.47868342659705376
+    /history[1]/test/t1/gap_volume_r2: 0.4847821230163659 against 0.47868342659705376
+    /history[1]/test/t1/code_latent_r2: 0.5773233931741053 against 0.5566871699718585
+    /history[1]/test/t1/pooled_volume_r2: 0.4847821230163659 against 0.47868342659705376
+    /history[1]/test/t1/code_brain: 0.8499046469736937 against 0.8394465099282078
+    /history[1]/test/t1/code_ventricle: 0.7845058428262821 against 0.7768748774311123
+    /history[1]/test/t1/code_thickness: 0.7009552436453345 against 0.6941523146330606
+log step lines (16 and 16): DIFFERENT
+    A: step    50 global 9.566
+    B: step    50 global 9.567
+    A: step    51 code neighbourhoods rebuilt, spread {'anatomy': 0.71, 'lesion_position': 0.615, 'burden': 0.79}
+    B: step    51 code neighbourhoods rebuilt, spread {'anatomy': 0.71, 'lesion_position': 0.614, 'burden': 0.79}
+    A: step   100 global 7.397
+    B: step   100 global 7.422
+    A: step   100 code volume R2 T1 +0.485 FLAIR +0.475 | GAP +0.485 +0.475 | T1 brain 0.85 vent 0.78 thick 0.70 temp 0.29 | {'global': 7.397440996170043}
+    B: step   100 code volume R2 T1 +0.479 FLAIR +0.463 | GAP +0.479 +0.463 | T1 brain 0.84 vent 0.78 thick 0.69 temp 0.30 | {'global': 7.421783742904662}
+DIFFERENT
+2026-12-22 00:22:48 chain e finished

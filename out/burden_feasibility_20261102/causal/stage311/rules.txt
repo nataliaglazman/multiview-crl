@@ -1,0 +1,80 @@
+== Stage 311: fine detail only the 1 mm contrastive code keeps (rules in NOTES.md)
+
+Gates: I passes; R passes; N passes; S passes (R: largest difference 0.000000); f = .0009, L = .0200
+
+RULE 1, does the contrastive model keep fine detail the autoencoder misses? YES. 'only' .040 [.038, .042], seeds .040, .043, .039; after one autoencoder seed another contrastive seed adds .029 [.028, .031], after one contrastive seed .002 [.002, .002], difference +.028 [+.026, +.030]
+  the same for the autoencoder (described): NO. 'only' .003 [.003, .004], seeds .004, .003, .002; difference +.002 [+.002, +.002]
+RULE 2, which keeps more of its own? CONTRASTIVE. D +.036 [+.034, +.039]
+RULE 3, the training or the network? MOSTLY THE NETWORK. The bridge predicts .000 [.000, .000], ρ .01 [.01, .01]
+RULE 4, the scanner? NOT MOSTLY THE SCANNER WE CAN MEASURE. Scanner settings and sharpness predict .042 of the part
+
+The split (share of each code's variance among the new people; median over seeds, mean of the scans):
+  contrastive 1 mm, 64 units   coarse .600 [.592, .607]; both .000 [.000, .000]; only .040 [.038, .042]; rest .360 [.353, .368]; second look -.000
+                               'only' by scan: T1 .041, FLAIR .040; by seed: .040, .043, .039; from the other scan .017 [.015, .020]
+                               with the widest 2 mm codes added: coarse .629 [.622, .636], both .000 [.000, .000], only .038 [.036, .041]
+  autoencoder 1 mm, 64 units   coarse .958 [.957, .959]; both .000 [.000, .000]; only .003 [.003, .004]; rest .040 [.038, .041]; second look .000
+                               'only' by scan: T1 .006, FLAIR .000; by seed: .004, .003, .002; from the other scan .000 [.000, .000]
+                               with the widest 2 mm codes added: coarse .971 [.970, .972], both .000 [.000, .000], only .000 [.000, .000]
+  contrastive 1 mm, 20 units   coarse .781 [.773, .789]; both .000 [.000, .000]; only .040 [.036, .044]; rest .179 [.172, .186]; second look .000
+                               'only' by scan: T1 .038, FLAIR .041; by seed: .040, .030, .049; from the other scan .022 [.018, .026]
+  autoencoder 1 mm, 20 units   coarse .970 [.968, .972]; both .000 [.000, .000]; only .002 [.002, .002]; rest .028 [.026, .030]; second look .000
+                               'only' by scan: T1 .002, FLAIR .002; by seed: .002, .002, .002; from the other scan .000 [.000, .000]
+  bridge 1 mm, 512 units       coarse .881 [.878, .884]; both .000 [.000, .000]; only .031 [.030, .033]; rest .088 [.085, .090]; second look .000
+                               'only' by scan: T1 .030, FLAIR .033; by seed: .031, .030, .032; from the other scan .016 [.015, .017]
+  D at 20 units +.038 [+.034, +.042]; the bridge predicts .002 [.002, .002] of the autoencoder's 'only' (ρ .51 [.45, .59])
+
+What predicts the parts (new people; 'only' part, then the whole code):
+  scanner settings (431 new people): contrastive .029 / .024; autoencoder .006 / .051
+  sharpness (431 new people): contrastive .034 / .044; autoencoder .015 / .069
+  scanner and sharpness (431 new people): contrastive .042 / .055; autoencoder .014 / .104
+  FreeSurfer (272 new people): contrastive .078 / .138; autoencoder .032 / .264
+
+Directions (the three seeds' 'only' parts together):
+  C1_T1_d1: .109 of the part; seeds agree r .88, .87, .87; sharpness r (T1, FLAIR) -.21, -.03
+      brightness strongest r +.20 at MNI (-28, -14, 6) (new people +.26); mean r² 2.6 times chance; all vs new maps r .70; seeds' maps r .83, .87, .81
+      detail     strongest r -.29 at MNI (-26, -12, 32) (new people -.33); mean r² 9.9 times chance; all vs new maps r .80; seeds' maps r .92, .95, .91
+      labels: LeftPutamen -.36* (n 272); LeftHemisphereWM area -.35* (n 272); LeftIsthmusCingulate area -.35* (n 272); RightInferiorParietal area -.34* (n 272); RightIsthmusCingulate area -.32* (n 272)
+  C1_T1_d2: .085 of the part; seeds agree r .85, .83, .85; sharpness r (T1, FLAIR) -.05, +.15
+      brightness strongest r +.17 at MNI (6, -28, -12) (new people +.16); mean r² 2.3 times chance; all vs new maps r .69; seeds' maps r .81, .90, .78
+      detail     strongest r -.14 at MNI (0, -24, 0) (new people -.15); mean r² 1.6 times chance; all vs new maps r .58; seeds' maps r .75, .87, .76
+      labels: csf_ptau -.43 (n 76); csf_tau -.42 (n 76); fa_scp_r -.18 (n 346); LeftHemisphereWM area -.20 (n 272); LeftIsthmusCingulate area +.19 (n 272)
+  C1_T1_d3: .069 of the part; seeds agree r .78, .82, .84; sharpness r (T1, FLAIR) -.03, -.05
+      brightness strongest r +.14 at MNI (-28, -10, -20) (new people +.21); mean r² 2.1 times chance; all vs new maps r .75; seeds' maps r .59, .73, .79
+      detail     strongest r -.15 at MNI (6, -30, 18) (new people -.17); mean r² 1.7 times chance; all vs new maps r .67; seeds' maps r .66, .75, .81
+      labels: md_pcr_r -.30* (n 346); md_scr_l -.28* (n 346); RightSuperiorTemporal vol +.31* (n 272); md_scr_r -.27* (n 346); RightPostcentral vol +.30* (n 272)
+  A1_T1_d1: .061 of the part; seeds agree r .78, .81, .80; sharpness r (T1, FLAIR) -.03, +.05
+      brightness strongest r -.23 at MNI (-24, -56, -32) (new people -.21); mean r² 3.8 times chance; all vs new maps r .77; seeds' maps r .78, .74, .79
+      detail     strongest r -.17 at MNI (26, 30, 10) (new people -.15); mean r² 1.9 times chance; all vs new maps r .67; seeds' maps r .74, .69, .76
+      labels: RightPosteriorCingulate vol +.21 (n 272); RightParsTriangularis vol -.21 (n 272); RightLingual vol +.20 (n 272); RightParsOrbitalis area -.20 (n 272); RightLingual vol +.19 (n 272)
+  A1_T1_d2: .042 of the part; seeds agree r .78, .73, .77; sharpness r (T1, FLAIR) -.06, +.01
+      brightness strongest r +.20 at MNI (-8, -88, 12) (new people +.32); mean r² 3.4 times chance; all vs new maps r .79; seeds' maps r .61, .76, .72
+      detail     strongest r +.16 at MNI (2, -30, 56) (new people +.13); mean r² 2.0 times chance; all vs new maps r .66; seeds' maps r .65, .75, .68
+      labels: md_unc_l -.18 (n 346); md_pct -.17 (n 346); CorpusCallosumAnterior +.19 (n 272); LeftPutamen +.18 (n 272); LeftPericalcarine thick -.18 (n 272)
+  A1_T1_d3: .052 of the part; seeds agree r .81, .72, .79; sharpness r (T1, FLAIR) +.09, +.06
+      brightness strongest r -.41 at MNI (10, -10, 0) (new people -.44); mean r² 8.7 times chance; all vs new maps r .87; seeds' maps r .83, .90, .86
+      detail     strongest r +.23 at MNI (22, 36, 10) (new people +.30); mean r² 2.8 times chance; all vs new maps r .76; seeds' maps r .72, .81, .75
+      labels: md_cgh_l +.26* (n 346); md_ml_r +.25* (n 346); RightPutamen -.27* (n 272); LeftSuperiorFrontal vol -.26* (n 272); LeftInsula vol -.26* (n 272)
+  C1_FLAIR_d1: .121 of the part; seeds agree r .92, .91, .91; sharpness r (T1, FLAIR) -.25, -.08
+      brightness strongest r +.21 at MNI (26, -26, 4) (new people +.25); mean r² 2.4 times chance; all vs new maps r .73; seeds' maps r .87, .91, .85
+      detail     strongest r -.31 at MNI (-30, -16, 28) (new people -.32); mean r² 12.6 times chance; all vs new maps r .85; seeds' maps r .96, .97, .96
+      labels: LeftFusiform thick +.26* (n 272); LeftFusiform thick +.25* (n 272); RightSuperiorTemporal thick +.24* (n 272); LeftSuperiorParietal vol -.24 (n 272); RightSuperiorParietal thick -.23 (n 272)
+  C1_FLAIR_d2: .097 of the part; seeds agree r .91, .89, .88; sharpness r (T1, FLAIR) -.01, +.23
+      brightness strongest r +.13 at MNI (44, -20, 14) (new people +.15); mean r² 1.8 times chance; all vs new maps r .73; seeds' maps r .81, .78, .82
+      detail     strongest r +.17 at MNI (18, 30, 38) (new people +.19); mean r² 3.5 times chance; all vs new maps r .65; seeds' maps r .85, .82, .85
+      labels: fa_ec_r -.24* (n 346); fa_rlic_r -.22* (n 346); fa_icp_r -.20 (n 346); fa_rlic_l -.19 (n 346); fa_unc_r -.19 (n 346)
+  C1_FLAIR_d3: .073 of the part; seeds agree r .82, .83, .89; sharpness r (T1, FLAIR) -.02, +.20
+      brightness strongest r -.20 at MNI (-16, 24, 10) (new people -.26); mean r² 2.6 times chance; all vs new maps r .77; seeds' maps r .80, .76, .84
+      detail     strongest r +.16 at MNI (-18, -32, 2) (new people +.09); mean r² 2.6 times chance; all vs new maps r .70; seeds' maps r .75, .80, .84
+      labels: WMHypoIntensities -.28* (n 272); wmh_ucd -.21* (n 376); md_pcr_l -.20 (n 346); LeftCorticalWM -.22 (n 272); CorticalWM -.22 (n 272)
+  A1_FLAIR_d1: .084 of the part; seeds agree r .53, .50, .55; sharpness r (T1, FLAIR) +.16, +.14
+      brightness strongest r +.30 at MNI (18, -58, -28) (new people +.31); mean r² 8.4 times chance; all vs new maps r .83; seeds' maps r .41, .47, .96
+      detail     strongest r +.23 at MNI (-6, -40, -32) (new people +.24); mean r² 4.6 times chance; all vs new maps r .82; seeds' maps r .36, .45, .96
+      labels: md_ml_l +.28* (n 346); md_icp_l +.23* (n 346); md_ml_r +.22* (n 346); md_mcp +.19 (n 346); md_cgh_l +.19 (n 346)
+  A1_FLAIR_d2: .071 of the part; seeds agree r .40, .40, .40; sharpness r (T1, FLAIR) +.26, +.07
+      brightness strongest r -.27 at MNI (20, 14, -4) (new people -.38); mean r² 5.5 times chance; all vs new maps r .82; seeds' maps r .32, .24, .93
+      detail     strongest r +.27 at MNI (-16, 36, 2) (new people +.26); mean r² 6.6 times chance; all vs new maps r .82; seeds' maps r .41, .32, .95
+      labels: RightEntorhinal thick -.30* (n 272); md_scr_r +.26* (n 346); CorticalWM -.28* (n 272); logical_memory_delayed -.23* (n 392); LeftCorticalWM -.28* (n 272)
+  A1_FLAIR_d3: .063 of the part; seeds agree r .47, .46, .44; sharpness r (T1, FLAIR) +.16, +.06
+      brightness strongest r -.24 at MNI (20, 16, -4) (new people -.33); mean r² 4.3 times chance; all vs new maps r .82; seeds' maps r .15, .15, .98
+      detail     strongest r +.21 at MNI (-16, -34, -28) (new people +.20); mean r² 2.4 times chance; all vs new maps r .73; seeds' maps r .18, .16, .98
+      labels: md_scc -.21* (n 346); md_ml_r -.21 (n 346); ad -.20 (n 346); md_mcp -.20 (n 346); log ICV -.22 (n 272)

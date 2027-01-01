@@ -1,0 +1,31 @@
+== Part 1: own-part drop (stage 188; .027 is noise)
+F16   0.348, 0.338, 0.341; median 0.341: MEMORISES
+F16e  0.373, 0.370, 0.391; median 0.373: MEMORISES
+U16   0.002, 0.003, 0.006; median 0.003: NO
+R1    0.300, 0.294, 0.284; median 0.294: MEMORISES
+P1t   0.006, 0.004, -0.001; median 0.004: NO
+-- plain drop: T1 half against FLAIR half, trained on / new / drop (mean of runs)
+F16   0.939 / 0.631 / +0.308
+F16e  0.949 / 0.622 / +0.327
+Ap    0.633 / 0.641 / -0.008
+U16   0.163 / 0.170 / -0.007
+R1    0.913 / 0.796 / +0.117
+P1t   0.503 / 0.500 / +0.003
+== Part 2, one scan: reading taught on new (N), as many trained on (T), all 710; cost N - T
+F16   0.217 / 0.213 / 0.294; cost +0.004 [-0.011, +0.017]
+F16e  0.216 / 0.212 / 0.294; cost +0.004 [-0.011, +0.019]
+Ap    0.177 / 0.179 / 0.266; cost -0.002 [-0.018, +0.012]
+U16   0.069 / 0.071 / 0.115; cost -0.001 [-0.008, +0.006]
+R1    0.162 / 0.165 / 0.252; cost -0.003 [-0.020, +0.014]
+P1t   0.146 / 0.152 / 0.216; cost -0.006 [-0.019, +0.006]
+VERDICT F16 - Ap, one scan: extra cost +0.006 [-0.003, +0.014]: CANNOT TELL; gap N +0.040 [+0.031, +0.052], T +0.034 [+0.028, +0.042], all +0.028 [+0.021, +0.037]
+VERDICT R1 - P1t, one scan: extra cost +0.003 [-0.006, +0.012]: CANNOT TELL; gap N +0.016 [+0.005, +0.025], T +0.013 [+0.004, +0.021], all +0.036 [+0.026, +0.045]
+== Part 2, both scans: reading taught on new (N), as many trained on (T), all 710; cost N - T
+F16   0.231 / 0.221 / 0.305; cost +0.010 [-0.006, +0.025]
+F16e  0.232 / 0.219 / 0.305; cost +0.012 [-0.005, +0.028]
+Ap    0.199 / 0.202 / 0.297; cost -0.003 [-0.019, +0.013]
+U16   0.087 / 0.089 / 0.140; cost -0.002 [-0.011, +0.006]
+R1    0.174 / 0.173 / 0.245; cost +0.001 [-0.015, +0.017]
+P1t   0.170 / 0.174 / 0.242; cost -0.004 [-0.018, +0.010]
+VERDICT F16 - Ap, both scans: extra cost +0.013 [+0.002, +0.023]: IT HURTS CONTRASTIVE; gap N +0.032 [+0.022, +0.044], T +0.019 [+0.013, +0.029], all +0.009 [-0.001, +0.020]
+VERDICT R1 - P1t, both scans: extra cost +0.004 [-0.005, +0.014]: CANNOT TELL; gap N +0.003 [-0.008, +0.012], T -0.001 [-0.010, +0.007], all +0.003 [-0.010, +0.014]

@@ -1,0 +1,365 @@
+== Stage 334: are still smaller random shifts better, and do they cost memorisation?
+gates R and P: pass; gate T: stops H_s42 16000, H_s1 6000, H_s2 4000, Z_s42 6000, Z_s1 4000, Z_s2 8000
+VERDICT, rule 1, H, shifts up to 1.5 mm (new): no clear difference
+   against S at step 20,000: -0.006 [-0.020, +0.005]; copies -0.014, +0.001, -0.003
+   against S where training stops: -0.012 [-0.020, -0.000]: worse; copies -0.012, -0.016, -0.004
+VERDICT, rule 1, Z, no shifts (new): worse
+   against S at step 20,000: -0.020 [-0.031, -0.011]; copies -0.020, -0.019, -0.023
+   against S where training stops: -0.020 [-0.031, -0.008]: worse; copies -0.024, -0.025, -0.013
+VERDICT, rule 2, H, shifts up to 1.5 mm (new), at step 20,000: memorises about the same (median drop 0.333, S 0.307)
+VERDICT, rule 2, H, shifts up to 1.5 mm (new), where training stops: memorises about the same (median drop 0.328, S 0.288)
+   does it hurt: no: it does not both memorise more and read worse
+VERDICT, rule 2, Z, no shifts (new), at step 20,000: memorises about the same (median drop 0.377, S 0.307)
+VERDICT, rule 2, Z, no shifts (new), where training stops: memorises about the same (median drop 0.341, S 0.288)
+   does it hurt: no: it does not both memorise more and read worse
+VERDICT, rule 3: use S, shifts up to 3 mm
+-- described: the other differences, mean of both tables
+   S-R at step 20,000: +0.024 [+0.015, +0.034]; copies +0.028, +0.025, +0.022
+   S-R where training stops: +0.011 [-0.007, +0.028]; copies +0.014, +0.021, -0.003
+   Z-H at step 20,000: -0.015 [-0.025, -0.002]; copies -0.006, -0.020, -0.020
+   Z-H where training stops: -0.009 [-0.018, -0.004]; copies -0.012, -0.009, -0.009
+   H-R1 at step 20,000: -0.014 [-0.027, +0.003]; copies -0.021, -0.002, -0.014
+   H-R1 where training stops: -0.022 [-0.031, -0.011]; copies -0.022, -0.016, -0.025
+   Z-R1 at step 20,000: -0.029 [-0.040, -0.016]; copies -0.027, -0.022, -0.033
+   Z-R1 where training stops: -0.031 [-0.041, -0.019]; copies -0.034, -0.025, -0.034
+-- whole table, all readable measures (192): held-out M
+   0.278 [0.242, 0.303]  R, shifts up to 6 mm, at step 20,000; copies 0.280, 0.274, 0.281
+   0.300 [0.267, 0.323]  S, shifts up to 3 mm, at step 20,000; copies 0.301, 0.303, 0.299
+   0.291 [0.260, 0.314]  H, shifts up to 1.5 mm (new), at step 20,000; copies 0.287, 0.296, 0.291
+   0.271 [0.242, 0.294]  Z, no shifts (new), at step 20,000; copies 0.276, 0.271, 0.268
+   0.308 [0.273, 0.331]  R1, 1 mm scans, shifts up to 3 mm, at step 20,000; copies 0.312, 0.299, 0.312
+   0.285 [0.247, 0.310]  R, shifts up to 6 mm, where training stops; copies 0.288, 0.276, 0.289
+   0.293 [0.258, 0.315]  S, shifts up to 3 mm, where training stops; copies 0.296, 0.296, 0.287
+   0.278 [0.248, 0.300]  H, shifts up to 1.5 mm (new), where training stops; copies 0.284, 0.275, 0.276
+   0.267 [0.237, 0.289]  Z, no shifts (new), where training stops; copies 0.271, 0.265, 0.265
+   0.304 [0.269, 0.326]  R1, 1 mm scans, shifts up to 3 mm, where training stops; copies 0.308, 0.290, 0.307
+   -0.010 [-0.019, -0.002]  H minus S at step 20,000
+   -0.029 [-0.041, -0.016]  Z minus S at step 20,000
+   +0.022 [+0.016, +0.030]  S minus R at step 20,000
+   -0.020 [-0.025, -0.013]  Z minus H at step 20,000
+   -0.017 [-0.026, -0.007]  H minus R1 at step 20,000
+   -0.037 [-0.050, -0.022]  Z minus R1 at step 20,000
+   -0.015 [-0.022, -0.007]  H minus S where training stops
+   -0.026 [-0.035, -0.016]  Z minus S where training stops
+   +0.009 [-0.001, +0.019]  S minus R where training stops
+   -0.011 [-0.015, -0.007]  Z minus H where training stops
+   -0.026 [-0.033, -0.016]  H minus R1 where training stops
+   -0.037 [-0.046, -0.024]  Z minus R1 where training stops
+-- whole table, cortical thickness (33): held-out M
+   0.171 [0.107, 0.218]  R, shifts up to 6 mm, at step 20,000; copies 0.167, 0.168, 0.175
+   0.194 [0.129, 0.243]  S, shifts up to 3 mm, at step 20,000; copies 0.192, 0.196, 0.194
+   0.180 [0.121, 0.225]  H, shifts up to 1.5 mm (new), at step 20,000; copies 0.178, 0.178, 0.186
+   0.177 [0.121, 0.221]  Z, no shifts (new), at step 20,000; copies 0.187, 0.176, 0.174
+   0.195 [0.133, 0.241]  R1, 1 mm scans, shifts up to 3 mm, at step 20,000; copies 0.200, 0.186, 0.199
+   0.171 [0.108, 0.221]  R, shifts up to 6 mm, where training stops; copies 0.168, 0.162, 0.185
+   0.177 [0.115, 0.225]  S, shifts up to 3 mm, where training stops; copies 0.178, 0.180, 0.170
+   0.165 [0.110, 0.210]  H, shifts up to 1.5 mm (new), where training stops; copies 0.176, 0.153, 0.168
+   0.165 [0.112, 0.206]  Z, no shifts (new), where training stops; copies 0.170, 0.154, 0.167
+   0.185 [0.123, 0.231]  R1, 1 mm scans, shifts up to 3 mm, where training stops; copies 0.194, 0.169, 0.186
+   -0.014 [-0.026, -0.001]  H minus S at step 20,000
+   -0.017 [-0.035, +0.002]  Z minus S at step 20,000
+   +0.024 [+0.008, +0.040]  S minus R at step 20,000
+   -0.003 [-0.014, +0.009]  Z minus H at step 20,000
+   -0.015 [-0.031, +0.003]  H minus R1 at step 20,000
+   -0.018 [-0.036, +0.004]  Z minus R1 at step 20,000
+   -0.012 [-0.024, +0.003]  H minus S where training stops
+   -0.012 [-0.030, +0.006]  Z minus S where training stops
+   +0.006 [-0.010, +0.020]  S minus R where training stops
+   +0.000 [-0.010, +0.008]  Z minus H where training stops
+   -0.020 [-0.036, +0.000]  H minus R1 where training stops
+   -0.020 [-0.040, +0.002]  Z minus R1 where training stops
+-- whole table, cortical area (60): held-out M
+   0.247 [0.194, 0.280]  R, shifts up to 6 mm, at step 20,000; copies 0.250, 0.243, 0.250
+   0.267 [0.221, 0.295]  S, shifts up to 3 mm, at step 20,000; copies 0.266, 0.270, 0.268
+   0.260 [0.222, 0.286]  H, shifts up to 1.5 mm (new), at step 20,000; copies 0.255, 0.265, 0.261
+   0.237 [0.204, 0.259]  Z, no shifts (new), at step 20,000; copies 0.238, 0.236, 0.236
+   0.272 [0.225, 0.301]  R1, 1 mm scans, shifts up to 3 mm, at step 20,000; copies 0.278, 0.265, 0.274
+   0.255 [0.195, 0.291]  R, shifts up to 6 mm, where training stops; copies 0.259, 0.247, 0.257
+   0.263 [0.216, 0.291]  S, shifts up to 3 mm, where training stops; copies 0.265, 0.264, 0.260
+   0.253 [0.212, 0.275]  H, shifts up to 1.5 mm (new), where training stops; copies 0.253, 0.250, 0.251
+   0.239 [0.202, 0.262]  Z, no shifts (new), where training stops; copies 0.240, 0.243, 0.236
+   0.272 [0.222, 0.300]  R1, 1 mm scans, shifts up to 3 mm, where training stops; copies 0.276, 0.261, 0.274
+   -0.007 [-0.019, +0.005]  H minus S at step 20,000
+   -0.030 [-0.050, -0.010]  Z minus S at step 20,000
+   +0.020 [+0.010, +0.031]  S minus R at step 20,000
+   -0.023 [-0.033, -0.012]  Z minus H at step 20,000
+   -0.012 [-0.025, +0.002]  H minus R1 at step 20,000
+   -0.035 [-0.057, -0.012]  Z minus R1 at step 20,000
+   -0.010 [-0.022, +0.001]  H minus S where training stops
+   -0.024 [-0.038, -0.008]  Z minus S where training stops
+   +0.008 [-0.006, +0.025]  S minus R where training stops
+   -0.013 [-0.018, -0.006]  Z minus H where training stops
+   -0.019 [-0.031, -0.004]  H minus R1 where training stops
+   -0.032 [-0.047, -0.013]  Z minus R1 where training stops
+-- whole table, cortical volume (55): held-out M
+   0.261 [0.210, 0.295]  R, shifts up to 6 mm, at step 20,000; copies 0.262, 0.256, 0.265
+   0.289 [0.240, 0.323]  S, shifts up to 3 mm, at step 20,000; copies 0.288, 0.292, 0.286
+   0.282 [0.239, 0.313]  H, shifts up to 1.5 mm (new), at step 20,000; copies 0.278, 0.286, 0.280
+   0.257 [0.220, 0.284]  Z, no shifts (new), at step 20,000; copies 0.261, 0.257, 0.254
+   0.297 [0.246, 0.330]  R1, 1 mm scans, shifts up to 3 mm, at step 20,000; copies 0.298, 0.285, 0.303
+   0.270 [0.215, 0.308]  R, shifts up to 6 mm, where training stops; copies 0.273, 0.261, 0.276
+   0.286 [0.235, 0.319]  S, shifts up to 3 mm, where training stops; copies 0.288, 0.288, 0.278
+   0.269 [0.225, 0.299]  H, shifts up to 1.5 mm (new), where training stops; copies 0.276, 0.266, 0.266
+   0.256 [0.214, 0.283]  Z, no shifts (new), where training stops; copies 0.262, 0.252, 0.252
+   0.294 [0.244, 0.327]  R1, 1 mm scans, shifts up to 3 mm, where training stops; copies 0.296, 0.277, 0.301
+   -0.007 [-0.021, +0.005]  H minus S at step 20,000
+   -0.032 [-0.050, -0.013]  Z minus S at step 20,000
+   +0.028 [+0.018, +0.038]  S minus R at step 20,000
+   -0.025 [-0.034, -0.014]  Z minus H at step 20,000
+   -0.015 [-0.030, -0.001]  H minus R1 at step 20,000
+   -0.040 [-0.060, -0.018]  Z minus R1 at step 20,000
+   -0.017 [-0.030, -0.003]  H minus S where training stops
+   -0.030 [-0.048, -0.012]  Z minus S where training stops
+   +0.016 [+0.003, +0.027]  S minus R where training stops
+   -0.013 [-0.020, -0.005]  Z minus H where training stops
+   -0.025 [-0.038, -0.011]  H minus R1 where training stops
+   -0.038 [-0.055, -0.019]  Z minus R1 where training stops
+-- whole table, other volumes (44): held-out M
+   0.423 [0.369, 0.466]  R, shifts up to 6 mm, at step 20,000; copies 0.428, 0.418, 0.420
+   0.440 [0.392, 0.483]  S, shifts up to 3 mm, at step 20,000; copies 0.445, 0.441, 0.436
+   0.427 [0.378, 0.470]  H, shifts up to 1.5 mm (new), at step 20,000; copies 0.423, 0.438, 0.425
+   0.406 [0.358, 0.450]  Z, no shifts (new), at step 20,000; copies 0.411, 0.406, 0.401
+   0.456 [0.406, 0.496]  R1, 1 mm scans, shifts up to 3 mm, at step 20,000; copies 0.458, 0.448, 0.457
+   0.427 [0.382, 0.469]  R, shifts up to 6 mm, where training stops; copies 0.438, 0.418, 0.428
+   0.432 [0.384, 0.473]  S, shifts up to 3 mm, where training stops; copies 0.437, 0.436, 0.421
+   0.410 [0.364, 0.452]  H, shifts up to 1.5 mm (new), where training stops; copies 0.419, 0.412, 0.404
+   0.397 [0.350, 0.438]  Z, no shifts (new), where training stops; copies 0.398, 0.396, 0.394
+   0.450 [0.401, 0.490]  R1, 1 mm scans, shifts up to 3 mm, where training stops; copies 0.454, 0.437, 0.451
+   -0.013 [-0.019, -0.006]  H minus S at step 20,000
+   -0.034 [-0.045, -0.024]  Z minus S at step 20,000
+   +0.017 [+0.008, +0.027]  S minus R at step 20,000
+   -0.021 [-0.029, -0.014]  Z minus H at step 20,000
+   -0.028 [-0.035, -0.019]  H minus R1 at step 20,000
+   -0.049 [-0.061, -0.037]  Z minus R1 at step 20,000
+   -0.022 [-0.028, -0.014]  H minus S where training stops
+   -0.035 [-0.044, -0.025]  Z minus S where training stops
+   +0.004 [-0.004, +0.012]  S minus R where training stops
+   -0.013 [-0.020, -0.009]  Z minus H where training stops
+   -0.040 [-0.048, -0.029]  H minus R1 where training stops
+   -0.053 [-0.063, -0.042]  Z minus R1 where training stops
+-- whole table, medial temporal (11): held-out M
+   0.273 [0.202, 0.326]  R, shifts up to 6 mm, at step 20,000; copies 0.275, 0.275, 0.271
+   0.288 [0.224, 0.340]  S, shifts up to 3 mm, at step 20,000; copies 0.284, 0.289, 0.289
+   0.280 [0.217, 0.332]  H, shifts up to 1.5 mm (new), at step 20,000; copies 0.277, 0.279, 0.285
+   0.261 [0.199, 0.313]  Z, no shifts (new), at step 20,000; copies 0.257, 0.260, 0.268
+   0.307 [0.241, 0.359]  R1, 1 mm scans, shifts up to 3 mm, at step 20,000; copies 0.303, 0.307, 0.310
+   0.290 [0.222, 0.341]  R, shifts up to 6 mm, where training stops; copies 0.294, 0.275, 0.295
+   0.284 [0.217, 0.339]  S, shifts up to 3 mm, where training stops; copies 0.282, 0.280, 0.289
+   0.268 [0.201, 0.324]  H, shifts up to 1.5 mm (new), where training stops; copies 0.275, 0.263, 0.268
+   0.254 [0.188, 0.308]  Z, no shifts (new), where training stops; copies 0.255, 0.233, 0.264
+   0.303 [0.236, 0.355]  R1, 1 mm scans, shifts up to 3 mm, where training stops; copies 0.315, 0.294, 0.300
+   -0.008 [-0.019, +0.004]  H minus S at step 20,000
+   -0.027 [-0.044, -0.010]  Z minus S at step 20,000
+   +0.015 [+0.002, +0.030]  S minus R at step 20,000
+   -0.019 [-0.030, -0.008]  Z minus H at step 20,000
+   -0.027 [-0.043, -0.011]  H minus R1 at step 20,000
+   -0.046 [-0.067, -0.024]  Z minus R1 at step 20,000
+   -0.016 [-0.028, -0.003]  H minus S where training stops
+   -0.031 [-0.046, -0.014]  Z minus S where training stops
+   -0.006 [-0.020, +0.010]  S minus R where training stops
+   -0.014 [-0.025, -0.005]  Z minus H where training stops
+   -0.035 [-0.054, -0.015]  H minus R1 where training stops
+   -0.049 [-0.071, -0.028]  Z minus R1 where training stops
+-- whole table, deep grey (7): held-out M
+   0.241 [0.179, 0.295]  R, shifts up to 6 mm, at step 20,000; copies 0.242, 0.234, 0.242
+   0.271 [0.209, 0.323]  S, shifts up to 3 mm, at step 20,000; copies 0.279, 0.263, 0.277
+   0.260 [0.203, 0.311]  H, shifts up to 1.5 mm (new), at step 20,000; copies 0.258, 0.266, 0.262
+   0.252 [0.191, 0.299]  Z, no shifts (new), at step 20,000; copies 0.260, 0.251, 0.247
+   0.298 [0.238, 0.347]  R1, 1 mm scans, shifts up to 3 mm, at step 20,000; copies 0.300, 0.296, 0.298
+   0.253 [0.190, 0.308]  R, shifts up to 6 mm, where training stops; copies 0.265, 0.237, 0.254
+   0.252 [0.187, 0.305]  S, shifts up to 3 mm, where training stops; copies 0.268, 0.252, 0.240
+   0.250 [0.192, 0.298]  H, shifts up to 1.5 mm (new), where training stops; copies 0.256, 0.262, 0.241
+   0.245 [0.186, 0.291]  Z, no shifts (new), where training stops; copies 0.246, 0.253, 0.232
+   0.288 [0.227, 0.339]  R1, 1 mm scans, shifts up to 3 mm, where training stops; copies 0.294, 0.277, 0.293
+   -0.011 [-0.028, +0.003]  H minus S at step 20,000
+   -0.019 [-0.046, +0.004]  Z minus S at step 20,000
+   +0.030 [+0.013, +0.054]  S minus R at step 20,000
+   -0.008 [-0.025, +0.009]  Z minus H at step 20,000
+   -0.038 [-0.054, -0.020]  H minus R1 at step 20,000
+   -0.046 [-0.072, -0.018]  Z minus R1 at step 20,000
+   -0.002 [-0.018, +0.017]  H minus S where training stops
+   -0.007 [-0.033, +0.018]  Z minus S where training stops
+   -0.001 [-0.022, +0.021]  S minus R where training stops
+   -0.005 [-0.020, +0.006]  Z minus H where training stops
+   -0.038 [-0.054, -0.018]  H minus R1 where training stops
+   -0.042 [-0.065, -0.021]  Z minus R1 where training stops
+-- whole table, ventricles (6): held-out M
+   0.710 [0.593, 0.777]  R, shifts up to 6 mm, at step 20,000; copies 0.711, 0.713, 0.709
+   0.728 [0.627, 0.793]  S, shifts up to 3 mm, at step 20,000; copies 0.734, 0.732, 0.720
+   0.730 [0.638, 0.787]  H, shifts up to 1.5 mm (new), at step 20,000; copies 0.719, 0.732, 0.730
+   0.714 [0.627, 0.766]  Z, no shifts (new), at step 20,000; copies 0.714, 0.719, 0.709
+   0.739 [0.640, 0.807]  R1, 1 mm scans, shifts up to 3 mm, at step 20,000; copies 0.740, 0.749, 0.737
+   0.702 [0.580, 0.778]  R, shifts up to 6 mm, where training stops; copies 0.700, 0.707, 0.705
+   0.720 [0.620, 0.785]  S, shifts up to 3 mm, where training stops; copies 0.727, 0.723, 0.716
+   0.711 [0.619, 0.772]  H, shifts up to 1.5 mm (new), where training stops; copies 0.718, 0.710, 0.709
+   0.702 [0.627, 0.753]  Z, no shifts (new), where training stops; copies 0.706, 0.696, 0.705
+   0.740 [0.639, 0.803]  R1, 1 mm scans, shifts up to 3 mm, where training stops; copies 0.743, 0.746, 0.736
+   +0.002 [-0.010, +0.012]  H minus S at step 20,000
+   -0.014 [-0.033, +0.002]  Z minus S at step 20,000
+   +0.018 [+0.004, +0.037]  S minus R at step 20,000
+   -0.016 [-0.025, -0.007]  Z minus H at step 20,000
+   -0.009 [-0.027, +0.004]  H minus R1 at step 20,000
+   -0.025 [-0.048, -0.006]  Z minus R1 at step 20,000
+   -0.009 [-0.021, +0.002]  H minus S where training stops
+   -0.019 [-0.039, +0.008]  Z minus S where training stops
+   +0.019 [-0.001, +0.045]  S minus R where training stops
+   -0.010 [-0.023, +0.007]  Z minus H where training stops
+   -0.029 [-0.045, -0.012]  H minus R1 where training stops
+   -0.038 [-0.062, -0.008]  Z minus R1 where training stops
+-- own table, all readable measures (37): held-out M
+   0.231 [0.173, 0.266]  R, shifts up to 6 mm, at step 20,000; copies 0.233, 0.229, 0.230
+   0.257 [0.209, 0.291]  S, shifts up to 3 mm, at step 20,000; copies 0.268, 0.251, 0.255
+   0.255 [0.212, 0.288]  H, shifts up to 1.5 mm (new), at step 20,000; copies 0.253, 0.259, 0.257
+   0.246 [0.211, 0.273]  Z, no shifts (new), at step 20,000; copies 0.252, 0.245, 0.240
+   0.266 [0.217, 0.303]  R1, 1 mm scans, shifts up to 3 mm, at step 20,000; copies 0.271, 0.260, 0.264
+   0.233 [0.183, 0.269]  R, shifts up to 6 mm, where training stops; copies 0.238, 0.223, 0.238
+   0.247 [0.201, 0.280]  S, shifts up to 3 mm, where training stops; copies 0.258, 0.245, 0.235
+   0.239 [0.197, 0.269]  H, shifts up to 1.5 mm (new), where training stops; copies 0.247, 0.234, 0.237
+   0.232 [0.194, 0.260]  Z, no shifts (new), where training stops; copies 0.236, 0.225, 0.230
+   0.258 [0.211, 0.294]  R1, 1 mm scans, shifts up to 3 mm, where training stops; copies 0.266, 0.251, 0.255
+   -0.002 [-0.011, +0.007]  H minus S at step 20,000
+   -0.012 [-0.026, +0.005]  Z minus S at step 20,000
+   +0.026 [+0.015, +0.040]  S minus R at step 20,000
+   -0.010 [-0.020, +0.001]  Z minus H at step 20,000
+   -0.011 [-0.020, -0.000]  H minus R1 at step 20,000
+   -0.020 [-0.036, -0.003]  Z minus R1 at step 20,000
+   -0.008 [-0.017, +0.001]  H minus S where training stops
+   -0.015 [-0.028, -0.004]  Z minus S where training stops
+   +0.013 [+0.004, +0.023]  S minus R where training stops
+   -0.006 [-0.014, -0.001]  Z minus H where training stops
+   -0.019 [-0.030, -0.009]  H minus R1 where training stops
+   -0.026 [-0.040, -0.013]  Z minus R1 where training stops
+-- own table, cortical thickness (4): held-out M
+   0.193 [0.112, 0.246]  R, shifts up to 6 mm, at step 20,000; copies 0.188, 0.189, 0.197
+   0.195 [0.128, 0.240]  S, shifts up to 3 mm, at step 20,000; copies 0.201, 0.186, 0.198
+   0.191 [0.134, 0.232]  H, shifts up to 1.5 mm (new), at step 20,000; copies 0.180, 0.197, 0.194
+   0.185 [0.128, 0.225]  Z, no shifts (new), at step 20,000; copies 0.182, 0.194, 0.177
+   0.201 [0.136, 0.248]  R1, 1 mm scans, shifts up to 3 mm, at step 20,000; copies 0.205, 0.203, 0.197
+   0.195 [0.111, 0.253]  R, shifts up to 6 mm, where training stops; copies 0.192, 0.185, 0.199
+   0.189 [0.119, 0.238]  S, shifts up to 3 mm, where training stops; copies 0.201, 0.180, 0.192
+   0.184 [0.123, 0.230]  H, shifts up to 1.5 mm (new), where training stops; copies 0.182, 0.179, 0.194
+   0.182 [0.120, 0.226]  Z, no shifts (new), where training stops; copies 0.190, 0.162, 0.186
+   0.200 [0.133, 0.248]  R1, 1 mm scans, shifts up to 3 mm, where training stops; copies 0.198, 0.200, 0.199
+   -0.004 [-0.019, +0.013]  H minus S at step 20,000
+   -0.010 [-0.028, +0.012]  Z minus S at step 20,000
+   +0.001 [-0.016, +0.024]  S minus R at step 20,000
+   -0.006 [-0.019, +0.008]  Z minus H at step 20,000
+   -0.010 [-0.026, +0.008]  H minus R1 at step 20,000
+   -0.017 [-0.035, +0.005]  Z minus R1 at step 20,000
+   -0.005 [-0.019, +0.009]  H minus S where training stops
+   -0.007 [-0.030, +0.012]  Z minus S where training stops
+   -0.006 [-0.024, +0.020]  S minus R where training stops
+   -0.002 [-0.018, +0.010]  Z minus H where training stops
+   -0.016 [-0.033, +0.002]  H minus R1 where training stops
+   -0.018 [-0.039, +0.002]  Z minus R1 where training stops
+-- own table, cortical area (4): held-out M
+   0.114 [0.057, 0.160]  R, shifts up to 6 mm, at step 20,000; copies 0.115, 0.104, 0.118
+   0.144 [0.088, 0.187]  S, shifts up to 3 mm, at step 20,000; copies 0.158, 0.128, 0.141
+   0.154 [0.106, 0.192]  H, shifts up to 1.5 mm (new), at step 20,000; copies 0.155, 0.154, 0.155
+   0.156 [0.112, 0.198]  Z, no shifts (new), at step 20,000; copies 0.164, 0.153, 0.156
+   0.157 [0.104, 0.195]  R1, 1 mm scans, shifts up to 3 mm, at step 20,000; copies 0.155, 0.149, 0.161
+   0.129 [0.072, 0.176]  R, shifts up to 6 mm, where training stops; copies 0.146, 0.111, 0.133
+   0.144 [0.087, 0.185]  S, shifts up to 3 mm, where training stops; copies 0.144, 0.135, 0.144
+   0.152 [0.105, 0.190]  H, shifts up to 1.5 mm (new), where training stops; copies 0.151, 0.150, 0.156
+   0.156 [0.104, 0.192]  Z, no shifts (new), where training stops; copies 0.162, 0.140, 0.149
+   0.154 [0.099, 0.194]  R1, 1 mm scans, shifts up to 3 mm, where training stops; copies 0.156, 0.146, 0.155
+   +0.011 [-0.006, +0.029]  H minus S at step 20,000
+   +0.012 [-0.009, +0.040]  Z minus S at step 20,000
+   +0.030 [+0.009, +0.054]  S minus R at step 20,000
+   +0.001 [-0.011, +0.019]  Z minus H at step 20,000
+   -0.002 [-0.019, +0.016]  H minus R1 at step 20,000
+   -0.001 [-0.020, +0.027]  Z minus R1 at step 20,000
+   +0.008 [-0.004, +0.027]  H minus S where training stops
+   +0.012 [-0.009, +0.033]  Z minus S where training stops
+   +0.015 [-0.009, +0.034]  S minus R where training stops
+   +0.004 [-0.014, +0.015]  Z minus H where training stops
+   -0.002 [-0.017, +0.020]  H minus R1 where training stops
+   +0.002 [-0.023, +0.025]  Z minus R1 where training stops
+-- own table, other volumes (29): held-out M
+   0.252 [0.180, 0.298]  R, shifts up to 6 mm, at step 20,000; copies 0.255, 0.252, 0.250
+   0.282 [0.219, 0.325]  S, shifts up to 3 mm, at step 20,000; copies 0.292, 0.276, 0.279
+   0.278 [0.224, 0.319]  H, shifts up to 1.5 mm (new), at step 20,000; copies 0.277, 0.282, 0.279
+   0.266 [0.222, 0.299]  Z, no shifts (new), at step 20,000; copies 0.274, 0.264, 0.261
+   0.290 [0.227, 0.337]  R1, 1 mm scans, shifts up to 3 mm, at step 20,000; copies 0.296, 0.284, 0.287
+   0.253 [0.190, 0.298]  R, shifts up to 6 mm, where training stops; copies 0.257, 0.244, 0.258
+   0.269 [0.212, 0.311]  S, shifts up to 3 mm, where training stops; copies 0.282, 0.270, 0.254
+   0.258 [0.206, 0.298]  H, shifts up to 1.5 mm (new), where training stops; copies 0.269, 0.253, 0.254
+   0.250 [0.200, 0.286]  Z, no shifts (new), where training stops; copies 0.252, 0.246, 0.247
+   0.280 [0.221, 0.325]  R1, 1 mm scans, shifts up to 3 mm, where training stops; copies 0.291, 0.273, 0.277
+   -0.004 [-0.014, +0.008]  H minus S at step 20,000
+   -0.015 [-0.033, +0.005]  Z minus S at step 20,000
+   +0.029 [+0.015, +0.045]  S minus R at step 20,000
+   -0.012 [-0.024, +0.001]  Z minus H at step 20,000
+   -0.012 [-0.024, +0.001]  H minus R1 at step 20,000
+   -0.024 [-0.044, -0.002]  Z minus R1 at step 20,000
+   -0.011 [-0.021, -0.000]  H minus S where training stops
+   -0.019 [-0.034, -0.007]  Z minus S where training stops
+   +0.016 [+0.004, +0.027]  S minus R where training stops
+   -0.008 [-0.017, -0.002]  Z minus H where training stops
+   -0.022 [-0.036, -0.009]  H minus R1 where training stops
+   -0.030 [-0.048, -0.016]  Z minus R1 where training stops
+-- own table, deep grey (2): held-out M
+   0.134 [0.072, 0.187]  R, shifts up to 6 mm, at step 20,000; copies 0.128, 0.138, 0.134
+   0.183 [0.118, 0.242]  S, shifts up to 3 mm, at step 20,000; copies 0.189, 0.179, 0.193
+   0.177 [0.110, 0.226]  H, shifts up to 1.5 mm (new), at step 20,000; copies 0.172, 0.170, 0.182
+   0.172 [0.106, 0.216]  Z, no shifts (new), at step 20,000; copies 0.176, 0.137, 0.172
+   0.202 [0.132, 0.258]  R1, 1 mm scans, shifts up to 3 mm, at step 20,000; copies 0.204, 0.185, 0.202
+   0.153 [0.075, 0.214]  R, shifts up to 6 mm, where training stops; copies 0.153, 0.124, 0.157
+   0.162 [0.096, 0.223]  S, shifts up to 3 mm, where training stops; copies 0.178, 0.167, 0.148
+   0.170 [0.105, 0.227]  H, shifts up to 1.5 mm (new), where training stops; copies 0.182, 0.174, 0.166
+   0.155 [0.093, 0.202]  Z, no shifts (new), where training stops; copies 0.155, 0.152, 0.155
+   0.190 [0.121, 0.252]  R1, 1 mm scans, shifts up to 3 mm, where training stops; copies 0.195, 0.178, 0.204
+   -0.005 [-0.032, +0.012]  H minus S at step 20,000
+   -0.010 [-0.046, +0.012]  Z minus S at step 20,000
+   +0.048 [+0.021, +0.080]  S minus R at step 20,000
+   -0.005 [-0.028, +0.017]  Z minus H at step 20,000
+   -0.025 [-0.050, +0.001]  H minus R1 at step 20,000
+   -0.029 [-0.067, +0.006]  Z minus R1 at step 20,000
+   +0.008 [-0.013, +0.032]  H minus S where training stops
+   -0.007 [-0.035, +0.019]  Z minus S where training stops
+   +0.009 [-0.014, +0.042]  S minus R where training stops
+   -0.015 [-0.036, -0.001]  Z minus H where training stops
+   -0.020 [-0.047, +0.008]  H minus R1 where training stops
+   -0.035 [-0.070, -0.005]  Z minus R1 where training stops
+-- own table, ventricles (6): held-out M
+   0.429 [0.283, 0.526]  R, shifts up to 6 mm, at step 20,000; copies 0.433, 0.429, 0.422
+   0.454 [0.313, 0.550]  S, shifts up to 3 mm, at step 20,000; copies 0.467, 0.451, 0.442
+   0.464 [0.339, 0.553]  H, shifts up to 1.5 mm (new), at step 20,000; copies 0.462, 0.470, 0.458
+   0.451 [0.344, 0.528]  Z, no shifts (new), at step 20,000; copies 0.458, 0.453, 0.440
+   0.479 [0.353, 0.576]  R1, 1 mm scans, shifts up to 3 mm, at step 20,000; copies 0.478, 0.496, 0.476
+   0.417 [0.270, 0.521]  R, shifts up to 6 mm, where training stops; copies 0.419, 0.422, 0.415
+   0.452 [0.325, 0.549]  S, shifts up to 3 mm, where training stops; copies 0.468, 0.455, 0.441
+   0.446 [0.318, 0.536]  H, shifts up to 1.5 mm (new), where training stops; copies 0.453, 0.440, 0.446
+   0.438 [0.317, 0.521]  Z, no shifts (new), where training stops; copies 0.441, 0.428, 0.429
+   0.473 [0.339, 0.569]  R1, 1 mm scans, shifts up to 3 mm, where training stops; copies 0.475, 0.490, 0.463
+   +0.010 [-0.006, +0.028]  H minus S at step 20,000
+   -0.003 [-0.029, +0.033]  Z minus S at step 20,000
+   +0.025 [+0.008, +0.042]  S minus R at step 20,000
+   -0.012 [-0.029, +0.007]  Z minus H at step 20,000
+   -0.015 [-0.034, -0.004]  H minus R1 at step 20,000
+   -0.028 [-0.058, -0.004]  Z minus R1 at step 20,000
+   -0.007 [-0.024, +0.003]  H minus S where training stops
+   -0.014 [-0.040, +0.000]  Z minus S where training stops
+   +0.035 [+0.014, +0.058]  S minus R where training stops
+   -0.007 [-0.024, +0.004]  Z minus H where training stops
+   -0.027 [-0.051, -0.012]  H minus R1 where training stops
+   -0.034 [-0.066, -0.016]  Z minus R1 where training stops
+-- memorisation (own-part drop, stage 188; .027 is noise) and agreement between copies (top 20)
+   R, shifts up to 6 mm, at step 20,000: median drop 0.305 (0.274, 0.310, 0.305); agreement 0.966
+   S, shifts up to 3 mm, at step 20,000: median drop 0.307 (0.307, 0.299, 0.360); agreement 0.971
+   H, shifts up to 1.5 mm (new), at step 20,000: median drop 0.333 (0.327, 0.333, 0.342); agreement 0.968
+   Z, no shifts (new), at step 20,000: median drop 0.377 (0.383, 0.360, 0.377); agreement 0.953
+   R1, 1 mm scans, shifts up to 3 mm, at step 20,000: median drop 0.345 (0.345, 0.345, 0.324); agreement 0.969
+   R, shifts up to 6 mm, where training stops: median drop 0.180 (0.180, 0.235, 0.113); agreement 0.969
+   S, shifts up to 3 mm, where training stops: median drop 0.288 (0.327, 0.288, 0.257); agreement 0.975
+   H, shifts up to 1.5 mm (new), where training stops: median drop 0.328 (0.353, 0.328, 0.276); agreement 0.972
+   Z, no shifts (new), where training stops: median drop 0.341 (0.343, 0.336, 0.341); agreement 0.961
+   R1, 1 mm scans, shifts up to 3 mm, where training stops: median drop 0.294 (0.300, 0.294, 0.284); agreement 0.973
+-- held-out matching loss by thousands of steps, mean of three copies
+   R, shifts up to 6 mm: 0: 1.794, 2: 0.075, 4: 0.057, 6: 0.056, 8: 0.050, 10: 0.055, 12: 0.068, 14: 0.054, 16: 0.053, 18: 0.056, 20: 0.056
+   S, shifts up to 3 mm: 0: 1.794, 2: 0.053, 4: 0.046, 6: 0.040, 8: 0.040, 10: 0.040, 12: 0.041, 14: 0.042, 16: 0.040, 18: 0.039, 20: 0.040
+   H, shifts up to 1.5 mm (new): 0: 1.794, 2: 0.041, 4: 0.046, 6: 0.038, 8: 0.041, 10: 0.041, 12: 0.038, 14: 0.041, 16: 0.038, 18: 0.039, 20: 0.041
+   Z, no shifts (new): 0: 1.794, 2: 0.049, 4: 0.067, 6: 0.048, 8: 0.046, 10: 0.048, 12: 0.050, 14: 0.055, 16: 0.052, 18: 0.054, 20: 0.056
+   R1, 1 mm scans, shifts up to 3 mm: 0: 2.151, 2: 0.046, 4: 0.040, 6: 0.033, 8: 0.031, 10: 0.032, 12: 0.030, 14: 0.039, 16: 0.031, 18: 0.031, 20: 0.031
+   H: effective rank at the stop 42.9; training loss did not halve: none
+   Z: effective rank at the stop 45.8; training loss did not halve: none

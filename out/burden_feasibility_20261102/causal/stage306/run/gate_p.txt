@@ -1,0 +1,6 @@
+Stage 306, gate P for the trainer, 2026-12-22 09:57:51, on the PC CPU; train306.py 7b8b456a1a04, warm.py 69506dc92387, ae_bank.py 755cbae2615f; 64 units, 64 training people, batch 2
+copy (ae_bank.py against train306.py, options off): 91 tensors and 11 evaluations equal at step 200
+resume (unbroken against stopped twice): 91 tensors and 7 evaluations equal at step 120 ; kept copy: 91 tensors and 3 evaluations equal at step 40
+resumed at steps: ['50', '90']
+resume.pt removed at the end: True
+learning rate: flat to 30,000, half at 45,000, about zero at 60,000

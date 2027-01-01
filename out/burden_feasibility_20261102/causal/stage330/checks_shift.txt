@@ -1,0 +1,6 @@
+Stage 330's shift check, tested 23 Dec 18:27 on this PC (made-up scans and codes only):
+test_shift330.py units, shifts, look, moves: PASS (the rule's twelve cases; 1.5 voxels of 2 mm = up to 3.00 mm; a world where the closer look explains the gain and one where the shifts do, both read right)
+mock_shift330.sh train g05: PASS (killed at step 20, continued from its save, a third start changes nothing, a report with other moves is refused)
+mock_shift330.sh score: PASS (killed after 4 reads, went on from them, same 814 numbers as the in-process run; refuses a subject ID and a changed scorer)
+mock_shift330.sh wait: PASS (five jobs once each and in order, a refused submission retried, a subject ID kept back, a failed job stops it)
+CHECKED shift330.py 148d874d86cb job_shift.sh 1747ba19fd39 job_shift_score.sh e4905a3f3cc4

@@ -1,0 +1,20 @@
+TRAIN at t = 1.25
+292 numbers a scan type; strengths of the 1st, 50th, 100th, 200th: 3.38, 1.16, 0.71, 0.33
+usual network, 159 people neither trained nor scored: agreement 0.506, 64 directions 0.276
+t 0.00: agreement 0.158, 64 directions 0.264, 499 numbers kept
+t 0.25: agreement 0.239, 64 directions 0.337, 489 numbers kept
+t 0.50: agreement 0.324, 64 directions 0.376, 466 numbers kept
+t 0.75: agreement 0.412, 64 directions 0.397, 426 numbers kept
+t 1.00: agreement 0.482, 64 directions 0.388, 362 numbers kept
+t 1.25: agreement 0.546, 64 directions 0.390, 292 numbers kept
+t 1.50: agreement 0.601, 64 directions 0.392, 241 numbers kept
+t 1.75: agreement 0.647, 64 directions 0.376, 195 numbers kept
+t 2.00: agreement 0.679, 64 directions 0.375, 159 numbers kept
+t 2.25: agreement 0.710, 64 directions 0.368, 132 numbers kept
+t 2.50: agreement 0.739, 64 directions 0.354, 110 numbers kept
+t 2.75: agreement 0.760, 64 directions 0.347,  96 numbers kept
+t 3.00: agreement 0.775, 64 directions 0.326,  85 numbers kept
+t 3.25: agreement 0.792, 64 directions 0.320,  76 numbers kept
+t 3.50: agreement 0.806, 64 directions 0.291,  68 numbers kept
+t 3.75: agreement 0.816, 64 directions 0.312,  61 numbers kept
+t 4.00: agreement 0.832, 64 directions 0.382,  55 numbers kept

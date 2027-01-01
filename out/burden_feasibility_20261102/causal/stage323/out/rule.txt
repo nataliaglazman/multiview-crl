@@ -1,0 +1,76 @@
+Gate, against the saved results: reads within 8.5e-15, bias as now within 3.3e-16, nothing adjusted within 0.0e+00: PASSES
+Control, a code that knows nothing: bias 0.638 with a tenth of the penalties, 0.632 as now, 0.630 with nothing adjusted: PASSES
+
+RULE 1. The regional code's mean bias over the 84 measures, both scans, minus as now
+  gentler adjustment (main)  0.288 [0.267, 0.320], change -0.087 [-0.106, -0.068], seeds -0.087, -0.084, -0.084: IT HELPS
+  64 numbers                 0.387 [0.351, 0.440], change +0.012 [+0.010, +0.017], seeds +0.012, +0.014, +0.015: IT HURTS
+
+RULE 2. Lesion load, both codes with the gentler adjustment
+  both scans regional 0.181 [0.136, 0.218], whole-brain 0.201 [0.162, 0.238], difference -0.020 [-0.059, +0.015], seed pairs -0.040 to -0.013: NO CLEAR DIFFERENCE
+  one scan   regional 0.200 [0.159, 0.235], whole-brain 0.261 [0.218, 0.300], difference -0.060 [-0.092, -0.032], seed pairs -0.086 to -0.035: THE REGIONAL CODE LEAVES LESS BIAS
+
+Shown beside it. Mean of the 84 measures, both scans: bias, change from as now with all numbers; R2; the cost rule; how much one study varies; its typical error
+  regional    all as now        0.375, +0.000 [+0.000, +0.000]; 0.453; 0.345; 0.150; 0.405
+  regional    all same settings 0.348, -0.027 [-0.034, -0.021]; 0.453; 0.345; 0.151; 0.381
+  regional    all a tenth       0.288, -0.087 [-0.106, -0.068]; 0.453; 0.345; 0.161; 0.333
+  regional    all a hundredth   0.270, -0.105 [-0.138, -0.078]; 0.453; 0.345; 0.185; 0.331
+  regional     32 as now        0.406, +0.032 [+0.027, +0.037]; 0.373; 0.395; 0.152; 0.435
+  regional     32 same settings 0.397, +0.022 [+0.016, +0.029]; 0.373; 0.395; 0.152; 0.426
+  regional     32 a tenth       0.385, +0.010 [+0.000, +0.020]; 0.373; 0.395; 0.153; 0.416
+  regional     32 a hundredth   0.380, +0.005 [-0.006, +0.016]; 0.373; 0.395; 0.153; 0.411
+  regional     64 as now        0.387, +0.012 [+0.010, +0.017]; 0.414; 0.369; 0.151; 0.417
+  regional     64 same settings 0.371, -0.004 [-0.009, +0.003]; 0.414; 0.369; 0.151; 0.402
+  regional     64 a tenth       0.350, -0.025 [-0.036, -0.014]; 0.414; 0.369; 0.152; 0.383
+  regional     64 a hundredth   0.345, -0.030 [-0.041, -0.018]; 0.414; 0.369; 0.152; 0.379
+  regional    128 as now        0.383, +0.009 [+0.006, +0.013]; 0.433; 0.357; 0.151; 0.413
+  regional    128 same settings 0.364, -0.011 [-0.015, -0.006]; 0.433; 0.357; 0.152; 0.396
+  regional    128 a tenth       0.327, -0.048 [-0.061, -0.035]; 0.433; 0.357; 0.153; 0.362
+  regional    128 a hundredth   0.320, -0.055 [-0.070, -0.039]; 0.433; 0.357; 0.153; 0.356
+  whole-brain all as now        0.396, +0.000 [+0.000, +0.000]; 0.383; 0.389; 0.152; 0.425
+  whole-brain all same settings 0.378, -0.018 [-0.026, -0.011]; 0.383; 0.389; 0.153; 0.410
+  whole-brain all a tenth       0.350, -0.046 [-0.061, -0.033]; 0.383; 0.389; 0.157; 0.387
+  whole-brain all a hundredth   0.328, -0.068 [-0.089, -0.051]; 0.383; 0.389; 0.166; 0.370
+  whole-brain  32 as now        0.429, +0.033 [+0.026, +0.040]; 0.340; 0.416; 0.152; 0.457
+  whole-brain  32 same settings 0.417, +0.021 [+0.012, +0.029]; 0.340; 0.416; 0.153; 0.445
+  whole-brain  32 a tenth       0.404, +0.008 [-0.006, +0.019]; 0.340; 0.416; 0.153; 0.433
+  whole-brain  32 a hundredth   0.399, +0.003 [-0.011, +0.015]; 0.340; 0.416; 0.153; 0.429
+  whole-brain  64 as now        0.403, +0.007 [+0.005, +0.009]; 0.387; 0.386; 0.151; 0.431
+  whole-brain  64 same settings 0.387, -0.009 [-0.018, -0.003]; 0.387; 0.386; 0.152; 0.417
+  whole-brain  64 a tenth       0.367, -0.029 [-0.044, -0.017]; 0.387; 0.386; 0.152; 0.399
+  whole-brain  64 a hundredth   0.363, -0.033 [-0.050, -0.020]; 0.387; 0.386; 0.153; 0.396
+  whole-brain 128 as now        0.399, +0.003 [+0.002, +0.003]; 0.385; 0.387; 0.151; 0.428
+  whole-brain 128 same settings 0.381, -0.015 [-0.022, -0.008]; 0.385; 0.387; 0.152; 0.412
+  whole-brain 128 a tenth       0.358, -0.038 [-0.052, -0.026]; 0.385; 0.387; 0.156; 0.393
+  whole-brain 128 a hundredth   0.354, -0.042 [-0.058, -0.028]; 0.385; 0.387; 0.161; 0.391
+  shuffled    all as now        0.632, +0.257 [+0.223, +0.295]; -0.011; 0.637; 0.158; 0.652
+  shuffled    all same settings 0.634, +0.259 [+0.225, +0.297]; -0.011; 0.637; 0.158; 0.653
+  shuffled    all a tenth       0.638, +0.263 [+0.230, +0.300]; -0.011; 0.637; 0.160; 0.658
+  shuffled    all a hundredth   0.642, +0.268 [+0.235, +0.304]; -0.011; 0.637; 0.169; 0.664
+
+The regional code's lead over the 84 measures (regional minus whole-brain); how it changes from as now; lower in
+  as now        -0.021 [-0.031, -0.014], seed pairs -0.028 to -0.020; +0.000 [+0.000, +0.000]; 75 of 84
+  same settings -0.031 [-0.039, -0.023], seed pairs -0.036 to -0.030; -0.009 [-0.012, -0.007]; 77 of 84
+  a tenth       -0.063 [-0.075, -0.048], seed pairs -0.065 to -0.058; -0.041 [-0.051, -0.029]; 83 of 84
+  a hundredth   -0.058 [-0.080, -0.039], seed pairs -0.062 to -0.048; -0.037 [-0.056, -0.017]; 78 of 84
+
+One measure at a time (regional; whole-brain; difference)
+  lesion load, both scans, as now: 0.272 [0.220, 0.329]; 0.277 [0.223, 0.332]; -0.006 [-0.035, +0.023]
+  lesion load, one scan, as now: 0.269 [0.217, 0.325]; 0.290 [0.235, 0.349]; -0.022 [-0.049, +0.003]
+  right ventricle, both scans, as now: 0.170 [0.098, 0.297]; 0.144 [0.078, 0.262]; +0.026 [+0.008, +0.045]
+  right ventricle, one scan, as now: 0.178 [0.106, 0.304]; 0.148 [0.081, 0.260]; +0.030 [+0.012, +0.052]
+  lesion load, both scans, same settings: 0.244 [0.194, 0.298]; 0.261 [0.215, 0.306]; -0.017 [-0.049, +0.012]
+  lesion load, one scan, same settings: 0.241 [0.192, 0.292]; 0.297 [0.245, 0.347]; -0.056 [-0.083, -0.029]
+  right ventricle, both scans, same settings: 0.141 [0.069, 0.269]; 0.126 [0.059, 0.243]; +0.016 [-0.001, +0.035]
+  right ventricle, one scan, same settings: 0.155 [0.082, 0.284]; 0.130 [0.066, 0.247]; +0.025 [+0.005, +0.045]
+  lesion load, both scans, a tenth: 0.181 [0.136, 0.218]; 0.201 [0.162, 0.238]; -0.020 [-0.059, +0.015]
+  lesion load, one scan, a tenth: 0.200 [0.159, 0.235]; 0.261 [0.218, 0.300]; -0.060 [-0.092, -0.032]
+  right ventricle, both scans, a tenth: 0.098 [0.042, 0.184]; 0.112 [0.044, 0.215]; -0.014 [-0.040, +0.007]
+  right ventricle, one scan, a tenth: 0.111 [0.052, 0.206]; 0.115 [0.051, 0.224]; -0.004 [-0.020, +0.012]
+  lesion load, both scans, a hundredth: 0.156 [0.118, 0.193]; 0.151 [0.122, 0.186]; +0.004 [-0.039, +0.046]
+  lesion load, one scan, a hundredth: 0.180 [0.148, 0.212]; 0.232 [0.200, 0.262]; -0.052 [-0.083, -0.019]
+  right ventricle, both scans, a hundredth: 0.070 [0.034, 0.128]; 0.096 [0.039, 0.190]; -0.026 [-0.071, +0.013]
+  right ventricle, one scan, a hundredth: 0.094 [0.053, 0.159]; 0.102 [0.046, 0.196]; -0.008 [-0.040, +0.020]
+  lesion load, both scans, 64 numbers: 0.267 [0.213, 0.324]; 0.351 [0.288, 0.419]; -0.085 [-0.123, -0.054]
+  lesion load, one scan, 64 numbers: 0.279 [0.227, 0.338]; 0.351 [0.286, 0.413]; -0.071 [-0.102, -0.041]
+  right ventricle, both scans, 64 numbers: 0.172 [0.095, 0.307]; 0.140 [0.072, 0.248]; +0.032 [+0.013, +0.063]
+  right ventricle, one scan, 64 numbers: 0.178 [0.102, 0.312]; 0.151 [0.083, 0.261]; +0.027 [+0.009, +0.056]

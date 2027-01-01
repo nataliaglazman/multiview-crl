@@ -1,0 +1,354 @@
+== Stage 358: does subtracting the other regions bring regional detail forward on ADNI?
+gates V, R, X, S: pass
+VERDICT: DROP
+  new minus ordinary list beside the whole-brain code: own table -0.016 [-0.023, -0.008], whole table -0.008 [-0.014, -0.003]
+  the same with today's trained region codes also beside: own table -0.007 [-0.013, -0.001], whole table -0.001 [-0.005, +0.002]; not above 0: today's region codes may already hold it
+  how weak a stand-in: the ordinary list alone reads 0.174 of the own table, 61% of what the trained region codes read (0.283); plain components 0.172
+-- whole table, all readable measures (192): held-out M
+   0.285 [0.247, 0.310]  whole-brain code; seeds 0.288, 0.276, 0.289
+   0.329 [0.295, 0.352]  trained region codes (stage 305); seeds 0.328, 0.328, 0.330
+   0.216 [0.186, 0.235]  plain components, 32 a region (stage 317)
+   0.218 [0.189, 0.238]  ordinary list alone
+   0.100 [0.078, 0.112]  new list alone
+   0.284 [0.252, 0.304]  whole-brain code + ordinary list; seeds 0.285, 0.282, 0.286
+   0.275 [0.243, 0.295]  whole-brain code + new list; seeds 0.276, 0.273, 0.278
+   0.284 [0.252, 0.304]  whole-brain code + control list (other people's scans); seeds 0.285, 0.282, 0.286
+   0.279 [0.247, 0.300]  whole-brain code + ordinary list, 16 pairs; seeds 0.279, 0.276, 0.280
+   0.275 [0.241, 0.297]  whole-brain code + new list, 16 pairs; seeds 0.275, 0.273, 0.277
+   0.283 [0.252, 0.303]  whole-brain code + ordinary list, 64 pairs; seeds 0.283, 0.281, 0.284
+   0.272 [0.241, 0.292]  whole-brain code + new list, 64 pairs; seeds 0.272, 0.269, 0.275
+   0.279 [0.248, 0.299]  whole-brain code + both lists; seeds 0.279, 0.277, 0.280
+   0.278 [0.245, 0.298]  whole-brain code + new list, predictor of 50 components; seeds 0.278, 0.275, 0.280
+   0.270 [0.238, 0.290]  whole-brain code + new list, predictor of 200 components; seeds 0.270, 0.267, 0.272
+   0.282 [0.249, 0.303]  whole-brain code + ordinary list, region in 50 components; seeds 0.283, 0.280, 0.284
+   0.271 [0.240, 0.290]  whole-brain code + new list, region in 50 components; seeds 0.271, 0.267, 0.273
+   0.281 [0.250, 0.301]  whole-brain code + ordinary list, region in 200 components; seeds 0.280, 0.279, 0.283
+   0.270 [0.242, 0.290]  whole-brain code + new list, region in 200 components; seeds 0.270, 0.268, 0.273
+   0.335 [0.301, 0.358]  whole-brain code + trained region codes; seeds 0.335, 0.331, 0.338
+   0.329 [0.295, 0.351]  both codes + ordinary list; seeds 0.328, 0.326, 0.331
+   0.328 [0.294, 0.349]  both codes + new list; seeds 0.327, 0.325, 0.331
+   0.252 [0.219, 0.274]  with labels, all regions' voxels
+   0.102 [0.086, 0.111]  with labels, what is left of them
+   -0.008 [-0.014, -0.003]  whole-brain code + new list minus whole-brain code + ordinary list
+   -0.001 [-0.005, +0.002]  both codes + new list minus both codes + ordinary list
+   +0.000 [-0.000, +0.000]  whole-brain code + control list (other people's scans) minus whole-brain code + ordinary list
+   +0.002 [-0.007, +0.010]  ordinary list alone minus plain components, 32 a region (stage 317)
+   -0.118 [-0.136, -0.100]  new list alone minus ordinary list alone
+   -0.001 [-0.010, +0.011]  whole-brain code + ordinary list minus whole-brain code
+   -0.009 [-0.019, +0.002]  whole-brain code + new list minus whole-brain code
+   +0.050 [+0.037, +0.061]  whole-brain code + trained region codes minus whole-brain code
+   -0.007 [-0.013, -0.002]  whole-brain code + new list minus whole-brain code + ordinary list, 64 pairs
+   -0.004 [-0.008, +0.000]  whole-brain code + both lists minus whole-brain code + ordinary list, 64 pairs
+   -0.004 [-0.011, +0.003]  whole-brain code + new list, 16 pairs minus whole-brain code + ordinary list, 16 pairs
+   -0.011 [-0.014, -0.007]  whole-brain code + new list, 64 pairs minus whole-brain code + ordinary list, 64 pairs
+   -0.006 [-0.011, -0.002]  whole-brain code + new list, predictor of 50 components minus whole-brain code + ordinary list
+   -0.014 [-0.019, -0.010]  whole-brain code + new list, predictor of 200 components minus whole-brain code + ordinary list
+   -0.012 [-0.017, -0.006]  whole-brain code + new list, region in 50 components minus whole-brain code + ordinary list, region in 50 components
+   -0.010 [-0.015, -0.005]  whole-brain code + new list, region in 200 components minus whole-brain code + ordinary list, region in 200 components
+   -0.006 [-0.011, -0.000]  both codes + ordinary list minus whole-brain code + trained region codes
+   -0.007 [-0.014, +0.000]  both codes + new list minus whole-brain code + trained region codes
+   +0.110 [+0.096, +0.124]  trained region codes (stage 305) minus ordinary list alone
+   +0.044 [+0.027, +0.060]  trained region codes (stage 305) minus whole-brain code
+   -0.150 [-0.167, -0.130]  with labels, what is left of them minus with labels, all regions' voxels
+-- whole table, medial temporal (11): held-out M
+   0.290 [0.222, 0.341]  whole-brain code; seeds 0.294, 0.275, 0.295
+   0.297 [0.236, 0.340]  trained region codes (stage 305); seeds 0.301, 0.289, 0.300
+   0.198 [0.149, 0.232]  plain components, 32 a region (stage 317)
+   0.202 [0.159, 0.236]  ordinary list alone
+   0.075 [0.043, 0.098]  new list alone
+   0.276 [0.224, 0.314]  whole-brain code + ordinary list; seeds 0.277, 0.272, 0.277
+   0.268 [0.217, 0.310]  whole-brain code + new list; seeds 0.269, 0.261, 0.274
+   0.276 [0.225, 0.315]  whole-brain code + control list (other people's scans); seeds 0.277, 0.272, 0.278
+   0.273 [0.217, 0.314]  whole-brain code + ordinary list, 16 pairs; seeds 0.273, 0.271, 0.275
+   0.268 [0.211, 0.310]  whole-brain code + new list, 16 pairs; seeds 0.268, 0.262, 0.271
+   0.272 [0.219, 0.313]  whole-brain code + ordinary list, 64 pairs; seeds 0.272, 0.268, 0.274
+   0.262 [0.209, 0.300]  whole-brain code + new list, 64 pairs; seeds 0.260, 0.256, 0.266
+   0.268 [0.216, 0.308]  whole-brain code + both lists; seeds 0.267, 0.263, 0.271
+   0.266 [0.211, 0.306]  whole-brain code + new list, predictor of 50 components; seeds 0.265, 0.260, 0.269
+   0.263 [0.210, 0.302]  whole-brain code + new list, predictor of 200 components; seeds 0.263, 0.256, 0.268
+   0.275 [0.220, 0.317]  whole-brain code + ordinary list, region in 50 components; seeds 0.275, 0.270, 0.277
+   0.262 [0.208, 0.303]  whole-brain code + new list, region in 50 components; seeds 0.262, 0.255, 0.266
+   0.278 [0.225, 0.319]  whole-brain code + ordinary list, region in 200 components; seeds 0.278, 0.276, 0.279
+   0.264 [0.212, 0.303]  whole-brain code + new list, region in 200 components; seeds 0.264, 0.259, 0.268
+   0.314 [0.253, 0.362]  whole-brain code + trained region codes; seeds 0.319, 0.306, 0.318
+   0.306 [0.247, 0.347]  both codes + ordinary list; seeds 0.308, 0.300, 0.307
+   0.308 [0.250, 0.351]  both codes + new list; seeds 0.311, 0.303, 0.311
+   0.225 [0.168, 0.269]  with labels, all regions' voxels
+   0.069 [0.046, 0.083]  with labels, what is left of them
+   -0.008 [-0.017, +0.003]  whole-brain code + new list minus whole-brain code + ordinary list
+   +0.002 [-0.003, +0.009]  both codes + new list minus both codes + ordinary list
+   +0.000 [-0.000, +0.001]  whole-brain code + control list (other people's scans) minus whole-brain code + ordinary list
+   +0.004 [-0.015, +0.026]  ordinary list alone minus plain components, 32 a region (stage 317)
+   -0.127 [-0.154, -0.101]  new list alone minus ordinary list alone
+   -0.014 [-0.034, +0.011]  whole-brain code + ordinary list minus whole-brain code
+   -0.022 [-0.043, +0.005]  whole-brain code + new list minus whole-brain code
+   +0.024 [+0.010, +0.041]  whole-brain code + trained region codes minus whole-brain code
+   -0.004 [-0.014, +0.009]  whole-brain code + new list minus whole-brain code + ordinary list, 64 pairs
+   -0.004 [-0.013, +0.006]  whole-brain code + both lists minus whole-brain code + ordinary list, 64 pairs
+   -0.005 [-0.014, +0.004]  whole-brain code + new list, 16 pairs minus whole-brain code + ordinary list, 16 pairs
+   -0.011 [-0.020, -0.000]  whole-brain code + new list, 64 pairs minus whole-brain code + ordinary list, 64 pairs
+   -0.010 [-0.021, -0.001]  whole-brain code + new list, predictor of 50 components minus whole-brain code + ordinary list
+   -0.013 [-0.023, -0.003]  whole-brain code + new list, predictor of 200 components minus whole-brain code + ordinary list
+   -0.013 [-0.023, -0.002]  whole-brain code + new list, region in 50 components minus whole-brain code + ordinary list, region in 50 components
+   -0.014 [-0.024, -0.002]  whole-brain code + new list, region in 200 components minus whole-brain code + ordinary list, region in 200 components
+   -0.008 [-0.019, +0.003]  both codes + ordinary list minus whole-brain code + trained region codes
+   -0.006 [-0.016, +0.007]  both codes + new list minus whole-brain code + trained region codes
+   +0.095 [+0.062, +0.125]  trained region codes (stage 305) minus ordinary list alone
+   +0.007 [-0.016, +0.031]  trained region codes (stage 305) minus whole-brain code
+   -0.156 [-0.196, -0.113]  with labels, what is left of them minus with labels, all regions' voxels
+-- whole table, deep grey (7): held-out M
+   0.253 [0.190, 0.308]  whole-brain code; seeds 0.265, 0.237, 0.254
+   0.318 [0.262, 0.367]  trained region codes (stage 305); seeds 0.315, 0.310, 0.330
+   0.189 [0.144, 0.229]  plain components, 32 a region (stage 317)
+   0.204 [0.148, 0.248]  ordinary list alone
+   0.084 [0.042, 0.113]  new list alone
+   0.264 [0.204, 0.316]  whole-brain code + ordinary list; seeds 0.266, 0.263, 0.262
+   0.257 [0.198, 0.306]  whole-brain code + new list; seeds 0.259, 0.259, 0.254
+   0.265 [0.204, 0.316]  whole-brain code + control list (other people's scans); seeds 0.266, 0.263, 0.263
+   0.264 [0.202, 0.316]  whole-brain code + ordinary list, 16 pairs; seeds 0.265, 0.260, 0.261
+   0.243 [0.181, 0.297]  whole-brain code + new list, 16 pairs; seeds 0.244, 0.246, 0.240
+   0.258 [0.198, 0.309]  whole-brain code + ordinary list, 64 pairs; seeds 0.260, 0.258, 0.258
+   0.258 [0.203, 0.304]  whole-brain code + new list, 64 pairs; seeds 0.260, 0.256, 0.256
+   0.259 [0.203, 0.306]  whole-brain code + both lists; seeds 0.260, 0.257, 0.257
+   0.262 [0.201, 0.312]  whole-brain code + new list, predictor of 50 components; seeds 0.262, 0.262, 0.260
+   0.245 [0.185, 0.295]  whole-brain code + new list, predictor of 200 components; seeds 0.245, 0.247, 0.242
+   0.253 [0.194, 0.305]  whole-brain code + ordinary list, region in 50 components; seeds 0.255, 0.250, 0.251
+   0.250 [0.193, 0.298]  whole-brain code + new list, region in 50 components; seeds 0.251, 0.248, 0.247
+   0.257 [0.194, 0.309]  whole-brain code + ordinary list, region in 200 components; seeds 0.259, 0.256, 0.254
+   0.254 [0.195, 0.302]  whole-brain code + new list, region in 200 components; seeds 0.254, 0.256, 0.250
+   0.317 [0.259, 0.369]  whole-brain code + trained region codes; seeds 0.317, 0.311, 0.328
+   0.319 [0.256, 0.368]  both codes + ordinary list; seeds 0.315, 0.313, 0.324
+   0.317 [0.259, 0.370]  both codes + new list; seeds 0.316, 0.315, 0.327
+   0.250 [0.196, 0.293]  with labels, all regions' voxels
+   0.118 [0.090, 0.137]  with labels, what is left of them
+   -0.007 [-0.023, +0.008]  whole-brain code + new list minus whole-brain code + ordinary list
+   -0.001 [-0.009, +0.012]  both codes + new list minus both codes + ordinary list
+   +0.000 [-0.001, +0.002]  whole-brain code + control list (other people's scans) minus whole-brain code + ordinary list
+   +0.015 [-0.006, +0.036]  ordinary list alone minus plain components, 32 a region (stage 317)
+   -0.120 [-0.158, -0.079]  new list alone minus ordinary list alone
+   +0.011 [-0.012, +0.032]  whole-brain code + ordinary list minus whole-brain code
+   +0.005 [-0.021, +0.029]  whole-brain code + new list minus whole-brain code
+   +0.064 [+0.044, +0.086]  whole-brain code + trained region codes minus whole-brain code
+   -0.001 [-0.016, +0.012]  whole-brain code + new list minus whole-brain code + ordinary list, 64 pairs
+   +0.001 [-0.011, +0.011]  whole-brain code + both lists minus whole-brain code + ordinary list, 64 pairs
+   -0.022 [-0.036, -0.005]  whole-brain code + new list, 16 pairs minus whole-brain code + ordinary list, 16 pairs
+   +0.000 [-0.013, +0.012]  whole-brain code + new list, 64 pairs minus whole-brain code + ordinary list, 64 pairs
+   -0.002 [-0.016, +0.012]  whole-brain code + new list, predictor of 50 components minus whole-brain code + ordinary list
+   -0.020 [-0.036, -0.005]  whole-brain code + new list, predictor of 200 components minus whole-brain code + ordinary list
+   -0.003 [-0.015, +0.009]  whole-brain code + new list, region in 50 components minus whole-brain code + ordinary list, region in 50 components
+   -0.003 [-0.018, +0.012]  whole-brain code + new list, region in 200 components minus whole-brain code + ordinary list, region in 200 components
+   +0.002 [-0.014, +0.015]  both codes + ordinary list minus whole-brain code + trained region codes
+   +0.000 [-0.013, +0.016]  both codes + new list minus whole-brain code + trained region codes
+   +0.114 [+0.078, +0.150]  trained region codes (stage 305) minus ordinary list alone
+   +0.065 [+0.036, +0.093]  trained region codes (stage 305) minus whole-brain code
+   -0.132 [-0.165, -0.098]  with labels, what is left of them minus with labels, all regions' voxels
+-- whole table, ventricles (6): held-out M
+   0.702 [0.580, 0.778]  whole-brain code; seeds 0.700, 0.707, 0.705
+   0.715 [0.592, 0.793]  trained region codes (stage 305); seeds 0.717, 0.716, 0.714
+   0.593 [0.508, 0.647]  plain components, 32 a region (stage 317)
+   0.625 [0.531, 0.687]  ordinary list alone
+   0.362 [0.296, 0.412]  new list alone
+   0.698 [0.598, 0.764]  whole-brain code + ordinary list; seeds 0.698, 0.701, 0.698
+   0.679 [0.576, 0.747]  whole-brain code + new list; seeds 0.676, 0.679, 0.682
+   0.699 [0.598, 0.764]  whole-brain code + control list (other people's scans); seeds 0.698, 0.701, 0.698
+   0.694 [0.584, 0.765]  whole-brain code + ordinary list, 16 pairs; seeds 0.692, 0.697, 0.695
+   0.682 [0.575, 0.752]  whole-brain code + new list, 16 pairs; seeds 0.680, 0.685, 0.682
+   0.694 [0.595, 0.756]  whole-brain code + ordinary list, 64 pairs; seeds 0.694, 0.696, 0.691
+   0.671 [0.567, 0.739]  whole-brain code + new list, 64 pairs; seeds 0.669, 0.668, 0.672
+   0.695 [0.598, 0.758]  whole-brain code + both lists; seeds 0.694, 0.696, 0.694
+   0.679 [0.569, 0.751]  whole-brain code + new list, predictor of 50 components; seeds 0.677, 0.678, 0.680
+   0.674 [0.572, 0.739]  whole-brain code + new list, predictor of 200 components; seeds 0.671, 0.677, 0.675
+   0.691 [0.591, 0.756]  whole-brain code + ordinary list, region in 50 components; seeds 0.691, 0.695, 0.689
+   0.670 [0.563, 0.740]  whole-brain code + new list, region in 50 components; seeds 0.669, 0.670, 0.672
+   0.692 [0.575, 0.762]  whole-brain code + ordinary list, region in 200 components; seeds 0.691, 0.696, 0.690
+   0.678 [0.563, 0.749]  whole-brain code + new list, region in 200 components; seeds 0.676, 0.680, 0.679
+   0.741 [0.620, 0.816]  whole-brain code + trained region codes; seeds 0.741, 0.737, 0.744
+   0.742 [0.637, 0.808]  both codes + ordinary list; seeds 0.743, 0.737, 0.742
+   0.736 [0.625, 0.804]  both codes + new list; seeds 0.737, 0.731, 0.736
+   0.619 [0.522, 0.682]  with labels, all regions' voxels
+   0.327 [0.263, 0.367]  with labels, what is left of them
+   -0.019 [-0.033, -0.007]  whole-brain code + new list minus whole-brain code + ordinary list
+   -0.006 [-0.016, +0.002]  both codes + new list minus both codes + ordinary list
+   +0.000 [-0.001, +0.001]  whole-brain code + control list (other people's scans) minus whole-brain code + ordinary list
+   +0.032 [+0.013, +0.049]  ordinary list alone minus plain components, 32 a region (stage 317)
+   -0.263 [-0.310, -0.211]  new list alone minus ordinary list alone
+   -0.003 [-0.025, +0.019]  whole-brain code + ordinary list minus whole-brain code
+   -0.022 [-0.040, +0.001]  whole-brain code + new list minus whole-brain code
+   +0.040 [+0.027, +0.052]  whole-brain code + trained region codes minus whole-brain code
+   -0.015 [-0.028, -0.001]  whole-brain code + new list minus whole-brain code + ordinary list, 64 pairs
+   +0.001 [-0.006, +0.007]  whole-brain code + both lists minus whole-brain code + ordinary list, 64 pairs
+   -0.012 [-0.025, +0.001]  whole-brain code + new list, 16 pairs minus whole-brain code + ordinary list, 16 pairs
+   -0.023 [-0.033, -0.011]  whole-brain code + new list, 64 pairs minus whole-brain code + ordinary list, 64 pairs
+   -0.020 [-0.033, -0.006]  whole-brain code + new list, predictor of 50 components minus whole-brain code + ordinary list
+   -0.024 [-0.038, -0.013]  whole-brain code + new list, predictor of 200 components minus whole-brain code + ordinary list
+   -0.021 [-0.032, -0.009]  whole-brain code + new list, region in 50 components minus whole-brain code + ordinary list, region in 50 components
+   -0.014 [-0.026, -0.002]  whole-brain code + new list, region in 200 components minus whole-brain code + ordinary list, region in 200 components
+   +0.001 [-0.015, +0.019]  both codes + ordinary list minus whole-brain code + trained region codes
+   -0.005 [-0.018, +0.007]  both codes + new list minus whole-brain code + trained region codes
+   +0.091 [+0.055, +0.124]  trained region codes (stage 305) minus ordinary list alone
+   +0.014 [-0.001, +0.029]  trained region codes (stage 305) minus whole-brain code
+   -0.292 [-0.331, -0.249]  with labels, what is left of them minus with labels, all regions' voxels
+-- whole table: do the lists help the same measures as the trained region codes? correlation over the measures: ordinary 0.44, new 0.43
+-- own table, all readable measures (37): held-out M
+   0.233 [0.183, 0.269]  whole-brain code; seeds 0.238, 0.223, 0.238
+   0.283 [0.239, 0.315]  trained region codes (stage 305); seeds 0.283, 0.281, 0.287
+   0.172 [0.144, 0.190]  plain components, 32 a region (stage 317)
+   0.174 [0.142, 0.196]  ordinary list alone
+   0.082 [0.060, 0.095]  new list alone
+   0.241 [0.199, 0.269]  whole-brain code + ordinary list; seeds 0.243, 0.240, 0.241
+   0.225 [0.181, 0.255]  whole-brain code + new list; seeds 0.226, 0.225, 0.224
+   0.241 [0.199, 0.268]  whole-brain code + control list (other people's scans); seeds 0.243, 0.240, 0.241
+   0.235 [0.188, 0.266]  whole-brain code + ordinary list, 16 pairs; seeds 0.237, 0.232, 0.235
+   0.225 [0.181, 0.255]  whole-brain code + new list, 16 pairs; seeds 0.226, 0.224, 0.226
+   0.241 [0.205, 0.267]  whole-brain code + ordinary list, 64 pairs; seeds 0.243, 0.242, 0.240
+   0.225 [0.184, 0.255]  whole-brain code + new list, 64 pairs; seeds 0.227, 0.226, 0.224
+   0.237 [0.194, 0.264]  whole-brain code + both lists; seeds 0.238, 0.237, 0.236
+   0.232 [0.188, 0.262]  whole-brain code + new list, predictor of 50 components; seeds 0.233, 0.231, 0.232
+   0.219 [0.179, 0.247]  whole-brain code + new list, predictor of 200 components; seeds 0.220, 0.219, 0.219
+   0.240 [0.202, 0.265]  whole-brain code + ordinary list, region in 50 components; seeds 0.242, 0.238, 0.238
+   0.226 [0.183, 0.255]  whole-brain code + new list, region in 50 components; seeds 0.227, 0.224, 0.226
+   0.234 [0.190, 0.265]  whole-brain code + ordinary list, region in 200 components; seeds 0.236, 0.233, 0.233
+   0.224 [0.179, 0.255]  whole-brain code + new list, region in 200 components; seeds 0.225, 0.224, 0.223
+   0.294 [0.244, 0.329]  whole-brain code + trained region codes; seeds 0.296, 0.288, 0.298
+   0.294 [0.248, 0.323]  both codes + ordinary list; seeds 0.295, 0.289, 0.296
+   0.286 [0.238, 0.318]  both codes + new list; seeds 0.288, 0.281, 0.289
+   0.207 [0.177, 0.229]  with labels, all regions' voxels
+   0.068 [0.047, 0.078]  with labels, what is left of them
+   -0.016 [-0.023, -0.008]  whole-brain code + new list minus whole-brain code + ordinary list
+   -0.007 [-0.013, -0.001]  both codes + new list minus both codes + ordinary list
+   -0.000 [-0.000, +0.001]  whole-brain code + control list (other people's scans) minus whole-brain code + ordinary list
+   +0.002 [-0.010, +0.016]  ordinary list alone minus plain components, 32 a region (stage 317)
+   -0.091 [-0.108, -0.076]  new list alone minus ordinary list alone
+   +0.007 [-0.006, +0.020]  whole-brain code + ordinary list minus whole-brain code
+   -0.009 [-0.020, +0.005]  whole-brain code + new list minus whole-brain code
+   +0.061 [+0.050, +0.073]  whole-brain code + trained region codes minus whole-brain code
+   -0.017 [-0.028, -0.006]  whole-brain code + new list minus whole-brain code + ordinary list, 64 pairs
+   -0.005 [-0.012, +0.002]  whole-brain code + both lists minus whole-brain code + ordinary list, 64 pairs
+   -0.010 [-0.018, -0.002]  whole-brain code + new list, 16 pairs minus whole-brain code + ordinary list, 16 pairs
+   -0.016 [-0.026, -0.007]  whole-brain code + new list, 64 pairs minus whole-brain code + ordinary list, 64 pairs
+   -0.009 [-0.016, -0.001]  whole-brain code + new list, predictor of 50 components minus whole-brain code + ordinary list
+   -0.021 [-0.028, -0.015]  whole-brain code + new list, predictor of 200 components minus whole-brain code + ordinary list
+   -0.014 [-0.023, -0.004]  whole-brain code + new list, region in 50 components minus whole-brain code + ordinary list, region in 50 components
+   -0.011 [-0.017, -0.003]  whole-brain code + new list, region in 200 components minus whole-brain code + ordinary list, region in 200 components
+   -0.000 [-0.009, +0.008]  both codes + ordinary list minus whole-brain code + trained region codes
+   -0.008 [-0.015, -0.001]  both codes + new list minus whole-brain code + trained region codes
+   +0.109 [+0.090, +0.129]  trained region codes (stage 305) minus ordinary list alone
+   +0.050 [+0.034, +0.066]  trained region codes (stage 305) minus whole-brain code
+   -0.140 [-0.155, -0.122]  with labels, what is left of them minus with labels, all regions' voxels
+-- own table, deep grey (2): held-out M
+   0.153 [0.075, 0.214]  whole-brain code; seeds 0.153, 0.124, 0.157
+   0.187 [0.129, 0.238]  trained region codes (stage 305); seeds 0.178, 0.187, 0.202
+   0.099 [0.052, 0.136]  plain components, 32 a region (stage 317)
+   0.095 [0.034, 0.143]  ordinary list alone
+   0.035 [0.000, 0.059]  new list alone
+   0.142 [0.081, 0.201]  whole-brain code + ordinary list; seeds 0.146, 0.143, 0.141
+   0.130 [0.073, 0.182]  whole-brain code + new list; seeds 0.130, 0.134, 0.130
+   0.143 [0.081, 0.201]  whole-brain code + control list (other people's scans); seeds 0.147, 0.143, 0.142
+   0.152 [0.084, 0.212]  whole-brain code + ordinary list, 16 pairs; seeds 0.156, 0.145, 0.152
+   0.128 [0.067, 0.182]  whole-brain code + new list, 16 pairs; seeds 0.128, 0.129, 0.128
+   0.141 [0.088, 0.192]  whole-brain code + ordinary list, 64 pairs; seeds 0.144, 0.145, 0.141
+   0.134 [0.079, 0.180]  whole-brain code + new list, 64 pairs; seeds 0.139, 0.133, 0.132
+   0.147 [0.086, 0.200]  whole-brain code + both lists; seeds 0.149, 0.147, 0.147
+   0.141 [0.087, 0.188]  whole-brain code + new list, predictor of 50 components; seeds 0.142, 0.142, 0.140
+   0.125 [0.067, 0.176]  whole-brain code + new list, predictor of 200 components; seeds 0.124, 0.126, 0.125
+   0.139 [0.081, 0.190]  whole-brain code + ordinary list, region in 50 components; seeds 0.141, 0.133, 0.139
+   0.121 [0.066, 0.167]  whole-brain code + new list, region in 50 components; seeds 0.121, 0.123, 0.117
+   0.147 [0.089, 0.202]  whole-brain code + ordinary list, region in 200 components; seeds 0.150, 0.150, 0.147
+   0.138 [0.079, 0.188]  whole-brain code + new list, region in 200 components; seeds 0.138, 0.140, 0.138
+   0.188 [0.124, 0.245]  whole-brain code + trained region codes; seeds 0.184, 0.180, 0.208
+   0.191 [0.128, 0.244]  both codes + ordinary list; seeds 0.182, 0.186, 0.195
+   0.178 [0.117, 0.234]  both codes + new list; seeds 0.175, 0.175, 0.188
+   0.140 [0.082, 0.182]  with labels, all regions' voxels
+   0.052 [0.027, 0.067]  with labels, what is left of them
+   -0.012 [-0.030, +0.006]  whole-brain code + new list minus whole-brain code + ordinary list
+   -0.013 [-0.023, +0.003]  both codes + new list minus both codes + ordinary list
+   +0.000 [-0.001, +0.002]  whole-brain code + control list (other people's scans) minus whole-brain code + ordinary list
+   -0.004 [-0.033, +0.025]  ordinary list alone minus plain components, 32 a region (stage 317)
+   -0.060 [-0.097, -0.021]  new list alone minus ordinary list alone
+   -0.011 [-0.041, +0.029]  whole-brain code + ordinary list minus whole-brain code
+   -0.023 [-0.053, +0.019]  whole-brain code + new list minus whole-brain code
+   +0.035 [+0.012, +0.070]  whole-brain code + trained region codes minus whole-brain code
+   -0.011 [-0.029, +0.005]  whole-brain code + new list minus whole-brain code + ordinary list, 64 pairs
+   +0.006 [-0.011, +0.020]  whole-brain code + both lists minus whole-brain code + ordinary list, 64 pairs
+   -0.024 [-0.046, +0.003]  whole-brain code + new list, 16 pairs minus whole-brain code + ordinary list, 16 pairs
+   -0.007 [-0.024, +0.007]  whole-brain code + new list, 64 pairs minus whole-brain code + ordinary list, 64 pairs
+   -0.001 [-0.020, +0.019]  whole-brain code + new list, predictor of 50 components minus whole-brain code + ordinary list
+   -0.018 [-0.039, +0.003]  whole-brain code + new list, predictor of 200 components minus whole-brain code + ordinary list
+   -0.018 [-0.035, -0.003]  whole-brain code + new list, region in 50 components minus whole-brain code + ordinary list, region in 50 components
+   -0.009 [-0.026, +0.006]  whole-brain code + new list, region in 200 components minus whole-brain code + ordinary list, region in 200 components
+   +0.003 [-0.022, +0.022]  both codes + ordinary list minus whole-brain code + trained region codes
+   -0.010 [-0.031, +0.012]  both codes + new list minus whole-brain code + trained region codes
+   +0.092 [+0.047, +0.138]  trained region codes (stage 305) minus ordinary list alone
+   +0.034 [+0.001, +0.081]  trained region codes (stage 305) minus whole-brain code
+   -0.088 [-0.127, -0.048]  with labels, what is left of them minus with labels, all regions' voxels
+-- own table, ventricles (6): held-out M
+   0.417 [0.270, 0.521]  whole-brain code; seeds 0.419, 0.422, 0.415
+   0.471 [0.332, 0.567]  trained region codes (stage 305); seeds 0.474, 0.460, 0.469
+   0.318 [0.226, 0.385]  plain components, 32 a region (stage 317)
+   0.348 [0.249, 0.423]  ordinary list alone
+   0.216 [0.152, 0.267]  new list alone
+   0.422 [0.311, 0.504]  whole-brain code + ordinary list; seeds 0.426, 0.421, 0.418
+   0.407 [0.288, 0.497]  whole-brain code + new list; seeds 0.412, 0.406, 0.404
+   0.422 [0.312, 0.505]  whole-brain code + control list (other people's scans); seeds 0.427, 0.422, 0.419
+   0.411 [0.282, 0.503]  whole-brain code + ordinary list, 16 pairs; seeds 0.414, 0.412, 0.409
+   0.408 [0.282, 0.497]  whole-brain code + new list, 16 pairs; seeds 0.411, 0.409, 0.405
+   0.424 [0.314, 0.502]  whole-brain code + ordinary list, 64 pairs; seeds 0.426, 0.426, 0.419
+   0.400 [0.270, 0.488]  whole-brain code + new list, 64 pairs; seeds 0.403, 0.400, 0.397
+   0.423 [0.307, 0.506]  whole-brain code + both lists; seeds 0.426, 0.424, 0.419
+   0.409 [0.284, 0.496]  whole-brain code + new list, predictor of 50 components; seeds 0.413, 0.408, 0.404
+   0.402 [0.291, 0.481]  whole-brain code + new list, predictor of 200 components; seeds 0.405, 0.401, 0.400
+   0.417 [0.308, 0.496]  whole-brain code + ordinary list, region in 50 components; seeds 0.420, 0.417, 0.410
+   0.399 [0.275, 0.489]  whole-brain code + new list, region in 50 components; seeds 0.404, 0.397, 0.398
+   0.407 [0.274, 0.498]  whole-brain code + ordinary list, region in 200 components; seeds 0.409, 0.407, 0.401
+   0.405 [0.269, 0.499]  whole-brain code + new list, region in 200 components; seeds 0.408, 0.405, 0.402
+   0.493 [0.351, 0.592]  whole-brain code + trained region codes; seeds 0.496, 0.484, 0.494
+   0.486 [0.362, 0.576]  both codes + ordinary list; seeds 0.489, 0.475, 0.488
+   0.479 [0.344, 0.574]  both codes + new list; seeds 0.484, 0.470, 0.478
+   0.354 [0.248, 0.431]  with labels, all regions' voxels
+   0.165 [0.098, 0.210]  with labels, what is left of them
+   -0.014 [-0.032, +0.004]  whole-brain code + new list minus whole-brain code + ordinary list
+   -0.007 [-0.023, +0.008]  both codes + new list minus both codes + ordinary list
+   +0.001 [-0.000, +0.002]  whole-brain code + control list (other people's scans) minus whole-brain code + ordinary list
+   +0.030 [+0.009, +0.052]  ordinary list alone minus plain components, 32 a region (stage 317)
+   -0.131 [-0.176, -0.088]  new list alone minus ordinary list alone
+   +0.005 [-0.028, +0.042]  whole-brain code + ordinary list minus whole-brain code
+   -0.009 [-0.036, +0.017]  whole-brain code + new list minus whole-brain code
+   +0.076 [+0.054, +0.096]  whole-brain code + trained region codes minus whole-brain code
+   -0.016 [-0.035, +0.002]  whole-brain code + new list minus whole-brain code + ordinary list, 64 pairs
+   -0.001 [-0.011, +0.010]  whole-brain code + both lists minus whole-brain code + ordinary list, 64 pairs
+   -0.003 [-0.021, +0.016]  whole-brain code + new list, 16 pairs minus whole-brain code + ordinary list, 16 pairs
+   -0.023 [-0.044, -0.004]  whole-brain code + new list, 64 pairs minus whole-brain code + ordinary list, 64 pairs
+   -0.012 [-0.031, +0.004]  whole-brain code + new list, predictor of 50 components minus whole-brain code + ordinary list
+   -0.019 [-0.034, -0.006]  whole-brain code + new list, predictor of 200 components minus whole-brain code + ordinary list
+   -0.018 [-0.035, +0.004]  whole-brain code + new list, region in 50 components minus whole-brain code + ordinary list, region in 50 components
+   -0.002 [-0.016, +0.016]  whole-brain code + new list, region in 200 components minus whole-brain code + ordinary list, region in 200 components
+   -0.007 [-0.025, +0.013]  both codes + ordinary list minus whole-brain code + trained region codes
+   -0.014 [-0.029, +0.002]  both codes + new list minus whole-brain code + trained region codes
+   +0.123 [+0.075, +0.169]  trained region codes (stage 305) minus ordinary list alone
+   +0.054 [+0.022, +0.077]  trained region codes (stage 305) minus whole-brain code
+   -0.189 [-0.233, -0.145]  with labels, what is left of them minus with labels, all regions' voxels
+-- own table: do the lists help the same measures as the trained region codes? correlation over the measures: ordinary 0.23, new 0.15
+-- in the 431 people nothing was fitted on, a mean over the regions [lowest, highest region]
+   the rest of the scan predicts 0.24 [0.15, 0.42] of a region's T1 and 0.22 [0.15, 0.36] of its FLAIR (100 components)
+   the rest of the scan predicts -0.00 [-0.00, 0.00] of a region's T1 and -0.00 [-0.00, 0.00] of its FLAIR (100 components, of another person)
+   the rest of the scan predicts 0.23 [0.14, 0.40] of a region's T1 and 0.21 [0.15, 0.35] of its FLAIR (50 components)
+   the rest of the scan predicts 0.23 [0.14, 0.42] of a region's T1 and 0.21 [0.15, 0.35] of its FLAIR (200 components)
+   agreement of the first 32 pairs, ordinary list: 0.71 [0.58, 0.80]; in the training people 0.83 [0.76, 0.88]
+   agreement of the first 32 pairs, new list: 0.62 [0.46, 0.67]; in the training people 0.77 [0.69, 0.80]
+   agreement of the first 32 pairs, control list: 0.71 [0.58, 0.80]; in the training people 0.83 [0.76, 0.88]
+   agreement of the first 32 pairs, new list, predictor of 50 components: 0.64 [0.49, 0.68]; in the training people 0.78 [0.71, 0.82]
+   agreement of the first 32 pairs, new list, predictor of 200 components: 0.60 [0.43, 0.66]; in the training people 0.76 [0.68, 0.80]
+   agreement of the first 32 pairs, ordinary list, region in 50 components: 0.67 [0.51, 0.74]; in the training people 0.73 [0.60, 0.78]
+   agreement of the first 32 pairs, new list, region in 50 components: 0.58 [0.38, 0.63]; in the training people 0.65 [0.51, 0.69]
+   agreement of the first 32 pairs, ordinary list, region in 200 components: 0.70 [0.59, 0.80]; in the training people 0.90 [0.87, 0.94]
+   agreement of the first 32 pairs, new list, region in 200 components: 0.60 [0.45, 0.64]; in the training people 0.87 [0.83, 0.89]
+   overlap, ordinary list: the other 15 regions predict 0.26 [0.15, 0.36] of a region's numbers
+   overlap, new list: the other 15 regions predict 0.04 [0.00, 0.09] of a region's numbers
+   overlap, trained region codes, seed 42: the other 15 regions predict 0.40 [0.29, 0.54] of a region's numbers
+   overlap, trained region codes, seed 1: the other 15 regions predict 0.41 [0.26, 0.48] of a region's numbers
+   overlap, trained region codes, seed 2: the other 15 regions predict 0.42 [0.27, 0.57] of a region's numbers
+   anatomy, ordinary list: FreeSurfer's measures explain 0.04 [0.02, 0.11] of a region's numbers (in the held-out people with measures)
+   anatomy, new list: FreeSurfer's measures explain -0.00 [-0.01, 0.02] of a region's numbers (in the held-out people with measures)
+   anatomy, trained region codes, seed 42: FreeSurfer's measures explain 0.11 [0.07, 0.19] of a region's numbers (in the held-out people with measures)
+   anatomy, trained region codes, seed 1: FreeSurfer's measures explain 0.12 [0.07, 0.21] of a region's numbers (in the held-out people with measures)
+   anatomy, trained region codes, seed 2: FreeSurfer's measures explain 0.12 [0.08, 0.20] of a region's numbers (in the held-out people with measures)

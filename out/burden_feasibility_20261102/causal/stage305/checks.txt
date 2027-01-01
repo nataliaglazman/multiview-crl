@@ -1,0 +1,16 @@
+CHECKED region305.py 502d51356a57 curve305.py cc98a1e1e55e score305.py 36e10d6ab10f job_train.sh aaff09c8bac3 job_score.sh 736501de8ffc geo16.npz f5788588aaa9
+2026-12-22 09:43:44 on the PC, made-up scans and codes only:
+CHECK 305 PASSES region305.py 502d51356a57
+MOCK 305 PASSES
+test_region305.py: 5 tests, OK
+test_score305.py Units: Ran 3 tests in 11.181s, OK
+test_score305.py More: Ran 4 tests in 112.631s, OK
+test_score305.py Same: Ran 4 tests in 103.271s, OK
+CHECKED AGAIN score305.py 2eef42049537 job_score.sh 9405971bd2c8 job_agree.sh dad88d0c0ef0 agree305.py 280a4b67e333 wait305.sh 6b7998662394 wait_agree305.sh 9906fb509aff
+2026-12-22 13:16:35 on the PC, made-up codes only, stage 256's file written by its own writer:
+test_score305.py Units: Ran 3 tests in 10.010s, OK
+test_score305.py More: Ran 4 tests in 164.592s, OK
+test_score305.py Same: Ran 4 tests in 146.236s, OK
+mock_resubmit305.sh: both waiters exit 0; submitted burden-s305-score2, then burden-s305-agree
+CHECKED RESUME score305.py 2eef42049537 resume_score305.py 7b0fb05d71ee job_score.sh 3e2bc2f9a0ce test_resume305.py b38e41b34a03 mock_score305.sh 0b197b480f67
+2026-12-22 14:07:54 on the PC, made-up codes only: plain and stopped four times give the same report; job_score.sh killed twice and started again: MOCK SCORE 305 PASSES

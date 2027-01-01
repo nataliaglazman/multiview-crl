@@ -1,0 +1,65 @@
+Stage 306, set known_con32: 5 autoencoder codes of 32 units a scan (known case: contrastive codes placed as if autoencoders)
+
+Gate T, trained enough: no training reports for this set
+Gate R, the reader copes: passes. Burden read with a contrastive code beside: lowest 0.71
+Gate S, the adjustment copes: passes. Average bias with the true factors added: -0.001
+Gate P, the scorer repeats: passes (largest difference 0.0e+00)
+
+Rule 1, lesion burden's own part, both scans: 0.70, 0.72, 0.73, 0.72, 0.74: HOLDS IT
+Rule 2, average bias, both scans: 0.047 against 0.067, gap -0.020 [-0.033, -0.007]: CAUGHT UP
+Rule 3, one study's error, 250 people: 0.205 against 0.199, ratio 1.03 [0.96, 1.10]: AS EASY
+Rule 4, one scan: T1 0.062 against 0.081, gap -0.019 [-0.034, -0.002] (caught up); FLAIR 0.058 against 0.078, gap -0.020 [-0.035, -0.004] (caught up): THE ONE-SCAN LEAD IS GONE
+
+READING: IT ONLY NEEDED WIDTH
+
+Described, no rule
+  own parts, both scans (better reader, median): brain 0.98, ventricle 0.91, burden 0.72, thickness 0.89, temporal 0.94, left-right 0.95, sulcal 0.87; codes with no own-part direction below .40 (kernel): 5 of 5
+  own parts, T1 (better reader, median): brain 0.98, ventricle 0.88, burden 0.69, thickness 0.84, temporal 0.92, left-right 0.94, sulcal 0.80; codes with no own-part direction below .40 (kernel): 5 of 5
+  own parts, FLAIR (better reader, median): brain 0.98, ventricle 0.85, burden 0.69, thickness 0.86, temporal 0.91, left-right 0.94, sulcal 0.82; codes with no own-part direction below .40 (kernel): 5 of 5
+  one study's error, 1,000 people: 0.134 against 0.145; graph F1, 50 studies: 0.893 against 0.898; spread the other scan's code predicts: 0.94 against 0.98
+  contrastive 32: average bias 0.047, gap -0.020 [-0.033, -0.007]; one study's error 0.205, ratio 1.03; spread the other scan predicts 0.94
+  contrastive 128, simpler network: average bias 0.024, gap -0.043 [-0.054, -0.032]; one study's error 0.182, ratio 0.91; spread the other scan predicts 0.98
+
+Stage 306, set known_pc64: 1 autoencoder codes of 64 units a scan (known case: principal components, one code repeated)
+
+Gate T, trained enough: no training reports for this set
+Gate R, the reader copes: passes. Burden read with a contrastive code beside: lowest 0.68
+Gate S, the adjustment copes: passes. Average bias with the true factors added: -0.003
+Gate P, the scorer repeats: passes (largest difference 0.0e+00)
+
+Rule 1, lesion burden's own part, both scans: 0.49: HOLDS IT
+Rule 2, average bias, both scans: 0.052 against 0.067, gap -0.015 [-0.033, +0.002]: CAUGHT UP
+Rule 3, one study's error, 250 people: 0.284 against 0.199, ratio 1.43 [1.31, 1.55]: HARDER
+Rule 4, one scan: T1 0.113 against 0.081, gap +0.032 [+0.018, +0.046] (still behind); FLAIR 0.080 against 0.078, gap +0.002 [-0.012, +0.016] (caught up): PARTLY
+
+READING: SAME CONTENT, HARDER TO USE
+
+Described, no rule
+  own parts, both scans (better reader, median): brain 0.97, ventricle 0.88, burden 0.49, thickness 0.65, temporal 0.85, left-right 0.93, sulcal 0.81; codes with no own-part direction below .40 (kernel): 1 of 1
+  own parts, T1 (better reader, median): brain 0.98, ventricle 0.88, burden 0.14, thickness 0.63, temporal 0.82, left-right 0.95, sulcal 0.65; codes with no own-part direction below .40 (kernel): 0 of 1
+  own parts, FLAIR (better reader, median): brain 0.96, ventricle 0.77, burden 0.45, thickness 0.58, temporal 0.85, left-right 0.94, sulcal 0.82; codes with no own-part direction below .40 (kernel): 0 of 1
+  one study's error, 1,000 people: 0.180 against 0.145; graph F1, 50 studies: 0.889 against 0.898; spread the other scan's code predicts: 0.34 against 0.98
+  contrastive 32: average bias 0.047, gap -0.020 [-0.033, -0.007]; one study's error 0.205, ratio 1.03; spread the other scan predicts 0.94
+  contrastive 128, simpler network: average bias 0.024, gap -0.043 [-0.054, -0.033]; one study's error 0.182, ratio 0.91; spread the other scan predicts 0.98
+
+Stage 306, set known_ae16: 5 autoencoder codes of 16 units a scan (known case: stage 136's autoencoders)
+
+Gate T, trained enough: no training reports for this set
+Gate R, the reader copes: passes. Burden read with a contrastive code beside: lowest 0.67
+Gate S, the adjustment copes: passes. Average bias with the true factors added: -0.005
+Gate P, the scorer repeats: passes (largest difference 0.0e+00)
+
+Rule 1, lesion burden's own part, both scans: -0.03, -0.02, -0.01, -0.04, -0.02: MISSES IT
+Rule 2, average bias, both scans: 0.116 against 0.067, gap +0.049 [+0.039, +0.060]: STILL BEHIND
+Rule 3, one study's error, 250 people: 0.240 against 0.199, ratio 1.20 [1.13, 1.29]: NOT DECIDED
+Rule 4, one scan: T1 0.167 against 0.081, gap +0.086 [+0.074, +0.099] (still behind); FLAIR 0.159 against 0.078, gap +0.081 [+0.070, +0.092] (still behind): THE LEAD STAYS
+
+READING: NOT A FAIR TEST: this autoencoder did not use its units
+
+Described, no rule
+  own parts, both scans (better reader, median): brain 0.97, ventricle 0.78, burden -0.02, thickness 0.53, temporal 0.77, left-right 0.92, sulcal 0.58; codes with no own-part direction below .40 (kernel): 0 of 5
+  own parts, T1 (better reader, median): brain 0.96, ventricle 0.79, burden -0.02, thickness 0.48, temporal 0.70, left-right 0.91, sulcal 0.17; codes with no own-part direction below .40 (kernel): 0 of 5
+  own parts, FLAIR (better reader, median): brain 0.95, ventricle 0.18, burden -0.02, thickness 0.39, temporal 0.65, left-right 0.90, sulcal 0.54; codes with no own-part direction below .40 (kernel): 0 of 5
+  one study's error, 1,000 people: 0.193 against 0.145; graph F1, 50 studies: 0.797 against 0.898; spread the other scan's code predicts: 0.75 against 0.98
+  contrastive 32: average bias 0.047, gap -0.020 [-0.033, -0.007]; one study's error 0.205, ratio 1.03; spread the other scan predicts 0.94
+  contrastive 128, simpler network: average bias 0.024, gap -0.043 [-0.054, -0.032]; one study's error 0.182, ratio 0.91; spread the other scan predicts 0.98

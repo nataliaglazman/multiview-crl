@@ -1,0 +1,44 @@
+attempt 30's readings again, largest gap 0.0e+00
+own parts at step 20,000 (R2 in 1,000 new people), T1 then FLAIR
+contrastive 512, seed 6: T1: brain 0.98 ventricle 0.91 burden 0.71 spot 0.55 thickness 0.80 temporal 0.93 lr 0.94 sulcal 0.84
+contrastive 512, seed 6: FLAIR: brain 0.97 ventricle 0.87 burden 0.74 spot 0.70 thickness 0.75 temporal 0.93 lr 0.93 sulcal 0.91
+contrastive 512, seed 7: T1: brain 0.98 ventricle 0.91 burden 0.71 spot 0.56 thickness 0.84 temporal 0.93 lr 0.94 sulcal 0.85
+contrastive 512, seed 7: FLAIR: brain 0.97 ventricle 0.88 burden 0.73 spot 0.69 thickness 0.78 temporal 0.93 lr 0.94 sulcal 0.89
+contrastive 512, seed 8: T1: brain 0.98 ventricle 0.91 burden 0.69 spot 0.55 thickness 0.82 temporal 0.92 lr 0.94 sulcal 0.84
+contrastive 512, seed 8: FLAIR: brain 0.97 ventricle 0.87 burden 0.72 spot 0.69 thickness 0.77 temporal 0.91 lr 0.93 sulcal 0.89
+contrastive 128, seed 6: T1: brain 0.96 ventricle 0.89 burden 0.71 spot 0.54 thickness 0.79 temporal 0.92 lr 0.93 sulcal 0.83
+contrastive 128, seed 6: FLAIR: brain 0.96 ventricle 0.85 burden 0.74 spot 0.66 thickness 0.75 temporal 0.92 lr 0.93 sulcal 0.89
+contrastive 128, seed 7: T1: brain 0.97 ventricle 0.89 burden 0.71 spot 0.53 thickness 0.81 temporal 0.92 lr 0.93 sulcal 0.84
+contrastive 128, seed 7: FLAIR: brain 0.96 ventricle 0.84 burden 0.73 spot 0.70 thickness 0.75 temporal 0.92 lr 0.92 sulcal 0.87
+contrastive 128, seed 8: T1: brain 0.97 ventricle 0.89 burden 0.72 spot 0.53 thickness 0.79 temporal 0.92 lr 0.93 sulcal 0.84
+contrastive 128, seed 8: FLAIR: brain 0.96 ventricle 0.85 burden 0.73 spot 0.69 thickness 0.74 temporal 0.92 lr 0.92 sulcal 0.88
+autoencoder 512, turned up, look-alikes, seed 6: T1: brain 0.99 ventricle 0.93 burden 0.58 spot -0.01 thickness 0.84 temporal 0.95 lr 0.96 sulcal 0.81
+autoencoder 512, turned up, look-alikes, seed 6: FLAIR: brain 0.98 ventricle 0.87 burden 0.65 spot -0.01 thickness 0.75 temporal 0.92 lr 0.96 sulcal 0.87
+autoencoder 512, turned up, random, seed 6: T1: brain 0.99 ventricle 0.93 burden 0.59 spot -0.01 thickness 0.84 temporal 0.95 lr 0.96 sulcal 0.81
+autoencoder 512, turned up, random, seed 6: FLAIR: brain 0.97 ventricle 0.84 burden 0.65 spot -0.01 thickness 0.72 temporal 0.91 lr 0.95 sulcal 0.85
+autoencoder 512, as drawn, look-alikes, seed 6: T1: brain 0.99 ventricle 0.92 burden 0.01 spot -0.00 thickness 0.76 temporal 0.90 lr 0.96 sulcal 0.79
+autoencoder 512, as drawn, look-alikes, seed 6: FLAIR: brain 0.98 ventricle 0.85 burden 0.57 spot 0.01 thickness 0.74 temporal 0.89 lr 0.96 sulcal 0.84
+autoencoder 128, turned up, look-alikes, seed 6: T1: brain 0.99 ventricle 0.93 burden 0.57 spot -0.01 thickness 0.84 temporal 0.94 lr 0.96 sulcal 0.78
+autoencoder 128, turned up, look-alikes, seed 6: FLAIR: brain 0.98 ventricle 0.85 burden 0.65 spot -0.01 thickness 0.74 temporal 0.92 lr 0.95 sulcal 0.84
+512 loudest patterns: T1: brain 0.92 ventricle 0.75 burden 0.46 spot 0.46 thickness 0.49 temporal 0.68 lr 0.83 sulcal 0.62
+512 loudest patterns: FLAIR: brain 0.90 ventricle 0.71 burden 0.61 spot 0.71 thickness 0.51 temporal 0.74 lr 0.83 sulcal 0.73
+128 loudest patterns: T1: brain 0.97 ventricle 0.83 burden 0.22 spot -0.00 thickness 0.53 temporal 0.77 lr 0.94 sulcal 0.64
+128 loudest patterns: FLAIR: brain 0.96 ventricle 0.77 burden 0.50 spot -0.00 thickness 0.45 temporal 0.80 lr 0.94 sulcal 0.81
+contrastive 512, seed 6, spot by step: 2k 0.52/0.68 4k 0.55/0.69 6k 0.62/0.73 8k 0.62/0.75 10k 0.63/0.74 12k 0.60/0.74 14k 0.59/0.75 16k 0.59/0.72 18k 0.57/0.71 20k 0.55/0.70; best weaker scan 0.627 at 10,000
+contrastive 512, seed 7, spot by step: 2k 0.53/0.66 4k 0.55/0.70 6k 0.57/0.73 8k 0.60/0.74 10k 0.61/0.74 12k 0.60/0.74 14k 0.58/0.75 16k 0.57/0.72 18k 0.57/0.70 20k 0.56/0.69; best weaker scan 0.612 at 10,000
+contrastive 512, seed 8, spot by step: 2k 0.52/0.69 4k 0.57/0.71 6k 0.59/0.72 8k 0.60/0.74 10k 0.63/0.74 12k 0.61/0.74 14k 0.59/0.73 16k 0.59/0.71 18k 0.58/0.71 20k 0.55/0.69; best weaker scan 0.629 at 10,000
+contrastive 128, seed 6, spot by step: 2k 0.33/0.54 4k 0.44/0.62 6k 0.50/0.67 8k 0.56/0.71 10k 0.60/0.71 12k 0.60/0.69 14k 0.58/0.68 16k 0.58/0.69 18k 0.56/0.66 20k 0.54/0.66; best weaker scan 0.600 at 10,000
+contrastive 128, seed 7, spot by step: 2k 0.42/0.57 4k 0.50/0.65 6k 0.54/0.71 8k 0.57/0.71 10k 0.58/0.73 12k 0.59/0.73 14k 0.56/0.72 16k 0.57/0.70 18k 0.55/0.70 20k 0.53/0.70; best weaker scan 0.586 at 12,000
+contrastive 128, seed 8, spot by step: 2k 0.43/0.59 4k 0.45/0.65 6k 0.53/0.69 8k 0.57/0.69 10k 0.60/0.70 12k 0.60/0.72 14k 0.55/0.71 16k 0.56/0.71 18k 0.54/0.70 20k 0.53/0.69; best weaker scan 0.598 at 10,000
+autoencoder 512, turned up, look-alikes, seed 6, spot by step: 2k -0.01/-0.00 4k -0.01/-0.01 6k -0.01/-0.01 8k -0.01/-0.01 10k -0.01/-0.01 12k -0.01/-0.01 14k -0.01/-0.01 16k -0.01/-0.01 18k -0.01/-0.01 20k -0.01/-0.01; best weaker scan -0.007 at 6,000
+    rebuilding error on people outside training: 0k 0.0525 2k 0.0314 4k 0.0260 6k 0.0231 8k 0.0209 10k 0.0194 12k 0.0187 14k 0.0172 16k 0.0167 18k 0.0164 20k 0.0155; weaker scan from 16,000 to 20,000: -0.001
+autoencoder 512, turned up, random, seed 6, spot by step: 2k -0.01/-0.00 4k -0.01/-0.01 6k -0.01/-0.01 8k -0.01/-0.00 10k -0.01/-0.00 12k -0.01/-0.00 14k -0.01/-0.01 16k -0.01/-0.01 18k -0.01/-0.00 20k -0.01/-0.01; best weaker scan -0.007 at 6,000
+    rebuilding error on people outside training: 0k 0.0525 2k 0.0249 4k 0.0192 6k 0.0172 8k 0.0158 10k 0.0149 12k 0.0144 14k 0.0141 16k 0.0135 18k 0.0132 20k 0.0128; weaker scan from 16,000 to 20,000: -0.000
+autoencoder 512, as drawn, look-alikes, seed 6, spot by step: 2k -0.01/0.01 4k -0.00/0.01 6k -0.00/0.01 8k -0.01/-0.01 10k -0.01/-0.01 12k -0.01/-0.01 14k -0.00/0.00 16k -0.00/0.01 18k -0.00/0.01 20k -0.00/0.01; best weaker scan -0.002 at 6,000
+    rebuilding error on people outside training: 0k 0.1133 2k 0.0133 4k 0.0097 6k 0.0065 8k 0.0060 10k 0.0064 12k 0.0050 14k 0.0040 16k 0.0039 18k 0.0036 20k 0.0034; weaker scan from 16,000 to 20,000: +0.000
+autoencoder 128, turned up, look-alikes, seed 6, spot by step: 2k -0.02/0.00 4k -0.01/-0.00 6k -0.01/-0.00 8k -0.01/-0.00 10k -0.01/-0.00 12k -0.01/-0.01 14k -0.01/-0.01 16k -0.01/-0.01 18k -0.01/-0.01 20k -0.01/-0.01; best weaker scan -0.008 at 18,000
+    rebuilding error on people outside training: 0k 0.0533 2k 0.0325 4k 0.0262 6k 0.0233 8k 0.0211 10k 0.0200 12k 0.0193 14k 0.0177 16k 0.0176 18k 0.0167 20k 0.0162; weaker scan from 16,000 to 20,000: -0.003
+kinds of autoencoder with 512 numbers, seed 6, weaker scan: turned up, look-alikes -0.011; turned up, random -0.009; as drawn, look-alikes -0.004; best so far of 3 of 3: as drawn, look-alikes
+batches for the autoencoder with 128 numbers (rule 9): look-alikes (-0.009 random, -0.011 look-alikes)
+Q512, seed 6: contrastive 0.547, autoencoder 512, as drawn, look-alikes -0.004: lead +0.551 [+0.507, +0.594], over the autoencoder's best step +0.549; seven other factors: contrastive 0.871, autoencoder 0.796; GATE (seed 6, .15): GOES ON
+Q128, seed 6: contrastive 0.537, autoencoder 128, turned up, look-alikes -0.011: lead +0.548 [+0.501, +0.594], over the autoencoder's best step +0.545; seven other factors: contrastive 0.862, autoencoder 0.853; GATE (seed 6, .15): GOES ON

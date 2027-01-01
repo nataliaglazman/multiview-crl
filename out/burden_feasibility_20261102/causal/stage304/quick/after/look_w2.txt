@@ -1,0 +1,8 @@
+lesion load: visibility 0.629, the 3. most visible of 192; read at 512 units by the contrastive code 0.645, the 5. best read
+contrastive 256: change from 512 units, faintest third -0.004, middle +0.001, most visible +0.002; rank correlation of visibility and change +0.23
+contrastive 128: change from 512 units, faintest third +0.007, middle +0.001, most visible -0.005; rank correlation of visibility and change -0.19
+autoencoder 256: change from 512 units, faintest third -0.011, middle -0.017, most visible -0.014; rank correlation of visibility and change -0.08
+autoencoder 128: change from 512 units, faintest third -0.015, middle -0.017, most visible -0.013; rank correlation of visibility and change -0.01
+512 units: rank correlation of visibility and what is read, contrastive 0.87, autoencoder 0.89; unread share of lesion load 0.355 / 0.415, cost rule at a price of .65: 0.23 / 0.27
+256 units: rank correlation of visibility and what is read, contrastive 0.88, autoencoder 0.90; unread share of lesion load 0.426 / 0.417, cost rule at a price of .65: 0.28 / 0.27
+128 units: rank correlation of visibility and what is read, contrastive 0.88, autoencoder 0.91; unread share of lesion load 0.458 / 0.423, cost rule at a price of .65: 0.30 / 0.27

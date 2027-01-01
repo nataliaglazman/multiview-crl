@@ -1,0 +1,11 @@
+182 measures; mean lead 0.110; ahead in 178
+one scan all 182 rho 0.17 [-0.05, 0.31] | lead smallest third 0.102, largest third 0.122 | R2 contrastive small 0.31 large 0.36 | rho(size,R2 con) 0.25, (size,R2 ae) 0.21
+one scan Cortex, volume 55 rho 0.35 [0.09, 0.49] | lead smallest third 0.098, largest third 0.133 | R2 contrastive small 0.27 large 0.37 | rho(size,R2 con) 0.65, (size,R2 ae) 0.55
+one scan Cortex, surface area 59 rho 0.05 [-0.17, 0.31] | lead smallest third 0.099, largest third 0.111 | R2 contrastive small 0.27 large 0.34 | rho(size,R2 con) 0.43, (size,R2 ae) 0.48
+one scan Cortex, thickness 33 rho 0.44 [0.02, 0.65] | lead smallest third 0.066, largest third 0.113 | R2 contrastive small 0.19 large 0.27 | rho(size,R2 con) 0.44, (size,R2 ae) 0.25
+one scan Below the cortex 35 rho 0.33 [-0.03, 0.48] | lead smallest third 0.107, largest third 0.134 | R2 contrastive small 0.39 large 0.53 | rho(size,R2 con) 0.33, (size,R2 ae) 0.14
+all 192 (stage 328 saved .0734 for R1 - P1; stage 330 has .342 for F16): first 0.3417, second 0.2306, lead 0.1111
+Cortex, volume lead with readability 0.35; lead with size at equal readability 0.18
+Cortex, surface area lead with readability 0.16; lead with size at equal readability -0.03
+Cortex, thickness lead with readability 0.34; lead with size at equal readability 0.37
+Below the cortex lead with readability 0.14; lead with size at equal readability 0.31

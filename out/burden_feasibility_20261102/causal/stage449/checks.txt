@@ -1,0 +1,7 @@
+people with a usable scan 2607; with a pair 1336; each once: True; first visit not the earliest usable scan for 0
+gap: smallest 2.00, median 2.10 years; all at least 730 days: True; field strength {'1.5T': 532, '3T': 804}, version {'7.2.0': 1334, '7.4.1': 2}
+tests at both visits (ADAS13, MMSE, CDR-SB, FAQ, RAVLT): [1307, 1331, 1302, 1306, 1318] | with a last visit after four years or more: 645 (median gap 6.08)
+{'without memory problems at the first visit': 581, 'mild memory problems at the first visit': 635, 'clear memory problems at the first visit': 116, 'same scanner at both visits': 651} | scanner known at both visits: 796
+the paper's people: 982, their scan found here 982; largest difference over 253 measures 6.8e-01 standard deviations
+in both: 299 people, 134 of them with the same scan as first visit; largest difference there 1.7e-01
+CHECKS FAIL

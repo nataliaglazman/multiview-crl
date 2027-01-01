@@ -1,0 +1,8 @@
+Stage 326, a preview on s326a40, codes at 50,000 steps (own-part R2, lower of T1 and FLAIR; held: 0.4 or more). No rule is read.
+                                        brain ventricle    burden      spot thickness  temporal        lr    sulcal   (median of the codes, how many hold it)
+  pair                               0.98 (5)  0.94 (5)  0.58 (5)  0.56 (4)  0.90 (5)  0.16 (0)  0.96 (5)  0.47 (5)   all eight held in 0 of 5; the spot: 0.67 0.56 0.53 0.63 0.19
+  whole brain and pair               0.99 (5)  0.95 (5)  0.73 (5)  0.56 (4)  0.92 (5)  0.95 (5)  0.95 (5)  0.80 (5)   all eight held in 4 of 5; the spot: 0.64 0.56 0.53 0.63 0.19
+  sixteen                            0.99 (5)  0.94 (5)  0.70 (5)  0.53 (4)  0.91 (5)  0.94 (5)  0.96 (5)  0.85 (5)   all eight held in 4 of 5; the spot: 0.65 0.53 0.53 0.62 0.27
+  whole brain and sixteen            0.99 (5)  0.95 (5)  0.73 (5)  0.55 (4)  0.93 (5)  0.96 (5)  0.96 (5)  0.87 (5)   all eight held in 4 of 5; the spot: 0.65 0.55 0.55 0.63 0.30
+  ten whole-brain networks, alike    0.99 (1)  0.94 (1)  0.75 (1) -0.01 (0)  0.92 (1)  0.96 (1)  0.95 (1)  0.82 (1)   all eight held in 0 of 1; the spot: -0.01
+  ten whole-brain networks, random   0.97 (1)  0.93 (1)  0.72 (1) -0.01 (0)  0.89 (1)  0.95 (1)  0.94 (1)  0.80 (1)   all eight held in 0 of 1; the spot: -0.01

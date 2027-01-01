@@ -1,0 +1,34 @@
+stage 300: the regional code with E's network in every parcel (rules: NOTES.md, 21 Dec 18:49) — EARLY READ, seed 166 only: described, no rule is read
+gate G (the reader): passes (largest gap 2.6e-13)
+gate M (the banks): passes
+gate W (the code and the commands): passes
+gate T: passes; L: passes
+   training InfoNCE at step 20,000: 3.07–4.69 over 14 runs
+gate X (rows): passes
+ER s166: complete (kernel last value / pair, T1 0.66 / 0.66, FLAIR 0.68 / 0.68); linear not complete
+   described, own parts, weaker view, medians over seeds (ER: 166):
+     code                       brain ventricle    burden thickness  temporal        lr    sulcal   complete (kernel, linear)
+     ER                         0.984     0.853     0.676     0.900     0.932     0.960     0.827   1 and 0 of 1
+     E10                        0.986     0.930     0.644     0.860     0.949     0.955     0.888   10 and 8 of 10
+     G128                       0.987     0.926     0.690     0.886     0.954     0.952     0.904   5 and 5 of 5
+     R                          0.989     0.861     0.242     0.942     0.949     0.965     0.858   1 and 1 of 5
+     swapped (stage 293)        0.989     0.826     0.646     0.942     0.951     0.964     0.851   5 and 1 of 5
+     ER untrained               0.962     0.733    -0.074     0.560     0.688     0.927     0.506   0 and 0 of 1
+     ER minus the swapped code: brain -0.005 ventricle +0.028 burden +0.029 thickness -0.043 temporal -0.020 lr -0.005 sulcal -0.024
+   described, each parcel's block, own parts, lower view, medians over seeds; extra (out in step A, in here) and missing (in in step A, out here) entries over the seeds:
+     g00: brain +0.61 ventricle -0.01 burden -0.02 thickness +0.68 temporal -0.01 lr +0.94 sulcal +0.47 | extra none, missing {'temporal': 1}
+     g01: brain +0.53 ventricle -0.01 burden -0.01 thickness +0.45 temporal -0.02 lr +0.93 sulcal +0.55 | extra none, missing none
+     g02: brain +0.33 ventricle -0.01 burden -0.02 thickness +0.43 temporal -0.02 lr +0.50 sulcal +0.48 | extra none, missing none
+     g03: brain +0.41 ventricle -0.01 burden -0.02 thickness +0.30 temporal +0.68 lr +0.91 sulcal +0.59 | extra none, missing none
+     g04: brain +0.58 ventricle -0.00 burden -0.01 thickness +0.53 temporal -0.02 lr +0.89 sulcal +0.53 | extra none, missing none
+     g05: brain +0.51 ventricle +0.01 burden -0.02 thickness +0.33 temporal -0.02 lr +0.95 sulcal +0.56 | extra none, missing none
+     g06: brain +0.50 ventricle -0.01 burden -0.02 thickness +0.52 temporal +0.82 lr +0.93 sulcal +0.72 | extra none, missing none
+     g07: brain +0.60 ventricle -0.01 burden -0.01 thickness +0.54 temporal -0.02 lr +0.90 sulcal +0.56 | extra none, missing none
+     g08: brain +0.54 ventricle -0.02 burden -0.01 thickness +0.50 temporal -0.02 lr +0.93 sulcal +0.50 | extra none, missing none
+     g09 (stage 293): brain +0.28 ventricle +0.45 burden +0.34 thickness -0.00 temporal -0.01 lr +0.09 sulcal -0.02 | extra none, missing none
+     g10 (stage 293): brain +0.46 ventricle +0.06 burden +0.43 thickness +0.32 temporal -0.03 lr +0.90 sulcal +0.49 | extra none, missing none
+     g11: brain +0.55 ventricle -0.02 burden -0.02 thickness +0.60 temporal +0.84 lr +0.94 sulcal +0.74 | extra none, missing none
+     g12: brain +0.28 ventricle -0.01 burden -0.02 thickness +0.50 temporal +0.73 lr +0.49 sulcal +0.61 | extra none, missing none
+     g13: brain +0.60 ventricle -0.00 burden -0.02 thickness +0.56 temporal -0.02 lr +0.93 sulcal +0.54 | extra none, missing none
+     g14: brain +0.35 ventricle -0.00 burden -0.02 thickness +0.30 temporal +0.79 lr +0.87 sulcal +0.62 | extra none, missing none
+     g15: brain +0.25 ventricle -0.01 burden -0.03 thickness +0.47 temporal +0.81 lr +0.51 sulcal +0.61 | extra none, missing none

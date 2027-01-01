@@ -1,0 +1,43 @@
+Six factors drive treatment and outcome; both scans; 19 random-place codes against 15 fixed-place codes; 100 studies
+  brain      own part fixed 0.98, random 0.97; lower by +0.017 [+0.016, +0.019]
+  ventricle  own part fixed 0.90, random 0.71; lower by +0.186 [+0.159, +0.213]  HELD LESS
+  burden     own part fixed 0.68, random 0.44; lower by +0.242 [+0.221, +0.262]  (not in the rule)
+  thickness  own part fixed 0.87, random 0.64; lower by +0.232 [+0.214, +0.250]  HELD LESS
+  temporal   own part fixed 0.93, random 0.85; lower by +0.085 [+0.076, +0.094]
+  lr         own part fixed 0.94, random 0.89; lower by +0.046 [+0.030, +0.061]
+  sulcal     own part fixed 0.86, random 0.41; lower by +0.444 [+0.399, +0.485]  HELD LESS
+R1: several: ventricle, thickness, sulcal
+R2: bias random 0.114, fixed 0.053; G = +0.061 [+0.050, +0.073]: passes
+R3: price 0.621, unread share random 0.161, fixed 0.051; predicted +0.068 [+0.059, +0.077]; observed minus predicted -0.007 [-0.015, +0.001]: passes
+R4: with ventricle, thickness, sulcal given, bias random 0.031, fixed 0.023; G = +0.008 [+0.000, +0.015]: passes
+Verdict: THE SHORTCUT COSTS, AND THE RULE PRICES IT (several)
+
+Described. Controls: six factors, nothing 0.621, true factors +0.001; seven factors, nothing 0.619, true -0.003
+  six factors  random place                  19 codes: bias 0.114 (codes 0.096 to 0.132); price x unread share 0.100; one study's error 0.149
+  six factors  fixed place                   15 codes: bias 0.053 (codes 0.041 to 0.076); price x unread share 0.032; one study's error 0.097
+  six factors  fixed place, 12 and 16 units  11 codes: bias 0.064 (codes 0.045 to 0.098); price x unread share 0.039; one study's error 0.109
+  all seven    random place                  19 codes: bias 0.123 (codes 0.104 to 0.142); price x unread share 0.113; one study's error 0.163
+  all seven    fixed place                   15 codes: bias 0.058 (codes 0.043 to 0.082); price x unread share 0.038; one study's error 0.106
+  one scan, T1    six factors  (20 studies): bias random 0.125, fixed 0.058; difference +0.067
+  one scan, T1    all seven    (20 studies): bias random 0.164, fixed 0.079; difference +0.085
+  one scan, FLAIR six factors  (20 studies): bias random 0.123, fixed 0.055; difference +0.068
+  one scan, FLAIR all seven    (20 studies): bias random 0.163, fixed 0.077; difference +0.087
+  one factor at a time (20 studies): bias random / fixed, difference, and the difference the rule predicts
+    brain      +0.007 / -0.009, +0.016; rule +0.009 (price 0.599, unread 0.03 / 0.01); true factor -0.015
+    ventricle  +0.069 / +0.027, +0.042; rule +0.044 (price 0.607, unread 0.10 / 0.03); true factor -0.005
+    burden     +0.109 / +0.053, +0.055; rule +0.055 (price 0.600, unread 0.18 / 0.08); true factor -0.014
+    thickness  +0.051 / +0.022, +0.030; rule +0.026 (price 0.643, unread 0.07 / 0.03); true factor +0.007
+    temporal   +0.035 / +0.026, +0.009; rule +0.023 (price 0.584, unread 0.08 / 0.04); true factor +0.001
+    lr         +0.075 / +0.077, -0.002; rule +0.024 (price 0.611, unread 0.10 / 0.06); true factor -0.010
+    sulcal     +0.312 / +0.062, +0.249; rule +0.225 (price 0.618, unread 0.46 / 0.09); true factor -0.023
+  own parts, T1    brain 0.98 > 0.97  ventricle 0.88 > 0.69  burden 0.65 > 0.42  thickness 0.84 > 0.61  temporal 0.91 > 0.82  lr 0.92 > 0.88  sulcal 0.79 > 0.36 | complete (weakest at .40 or more): fixed 15 of 15, random 0 of 19, wider 11 of 11
+  own parts, FLAIR brain 0.98 > 0.97  ventricle 0.83 > 0.67  burden 0.65 > 0.41  thickness 0.84 > 0.62  temporal 0.90 > 0.83  lr 0.93 > 0.88  sulcal 0.83 > 0.38 | complete (weakest at .40 or more): fixed 15 of 15, random 0 of 19, wider 11 of 11
+  own parts, both  brain 0.98 > 0.97  ventricle 0.90 > 0.71  burden 0.68 > 0.44  thickness 0.87 > 0.64  temporal 0.93 > 0.85  lr 0.94 > 0.89  sulcal 0.86 > 0.41 | complete (weakest at .40 or more): fixed 15 of 15, random 1 of 19, wider 11 of 11
+  people matched across scans, random: 0.972 (0.890 to 0.990)
+  people matched across scans, fixed: 0.688 (0.345 to 0.839)
+  people matched across scans, wider: 0.685 (0.512 to 0.833)
+  random place, 12 units, 3 codes: bias 0.131; sulcal 0.32, thickness 0.63, ventricle 0.70
+  random place, 13 units, 10 codes: bias 0.112; sulcal 0.43, thickness 0.64, ventricle 0.69
+  random place, 14 units, 3 codes: bias 0.112; sulcal 0.39, thickness 0.67, ventricle 0.73
+  random place, 16 units, 3 codes: bias 0.109; sulcal 0.47, thickness 0.64, ventricle 0.78
+  over the 34 codes, bias against unread share: correlation 0.98

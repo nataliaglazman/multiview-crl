@@ -1,0 +1,7 @@
+DA: +0.0087 [+0.0054, +0.0122]
+DC: +0.0064 [+0.0036, +0.0090]
+BA: +0.0073 [+0.0038, +0.0105]
+CA: +0.0022 [-0.0007, +0.0052]
+words: {'1': 'NOT MORE', '2': 'ADDS', 'what follows': 'A 1 MM COPY WOULD KNOW NO MORE'}
+largest distance, one value 3.1e-04, differences 1.3e-04
+RECOUNT AGREES

@@ -1,0 +1,48 @@
+CHECKS: stage 336's no-mapping scores repeat, largest miss 0.000000 (allowed 0.002); 192 measures; share kept with shuffled pairs R1 -0.05, P1t -0.06, P1 -0.08: PASS
+OLD RUNS, ALREADY SEEN: described, not a test.
+Share of the same-scan score kept (middle run) [95% interval] | R2
+  R1: same scan type R2 0.296
+        0 pairs:  0.976 [0.965, 0.986] | 0.286 | runs 0.988, 0.976, 0.968 | {'none': 6}
+       25 pairs:  0.976 [0.965, 0.986] | 0.286 | runs 0.988, 0.976, 0.968 | {'none': 120}
+       50 pairs:  0.976 [0.965, 0.986] | 0.286 | runs 0.988, 0.976, 0.968 | {'none': 120}
+      100 pairs:  0.976 [0.965, 0.986] | 0.286 | runs 0.988, 0.976, 0.968 | {'none': 120}
+      200 pairs:  0.976 [0.965, 0.986] | 0.286 | runs 0.988, 0.976, 0.968 | {'none': 120}
+      400 pairs:  0.976 [0.965, 0.986] | 0.286 | runs 0.988, 0.976, 0.968 | {'none': 120}
+      710 pairs:  0.976 [0.965, 0.986] | 0.286 | runs 0.988, 0.976, 0.968 | {'none': 120}
+     1121 pairs:  0.976 [0.965, 0.986] | 0.286 | runs 0.988, 0.976, 0.968 | {'none': 6}
+  P1t: same scan type R2 0.248
+        0 pairs: -0.199 [-0.318, -0.163] | -0.050 | runs -0.199, -0.190, -0.344 | {'none': 6}
+       25 pairs:  0.341 [0.244, 0.390] | 0.084 | runs 0.312, 0.351, 0.341 | {'units': 20, 'patterns16': 7, 'patterns32': 33, 'patterns64': 29, 'patterns8': 6, 'patterns64 spread': 12, 'patterns16 spread': 3, 'patterns32 spread': 9, 'patterns8 spread': 1}
+       50 pairs:  0.484 [0.406, 0.534] | 0.121 | runs 0.481, 0.484, 0.509 | {'units': 51, 'patterns64 spread': 30, 'patterns64': 20, 'patterns32 spread': 5, 'units spread': 9, 'patterns32': 5}
+      100 pairs:  0.671 [0.606, 0.706] | 0.165 | runs 0.646, 0.671, 0.674 | {'patterns64': 19, 'units': 43, 'units spread': 52, 'patterns32': 1, 'patterns64 spread': 5}
+      200 pairs:  0.774 [0.712, 0.814] | 0.194 | runs 0.770, 0.774, 0.786 | {'units': 21, 'units spread': 99}
+      400 pairs:  0.873 [0.795, 0.917] | 0.216 | runs 0.873, 0.854, 0.873 | {'units spread': 116, 'units': 4}
+      710 pairs:  0.922 [0.853, 0.968] | 0.228 | runs 0.928, 0.904, 0.922 | {'units spread': 120}
+     1121 pairs:  0.952 [0.890, 0.996] | 0.236 | runs 0.961, 0.935, 0.952 | {'units spread': 6}
+  P1: same scan type R2 0.227
+        0 pairs: -1.903 [-2.576, -1.602] | -0.432 | runs -1.903, -4.255, -0.641 | {'none': 6}
+       25 pairs:  0.406 [0.303, 0.458] | 0.089 | runs 0.394, 0.415, 0.406 | {'patterns64': 40, 'patterns32': 24, 'units': 28, 'patterns8': 8, 'patterns16': 8, 'patterns64 spread': 6, 'patterns32 spread': 3, 'patterns8 spread': 2, 'units spread': 1}
+       50 pairs:  0.539 [0.454, 0.586] | 0.122 | runs 0.539, 0.521, 0.559 | {'patterns64': 44, 'patterns32 spread': 2, 'patterns64 spread': 16, 'patterns32': 12, 'units': 37, 'units spread': 8, 'patterns8': 1}
+      100 pairs:  0.680 [0.621, 0.725] | 0.154 | runs 0.678, 0.680, 0.709 | {'patterns64': 43, 'units': 62, 'units spread': 10, 'patterns32': 2, 'patterns64 spread': 3}
+      200 pairs:  0.783 [0.733, 0.816] | 0.178 | runs 0.783, 0.775, 0.799 | {'units': 61, 'patterns64': 16, 'units spread': 43}
+      400 pairs:  0.857 [0.814, 0.885] | 0.194 | runs 0.857, 0.850, 0.864 | {'units': 52, 'units spread': 65, 'patterns64': 3}
+      710 pairs:  0.898 [0.863, 0.927] | 0.204 | runs 0.897, 0.907, 0.898 | {'units': 36, 'units spread': 84}
+     1121 pairs:  0.932 [0.900, 0.960] | 0.212 | runs 0.932, 0.940, 0.923 | {'units': 2, 'units spread': 4}
+R1 with no pairs against P1t: caught up at 710 -> Contrastive saves collecting 710 extra pairs, or the mapping step
+        0 pairs: share gap +1.174 [+1.139, +1.292], run pairs +1.158 to +1.332, counts: True
+       25 pairs: share gap +0.634 [+0.589, +0.729], run pairs +0.618 to +0.676, counts: True
+       50 pairs: share gap +0.492 [+0.446, +0.568], run pairs +0.460 to +0.507, counts: True
+      100 pairs: share gap +0.304 [+0.274, +0.364], run pairs +0.295 to +0.342, counts: True
+      200 pairs: share gap +0.202 [+0.162, +0.264], run pairs +0.183 to +0.218, counts: True
+      400 pairs: share gap +0.103 [+0.058, +0.180], run pairs +0.095 to +0.134, counts: True
+      710 pairs: share gap +0.054 [+0.008, +0.122], run pairs +0.040 to +0.084, counts: False
+     1121 pairs: share gap +0.024 [-0.020, +0.085], run pairs +0.007 to +0.053, counts: False
+R1 with no pairs against P1: caught up at 710 -> Contrastive saves collecting 710 extra pairs, or the mapping step
+        0 pairs: share gap +2.879 [+2.575, +3.547], run pairs +1.610 to +5.243, counts: True
+       25 pairs: share gap +0.570 [+0.521, +0.668], run pairs +0.553 to +0.594, counts: True
+       50 pairs: share gap +0.436 [+0.393, +0.519], run pairs +0.409 to +0.468, counts: True
+      100 pairs: share gap +0.296 [+0.254, +0.350], run pairs +0.259 to +0.310, counts: True
+      200 pairs: share gap +0.192 [+0.162, +0.239], run pairs +0.170 to +0.213, counts: True
+      400 pairs: share gap +0.119 [+0.092, +0.160], run pairs +0.105 to +0.138, counts: True
+      710 pairs: share gap +0.077 [+0.049, +0.111], run pairs +0.062 to +0.091, counts: False
+     1121 pairs: share gap +0.044 [+0.015, +0.073], run pairs +0.028 to +0.065, counts: False

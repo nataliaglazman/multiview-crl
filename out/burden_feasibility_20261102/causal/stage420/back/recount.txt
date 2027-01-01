@@ -1,0 +1,3 @@
+1, the pairing: 415 minus own-scan answers [-0.0102, -0.0183, -0.0012] CAN'T TELL
+2, the edge: 415 minus autoencoder with own-scan matches [0.0095, -0.0016, 0.021] THE EDGE DOES NOT STAND
+COUNTED AGAIN: agrees (largest distance 1.1e-16)

@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 914" width="680" height="914" role="img" aria-label="Technical diagram of the shared detail network: two separate 3D encoders, InfoNCE between their z-scored codes of 512 numbers, and for each scan a linear layer that predicts 256 fixed target numbers (seven filter maps, z-score, principal components, ridge regression to the other scan's components). Loss: InfoNCE plus 4 times the two mean squared errors."><style>:root{--surface-1:#FAFAF8;--border:#D3D1C7}text{font-family:'Liberation Sans',Arial,Helvetica,sans-serif}.t,.th{font-size:14px;fill:#222220}.th{font-weight:600}.ts{font-size:12px;fill:#55544F}.arr{fill:none;stroke:#5F5E5A;stroke-width:1.5px}rect.c-blue,.c-blue>rect{fill:#E6F1FB;stroke:#185FA5}.c-blue>text{fill:#0C447C}rect.c-amber,.c-amber>rect{fill:#FAEEDA;stroke:#854F0B}.c-amber>text{fill:#633806}rect.c-purple,.c-purple>rect{fill:#EEEDFE;stroke:#534AB7}.c-purple>text{fill:#3C3489}rect.c-green,.c-green>rect{fill:#EAF3DE;stroke:#3B6D11}.c-green>text{fill:#27500A}rect.c-gray,.c-gray>rect{fill:#F1EFE8;stroke:#5F5E5A}.c-gray>text{fill:#444441}rect.c-coral,.c-coral>rect{fill:#FAECE7;stroke:#993C1D}.c-coral>text{fill:#712B13}.c{text-anchor:middle}.m,.r{font-family:'Latin Modern Roman','LM Roman 10','Latin Modern Math','STIX Two Text',Cambria,'Times New Roman',serif;font-size:1.18em}.m{font-style:italic}.s{font-size:.85em}.b{font-weight:600}.big{font-size:17px}</style><rect width="680" height="914" fill="#ffffff"/>
+<defs><marker id="tip" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
+<g id="A" stroke="currentColor" stroke-linejoin="round"><path fill="currentColor" fill-opacity=".14" vector-effect="non-scaling-stroke" stroke-width="1.4" d="M15.2 0L14.6 2.1L14.6 4.1L14.1 6.1L13.6 8.2L12.6 10L11.2 11.2L10.3 13.2L9.2 14.8L7.4 15.4L5.9 16.3L4.3 17.3L2.6 17.7L.8 17.2L-.8 16.7L-2.5 17.3L-4.4 17.8L-6 16.6L-7.3 15.2L-9 14.5L-10.4 13.2L-11.6 11.6L-12.5 9.9L-13.1 7.9L-14.3 6.2L-15 4.3L-14.5 2L-14.8 0L-15.2 -2.1L-14.6 -4.2L-14.1 -6.2L-13.2 -8L-12.4 -9.8L-11.8 -11.9L-10.2 -13L-8.7 -14L-7.6 -15.8L-6 -16.7L-4.3 -17.1L-2.6 -17.6L-.8 -16.8L.8 -17.3L2.6 -17.9L4.2 -16.7L5.9 -16.5L7.7 -16L8.9 -14.4L10.2 -13L11.4 -11.5L12.5 -9.9L13.7 -8.3L13.9 -6.1L14.2 -4L15.3 -2.1Z"/><path fill="none" vector-effect="non-scaling-stroke" d="M0-16.6V-9M0 9V16.6"/><path fill="none" d="M-3.8-5Q-1.4-1-4.6 4M3.8-5Q1.4-1 4.6 4" stroke-width="2.2" stroke-linecap="round"/></g></defs>
+<rect x="12" y="14" width="656" height="316" rx="12" style="fill:var(--surface-1);stroke:var(--border)"/>
+<text class="th" x="28" y="41">Two encoders and the usual InfoNCE</text>
+<text class="ts" x="28" y="59">one batch: 32 people; their T1 and FLAIR scans are moved separately</text>
+<rect class="c-blue" x="440" y="31" width="12" height="12" rx="3"/>
+<rect class="c-amber" x="455" y="31" width="12" height="12" rx="3"/>
+<rect class="c-purple" x="470" y="31" width="12" height="12" rx="3"/>
+<text class="ts" x="487" y="41">trained</text>
+<rect class="c-gray" x="545" y="31" width="12" height="12" rx="3" style="stroke-dasharray:3 2"/>
+<text class="ts" x="562" y="41">fixed</text>
+<rect class="c-coral" x="608" y="31" width="12" height="12" rx="3"/>
+<text class="ts" x="625" y="41">loss</text>
+<use href="#A" transform="translate(46 134)scale(1.2)" color="#378ADD"/>
+<text class="t c" x="46" y="172"><tspan class="m">x</tspan><tspan class="r s" dy="3.5">T1</tspan></text>
+<path class="arr" d="M70 134H127" marker-end="url(#tip)"/>
+<text class="ts c" x="97" y="126">move</text>
+<text class="ts c" x="98" y="151">±3 mm, ±3°</text>
+<g class="c-blue"><rect x="138.5" y="104" width="5" height="60" rx="2"/><rect x="162" y="110" width="8" height="48" rx="2"/><rect x="186" y="115.5" width="12" height="37" rx="2"/><rect x="213" y="120" width="16" height="28" rx="2"/><rect x="244" y="124" width="16" height="20" rx="2"/></g>
+<path class="arr" d="M265 134H302" marker-end="url(#tip)"/>
+<text class="ts c" x="283" y="126">linear</text>
+<path d="M307 106h14v56h-14zM307 113h14M307 120h14M307 127h14M307 134h14M307 141h14M307 148h14M307 155h14" fill="#378ADD" fill-opacity=".25" stroke="#378ADD"/>
+<text class="t c" x="314" y="179"><tspan class="m">z</tspan><tspan class="r s" dy="3.5">T1</tspan></text>
+<path class="arr" d="M326 134H386" marker-end="url(#tip)"/>
+<text class="ts c" x="356" y="126">z-score</text>
+<text class="ts c" x="356" y="151">over batch</text>
+<path d="M391 106h14v56h-14zM391 113h14M391 120h14M391 127h14M391 134h14M391 141h14M391 148h14M391 155h14" fill="#378ADD" fill-opacity=".25" stroke="#378ADD"/>
+<text class="t c" x="398" y="179"><tspan class="m">ẑ</tspan><tspan class="r s" dy="3.5">T1</tspan></text>
+<use href="#A" transform="translate(46 226)scale(1.2)" color="#BA7517"/>
+<text class="t c" x="46" y="264"><tspan class="m">x</tspan><tspan class="r s" dy="3.5">FLAIR</tspan></text>
+<path class="arr" d="M70 226H127" marker-end="url(#tip)"/>
+<text class="ts c" x="97" y="218">move</text>
+<text class="ts c" x="98" y="243">±3 mm, ±3°</text>
+<g class="c-amber"><rect x="138.5" y="196" width="5" height="60" rx="2"/><rect x="162" y="202" width="8" height="48" rx="2"/><rect x="186" y="207.5" width="12" height="37" rx="2"/><rect x="213" y="212" width="16" height="28" rx="2"/><rect x="244" y="216" width="16" height="20" rx="2"/></g>
+<path class="arr" d="M265 226H302" marker-end="url(#tip)"/>
+<text class="ts c" x="283" y="218">linear</text>
+<path d="M307 198h14v56h-14zM307 205h14M307 212h14M307 219h14M307 226h14M307 233h14M307 240h14M307 247h14" fill="#BA7517" fill-opacity=".25" stroke="#BA7517"/>
+<text class="t c" x="314" y="271"><tspan class="m">z</tspan><tspan class="r s" dy="3.5">FLAIR</tspan></text>
+<path class="arr" d="M326 226H386" marker-end="url(#tip)"/>
+<text class="ts c" x="356" y="218">z-score</text>
+<text class="ts c" x="356" y="243">over batch</text>
+<path d="M391 198h14v56h-14zM391 205h14M391 212h14M391 219h14M391 226h14M391 233h14M391 240h14M391 247h14" fill="#BA7517" fill-opacity=".25" stroke="#BA7517"/>
+<text class="t c" x="398" y="271"><tspan class="m">ẑ</tspan><tspan class="r s" dy="3.5">FLAIR</tspan></text>
+<text class="ts" x="128" y="82"><tspan class="m">f</tspan><tspan class="m s" dy="3.5">m</tspan><tspan dy="-3.5">: 4 × Conv3d (kernel 4, stride 2) + GELU, then linear</tspan></text>
+<text class="ts c" x="102" y="99">channels</text>
+<text class="ts c" x="102" y="179">voxels</text>
+<text class="ts c" x="141" y="99">1</text>
+<text class="ts c" x="141" y="179">96³</text>
+<text class="ts c" x="166" y="99">16</text>
+<text class="ts c" x="166" y="179">48³</text>
+<text class="ts c" x="192" y="99">32</text>
+<text class="ts c" x="192" y="179">24³</text>
+<text class="ts c" x="221" y="99">64</text>
+<text class="ts c" x="221" y="179">12³</text>
+<text class="ts c" x="252" y="99">64</text>
+<text class="ts c" x="252" y="179">6³</text>
+<text class="ts c" x="186" y="271">same layers and start, own weights</text>
+<path d="M520 78h112v112h-112zM534 78v112M520 92h112M548 78v112M520 106h112M562 78v112M520 120h112M576 78v112M520 134h112M590 78v112M520 148h112M604 78v112M520 162h112M618 78v112M520 176h112" fill="none" style="stroke:var(--border)"/>
+<g class="c-green"><rect x="520" y="78" width="14" height="14"/><rect x="534" y="92" width="14" height="14"/><rect x="548" y="106" width="14" height="14"/><rect x="562" y="120" width="14" height="14"/><rect x="576" y="134" width="14" height="14"/><rect x="590" y="148" width="14" height="14"/><rect x="604" y="162" width="14" height="14"/><rect x="618" y="176" width="14" height="14"/></g>
+<text class="ts c" x="576" y="70"><tspan class="m">S</tspan>, 32 × 32</text>
+<path class="arr" d="M410 134H514" marker-end="url(#tip)"/>
+<text class="ts c" x="460" y="126">rows</text>
+<path class="arr" d="M410 226H549Q556 226 556 219V196" marker-end="url(#tip)"/>
+<text class="ts c" x="480" y="218">columns</text>
+<path class="arr" d="M626 192V207" marker-end="url(#tip)"/>
+<g class="c-coral"><rect x="590" y="211" width="70" height="30" rx="8"/>
+<text class="t c" x="625" y="230.5"><tspan class="r">ℒ</tspan><tspan class="r s" dy="3.5">NCE</tspan></text>
+</g>
+<text class="ts" x="28" y="298"><tspan class="m">S</tspan><tspan class="m s" dy="3.5">ij</tspan><tspan class="r" dy="-3.5"> = cos(</tspan><tspan class="m">ẑ</tspan><tspan class="r s" dy="3.5">T1,</tspan><tspan class="m s">i</tspan><tspan class="r" dy="-3.5">, </tspan><tspan class="m">ẑ</tspan><tspan class="r s" dy="3.5">FLAIR,</tspan><tspan class="m s">j</tspan><tspan class="r" dy="-3.5">) / </tspan><tspan class="m">τ</tspan> with <tspan class="m">τ</tspan> = 0.1, taken from the codes themselves (no projection head)</text>
+<text class="ts" x="28" y="316"><tspan class="r">ℒ</tspan><tspan class="r s" dy="3.5">NCE</tspan><tspan dy="-3.5"> = cross-entropy over the rows + over the columns of </tspan><tspan class="m">S</tspan>; the right answer is the diagonal, <tspan class="m">i</tspan><tspan class="r"> = </tspan><tspan class="m">j</tspan></text>
+<rect x="12" y="342" width="656" height="408" rx="12" style="fill:var(--surface-1);stroke:var(--border)"/>
+<text class="th" x="28" y="369">Extra task: predict the detail that both scans show</text>
+<text class="ts" x="28" y="387">for each scan by itself, <tspan class="m">m</tspan> = T1 or FLAIR</text>
+<text class="th c" x="190" y="418">Target, fixed before training</text>
+<text class="th c" x="532" y="418">Prediction, trained</text>
+<use href="#A" transform="translate(96 444)scale(.8)" color="#888780"/>
+<text class="ts" x="116" y="448"><tspan class="m">x̃</tspan><tspan class="m s" dy="3.5">m</tspan><tspan dy="-3.5">, the moved scan that </tspan><tspan class="m">f</tspan><tspan class="m s" dy="3.5">m</tspan><tspan dy="-3.5"> sees</tspan></text>
+<path class="arr" d="M190 458V473" marker-end="url(#tip)"/>
+<g class="c-gray"><rect x="28" y="477" width="324" height="84" rx="8" style="stroke-dasharray:4 3"/>
+<text class="t c" x="190" y="498"><tspan class="r">|∇(</tspan><tspan class="m">G</tspan><tspan class="m s" dy="3.5">σ</tspan><tspan class="r" dy="-3.5"> ∗ </tspan><tspan class="m">x̃</tspan><tspan class="m s" dy="3.5">m</tspan><tspan class="r" dy="-3.5">)|</tspan>,  <tspan class="r">|Δ(</tspan><tspan class="m">G</tspan><tspan class="m s" dy="3.5">σ</tspan><tspan class="r" dy="-3.5"> ∗ </tspan><tspan class="m">x̃</tspan><tspan class="m s" dy="3.5">m</tspan><tspan class="r" dy="-3.5">)|</tspan>  and  <tspan class="m">x̃</tspan><tspan class="m s" dy="3.5">m</tspan></text>
+<text class="ts c" x="190" y="515"><tspan class="m">σ</tspan> = 1.4, 2.8 and 5.6 mm, so seven maps:</text>
+<text class="ts c" x="190" y="532">edges, blobs and plain brightness</text>
+<text class="ts c" x="190" y="549">averaged nearby (5 mm), 4 mm grid: ≈160,000 numbers</text>
+</g>
+<path class="arr" d="M190 561V576" marker-end="url(#tip)"/>
+<g class="c-gray"><rect x="28" y="580" width="324" height="46" rx="8" style="stroke-dasharray:4 3"/>
+<text class="ts c" x="190" y="599">z-score over 1,121 people, cut at ±5</text>
+<text class="ts c" x="190" y="616">PCA: first 256 components, each at spread 1</text>
+</g>
+<path class="arr" d="M190 626V648" marker-end="url(#tip)"/>
+<text class="ts" x="200" y="641"><tspan class="m">t</tspan><tspan class="m s" dy="3.5">m</tspan><tspan class="r" dy="-3.5"> ∈ ℝ</tspan><tspan class="r s" dy="-5">256</tspan><tspan dy="5">, this scan's detail</tspan></text>
+<g class="c-gray"><rect x="28" y="652" width="324" height="84" rx="8" style="stroke-dasharray:4 3"/>
+<text class="t c" x="190" y="673"><tspan class="m">y</tspan><tspan class="m s" dy="3.5">m</tspan><tspan class="r" dy="-3.5"> = </tspan><tspan class="m">A</tspan><tspan class="m s" dy="3.5">m</tspan><tspan class="r" dy="-3.5"> </tspan><tspan class="m">t</tspan><tspan class="m s" dy="3.5">m</tspan><tspan class="r" dy="-3.5"> + </tspan><tspan class="m">b</tspan><tspan class="m s" dy="3.5">m</tspan></text>
+<text class="ts c" x="190" y="690">the other scan's <tspan class="m">t</tspan>, as guessed from this scan's <tspan class="m">t</tspan>:</text>
+<text class="ts c" x="190" y="707">ridge regression, fitted once on 1,121 pairs,</text>
+<text class="ts c" x="190" y="724">then scaled to spread 1</text>
+</g>
+<path d="M476 434h112v14h-112zM483 434v14M490 434v14M497 434v14M504 434v14M511 434v14M518 434v14M525 434v14M532 434v14M539 434v14M546 434v14M553 434v14M560 434v14M567 434v14M574 434v14M581 434v14" fill="#7F77DD" fill-opacity=".25" stroke="#7F77DD"/>
+<text class="ts c" x="532" y="464"><tspan class="m">ẑ</tspan><tspan class="m s" dy="3.5">m</tspan><tspan class="r" dy="-3.5"> ∈ ℝ</tspan><tspan class="r s" dy="-5">512</tspan><tspan dy="5">, from above</tspan></text>
+<path class="arr" d="M532 472V508" marker-end="url(#tip)"/>
+<g class="c-purple"><rect x="412" y="512" width="240" height="54" rx="8"/>
+<text class="t c" x="532" y="535"><tspan class="m">ŷ</tspan><tspan class="m s" dy="3.5">m</tspan><tspan class="r" dy="-3.5"> = </tspan><tspan class="m">W</tspan><tspan class="m s" dy="3.5">m</tspan><tspan class="r" dy="-3.5"> </tspan><tspan class="m">ẑ</tspan><tspan class="m s" dy="3.5">m</tspan><tspan class="r" dy="-3.5"> + </tspan><tspan class="m">c</tspan><tspan class="m s" dy="3.5">m</tspan></text>
+<text class="ts c" x="532" y="552">one linear layer, starts at zero</text>
+</g>
+<path class="arr" d="M532 566V648" marker-end="url(#tip)"/>
+<text class="ts" x="542" y="611"><tspan class="m">ŷ</tspan><tspan class="m s" dy="3.5">m</tspan><tspan class="r" dy="-3.5"> ∈ ℝ</tspan><tspan class="r s" dy="-5">256</tspan></text>
+<g class="c-coral"><rect x="412" y="652" width="240" height="84" rx="8"/>
+<text class="t c" x="532" y="690"><tspan class="r">ℒ</tspan><tspan class="m s" dy="3.5">m</tspan><tspan class="r" dy="-3.5"> = mean(</tspan><tspan class="m">ŷ</tspan><tspan class="m s" dy="3.5">m</tspan><tspan class="r" dy="-3.5"> − </tspan><tspan class="m">y</tspan><tspan class="m s" dy="3.5">m</tspan><tspan class="r" dy="-3.5">)</tspan><tspan class="r s" dy="-5">2</tspan></text>
+<text class="ts c" x="532" y="707">over 32 people × 256 numbers</text>
+</g>
+<path class="arr" d="M352 694H407" marker-end="url(#tip)"/>
+<text class="t c" x="380" y="679"><tspan class="m">y</tspan><tspan class="m s" dy="3.5">m</tspan></text>
+<text class="ts c" x="380" y="712">no grad</text>
+<path class="arr" d="M373 699l4-10M379 699l4-10"/>
+<rect x="12" y="762" width="656" height="138" rx="12" style="fill:var(--surface-1);stroke:var(--border)"/>
+<text class="t big c" x="340" y="794"><tspan class="r">ℒ = ℒ</tspan><tspan class="r s" dy="3.5">NCE</tspan><tspan class="r" dy="-3.5"> + 4 (ℒ</tspan><tspan class="r s" dy="3.5">T1</tspan><tspan class="r" dy="-3.5"> + ℒ</tspan><tspan class="r s" dy="3.5">FLAIR</tspan><tspan class="r" dy="-3.5">)</tspan></text>
+<text class="ts" x="28" y="824"><tspan class="b">Gradient</tspan> goes into <tspan class="m">f</tspan><tspan class="r s" dy="3.5">T1</tspan><tspan dy="-3.5">, </tspan><tspan class="m">f</tspan><tspan class="r s" dy="3.5">FLAIR</tspan><tspan dy="-3.5">, </tspan><tspan class="m">W</tspan><tspan class="r s" dy="3.5">T1</tspan><tspan dy="-3.5">, </tspan><tspan class="m">W</tspan><tspan class="r s" dy="3.5">FLAIR</tspan><tspan dy="-3.5"> (and </tspan><tspan class="m">c</tspan>) only. The filters, PCA and <tspan class="m">A</tspan><tspan class="m s" dy="3.5">m</tspan><tspan dy="-3.5"> never change.</tspan></text>
+<text class="ts" x="28" y="844"><tspan class="b">Batch:</tspan> one person and the 31 people whose codes are nearest, looked up again every 500 steps.</text>
+<text class="ts" x="28" y="864"><tspan class="b">Optimiser:</tspan> AdamW, learning rate 10⁻⁴, weight decay .01, gradient norm cut at 2, 20,000 steps.</text>
+<text class="ts" x="28" y="884"><tspan class="b">Kept:</tspan> <tspan class="m">f</tspan><tspan class="r s" dy="3.5">T1</tspan><tspan dy="-3.5"> and </tspan><tspan class="m">f</tspan><tspan class="r s" dy="3.5">FLAIR</tspan><tspan dy="-3.5">, so </tspan><tspan class="m">z</tspan><tspan class="m s" dy="3.5">m</tspan><tspan dy="-3.5"> with 512 numbers a scan. </tspan><tspan class="m">W</tspan><tspan class="m s" dy="3.5">m</tspan><tspan dy="-3.5">, </tspan><tspan class="m">A</tspan><tspan class="m s" dy="3.5">m</tspan><tspan dy="-3.5"> and </tspan><tspan class="m">t</tspan><tspan class="m s" dy="3.5">m</tspan><tspan dy="-3.5"> are thrown away.</tspan></text>
+</svg>

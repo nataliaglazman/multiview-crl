@@ -1,0 +1,21 @@
+Controls             mean ATE     bias      MAE    clipped
+on   none             2.14568  1.14568  1.14568        NA
+on   tabular          1.61340  0.61340  0.61340   0.00002
+on   seven            1.06049  0.06049  0.09158   0.00048
+on   eight            0.99325 -0.00675  0.07033   0.00065
+O_on +0.067245 [+0.059110, +0.075705]
+off  none             2.09342  1.09342  1.09342        NA
+off  tabular          1.55438  0.55438  0.55438   0.00002
+off  seven            0.99060 -0.00940  0.06327   0.00062
+off  eight            0.99000 -0.01000  0.06550   0.00073
+O_off +0.000594 [-0.001929, +0.003158]
+Sensitivity passes
+
+none      T1   : bias, spot a cause +0.078 [+0.055, +0.101]; not a cause +0.013 [-0.007, +0.033]; true spot given +0.014 [-0.007, +0.035]; less than without the task +0.000 [+0.000, +0.000]
+none      FLAIR: bias, spot a cause +0.071 [+0.049, +0.094]; not a cause +0.018 [-0.003, +0.039]; true spot given +0.022 [+0.000, +0.044]; less than without the task +0.000 [+0.000, +0.000]
+M-own     T1   : bias, spot a cause -0.019 [-0.111, +0.072]; not a cause -0.031 [-0.120, +0.058]; true spot given -0.044 [-0.136, +0.047]; less than without the task +0.097 [+0.010, +0.183]
+M-own     FLAIR: bias, spot a cause +0.036 [-0.059, +0.130]; not a cause -0.041 [-0.130, +0.050]; true spot given +0.014 [-0.083, +0.112]; less than without the task +0.036 [-0.059, +0.132]
+M-own-2   T1   : bias, spot a cause +0.048 [-0.059, +0.156]; not a cause +0.019 [-0.079, +0.120]; true spot given +0.012 [-0.096, +0.118]; less than without the task +0.030 [-0.077, +0.136]
+M-own-2   FLAIR: bias, spot a cause -0.028 [-0.129, +0.073]; not a cause -0.040 [-0.134, +0.052]; true spot given -0.043 [-0.146, +0.059]; less than without the task +0.099 [-0.000, +0.200]
+M-other-2 T1   : bias, spot a cause +0.051 [+0.015, +0.087]; not a cause +0.005 [-0.031, +0.041]; true spot given +0.006 [-0.032, +0.042]; less than without the task +0.027 [+0.001, +0.053]
+M-other-2 FLAIR: bias, spot a cause +0.026 [-0.005, +0.058]; not a cause -0.008 [-0.041, +0.025]; true spot given +0.006 [-0.026, +0.038]; less than without the task +0.045 [+0.023, +0.066]

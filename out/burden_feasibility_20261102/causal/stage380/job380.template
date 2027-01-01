@@ -1,0 +1,59 @@
+#!/bin/bash
+# Stage 380 (rules: causal/stage380/NOTES.md): bias left after adjusting for the other FreeSurfer measures, with and without our code, from saved codes. ONE CPU job, nothing trained; written by
+# make_job380.py. Writes adni/stage380/: group results only; it refuses to finish if an output holds a subject ID. Always exits 0 (a non-zero exit makes Run:ai start the pod again); the last
+# line says how it ended. A pod that is started again keeps the parts that are done. No comparison is computed unless every check passes.
+set -uo pipefail
+cd "$(dirname "$0")/../../.." || exit 0
+export D=out/burden_feasibility_20261102
+export A=$D/adni O=$D/adni/stage380 H=$D/stage380
+export T=$(mktemp -d)  # the pod's own temporary folder; it goes with the pod
+stop() { echo "$(date '+%F %T') JOB FAILED: $*"; exit 0; }
+check() { # FILE SHA
+    [ "$(sha256sum "$1" 2> /dev/null | cut -c1-12)" = "$2" ] || stop "$1 is not the checked $2"
+}
+@CHECKS@
+saved() { # SHA FILES: the saved parts of earlier stages, read in this order
+    local sha=$1; shift
+    [ "$(cat "$@" 2> /dev/null | sha256sum | cut -c1-12)" = "$sha" ] || stop "the saved parts are not the checked ones: $1"
+}
+for k in F16:fa43eff79481 Se:bfa9bd8822eb; do saved "${k#*:}" $(for h in T1 FLAIR side; do for i in $(seq 0 17); do echo "$A/stage371/parts/bias_${k%:*}_${h}_$i.npz"; done; done); done
+for k in stage323b/parts/best_both:e4a79952e6be stage323c/parts/best_T1:8d6004ed47ad stage323c/parts/best_FLAIR:aa0270d1d9cc; do saved "${k#*:}" $(for i in 0 1 2 3 4 5; do echo "$A/${k%:*}_W_${i}of6.npz"; done); done
+@PATH@
+export PYTHONUNBUFFERED=1 OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2 MKL_NUM_THREADS=2 THREADS=2 PYTHONWARNINGS=ignore PYTHONDONTWRITEBYTECODE=1
+export MALLOC_MMAP_MAX_=0 MALLOC_TRIM_THRESHOLD_=100000000000  # keeps freed memory for the next batch; speed only
+echo "$(date '+%F %T') START stage 380 on $(hostname); rules sha256 $(sha256sum "$H/rules_frozen.md" | cut -c1-64)"
+python - <<'END' || stop "a module comes from another place"
+import importlib
+
+for m, d in {'rest380': 'stage380', 'all371': 'stage371', 'fair344': 'stage344', 'one339': 'stage339', 'pairs328': 'stage328', 'ways323': 'stage323', 'codes323': 'stage323', 'bias304': 'quick', 'both304': 'quick', 'core281': 'stage281', 'score260': 'stage260', 'panel_check': 'stage90', 'code_to_code': 'stage187', 'adni_anchors': 'stage187'}.items():
+    f = importlib.import_module(m).__file__
+    assert f.split("/")[-2] == d, (m, f)
+END
+python "$H/rest380.py" files --adni "$A" || stop "check 1"
+mkdir -p "$O/logs" "$O/parts" "$O/fits"
+@FLAGS@
+export FLAGS
+keep() { # FOLDER NAME SCRIPT COMMAND...: written whole or not at all; kept if it is there
+    local to=$1 f=$2 script=$3 cmd=$4; shift 4
+    [ -s "$O/$to/$f.npz" ] && return 0
+    python "$H/$script" "$cmd" "$T/$f.npz" "$@" $FLAGS > "$O/logs/$f.log" 2>&1 && cp "$T/$f.npz" "$O/$to/.$f.$(hostname)" && mv "$O/$to/.$f.$(hostname)" "$O/$to/$f.npz" && rm "$T/$f.npz"
+}
+one() { # KIND HOW CHUNK, or fit WAY CHUNK
+    if [ "$1" = fit ]; then keep fits "fit_$3_$2" refit380.py fit --chunk "$3" --way "$2"; else keep parts "$1_$2_$3" rest380.py score --kind "$1" --how "$2" --chunk "$3"; fi
+}
+export -f keep one
+run() { xargs -P 14 -L 1 bash -c 'one "$@"' _ || stop "a part failed: $(tail -q -n 1 "$O"/logs/*_*_*.log 2> /dev/null | grep -v '^PART\|^FIT' | head -n 2 | cut -c1-160 | tr '\n' ' ')"; }
+[ "$(python "$H/rest380.py" list first | wc -l) $(python "$H/rest380.py" list rest | wc -l)" = "160 315" ] || stop "the list of parts"
+run < <(python "$H/rest380.py" list first)
+python "$H/rest380.py" checks "$O/checks_first.json" --parts "$O/parts" --adni "$A" --which first || stop "a check fails; no list was scored together with a code"
+echo "$(date '+%F %T') CHECKS 1 TO 6 PASS; the lists with a code start"
+run < <(for w in A B; do for i in $(seq 0 34); do echo "fit $w $i"; done; done; python "$H/rest380.py" list rest)
+echo "$(date '+%F %T') every part is done"
+python "$H/rest380.py" checks "$O/checks.json" --parts "$O/parts" --adni "$A" --which all || stop "a check fails; no comparison was computed"
+python "$H/rest380.py" join "$O/result.json" --parts "$O/parts" --adni "$A" --checks "$O/checks.json" > "$O/logs/join.log" 2>&1 || stop "join: $(tail -n 1 "$O/logs/join.log" | cut -c1-200)"
+python "$H/refit380.py" compare "$O/again.json" --fits "$O/fits" --parts "$O/parts" --saved "$A/stage371/parts" --result "$O/result.json" > "$O/logs/again.log" 2>&1
+[ -s "$O/again.json" ] || stop "the second program: $(tail -n 1 "$O/logs/again.log" | cut -c1-200)"
+n=$(cat "$O"/*.json "$O"/logs/*.log | grep -a -c -E '[0-9]{3}_S_[0-9]{3,5}' || true)
+[ "$n" = 0 ] || stop "the outputs hold a subject ID ($n lines)"
+python "$H/rest380.py" rule "$O/result.json" --checks "$O/checks.json" --again "$O/again.json" --out "$O/rule.txt" || stop "a check fails; no comparison was read"
+echo "$(date '+%F %T') JOB DONE scoring"

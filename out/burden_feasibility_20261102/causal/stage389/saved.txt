@@ -1,0 +1,18 @@
+253 measures, mean of per-measure medians across three runs
+Whole brain, side 0.2499, average 0.2678, AE side 0.2391
+Gap 0.0108 to 0.0287, change +0.0179
+Interval for final gap only [0.0081, 0.0428]
+Regions, side 0.3030, average 0.3006, change -0.0024
+Runs, whole brain, side, average, AE side, C gain, final gap
+42 0.2563 0.2737 0.2431 +0.0174 +0.0306
+ 1 0.2363 0.2552 0.2355 +0.0189 +0.0197
+ 2 0.2529 0.2700 0.2374 +0.0171 +0.0326
+192 measures, same steps, three runs, medians per measure
+Width, C side, C avg, AE side, AE avg, side gap, C avg vs better AE, change
+512 0.3016 0.3241 0.2849 0.2763 0.0167 0.0392 0.0225
+256 0.2979 0.3203 0.2887 0.2783 0.0092 0.0316 0.0224
+128 0.3005 0.3100 0.2870 0.2692 0.0135 0.0230 0.0095
+64 0.2855 0.2884 0.2686 0.2357 0.0168 0.0198 0.0029
+Regional linear readers, 253 measures with equal family weights
+W0 C 0.3139, AE 0.2982, gap 0.0157
+chosen C 0.3215, AE 0.3127, gap 0.0088

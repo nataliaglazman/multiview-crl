@@ -1,0 +1,15 @@
+described only, no rule; penalty chosen: left out; nothing adjusted 0.6563; above 0 in 'less bias': contrastive leaves less
+less bias; gentler; 1 mm, small matches within a scan in both: +0.0240 [+0.0208, +0.0273]; copies +0.0214 +0.0236 +0.0270
+less bias; gentler; 1 mm contrastive, answers from the own scan minus from the other scan: +0.0258 [+0.0239, +0.0277]; copies +0.0251 +0.0259 +0.0263
+less bias; usual; 1 mm, small matches within a scan in both: +0.0238 [+0.0219, +0.0256]; copies +0.0219 +0.0245 +0.0250
+less bias; usual; 1 mm contrastive, answers from the own scan minus from the other scan: +0.0241 [+0.0227, +0.0255]; copies +0.0240 +0.0247 +0.0236
+bias; gentler; 1 mm, contrastive, small matches within a scan (464): +0.3205 [+0.3142, +0.3277]; copies +0.3210 +0.3218 +0.3186
+bias; gentler; 1 mm, autoencoder, small matches within a scan (427): +0.3445 [+0.3379, +0.3514]; copies +0.3425 +0.3454 +0.3456
+bias; gentler; 1 mm, contrastive, small T1-FLAIR matches (421): +0.3462 [+0.3397, +0.3531]; copies +0.3461 +0.3476 +0.3449
+bias; usual; 1 mm, contrastive, small matches within a scan (464): +0.4047 [+0.3982, +0.4123]; copies +0.4055 +0.4051 +0.4036
+bias; usual; 1 mm, autoencoder, small matches within a scan (427): +0.4285 [+0.4217, +0.4359]; copies +0.4274 +0.4296 +0.4285
+bias; usual; 1 mm, contrastive, small T1-FLAIR matches (421): +0.4288 [+0.4222, +0.4366]; copies +0.4295 +0.4298 +0.4271
+halved of 146, gentler; 1 mm, contrastive, small matches within a scan (464): 48 [46, 48, 50]
+halved of 146, gentler; 1 mm, autoencoder, small matches within a scan (427): 43 [43, 42, 40]
+halved of 146, gentler; 1 mm, contrastive, small T1-FLAIR matches (421): 39 [38, 39, 39]
+bias counted here for 3 codes, taken from stage 460 for 6

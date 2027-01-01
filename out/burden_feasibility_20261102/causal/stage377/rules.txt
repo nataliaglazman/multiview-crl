@@ -1,0 +1,117 @@
+GATES
+  stage 330's reads repeat (largest distance 1.7e-16): passes
+  S + U = R (8.9e-16): passes
+  made-up check: passes
+  no subject ID: passes
+
+How much of one code the other predicts (new people, T1 / FLAIR): R from A 0.537 / 0.534; A from R 0.785 / 0.822
+
+1. DOES THE LEAD NEED THE EXTRA PART? NEEDS THE EXTRA PART
+  FreeSurfer, all 506: R +0.213 [+0.194, +0.223]; A +0.187 [+0.167, +0.198]; S +0.188 [+0.170, +0.198]; U +0.002 [-0.007, +0.003]; MS +0.192 [+0.172, +0.202]; MU +0.007 [-0.002, +0.008]; L +0.026 [+0.020, +0.034]; d -0.012 [-0.016, -0.008]; R-S +0.025 [+0.019, +0.032]; A-MS -0.004 [-0.011, +0.001]
+  FreeSurfer whole: R +0.292 [+0.264, +0.311]; A +0.260 [+0.231, +0.281]; S +0.261 [+0.233, +0.280]; U +0.003 [-0.007, +0.006]; MS +0.269 [+0.240, +0.290]; MU +0.014 [+0.001, +0.017]; L +0.032 [+0.023, +0.043]; d -0.015 [-0.021, -0.010]; R-S +0.031 [+0.023, +0.041]; A-MS -0.009 [-0.018, -0.001]
+  FreeSurfer own parts: R +0.134 [+0.117, +0.142]; A +0.114 [+0.096, +0.122]; S +0.116 [+0.099, +0.122]; U +0.000 [-0.007, +0.001]; MS +0.114 [+0.098, +0.120]; MU -0.001 [-0.008, -0.001]; L +0.020 [+0.014, +0.027]; d -0.009 [-0.012, -0.006]; R-S +0.019 [+0.014, +0.024]; A-MS +0.000 [-0.006, +0.006]
+  clinical, 155: R +0.238 [+0.212, +0.256]; A +0.221 [+0.195, +0.239]; S +0.225 [+0.201, +0.242]; U +0.009 [-0.002, +0.011]; MS +0.225 [+0.201, +0.244]; MU +0.019 [+0.007, +0.021]; L +0.017 [+0.007, +0.026]; d -0.004 [-0.009, +0.001]; R-S +0.012 [+0.003, +0.020]; A-MS -0.004 [-0.013, +0.004]
+
+2. WHICH BIOMARKERS NEED IT? 10 of 155 gain (mirror, the autoencoder's extra: 0); U alone at 0.05 or more: md_pcr_l, md_tap_l, hispanic, wmh_ucd
+  cognition and diagnosis: 2 of 12 gain (whole brain, stage 294: 6); mirror 0; mean R 0.213, A 0.181, S 0.197, U 0.004
+     adas13: R 0.341 A 0.287 S 0.314 U -0.002, gain +0.027 [-0.009, +0.063]
+     animal_fluency: R 0.227 A 0.200 S 0.212 U 0.005, gain +0.015 [-0.007, +0.039]
+     cdrsb: R 0.278 A 0.215 S 0.217 U 0.011, gain +0.061 [+0.028, +0.096] GAINS
+     diagnosis: R 0.247 A 0.210 S 0.241 U 0.012, gain +0.005 [-0.017, +0.029]
+     faq: R 0.256 A 0.175 S 0.187 U 0.011, gain +0.069 [+0.033, +0.101] GAINS
+     gds: R 0.033 A 0.023 S 0.035 U -0.001, gain -0.002 [-0.014, +0.010]
+     logical_memory_delayed: R 0.223 A 0.194 S 0.211 U -0.002, gain +0.013 [-0.016, +0.040]
+     mmse: R 0.155 A 0.164 S 0.176 U -0.017, gain -0.021 [-0.096, +0.027]
+     moca: R 0.214 A 0.212 S 0.219 U 0.002, gain -0.005 [-0.037, +0.032]
+     ravlt_delayed: R 0.154 A 0.136 S 0.150 U 0.011, gain +0.004 [-0.024, +0.032]
+     ravlt_immediate: R 0.247 A 0.234 S 0.240 U 0.014, gain +0.007 [-0.029, +0.042]
+     trails_b: R 0.178 A 0.120 S 0.161 U 0.006, gain +0.016 [-0.005, +0.042]
+  fluids and PET: 0 of 13 gain (whole brain, stage 294: 0); mirror 0; mean R 0.121, A 0.089, S 0.117, U -0.000
+     ab42_40: R 0.030 A 0.019 S 0.039 U 0.008, gain -0.009 [-0.028, +0.011]
+     gfap: R 0.074 A 0.077 S 0.106 U -0.010, gain -0.031 [-0.068, -0.001]
+     nfl: R 0.212 A 0.212 S 0.219 U -0.002, gain -0.007 [-0.032, +0.019]
+     ptau217: R 0.113 A 0.068 S 0.108 U -0.005, gain +0.005 [-0.024, +0.035]
+     amyloid_positive: R 0.110 A 0.055 S 0.085 U 0.015, gain +0.025 [+0.003, +0.047]
+     centiloid: R 0.132 A 0.097 S 0.115 U 0.014, gain +0.017 [-0.016, +0.053]
+     csf_abeta42: R 0.044 A 0.045 S 0.055 U -0.006, gain -0.010 [-0.042, +0.021]
+     csf_abeta42_40: R 0.060 A 0.006 S 0.046 U 0.001, gain +0.014 [-0.031, +0.067]
+     csf_ptau: R 0.118 A 0.057 S 0.099 U -0.007, gain +0.019 [-0.037, +0.071]
+     csf_ptau_abeta42: R 0.102 A 0.097 S 0.101 U -0.006, gain +0.001 [-0.060, +0.064]
+     csf_tau: R 0.242 A 0.148 S 0.219 U 0.009, gain +0.023 [-0.042, +0.093]
+     tau_entorhinal: R 0.170 A 0.132 S 0.158 U -0.009, gain +0.012 [-0.015, +0.041]
+     tau_meta_temporal: R 0.170 A 0.138 S 0.167 U -0.005, gain +0.003 [-0.034, +0.038]
+  hippocampal subfields: 0 of 14 gain (whole brain, stage 294: 0); mirror 0; mean R 0.154, A 0.139, S 0.147, U 0.002
+     ashs_left_ba35: R 0.141 A 0.127 S 0.141 U 0.003, gain +0.000 [-0.037, +0.034]
+     ashs_left_ba36: R 0.192 A 0.160 S 0.185 U -0.003, gain +0.008 [-0.026, +0.045]
+     ashs_left_ca1: R 0.227 A 0.227 S 0.229 U 0.002, gain -0.002 [-0.040, +0.032]
+     ashs_left_dg: R 0.179 A 0.177 S 0.165 U 0.003, gain +0.014 [-0.019, +0.044]
+     ashs_left_erc: R 0.041 A 0.018 S 0.034 U -0.003, gain +0.007 [-0.016, +0.022]
+     ashs_left_phc: R 0.171 A 0.179 S 0.170 U 0.021, gain +0.001 [-0.027, +0.026]
+     ashs_left_sub: R 0.134 A 0.120 S 0.128 U -0.004, gain +0.005 [-0.015, +0.037]
+     ashs_right_ba35: R 0.124 A 0.114 S 0.107 U -0.005, gain +0.016 [-0.004, +0.037]
+     ashs_right_ba36: R 0.210 A 0.165 S 0.180 U 0.002, gain +0.030 [-0.007, +0.071]
+     ashs_right_ca1: R 0.230 A 0.232 S 0.233 U -0.001, gain -0.003 [-0.038, +0.033]
+     ashs_right_dg: R 0.173 A 0.146 S 0.164 U 0.001, gain +0.010 [-0.014, +0.038]
+     ashs_right_erc: R 0.064 A 0.055 S 0.065 U -0.003, gain -0.001 [-0.025, +0.015]
+     ashs_right_phc: R 0.138 A 0.113 S 0.128 U 0.016, gain +0.010 [-0.013, +0.035]
+     ashs_right_sub: R 0.138 A 0.111 S 0.126 U 0.002, gain +0.011 [-0.010, +0.044]
+  prognosis: 0 of 3 gain (whole brain, stage 294: 0); mirror 0; mean R 0.026, A 0.015, S 0.027, U -0.017
+     adas13_slope: R -0.007 A -0.011 S -0.004 U -0.008, gain -0.003 [-0.017, +0.010]
+     cdrsb_slope: R -0.024 A -0.029 S -0.018 U -0.033, gain -0.006 [-0.013, +0.003]
+     conversion: R 0.110 A 0.085 S 0.104 U -0.011, gain +0.006 [-0.029, +0.055]
+  vascular and person: 0 of 12 gain (whole brain, stage 294: 0); mirror 0; mean R 0.135, A 0.124, S 0.131, U 0.005
+     age: R 0.466 A 0.445 S 0.466 U 0.034, gain -0.000 [-0.032, +0.033]
+     apoe4: R 0.006 A 0.001 S 0.002 U 0.001, gain +0.004 [-0.005, +0.012]
+     education: R 0.026 A 0.026 S 0.034 U -0.002, gain -0.008 [-0.021, +0.006]
+     male: R 0.566 A 0.537 S 0.526 U 0.025, gain +0.039 [+0.007, +0.071]
+     bmi: R 0.091 A 0.109 S 0.098 U -0.004, gain -0.007 [-0.032, +0.019]
+     dbp: R 0.019 A 0.015 S 0.023 U -0.009, gain -0.004 [-0.017, +0.007]
+     sbp: R -0.005 A -0.004 S -0.007 U -0.016, gain +0.002 [-0.008, +0.014]
+     hachinski: R 0.009 A 0.011 S 0.016 U -0.021, gain -0.008 [-0.016, +0.001]
+     hispanic: R 0.091 A 0.024 S 0.086 U 0.056, gain +0.004 [-0.011, +0.017]
+     left_handed: R -0.011 A -0.012 S -0.011 U -0.007, gain +0.000 [-0.007, +0.007]
+     not_white: R 0.337 A 0.315 S 0.313 U 0.009, gain +0.024 [-0.006, +0.058]
+     pulse: R 0.025 A 0.018 S 0.023 U -0.000, gain +0.003 [-0.005, +0.014]
+  white matter: 8 of 101 gain (whole brain, stage 294: 48); mirror 0; mean R 0.285, A 0.272, S 0.271, U 0.012
+     ad: R 0.505 A 0.502 S 0.488 U 0.040, gain +0.017 [-0.008, +0.043]
+     fa: R 0.301 A 0.292 S 0.295 U 0.012, gain +0.006 [-0.038, +0.045]
+     md: R 0.557 A 0.542 S 0.533 U 0.031, gain +0.024 [-0.004, +0.053]
+     rd: R 0.528 A 0.505 S 0.505 U 0.023, gain +0.023 [-0.009, +0.051]
+     wmh_ucd: R 0.568 A 0.392 S 0.401 U 0.089, gain +0.167 [+0.130, +0.206] GAINS
+
+3. WHERE? Without labels: 16 of 16 regions hold an extra part: g00 (right, top), g01 (middle, top), g02 (centre), g03 (left, front), g04 (left), g05 (right, front), g06 (right), g07 (left, front, top), g08 (middle, back), g09 (left, bottom), g10 (right, bottom), g11 (right, back, top), g12 (left, back, bottom), g13 (middle, front, top), g14 (right, back, bottom), g15 (left, back, top)
+  g00 (right, top): gap +0.303 [+0.293, +0.316] (other runs 0.777, autoencoder 0.473); run 1 alone +0.314, run 2 alone +0.293; T1 +0.293, FLAIR +0.314; same scan 0.645, other scan 0.357
+  g05 (right, front): gap +0.286 [+0.278, +0.297] (other runs 0.778, autoencoder 0.492); run 1 alone +0.295, run 2 alone +0.277; T1 +0.297, FLAIR +0.275; same scan 0.603, other scan 0.197
+  g13 (middle, front, top): gap +0.286 [+0.276, +0.296] (other runs 0.760, autoencoder 0.475); run 1 alone +0.285, run 2 alone +0.287; T1 +0.306, FLAIR +0.266; same scan 0.612, other scan 0.251
+  g07 (left, front, top): gap +0.286 [+0.275, +0.297] (other runs 0.775, autoencoder 0.490); run 1 alone +0.298, run 2 alone +0.273; T1 +0.275, FLAIR +0.297; same scan 0.617, other scan 0.299
+  g01 (middle, top): gap +0.275 [+0.265, +0.285] (other runs 0.745, autoencoder 0.470); run 1 alone +0.298, run 2 alone +0.252; T1 +0.278, FLAIR +0.272; same scan 0.573, other scan 0.299
+  g04 (left): gap +0.274 [+0.265, +0.284] (other runs 0.788, autoencoder 0.514); run 1 alone +0.274, run 2 alone +0.274; T1 +0.260, FLAIR +0.288; same scan 0.613, other scan 0.285
+  g11 (right, back, top): gap +0.263 [+0.254, +0.274] (other runs 0.757, autoencoder 0.494); run 1 alone +0.279, run 2 alone +0.247; T1 +0.246, FLAIR +0.279; same scan 0.600, other scan 0.281
+  g15 (left, back, top): gap +0.253 [+0.244, +0.264] (other runs 0.774, autoencoder 0.520); run 1 alone +0.259, run 2 alone +0.247; T1 +0.245, FLAIR +0.262; same scan 0.607, other scan 0.253
+  g06 (right): gap +0.245 [+0.237, +0.255] (other runs 0.798, autoencoder 0.553); run 1 alone +0.242, run 2 alone +0.249; T1 +0.236, FLAIR +0.254; same scan 0.606, other scan 0.264
+  g14 (right, back, bottom): gap +0.244 [+0.235, +0.254] (other runs 0.827, autoencoder 0.583); run 1 alone +0.255, run 2 alone +0.233; T1 +0.239, FLAIR +0.248; same scan 0.643, other scan 0.246
+  g02 (centre): gap +0.233 [+0.225, +0.243] (other runs 0.907, autoencoder 0.673); run 1 alone +0.235, run 2 alone +0.232; T1 +0.246, FLAIR +0.221; same scan 0.753, other scan 0.303
+  g10 (right, bottom): gap +0.233 [+0.224, +0.243] (other runs 0.802, autoencoder 0.568); run 1 alone +0.234, run 2 alone +0.232; T1 +0.237, FLAIR +0.229; same scan 0.594, other scan 0.246
+  g03 (left, front): gap +0.226 [+0.219, +0.235] (other runs 0.768, autoencoder 0.542); run 1 alone +0.231, run 2 alone +0.222; T1 +0.234, FLAIR +0.219; same scan 0.573, other scan 0.151
+  g12 (left, back, bottom): gap +0.223 [+0.215, +0.233] (other runs 0.812, autoencoder 0.589); run 1 alone +0.217, run 2 alone +0.229; T1 +0.231, FLAIR +0.215; same scan 0.606, other scan 0.186
+  g08 (middle, back): gap +0.203 [+0.194, +0.212] (other runs 0.762, autoencoder 0.560); run 1 alone +0.216, run 2 alone +0.190; T1 +0.213, FLAIR +0.192; same scan 0.573, other scan 0.187
+  g09 (left, bottom): gap +0.196 [+0.187, +0.205] (other runs 0.751, autoencoder 0.555); run 1 alone +0.198, run 2 alone +0.193; T1 +0.203, FLAIR +0.188; same scan 0.534, other scan 0.188
+  whole code: gap +0.252 [+0.248, +0.256] (other runs 0.787, autoencoder 0.536)
+  With labels (one region's extra put back), named at 5% over 240: wmh_ucd in g05 (right, front) +0.117; wmh_ucd in g03 (left, front) +0.091; wmh_ucd in g07 (left, front, top) +0.083; wmh_ucd in g11 (right, back, top) +0.036; adas13 in g02 (centre) +0.026; wmh_ucd in g15 (left, back, top) +0.023; md in g03 (left, front) +0.023; cdrsb in g10 (right, bottom) +0.022; md in g07 (left, front, top) +0.020; tau_entorhinal in g02 (centre) +0.020; md in g05 (right, front) +0.019; adas13 in g10 (right, bottom) +0.019; cdrsb in g11 (right, back, top) +0.016; age in g08 (middle, back) +0.015; cdrsb in g09 (left, bottom) +0.014; md in g13 (middle, front, top) +0.013; age in g12 (left, back, bottom) +0.012; md in g11 (right, back, top) +0.011; centiloid in g06 (right) +0.009; FreeSurfer whole in g05 (right, front) +0.007; FreeSurfer whole in g02 (centre) +0.007; FreeSurfer whole in g10 (right, bottom) +0.007; FreeSurfer whole in g09 (left, bottom) +0.005; FreeSurfer whole in g14 (right, back, bottom) +0.005; FreeSurfer whole in g12 (left, back, bottom) +0.005; FreeSurfer own parts in g05 (right, front) +0.004; FreeSurfer whole in g03 (left, front) +0.004; FreeSurfer own parts in g10 (right, bottom) +0.004; FreeSurfer whole in g15 (left, back, top) +0.004; FreeSurfer own parts in g02 (centre) +0.003; FreeSurfer own parts in g07 (left, front, top) +0.003; FreeSurfer own parts in g09 (left, bottom) +0.003; FreeSurfer own parts in g03 (left, front) +0.003; FreeSurfer whole in g11 (right, back, top) +0.003; FreeSurfer own parts in g06 (right) +0.002; FreeSurfer own parts in g14 (right, back, bottom) +0.002; FreeSurfer own parts in g01 (middle, top) +0.002; FreeSurfer own parts in g00 (right, top) +0.002; FreeSurfer own parts in g04 (left) +0.002; FreeSurfer own parts in g12 (left, back, bottom) +0.002
+     FreeSurfer whole: largest g05 (right, front) +0.007 [+0.005, +0.009]; g02 (centre) +0.007 [+0.005, +0.009]; g10 (right, bottom) +0.007 [+0.004, +0.009]
+     FreeSurfer own parts: largest g05 (right, front) +0.004 [+0.003, +0.006]; g10 (right, bottom) +0.004 [+0.003, +0.005]; g02 (centre) +0.003 [+0.002, +0.004]
+     adas13: largest g02 (centre) +0.026 [+0.013, +0.040]; g10 (right, bottom) +0.019 [+0.006, +0.031]; g14 (right, back, bottom) +0.014 [+0.004, +0.025]
+     faq: largest g10 (right, bottom) +0.016 [-0.002, +0.030]; g06 (right) +0.011 [-0.005, +0.025]; g11 (right, back, top) +0.009 [-0.006, +0.020]
+     cdrsb: largest g10 (right, bottom) +0.022 [+0.005, +0.036]; g11 (right, back, top) +0.016 [+0.008, +0.025]; g02 (centre) +0.016 [-0.001, +0.031]
+     mmse: largest g06 (right) +0.010 [-0.000, +0.020]; g02 (centre) +0.008 [-0.008, +0.018]; g11 (right, back, top) +0.007 [-0.002, +0.017]
+     moca: largest g02 (centre) +0.017 [+0.001, +0.032]; g03 (left, front) +0.010 [+0.000, +0.020]; g11 (right, back, top) +0.008 [+0.002, +0.016]
+     ravlt_immediate: largest g06 (right) +0.008 [-0.002, +0.018]; g10 (right, bottom) +0.007 [-0.002, +0.016]; g15 (left, back, top) +0.007 [-0.001, +0.014]
+     wmh_ucd: largest g05 (right, front) +0.117 [+0.083, +0.151]; g03 (left, front) +0.091 [+0.061, +0.122]; g07 (left, front, top) +0.083 [+0.053, +0.111]
+     md: largest g03 (left, front) +0.023 [+0.012, +0.032]; g07 (left, front, top) +0.020 [+0.010, +0.033]; g05 (right, front) +0.019 [+0.008, +0.030]
+     tau_meta_temporal: largest g02 (centre) +0.021 [-0.001, +0.038]; g15 (left, back, top) +0.010 [-0.017, +0.033]; g10 (right, bottom) +0.008 [-0.004, +0.021]
+     tau_entorhinal: largest g02 (centre) +0.020 [+0.006, +0.032]; g06 (right) +0.008 [+0.001, +0.017]; g15 (left, back, top) +0.006 [-0.000, +0.012]
+     centiloid: largest g06 (right) +0.009 [+0.003, +0.014]; g10 (right, bottom) +0.006 [+0.001, +0.012]; g02 (centre) +0.005 [-0.001, +0.011]
+     ptau217: largest g11 (right, back, top) +0.005 [-0.001, +0.012]; g03 (left, front) +0.004 [-0.001, +0.010]; g13 (middle, front, top) +0.003 [-0.005, +0.011]
+     age: largest g08 (middle, back) +0.015 [+0.006, +0.024]; g12 (left, back, bottom) +0.012 [+0.004, +0.020]; g02 (centre) +0.010 [+0.002, +0.020]
+
+4. DO BOTH SCANS SHOW IT? PARTLY: same scan type +0.610 [+0.606, +0.612], other +0.250 [+0.240, +0.256]

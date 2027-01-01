@@ -1,0 +1,2 @@
+2026-12-31 19:55:23 GMT
+RULES2.md 9ff8c9f7b409, before the training job is sent; both halves of the rehearsal passed with these bytes

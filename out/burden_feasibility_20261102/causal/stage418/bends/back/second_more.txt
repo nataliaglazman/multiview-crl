@@ -1,0 +1,46 @@
+ADDED, described only. R2 of the 253 measures, 272 new people, 2 mm codes: T1 alone | FLAIR alone | both | gain of the second scan (each network)
+small matches across scans, contrastive: mean 0.296 | 0.276 | 0.311 | 0.025
+    seed 42: 0.293 | 0.278 | 0.311 | 0.025
+    seed 1: 0.295 | 0.272 | 0.308 | 0.025
+    seed 2: 0.299 | 0.279 | 0.313 | 0.024
+small matches within one scan, contrastive: mean 0.310 | 0.275 | 0.321 | 0.028
+    seed 42: 0.308 | 0.275 | 0.318 | 0.027
+    seed 1: 0.310 | 0.276 | 0.322 | 0.030
+    seed 2: 0.312 | 0.275 | 0.322 | 0.029
+small matches within one scan, autoencoder: mean 0.283 | 0.254 | 0.301 | 0.033
+    seed 42: 0.284 | 0.258 | 0.304 | 0.033
+    seed 1: 0.284 | 0.252 | 0.300 | 0.032
+    seed 2: 0.282 | 0.253 | 0.300 | 0.033
+fine-detail task, contrastive: mean 0.314 | 0.272 | 0.320 | 0.027
+    seed 42: 0.315 | 0.274 | 0.323 | 0.028
+    seed 1: 0.314 | 0.272 | 0.319 | 0.026
+    seed 2: 0.314 | 0.270 | 0.319 | 0.027
+fine-detail task, autoencoder: mean 0.302 | 0.257 | 0.310 | 0.031
+    seed 42: 0.301 | 0.257 | 0.311 | 0.032
+    seed 1: 0.302 | 0.257 | 0.309 | 0.030
+    seed 2: 0.302 | 0.258 | 0.311 | 0.031
+gain of the second scan, mean of the networks [95% over people]
+1 mm, contrastive, code: +0.001 [-0.003, +0.005]
+1 mm, contrastive, inside: +0.025 [+0.021, +0.029]
+1 mm, autoencoder, code: +0.031 [+0.027, +0.036]
+1 mm, autoencoder, inside: +0.033 [+0.025, +0.039]
+1 mm, untrained, code: +0.028 [+0.025, +0.031]
+1 mm, untrained, inside: +0.032 [+0.027, +0.037]
+2 mm, contrastive, code: +0.005 [-0.000, +0.010]
+2 mm, contrastive, inside: +0.028 [+0.024, +0.032]
+2 mm, autoencoder, code: +0.032 [+0.028, +0.036]
+2 mm, autoencoder, inside: +0.031 [+0.024, +0.037]
+2 mm, untrained, code: +0.028 [+0.025, +0.031]
+2 mm, untrained, inside: +0.032 [+0.027, +0.037]
+2 mm, small matches across scans, contrastive, code: +0.025 [+0.022, +0.028]
+2 mm, small matches within one scan, contrastive, code: +0.028 [+0.025, +0.032]
+2 mm, small matches within one scan, autoencoder, code: +0.033 [+0.029, +0.036]
+2 mm, fine-detail task, contrastive, code: +0.027 [+0.025, +0.030]
+2 mm, fine-detail task, autoencoder, code: +0.031 [+0.028, +0.034]
+contrastive inside minus its code, pair by pair
+1 mm, T1 alone: +0.052, +0.058, +0.048, +0.049, +0.051, +0.041; mean +0.050 [+0.038, +0.062]
+1 mm, FLAIR alone: +0.022, +0.022, +0.012, +0.017, +0.023, +0.020; mean +0.019 [+0.008, +0.029]
+1 mm, the gap from T1 minus the gap from FLAIR: +0.030, +0.036, +0.037, +0.032, +0.028, +0.021; mean +0.031 [+0.018, +0.042]
+2 mm, T1 alone: +0.036, +0.032, +0.030; mean +0.033 [+0.017, +0.049]
+2 mm, FLAIR alone: +0.008, +0.008, +0.004; mean +0.007 [-0.004, +0.017]
+2 mm, the gap from T1 minus the gap from FLAIR: +0.028, +0.024, +0.026; mean +0.026 [+0.010, +0.041]

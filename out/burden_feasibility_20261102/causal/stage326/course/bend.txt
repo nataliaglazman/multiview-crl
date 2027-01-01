@@ -1,0 +1,17 @@
+Stage 326: the seven features other than the spot, read from the whole-brain codes (R2 of their values, worse of T1 and FLAIR; mean of the seven, median of seeds 6-10; then feature by feature)
+                               straight line  flexible       brain  ventricle     burden  thickness   temporal         lr     sulcal   (straight line)
+  11 units, alike, step 10,000          0.88      0.92        0.95       0.96       0.81       0.91       0.93       0.92       0.66
+  11 units, alike, step 20,000          0.91      0.95        0.94       0.96       0.82       0.93       0.95       0.92       0.81
+  11 units, alike, step 30,000          0.88      0.95        0.87       0.92       0.80       0.89       0.92       0.91       0.81
+  11 units, alike, step 40,000          0.67      0.91        0.39       0.60       0.59       0.54       0.77       0.88       0.79
+  11 units, alike, step 50,000          0.54      0.87        0.24       0.37       0.40       0.47       0.78       0.81       0.80
+  11 units, random, step 20,000          0.43      0.89        0.14       0.21       0.28       0.27       0.73       0.73       0.64
+  11 units, random, step 50,000          0.40      0.85        0.11       0.15       0.20       0.32       0.66       0.69       0.77
+  128 units, alike, step 10,000          0.93      0.95        0.97       0.98       0.89       0.96       0.94       0.92       0.82
+  128 units, alike, step 20,000          0.94      0.95        0.98       0.98       0.90       0.96       0.96       0.92       0.86
+  128 units, alike, step 30,000          0.94      0.96        0.98       0.98       0.91       0.97       0.96       0.92       0.87
+  128 units, alike, step 40,000          0.95      0.95        0.98       0.98       0.91       0.97       0.97       0.93       0.87
+  128 units, alike, step 50,000          0.95      0.95        0.98       0.98       0.91       0.97       0.97       0.93       0.88
+  128 units, random, step 20,000          0.92      0.94        0.97       0.97       0.89       0.95       0.94       0.91       0.85
+  128 units, random, step 50,000          0.94      0.95        0.97       0.97       0.91       0.96       0.96       0.92       0.88
+  128 units with the pair beside it, own parts at step 50,000, median: brain 0.99 ventricle 0.95 burden 0.75 spot 0.56 thickness 0.92 temporal 0.96 lr 0.95 sulcal 0.81; the spot, seed by seed: 0.63 0.56 0.55 0.63 0.23; all eight held in 4 of 5

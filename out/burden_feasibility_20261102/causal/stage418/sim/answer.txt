@@ -1,0 +1,94 @@
+MAIN QUESTION, D1, spot: WORKS; held in 3 of 3; T1/FLAIR set 1 0.636/0.710, set 2 0.617/0.690, set 3 0.424/0.554
+beside it, D1, burden: WORKS; held in 3 of 3; T1/FLAIR set 1 0.588/0.627, set 2 0.534/0.542, set 3 0.512/0.603
+   D1 against the patterns as they are: brain 0.911 for 0.923, ventricle 0.753 for 0.718, burden 0.568 for 0.492, thickness 0.422 for 0.509 FALLS, temporal 0.703 for 0.713, lr 0.815 for 0.871 FALLS, sulcal 0.689 for 0.677
+MAIN QUESTION, D2, spot: WORKS; held in 3 of 3; T1/FLAIR set 1 0.642/0.711, set 2 0.610/0.695, set 3 0.490/0.557
+beside it, D2, burden: WORKS; held in 3 of 3; T1/FLAIR set 1 0.582/0.621, set 2 0.534/0.539, set 3 0.522/0.595
+   D2 against the patterns as they are: brain 0.910 for 0.923, ventricle 0.748 for 0.718, burden 0.566 for 0.492, thickness 0.424 for 0.509 FALLS, temporal 0.697 for 0.713, lr 0.812 for 0.871 FALLS, sulcal 0.684 for 0.677
+
+spot, T1/FLAIR
+  as drawn patterns 512: set 1 0.203/0.540, set 2 0.238/0.574, set 3 0.081/0.525
+  as drawn patterns 128: set 1 -0.005/-0.003, set 2 -0.010/-0.008, set 3 -0.004/-0.004
+  as drawn patterns 64: set 1 0.002/-0.001, set 2 -0.004/-0.006, set 3 -0.012/-0.002
+  equal patterns 512: set 1 0.571/0.711, set 2 0.531/0.688, set 3 0.533/0.692
+  equal patterns 128: set 1 -0.002/0.508, set 2 -0.009/0.577, set 3 0.000/0.261
+  equal patterns 64: set 1 -0.003/-0.002, set 2 -0.011/-0.012, set 3 -0.006/-0.004
+  predict other 512: set 1 0.588/0.697, set 2 0.552/0.684, set 3 0.521/0.687
+  predict other 128: set 1 -0.003/0.253, set 2 -0.011/0.324, set 3 0.000/0.086
+  predict other 64: set 1 -0.003/-0.002, set 2 -0.012/-0.016, set 3 -0.003/-0.006
+  fine alone, loudest 512: set 1 0.426/0.586, set 2 0.422/0.538, set 3 0.184/0.242
+  fine alone, loudest 128: set 1 -0.003/-0.023, set 2 -0.007/-0.013, set 3 -0.006/-0.008
+  fine alone, loudest 64: set 1 -0.001/-0.003, set 2 -0.011/-0.011, set 3 -0.006/-0.006
+  fine alone, predict other 512: set 1 0.444/0.560, set 2 0.432/0.534, set 3 0.199/0.224
+  fine alone, predict other 128: set 1 -0.013/-0.003, set 2 -0.011/-0.013, set 3 -0.005/-0.004
+  fine alone, predict other 64: set 1 -0.001/-0.001, set 2 -0.009/-0.020, set 3 -0.005/-0.003
+  three levels, loudest 512: set 1 0.636/0.710, set 2 0.617/0.690, set 3 0.424/0.554
+  three levels, loudest 128: set 1 -0.003/0.413, set 2 -0.004/0.348, set 3 -0.003/0.010
+  three levels, loudest 64: set 1 -0.001/-0.001, set 2 -0.011/-0.011, set 3 -0.013/-0.005
+  three levels, predict other 512: set 1 0.642/0.711, set 2 0.610/0.695, set 3 0.490/0.557
+  three levels, predict other 128: set 1 0.246/0.308, set 2 0.135/0.253, set 3 -0.006/-0.001
+  three levels, predict other 64: set 1 -0.001/-0.001, set 2 -0.008/-0.012, set 3 -0.008/-0.004
+  one layer, three levels 512: set 1 -0.003/-0.005, set 2 -0.004/-0.008, set 3 -0.008/0.003
+  as drawn patterns 512, not scaled: set 1 -0.007/0.514, set 2 -0.002/0.539, set 3 -0.006/0.469
+  equal patterns 512, not scaled: set 1 0.455/0.695, set 2 0.434/0.645, set 3 0.365/0.661
+  predict other 512, not scaled: set 1 -0.002/0.574, set 2 -0.011/0.555, set 3 -0.007/0.422
+  fine alone, loudest 512, not scaled: set 1 0.359/0.579, set 2 0.182/0.467, set 3 -0.008/0.046
+  fine alone, predict other 512, not scaled: set 1 0.351/0.548, set 2 0.210/0.402, set 3 -0.004/-0.003
+  three levels, loudest 512, not scaled: set 1 0.601/0.688, set 2 0.453/0.657, set 3 0.228/0.456
+  three levels, predict other 512, not scaled: set 1 0.614/0.685, set 2 0.449/0.612, set 3 0.035/0.402
+  one layer, three levels 512, not scaled: set 1 -0.007/-0.006, set 2 0.003/-0.008, set 3 -0.007/-0.007
+
+bias of the effect, spot counts (on) / spot doesn't (off) / difference; 25 studies a set
+  as drawn patterns 512 FLAIR set 1: -1.019 / -1.236 / +0.217 (standard error 0.388)
+  as drawn patterns 512 FLAIR set 2: -1.550 / -1.693 / +0.143 (standard error 0.285)
+  as drawn patterns 512 FLAIR set 3: -0.709 / -1.012 / +0.303 (standard error 0.286)
+  as drawn patterns 512 T1 set 1: -1.765 / -1.846 / +0.081 (standard error 0.354)
+  as drawn patterns 512 T1 set 2: -1.451 / -1.249 / -0.202 (standard error 0.323)
+  as drawn patterns 512 T1 set 3: -0.814 / -1.190 / +0.376 (standard error 0.314)
+  equal patterns 512 FLAIR set 1: -1.287 / -1.084 / -0.204 (standard error 0.384)
+  equal patterns 512 FLAIR set 2: -1.022 / -1.088 / +0.066 (standard error 0.340)
+  equal patterns 512 FLAIR set 3: +0.259 / -0.321 / +0.580 (standard error 0.425)
+  equal patterns 512 T1 set 1: -0.351 / +0.023 / -0.374 (standard error 0.572)
+  equal patterns 512 T1 set 2: -0.354 / -1.157 / +0.802 (standard error 0.448)
+  equal patterns 512 T1 set 3: -1.003 / -1.010 / +0.007 (standard error 0.353)
+  fine alone, predict other 512 FLAIR set 1: -0.817 / -0.447 / -0.370 (standard error 0.346)
+  fine alone, predict other 512 FLAIR set 2: +0.627 / +0.505 / +0.122 (standard error 0.394)
+  fine alone, predict other 512 FLAIR set 3: +0.868 / +0.344 / +0.524 (standard error 0.575)
+  fine alone, predict other 512 T1 set 1: +0.143 / +0.258 / -0.115 (standard error 0.465)
+  fine alone, predict other 512 T1 set 2: +0.557 / +0.271 / +0.286 (standard error 0.314)
+  fine alone, predict other 512 T1 set 3: -0.306 / -0.195 / -0.111 (standard error 0.434)
+  none  set 1: +1.169 / +1.105 / +0.064 (standard error 0.010)
+  none  set 2: +1.134 / +1.085 / +0.050 (standard error 0.011)
+  none  set 3: +1.165 / +1.099 / +0.066 (standard error 0.011)
+  one layer, three levels 512 FLAIR set 1: +0.235 / +0.165 / +0.070 (standard error 0.012)
+  one layer, three levels 512 FLAIR set 2: +0.247 / +0.184 / +0.062 (standard error 0.014)
+  one layer, three levels 512 FLAIR set 3: +0.191 / +0.116 / +0.075 (standard error 0.013)
+  one layer, three levels 512 T1 set 1: +0.259 / +0.154 / +0.106 (standard error 0.011)
+  one layer, three levels 512 T1 set 2: +0.222 / +0.146 / +0.076 (standard error 0.016)
+  one layer, three levels 512 T1 set 3: +0.233 / +0.161 / +0.072 (standard error 0.016)
+  predict other 512 FLAIR set 1: -0.770 / -0.819 / +0.049 (standard error 0.369)
+  predict other 512 FLAIR set 2: -0.915 / -0.663 / -0.252 (standard error 0.384)
+  predict other 512 FLAIR set 3: -0.086 / -0.299 / +0.213 (standard error 0.435)
+  predict other 512 T1 set 1: +0.479 / -0.052 / +0.532 (standard error 0.471)
+  predict other 512 T1 set 2: -0.663 / -1.221 / +0.559 (standard error 0.393)
+  predict other 512 T1 set 3: -0.849 / -1.127 / +0.278 (standard error 0.435)
+  seven  set 1: -0.004 / -0.001 / -0.003 (standard error 0.007)
+  seven  set 2: -0.009 / -0.016 / +0.006 (standard error 0.006)
+  seven  set 3: -0.013 / -0.019 / +0.006 (standard error 0.006)
+  six  set 1: +0.091 / -0.001 / +0.092 (standard error 0.009)
+  six  set 2: +0.068 / -0.015 / +0.083 (standard error 0.011)
+  six  set 3: +0.063 / -0.019 / +0.082 (standard error 0.010)
+  tabular  set 1: +0.628 / +0.552 / +0.077 (standard error 0.011)
+  tabular  set 2: +0.615 / +0.543 / +0.072 (standard error 0.010)
+  tabular  set 3: +0.626 / +0.551 / +0.074 (standard error 0.011)
+  three levels, loudest 512 FLAIR set 1: -0.516 / -0.790 / +0.275 (standard error 0.365)
+  three levels, loudest 512 FLAIR set 2: -0.450 / -0.598 / +0.149 (standard error 0.272)
+  three levels, loudest 512 FLAIR set 3: +0.298 / +0.204 / +0.094 (standard error 0.455)
+  three levels, loudest 512 T1 set 1: +0.371 / +0.938 / -0.568 (standard error 0.423)
+  three levels, loudest 512 T1 set 2: -0.015 / +0.023 / -0.037 (standard error 0.322)
+  three levels, loudest 512 T1 set 3: -0.865 / +0.277 / -1.142 (standard error 0.431)
+  three levels, predict other 512 FLAIR set 1: -0.714 / -0.861 / +0.146 (standard error 0.362)
+  three levels, predict other 512 FLAIR set 2: +0.437 / -0.336 / +0.774 (standard error 0.352)
+  three levels, predict other 512 FLAIR set 3: +1.264 / +0.519 / +0.745 (standard error 0.601)
+  three levels, predict other 512 T1 set 1: +0.175 / +0.293 / -0.118 (standard error 0.335)
+  three levels, predict other 512 T1 set 2: +0.040 / -0.284 / +0.324 (standard error 0.346)
+  three levels, predict other 512 T1 set 3: -0.746 / -0.684 / -0.063 (standard error 0.321)

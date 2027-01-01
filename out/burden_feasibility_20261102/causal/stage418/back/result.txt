@@ -1,0 +1,25 @@
+people 1121+431; largest gap to stage 409 0.0000; shuffled .05 or more: none
+ATTEMPT A, 512 loudest patterns of the equal-spread scans: IN PART; T1 0.345, FLAIR 0.854
+HELPS? HELPS: T1 +0.318 [+0.282, +0.352]; FLAIR (described) +0.327 [+0.295, +0.368]
+spread under the spots, t1: {"voxels under spots": 2775, "of them brain": 2775, "brain voxels": 181970, "mean spread under spots": 0.21553432729649669, "median spread of the brain": 0.6482229736032807, "ratio": 0.33250029090824224, "share of brain voxels with less spread than the mean under the spots": 0.020360498983348903}
+spread under the spots, flair: {"voxels under spots": 2779, "of them brain": 2779, "brain voxels": 189561, "mean spread under spots": 0.3002345438318384, "median spread of the brain": 0.692741886245659, "ratio": 0.43340030362386617, "share of brain voxels with less spread than the mean under the spots": 0.05104953023037439}
+B, as drawn, c3: T1 -0.00 0.01 0.01 0.03 | FLAIR 0.36 0.35 0.41 0.49 | mean 0.207
+B, as drawn, last: T1 0.00 -0.00 -0.00 -0.00 | FLAIR 0.17 0.16 0.19 0.32 | mean 0.105
+B, as drawn, code: T1 -0.00 0.00 -0.00 -0.01 | FLAIR 0.00 -0.02 0.03 0.15 | mean 0.019
+B, turned up, c3: T1 0.05 0.05 0.05 0.05 | FLAIR 0.47 0.47 0.47 0.47 | mean 0.259
+B, turned up, last: T1 0.05 0.03 0.05 0.02 | FLAIR 0.43 0.44 0.44 0.45 | mean 0.240
+B, turned up, code: T1 -0.00 0.01 -0.00 0.06 | FLAIR 0.15 0.16 0.20 0.21 | mean 0.099
+B, equal, c3: T1 0.14 0.12 0.17 0.13 | FLAIR 0.61 0.57 0.63 0.63 | mean 0.374
+B, equal, last: T1 0.08 0.07 0.09 0.07 | FLAIR 0.54 0.51 0.54 0.54 | mean 0.304
+B, equal, code: T1 0.04 0.06 0.00 0.02 | FLAIR 0.20 0.19 0.28 0.29 | mean 0.135
+B, equal turned up, c3: T1 0.39 0.37 0.39 0.39 | FLAIR 0.79 0.78 0.79 0.78 | mean 0.583
+B, equal turned up, last: T1 0.38 0.37 0.36 0.38 | FLAIR 0.77 0.77 0.79 0.76 | mean 0.573
+B, equal turned up, code: T1 0.12 0.20 0.17 0.17 | FLAIR 0.55 0.57 0.64 0.57 | mean 0.374
+as drawn patterns512: T1 0.027, FLAIR 0.526 | training people's fit 0.018, 0.487 | edge [0.0, 0.0, 0.0, 0.6], [0.0, 0.0, 1.0, 0.0]
+as drawn scan, not standardised: T1 0.067, FLAIR 0.589 | training people's fit -0.005, 0.572 | edge [0.0, 0.0, 0.0, 1.0], [1.0, 0.0, 0.0, 0.8]
+equal, no cut patterns512: T1 0.338, FLAIR 0.852 | training people's fit 0.306, 0.824 | edge [0.0, 0.0, 0.0, 0.6], [0.0, 0.0, 0.8, 0.0]
+equal pairs512: T1 0.388, FLAIR 0.841 | training people's fit 0.401, 0.771 | edge [0.0, 0.0, 0.0, 0.6], [0.0, 0.0, 0.6, 0.0]
+equal patterns128: T1 0.046, FLAIR 0.851 | training people's fit 0.043, 0.812 | edge [0.0, 0.0, 0.0, 1.0], [0.0, 0.0, 1.0, 0.0]
+equal patterns256: T1 0.200, FLAIR 0.872 | training people's fit 0.174, 0.832 | edge [0.0, 0.0, 0.0, 1.0], [0.0, 0.0, 0.8, 0.0]
+equal patterns512: T1 0.345, FLAIR 0.854 | training people's fit 0.310, 0.844 | edge [0.0, 0.0, 0.0, 0.6], [0.0, 0.0, 0.8, 0.0]
+equal patterns64: T1 -0.001, FLAIR 0.809 | training people's fit -0.006, 0.768 | edge [0.0, 0.0, 0.0, 1.0], [0.0, 0.0, 0.0, 0.0]

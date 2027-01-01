@@ -1,0 +1,30 @@
+Frozen 2026-12-28 16:20:51 GMT, before any number of this stage exists
+de9a20ae6bf051932993b7d25015ab337a5a9148378cb2cc53b6f88fdf499628  RULES.md
+4dc4d8a8b9113350c74e183d4c4746048442d6d24a3c1655705745743216412b  check407.py
+2026-12-28 16:23:21 GMT, 'Change to part 1b' added to RULES.md; no code computed yet
+49b42801ca1cfc1c6f5931c56b29a84834a9ead88bd643a679c90ec1b13a3eed  RULES.md
+2026-12-28 16:23:53 GMT, part 1b's scripts, before any code of the 30
+9d1f5539b6a307b8d7bcf252356f97c0ef2b5240dbe64fc77507228fe102358f  check407_spot.py
+19e8d4091fb5df78fa244261f7c0979c408fc1c59b70b8b57ad3ab2ea46110b6  draw_spot407.py
+2026-12-28 16:29:46 GMT, 'Change to the first check' added to RULES.md; no code computed yet
+7c98e5197e5d6bd81f2c8f21b830606328d88b07e988bb772c60bab13fd618c5  RULES.md
+2026-12-28 16:56:15 GMT, practice line added to RULES.md (300 people); no code of the 130 computed yet
+586405fda0b299d67fd9810b424991766a38aeefe9829b9327a6c78c6eb8068d  RULES.md
+0cd4df8a8c62431ddb457e732a0a2f102d654f5bc4d694105d8ef875fff62da2  more407.py
+2026-12-28 17:32:37 GMT, part 1 predicted (100 codes and 10 untrained); no verdict and no factor of a person opened
+c19d255378dc27a97676d79e831aa48db9eeb9f38167d5b578d404c1c007aaae  out/predictions.json
+2026-12-28 17:35:15 GMT, part 1b predicted (30 codes, eight factors; and seven); no verdict and no factor of a person opened
+ccb76f48f0b6a0c323bb9e998adfa8ffe8e1c17828949582f051534664b346f8  out_s302a/predictions.json
+f9a62384298d72894bc554eac1c2981704745dfa55bffd5e8dde5f5cada86a81  out_s283h/predictions.json
+ab3f5f91e0708173131dedcf9f4717646453afc750630fd84940128135e33890  out_s302a/predictions_seven.json
+d315ede41b7129dd98cac2bf2a7012480965d88b730235bd8151795bff47450b  out_s283h/predictions_seven.json
+6dac122d8077de7d72e1d0b3cb61adc1782bca4a63bf2cd06011a6ffc64befdd  out_spot/predictions.json
+04b42cc2eb4db6c46d1b4614b5156dd1cdcfb31289fad7f1ccb3915451943057  out_spot_seven/predictions.json
+2026-12-28 17:49:13 GMT, second round's rules, before any number of its networks
+944b5d92d6fc7a3d91811ee2c9ccdcd314ce7fdb10bc4a98599f06492450965a  RULES-2.md
+2026-12-28 17:54:11 GMT, second round's scripts and lists, before any prediction of its networks
+2e5678bd48b07aea3a979bc2a5ecedd31d8b2f82feee0565294f8efb9be503ee  codes2_scanonly.py
+5124026a5f37886b142cc1e647f06278c20d590588665d742d1ff2f48327ad4e  score2.py
+6a3e8a58e41c2bf798d0d54019f7226724f10e4b04ce926849cf7e2558989240  groups2.json
+2026-12-28 18:44:55 GMT, second round's predictions, before any factor or verdict
+68122b9468f53b2775ad04293ff1d01cd7c713753e654505b895b8d90ec0cfff  out2/predictions.json

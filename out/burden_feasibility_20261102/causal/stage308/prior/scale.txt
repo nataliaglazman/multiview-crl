@@ -1,0 +1,11 @@
+10|0 (1000, 276) spread of the units (5%, 50%, 95%): [0.97, 1.38, 2.91]
+whole_s166 (1000, 256) spread of the units (5%, 50%, 95%): [0.26, 0.33, 0.48]
+region_s166 (1000, 256) spread of the units (5%, 50%, 95%): [0.06, 0.14, 0.32]
+10|0         fixed learner                       bias +0.041  one study 0.199
+10|1         fixed learner                       bias +0.037  one study 0.182
+10|0         fixed learner, true factors given   bias +0.010  one study 0.199
+10|0         tuned learner                       bias +0.099  one study 0.125
+10|0         tuned learner, true factors given   bias +0.059  one study 0.092
+whole_s166   tuned learner, true factors given   bias +0.023  one study 0.078
+region_s166  tuned learner, true factors given   bias +0.027  one study 0.079
+43 s

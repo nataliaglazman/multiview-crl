@@ -1,0 +1,33 @@
+== blur 8 mm
+q1 HOLDS
+q2 HOLDS
+q3 FAILS
+q4 FAILS
+VERDICT: on ADNI both kinds of network miss what is fine
+q3, agreement held against the others, contrastive minus autoencoder -0.00 [-0.05, +0.04]; q4, what the task adds against fineness: contrastive -0.08 [-0.20, +0.04], autoencoder +0.07 [-0.06, +0.19]
+R2 against fineness | fineness, agreement and loudness fixed | agreement, the others fixed | loudness, the others fixed | mean R2 in thirds: coarse, middle, fine
+  usual contrastive: -0.62 [-0.69, -0.53] | -0.35 [-0.46, -0.24] | +0.57 [+0.48, +0.66] | +0.06 [-0.05, +0.17] | 0.293, 0.041, 0.008
+  autoencoder: -0.65 [-0.72, -0.57] | -0.35 [-0.46, -0.24] | +0.58 [+0.48, +0.66] | +0.15 [+0.04, +0.26] | 0.293, 0.050, 0.014
+  contrastive + task: -0.56 [-0.64, -0.46] | -0.20 [-0.33, -0.07] | +0.77 [+0.70, +0.82] | +0.15 [+0.04, +0.26] | 0.369, 0.123, 0.065
+  autoencoder + task: -0.55 [-0.63, -0.45] | -0.16 [-0.29, -0.03] | +0.79 [+0.73, +0.84] | +0.20 [+0.08, +0.30] | 0.376, 0.158, 0.102
+  small matches: -0.65 [-0.72, -0.57] | -0.36 [-0.47, -0.25] | +0.56 [+0.46, +0.65] | +0.14 [+0.03, +0.25] | 0.293, 0.048, 0.009
+  16 region networks, 1 mm: -0.64 [-0.71, -0.55] | -0.35 [-0.46, -0.24] | +0.63 [+0.54, +0.71] | +0.12 [+0.01, +0.23] | 0.247, 0.055, 0.019
+  512 fine-detail numbers (256 a scan type): -0.48 [-0.58, -0.37] | -0.05 [-0.18, +0.08] | +0.75 [+0.68, +0.80] | +0.20 [+0.08, +0.31] | 0.302, 0.146, 0.110
+  512 plain patterns (256 a scan type): -0.41 [-0.51, -0.29] | +0.18 [+0.05, +0.30] | +0.78 [+0.72, +0.82] | +0.38 [+0.28, +0.48] | 0.490, 0.377, 0.365
+  fineness: thirds' means 0.70, 0.78, 0.83; rank correlation with agreement -0.45, with loudness -0.57
+== blur 4 mm (described only)
+q1 HOLDS
+q2 HOLDS
+q3 FAILS
+q4 FAILS
+q3, agreement held against the others, contrastive minus autoencoder -0.00 [-0.05, +0.05]; q4, what the task adds against fineness: contrastive -0.09 [-0.21, +0.03], autoencoder +0.07 [-0.06, +0.19]
+R2 against fineness | fineness, agreement and loudness fixed | agreement, the others fixed | loudness, the others fixed | mean R2 in thirds: coarse, middle, fine
+  usual contrastive: -0.61 [-0.68, -0.52] | -0.34 [-0.44, -0.22] | +0.55 [+0.45, +0.64] | -0.01 [-0.12, +0.11] | 0.285, 0.047, 0.010
+  autoencoder: -0.65 [-0.71, -0.57] | -0.34 [-0.44, -0.22] | +0.55 [+0.46, +0.64] | +0.07 [-0.04, +0.19] | 0.287, 0.053, 0.017
+  contrastive + task: -0.55 [-0.64, -0.46] | -0.19 [-0.33, -0.06] | +0.76 [+0.69, +0.81] | +0.10 [-0.02, +0.22] | 0.358, 0.128, 0.070
+  autoencoder + task: -0.55 [-0.63, -0.45] | -0.15 [-0.28, -0.01] | +0.78 [+0.71, +0.83] | +0.15 [+0.03, +0.26] | 0.368, 0.161, 0.107
+  small matches: -0.65 [-0.72, -0.57] | -0.35 [-0.46, -0.24] | +0.53 [+0.43, +0.63] | +0.06 [-0.05, +0.18] | 0.286, 0.052, 0.012
+  16 region networks, 1 mm: -0.64 [-0.71, -0.55] | -0.34 [-0.46, -0.23] | +0.61 [+0.51, +0.69] | +0.04 [-0.07, +0.16] | 0.242, 0.057, 0.022
+  512 fine-detail numbers (256 a scan type): -0.48 [-0.57, -0.37] | -0.02 [-0.16, +0.11] | +0.74 [+0.67, +0.80] | +0.19 [+0.06, +0.30] | 0.296, 0.149, 0.113
+  512 plain patterns (256 a scan type): -0.42 [-0.53, -0.31] | +0.20 [+0.06, +0.31] | +0.77 [+0.71, +0.82] | +0.38 [+0.27, +0.47] | 0.487, 0.381, 0.364
+  fineness: thirds' means 0.40, 0.48, 0.54; rank correlation with agreement -0.44, with loudness -0.66

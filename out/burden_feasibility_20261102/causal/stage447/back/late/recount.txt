@@ -1,0 +1,3 @@
+RULE 4, 1 mm: contrastive with small matches T1-FLAIR minus the autoencoder with small matches | faint -> ABOUT THE SAME
+RULE 4, 1 mm: contrastive with small matches T1-FLAIR minus the autoencoder with small matches | all -> ABOUT THE SAME
+agrees, 2 words, largest distance 0.0e+00

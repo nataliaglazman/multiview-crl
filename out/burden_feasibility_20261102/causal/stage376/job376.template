@@ -1,0 +1,57 @@
+#!/bin/bash
+# Stage 376 (rules: causal/stage376/NOTES.md): bias left by the combined region code, from saved codes. ONE CPU job, nothing trained; written by make_job376.py.
+# Writes adni/stage376/: group results only; it refuses to finish if an output holds a subject ID. Always exits 0 (a non-zero exit makes Run:ai start the pod again); the last line says
+# how it ended. A pod that is started again keeps the parts that are done. The checks come first: if one fails, no joined code is scored.
+set -uo pipefail
+cd "$(dirname "$0")/../../.." || exit 0
+export D=out/burden_feasibility_20261102
+export A=$D/adni O=$D/adni/stage376 H=$D/stage376
+export T=$(mktemp -d)  # the pod's own temporary folder; it goes with the pod
+stop() { echo "$(date '+%F %T') JOB FAILED: $*"; exit 0; }
+check() { # FILE SHA
+    [ "$(sha256sum "$1" 2> /dev/null | cut -c1-12)" = "$2" ] || stop "$1 is not the checked $2"
+}
+@CHECKS@
+saved=$(for h in T1 FLAIR side; do for i in $(seq 0 17); do echo "$A/stage371/parts/bias_F16_${h}_$i.npz"; done; done)
+[ "$(cat $saved 2> /dev/null | sha256sum | cut -c1-12)" = "fa43eff79481" ] || stop "stage 371's saved parts are not the checked ones"
+@PATH@
+export PYTHONUNBUFFERED=1 OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2 MKL_NUM_THREADS=2 THREADS=2 PYTHONWARNINGS=ignore PYTHONDONTWRITEBYTECODE=1
+export MALLOC_MMAP_MAX_=0 MALLOC_TRIM_THRESHOLD_=100000000000  # keeps freed memory for the next batch; speed only
+echo "$(date '+%F %T') START stage 376 on $(hostname); rules sha256 $(sha256sum "$H/rules_frozen.md" | cut -c1-64); change to checks 3 and 4 $(sha256sum "$H/amendment_frozen.md" | cut -c1-64)"
+python - <<'END' || stop "a module comes from another place"
+import importlib
+
+for m, d in {'score376': 'stage376', 'all371': 'stage371', 'fair344': 'stage344', 'one339': 'stage339', 'pairs328': 'stage328', 'ways323': 'stage323', 'score305': 'stage305', 'bias304': 'quick', 'both304': 'quick', 'core281': 'stage281', 'code_to_code': 'stage187'}.items():
+    f = importlib.import_module(m).__file__
+    assert f.split("/")[-2] == d, (m, f)
+END
+python "$H/score376.py" files --adni "$A" || stop "check 1"
+mkdir -p "$O/logs" "$O/parts" "$O/fits" "$O/made"
+@FLAGS@
+export FLAGS
+keep() { # FOLDER NAME SCRIPT COMMAND...: written whole or not at all; kept if it is there
+    local to=$1 f=$2 script=$3 cmd=$4; shift 4
+    [ -s "$O/$to/$f.npz" ] && return 0
+    python "$H/$script" "$cmd" "$T/$f.npz" "$@" $FLAGS > "$O/logs/$f.log" 2>&1 && cp "$T/$f.npz" "$O/$to/.$f.$(hostname)" && mv "$O/$to/.$f.$(hostname)" "$O/$to/$f.npz"
+}
+one() { # CODE HOW CHUNK, or fit CODE RUN HOW, or made SECOND RUN
+    if [ "$1" = made ]; then keep made "made_$2_$3" score376.py madeup --second "$2" --run "$3"; elif [ "$1" = fit ]; then keep fits "fit_$2_$3_$4" refit376.py fit --kind "$2" --run "$3" --how "$4"; else keep parts "bias_$1_$2_$3" score376.py score --kind "$1" --how "$2" --chunk "$3"; fi
+}
+export -f keep one
+run() { xargs -P 14 -L 1 bash -c 'one "$@"' _ || stop "a part failed: $(tail -q -n 1 "$O"/logs/{bias,fit,made}_*.log 2> /dev/null | grep -v '^PART\|^FIT\|^MADE' | head -n 2 | cut -c1-160 | tr '\n' ' ')"; }
+run < <(for k in nothing copy signal noise; do for s in 0 1 2; do echo "made $k $s"; done; done)
+python "$H/score376.py" madejoin "$O/madeup.json" --dir "$O/made" || stop "check 3, the made-up data"
+[ "$(python "$H/score376.py" list first | wc -l) $(python "$H/score376.py" list rest | wc -l)" = "324 324" ] || stop "the list of parts"
+run < <(python "$H/score376.py" list first)
+python "$H/score376.py" checks "$O/checks.json" --parts "$O/parts" --adni "$A" --madeup "$O/madeup.json" || stop "a check fails; no joined code was scored"
+echo "$(date '+%F %T') CHECKS 1 TO 4 PASS; the joined codes start"
+python "$H/score376.py" list rest > "$T/rest"
+run < <(head -n 108 "$T/rest"; for k in FF FS; do for r in 0 1 2; do for h in T1 FLAIR side; do echo "fit $k $r $h"; done; done; done; tail -n +109 "$T/rest")
+echo "$(date '+%F %T') every part is done"
+python "$H/score376.py" join "$O/result.json" --parts "$O/parts" --checks "$O/checks.json" > "$O/logs/join.log" 2>&1 || stop "join: $(tail -n 1 "$O/logs/join.log" | cut -c1-200)"
+python "$H/refit376.py" compare "$O/again.json" --fits "$O/fits" --parts "$O/parts" --result "$O/result.json" > "$O/logs/again.log" 2>&1
+[ -s "$O/again.json" ] || stop "the recount: $(tail -n 1 "$O/logs/again.log" | cut -c1-200)"
+n=$(cat "$O"/*.json "$O"/logs/*.log | grep -a -c -E '[0-9]{3}_S_[0-9]{3,5}' || true)
+[ "$n" = 0 ] || stop "the outputs hold a subject ID ($n lines)"
+python "$H/score376.py" rule "$O/result.json" --checks "$O/checks.json" --again "$O/again.json" --out "$O/rule.txt" || stop "a check fails; no comparison was read"
+echo "$(date '+%F %T') JOB DONE scoring"

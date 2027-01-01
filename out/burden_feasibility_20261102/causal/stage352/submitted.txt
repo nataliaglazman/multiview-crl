@@ -1,0 +1,5 @@
+2026-12-26 18:26:47 submitted burden-s352-00, regions g00 g01 g02 g03 
+2026-12-26 18:26:50 submitted burden-s352-01, regions g04 g05 g06 g07 
+2026-12-26 18:26:53 submitted burden-s352-02, regions g08 g09 g10 g11 
+2026-12-26 18:26:55 submitted burden-s352-03, regions g12 g13 g14 g15 
+2026-12-27 00:53:03 submitted burden-s352-score

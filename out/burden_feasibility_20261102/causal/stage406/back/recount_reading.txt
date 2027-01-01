@@ -1,0 +1,7 @@
+partner's step 6 of 6 pairs above 0
+  HOLDS [0.051, 0.0434, 0.0606]
+  YES [0.0384, 0.0272, 0.0535]
+step 20,000 6 of 6 pairs above 0
+  HOLDS [0.0518, 0.0438, 0.0623]
+  YES [0.0319, 0.0193, 0.0482]
+COUNTED AGAIN: agrees (largest distance 1.5e-16)

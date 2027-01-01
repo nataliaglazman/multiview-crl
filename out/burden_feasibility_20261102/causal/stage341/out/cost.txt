@@ -1,0 +1,16 @@
+RULE 4, contrastive, disc at 02: the cost rule holds here too
+  codes of step 10000; price +0.086 [+0.075, +0.097]; leaving the factor out adds +0.058 [+0.051, +0.066] (on), +0.001 [-0.001, +0.003] (off); all true factors -0.008; gate passes
+  painted  bias, on: missing 0.135, holding 0.070; off: 0.073, 0.062; D +0.054 [+0.048, +0.060]; true value given, D +0.001 [-0.001, +0.002]; gone minus rule -0.002 [-0.007, +0.002]; unread 0.75 / 0.11
+  ink      bias, on: missing 0.133, holding 0.070; off: 0.071, 0.061; D +0.052 [+0.046, +0.058]; true value given, D +0.001 [-0.001, +0.002]; gone minus rule -0.004 [-0.009, +0.000]; unread 0.76 / 0.10
+described only, autoencoder, disc at 02: the cost rule holds here too
+  codes of step 50000; price +0.086 [+0.075, +0.097]; leaving the factor out adds +0.058 [+0.051, +0.066] (on), +0.001 [-0.001, +0.003] (off); all true factors -0.008; gate passes
+  painted  bias, on: missing 0.110, holding 0.056; off: 0.049, 0.051; D +0.056 [+0.049, +0.062]; true value given, D -0.001 [-0.001, +0.000]; gone minus rule +0.002 [-0.001, +0.005]; unread 0.70 / 0.09
+  ink      bias, on: missing 0.153, holding 0.133; off: 0.095, 0.098; D +0.022 [+0.008, +0.037]; true value given, D -0.000 [-0.000, +0.000]; gone minus rule -0.003 [-0.006, +0.001]; unread 0.71 / 0.36
+RULE 4, contrastive, stripes at 02: the cost rule holds here too
+  codes of step 10000; price +0.096 [+0.086, +0.106]; leaving the factor out adds +0.062 [+0.056, +0.069] (on), +0.000 [-0.002, +0.002] (off); all true factors -0.008; gate passes
+  painted  bias, on: missing 0.133, holding 0.070; off: 0.070, 0.061; D +0.054 [+0.049, +0.060]; true value given, D +0.000 [-0.001, +0.002]; gone minus rule -0.007 [-0.011, -0.002]; unread 0.73 / 0.09
+  ink      bias, on: missing 0.132, holding 0.070; off: 0.071, 0.062; D +0.053 [+0.048, +0.059]; true value given, D +0.001 [-0.001, +0.002]; gone minus rule -0.007 [-0.011, -0.003]; unread 0.71 / 0.09
+described only, autoencoder, stripes at 02: costs: no; by the rule: yes; explained: yes
+  codes of step 50000; price +0.096 [+0.086, +0.106]; leaving the factor out adds +0.062 [+0.056, +0.069] (on), +0.000 [-0.002, +0.002] (off); all true factors -0.008; gate passes
+  painted  bias, on: missing 0.110, holding 0.056; off: 0.048, 0.048; D +0.053 [+0.047, +0.059]; true value given, D -0.000 [-0.001, +0.001]; gone minus rule -0.005 [-0.009, -0.001]; unread 0.71 / 0.09
+  ink      bias, on: missing 0.142, holding 0.133; off: 0.085, 0.078; D +0.002 [+0.001, +0.004]; true value given, D +0.000 [-0.000, +0.001]; gone minus rule -0.006 [-0.010, -0.003]; unread 0.69 / 0.60

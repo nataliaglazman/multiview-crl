@@ -1,0 +1,32 @@
+
+contrastive (10 codes): everyone T1 0.074, everyone FLAIR 0.073; telling the scan from the code, AUC 0.90
+  random mix: one 0.094 (error 0.134); best way: one; mixing loss +0.020 [+0.015, +0.026]
+  linked mix: one 0.087 (error 0.197); best way: one; mixing loss +0.013 [-0.009, +0.035]
+
+autoencoder, 10 units (10 codes): everyone T1 0.160, everyone FLAIR 0.164; telling the scan from the code, AUC 0.95
+  random mix: one 0.285 (error 0.312), to T1 0.186 (error 0.217), to FLAIR 0.187 (error 0.219), apart 0.166 (error 0.201); best way: apart; mixing loss +0.004 [-0.002, +0.011]
+  linked mix: one 0.303 (error 0.338), to T1 0.179 (error 0.214), to FLAIR 0.180 (error 0.213), apart 0.175 (error 0.227); best way: apart; mixing loss +0.013 [-0.007, +0.033]
+
+principal components, 64 units (1 codes): everyone T1 0.101, everyone FLAIR 0.084; telling the scan from the code, AUC 0.98
+  random mix: one 0.216 (error 0.251), to T1 0.108 (error 0.174), to FLAIR 0.106 (error 0.163), apart 0.102 (error 0.216); best way: apart; mixing loss +0.009 [-0.018, +0.037]
+  linked mix: one 0.233 (error 0.270), to T1 0.101 (error 0.189), to FLAIR 0.112 (error 0.185), apart 0.066 (error 0.324); best way: apart; mixing loss -0.026 [-0.089, +0.034]
+
+principal components, 128 units (1 codes): everyone T1 0.068, everyone FLAIR 0.077; telling the scan from the code, AUC 0.88
+  random mix: one 0.196 (error 0.242), to T1 0.090 (error 0.195), to FLAIR 0.132 (error 0.221), apart 0.075 (error 0.338); best way: apart; mixing loss +0.002 [-0.055, +0.061]
+  linked mix: one 0.231 (error 0.277), to T1 0.066 (error 0.197), to FLAIR 0.124 (error 0.237), apart 0.028 (error 0.405); best way: apart; mixing loss -0.045 [-0.125, +0.032]
+
+M1, either scan will do: does not pass (random False, linked False)
+M2, autoencoder, 10 units, random: loses -0.016 [-0.024, -0.007] more than the contrastive code: not settled
+M2, autoencoder, 10 units, linked: loses -0.000 [-0.029, +0.028] more than the contrastive code: not settled
+M2, principal components, 64 units, random: loses -0.011 [-0.039, +0.018] more than the contrastive code: not settled
+M2, principal components, 64 units, linked: loses -0.039 [-0.107, +0.027] more than the contrastive code: not settled
+M2, principal components, 128 units, random: loses -0.018 [-0.075, +0.041] more than the contrastive code: not settled
+M2, principal components, 128 units, linked: loses -0.058 [-0.140, +0.023] more than the contrastive code: not settled
+
+Described, bias in the mixed study, other code's best way minus the contrastive code
+  autoencoder, 10 units, random: +0.073 [+0.060, +0.085]
+  autoencoder, 10 units, linked: +0.088 [+0.058, +0.119]
+  principal components, 64 units, random: +0.008 [-0.024, +0.042]
+  principal components, 64 units, linked: -0.020 [-0.088, +0.044]
+  principal components, 128 units, random: -0.019 [-0.083, +0.044]
+  principal components, 128 units, linked: -0.059 [-0.139, +0.019]

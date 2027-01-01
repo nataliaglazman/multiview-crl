@@ -1,0 +1,13 @@
+# Part Q. Is what the ADNI networks miss simply what is FINE? (the coordinator's words, relay of 10:42:48 GMT, 29 Dec 2026, copied word for word before anything of it was read)
+For each of the 300 shared directions of part F: (a) its map in T1 and in FLAIR = how the voxels change with the direction's value over the 1,121 training people; (b) fineness = the share of the map's energy that is gone after a blur of 8 mm (Gaussian, full width at half height), mean of T1 and FLAIR; (c) agreement (moved scans, unseen people) and loudness (share of the scans' variance) as in part F; (d) R2 of each code with part F's main reader, mean of three copies, from the saved per-direction results of parts F and N.
+Partial rank correlations over the 300 directions, each of the three held against the two others, intervals by resampling directions.
+(q1) In both usual 2 mm networks, contrastive and autoencoder, R2 falls with fineness: rank correlation -.40 or below.
+(q2) With agreement and loudness held fixed, fineness still counts in both: partial rank correlation -.20 or below, interval below 0.
+(q3) With fineness and loudness held fixed, agreement counts more in the contrastive code than in the autoencoder's: difference at least .10, interval above 0.
+(q4) What the fine-detail task adds (R2 with the task minus without) rises with fineness in both kinds of network: rank correlation at least .30.
+Verdict: q1 and q2 hold = "on ADNI both kinds of network miss what is fine". q3 besides = "the match also misses what the two scans agree on less". q2 fails = fineness is not shown to be the reason.
+Described: the same correlations for small matches (415), region networks, 512 plain patterns and 512 detail numbers; mean R2 in three equal groups by fineness; the rank correlation of fineness with agreement and with loudness.
+If the per-direction R2 of parts F and N were not saved, say so before running anything again.
+
+**Answer of 10:44:08 GMT:** one processor-only job that repeats F's main reading with the same frozen reader on the same saved codes, checks itself against F's and N's group averages, and brings back one row per direction. Correlations only after that check. Added, described only: the row per direction for a second fineness with a 4 mm blur.
+**Details fixed by me before running:** the map is the covariance of each voxel of the scans as they are with the direction's value (mean of its T1 and FLAIR sides, spread 1) in the 1,121 training people. F's averages are checked within 1e-6; N's and the fine-detail row's were saved with three decimals only, so those within .0006. Intervals: 10,000 draws of the 300 directions.

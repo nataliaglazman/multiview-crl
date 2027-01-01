@@ -1,0 +1,166 @@
+== burden-s295-a10-8-a
+Phase:                              Completed
+Preemptible:                        true
+                                     kai.scheduler/preemptibility:preemptible,
+ 2026-12-21T16:07:25Z       Unschedulable    runai-scheduler  pg-burden-s295-a10-8-a-6ccba95b-64f1-429a-be8f-60cab4113eaa  PodSchedulingErrors.Resources were not found for pod runai-nglazman/burden-s295-a10-8-a-dvcfg due
+ 2026-12-21T16:29:43Z       Evict            runai-scheduler  pg-burden-s295-a10-8-a-6ccba95b-64f1-429a-be8f-60cab4113eaa  Pod runai-nglazman/burden-s295-a10-8-a-dvcfg was preempted by workload runai-pittichaiwong/pg-cp-
+ 2026-12-21T16:29:54Z       Unschedulable    runai-scheduler  pg-burden-s295-a10-8-a-6ccba95b-64f1-429a-be8f-60cab4113eaa  PodSchedulingErrors.Resources were not found for pod runai-nglazman/burden-s295-a10-8-a-ppgcb due
+ 2026-12-21T19:28:07Z       Evict            runai-scheduler  pg-burden-s295-a10-8-a-6ccba95b-64f1-429a-be8f-60cab4113eaa  Pod runai-nglazman/burden-s295-a10-8-a-ppgcb was preempted by workload runai-mavci/pg-acqmri-r5-v
+ 2026-12-21T19:28:28Z       Unschedulable    runai-scheduler  pg-burden-s295-a10-8-a-6ccba95b-64f1-429a-be8f-60cab4113eaa  PodSchedulingErrors.Resources were not found for pod runai-nglazman/burden-s295-a10-8-a-cvv44 due
+ 2026-12-21T19:28:39Z       Unschedulable    runai-scheduler  pg-burden-s295-a10-8-a-6ccba95b-64f1-429a-be8f-60cab4113eaa  PodSchedulingErrors.Resources were not found for pod runai-nglazman/burden-s295-a10-8-a-cvv44 due
+ 2026-12-21T20:58:08Z       Evict            runai-scheduler  pg-burden-s295-a10-8-a-6ccba95b-64f1-429a-be8f-60cab4113eaa  Pod runai-nglazman/burden-s295-a10-8-a-cvv44 was preempted by workload runai-mavci/pg-acqmri-r1-c
+ 2026-12-21T20:58:51Z       Unschedulable    runai-scheduler  pg-burden-s295-a10-8-a-6ccba95b-64f1-429a-be8f-60cab4113eaa  PodSchedulingErrors.Resources were not found for pod runai-nglazman/burden-s295-a10-8-a-v8xcl due
+ 2026-12-21T20:58:56Z       Unschedulable    runai-scheduler  pg-burden-s295-a10-8-a-6ccba95b-64f1-429a-be8f-60cab4113eaa  PodSchedulingErrors.Resources were not found for pod runai-nglazman/burden-s295-a10-8-a-v8xcl due
+== burden-s295-a10-8-b
+Phase:                              Completed
+Preemptible:                        true
+                                     kai.scheduler/preemptibility:preemptible,
+ 2026-12-21T16:07:36Z       Unschedulable    runai-scheduler  pg-burden-s295-a10-8-b-d7891b44-f5c1-433d-a2e7-cc5022e384e4  PodSchedulingErrors.Resources were not found for pod runai-nglazman/burden-s295-a10-8-b-fbfgh due
+ 2026-12-21T16:47:41Z       Unschedulable    runai-scheduler  pg-burden-s295-a10-8-b-d7891b44-f5c1-433d-a2e7-cc5022e384e4  PodSchedulingErrors.Resources were not found for pod runai-nglazman/burden-s295-a10-8-b-fbfgh due
+ 2026-12-21T16:57:38Z       Unschedulable    runai-scheduler  pg-burden-s295-a10-8-b-d7891b44-f5c1-433d-a2e7-cc5022e384e4  PodSchedulingErrors.Resources were not found for pod runai-nglazman/burden-s295-a10-8-b-fbfgh due
+ 2026-12-21T17:12:37Z       Unschedulable    runai-scheduler  pg-burden-s295-a10-8-b-d7891b44-f5c1-433d-a2e7-cc5022e384e4  PodSchedulingErrors.Resources were not found for pod runai-nglazman/burden-s295-a10-8-b-fbfgh due
+ 2026-12-21T17:17:38Z       Unschedulable    runai-scheduler  pg-burden-s295-a10-8-b-d7891b44-f5c1-433d-a2e7-cc5022e384e4  PodSchedulingErrors.Resources were not found for pod runai-nglazman/burden-s295-a10-8-b-fbfgh due
+ 2026-12-21T19:28:06Z       Evict            runai-scheduler  pg-burden-s295-a10-8-b-d7891b44-f5c1-433d-a2e7-cc5022e384e4  Pod runai-nglazman/burden-s295-a10-8-b-fbfgh was preempted by workload runai-yma/pg-exp-da8e496a8
+ 2026-12-21T19:28:17Z       Evict            runai-scheduler  pg-burden-s295-a10-8-b-d7891b44-f5c1-433d-a2e7-cc5022e384e4  Pod runai-nglazman/burden-s295-a10-8-b-x6wnm was preempted by workload runai-mavci/pg-acqmri-r5-v
+ 2026-12-21T19:28:39Z       Unschedulable    runai-scheduler  pg-burden-s295-a10-8-b-d7891b44-f5c1-433d-a2e7-cc5022e384e4  PodSchedulingErrors.Resources were not found for pod runai-nglazman/burden-s295-a10-8-b-shhc8 due
+ 2026-12-21T19:28:55Z       Unschedulable    runai-scheduler  pg-burden-s295-a10-8-b-d7891b44-f5c1-433d-a2e7-cc5022e384e4  PodSchedulingErrors.Resources were not found for pod runai-nglazman/burden-s295-a10-8-b-shhc8 due
+ 2026-12-21T20:58:03Z       Evict            runai-scheduler  pg-burden-s295-a10-8-b-d7891b44-f5c1-433d-a2e7-cc5022e384e4  Pod runai-nglazman/burden-s295-a10-8-b-shhc8 was preempted by workload runai-ncibei/pg-mpmgen-ctr
+ 2026-12-21T20:58:46Z       Unschedulable    runai-scheduler  pg-burden-s295-a10-8-b-d7891b44-f5c1-433d-a2e7-cc5022e384e4  PodSchedulingErrors.Resources were not found for pod runai-nglazman/burden-s295-a10-8-b-5zf7w due
+ 2026-12-21T22:58:13Z       Evict            runai-scheduler  pg-burden-s295-a10-8-b-d7891b44-f5c1-433d-a2e7-cc5022e384e4  Pod runai-nglazman/burden-s295-a10-8-b-5zf7w was preempted by workload runai-mavci/pg-acqmri-r1-c
+ 2026-12-21T22:59:38Z       Unschedulable    runai-scheduler  pg-burden-s295-a10-8-b-d7891b44-f5c1-433d-a2e7-cc5022e384e4  PodSchedulingErrors.Resources were not found for pod runai-nglazman/burden-s295-a10-8-b-drbj4 due
+== burden-s295-a10-10-a
+Phase:                              Completed
+Preemptible:                        true
+                                     kai.scheduler/preemptibility:preemptible,
+ 2026-12-21T16:07:36Z       Unschedulable    runai-scheduler  pg-burden-s295-a10-10-a-941641d0-64f7-463b-9dd6-beb920b919b7  PodSchedulingErrors.Resources were not found for pod runai-nglazman/burden-s295-a10-10-a-2dnhv d
+ 2026-12-21T16:47:41Z       Unschedulable    runai-scheduler  pg-burden-s295-a10-10-a-941641d0-64f7-463b-9dd6-beb920b919b7  PodSchedulingErrors.Resources were not found for pod runai-nglazman/burden-s295-a10-10-a-2dnhv d
+== burden-s295-a10-10-b
+Phase:                              Completed
+Preemptible:                        true
+                                     kai.scheduler/preemptibility:preemptible,
+ 2026-12-21T16:07:36Z       Unschedulable    runai-scheduler  pg-burden-s295-a10-10-b-f4ea5a8a-92e1-4c0d-8478-a89903b32383  PodSchedulingErrors.Resources were not found for pod runai-nglazman/burden-s295-a10-10-b-6mrsd d
+ 2026-12-21T16:47:41Z       Unschedulable    runai-scheduler  pg-burden-s295-a10-10-b-f4ea5a8a-92e1-4c0d-8478-a89903b32383  PodSchedulingErrors.Resources were not found for pod runai-nglazman/burden-s295-a10-10-b-6mrsd d
+ 2026-12-21T16:57:38Z       Unschedulable    runai-scheduler  pg-burden-s295-a10-10-b-f4ea5a8a-92e1-4c0d-8478-a89903b32383  PodSchedulingErrors.Resources were not found for pod runai-nglazman/burden-s295-a10-10-b-6mrsd d
+ 2026-12-21T19:28:23Z       Evict            runai-scheduler  pg-burden-s295-a10-10-b-f4ea5a8a-92e1-4c0d-8478-a89903b32383  Pod runai-nglazman/burden-s295-a10-10-b-6mrsd was preempted by workload runai-mavci/pg-acqmri-r5
+ 2026-12-21T19:28:33Z       Unschedulable    runai-scheduler  pg-burden-s295-a10-10-b-f4ea5a8a-92e1-4c0d-8478-a89903b32383  PodSchedulingErrors.Resources were not found for pod runai-nglazman/burden-s295-a10-10-b-q52fp d
+ 2026-12-21T19:28:39Z       Unschedulable    runai-scheduler  pg-burden-s295-a10-10-b-f4ea5a8a-92e1-4c0d-8478-a89903b32383  PodSchedulingErrors.Resources were not found for pod runai-nglazman/burden-s295-a10-10-b-q52fp d
+== burden-s295-a20-8-a
+Phase:                              Completed
+Preemptible:                        true
+Labels:                             [kai.scheduler/preemptibility:preemptible,
+ 2026-12-21T16:26:43Z       Unschedulable    runai-scheduler  pg-burden-s295-a20-8-a-9c0015b7-8d35-4e0e-953b-9ee676012bd8  PodSchedulingErrors.Resources were not found for pod runai-nglazman/burden-s295-a20-8-a-pghzk due
+ 2026-12-21T16:51:48Z       Unschedulable    runai-scheduler  pg-burden-s295-a20-8-a-9c0015b7-8d35-4e0e-953b-9ee676012bd8  PodSchedulingErrors.Resources were not found for pod runai-nglazman/burden-s295-a20-8-a-pghzk due
+ 2026-12-21T16:56:44Z       Unschedulable    runai-scheduler  pg-burden-s295-a20-8-a-9c0015b7-8d35-4e0e-953b-9ee676012bd8  PodSchedulingErrors.Resources were not found for pod runai-nglazman/burden-s295-a20-8-a-pghzk due
+ 2026-12-21T17:11:47Z       Unschedulable    runai-scheduler  pg-burden-s295-a20-8-a-9c0015b7-8d35-4e0e-953b-9ee676012bd8  PodSchedulingErrors.Resources were not found for pod runai-nglazman/burden-s295-a20-8-a-pghzk due
+ 2026-12-21T17:16:43Z       Unschedulable    runai-scheduler  pg-burden-s295-a20-8-a-9c0015b7-8d35-4e0e-953b-9ee676012bd8  PodSchedulingErrors.Resources were not found for pod runai-nglazman/burden-s295-a20-8-a-pghzk due
+ 2026-12-21T19:31:45Z       Unschedulable    runai-scheduler  pg-burden-s295-a20-8-a-9c0015b7-8d35-4e0e-953b-9ee676012bd8  PodSchedulingErrors.Resources were not found for pod runai-nglazman/burden-s295-a20-8-a-pghzk due
+ 2026-12-21T22:31:48Z       Unschedulable    runai-scheduler  pg-burden-s295-a20-8-a-9c0015b7-8d35-4e0e-953b-9ee676012bd8  PodSchedulingErrors.Resources were not found for pod runai-nglazman/burden-s295-a20-8-a-946xg due
+ 2026-12-21T22:53:52Z       Evict            runai-scheduler  pg-burden-s295-a20-8-a-9c0015b7-8d35-4e0e-953b-9ee676012bd8  Pod runai-nglazman/burden-s295-a20-8-a-946xg was preempted by workload runai-ncibei/pg-mpmgen-ctr
+ 2026-12-21T22:54:13Z       Unschedulable    runai-scheduler  pg-burden-s295-a20-8-a-9c0015b7-8d35-4e0e-953b-9ee676012bd8  PodSchedulingErrors.Resources were not found for pod runai-nglazman/burden-s295-a20-8-a-4nqs2 due
+ 2026-12-21T23:12:08Z       Evict            runai-scheduler  pg-burden-s295-a20-8-a-9c0015b7-8d35-4e0e-953b-9ee676012bd8  Pod runai-nglazman/burden-s295-a20-8-a-4nqs2 was preempted by workload runai-ncibei/pg-mpmgen-ctr
+ 2026-12-21T23:12:50Z       Unschedulable    runai-scheduler  pg-burden-s295-a20-8-a-9c0015b7-8d35-4e0e-953b-9ee676012bd8  PodSchedulingErrors.Resources were not found for pod runai-nglazman/burden-s295-a20-8-a-jmx5g due
+ 2026-12-21T23:30:07Z       Evict            runai-scheduler  pg-burden-s295-a20-8-a-9c0015b7-8d35-4e0e-953b-9ee676012bd8  Pod runai-nglazman/burden-s295-a20-8-a-jmx5g was preempted by workload runai-mavci/pg-acqmri-r1-c
+== burden-s295-a20-8-b
+Phase:                              Completed
+Preemptible:                        true
+                                     kai.scheduler/preemptibility:preemptible,
+ 2026-12-21T16:26:43Z       Unschedulable    runai-scheduler  pg-burden-s295-a20-8-b-8764e81b-6c77-4626-a1a7-60d1d2acca35  PodSchedulingErrors.Resources were not found for pod runai-nglazman/burden-s295-a20-8-b-kmkjh due
+ 2026-12-21T16:51:48Z       Unschedulable    runai-scheduler  pg-burden-s295-a20-8-b-8764e81b-6c77-4626-a1a7-60d1d2acca35  PodSchedulingErrors.Resources were not found for pod runai-nglazman/burden-s295-a20-8-b-kmkjh due
+ 2026-12-21T16:56:44Z       Unschedulable    runai-scheduler  pg-burden-s295-a20-8-b-8764e81b-6c77-4626-a1a7-60d1d2acca35  PodSchedulingErrors.Resources were not found for pod runai-nglazman/burden-s295-a20-8-b-kmkjh due
+ 2026-12-21T17:11:47Z       Unschedulable    runai-scheduler  pg-burden-s295-a20-8-b-8764e81b-6c77-4626-a1a7-60d1d2acca35  PodSchedulingErrors.Resources were not found for pod runai-nglazman/burden-s295-a20-8-b-kmkjh due
+ 2026-12-21T17:16:43Z       Unschedulable    runai-scheduler  pg-burden-s295-a20-8-b-8764e81b-6c77-4626-a1a7-60d1d2acca35  PodSchedulingErrors.Resources were not found for pod runai-nglazman/burden-s295-a20-8-b-kmkjh due
+ 2026-12-21T19:31:45Z       Unschedulable    runai-scheduler  pg-burden-s295-a20-8-b-8764e81b-6c77-4626-a1a7-60d1d2acca35  PodSchedulingErrors.Resources were not found for pod runai-nglazman/burden-s295-a20-8-b-kmkjh due
+ 2026-12-21T23:02:23Z       Evict            runai-scheduler  pg-burden-s295-a20-8-b-8764e81b-6c77-4626-a1a7-60d1d2acca35  Pod runai-nglazman/burden-s295-a20-8-b-kmkjh was preempted by workload runai-ncibei/pg-mpmgen-ctr
+ 2026-12-21T23:06:44Z       Unschedulable    runai-scheduler  pg-burden-s295-a20-8-b-8764e81b-6c77-4626-a1a7-60d1d2acca35  PodSchedulingErrors.Resources were not found for pod runai-nglazman/burden-s295-a20-8-b-xndlx due
+ 2026-12-21T23:22:09Z       Evict            runai-scheduler  pg-burden-s295-a20-8-b-8764e81b-6c77-4626-a1a7-60d1d2acca35  Pod runai-nglazman/burden-s295-a20-8-b-xndlx was preempted by workload runai-mavci/pg-acqmri-r1-c
+ 2026-12-21T23:26:45Z       Unschedulable    runai-scheduler  pg-burden-s295-a20-8-b-8764e81b-6c77-4626-a1a7-60d1d2acca35  PodSchedulingErrors.Resources were not found for pod runai-nglazman/burden-s295-a20-8-b-fbf4j due
+== burden-s295-a20-10-a
+Phase:                              Failed
+Phase Message:                      Job has reached the specified backoff limit
+Preemptible:                        true
+                                     kai.scheduler/preemptibility:preemptible,
+ 2026-12-21T16:26:43Z       Unschedulable    runai-scheduler  pg-burden-s295-a20-10-a-412eb48a-b12b-4a8e-a296-1c1ba09e2c02  PodSchedulingErrors.Resources were not found for pod runai-nglazman/burden-s295-a20-10-a-tr57b d
+ 2026-12-21T16:51:48Z       Unschedulable    runai-scheduler  pg-burden-s295-a20-10-a-412eb48a-b12b-4a8e-a296-1c1ba09e2c02  PodSchedulingErrors.Resources were not found for pod runai-nglazman/burden-s295-a20-10-a-tr57b d
+ 2026-12-21T16:56:44Z       Unschedulable    runai-scheduler  pg-burden-s295-a20-10-a-412eb48a-b12b-4a8e-a296-1c1ba09e2c02  PodSchedulingErrors.Resources were not found for pod runai-nglazman/burden-s295-a20-10-a-tr57b d
+ 2026-12-21T17:11:47Z       Unschedulable    runai-scheduler  pg-burden-s295-a20-10-a-412eb48a-b12b-4a8e-a296-1c1ba09e2c02  PodSchedulingErrors.Resources were not found for pod runai-nglazman/burden-s295-a20-10-a-tr57b d
+ 2026-12-21T17:16:43Z       Unschedulable    runai-scheduler  pg-burden-s295-a20-10-a-412eb48a-b12b-4a8e-a296-1c1ba09e2c02  PodSchedulingErrors.Resources were not found for pod runai-nglazman/burden-s295-a20-10-a-tr57b d
+ 2026-12-21T19:28:07Z       Evict            runai-scheduler  pg-burden-s295-a20-10-a-412eb48a-b12b-4a8e-a296-1c1ba09e2c02  Pod runai-nglazman/burden-s295-a20-10-a-tr57b was preempted by workload runai-mavci/pg-acqmri-r5
+ 2026-12-21T19:28:17Z       Unschedulable    runai-scheduler  pg-burden-s295-a20-10-a-412eb48a-b12b-4a8e-a296-1c1ba09e2c02  PodSchedulingErrors.Resources were not found for pod runai-nglazman/burden-s295-a20-10-a-7dgmv d
+ 2026-12-21T19:28:23Z       Evict            runai-scheduler  pg-burden-s295-a20-10-a-412eb48a-b12b-4a8e-a296-1c1ba09e2c02  Pod runai-nglazman/burden-s295-a20-10-a-7dgmv was preempted by workload runai-mavci/pg-acqmri-r5
+ 2026-12-21T19:31:45Z       Unschedulable    runai-scheduler  pg-burden-s295-a20-10-a-412eb48a-b12b-4a8e-a296-1c1ba09e2c02  PodSchedulingErrors.Resources were not found for pod runai-nglazman/burden-s295-a20-10-a-tbhlg d
+ 2026-12-21T20:57:41Z       Evict            runai-scheduler  pg-burden-s295-a20-10-a-412eb48a-b12b-4a8e-a296-1c1ba09e2c02  Pod runai-nglazman/burden-s295-a20-10-a-tbhlg was preempted by workload runai-yma/pg-exp-da8e496
+ 2026-12-21T20:58:24Z       Unschedulable    runai-scheduler  pg-burden-s295-a20-10-a-412eb48a-b12b-4a8e-a296-1c1ba09e2c02  PodSchedulingErrors.Resources were not found for pod runai-nglazman/burden-s295-a20-10-a-hrwb6 d
+ 2026-12-21T21:01:47Z       Unschedulable    runai-scheduler  pg-burden-s295-a20-10-a-412eb48a-b12b-4a8e-a296-1c1ba09e2c02  PodSchedulingErrors.Resources were not found for pod runai-nglazman/burden-s295-a20-10-a-hrwb6 d
+ 2026-12-21T22:27:59Z       Evict            runai-scheduler  pg-burden-s295-a20-10-a-412eb48a-b12b-4a8e-a296-1c1ba09e2c02  Pod runai-nglazman/burden-s295-a20-10-a-hrwb6 was preempted by workload runai-mavci/pg-acqmri-r1
+== burden-s295-a20-10-b
+Phase:                              Completed
+Preemptible:                        true
+                                     kai.scheduler/preemptibility:preemptible,
+ 2026-12-21T16:26:53Z       Unschedulable    runai-scheduler  pg-burden-s295-a20-10-b-4eaaa093-a7fb-4d2d-a522-36304894b574  PodSchedulingErrors.Resources were not found for pod runai-nglazman/burden-s295-a20-10-b-kjrw8 d
+ 2026-12-21T16:51:58Z       Unschedulable    runai-scheduler  pg-burden-s295-a20-10-b-4eaaa093-a7fb-4d2d-a522-36304894b574  PodSchedulingErrors.Resources were not found for pod runai-nglazman/burden-s295-a20-10-b-kjrw8 d
+ 2026-12-21T16:56:55Z       Unschedulable    runai-scheduler  pg-burden-s295-a20-10-b-4eaaa093-a7fb-4d2d-a522-36304894b574  PodSchedulingErrors.Resources were not found for pod runai-nglazman/burden-s295-a20-10-b-kjrw8 d
+ 2026-12-21T17:11:58Z       Unschedulable    runai-scheduler  pg-burden-s295-a20-10-b-4eaaa093-a7fb-4d2d-a522-36304894b574  PodSchedulingErrors.Resources were not found for pod runai-nglazman/burden-s295-a20-10-b-kjrw8 d
+ 2026-12-21T17:16:54Z       Unschedulable    runai-scheduler  pg-burden-s295-a20-10-b-4eaaa093-a7fb-4d2d-a522-36304894b574  PodSchedulingErrors.Resources were not found for pod runai-nglazman/burden-s295-a20-10-b-kjrw8 d
+ 2026-12-21T19:31:56Z       Unschedulable    runai-scheduler  pg-burden-s295-a20-10-b-4eaaa093-a7fb-4d2d-a522-36304894b574  PodSchedulingErrors.Resources were not found for pod runai-nglazman/burden-s295-a20-10-b-kjrw8 d
+ 2026-12-21T22:36:56Z       Unschedulable    runai-scheduler  pg-burden-s295-a20-10-b-4eaaa093-a7fb-4d2d-a522-36304894b574  PodSchedulingErrors.Resources were not found for pod runai-nglazman/burden-s295-a20-10-b-kjrw8 d
+ 2026-12-21T23:22:09Z       Evict            runai-scheduler  pg-burden-s295-a20-10-b-4eaaa093-a7fb-4d2d-a522-36304894b574  Pod runai-nglazman/burden-s295-a20-10-b-kjrw8 was preempted by workload runai-mavci/pg-acqmri-r1
+ 2026-12-21T23:26:56Z       Unschedulable    runai-scheduler  pg-burden-s295-a20-10-b-4eaaa093-a7fb-4d2d-a522-36304894b574  PodSchedulingErrors.Resources were not found for pod runai-nglazman/burden-s295-a20-10-b-cnnq6 d
+== burden-s295-a40-8-a
+Phase:                              Completed
+Preemptible:                        true
+                                     kai.scheduler/preemptibility:preemptible,
+ 2026-12-21T16:38:03Z       Unschedulable    runai-scheduler  pg-burden-s295-a40-8-a-6c0ab8c6-c38f-47de-9017-3c61b03e2196  PodSchedulingErrors.Resources were not found for pod runai-nglazman/burden-s295-a40-8-a-qlhjn due
+ 2026-12-21T16:48:03Z       Unschedulable    runai-scheduler  pg-burden-s295-a40-8-a-6c0ab8c6-c38f-47de-9017-3c61b03e2196  PodSchedulingErrors.Resources were not found for pod runai-nglazman/burden-s295-a40-8-a-qlhjn due
+ 2026-12-21T16:58:06Z       Unschedulable    runai-scheduler  pg-burden-s295-a40-8-a-6c0ab8c6-c38f-47de-9017-3c61b03e2196  PodSchedulingErrors.Resources were not found for pod runai-nglazman/burden-s295-a40-8-a-qlhjn due
+ 2026-12-21T17:13:04Z       Unschedulable    runai-scheduler  pg-burden-s295-a40-8-a-6c0ab8c6-c38f-47de-9017-3c61b03e2196  PodSchedulingErrors.Resources were not found for pod runai-nglazman/burden-s295-a40-8-a-qlhjn due
+ 2026-12-21T17:18:05Z       Unschedulable    runai-scheduler  pg-burden-s295-a40-8-a-6c0ab8c6-c38f-47de-9017-3c61b03e2196  PodSchedulingErrors.Resources were not found for pod runai-nglazman/burden-s295-a40-8-a-qlhjn due
+ 2026-12-21T19:28:07Z       Unschedulable    runai-scheduler  pg-burden-s295-a40-8-a-6c0ab8c6-c38f-47de-9017-3c61b03e2196  PodSchedulingErrors.Resources were not found for pod runai-nglazman/burden-s295-a40-8-a-qlhjn due
+ 2026-12-21T19:33:05Z       Unschedulable    runai-scheduler  pg-burden-s295-a40-8-a-6c0ab8c6-c38f-47de-9017-3c61b03e2196  PodSchedulingErrors.Resources were not found for pod runai-nglazman/burden-s295-a40-8-a-qlhjn due
+ 2026-12-21T20:58:03Z       Unschedulable    runai-scheduler  pg-burden-s295-a40-8-a-6c0ab8c6-c38f-47de-9017-3c61b03e2196  PodSchedulingErrors.Resources were not found for pod runai-nglazman/burden-s295-a40-8-a-qlhjn due
+ 2026-12-21T22:18:08Z       Unschedulable    runai-scheduler  pg-burden-s295-a40-8-a-6c0ab8c6-c38f-47de-9017-3c61b03e2196  PodSchedulingErrors.Resources were not found for pod runai-nglazman/burden-s295-a40-8-a-qlhjn due
+ 2026-12-21T23:51:24Z       Evict            runai-scheduler  pg-burden-s295-a40-8-a-6c0ab8c6-c38f-47de-9017-3c61b03e2196  Pod runai-nglazman/burden-s295-a40-8-a-qlhjn was preempted by workload runai-pittichaiwong/pg-lun
+ 2026-12-22T00:26:46Z       Evict            runai-scheduler  pg-burden-s295-a40-8-a-6c0ab8c6-c38f-47de-9017-3c61b03e2196  Pod runai-nglazman/burden-s295-a40-8-a-lxdsz was preempted by workload runai-pittichaiwong/pg-fx-
+ 2026-12-22T00:27:08Z       Unschedulable    runai-scheduler  pg-burden-s295-a40-8-a-6c0ab8c6-c38f-47de-9017-3c61b03e2196  PodSchedulingErrors.Resources were not found for pod runai-nglazman/burden-s295-a40-8-a-6qbdh due
+== burden-s295-a40-8-b
+Phase:                              Completed
+Preemptible:                        true
+                                     kai.scheduler/preemptibility:preemptible,
+ 2026-12-21T16:38:03Z       Unschedulable    runai-scheduler  pg-burden-s295-a40-8-b-d55fcfef-cc0b-43e9-a198-2bf1fc22113d  PodSchedulingErrors.Resources were not found for pod runai-nglazman/burden-s295-a40-8-b-6r24r due
+ 2026-12-21T16:48:03Z       Unschedulable    runai-scheduler  pg-burden-s295-a40-8-b-d55fcfef-cc0b-43e9-a198-2bf1fc22113d  PodSchedulingErrors.Resources were not found for pod runai-nglazman/burden-s295-a40-8-b-6r24r due
+ 2026-12-21T16:58:06Z       Unschedulable    runai-scheduler  pg-burden-s295-a40-8-b-d55fcfef-cc0b-43e9-a198-2bf1fc22113d  PodSchedulingErrors.Resources were not found for pod runai-nglazman/burden-s295-a40-8-b-6r24r due
+ 2026-12-21T17:13:04Z       Unschedulable    runai-scheduler  pg-burden-s295-a40-8-b-d55fcfef-cc0b-43e9-a198-2bf1fc22113d  PodSchedulingErrors.Resources were not found for pod runai-nglazman/burden-s295-a40-8-b-6r24r due
+ 2026-12-21T17:18:05Z       Unschedulable    runai-scheduler  pg-burden-s295-a40-8-b-d55fcfef-cc0b-43e9-a198-2bf1fc22113d  PodSchedulingErrors.Resources were not found for pod runai-nglazman/burden-s295-a40-8-b-6r24r due
+ 2026-12-21T19:28:07Z       Unschedulable    runai-scheduler  pg-burden-s295-a40-8-b-d55fcfef-cc0b-43e9-a198-2bf1fc22113d  PodSchedulingErrors.Resources were not found for pod runai-nglazman/burden-s295-a40-8-b-6r24r due
+ 2026-12-21T19:33:05Z       Unschedulable    runai-scheduler  pg-burden-s295-a40-8-b-d55fcfef-cc0b-43e9-a198-2bf1fc22113d  PodSchedulingErrors.Resources were not found for pod runai-nglazman/burden-s295-a40-8-b-6r24r due
+ 2026-12-21T20:58:03Z       Unschedulable    runai-scheduler  pg-burden-s295-a40-8-b-d55fcfef-cc0b-43e9-a198-2bf1fc22113d  PodSchedulingErrors.Resources were not found for pod runai-nglazman/burden-s295-a40-8-b-6r24r due
+ 2026-12-21T22:18:08Z       Unschedulable    runai-scheduler  pg-burden-s295-a40-8-b-d55fcfef-cc0b-43e9-a198-2bf1fc22113d  PodSchedulingErrors.Resources were not found for pod runai-nglazman/burden-s295-a40-8-b-6r24r due
+ 2026-12-21T23:58:05Z       Unschedulable    runai-scheduler  pg-burden-s295-a40-8-b-d55fcfef-cc0b-43e9-a198-2bf1fc22113d  PodSchedulingErrors.Resources were not found for pod runai-nglazman/burden-s295-a40-8-b-6r24r due
+ 2026-12-22T00:18:04Z       Unschedulable    runai-scheduler  pg-burden-s295-a40-8-b-d55fcfef-cc0b-43e9-a198-2bf1fc22113d  PodSchedulingErrors.Resources were not found for pod runai-nglazman/burden-s295-a40-8-b-6r24r due
+== burden-s295-a40-10-a
+Phase:                              Completed
+Preemptible:                        true
+                                     kai.scheduler/preemptibility:preemptible,
+ 2026-12-21T16:38:03Z       Unschedulable    runai-scheduler  pg-burden-s295-a40-10-a-a6ca432e-be3c-45e7-b170-3ed2e3bdf213  PodSchedulingErrors.Resources were not found for pod runai-nglazman/burden-s295-a40-10-a-t8mtr d
+ 2026-12-21T16:48:03Z       Unschedulable    runai-scheduler  pg-burden-s295-a40-10-a-a6ca432e-be3c-45e7-b170-3ed2e3bdf213  PodSchedulingErrors.Resources were not found for pod runai-nglazman/burden-s295-a40-10-a-t8mtr d
+ 2026-12-21T16:58:06Z       Unschedulable    runai-scheduler  pg-burden-s295-a40-10-a-a6ca432e-be3c-45e7-b170-3ed2e3bdf213  PodSchedulingErrors.Resources were not found for pod runai-nglazman/burden-s295-a40-10-a-t8mtr d
+ 2026-12-21T17:13:04Z       Unschedulable    runai-scheduler  pg-burden-s295-a40-10-a-a6ca432e-be3c-45e7-b170-3ed2e3bdf213  PodSchedulingErrors.Resources were not found for pod runai-nglazman/burden-s295-a40-10-a-t8mtr d
+ 2026-12-21T17:18:05Z       Unschedulable    runai-scheduler  pg-burden-s295-a40-10-a-a6ca432e-be3c-45e7-b170-3ed2e3bdf213  PodSchedulingErrors.Resources were not found for pod runai-nglazman/burden-s295-a40-10-a-t8mtr d
+ 2026-12-21T19:28:07Z       Unschedulable    runai-scheduler  pg-burden-s295-a40-10-a-a6ca432e-be3c-45e7-b170-3ed2e3bdf213  PodSchedulingErrors.Resources were not found for pod runai-nglazman/burden-s295-a40-10-a-t8mtr d
+ 2026-12-21T19:33:05Z       Unschedulable    runai-scheduler  pg-burden-s295-a40-10-a-a6ca432e-be3c-45e7-b170-3ed2e3bdf213  PodSchedulingErrors.Resources were not found for pod runai-nglazman/burden-s295-a40-10-a-t8mtr d
+ 2026-12-21T20:58:03Z       Unschedulable    runai-scheduler  pg-burden-s295-a40-10-a-a6ca432e-be3c-45e7-b170-3ed2e3bdf213  PodSchedulingErrors.Resources were not found for pod runai-nglazman/burden-s295-a40-10-a-t8mtr d
+ 2026-12-21T22:18:08Z       Unschedulable    runai-scheduler  pg-burden-s295-a40-10-a-a6ca432e-be3c-45e7-b170-3ed2e3bdf213  PodSchedulingErrors.Resources were not found for pod runai-nglazman/burden-s295-a40-10-a-t8mtr d
+== burden-s295-a40-10-b
+Phase:                              Completed
+Preemptible:                        true
+                                     kai.scheduler/preemptibility:preemptible,
+ 2026-12-21T16:38:13Z       Unschedulable    runai-scheduler  pg-burden-s295-a40-10-b-5cc30484-4ffb-4278-8ec7-c45914a270b6  PodSchedulingErrors.Resources were not found for pod runai-nglazman/burden-s295-a40-10-b-6g47b d
+ 2026-12-21T16:48:14Z       Unschedulable    runai-scheduler  pg-burden-s295-a40-10-b-5cc30484-4ffb-4278-8ec7-c45914a270b6  PodSchedulingErrors.Resources were not found for pod runai-nglazman/burden-s295-a40-10-b-6g47b d
+ 2026-12-21T16:58:17Z       Unschedulable    runai-scheduler  pg-burden-s295-a40-10-b-5cc30484-4ffb-4278-8ec7-c45914a270b6  PodSchedulingErrors.Resources were not found for pod runai-nglazman/burden-s295-a40-10-b-6g47b d
+ 2026-12-21T17:13:15Z       Unschedulable    runai-scheduler  pg-burden-s295-a40-10-b-5cc30484-4ffb-4278-8ec7-c45914a270b6  PodSchedulingErrors.Resources were not found for pod runai-nglazman/burden-s295-a40-10-b-6g47b d
+ 2026-12-21T17:18:16Z       Unschedulable    runai-scheduler  pg-burden-s295-a40-10-b-5cc30484-4ffb-4278-8ec7-c45914a270b6  PodSchedulingErrors.Resources were not found for pod runai-nglazman/burden-s295-a40-10-b-6g47b d
+ 2026-12-21T19:28:17Z       Unschedulable    runai-scheduler  pg-burden-s295-a40-10-b-5cc30484-4ffb-4278-8ec7-c45914a270b6  PodSchedulingErrors.Resources were not found for pod runai-nglazman/burden-s295-a40-10-b-6g47b d
+ 2026-12-21T20:58:14Z       Unschedulable    runai-scheduler  pg-burden-s295-a40-10-b-5cc30484-4ffb-4278-8ec7-c45914a270b6  PodSchedulingErrors.Resources were not found for pod runai-nglazman/burden-s295-a40-10-b-6g47b d
+ 2026-12-21T23:53:15Z       Unschedulable    runai-scheduler  pg-burden-s295-a40-10-b-5cc30484-4ffb-4278-8ec7-c45914a270b6  PodSchedulingErrors.Resources were not found for pod runai-nglazman/burden-s295-a40-10-b-6g47b d
+ 2026-12-21T23:58:16Z       Unschedulable    runai-scheduler  pg-burden-s295-a40-10-b-5cc30484-4ffb-4278-8ec7-c45914a270b6  PodSchedulingErrors.Resources were not found for pod runai-nglazman/burden-s295-a40-10-b-6g47b d
+ 2026-12-22T00:18:15Z       Unschedulable    runai-scheduler  pg-burden-s295-a40-10-b-5cc30484-4ffb-4278-8ec7-c45914a270b6  PodSchedulingErrors.Resources were not found for pod runai-nglazman/burden-s295-a40-10-b-6g47b d
+ 2026-12-22T01:54:16Z       Evict            runai-scheduler  pg-burden-s295-a40-10-b-5cc30484-4ffb-4278-8ec7-c45914a270b6  Pod runai-nglazman/burden-s295-a40-10-b-6g47b was preempted and rescheduled due to bin packing (

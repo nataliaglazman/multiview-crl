@@ -1,0 +1,37 @@
+gate: parts 1 to 3's numbers within 1.2e-14, nothing adjusted within 0.0e+00: PASSES
+several: nothing adjusted 0.5094; a code that knows nothing leaves 101.7%, 101.0%, 101.6%; the true measures -0.3%: READ
+cut-off: nothing adjusted 0.6726; a code that knows nothing leaves 101.1%, 100.6%, 100.9%; the true measures 4.5%: READ
+small: nothing adjusted 0.6304; a code that knows nothing leaves 101.1%, 101.6%, 101.3%; the true measures 0.4%: READ
+pair 1 (A against R), one scan, old: 60.35 against 56.22, +4.13 [+2.38, +6.05]: STILL AHEAD
+pair 1 (A against R), one scan, several: 62.55 against 58.73, +3.82 [+1.92, +5.95]: STILL AHEAD
+pair 1 (A against R), one scan, cut-off: 78.45 against 77.32, +1.13 [+0.39, +1.84]: NOT SHOWN
+pair 1 (A against R), one scan, small: 63.41 against 61.01, +2.41 [+0.63, +5.38]: STILL AHEAD
+pair 1 (A against R), both scans, old: 54.46 against 55.59, -1.13 [-2.61, +0.51]: NOT SHOWN
+pair 1 (A against R), both scans, several: 57.25 against 58.28, -1.03 [-2.82, +0.67]: NOT SHOWN
+pair 1 (A against R), both scans, cut-off: 75.72 against 76.25, -0.53 [-1.44, +0.36]: NOT SHOWN
+pair 1 (A against R), both scans, small: 58.82 against 59.08, -0.26 [-2.23, +2.30]: NOT SHOWN
+pair 2 (W against R), one scan, old: 60.12 against 56.22, +3.90 [+1.80, +6.22]: STILL AHEAD
+pair 2 (W against R), one scan, several: 62.60 against 58.73, +3.88 [+1.61, +6.20]: STILL AHEAD
+pair 2 (W against R), one scan, cut-off: 78.76 against 77.32, +1.44 [+0.55, +2.36]: NOT SHOWN
+pair 2 (W against R), one scan, small: 65.49 against 61.01, +4.49 [+2.07, +7.32]: STILL AHEAD
+pair 2 (W against R), both scans, old: 56.02 against 55.59, +0.44 [-1.23, +2.32]: NOT SHOWN
+pair 2 (W against R), both scans, several: 58.21 against 58.28, -0.07 [-2.07, +2.33]: NOT SHOWN
+pair 2 (W against R), both scans, cut-off: 76.44 against 76.25, +0.19 [-0.82, +1.30]: NOT SHOWN
+pair 2 (W against R), both scans, small: 62.34 against 59.08, +3.26 [+0.75, +6.56]: STILL AHEAD
+pair 3 (P against E), one scan, old: 59.42 against 48.49, +10.94 [+8.84, +12.75]: STILL AHEAD
+pair 3 (P against E), one scan, several: 61.66 against 51.01, +10.65 [+8.30, +13.06]: STILL AHEAD
+pair 3 (Praw against E), one scan, cut-off: 78.74 against 72.31, +6.42 [+5.37, +7.60]: STILL AHEAD
+pair 3 (Praw against E), one scan, small: 66.27 against 52.81, +13.46 [+11.33, +15.86]: STILL AHEAD
+pair 3 (P against E), both scans, old: 54.25 against 45.65, +8.60 [+6.61, +10.38]: STILL AHEAD
+pair 3 (Praw against E), both scans, several: 56.34 against 47.92, +8.42 [+6.41, +10.76]: STILL AHEAD
+pair 3 (Praw against E), both scans, cut-off: 76.07 against 71.16, +4.91 [+3.80, +6.24]: STILL AHEAD
+pair 3 (Praw against E), both scans, small: 63.28 against 51.44, +11.85 [+9.39, +14.31]: STILL AHEAD
+gentler minus as now, R, both scans, old: -7.23 [-9.64, -5.30]: HELPS
+gentler minus as now, R, both scans, several: -6.62 [-8.83, -4.93]: HELPS
+gentler minus as now, R, both scans, cut-off: -5.23 [-6.18, -4.37]: HELPS
+gentler minus as now, R, both scans, small: -12.46 [-17.03, -9.20]: HELPS
+gentler minus as now, E, both scans, old: -13.80 [-16.89, -10.72]: HELPS
+gentler minus as now, E, both scans, several: -13.90 [-17.43, -11.14]: HELPS
+gentler minus as now, E, both scans, cut-off: -8.51 [-9.63, -7.60]: HELPS
+gentler minus as now, E, both scans, small: -16.13 [-19.51, -12.73]: HELPS
+largest gap to the scorer's own numbers: 7.7e-16: THE SAME

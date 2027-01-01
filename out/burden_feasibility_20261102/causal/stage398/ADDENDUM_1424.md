@@ -1,0 +1,8 @@
+# Stage 398, addendum: measures that are described only
+Written 2026-12-28 14:24:08 GMT at the request of the project's assistant (its note of 14:23 GMT), while the five networks train and before any code of theirs is read. The frozen rules (RULES.md), the runs and the pass line do not change. None of this enters the verdict.
+
+1. **What the 11 numbers are made of.** In the 1,000 test people, how much of each number of the code (step 20,000, unmoved scans) the eight known factors explain: once by straight lines (ridge), once by a curved reader (Gaussian kernel ridge). Five folds over people, settings chosen inside each fold. Mean over the 11 numbers, for T1 and FLAIR, beside the same for Wr's codes of the same seeds. The part that only the curved reader gets is called bends. Reason: whitening may make the bends of the loud factors as loud as everything else, so that 11 numbers fill up with them before the spot's turn. In the same way, but beside it: straight lines plus squares and products of the factors.
+2. **The most a code could hold.** The spot's own part read with labels from the changed scans and from the unchanged ones by the same readers, fitted on the 2,000 training people and scored on the 1,000 test people: stage 302's reader of the cube around the spot, and a ridge on all brain voxels. The first knows the place, the second does not.
+3. **Over training.** For every run the kept checkpoint at which the spot reads best (the lower scan), and there the match of T1 and FLAIR in training people and in new ones. The best of ten checkpoints is picked after looking, so it is biased upwards.
+
+If the networks miss the spot, nothing new is started.

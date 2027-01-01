@@ -1,0 +1,22 @@
+EXPORT usual.npz step 4; own partner found, new people (val): {"people": 34, "T1 left with FLAIR left": 0.588, "T1 right with FLAIR right": 0.559, "T1 left with FLAIR right": 0.029, "T1 right with FLAIR left": 0.015, "T1 left with T1 right": 0.059, "FLAIR left with FLAIR right": 0.0}
+EXPORT leftright.npz step 4; own partner found, new people (val): {"people": 34, "T1 left with FLAIR left": 0.25, "T1 right with FLAIR right": 0.235, "T1 left with FLAIR right": 0.029, "T1 right with FLAIR left": 0.0, "T1 left with T1 right": 0.015, "FLAIR left with FLAIR right": 0.044}
+arm F16 region g09 sides leftright: 152224 voxels a side; gate M passes on 16 people (lowest r with the 2 mm scans 1.0000; 0 hold no brain there); the right side is the flipped scan on 16 people; 40 people, two sides
+arm F16 region g09 sides leftright: 152224 voxels a side; gate M passes on 16 people (lowest r with the 2 mm scans 1.0000; 0 hold no brain there); the right side is the flipped scan on 16 people; 40 people, two sides
+resumed at step 2 from resume.pt (stage 301; trainer 74919e5963e4, cpu); 2 batches drawn again from the sampler built at its last rebuild
+batches of this start (with those drawn again after a stop): left 2, right 2
+arm F16 region g09 sides usual: 152224 voxels a side; gate M passes on 16 people (lowest r with the 2 mm scans 1.0000; 0 hold no brain there); the right side is the flipped scan on 0 people; 40 people, one side
+batches of this start (with those drawn again after a stop): left 4, right 0
+arm F16 region g09: 152224 voxels in a window of 96, 1 mm detail; gate M passes on 16 people (lowest r with the 2 mm scans 1.0000; 0 of their scans hold no brain there)
+arm F16 region g09 sides usual: 152224 voxels a side; gate M passes on 16 people (lowest r with the 2 mm scans 1.0000; 0 hold no brain there); the right side is the flipped scan on 16 people; 40 people, two sides
+batches of this start (with those drawn again after a stop): left 2, right 2
+arm F16 region g09 sides leftright: 152224 voxels a side; gate M passes on 16 people (lowest r with the 2 mm scans 1.0000; 0 hold no brain there); the right side is the flipped scan on 16 people; 40 people, two sides
+batches of this start (with those drawn again after a stop): left 2, right 2
+ok   left side alone = stage 330's trainer, weights at steps 2 and 4
+ok   and held-out losses
+ok   stopped and continued = unbroken
+ok   both arms start from the same weights
+ok   the arms differ
+ok   three evaluations in each run
+ok   export: 2 scans x people x 64, finite
+ok   exported codes = the network run by hand on the flipped scan (gap 5e-07)
+ALL RUN TESTS PASS

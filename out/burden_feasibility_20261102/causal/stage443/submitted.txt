@@ -1,0 +1,14 @@
+burden-s443-first
+burden-s443-net-small-c1024-s42
+burden-s443-net-small-c256-s42
+burden-s443-net-one-c1024-s42
+burden-s443-net-small-c1024-s1
+burden-s443-net-small-c256-s1
+burden-s443-net-one-c1024-s1
+burden-s443-net-small-c1024-s2
+burden-s443-net-small-c256-s2
+burden-s443-net-one-c1024-s2
+burden-s443-net-small-c64-s42
+burden-s443-net-small-c64-s1
+burden-s443-net-small-c64-s2
+burden-s443-compare

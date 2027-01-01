@@ -1,0 +1,3 @@
+the two rebuilding codes hold different halves | cut separately: same scan 0.304, other scan 0.067 | cut the same: same scan 0.117, other scan 0.119
+both hold the same 14, neither holds 6 | cut separately: same scan 0.242, other scan 0.163 | cut the same: same scan 0.217, other scan 0.215
+8 in both, 5 only in T1's, 5 only in FLAIR's, 2 in neither | cut separately: same scan 0.262, other scan 0.088 | cut the same: same scan 0.147, other scan 0.147

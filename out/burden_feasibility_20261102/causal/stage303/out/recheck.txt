@@ -1,0 +1,32 @@
+1. 1,500 estimates made again in plain NumPy: largest difference 1.3e-03, mean -1.3e-06
+2. Saved table, 4,000 other draws. Price 0.1164 = 0.0763 / 0.6553
+   R1 T1 8 units: G (on)              +0.0542 [+0.0356, +0.0712] above 0; first script +0.0542 [+0.0360, +0.0719] above 0
+   R1 T1 8 units: D                   +0.0541 [+0.0443, +0.0634] above 0; first script +0.0541 [+0.0446, +0.0634] above 0
+   R3 T1 8 units: D, given            -0.0012 [-0.0028, +0.0004] inside .02; first script -0.0012 [-0.0028, +0.0004] inside .02
+   R1 T1 10 units: G (on)             +0.0648 [+0.0514, +0.0783] above 0; first script +0.0648 [+0.0517, +0.0788] above 0
+   R1 T1 10 units: D                  +0.0594 [+0.0518, +0.0673] above 0; first script +0.0594 [+0.0520, +0.0672] above 0
+   R3 T1 10 units: D, given           -0.0007 [-0.0022, +0.0008] inside .02; first script -0.0007 [-0.0022, +0.0008] inside .02
+   R2 T1: C                           +0.0805 [+0.0715, +0.0898] above 0; first script +0.0805 [+0.0717, +0.0898] above 0
+   R2 T1: price x U                   +0.0842 [+0.0738, +0.0952] above 0; first script +0.0842 [+0.0741, +0.0951] above 0
+   R2 T1: C minus rule                -0.0037 [-0.0088, +0.0011] inside .02; first script -0.0037 [-0.0087, +0.0011] inside .02
+   R1 FLAIR 8 units: G (on)           +0.0568 [+0.0377, +0.0740] above 0; first script +0.0568 [+0.0379, +0.0743] above 0
+   R1 FLAIR 8 units: D                +0.0575 [+0.0474, +0.0672] above 0; first script +0.0575 [+0.0478, +0.0672] above 0
+   R3 FLAIR 8 units: D, given         -0.0004 [-0.0018, +0.0009] inside .02; first script -0.0004 [-0.0018, +0.0009] inside .02
+   R1 FLAIR 10 units: G (on)          +0.0665 [+0.0528, +0.0795] above 0; first script +0.0665 [+0.0533, +0.0800] above 0
+   R1 FLAIR 10 units: D               +0.0618 [+0.0536, +0.0702] above 0; first script +0.0618 [+0.0539, +0.0701] above 0
+   R3 FLAIR 10 units: D, given        +0.0003 [-0.0011, +0.0017] inside .02; first script +0.0003 [-0.0012, +0.0017] inside .02
+   R2 FLAIR: C                        +0.0801 [+0.0712, +0.0892] above 0; first script +0.0801 [+0.0712, +0.0893] above 0
+   R2 FLAIR: price x U                +0.0840 [+0.0737, +0.0949] above 0; first script +0.0840 [+0.0739, +0.0948] above 0
+   R2 FLAIR: C minus rule             -0.0039 [-0.0088, +0.0009] inside .02; first script -0.0039 [-0.0089, +0.0010] inside .02
+   largest difference between the two scripts' means 4.2e-17
+3. result.json: 90 rows, 45 codes; largest difference from the table 0.0e+00
+   s1_c8    T1    goes when the true value is given 0.0809, price x unread share 0.0837, difference -0.0028
+   s1_c8    FLAIR goes when the true value is given 0.0810, price x unread share 0.0836, difference -0.0026
+   s1_c10   T1    goes when the true value is given 0.0801, price x unread share 0.0847, difference -0.0046
+   s1_c10   FLAIR goes when the true value is given 0.0792, price x unread share 0.0843, difference -0.0051
+   main_c8  T1    goes when the true value is given 0.0256, price x unread share 0.0231, difference +0.0025
+   main_c8  FLAIR goes when the true value is given 0.0231, price x unread share 0.0193, difference +0.0038
+   main_c10 T1    goes when the true value is given 0.0200, price x unread share 0.0176, difference +0.0024
+   main_c10 FLAIR goes when the true value is given 0.0177, price x unread share 0.0137, difference +0.0039
+   R2 T1 with the quoted price .104: C minus rule +0.0053 [-0.0036, +0.0145] inside .02
+   R2 FLAIR with the quoted price .104: C minus rule +0.0052 [-0.0038, +0.0143] inside .02

@@ -1,0 +1,42 @@
+Stage 351, bank H, second network (kernel readout, 1,000 test subjects; held = .40 or more in both views)
+
+gate bank: passes (BANK MATCHES)
+gate C: passes (warm.py cee2a4d38d02; 20 of 20 runs' arguments are stage 277's E10 command but for the bank, width, seed, neighbours and kept checkpoints)
+gate T: passes (20 runs end in DONE after step 20000)
+gate G: passes (stage 277's E10 codes read complete in 10 of 10)
+
+== H9, 9 units: the spot is held in 10 of 10 codes: learned
+   reading: dimming alone is enough to cause the loss in the second network at matched width
+   against bank L (2 of 10): Fisher, one side, p = 0.0004
+   complete by stage 96's rule: 10
+   codes holding brain 10 ventricle 10 burden 10 spot 10 thickness 10 temporal 10 lr 10 sulcal 10
+   median read   brain 0.98 ventricle 0.92 burden 0.58 spot 0.80 thickness 0.85 temporal 0.94 lr 0.94 sulcal 0.87
+   untrained     brain 0.81 ventricle 0.08 burden -0.05 spot -0.02 thickness 0.09 temporal 0.15 lr 0.64 sulcal 0.03
+   s6: spot T1 0.80 FLAIR 0.82; loss at step 50 10.173, at the end 0.333
+   s7: spot T1 0.80 FLAIR 0.81; loss at step 50 9.737, at the end 0.357
+   s8: spot T1 0.80 FLAIR 0.81; loss at step 50 9.593, at the end 0.35
+   s9: spot T1 0.80 FLAIR 0.80; loss at step 50 9.216, at the end 0.374
+   s10: spot T1 0.80 FLAIR 0.82; loss at step 50 9.64, at the end 0.356
+   s11: spot T1 0.79 FLAIR 0.81; loss at step 50 9.644, at the end 0.363
+   s12: spot T1 0.80 FLAIR 0.83; loss at step 50 9.513, at the end 0.393
+   s13: spot T1 0.80 FLAIR 0.82; loss at step 50 9.462, at the end 0.38
+   s14: spot T1 0.80 FLAIR 0.81; loss at step 50 9.613, at the end 0.368
+   s15: spot T1 0.80 FLAIR 0.82; loss at step 50 9.57, at the end 0.332
+
+== H11, 11 units: the spot is held in 10 of 10 codes: learned
+   reading: described: completes the figure, supports no claim about dimming
+   against bank L (7 of 10): Fisher, one side, p = 0.1053
+   complete by stage 96's rule: 10
+   codes holding brain 10 ventricle 10 burden 10 spot 10 thickness 10 temporal 10 lr 10 sulcal 10
+   median read   brain 0.98 ventricle 0.92 burden 0.61 spot 0.80 thickness 0.86 temporal 0.93 lr 0.93 sulcal 0.87
+   untrained     brain 0.85 ventricle 0.10 burden -0.06 spot -0.02 thickness 0.12 temporal 0.18 lr 0.70 sulcal 0.05
+   s6: spot T1 0.80 FLAIR 0.81; loss at step 50 9.24, at the end 0.334
+   s7: spot T1 0.79 FLAIR 0.82; loss at step 50 9.217, at the end 0.349
+   s8: spot T1 0.81 FLAIR 0.83; loss at step 50 9.174, at the end 0.363
+   s9: spot T1 0.80 FLAIR 0.80; loss at step 50 8.866, at the end 0.289
+   s10: spot T1 0.79 FLAIR 0.80; loss at step 50 9.632, at the end 0.345
+   s11: spot T1 0.80 FLAIR 0.82; loss at step 50 9.234, at the end 0.37
+   s12: spot T1 0.80 FLAIR 0.84; loss at step 50 9.256, at the end 0.343
+   s13: spot T1 0.80 FLAIR 0.81; loss at step 50 8.878, at the end 0.368
+   s14: spot T1 0.80 FLAIR 0.80; loss at step 50 9.301, at the end 0.352
+   s15: spot T1 0.81 FLAIR 0.81; loss at step 50 9.529, at the end 0.339

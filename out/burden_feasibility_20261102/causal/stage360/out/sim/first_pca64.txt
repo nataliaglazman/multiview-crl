@@ -1,0 +1,13 @@
+own noise of each factor: SD [0.95 0.98 0.99 0.97 0.98 1.04 0.96] largest correlation between two 0.09
+pca64       T1    found                                     0.80   0.65   0.04   0.24   0.55   0.80   0.37 | mean 0.491 lowest 0.04 | shuffled 0.065
+pca64       T1    found and named right                     0.71   0.61   0.01   0.06   0.53   0.79   0.35 | mean 0.438 lowest 0.01 | shuffled 0.935
+pca64       T1    beyond the list, it is ON the list        0.05   0.16   0.13   0.15   0.08   0.10   0.09 | mean 0.108 lowest 0.05 | shuffled 0.090
+pca64       T1    beyond the list, it is NOT on the list    0.20   0.46   0.09   0.23   0.42   0.82   0.48 | mean 0.385 lowest 0.09 | shuffled 0.087
+pca64       T1    one unit: found                           0.97   0.64   0.07   0.14   0.55   0.88   0.21 | mean 0.492 lowest 0.07 | shuffled 0.052
+pca64       T1    one unit: found and named right           0.96   0.57   0.01   0.04   0.44   0.85   0.10 | mean 0.425 lowest 0.01 | shuffled 0.000
+pca64:own   T1    found                                     1.00   0.77   0.04   0.20   0.43   0.98   0.21 | mean 0.518 lowest 0.04 | shuffled 0.055
+pca64:own   T1    found and named right                     0.96   0.72   0.01   0.04   0.37   0.98   0.17 | mean 0.464 lowest 0.01 | shuffled 0.945
+pca64:own   T1    beyond the list, it is ON the list        0.05   0.24   0.11   0.25   0.10   0.07   0.07 | mean 0.126 lowest 0.05 | shuffled 0.072
+pca64:own   T1    beyond the list, it is NOT on the list    0.39   0.60   0.05   0.15   0.28   0.98   0.32 | mean 0.395 lowest 0.05 | shuffled 0.072
+pca64:own   T1    one unit: found                           0.97   0.64   0.07   0.14   0.55   0.88   0.21 | mean 0.492 lowest 0.07 | shuffled 0.052
+pca64:own   T1    one unit: found and named right           0.96   0.57   0.01   0.04   0.44   0.85   0.10 | mean 0.425 lowest 0.01 | shuffled 0.000

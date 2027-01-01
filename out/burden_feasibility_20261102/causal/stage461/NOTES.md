@@ -1,0 +1,23 @@
+# Can a stronger global match help the final code?
+
+30 Dec 2026. Local, exploratory. We already know the published group results, including stage 427's single scans, stage 447's own parts, the stage 455 decomposition at 2 mm and that local gradients are about 13 times as large in stage 420 and in a stage 427 reference run. No new neural result has been read. The target is nonlinear recovery of anatomy from both scans at fixed sample size. All factors use the same code. A treatment assignment or a marker is a separate question.
+
+## A. Where is the advantage lost?
+
+Use ADNI group resamples from 420, 427 and 447, across three copies, separately at 1 and 2 mm. R² measures the fraction of variation predicted. Separate the lead using the average of the single scans from the difference in the extra value of joining them. Also use T1 alone as the starting point. Compare before and after adding local matches, including the 2 mm within-scan alternative. Compare own parts (variation left after other measures predict what they can), all 253 and the faintest 64. Use paired resamples within each file and reproduce the published contrasts to .0002. No pooling across resolutions. Describe how training and validation matches and local/global gradient ratios evolve. Expect less gain from joining for contrastive, and the local task to dominate at both resolutions. These are diagnostics, with no new claims of significance.
+
+## B. Separate the task from its strength in simulation
+
+Use the existing stage 302 simulated brains, 2,000 training and 1,000 test people. Reduce the scans for a CPU test, averaging nonoverlapping 4 by 4 by 4 voxel blocks, then taking the top eight principal components in each of 64 equal cubes separately for each scan type, learned only on training people. Standardise each component. Use the same 64-number encoder output for every factor. Two independent perturbations of each scan by feature dropout and noise, same draws across arms. A small network, random batches of 32, seeds 42, 1, 2, 1,500 updates. No model selection. No extra people.
+
+Cross two global tasks (contrastive matching T1 to FLAIR or reconstructing each scan's unperturbed features) with two local targets (other scan or independently perturbed own scan), with local gradient norm at the code set to about 13 times or once the global norm. Controls with each global task only and each local task only. All local tasks use a match among people in each box with learned answers, all queries come from the same code. This is a mechanism test. The inputs, networks, number of updates, batches and corruptions differ from ADNI.
+
+Primary candidate is global contrastive plus own-scan local matches at ratio 1. Compare with current-like cross-scan 13, within-scan 13, and the best of all reconstruction arms. Also compare with local only. The identity of the strongest comparator is determined by its mean, never separately per measure. Use the study's nonlinear five-fold reader on the 1,000 test people. Main score is mean R² on eight independent inputs, both scans side by side. Also report each scan, each input and the lowest score across inputs. A useful improvement requires at least .015 over each comparator, positive in each seed pair, and no loss over .02 in the weakest input score against current-like training. Do not promote a different winning arm to primary. Describe all interactions. I expect a smaller local weight to favour contrastive with either scan alone, with a smaller, uncertain gain for both. The main risk is losing a faint feature. Even success here would only support a fair real-data experiment.
+
+Check label order against the saved bundle, finite noncollapsed features, paired starts and inputs, the gradient ratios, the eight true signals as a positive control and shuffled people as a negative control (mean R² above .90 and below .02 respectively). Report limits if the reduced images already lose a factor. No ADNI participant files, remote work or changes to existing training programs.
+
+## Results and additions
+
+The [primary equal-gradient proposal failed](RESULTS.md). The strongest practical result was a different local target, supported by the [ADNI analysis](ADNI.md) and [external comparison](EXTERNAL.md). The main report distinguishes the two studies, reduced simulation and new [experiment proposal](NEXT.md).
+
+The initial text is preserved in [RULES.md](RULES.md). See also [implementation details](SETTINGS.md), [real-data follow-up](FOLLOWUP.md), [geometry](GEOMETRY.md), [linear check](LINEAR.md), [breadth](BREADTH.md), [checksums](rules.sha256) and [reproduction](REPRODUCE.md). No remote work by this session.

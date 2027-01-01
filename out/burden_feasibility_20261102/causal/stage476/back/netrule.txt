@@ -1,0 +1,14 @@
+SHARES MORE; READS NO WORSE; WORTH TWO MORE COPIES
+
+set | numbers | shared (stage 474's count), pairs above .5 | read, both scans; T1; FLAIR | own parts; faintest third | agreement, all; 64 directions | T1 protocol told, T1; FLAIR protocol, FLAIR
+new: the new network | 512 | 165.8, 285 | 0.322; 0.312; 0.282 | 0.158; 0.123 | 0.231; 0.434 | 0.52; 0.41
+shared: attempt 25 (shared part of its own detail) | 512 | 101.2, 156 | 0.319; 0.312; 0.273 | 0.147; 0.099 | 0.392; 0.510 | 0.52; 0.40
+plain: plain match | 512 | 83.7, 115 | 0.268; 0.269; 0.254 | 0.117; 0.082 | 0.599; 0.504 | 0.42; 0.41
+big: small matches and plain match | 512 | 72.0, 95 | 0.318; 0.308; 0.275 | 0.145; 0.096 | 0.433; 0.407 | 0.72; 0.47
+detail: own detail and plain match | 512 | 99.0, 144 | 0.323; 0.315; 0.274 | 0.147; 0.102 | 0.344; 0.477 | 0.48; 0.39
+
+the new network against
+attempt 25 (shared part of its own detail): shared x1.64, +64.6 [+61.6, +67.6]; read +0.003 [-0.004, +0.011]; T1 -0.001 [-0.009, +0.009]; FLAIR +0.009 [-0.000, +0.017]; own +0.011 [+0.007, +0.015]; faint +0.024 [+0.017, +0.030]; agreement -0.161 [-0.167, -0.154]; 64 directions -0.076 [-0.088, -0.064]
+plain match: shared x1.98, +82.1 [+78.4, +85.5]; read +0.054 [+0.042, +0.066]; T1 +0.043 [+0.030, +0.057]; FLAIR +0.028 [+0.015, +0.040]; own +0.041 [+0.035, +0.048]; faint +0.041 [+0.031, +0.051]; agreement -0.368 [-0.377, -0.359]; 64 directions -0.070 [-0.085, -0.056]
+small matches and plain match: shared x2.30, +93.9 [+89.9, +97.5]; read +0.003 [-0.007, +0.014]; T1 +0.004 [-0.008, +0.014]; FLAIR +0.007 [-0.005, +0.019]; own +0.013 [+0.007, +0.020]; faint +0.027 [+0.019, +0.036]; agreement -0.202 [-0.213, -0.192]; 64 directions +0.027 [+0.010, +0.043]
+own detail and plain match: shared x1.67, +66.8 [+63.9, +69.9]; read -0.001 [-0.009, +0.007]; T1 -0.003 [-0.012, +0.006]; FLAIR +0.008 [-0.002, +0.017]; own +0.011 [+0.008, +0.015]; faint +0.021 [+0.016, +0.027]; agreement -0.113 [-0.118, -0.108]; 64 directions -0.043 [-0.056, -0.030]

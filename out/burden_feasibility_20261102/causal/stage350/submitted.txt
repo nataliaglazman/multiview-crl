@@ -1,0 +1,4 @@
+2026-12-26 18:09:35 submitted burden-s350-a, seeds 3 4 5 6 7 8 9
+2026-12-26 18:09:37 submitted burden-s350-b, seeds 10 11 12 13 14 15
+2026-12-26 18:12:45 submitted burden-s350-check
+2026-12-26 23:05:33 submitted burden-s350-score

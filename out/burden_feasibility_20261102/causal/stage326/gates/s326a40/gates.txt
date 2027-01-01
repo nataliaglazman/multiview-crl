@@ -1,0 +1,5 @@
+Stage 326's scans, bank_causal_nofield_fixedpos_s326a40 (sulcal width at 0.4, the spot at 0.4): passes
+  same people: passes: records that differ from the main bank's: none; redrawn 0
+  same scans: passes: against bank_causal_nofield_fixedpos_s295a40, voxels changed outside the spot's cube 0; person-views without a spot 0; the change is centred within 0.03 voxels of a planned place (bar 1; people per place [2562, 514, 324]); largest change 1.19
+  both are shown: passes: spot g01 0.75, g09 0.77 (bar 0.6); sulcal width at 0.4 or more in 15 of 16 regions (bar 12): g00 0.58 g01 0.49 g02 0.52 g03 0.60 g04 0.51 g05 0.50 g06 0.61 g07 0.56 g08 0.58 g09 -0.01 g10 0.50 g11 0.60 g12 0.66 g13 0.48 g14 0.60 g15 0.62
+  the whole scan, label reader, lower view: brain 0.97 ventricle 0.82 burden 0.62 spot 0.69 thickness 0.72 temporal 0.82 lr 0.91 sulcal 0.74

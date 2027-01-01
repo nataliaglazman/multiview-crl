@@ -1,0 +1,13 @@
+VERDICT: CAN'T TELL
+253 measures, halves of 272: look-alikes 0.085, random 0.071, difference +0.0142 [+0.0038, +0.0263], pairs +0.0250, -0.0007, +0.0182
+own part, faintest third, halves of 272: look-alikes -0.018, random -0.015, difference -0.0029 [-0.0053, -0.0005], pairs -0.0026, -0.0028, -0.0034
+lesion volume, halves of 256: look-alikes 0.162, random 0.104, difference +0.0572 [+0.0173, +0.0937], pairs +0.0717, +0.0782, +0.0216
+usual reader, 253 measures: look-alikes 0.158, random 0.154, difference +0.0044 [-0.0119, +0.0225], pairs +0.0125, -0.0125, +0.0133
+usual reader, own part, faintest third: look-alikes 0.004, random 0.007, difference -0.0030 [-0.0063, +0.0004], pairs -0.0048, -0.0029, -0.0014
+match on new people, alike 42: among random people: loss 0.139, right 0.994; among look-alikes: loss 0.644, right 0.972
+match on new people, alike 1: among random people: loss 0.138, right 0.986; among look-alikes: loss 0.579, right 0.952
+match on new people, alike 2: among random people: loss 0.138, right 0.989; among look-alikes: loss 0.610, right 0.954
+match on new people, random 42: among random people: loss 0.141, right 0.974; among look-alikes: loss 0.427, right 0.944
+match on new people, random 1: among random people: loss 0.124, right 0.986; among look-alikes: loss 0.376, right 0.960
+match on new people, random 2: among random people: loss 0.132, right 0.982; among look-alikes: loss 0.357, right 0.967
+shuffled people: -0.017

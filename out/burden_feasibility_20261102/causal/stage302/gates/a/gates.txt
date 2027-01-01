@@ -1,0 +1,11 @@
+rung A (gain 0.4, radius 0.06, link 0.6): passes
+  B0 passes: the whole bank; redrawn subjects 0
+  B1 passes: voxels changed outside the cube 0; records that differ from the main bank's: none; subject-views unchanged 0
+  B2 passes: the spot's centre by subject: (35, 38, 38) x2562, (35, 38, 39) x514, (35, 39, 39) x324; the scans' change is centred within 0.04 voxels of it (bar 1)
+  B3 passes: the value's SD 1.002; its correlation with brain 0.595; the own part's with the other factors brain -0.005, ventricle +0.018, burden +0.016, thickness +0.011, temporal +0.006, lr -0.004, sulcal -0.003
+  S  passes: the spot's own part from the cube's voxels, lower view 0.83 (bar 0.5)
+     cube (T1 / FLAIR): brain 0.95 / 0.95, ventricle 0.85 / 0.79, burden -0.01 / -0.02, spot 0.83 / 0.84, thickness 0.41 / 0.50, temporal 0.28 / 0.31, lr 0.82 / 0.87, sulcal 0.55 / 0.64; the spot's value 0.88 / 0.90
+  brain in the cube 0.95 (the build's bar 0.7): above
+  described: a subject's changed voxels median 125 (81 to 251); largest change 1.19; rank correlation of the value with the scans' summed change 0.874
+  described, crop: brain 0.91, ventricle 0.67, burden -0.01, spot 0.83, thickness 0.08, temporal 0.04, lr 0.69, sulcal 0.17; the spot's value 0.88 (lower view)
+  described, whole: brain 0.96, ventricle 0.82, burden 0.62, spot 0.69, thickness 0.68, temporal 0.82, lr 0.90, sulcal 0.78; the spot's value 0.79 (lower view)

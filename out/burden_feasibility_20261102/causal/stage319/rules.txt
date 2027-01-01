@@ -1,0 +1,4 @@
+Stage 319 rules, 120 scored people
+Steadiness S 0.931, F 0.933; F minus S +0.003 [-0.001, +0.006], seeds +0.005, -0.002, +0.004
+Anatomy (whole, held out) F minus S -0.022 [-0.028, -0.017]
+VERDICT: no difference, without losing anatomy

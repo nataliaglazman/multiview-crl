@@ -1,0 +1,78 @@
+<svg viewBox="0 0 680 650" width="100%" role="img" aria-label="One T1 code of 512 numbers answers two kinds of question. Big match: which of 32 FLAIR codes is from the same person. Small matches: for each of 256 small boxes, whose box in a second look at the T1 scans fits the code.">
+<defs><marker id="tip" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
+<g id="b" fill="none" stroke="currentColor" stroke-linejoin="round"><path fill="currentColor" fill-opacity=".14" vector-effect="non-scaling-stroke" stroke-width="1.4" d="M15.2 0L14.7 1.5L14.6 3.1L14.5 4.7L14.1 6.1L13.7 7.7L13.2 9.2L12.2 10.3L11.2 11.2L10.5 12.6L9.9 14.2L8.8 15L7.4 15.4L6.2 16L5.1 16.9L3.9 17.5L2.6 17.7L1.3 17.5L0 16.8L-1.2 16.8L-2.5 17.3L-4 17.8L-5.3 17.4L-6.3 16.2L-7.3 15.2L-8.6 14.7L-9.8 14L-10.7 12.8L-11.6 11.6L-12.3 10.4L-12.8 8.9L-13.3 7.5L-14.3 6.2L-14.9 4.8L-14.8 3.1L-14.5 1.5L-14.8 0L-15.2 -1.6L-14.9 -3.2L-14.5 -4.7L-14.1 -6.2L-13.5 -7.5L-12.8 -8.8L-12.3 -10.4L-11.8 -11.9L-10.7 -12.8L-9.4 -13.4L-8.4 -14.5L-7.6 -15.8L-6.5 -16.6L-5.1 -16.9L-3.9 -17.3L-2.6 -17.6L-1.2 -17L0 -16.7L1.3 -17.7L2.6 -17.9L3.8 -17L5 -16.5L6.4 -16.5L7.7 -16L8.6 -14.8L9.5 -13.6L10.6 -12.7L11.4 -11.5L12.2 -10.3L13.2 -9.1L13.9 -7.8L13.9 -6.1L14 -4.5L14.8 -3.1L15.4 -1.6Z"/><path vector-effect="non-scaling-stroke" d="M0-16.6V-9M0 9V16.6"/></g>
+<g id="A"><use href="#b"/><path fill="none" d="M-3.8-5Q-1.4-1-4.6 4M3.8-5Q1.4-1 4.6 4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></g>
+<g id="B"><use href="#b"/><path fill="none" d="M-5-7Q-1.8-1.4-6 6M5-7Q1.8-1.4 6 6" stroke="currentColor" stroke-width="3.6" stroke-linecap="round"/></g>
+<g id="C"><use href="#b"/><path fill="none" d="M-2.4-2.6Q-1.2-.4-2.8 2M2.4-2.6Q1.2-.4 2.8 2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></g>
+<g id="g"><path d="M-19 -19h38M-19-19v38M-19 -11.4h38M-11.4-19v38M-19 -3.8h38M-3.8-19v38M-19 3.8h38M3.8-19v38M-19 11.4h38M11.4-19v38M-19 19h38M19-19v38" stroke="#7F77DD" stroke-width=".6" opacity=".6"/><path d="M3.8 3.8h7.6v7.6h-7.6z" fill="#7F77DD"/></g></defs>
+<text class="th" x="20" y="40">One code has to answer</text>
+<text class="th" x="20" y="59">both kinds of question</text>
+<text class="th" x="20" y="98">What is a match?</text>
+<text class="ts" x="20" y="117">Pick the same person out of 32:</text>
+<text class="ts" x="20" y="133">whose numbers are most alike?</text>
+<text class="ts" x="20" y="149">Training makes the right pair more</text>
+<text class="ts" x="20" y="165">alike and the wrong pairs less alike.</text>
+<g transform="translate(55 306)scale(2.4)" color="#378ADD"><use href="#A"/><path d="M5.9 -15.9l-.4 3.6M10.7 -11.6l-4.2 2.7M13.7 -5.4l-2.9 2.1M14.3 1.8l-5 -2M12.5 8.7l-3.4 -1.3M8.5 14.1l-1.3 -4.4M-5.9 -15.9l2 3M-10.7 -11.6l2.4 4.4M-13.7 -5.4l3.6 .4M-14.3 1.8l5.4 .7M-12.5 8.7l2.4 -2.7M-8.5 14.1l3.3 -3.2" stroke="currentColor" vector-effect="non-scaling-stroke"/></g>
+<text class="th" x="55" y="375" text-anchor="middle">T1 scan</text>
+<text class="ts" x="55" y="393" text-anchor="middle">person A</text>
+<path class="arr" d="M99 306H146" marker-end="url(#tip)"/>
+<text class="ts" x="121" y="294" text-anchor="middle">network</text>
+<rect class="c-blue" x="152" y="278" width="82" height="56" rx="8"/>
+<path d="M160.5 326v-20M167.5 326v-33M174.5 326v-13M181.5 326v-26M188.5 326v-37M195.5 326v-16M202.5 326v-31M209.5 326v-22M216.5 326v-10M223.5 326v-28" stroke="#378ADD" stroke-width="5"/>
+<text class="th" x="193" y="356" text-anchor="middle">code</text>
+<text class="ts" x="193" y="374" text-anchor="middle">512 numbers</text>
+<text class="th" x="20" y="566">Training adds them up:</text>
+<text class="ts" x="20" y="585">big match + 4 × average small match</text>
+<text class="ts" x="20" y="617">FLAIR has its own network and</text>
+<text class="ts" x="20" y="633">code, and does the same.</text>
+<rect x="258" y="16" width="410" height="294" rx="12" style="fill:var(--surface-1);stroke:var(--border)"/>
+<text class="th" x="276" y="44">Big match</text>
+<text class="ts" x="276" y="62">1 question, about the whole brain</text>
+<path class="arr" d="M234 296H239Q246 296 246 289V173Q246 166 253 166H271" marker-end="url(#tip)"/>
+<g class="c-blue"><rect x="276" y="122" width="146" height="88" rx="8"/><text class="th" x="349" y="146" text-anchor="middle">Whose FLAIR fits?</text></g>
+<path d="M317.5 200v-20M324.5 200v-33M331.5 200v-13M338.5 200v-26M345.5 200v-37M352.5 200v-16M359.5 200v-31M366.5 200v-22M373.5 200v-10M380.5 200v-28" stroke="#378ADD" stroke-width="5"/>
+<text class="ts" x="556" y="84" text-anchor="middle">everyone's FLAIR code</text>
+<rect class="c-green" x="452" y="95" width="208" height="46" rx="8"/>
+<use href="#A" x="475" y="118" color="#BA7517"/>
+<path d="M504.5 131v-15M511.5 131v-21M518.5 131v-10M525.5 131v-17M532.5 131v-25M539.5 131v-13M546.5 131v-20M553.5 131v-17M560.5 131v-8M567.5 131v-17" stroke="#BA7517" stroke-width="5"/>
+<g class="c-green"><text class="ts" x="581" y="122">person A</text><text class="th" x="638" y="123">✓</text></g>
+<use href="#B" x="475" y="166" color="#BA7517"/>
+<path d="M504.5 179v-23M511.5 179v-9M518.5 179v-20M525.5 179v-7M532.5 179v-14M539.5 179v-26M546.5 179v-11M553.5 179v-8M560.5 179v-22M567.5 179v-15" stroke="#BA7517" stroke-width="5"/>
+<text class="ts" x="581" y="170">person B</text>
+<use href="#C" x="475" y="214" color="#BA7517"/>
+<path d="M504.5 227v-8M511.5 227v-17M518.5 227v-25M525.5 227v-22M532.5 227v-7M539.5 227v-13M546.5 227v-18M553.5 227v-24M560.5 227v-11M567.5 227v-9" stroke="#BA7517" stroke-width="5"/>
+<text class="ts" x="581" y="218">person C</text>
+<text class="ts" x="556" y="254" text-anchor="middle">… 32 people</text>
+<path class="arr" d="M422 166H455" style="stroke-dasharray:3 4;opacity:.55"/>
+<path class="arr" d="M422 166H429Q436 166 436 173V207Q436 214 443 214H455" style="stroke-dasharray:3 4;opacity:.55"/>
+<path class="arr" d="M422 166H429Q436 166 436 159V125Q436 118 443 118H447" marker-end="url(#tip)"/>
+<text class="ts" x="276" y="280">The code must keep what T1 and FLAIR share,</text>
+<text class="ts" x="276" y="296">but a few strong features can be enough.</text>
+<rect x="258" y="326" width="410" height="308" rx="12" style="fill:var(--surface-1);stroke:var(--border)"/>
+<text class="th" x="276" y="354">Small matches</text>
+<text class="ts" x="276" y="372">256 questions, one for each small box</text>
+<path class="arr" d="M234 316H239Q246 316 246 323V485Q246 492 253 492H271" marker-end="url(#tip)"/>
+<rect class="c-purple" x="286" y="438" width="146" height="88" rx="8"/>
+<rect class="c-purple" x="281" y="443" width="146" height="88" rx="8"/>
+<g class="c-purple"><rect x="276" y="448" width="146" height="88" rx="8"/><text class="th" x="349" y="472" text-anchor="middle">Whose box 17 fits?</text></g>
+<path d="M324.5 526v-13M331.5 526v-29M338.5 526v-18M345.5 526v-35M352.5 526v-11M359.5 526v-31M366.5 526v-22M373.5 526v-9" stroke="#7F77DD" stroke-width="5"/>
+<text class="ts" x="349" y="556" text-anchor="middle">same for every box</text>
+<text class="ts" x="556" y="394" text-anchor="middle">everyone's box 17, from a second</text>
+<text class="ts" x="556" y="410" text-anchor="middle">look at T1, moved a little</text>
+<rect class="c-green" x="452" y="421" width="208" height="46" rx="8"/>
+<use href="#A" transform="translate(475 444)rotate(11)" color="#378ADD"/><use href="#g" x="475" y="444"/>
+<path d="M511.5 457v-10M518.5 457v-19M525.5 457v-14M532.5 457v-23M539.5 457v-8M546.5 457v-21M553.5 457v-14M560.5 457v-7" stroke="#7F77DD" stroke-width="5"/>
+<g class="c-green"><text class="ts" x="581" y="448">person A</text><text class="th" x="638" y="449">✓</text></g>
+<use href="#B" transform="translate(475 492)rotate(-9)" color="#378ADD"/><use href="#g" x="475" y="492"/>
+<path d="M511.5 505v-21M518.5 505v-8M525.5 505v-23M532.5 505v-9M539.5 505v-18M546.5 505v-7M553.5 505v-11M560.5 505v-21" stroke="#7F77DD" stroke-width="5"/>
+<text class="ts" x="581" y="496">person B</text>
+<use href="#C" transform="translate(475 540)rotate(7)" color="#378ADD"/><use href="#g" x="475" y="540"/>
+<path d="M511.5 553v-6M518.5 553v-14M525.5 553v-7M532.5 553v-11M539.5 553v-25M546.5 553v-9M553.5 553v-23M560.5 553v-15" stroke="#7F77DD" stroke-width="5"/>
+<text class="ts" x="581" y="544">person C</text>
+<text class="ts" x="556" y="580" text-anchor="middle">… 32 people</text>
+<path class="arr" d="M432 492H454" style="stroke-dasharray:3 4;opacity:.55"/>
+<path class="arr" d="M432 492H434Q440 492 440 498V534Q440 540 446 540H454" style="stroke-dasharray:3 4;opacity:.55"/>
+<path class="arr" d="M432 492H434Q440 492 440 486V450Q440 444 446 444H447" marker-end="url(#tip)"/>
+<text class="ts" x="276" y="604">The code must keep some detail from everywhere,</text>
+<text class="ts" x="276" y="620">because every box asks its own question.</text>
+</svg>

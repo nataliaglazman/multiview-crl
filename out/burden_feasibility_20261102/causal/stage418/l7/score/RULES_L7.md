@@ -1,0 +1,13 @@
+# Stage 418, yardstick 3, second version: attempt L's winning set-up with the 253 measures as the second task (described only)
+
+Written 29 Dec 2026, about 03:10 GMT, before it was run; asked for by the project's coordinator (relay of 02:56 GMT). It takes the place of `labels/RULES_Y.md`, which was never sent. Within Natalia's 30 GPU hours. A yardstick, not a method: its labels go nowhere else. Known: the usual contrastive network reads the 253 measures at R2 .268, attempt L's arm 2 (usual match and "say the 256 loudest local-detail patterns of the scan as shown") at .323, one copy each; the 512 local-detail numbers alone .319.
+
+- **Network, scans, moves, look-alike batches of 32, steps (20,000), learning rate, start (seed 42), weight of the second task (4, T1 + FLAIR): attempt L's arm 2.** Only the second task changes: one straight line a scan type says the 253 measures from the standardised code. Mean squared error over the measures that a labelled person has.
+- **a (arm 7), labels only:** the match's loss times 0; it is still measured.
+- **b (arm 8), match and labels:** the usual match beside it.
+- **Labels:** the 710 measured training people less a tenth (71) put aside; nobody with a near-twin is put aside. Each measure at mean 0 and spread 1 over the people with labels, adjusted for nothing, missing ones left out. The other 411 training people pass through the network without a label term (in b with the match). About 18 of the 32 in a batch have labels. **The 272 new people are never looked at in training.**
+- **The step that counts** has the lowest error of the lines on the 71 put aside (unmoved scans, codes standardised over the training people, T1's and FLAIR's errors added), among the nine saved steps. The last step is given too.
+- **Read on the 272 new people:** (1) the shared reader on the 512 numbers a scan, like every other code: R2 from T1, FLAIR and both, own variation, faint third, lesion load, both biases; (2) the network's own lines, the mean of T1's and FLAIR's. The better of the two, whole R2, both scans, is the yardstick. (3) The reader fitted only on people whom the network has not seen with labels (the 71 and the 272, five folds, scored on the 272), and arm 2 and the usual code read the same way: in (1) the reader learns from people whose labels the network has learned by heart.
+- Compared with attempt L's arm 2 (three copies when they are there). **No rule, no verdict.**
+- **Cannot be concluded:** 639 people with labels are few; it is what this set-up gets from labels, not a ceiling.
+- **Stopping:** a loss that is not finite; b also by attempt L's rule on the early match. At most 110 minutes of a graphics card each; about 1.1 hours expected.

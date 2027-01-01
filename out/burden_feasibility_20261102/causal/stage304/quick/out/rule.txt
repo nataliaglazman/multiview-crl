@@ -1,0 +1,33 @@
+Gate: largest miss against stage 281's one-scan reads 0.000000: PASS
+RULE Q, FreeSurfer lesion load (272 held out): both scans, contrastive 0.645, autoencoder 0.585, delta +0.060 [-0.017, +0.126], image 0.629: no clear difference
+    one   contrastive 0.544, autoencoder 0.381, delta +0.162 [+0.107, +0.224], image 0.372
+    T1    contrastive 0.464, autoencoder 0.259, delta +0.205 [+0.125, +0.292], image 0.255
+    FLAIR contrastive 0.630, autoencoder 0.503, delta +0.126 [+0.056, +0.204], image 0.489
+    seeds, both scans: contrastive 0.652, 0.600, 0.645; autoencoder 0.549, 0.631, 0.585
+    second scan adds to the contrastive code +0.101 [+0.043, +0.132]
+    second scan adds to the autoencoder code +0.204 [+0.141, +0.266]
+Second measure, UC Davis lesion volume (376 held out): both scans, contrastive 0.488, autoencoder 0.449, delta +0.039 [-0.023, +0.087], image 0.510: no clear difference
+    one   contrastive 0.393, autoencoder 0.279, delta +0.115 [+0.075, +0.155], image 0.273
+    T1    contrastive 0.308, autoencoder 0.160, delta +0.148 [+0.087, +0.218], image 0.137
+    FLAIR contrastive 0.483, autoencoder 0.404, delta +0.079 [+0.031, +0.140], image 0.408
+    seeds, both scans: contrastive 0.488, 0.451, 0.505; autoencoder 0.449, 0.493, 0.440
+    second scan adds to the contrastive code +0.094 [+0.046, +0.125]
+    second scan adds to the autoencoder code +0.170 [+0.127, +0.213]
+Described, lesion load's own part (272 held out): both scans, contrastive 0.443, autoencoder 0.384, delta +0.058 [-0.063, +0.152], image 0.423: no clear difference
+    one   contrastive 0.368, autoencoder 0.175, delta +0.193 [+0.125, +0.247], image 0.164
+    T1    contrastive 0.287, autoencoder 0.073, delta +0.214 [+0.113, +0.292], image 0.053
+    FLAIR contrastive 0.436, autoencoder 0.277, delta +0.159 [+0.076, +0.242], image 0.276
+    seeds, both scans: contrastive 0.443, 0.373, 0.465; autoencoder 0.335, 0.459, 0.384
+    second scan adds to the contrastive code +0.074 [+0.003, +0.141]
+    second scan adds to the autoencoder code +0.209 [+0.139, +0.278]
+Described, right lateral ventricle (272 held out): both scans, contrastive 0.816, autoencoder 0.824, delta -0.007 [-0.049, +0.018], image 0.795: no clear difference
+    one   contrastive 0.812, autoencoder 0.803, delta +0.008 [-0.036, +0.036], image 0.763
+    T1    contrastive 0.810, autoencoder 0.821, delta -0.011 [-0.049, +0.025], image 0.774
+    FLAIR contrastive 0.813, autoencoder 0.794, delta +0.018 [-0.027, +0.056], image 0.753
+    seeds, both scans: contrastive 0.800, 0.820, 0.816; autoencoder 0.824, 0.823, 0.836
+    second scan adds to the contrastive code +0.005 [-0.017, +0.019]
+    second scan adds to the autoencoder code +0.020 [+0.013, +0.029]
+Described, mean over 192 readable FreeSurfer measures (whole), one: contrastive 0.285, autoencoder 0.247, delta +0.038 [+0.019, +0.057], image 0.195
+Described, mean over 192 readable FreeSurfer measures (whole), both: contrastive 0.273, autoencoder 0.283, delta -0.011 [-0.026, +0.003], image 0.229
+Described, mean over 37 readable FreeSurfer measures (own), one: contrastive 0.233, autoencoder 0.189, delta +0.044 [+0.027, +0.060], image 0.150
+Described, mean over 37 readable FreeSurfer measures (own), both: contrastive 0.229, autoencoder 0.226, delta +0.002 [-0.016, +0.022], image 0.191

@@ -23,7 +23,8 @@ D = S.parents[1]
 ROOT = D.parents[1]
 sys.path.insert(0, str(D / "causal" / "stage278"))
 
-DOSE = {"a10": 0.1, "a20": 0.2, "a40": 0.4}
+DOSE = {"a10": 0.1, "a20": 0.2, "a40": 0.4, "a63": 0.6324555320336759}
+EXTRA = "a63"  # the one more dose the rules place after the first reading (22 Dec 14:24): sqrt(0.4 * 1)
 LOW, MAIN = 0.05, 1.0  # stage 279's bank S1 and the main bank: the two ends, known before the rules
 WIDTHS = (8, 10)
 SEEDS = tuple(range(6, 16))
@@ -245,6 +246,32 @@ def gate_g1():
     return {"passes": bool(starts) and not other, "note": f"{len(starts)} job starts, {len(other)} not on an A100"}
 
 
+def gate_g3():
+    """The fourth amendment: runs finished under stage 301's copy against their earlier logs by the cluster's trainer
+    (copy295.py writes run/copy_check.json from Run:ai's logs)."""
+    made = [run_name(letter, units, seed) for letter in DOSE for units in WIDTHS for seed in SEEDS
+            if "stage301/warm.py" in log_text(run_name(letter, units, seed)).split("\n", 1)[0]]
+    path = S / "run" / "copy_check.json"
+    if not path.exists():
+        return {"passes": not made, "note": "no run on the PC was finished under stage 301's copy" if not made
+                else f"{len(made)} runs were finished under stage 301's copy and copy295.py has not run"}
+    check = json.loads(path.read_text())
+    unseen = [name for name in made if name not in check["copy_runs"]]
+    note = check["note"] + (f"; {len(unseen)} copy-trained runs on the PC are not in the check" if unseen else "")
+    return {"passes": bool(check["passes"]) and not unseen, "note": note}
+
+
+def first_reading_differs(rows, folder=None):
+    """The codes read before the extra dose (run/first/scores.json) must read the same in this call: their names if not."""
+    path = (folder or S / "run" / "first") / "scores.json"
+    if not path.exists():
+        return ["run/first/scores.json is missing"]
+    first = json.loads(path.read_text())["rows"]
+    same = lambda a, b: (a["complete"] == b["complete"]  # noqa: E731
+                         and all(np.allclose(a[v]["r2"], b[v]["r2"], atol=1e-4, rtol=0) for v in ("T1", "FLAIR")))
+    return [label for label, row in first.items() if label not in rows or not same(row, rows[label])]
+
+
 def read(workers):
     import tally as T
 
@@ -269,6 +296,7 @@ def read(workers):
              if label.rsplit("_s", 1)[0] in ANCHORS]
     with ProcessPoolExecutor(workers) as pool:
         rows = dict(pool.map(T.one, jobs))
+    changed = first_reading_differs(rows)
     names = next(iter(rows.values()))["names"]
     if len(names) != 7 or "sulcal" not in names:
         raise SystemExit(f"the bundles' factors are {names}: not the main bank's seven")
@@ -280,13 +308,17 @@ def read(workers):
              if (anchor_cells[arm]["sulcal_held"], anchor_cells[arm]["burden_held"], anchor_cells[arm]["complete"]) != want]
     gates = {"G1": gate_g1(),
              "G2": {"passes": not wrong, "note": "S1's twenty codes and the main bank's ten 8-unit codes give the rules' table"
-                    + ("" if not wrong else "; differ: " + ", ".join(wrong))}}
+                    + ("" if not wrong else "; differ: " + ", ".join(wrong))},
+             "G3": gate_g3()}
+    if EXTRA in letters:
+        gates["the first reading"] = {"passes": not changed, "note": "the 90 codes of the first reading read the same again"
+                                      if not changed else "read differently now: " + ", ".join(changed[:6])}
     cells = {(LOW, 8): anchor_cells["s1_c8"], (LOW, 10): anchor_cells["s1_c10"], (MAIN, 8): anchor_cells["m_c8"]}
     for letter in letters:
         if (letter, 8) in complete_cells and (letter, 10) in complete_cells:
             for units in WIDTHS:
                 cells[(DOSE[letter], units)] = cell(groups[f"{letter}_c{units}"], names)
-    report = verdicts(cells)
+    report = verdicts(cells, extra_done=EXTRA in letters)
     if missing:
         report["R4"] = "not read: runs are missing (gate G1)"
     if not all(g["passes"] for g in gates.values()):
