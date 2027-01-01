@@ -1,0 +1,30 @@
+The twelve scan arrays in causal/stage162/banks/{R,I,P} were removed from the PC on 2027-01-01 09:39 to free disk space
+(the user, 1 Jan 2027: "sure", on the question that named these files). The small files stay.
+Rebuild: longitudinal.py render ARM --workers 4 --out NEW_FOLDER for R, I and P, then residual_bank.py NEW_FOLDER t1_04 flair --frozen-from bank_causal_nofield_fixedpos.
+Checked first: 12 subjects re-rendered in each arm, and arm P's residuals, were exactly equal to these files.
+
+eb2a622f1629494773283aca8d3140de66c18cc2c5c95f10489aa7a913379876  causal/stage162/banks/I/kept.npy
+0d07cc77b3e7ab4ef5b024bede8eae62c536a55a2cf470690b6302ee2f77b988  causal/stage162/banks/I/test_cells.npy
+4e0f463a0204fe5c5c84675503230ff2f39c571c1f56ca9d8b26dab667855747  causal/stage162/banks/I/test_flair.npy
+cc393eeceb3d8b80ba7181b84327a8ce4f5604b77c81d1ad34236128ae09c514  causal/stage162/banks/I/test_flair_res.npy
+60db21e66822148e22ec1061458e3246981b26ce0bca6620e7f35022e001b0c6  causal/stage162/banks/I/test_t1_04.npy
+3b68ec3e57c8baa393cabc493abfd97eb2d484ea6871a740f8dbc261220224f7  causal/stage162/banks/I/test_t1_04_res.npy
+05ee429c948cb6d850333b7b3e6dd51f347d7237ae8c98ba43df6890a89ff77e  causal/stage162/banks/I/test_vox.npy
+2b42ffa9be4ccfb266c128c1345eac739d1102f3729f45f54d4e654fc52799f7  causal/stage162/banks/I/test_zc.npy
+b97c044e27a7f2b44af05e0b9afb6c900788e4a93a6b7b2646c5a49007b19651  causal/stage162/banks/P/kept.npy
+384a30831ed3846827be75c858126a30a5026affa409fdbdd5610429fd5d5e96  causal/stage162/banks/P/test_cells.npy
+863eb152f0e66d306e690e4adc954cd2b2cb36267415efa0859469fd10fe6dee  causal/stage162/banks/P/test_flair.npy
+45a2dec3c569f70fba8f9756494958e779a49088a356653eac0a5f66fc3cad99  causal/stage162/banks/P/test_flair_res.npy
+3a98229adeaf5ea21a9964c3e78366ce1a6ad9fc87efbc25471b6a24bb050bfd  causal/stage162/banks/P/test_t1_04.npy
+fdbff40d67deec20f9c8159e675bae63524d420537478ffbc62c9183a1e7ed49  causal/stage162/banks/P/test_t1_04_res.npy
+66d4c3fa146c7d1c5e8f9e2b83d566af73c2b165c6d71e6ff92db0826823336e  causal/stage162/banks/P/test_vox.npy
+146b43243f9ae9d22166a6855d16aaf6407accda509d75b249d58445ecb2a470  causal/stage162/banks/P/test_zc.npy
+714511b2244f12b001400c7839852fe5542a428e11236cdff88061e635ef9ece  causal/stage162/banks/R/kept.npy
+714511b2244f12b001400c7839852fe5542a428e11236cdff88061e635ef9ece  causal/stage162/banks/R/replay.npy
+08193a2f4f2c1371c7b192e79671d1bee9c62b5272fea51a9615ff2a7e3f0dcd  causal/stage162/banks/R/test_cells.npy
+9a08cbe7f6a7cff0621c201ce4372d3fd4e2478621c0ffb09d6d67765d629eb7  causal/stage162/banks/R/test_flair.npy
+425a61c6ed7ba4d16f1ad75642a4e0d7596063471c17e93cc920256cd70a783a  causal/stage162/banks/R/test_flair_res.npy
+c2a55ffbea1b3aa4fc99122c64c24dd4db4e82364c43cdab490a0b2762835d97  causal/stage162/banks/R/test_t1_04.npy
+10b79eb90a85d8da9b4a7da1f1bbccc8c04de15ec132c0302c3b8ed331c32f1d  causal/stage162/banks/R/test_t1_04_res.npy
+e258f92558043b1301959d0c64ba126d5e3be37d16afa630d0bf4b2579b5cec6  causal/stage162/banks/R/test_vox.npy
+f4b085151c6b2a2ba049dc93f8934a74b1bc9e9ad6232f48268390112f724edb  causal/stage162/banks/R/test_zc.npy

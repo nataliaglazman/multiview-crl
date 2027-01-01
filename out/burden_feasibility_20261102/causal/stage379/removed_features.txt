@@ -1,0 +1,8 @@
+features_main.pt, features_faint.pt and features_strong.pt were removed from the PC on 2027-01-01 09:39 to free disk space
+(the user, 1 Jan 2027: "sure", on the question that named these files).
+Rebuild: run inputs.py here (about 90 s on the PC's 3090). It needs the scans of bank_causal_nofield_fixedpos, ..._s302a and ..._s283h_s351.
+Checked first: all three rebuilt with every value equal, and a rebuilt features_main.pt had the fingerprint in manifest.json.
+
+78aa8efdcda245dbd67171f66028ef0ae2aee44a231946693ad423966c7a1d89  causal/stage379/features_faint.pt
+5e62ac24c1b361b77ea2b43b3e0b9267089255fb3c12326df2a5634419265508  causal/stage379/features_main.pt
+c529cad789d5d9161b11bb6ddf8d64f52b0527b192048d5375580f60c96d15df  causal/stage379/features_strong.pt

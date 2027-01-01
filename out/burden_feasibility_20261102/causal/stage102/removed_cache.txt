@@ -1,0 +1,6 @@
+cache/test_t1_04_res_main.npy and cache/test_flair_res_main.npy were removed from the PC on 2027-01-01 09:39 to free disk space
+(the user, 1 Jan 2027: "sure", on the question that named these files).
+Rebuild: shift_export.py makes them again when it needs them. Not exactly equal: on 20 subjects the largest difference was .0078.
+
+df5f795b542f6fdaf3d514f56a17fe5cec836bdadab5c6b76b87f21d44ca4f31  causal/stage102/cache/test_flair_res_main.npy
+a616e007bdced87f1f67b67dd30824223bdef07418762b6cd92d4feba734595a  causal/stage102/cache/test_t1_04_res_main.npy
