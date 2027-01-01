@@ -1,0 +1,22 @@
+{
+ "largest difference by kind": {
+  "seven measures": 4.208189352539193e-12,
+  "graph scores": 1.0969003483296547e-13,
+  "marker nodes": 0.0,
+  "marker readings": 6.677991493120317e-14,
+  "shuffled markers": 1.5543122344752192e-15,
+  "NOT READ: readings with scanner settings out": 0.34984342163903337,
+  "link tests": 1.5543122344752192e-15
+ },
+ "looked at": {
+  "seven measures": 2,
+  "graph scores": 6,
+  "marker nodes": 10,
+  "marker readings": 378,
+  "shuffled markers": 252,
+  "NOT READ: readings with scanner settings out": 180,
+  "link tests": 525
+ },
+ "ok": true,
+ "rule": "AMENDMENT_2.md"
+}

@@ -1,0 +1,29 @@
+{
+ "ok": true,
+ "distances": {
+  "lesion volumes": 4.511946372076636e-12,
+  "F1 R42": 0.0,
+  "F1 R1": 0.0,
+  "F1 R2": 0.0,
+  "F1 A42": 0.0,
+  "F1 A1": 0.0,
+  "F1 A2": 0.0,
+  "F1 C42": 0.0,
+  "F1 C1": 0.0,
+  "F1 C2": 0.0,
+  "F1 n42": 0.0,
+  "F1 n1": 0.0,
+  "F1 n2": 0.0,
+  "F1 s42": 0.0,
+  "F1 s1": 0.0,
+  "F1 s2": 0.0,
+  "F1 N42": 0.0,
+  "F1 E42": 0.0
+ },
+ "words, second program": {
+  "1, code": "NO CLEAR DIFFERENCE",
+  "1, answers": "NO CLEAR DIFFERENCE",
+  "2, code": "FORMULA DOES AS WELL",
+  "2, answers": "FORMULA DOES AS WELL"
+ }
+}

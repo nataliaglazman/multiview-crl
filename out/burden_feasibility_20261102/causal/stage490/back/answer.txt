@@ -1,0 +1,2 @@
+GATES FAIL: detail: loss, own FLAIR on the other side of 0.01
+largest distances: agreement aligned 0.0000, 253 measures agnostic T1 0.0000, 253 measures agnostic both 0.0000, own parts agnostic 0.0000, 253 measures agnostic FLAIR 0.0000, 253 measures aligned FLAIR 0.0000

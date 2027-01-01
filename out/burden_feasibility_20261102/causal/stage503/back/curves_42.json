@@ -1,0 +1,600 @@
+{
+ "seed": 42,
+ "curve": [
+  {
+   "step": 0,
+   "heldout_loss": 2.042347952723503,
+   "matched": 0.8072727272727274,
+   "matched, training people": 0.8709090909090909,
+   "effective_rank": {
+    "t1": 101.90458679199219,
+    "flair": 108.72325134277344
+   },
+   "small": {
+    "validation": {
+     "loss": 7.3805,
+     "right": 0.0321,
+     "right T1 asks": 0.0316,
+     "right FLAIR asks": 0.0325,
+     "boxes above twice chance": 0
+    },
+    "training": {
+     "loss": 7.4075,
+     "right": 0.0306,
+     "right T1 asks": 0.03,
+     "right FLAIR asks": 0.0313,
+     "boxes above twice chance": 0
+    }
+   }
+  },
+  {
+   "step": 1250,
+   "heldout_loss": 0.14852942898869514,
+   "matched": 1.0,
+   "matched, training people": 0.9981818181818182,
+   "effective_rank": {
+    "t1": 63.75980758666992,
+    "flair": 61.94219970703125
+   },
+   "small": {
+    "validation": {
+     "loss": 7.0372,
+     "right": 0.031,
+     "right T1 asks": 0.0297,
+     "right FLAIR asks": 0.0323,
+     "boxes above twice chance": 0
+    },
+    "training": {
+     "loss": 7.0363,
+     "right": 0.0311,
+     "right T1 asks": 0.0302,
+     "right FLAIR asks": 0.032,
+     "boxes above twice chance": 0
+    }
+   }
+  },
+  {
+   "step": 2500,
+   "heldout_loss": 0.23343639634549618,
+   "matched": 1.0,
+   "matched, training people": 1.0,
+   "effective_rank": {
+    "t1": 78.40505981445312,
+    "flair": 74.70624542236328
+   },
+   "small": {
+    "validation": {
+     "loss": 7.0995,
+     "right": 0.0303,
+     "right T1 asks": 0.0301,
+     "right FLAIR asks": 0.0305,
+     "boxes above twice chance": 0
+    },
+    "training": {
+     "loss": 7.0966,
+     "right": 0.0311,
+     "right T1 asks": 0.0301,
+     "right FLAIR asks": 0.0321,
+     "boxes above twice chance": 0
+    }
+   }
+  },
+  {
+   "step": 3750,
+   "heldout_loss": 0.25968972966074944,
+   "matched": 1.0,
+   "matched, training people": 1.0,
+   "effective_rank": {
+    "t1": 82.09036254882812,
+    "flair": 80.87842559814453
+   },
+   "small": {
+    "validation": {
+     "loss": 7.1256,
+     "right": 0.0311,
+     "right T1 asks": 0.0307,
+     "right FLAIR asks": 0.0315,
+     "boxes above twice chance": 0
+    },
+    "training": {
+     "loss": 7.1258,
+     "right": 0.031,
+     "right T1 asks": 0.0306,
+     "right FLAIR asks": 0.0313,
+     "boxes above twice chance": 0
+    }
+   }
+  },
+  {
+   "step": 5000,
+   "heldout_loss": 0.2742272987961769,
+   "matched": 1.0,
+   "matched, training people": 1.0,
+   "effective_rank": {
+    "t1": 84.22086334228516,
+    "flair": 82.60681915283203
+   },
+   "small": {
+    "validation": {
+     "loss": 7.1353,
+     "right": 0.0314,
+     "right T1 asks": 0.0307,
+     "right FLAIR asks": 0.0321,
+     "boxes above twice chance": 1
+    },
+    "training": {
+     "loss": 7.1415,
+     "right": 0.0307,
+     "right T1 asks": 0.0298,
+     "right FLAIR asks": 0.0315,
+     "boxes above twice chance": 0
+    }
+   }
+  },
+  {
+   "step": 6250,
+   "heldout_loss": 0.297652630135417,
+   "matched": 1.0,
+   "matched, training people": 1.0,
+   "effective_rank": {
+    "t1": 88.25384521484375,
+    "flair": 88.11668395996094
+   },
+   "small": {
+    "validation": {
+     "loss": 7.1478,
+     "right": 0.0311,
+     "right T1 asks": 0.0309,
+     "right FLAIR asks": 0.0312,
+     "boxes above twice chance": 1
+    },
+    "training": {
+     "loss": 7.1505,
+     "right": 0.0306,
+     "right T1 asks": 0.0304,
+     "right FLAIR asks": 0.0307,
+     "boxes above twice chance": 0
+    }
+   }
+  },
+  {
+   "step": 7500,
+   "heldout_loss": 0.28964562341570854,
+   "matched": 1.0,
+   "matched, training people": 1.0,
+   "effective_rank": {
+    "t1": 89.14424133300781,
+    "flair": 88.74636840820312
+   },
+   "small": {
+    "validation": {
+     "loss": 7.1542,
+     "right": 0.0312,
+     "right T1 asks": 0.0315,
+     "right FLAIR asks": 0.0309,
+     "boxes above twice chance": 0
+    },
+    "training": {
+     "loss": 7.1571,
+     "right": 0.0309,
+     "right T1 asks": 0.0299,
+     "right FLAIR asks": 0.032,
+     "boxes above twice chance": 0
+    }
+   }
+  },
+  {
+   "step": 8750,
+   "heldout_loss": 0.3003414049744606,
+   "matched": 1.0,
+   "matched, training people": 1.0,
+   "effective_rank": {
+    "t1": 90.62017059326172,
+    "flair": 89.36827850341797
+   },
+   "small": {
+    "validation": {
+     "loss": 7.163,
+     "right": 0.0305,
+     "right T1 asks": 0.0306,
+     "right FLAIR asks": 0.0305,
+     "boxes above twice chance": 0
+    },
+    "training": {
+     "loss": 7.1637,
+     "right": 0.0302,
+     "right T1 asks": 0.0289,
+     "right FLAIR asks": 0.0315,
+     "boxes above twice chance": 0
+    }
+   }
+  },
+  {
+   "step": 10000,
+   "heldout_loss": 0.3098190426826477,
+   "matched": 1.0,
+   "matched, training people": 1.0,
+   "effective_rank": {
+    "t1": 92.19480895996094,
+    "flair": 90.94012451171875
+   },
+   "small": {
+    "validation": {
+     "loss": 7.1682,
+     "right": 0.0306,
+     "right T1 asks": 0.0308,
+     "right FLAIR asks": 0.0305,
+     "boxes above twice chance": 0
+    },
+    "training": {
+     "loss": 7.1662,
+     "right": 0.0303,
+     "right T1 asks": 0.0293,
+     "right FLAIR asks": 0.0313,
+     "boxes above twice chance": 0
+    }
+   }
+  },
+  {
+   "step": 11250,
+   "heldout_loss": 0.32943515852093697,
+   "matched": 1.0,
+   "matched, training people": 1.0,
+   "effective_rank": {
+    "t1": 94.81494140625,
+    "flair": 92.61328125
+   },
+   "small": {
+    "validation": {
+     "loss": 7.1854,
+     "right": 0.0312,
+     "right T1 asks": 0.0314,
+     "right FLAIR asks": 0.0309,
+     "boxes above twice chance": 0
+    },
+    "training": {
+     "loss": 7.1798,
+     "right": 0.0309,
+     "right T1 asks": 0.0301,
+     "right FLAIR asks": 0.0317,
+     "boxes above twice chance": 0
+    }
+   }
+  },
+  {
+   "step": 12500,
+   "heldout_loss": 0.3484478294849396,
+   "matched": 1.0,
+   "matched, training people": 1.0,
+   "effective_rank": {
+    "t1": 96.48799133300781,
+    "flair": 94.9412612915039
+   },
+   "small": {
+    "validation": {
+     "loss": 7.1736,
+     "right": 0.0312,
+     "right T1 asks": 0.0316,
+     "right FLAIR asks": 0.0309,
+     "boxes above twice chance": 0
+    },
+    "training": {
+     "loss": 7.1711,
+     "right": 0.031,
+     "right T1 asks": 0.0312,
+     "right FLAIR asks": 0.0308,
+     "boxes above twice chance": 0
+    }
+   }
+  },
+  {
+   "step": 13750,
+   "heldout_loss": 0.3515070825815201,
+   "matched": 1.0,
+   "matched, training people": 1.0,
+   "effective_rank": {
+    "t1": 97.11211395263672,
+    "flair": 94.51632690429688
+   },
+   "small": {
+    "validation": {
+     "loss": 7.1831,
+     "right": 0.0312,
+     "right T1 asks": 0.0313,
+     "right FLAIR asks": 0.031,
+     "boxes above twice chance": 0
+    },
+    "training": {
+     "loss": 7.1819,
+     "right": 0.0309,
+     "right T1 asks": 0.0303,
+     "right FLAIR asks": 0.0315,
+     "boxes above twice chance": 0
+    }
+   }
+  },
+  {
+   "step": 15000,
+   "heldout_loss": 0.34502334892749786,
+   "matched": 1.0,
+   "matched, training people": 1.0,
+   "effective_rank": {
+    "t1": 96.86263275146484,
+    "flair": 94.17866516113281
+   },
+   "small": {
+    "validation": {
+     "loss": 7.1832,
+     "right": 0.0311,
+     "right T1 asks": 0.0308,
+     "right FLAIR asks": 0.0313,
+     "boxes above twice chance": 0
+    },
+    "training": {
+     "loss": 7.1838,
+     "right": 0.0304,
+     "right T1 asks": 0.03,
+     "right FLAIR asks": 0.0308,
+     "boxes above twice chance": 0
+    }
+   }
+  },
+  {
+   "step": 16250,
+   "heldout_loss": 0.3491901643574238,
+   "matched": 1.0,
+   "matched, training people": 1.0,
+   "effective_rank": {
+    "t1": 95.72986602783203,
+    "flair": 93.9663314819336
+   },
+   "small": {
+    "validation": {
+     "loss": 7.1849,
+     "right": 0.0309,
+     "right T1 asks": 0.0315,
+     "right FLAIR asks": 0.0302,
+     "boxes above twice chance": 0
+    },
+    "training": {
+     "loss": 7.1808,
+     "right": 0.0307,
+     "right T1 asks": 0.03,
+     "right FLAIR asks": 0.0314,
+     "boxes above twice chance": 0
+    }
+   }
+  },
+  {
+   "step": 17500,
+   "heldout_loss": 0.3572213910520077,
+   "matched": 1.0,
+   "matched, training people": 1.0,
+   "effective_rank": {
+    "t1": 94.67092895507812,
+    "flair": 94.55777740478516
+   },
+   "small": {
+    "validation": {
+     "loss": 7.1869,
+     "right": 0.0307,
+     "right T1 asks": 0.0304,
+     "right FLAIR asks": 0.031,
+     "boxes above twice chance": 0
+    },
+    "training": {
+     "loss": 7.1813,
+     "right": 0.0312,
+     "right T1 asks": 0.0302,
+     "right FLAIR asks": 0.0323,
+     "boxes above twice chance": 0
+    }
+   }
+  },
+  {
+   "step": 18750,
+   "heldout_loss": 0.3531355485320091,
+   "matched": 1.0,
+   "matched, training people": 1.0,
+   "effective_rank": {
+    "t1": 96.30139923095703,
+    "flair": 93.47535705566406
+   },
+   "small": {
+    "validation": {
+     "loss": 7.1791,
+     "right": 0.0311,
+     "right T1 asks": 0.0309,
+     "right FLAIR asks": 0.0313,
+     "boxes above twice chance": 0
+    },
+    "training": {
+     "loss": 7.1841,
+     "right": 0.0308,
+     "right T1 asks": 0.0296,
+     "right FLAIR asks": 0.0321,
+     "boxes above twice chance": 0
+    }
+   }
+  },
+  {
+   "step": 20000,
+   "heldout_loss": 0.35368306934833527,
+   "matched": 1.0,
+   "matched, training people": 1.0,
+   "effective_rank": {
+    "t1": 96.9714126586914,
+    "flair": 95.43685913085938
+   },
+   "small": {
+    "validation": {
+     "loss": 7.1917,
+     "right": 0.0312,
+     "right T1 asks": 0.0313,
+     "right FLAIR asks": 0.0311,
+     "boxes above twice chance": 0
+    },
+    "training": {
+     "loss": 7.1945,
+     "right": 0.0304,
+     "right T1 asks": 0.0296,
+     "right FLAIR asks": 0.0313,
+     "boxes above twice chance": 0
+    }
+   }
+  }
+ ],
+ "partner": [
+  {
+   "step": 0,
+   "heldout_loss": 2.042347952723503,
+   "matched": 0.8072727272727274,
+   "matched, training people": 0.8709090909090909,
+   "effective_rank": {
+    "t1": 101.90458679199219,
+    "flair": 108.72325134277344
+   },
+   "small": null
+  },
+  {
+   "step": 2000,
+   "heldout_loss": 0.04855037480592728,
+   "matched": 1.0,
+   "matched, training people": 0.9981818181818182,
+   "effective_rank": {
+    "t1": 28.06109046936035,
+    "flair": 27.940263748168945
+   },
+   "small": null
+  },
+  {
+   "step": 4000,
+   "heldout_loss": 0.055719823110848665,
+   "matched": 1.0,
+   "matched, training people": 0.990909090909091,
+   "effective_rank": {
+    "t1": 32.52302551269531,
+    "flair": 33.44934844970703
+   },
+   "small": null
+  },
+  {
+   "step": 6000,
+   "heldout_loss": 0.04007922112941742,
+   "matched": 1.0,
+   "matched, training people": 0.9945454545454545,
+   "effective_rank": {
+    "t1": 34.54506301879883,
+    "flair": 34.346343994140625
+   },
+   "small": null
+  },
+  {
+   "step": 8000,
+   "heldout_loss": 0.042475875932723284,
+   "matched": 1.0,
+   "matched, training people": 0.9963636363636363,
+   "effective_rank": {
+    "t1": 36.657928466796875,
+    "flair": 36.53509521484375
+   },
+   "small": null
+  },
+  {
+   "step": 10000,
+   "heldout_loss": 0.040961435064673424,
+   "matched": 1.0,
+   "matched, training people": 0.9963636363636363,
+   "effective_rank": {
+    "t1": 39.09247589111328,
+    "flair": 38.38998794555664
+   },
+   "small": null
+  },
+  {
+   "step": 12000,
+   "heldout_loss": 0.047043964732438326,
+   "matched": 1.0,
+   "matched, training people": 0.9890909090909091,
+   "effective_rank": {
+    "t1": 39.52779769897461,
+    "flair": 38.89023971557617
+   },
+   "small": null
+  },
+  {
+   "step": 14000,
+   "heldout_loss": 0.036941867088899016,
+   "matched": 1.0,
+   "matched, training people": 1.0,
+   "effective_rank": {
+    "t1": 41.45234298706055,
+    "flair": 41.26245880126953
+   },
+   "small": null
+  },
+  {
+   "step": 16000,
+   "heldout_loss": 0.03936238004826009,
+   "matched": 1.0,
+   "matched, training people": 0.9945454545454545,
+   "effective_rank": {
+    "t1": 43.43254089355469,
+    "flair": 43.25141906738281
+   },
+   "small": null
+  },
+  {
+   "step": 18000,
+   "heldout_loss": 0.03949337010271847,
+   "matched": 1.0,
+   "matched, training people": 0.9945454545454545,
+   "effective_rank": {
+    "t1": 46.51634979248047,
+    "flair": 46.182701110839844
+   },
+   "small": null
+  },
+  {
+   "step": 20000,
+   "heldout_loss": 0.04096288466826081,
+   "matched": 1.0,
+   "matched, training people": 0.9945454545454545,
+   "effective_rank": {
+    "t1": 47.80352783203125,
+    "flair": 46.624542236328125
+   },
+   "small": null
+  }
+ ],
+ "small matches, aim T1, aim FLAIR": {
+  "first 50 steps": [
+   0.0,
+   1.1275,
+   1.3514
+  ],
+  "last 50 steps": [
+   0.0,
+   0.3537,
+   0.4029
+  ]
+ },
+ "second task on unmoved scans": [
+  "step 2500, 128 training people: error T1 0.6410 FLAIR 0.6454",
+  "step 2500, 128 other people: error T1 0.8456 FLAIR 0.8507",
+  "step 5000, 128 training people: error T1 0.5787 FLAIR 0.5789",
+  "step 5000, 128 other people: error T1 0.9285 FLAIR 0.9380",
+  "step 7500, 128 training people: error T1 0.6014 FLAIR 0.6083",
+  "step 7500, 128 other people: error T1 1.0264 FLAIR 1.0555",
+  "step 10000, 128 training people: error T1 0.6347 FLAIR 0.6539",
+  "step 10000, 128 other people: error T1 1.1234 FLAIR 1.1757",
+  "step 12500, 128 training people: error T1 0.6492 FLAIR 0.6916",
+  "step 12500, 128 other people: error T1 1.2053 FLAIR 1.2847",
+  "step 15000, 128 training people: error T1 0.6725 FLAIR 0.7292",
+  "step 15000, 128 other people: error T1 1.2677 FLAIR 1.3773",
+  "step 17500, 128 training people: error T1 0.7004 FLAIR 0.7727",
+  "step 17500, 128 other people: error T1 1.3193 FLAIR 1.4544",
+  "step 20000, 128 training people: error T1 0.7155 FLAIR 0.8017",
+  "step 20000, 128 other people: error T1 1.3496 FLAIR 1.5026"
+ ]
+}

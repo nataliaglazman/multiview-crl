@@ -1,0 +1,23 @@
+{
+ "s42": {
+  "what": "new network, its answers",
+  "file": "stage486/local/set_said.npz",
+  "sha256": "b659ecbd736a",
+  "people": 1552,
+  "numbers a scan": 292
+ },
+ "n42": {
+  "what": "new network, its code",
+  "file": "stage481/exports/adni_n4_96_codebatch_predict0_aimalign481_c512_20k_j1p5_aeenc_scanonly_s42_step20000.npz",
+  "sha256": "d6942cb56943",
+  "people": 1552,
+  "numbers a scan": 512
+ },
+ "g42": {
+  "what": "contrastive + agnostic fine detail",
+  "file": "stage476/exports/adni_n4_96_codebatch_predict0_aimpairs476F_c512_20k_j1p5_aeenc_scanonly_s42_step20000.npz",
+  "sha256": "ead4601aad36",
+  "people": 1552,
+  "numbers a scan": 512
+ }
+}

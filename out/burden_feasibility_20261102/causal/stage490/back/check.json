@@ -1,0 +1,50 @@
+{
+ "one": {
+  "whole and agreeing, FLAIR": [
+   0.10141791365143266,
+   0.10001807675194727
+  ],
+  "agreeing part against the usual whole code": -0.013802659205715329,
+  "shared, low and high guess": [
+   0.3591484712960847,
+   0.5992899726310167
+  ],
+  "agreeing pairs": 118.2
+ },
+ "detail": {
+  "whole and agreeing, FLAIR": [
+   0.11671637975868489,
+   0.10640699106233101
+  ],
+  "agreeing part against the usual whole code": 0.04919325621354731,
+  "shared, low and high guess": [
+   0.364369634664649,
+   0.6036303791764038
+  ],
+  "agreeing pairs": 136.8
+ },
+ "agnostic": {
+  "whole and agreeing, FLAIR": [
+   0.12970360017813504,
+   0.11994967714188692
+  ],
+  "agreeing part against the usual whole code": 0.1827267276878406,
+  "shared, low and high guess": [
+   0.4560033716332772,
+   0.6752802171197355
+  ],
+  "agreeing pairs": 222.0
+ },
+ "aligned": {
+  "whole and agreeing, FLAIR": [
+   0.13035045984319577,
+   0.12782982625338707
+  ],
+  "agreeing part against the usual whole code": 0.26042650308041826,
+  "shared, low and high guess": [
+   0.4237140881660554,
+   0.6509332440166621
+  ],
+  "agreeing pairs": 265.0
+ }
+}

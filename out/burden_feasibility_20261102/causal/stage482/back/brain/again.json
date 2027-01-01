@@ -1,0 +1,36 @@
+{
+ "people the same": true,
+ "brain, largest difference": 2.225997164373439e-14,
+ "pairs, largest difference": 1.499056434539625e-11,
+ "PC graphs the same": "14 of 14",
+ "shuffles against F": 0.012708898309850003,
+ "false links left": {
+  "g": [
+   0.5914,
+   0.5858
+  ],
+  "c": [
+   0.7446,
+   0.74
+  ],
+  "e": [
+   0.6096,
+   0.603
+  ]
+ },
+ "gaps in them": {
+  "g - c": [
+   -0.1532,
+   -0.1542
+  ],
+  "g - e": [
+   -0.0182,
+   -0.0172
+  ],
+  "c - e": [
+   0.1351,
+   0.137
+  ]
+ },
+ "ok": true
+}

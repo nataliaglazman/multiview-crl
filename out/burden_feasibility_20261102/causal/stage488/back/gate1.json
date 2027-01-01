@@ -1,0 +1,18 @@
+{
+ "answers, largest distance": 4.884981308350689e-14,
+ "numbers": 292,
+ "people": 272,
+ "T1 and FLAIR number by number, here and in stage 486": {
+  "said": [
+   0.8573604077832064,
+   0.8573604077832064
+  ],
+  "new": [
+   0.8005341799216389,
+   0.8005341799216388
+  ]
+ },
+ "one layer for both scans": true,
+ "step": 20000,
+ "ok": true
+}

@@ -1,0 +1,10 @@
+{
+ "pieces": 49,
+ "largest distance": 0.34984342163903337,
+ "where": "reads/c42_blood.npz",
+ "shuffled markers": {
+  "shuffled": 0.011821284309481817,
+  "smallest": 0.0
+ },
+ "ok": false
+}

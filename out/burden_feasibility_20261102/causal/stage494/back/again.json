@@ -1,0 +1,14 @@
+{
+ "largest distances": {
+  "F1": 0.0,
+  "match": 3.043966190219294e-10
+ },
+ "words, second program": {
+  "1": "MATCH LESS",
+  "2": "CAN'T TELL",
+  "3": "CAN'T TELL",
+  "in one line": "not explained"
+ },
+ "same words": true,
+ "ok": true
+}

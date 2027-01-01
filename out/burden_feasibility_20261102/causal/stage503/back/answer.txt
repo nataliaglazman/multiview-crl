@@ -1,0 +1,91 @@
+HALF WAY
+1. error in other people without the averages 0.785 (T1's code), 0.808 (FLAIR's); attempt 24 0.831 (T1's code), 0.881 (FLAIR's), at its best step 0.801 (T1's code), 0.818 (FLAIR's): NO LONGER BY HEART
+   in training people 0.273 (T1's code), 0.265 (FLAIR's); attempt 24 0.188 (T1's code), 0.172 (FLAIR's), at its best step 0.496 (T1's code), 0.486 (FLAIR's); as printed, with the averages: other people 1.350 (T1's code), 1.503 (FLAIR's), training people 0.716 (T1's code), 0.802 (FLAIR's)
+2a. reading against attempt 24: CAN'T TELL, -0.006 [-0.013, +0.000]
+2b. reading against the usual network: READS MORE, +0.018 [+0.009, +0.030]
+3. agreement against the usual network: LOWER, -0.394 [-0.403, -0.384]
+4. reading against LD, both at the usual network's agreement (0.599): WORSE, -0.049 [-0.058, -0.040]
+
+network | agreement | number by number | 64 directions | reading, both | T1, FLAIR | own parts | faintest third | reader swapped T1 to FLAIR, FLAIR to T1 | count
+the other scan's detail, asked about blends (503) | 0.205 | 0.55 | 0.307 | 0.286 | 0.268, 0.258 | 0.132 | 0.094 | 0.239, 0.255 | 86.8
+the other scan's detail (attempt 24) | 0.187 | 0.53 | 0.293 | 0.293 | 0.277, 0.264 | 0.131 | 0.093 | - | 83.6
+attempt 24 at its best step | 0.234 | 0.56 | 0.320 | 0.285 | 0.268, 0.258 | 0.129 | 0.093 | - | 81.2
+LD, own detail | 0.344 | 0.65 | 0.477 | 0.323 | 0.315, 0.274 | 0.147 | 0.102 | 0.264, 0.287 | 99.0
+shared part of its own detail (attempt 25) | 0.392 | 0.70 | 0.510 | 0.319 | 0.312, 0.273 | 0.147 | 0.099 | - | 101.2
+usual contrastive | 0.599 | 0.81 | 0.504 | 0.268 | 0.269, 0.254 | 0.117 | 0.082 | 0.236, 0.261 | 83.7
+
+after the step
+the other scan's detail, asked about blends (503), 0.1 trips | 0.243 | 0.59 | 0.335 | 0.288 | - | 0.132 | 0.093 | -
+the other scan's detail, asked about blends (503), 0.25 trips | 0.289 | 0.62 | 0.357 | 0.287 | - | 0.132 | 0.091 | -
+the other scan's detail, asked about blends (503), 0.5 trips | 0.352 | 0.64 | 0.371 | 0.285 | - | 0.130 | 0.087 | -
+the other scan's detail, asked about blends (503), 1 trips | 0.447 | 0.68 | 0.369 | 0.278 | 0.265, 0.254 | 0.124 | 0.079 | 0.250, 0.267
+the other scan's detail, asked about blends (503), 2 trips | 0.572 | 0.74 | 0.366 | 0.265 | - | 0.113 | 0.068 | -
+the other scan's detail, asked about blends (503), 4 trips | 0.704 | 0.80 | 0.356 | 0.243 | - | 0.095 | 0.049 | -
+the other scan's detail (attempt 24), 0.1 trips | 0.224 | 0.57 | 0.313 | 0.293 | - | 0.131 | 0.092 | -
+the other scan's detail (attempt 24), 0.25 trips | 0.269 | 0.60 | 0.333 | 0.293 | - | 0.130 | 0.090 | -
+the other scan's detail (attempt 24), 0.5 trips | 0.329 | 0.62 | 0.347 | 0.291 | - | 0.128 | 0.085 | -
+the other scan's detail (attempt 24), 1 trips | 0.426 | 0.67 | 0.346 | 0.285 | 0.273, 0.261 | 0.122 | 0.077 | -
+the other scan's detail (attempt 24), 2 trips | 0.559 | 0.72 | 0.346 | 0.272 | - | 0.112 | 0.068 | -
+the other scan's detail (attempt 24), 4 trips | 0.707 | 0.79 | 0.331 | 0.251 | - | 0.093 | 0.050 | -
+attempt 24 at its best step, 0.1 trips | 0.277 | 0.63 | 0.347 | 0.287 | - | 0.129 | 0.092 | -
+attempt 24 at its best step, 0.25 trips | 0.323 | 0.66 | 0.372 | 0.288 | - | 0.128 | 0.091 | -
+attempt 24 at its best step, 0.5 trips | 0.383 | 0.68 | 0.388 | 0.286 | - | 0.126 | 0.088 | -
+attempt 24 at its best step, 1 trips | 0.470 | 0.72 | 0.409 | 0.283 | 0.270, 0.257 | 0.121 | 0.082 | -
+attempt 24 at its best step, 2 trips | 0.592 | 0.76 | 0.404 | 0.275 | - | 0.111 | 0.072 | -
+attempt 24 at its best step, 4 trips | 0.737 | 0.82 | 0.389 | 0.255 | - | 0.096 | 0.058 | -
+LD, own detail, 0.1 trips | 0.401 | 0.69 | 0.507 | 0.323 | - | 0.146 | 0.100 | -
+LD, own detail, 0.25 trips | 0.466 | 0.72 | 0.521 | 0.321 | - | 0.145 | 0.098 | -
+LD, own detail, 0.5 trips | 0.543 | 0.75 | 0.536 | 0.316 | - | 0.141 | 0.096 | -
+LD, own detail, 1 trips | 0.639 | 0.80 | 0.540 | 0.305 | 0.305, 0.270 | 0.134 | 0.090 | 0.269, 0.298
+LD, own detail, 2 trips | 0.735 | 0.84 | 0.535 | 0.286 | - | 0.122 | 0.080 | -
+LD, own detail, 4 trips | 0.808 | 0.88 | 0.523 | 0.255 | - | 0.103 | 0.063 | -
+shared part of its own detail (attempt 25), 0.1 trips | 0.446 | 0.73 | 0.526 | 0.316 | - | 0.145 | 0.097 | -
+shared part of its own detail (attempt 25), 0.25 trips | 0.500 | 0.76 | 0.543 | 0.313 | - | 0.143 | 0.094 | -
+shared part of its own detail (attempt 25), 0.5 trips | 0.561 | 0.78 | 0.553 | 0.307 | - | 0.138 | 0.090 | -
+shared part of its own detail (attempt 25), 1 trips | 0.639 | 0.82 | 0.559 | 0.296 | 0.295, 0.263 | 0.132 | 0.086 | -
+shared part of its own detail (attempt 25), 2 trips | 0.723 | 0.85 | 0.556 | 0.280 | - | 0.123 | 0.078 | -
+shared part of its own detail (attempt 25), 4 trips | 0.798 | 0.88 | 0.537 | 0.257 | - | 0.109 | 0.065 | -
+
+at the usual network's agreement (0.599), where it reads 0.268
+the other scan's detail, asked about blends (503) reads 0.260, own 0.109, faintest 0.064
+the other scan's detail (attempt 24) reads 0.266, own 0.107, faintest 0.063
+attempt 24 at its best step reads 0.274, own 0.111, faintest 0.072
+LD, own detail reads 0.309, own 0.137, faintest 0.092
+shared part of its own detail (attempt 25) reads 0.302, own 0.135, faintest 0.088
+new minus the other scan's detail (attempt 24): read -0.006 [-0.013, +0.002]; own +0.002 [-0.002, +0.007]; faint +0.002 [-0.003, +0.006]
+new minus attempt 24 at its best step: read -0.014 [-0.024, -0.002]; own -0.002 [-0.006, +0.004]; faint -0.008 [-0.014, -0.001]
+new minus LD, own detail: read -0.049 [-0.058, -0.040]; own -0.028 [-0.034, -0.022]; faint -0.028 [-0.035, -0.021]
+new minus shared part of its own detail (attempt 25): read -0.042 [-0.051, -0.032]; own -0.026 [-0.032, -0.020]; faint -0.024 [-0.031, -0.017]
+
+as they are
+new minus the other scan's detail (attempt 24): read -0.006 [-0.013, +0.000]; own +0.001 [-0.003, +0.005]; faint +0.001 [-0.003, +0.006]; agree +0.017 [+0.013, +0.022]
+new minus attempt 24 at its best step: read +0.001 [-0.008, +0.010]; own +0.003 [-0.001, +0.008]; faint +0.001 [-0.004, +0.006]; agree -0.030 [-0.036, -0.023]
+new minus LD, own detail: read -0.037 [-0.047, -0.024]; own -0.015 [-0.019, -0.009]; faint -0.007 [-0.013, -0.000]; agree -0.139 [-0.147, -0.130]
+new minus shared part of its own detail (attempt 25): read -0.032 [-0.042, -0.021]; own -0.015 [-0.020, -0.009]; faint -0.005 [-0.011, +0.002]; agree -0.187 [-0.195, -0.178]
+new minus usual contrastive: read +0.018 [+0.009, +0.030]; own +0.015 [+0.010, +0.022]; faint +0.012 [+0.004, +0.021]; agree -0.394 [-0.403, -0.384]
+
+brightness read from the codes: new 0.572 [0.515, 0.618]; other 0.620 [0.578, 0.654]; detail 0.735 [0.696, 0.768]; shared 0.712 [0.668, 0.748]; plain 0.586 [0.527, 0.636]; autoencoder 0.354 [0.285, 0.410]; untrained 0.183 [0.128, 0.230]
+position read from the codes: new 0.091 [0.069, 0.105]; other 0.057 [0.038, 0.069]; detail 0.684 [0.659, 0.704]; shared 0.691 [0.663, 0.713]; plain 0.422 [0.384, 0.451]; autoencoder -0.008 [-0.019, -0.005]; untrained 0.545 [0.518, 0.565]
+brightness, new minus: other -0.048 [-0.085, -0.011]; detail -0.163 [-0.205, -0.121]; shared -0.140 [-0.186, -0.094]; plain -0.014 [-0.067, +0.043]; autoencoder +0.218 [+0.152, +0.290]; untrained +0.389 [+0.328, +0.449]
+position, new minus: other +0.034 [+0.020, +0.048]; detail -0.593 [-0.617, -0.570]; shared -0.600 [-0.628, -0.575]; plain -0.332 [-0.364, -0.297]; autoencoder +0.099 [+0.081, +0.115]; untrained -0.454 [-0.480, -0.426]
+
+the second question's error on unmoved normal scans over training
+step 2500, 128 training people: error T1 0.6410 FLAIR 0.6454
+step 2500, 128 other people: error T1 0.8456 FLAIR 0.8507
+step 5000, 128 training people: error T1 0.5787 FLAIR 0.5789
+step 5000, 128 other people: error T1 0.9285 FLAIR 0.9380
+step 7500, 128 training people: error T1 0.6014 FLAIR 0.6083
+step 7500, 128 other people: error T1 1.0264 FLAIR 1.0555
+step 10000, 128 training people: error T1 0.6347 FLAIR 0.6539
+step 10000, 128 other people: error T1 1.1234 FLAIR 1.1757
+step 12500, 128 training people: error T1 0.6492 FLAIR 0.6916
+step 12500, 128 other people: error T1 1.2053 FLAIR 1.2847
+step 15000, 128 training people: error T1 0.6725 FLAIR 0.7292
+step 15000, 128 other people: error T1 1.2677 FLAIR 1.3773
+step 17500, 128 training people: error T1 0.7004 FLAIR 0.7727
+step 17500, 128 other people: error T1 1.3193 FLAIR 1.4544
+step 20000, 128 training people: error T1 0.7155 FLAIR 0.8017
+step 20000, 128 other people: error T1 1.3496 FLAIR 1.5026
+
+gate 2: 0.0006372756001149504
+gate 3: {"scored before, against the rules' table (.002)": 0.00045521155960237536, "usual and LD, scored again (.0001)": 0.0, "brightness and position, read again (.001)": 1.1518874393212641e-06}

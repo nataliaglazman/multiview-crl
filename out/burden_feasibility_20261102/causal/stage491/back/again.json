@@ -1,0 +1,23 @@
+{
+ "largest distances": {
+  "answers": 2.929601006229632e-14,
+  "F1": 0.0,
+  "whole": 1.4765966227514582e-14,
+  "own": 1.0547118733938987e-14,
+  "found": 0.0
+ },
+ "words, second program": {
+  "1, answers": "NO CLEAR DIFFERENCE",
+  "1, answers, copies": "IN THE NEW COPIES TOO",
+  "2, answers": "BETTER GRAPH",
+  "1, code": "BETTER GRAPH",
+  "1, code, copies": "IN THE NEW COPIES TOO",
+  "2, code": "BETTER GRAPH",
+  "3, answers": "CAN'T TELL",
+  "3, code": "CAN'T TELL",
+  "4": "NO LOSS THAT COUNTS",
+  "in one line": "better graphs from its code, not shown for its answers"
+ },
+ "same words": true,
+ "ok": true
+}

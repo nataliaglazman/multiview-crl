@@ -1,0 +1,140 @@
+GATES PASS
+  1. the answers made a second time: yes
+  2. stage 433's saved pieces made again: yes
+  2. stage 434's numbers made again: yes
+  3. stage 482's numbers of g made again: yes
+  4. stage 433's gates: yes
+  4. stage 434's gates: yes
+  5. second program, A and B: yes
+  5. second program, C: yes
+  5. second program, D: yes
+
+IN ONE LINE: better graphs, but the alignment costs part of the gain
+
+2. the answers against the agnostic network without alignment: LOSES SOME, -0.052 [-0.100, -0.005]; one scan -0.041 [-0.080, -0.002]; five markers read +0.004 [-0.021, +0.029]
+2. the answers against its own code: CAN'T TELL, -0.024 [-0.060, +0.013]; one scan -0.019 [-0.044, +0.006]; five markers read -0.005 [-0.020, +0.009]
+   beside: the new network's code against the agnostic network: CAN'T TELL, -0.029 [-0.071, +0.013]; one scan -0.022 [-0.057, +0.013]; five markers read +0.009 [-0.010, +0.030]
+
+new network, its answers (one copy) against contrastive
+  A. true links known, both scans: BETTER GRAPH, +0.054 [+0.001, +0.106]; against each copy [0.0302, 0.0437, 0.0868]; one scan: NO CLEAR DIFFERENCE, +0.037 [-0.006, +0.080]
+  B1. five markers read: CAN'T TELL, +0.028 [-0.001, +0.056]; stars: none; beyond age and sex +0.035 [+0.004, +0.065]; reader fitted on unseen people only +0.040 [+0.005, +0.075]
+  C1. false links left: HANGS ON THE NUMBER OF COMPONENTS, 30 components -0.155 [-0.207, -0.103], 60 -0.027 [-0.081, +0.028]
+  C2. real graph, share of the markers that the brain explains: CAN'T TELL, -0.020 [-0.114, +0.075]
+new network, its answers (one copy) against autoencoder
+  A. true links known, both scans: BETTER GRAPH, +0.112 [+0.044, +0.180]; against each copy [0.0961, 0.1068, 0.1324]; one scan: BETTER GRAPH, +0.216 [+0.154, +0.278]
+  B1. five markers read: CAN'T TELL, +0.016 [-0.016, +0.045]; stars: none; beyond age and sex +0.011 [-0.025, +0.044]; reader fitted on unseen people only +0.010 [-0.023, +0.043]
+  C1. false links left: CAN'T TELL, 30 components -0.018 [-0.066, +0.031], 60 -0.051 [-0.104, +0.003]
+  C2. real graph, share of the markers that the brain explains: CAN'T TELL, -0.025 [-0.146, +0.096]
+new network, its code (one copy) against contrastive
+  A. true links known, both scans: BETTER GRAPH, +0.077 [+0.024, +0.130]; against each copy [0.0539, 0.0674, 0.1106]; one scan: BETTER GRAPH, +0.056 [+0.015, +0.096]
+  B1. five markers read: REAL DIFFERENCE, +0.033 [+0.004, +0.063]; stars: ['ptau217']; beyond age and sex +0.027 [-0.005, +0.059]; reader fitted on unseen people only +0.038 [+0.009, +0.067]
+  C1. false links left: REAL DIFFERENCE, 30 components -0.148 [-0.204, -0.091], 60 -0.062 [-0.109, -0.015]
+  C2. real graph, share of the markers that the brain explains: CAN'T TELL, -0.007 [-0.089, +0.075]
+new network, its code (one copy) against autoencoder
+  A. true links known, both scans: BETTER GRAPH, +0.135 [+0.067, +0.204]; against each copy [0.1198, 0.1305, 0.1562]; one scan: BETTER GRAPH, +0.235 [+0.176, +0.294]
+  B1. five markers read: CAN'T TELL, +0.021 [-0.013, +0.053]; stars: ['ptau217']; beyond age and sex +0.003 [-0.035, +0.038]; reader fitted on unseen people only +0.008 [-0.025, +0.042]
+  C1. false links left: HANGS ON THE NUMBER OF COMPONENTS, 30 components -0.011 [-0.052, +0.030], 60 -0.086 [-0.144, -0.028]
+  C2. real graph, share of the markers that the brain explains: CAN'T TELL, -0.012 [-0.124, +0.101]
+
+A. F1 of the graphs (measured values 0.934)
+network | both scans | its copies | one scan | true links found of 2 | false links | the seven measures read, R2, mean
+new network, its answers (one copy) | 0.638 [0.568, 0.708] | 0.638 | 0.624 | 1.11 | 0.12 | 0.564
+new network, its code (one copy) | 0.662 [0.593, 0.730] | 0.662 | 0.643 | 1.16 | 0.12 | 0.575
+agnostic, no alignment (one copy) | 0.690 [0.624, 0.757] | 0.690 | 0.665 | 1.22 | 0.10 | 0.567
+contrastive | 0.584 [0.517, 0.652] | 0.594, 0.608, 0.551 | 0.587 | 0.99 | 0.12 | 0.498
+autoencoder | 0.526 [0.460, 0.592] | 0.542, 0.505, 0.531 | 0.408 | 0.87 | 0.13 | 0.459
+contrastive + hand-made detail | 0.682 [0.627, 0.738] | 0.684, 0.688, 0.675 | 0.658 | 1.20 | 0.10 | 0.579
+autoencoder + hand-made detail | 0.690 [0.638, 0.742] | 0.691, 0.690, 0.688 | 0.638 | 1.22 | 0.11 | 0.569
+true link found, by the measure that causes it: grey matter, ventricle, lesion load, hippocampus, entorhinal thickness, thalamus, frontal area
+  new network, its answers (one copy): 0.57 0.87 0.87 0.21 0.26 0.46 0.63
+  new network, its code (one copy): 0.57 0.88 0.87 0.30 0.32 0.47 0.65
+  agnostic, no alignment (one copy): 0.54 0.88 0.89 0.40 0.33 0.51 0.67
+  contrastive: 0.46 0.89 0.88 0.26 0.14 0.38 0.45
+  autoencoder: 0.53 0.85 0.73 0.27 0.14 0.23 0.32
+  contrastive + hand-made detail: 0.61 0.89 0.91 0.39 0.33 0.53 0.54
+  autoencoder + hand-made detail: 0.61 0.89 0.91 0.40 0.35 0.54 0.56
+
+B1. R2 of each marker in people no network saw: p-tau217, Abeta42/40, NfL, tau, entorhinal, tau, meta-temporal, mean | mean beyond age and sex
+  new network, its answers (one copy): 0.245 0.039 0.317 0.200 0.197 0.200 | 0.104
+  new network, its code (one copy): 0.254 0.054 0.320 0.204 0.194 0.205 | 0.097
+  agnostic, no alignment (one copy): 0.246 0.045 0.308 0.194 0.186 0.196 | 0.095
+  contrastive: 0.189 0.035 0.288 0.170 0.177 0.172 | 0.069
+  autoencoder: 0.188 0.037 0.289 0.192 0.213 0.184 | 0.093
+  contrastive + hand-made detail: 0.266 0.050 0.324 0.210 0.203 0.211 | 0.107
+  autoencoder + hand-made detail: 0.265 0.041 0.298 0.191 0.201 0.199 | 0.103
+  age and sex: 0.124 0.035 0.244 0.049 0.050 0.101
+B2. linked beyond age and sex: corrected p for the same five markers | with site and settings out
+  new network, its answers (one copy): 0.034* 0.726 0.686 0.032* 0.479 | 0.031* 0.572 0.572 0.282 0.572
+  new network, its code (one copy): 0.216 0.686 0.686 0.068 0.686 | 0.157 0.540 0.572 0.572 0.858
+  agnostic, no alignment (one copy): 0.431 0.726 0.283 0.015* 0.686 | 0.329 0.639 0.185 0.499 0.858
+  contrastive: 0.479 0.726 0.726 0.479 0.726 | 0.187 0.639 0.858 0.858 0.858
+  autoencoder: 0.479 0.726 0.479 0.328 0.431 | 0.460 0.858 0.490 0.490 0.492
+  contrastive + hand-made detail: 0.215 0.726 0.726 0.050* 0.686 | 0.175 0.639 0.676 0.490 0.858
+  autoencoder + hand-made detail: 0.184 0.726 0.479 0.084 0.479 | 0.187 0.639 0.421 0.540 0.858
+
+C1. false links left beside the code, 30 | 60 components (177 people)
+  nothing adjusted for: 0.97 | 0.97
+  shuffled block: 0.93 | 0.85
+  untrained: 0.72 | 0.60
+  new network, its answers (one copy): 0.59 | 0.43
+  new network, its code (one copy): 0.59 | 0.39
+  agnostic, no alignment (one copy): 0.59 | 0.44
+  contrastive: 0.74 | 0.46
+  autoencoder: 0.60 | 0.48
+  contrastive + hand-made detail: 0.59 | 0.42
+  autoencoder + hand-made detail: 0.57 | 0.42
+  FreeSurfer: 0.31 | 0.17
+  the measure itself: 0.05 | 0.05
+C2. the real graph, 177 unseen people: direct link to the brain (largest p, corrected)
+  new network, its answers (one copy): ab42_40 0.39, 1 not found; ptau217 0.38, 1 not found; nfl 0.018, 0.44 direct, but not after correction
+  new network, its code (one copy): ab42_40 0.52, 1 not found; ptau217 0.2, 1 not found; nfl 0.024, 0.55 direct, but not after correction
+  agnostic, no alignment (one copy): ab42_40 0.5, 1 not found; ptau217 0.2, 1 not found; nfl 0.0027, 0.074 direct, but not after correction
+  contrastive: ab42_40 0.16, 1 not found; ptau217 0.18, 1 not found; nfl 0.15, 1 not found
+  autoencoder: ab42_40 0.26, 1 not found; ptau217 0.066, 1 not found; nfl 0.0051, 0.13 direct, but not after correction
+  contrastive + hand-made detail: ab42_40 0.48, 1 not found; ptau217 0.34, 1 not found; nfl 0.16, 1 not found
+  autoencoder + hand-made detail: ab42_40 0.38, 1 not found; ptau217 0.58, 1 not found; nfl 0.022, 0.54 direct, but not after correction
+  marker pairs given the brain
+  new network, its answers (one copy): ab42_40 - ptau217 STAYS LINKED; ab42_40 - nfl not shown; ptau217 - nfl STAYS LINKED
+  new network, its code (one copy): ab42_40 - ptau217 STAYS LINKED; ab42_40 - nfl not shown; ptau217 - nfl STAYS LINKED
+  agnostic, no alignment (one copy): ab42_40 - ptau217 STAYS LINKED; ab42_40 - nfl not shown; ptau217 - nfl STAYS LINKED
+  contrastive: ab42_40 - ptau217 STAYS LINKED; ab42_40 - nfl not shown; ptau217 - nfl STAYS LINKED
+  autoencoder: ab42_40 - ptau217 STAYS LINKED; ab42_40 - nfl not shown; ptau217 - nfl STAYS LINKED
+  contrastive + hand-made detail: ab42_40 - ptau217 STAYS LINKED; ab42_40 - nfl not shown; ptau217 - nfl STAYS LINKED
+  autoencoder + hand-made detail: ab42_40 - ptau217 STAYS LINKED; ab42_40 - nfl not shown; ptau217 - nfl STAYS LINKED
+
+D. share of 400 subsets with a link from the marker to: grey matter, ventricle, lesion load, hippocampus, entorhinal thickness, thalamus, frontal area
+p-tau217, 156 people
+  FreeSurfer: 0.00 0.01 0.06 0.91 0.00 0.98 0.00
+  new network, its answers (one copy): 0.00 0.00 0.00 0.04 0.00 0.10 0.00
+  new network, its code (one copy): 0.00 0.00 0.00 0.27 0.00 0.05 0.00
+  agnostic, no alignment (one copy): 0.00 0.01 0.00 0.86 0.00 0.06 0.00
+  contrastive: 0.00 0.01 0.12 0.26 0.00 0.03 0.00
+  autoencoder: 0.00 0.00 0.01 0.32 0.00 0.00 0.00
+Abeta42/40, 156 people
+  FreeSurfer: 0.00 0.00 0.00 0.01 0.00 0.05 0.00
+  new network, its answers (one copy): 0.00 0.00 0.00 0.00 0.00 0.00 0.00
+  new network, its code (one copy): 0.00 0.00 0.00 0.09 0.00 0.00 0.00
+  agnostic, no alignment (one copy): 0.00 0.00 0.00 0.34 0.00 0.00 0.00
+  contrastive: 0.00 0.00 0.00 0.01 0.00 0.02 0.00
+  autoencoder: 0.00 0.00 0.00 0.00 0.00 0.00 0.00
+NfL, 130 people
+  FreeSurfer: 0.02 0.50 0.11 1.00 0.00 0.21 0.00
+  new network, its answers (one copy): 0.00 0.04 0.58 0.81 0.00 0.00 0.00
+  new network, its code (one copy): 0.00 0.06 0.39 0.97 0.00 0.00 0.00
+  agnostic, no alignment (one copy): 0.00 0.12 0.26 1.00 0.00 0.00 0.00
+  contrastive: 0.00 0.41 0.25 0.56 0.00 0.00 0.00
+  autoencoder: 0.00 0.07 0.04 0.41 0.00 0.00 0.00
+tau, entorhinal, 137 people
+  FreeSurfer: 0.00 0.00 0.00 1.00 0.40 0.00 0.00
+  new network, its answers (one copy): 0.00 0.00 0.00 0.34 0.03 0.00 0.00
+  new network, its code (one copy): 0.00 0.00 0.00 0.86 0.00 0.00 0.00
+  agnostic, no alignment (one copy): 0.00 0.00 0.00 0.99 0.00 0.00 0.00
+  contrastive: 0.01 0.00 0.02 0.08 0.01 0.00 0.00
+  autoencoder: 0.00 0.00 0.00 0.74 0.00 0.00 0.00
+tau, meta-temporal, 137 people
+  FreeSurfer: 0.00 0.00 0.02 1.00 0.02 0.04 0.00
+  new network, its answers (one copy): 0.00 0.00 0.01 0.08 0.05 0.00 0.00
+  new network, its code (one copy): 0.00 0.00 0.00 0.79 0.00 0.00 0.00
+  agnostic, no alignment (one copy): 0.00 0.00 0.00 0.99 0.00 0.00 0.00
+  contrastive: 0.01 0.00 0.11 0.01 0.02 0.00 0.00
+  autoencoder: 0.00 0.00 0.01 0.31 0.00 0.00 0.00

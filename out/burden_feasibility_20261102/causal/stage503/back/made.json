@@ -1,0 +1,92 @@
+{
+ "gate 2": {
+  "new, training people": {
+   "printed by the training": [
+    0.7155,
+    0.8017
+   ],
+   "from the saved codes": [
+    0.7154568287224118,
+    0.8015897925759716
+   ]
+  },
+  "new, other people": {
+   "printed by the training": [
+    1.3496,
+    1.5026
+   ],
+   "from the saved codes": [
+    1.349419232032717,
+    1.5022973294523856
+   ]
+  },
+  "other, training people": {
+   "printed by the training": [
+    0.365,
+    0.3823
+   ],
+   "from the saved codes": [
+    0.3648429625094638,
+    0.38227523886926196
+   ]
+  },
+  "other, other people": {
+   "printed by the training": [
+    1.0583,
+    1.1496
+   ],
+   "from the saved codes": [
+    1.0580244833877848,
+    1.1495418820146026
+   ]
+  },
+  "early, training people": {
+   "printed by the training": [
+    0.5301,
+    0.523
+   ],
+   "from the saved codes": [
+    0.5299928396298003,
+    0.5230575633614476
+   ]
+  },
+  "early, other people": {
+   "printed by the training": [
+    0.8459,
+    0.8617
+   ],
+   "from the saved codes": [
+    0.845262724399885,
+    0.8622261440923912
+   ]
+  }
+ },
+ "largest distance": 0.0006372756001149504,
+ "without the averages": {
+  "new, training people": [
+   0.27326487339526095,
+   0.26506021781867634
+  ],
+  "new, other people": [
+   0.7850682858256801,
+   0.808360468392614
+  ],
+  "other, training people": [
+   0.18807511581528816,
+   0.17232255789117765
+  ],
+  "other, other people": [
+   0.831429521511471,
+   0.8810534091873768
+  ],
+  "early, training people": [
+   0.4960162683238991,
+   0.4863705924591979
+  ],
+  "early, other people": [
+   0.8011981905913923,
+   0.8182050426980207
+  ]
+ },
+ "numbers to say": 256
+}

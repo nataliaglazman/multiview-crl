@@ -1,0 +1,19 @@
+{
+ "largest distances": {
+  "F1": 0.0,
+  "whole": 4.806037900983995e-09,
+  "own": 4.164261380168455e-09,
+  "found": 0.0
+ },
+ "words, second program": {
+  "1": "NO CLEAR DIFFERENCE",
+  "2": "CAN'T TELL",
+  "2, NP": "NO LOSS THAT COUNTS",
+  "2, trip": "CAN'T TELL",
+  "3": "HIT HARDER",
+  "4": "NOT AS GUESSED"
+ },
+ "same words": true,
+ "versions and copies": 12,
+ "ok": true
+}

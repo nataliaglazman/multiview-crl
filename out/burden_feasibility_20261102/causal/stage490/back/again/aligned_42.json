@@ -1,0 +1,10 @@
+{
+ "low guess": 0.4237140881660554,
+ "high guess": 0.6509332440166621,
+ "loss, own FLAIR": 0.0025206335898086962,
+ "own parts, whole and agreeing": [
+  0.13035045984319577,
+  0.12782982625338707
+ ],
+ "agreeing pairs": 265.0
+}

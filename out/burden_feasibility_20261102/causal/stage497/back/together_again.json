@@ -1,0 +1,18 @@
+{
+ "ok": true,
+ "distances": {
+  "F1 n42": 0.0,
+  "right minus other n42": 0.0,
+  "F1 n1": 0.0,
+  "right minus other n1": 0.0,
+  "F1 n2": 0.0,
+  "right minus other n2": 0.0,
+  "F1 c42": 0.0,
+  "right minus other c42": 0.0,
+  "F1 c1": 0.0,
+  "right minus other c1": 0.0,
+  "F1 c2": 0.0,
+  "right minus other c2": 0.0
+ },
+ "word 1": "BETTER GRAPH"
+}

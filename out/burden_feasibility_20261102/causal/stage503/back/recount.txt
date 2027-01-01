@@ -1,0 +1,8 @@
+1: without the averages new 0.7851 0.8084, other 0.8314 0.8811, early 0.8012 0.8182 NO LONGER BY HEART; the first program NO LONGER BY HEART; as printed (1.3496, 1.5026), attempt 24 (1.0583, 1.1496)
+2a: -0.0064 [-0.0128, +0.0005] CAN'T TELL; the first program CAN'T TELL
+2b: +0.0184 [+0.0092, +0.0302] READS MORE; the first program READS MORE
+3: -0.3939 [-0.4035, -0.3843] LOWER; the first program LOWER
+4: -0.0492 [-0.0576, -0.0397] WORSE; the first program WORSE
+words: {'1': 'NO LONGER BY HEART', '2b': 'READS MORE', '3': 'LOWER', '2a': "CAN'T TELL", '4': 'WORSE', 'what follows': 'HALF WAY'}
+largest distance, one value 2.8e-09, differences and intervals 1.0e-09
+RECOUNT AGREES

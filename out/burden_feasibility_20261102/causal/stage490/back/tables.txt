@@ -1,0 +1,66 @@
+
+USUAL CONTRASTIVE (3 copies): OPEN
+  the left-over holds 1% of the code's variance; agreeing pairs 109, 115, 123
+ 1. DOES NOT: without it FLAIR's code loses 0.001 [-0.000, 0.003] (copies 0.002, 0.002, 0.001), 0.015 [-0.001, 0.031] of what it reads of the own parts
+    no scanner 0.001 [-0.000, 0.003]; T1 0.002 [0.000, 0.004]; both scans 0.001 [-0.000, 0.002], a share of 0.007 [-0.003, 0.017]; the left-over alone, FLAIR 0.004 [-0.003, 0.004]
+ 2. MIXED: shared between 0.399 [0.353, 0.444] and 0.631 [0.595, 0.668]; uncorrected 0.662 to 0.813; its own two codes say 0.206 to 0.454
+ 3. F1 from FLAIR: whole code 0.571 [0.504, 0.637], agreeing part 0.536 [0.462, 0.610], left-over alone 0.054 [0.016, 0.093]; whole minus agreeing 0.035 [0.003, 0.066]
+
+LD (3 copies): OPEN
+  the left-over holds 30% of the code's variance; agreeing pairs 136, 132, 131
+ 1. CAN'T TELL: without it FLAIR's code loses 0.010 [0.006, 0.013] (copies 0.010, 0.010, 0.010), 0.085 [0.057, 0.116] of what it reads of the own parts
+    no scanner 0.010 [0.006, 0.013]; T1 0.017 [0.013, 0.020]; both scans 0.018 [0.014, 0.021], a share of 0.121 [0.100, 0.148]; the left-over alone, FLAIR 0.005 [-0.003, 0.006]
+ 2. MIXED: shared between 0.349 [0.310, 0.389] and 0.591 [0.558, 0.624]; uncorrected 0.611 to 0.782; its own two codes say 0.276 to 0.525
+ 3. F1 from FLAIR: whole code 0.639 [0.573, 0.704], agreeing part 0.579 [0.513, 0.646], left-over alone 0.046 [0.004, 0.088]; whole minus agreeing 0.059 [0.019, 0.099]
+
+AGNOSTIC FINE DETAIL (1 copy): OPEN
+  the left-over holds 31% of the code's variance; agreeing pairs 236
+ 1. DOES NOT: without it FLAIR's code loses 0.006 [0.002, 0.009] (copies 0.006), 0.044 [0.019, 0.068] of what it reads of the own parts
+    no scanner 0.005 [0.002, 0.008]; T1 0.012 [0.008, 0.015]; both scans 0.015 [0.011, 0.018], a share of 0.093 [0.076, 0.115]; the left-over alone, FLAIR 0.002 [-0.005, 0.004]
+ 2. MIXED: shared between 0.476 [0.427, 0.525] and 0.690 [0.654, 0.726]; uncorrected 0.754 to 0.868; its own two codes say 0.342 to 0.585
+ 3. F1 from FLAIR: whole code 0.652 [0.582, 0.723], agreeing part 0.610 [0.542, 0.679], left-over alone 0.008 [-0.015, 0.031]; whole minus agreeing 0.042 [-0.004, 0.088]
+
+ALIGNMENT BUILT IN (1 copy): OPEN
+  the left-over holds 4% of the code's variance; agreeing pairs 262
+ 1. DOES NOT: without it FLAIR's code loses 0.001 [0.000, 0.002] (copies 0.001), 0.010 [0.003, 0.017] of what it reads of the own parts
+    no scanner 0.002 [0.001, 0.003]; T1 0.002 [0.001, 0.003]; both scans 0.003 [0.002, 0.004], a share of 0.018 [0.013, 0.025]; the left-over alone, FLAIR -0.002 [-0.008, -0.003]
+ 2. MIXED: shared between 0.431 [0.370, 0.492] and 0.657 [0.610, 0.703]; uncorrected 0.681 to 0.825; its own two codes say 0.259 to 0.509
+ 3. F1 from FLAIR: whole code 0.641 [0.563, 0.718], agreeing part 0.629 [0.555, 0.703], left-over alone 0.004 [-0.006, 0.014]; whole minus agreeing 0.012 [-0.018, 0.041]
+
+an ordinary autoencoder's whole code: shared between 0.784 [0.754, 0.814] and 0.885 [0.868, 0.902]
+
+left .5 | shared, low to high guess | own codes' view | own parts, both, T1, FLAIR | no scanner | 253 measures
+  usual contrastive: 0.399 to 0.631 | 0.206 to 0.454 | 0.007, 0.005, 0.004 | 0.007, 0.005, 0.003 | 0.009, 0.007, 0.006
+  LD: 0.349 to 0.591 | 0.276 to 0.525 | 0.010, 0.009, 0.005 | 0.009, 0.008, 0.005 | 0.014, 0.012, 0.009
+  agnostic fine detail: 0.476 to 0.690 | 0.342 to 0.585 | 0.005, 0.004, 0.002 | 0.004, 0.003, 0.002 | 0.008, 0.003, 0.007
+  alignment built in: 0.431 to 0.657 | 0.259 to 0.509 | -0.000, -0.002, -0.002 | -0.000, -0.002, -0.002 | 0.004, -0.003, 0.004
+
+agree .5 | shared, low to high guess | own codes' view | own parts, both, T1, FLAIR | no scanner | 253 measures
+  usual contrastive: 0.881 to 0.939 | 0.794 to 0.891 | 0.111, 0.106, 0.096 | 0.097, 0.093, 0.086 | 0.265, 0.262, 0.249
+  LD: 0.885 to 0.941 | 0.808 to 0.899 | 0.129, 0.124, 0.108 | 0.113, 0.108, 0.094 | 0.290, 0.288, 0.258
+  agnostic fine detail: 0.870 to 0.933 | 0.723 to 0.850 | 0.144, 0.139, 0.125 | 0.127, 0.122, 0.111 | 0.305, 0.296, 0.274
+  alignment built in: 0.908 to 0.953 | 0.847 to 0.920 | 0.149, 0.144, 0.130 | 0.131, 0.127, 0.115 | 0.316, 0.314, 0.279
+
+left .3 | shared, low to high guess | own codes' view | own parts, FLAIR | no scanner | 253 measures
+  usual contrastive: 0.385 to 0.621 | 0.116 to 0.340 | -0.002 | -0.002 | -0.003
+  LD: 0.374 to 0.611 | 0.153 to 0.391 | -0.002 | -0.002 | -0.001
+  agnostic fine detail: 1.006 to 1.003 | 0.330 to 0.575 | 0.077 | 0.067 | 0.169
+  alignment built in: 0.424 to 0.652 | 0.153 to 0.391 | -0.002 | -0.002 | -0.002
+
+agree .3 | shared, low to high guess | own codes' view | own parts, FLAIR | no scanner | 253 measures
+  usual contrastive: 0.881 to 0.939 | 0.794 to 0.891 | 0.097 | 0.087 | 0.252
+  LD: 0.865 to 0.930 | 0.787 to 0.887 | 0.117 | 0.102 | 0.272
+  agnostic fine detail: 0.856 to 0.925 | 0.706 to 0.840 | 0.130 | 0.116 | 0.282
+  alignment built in: 0.907 to 0.952 | 0.846 to 0.920 | 0.131 | 0.116 | 0.283
+
+whole | shared, low to high guess | own codes' view | own parts, both, T1, FLAIR | no scanner | 253 measures
+  usual contrastive: 0.881 to 0.939 | 0.794 to 0.891 | 0.112, 0.108, 0.098 | 0.098, 0.095, 0.087 | 0.266, 0.269, 0.253
+  LD: 0.857 to 0.926 | 0.777 to 0.882 | 0.147, 0.141, 0.117 | 0.130, 0.124, 0.104 | 0.320, 0.314, 0.272
+  agnostic fine detail: 0.856 to 0.925 | 0.706 to 0.840 | 0.158, 0.150, 0.130 | 0.140, 0.133, 0.116 | 0.322, 0.312, 0.282
+  alignment built in: 0.906 to 0.952 | 0.846 to 0.920 | 0.152, 0.146, 0.131 | 0.134, 0.129, 0.116 | 0.321, 0.318, 0.283
+
+cut at .3: pairs; left-over's share of the variance; FLAIR's loss of own parts, as a share; plain correlation of agreeing and left-over pairs at .3 and at .5
+  usual contrastive: 208, 198, 206; 0%; 0.000 [-0.001, 0.001], 0%; 0.84, 0.17; 0.84, 0.33
+  LD: 264, 264, 272; 10%; 0.001 [-0.001, 0.002], 1%; 0.72, 0.22; 0.81, 0.36
+  agnostic fine detail: 512; 0%; -0.000 [-0.000, 0.000], -0%; 0.66, nan; 0.74, 0.47
+  alignment built in: 378; 1%; 0.001 [0.000, 0.001], 0%; 0.82, 0.26; 0.83, 0.39

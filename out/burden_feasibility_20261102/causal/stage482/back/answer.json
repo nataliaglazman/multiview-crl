@@ -1,0 +1,2301 @@
+{
+ "gates": {
+  "2. stage 433's saved pieces made again": true,
+  "2. stage 434's numbers made again": true,
+  "3. stage 433's gates": true,
+  "3. stage 434's gates": true,
+  "4. second program, A and B": true,
+  "4. second program, C": true
+ },
+ "words": {
+  "c": {
+   "A": "BETTER GRAPH",
+   "A, one scan": "BETTER GRAPH",
+   "B1": "CAN'T TELL",
+   "B1, stars": [],
+   "C1": "HANGS ON THE NUMBER OF COMPONENTS",
+   "C2, networks differ": "CAN'T TELL"
+  },
+  "e": {
+   "A": "BETTER GRAPH",
+   "A, one scan": "BETTER GRAPH",
+   "B1": "CAN'T TELL",
+   "B1, stars": [],
+   "C1": "CAN'T TELL",
+   "C2, networks differ": "CAN'T TELL"
+  }
+ },
+ "gaps": {
+  "c": {
+   "A": [
+    0.10605555555555557,
+    0.05462461433071933,
+    0.1574864967803918
+   ],
+   "A, one scan": [
+    0.07813888888888898,
+    0.03905372627362216,
+    0.1172240515041558
+   ],
+   "A, each copy": [
+    0.0827,
+    0.0962,
+    0.1393
+   ],
+   "B1": [
+    0.0239905213809036,
+    -0.01062142267225637,
+    0.05785234719661162
+   ],
+   "B1, beyond age and sex": [
+    0.02614645519519511,
+    -0.007598089790707827,
+    0.0585996707568054
+   ],
+   "B1, reader fitted on unseen people only": [
+    0.006873547472365423,
+    -0.03175408274542622,
+    0.04557209725824926
+   ],
+   "B1, each marker": {
+    "ptau217": [
+     0.05716373011659751,
+     -0.0011400679488729208,
+     0.11574615369243305
+    ],
+    "ab42_40": [
+     0.009515995279691122,
+     -0.01661565129453671,
+     0.035853612461875635
+    ],
+    "nfl": [
+     0.020590863124301178,
+     -0.03387410895388515,
+     0.0733164329050765
+    ],
+    "tau_ent": [
+     0.023715367339198063,
+     -0.05324138905845577,
+     0.0965917860790553
+    ],
+    "tau_meta": [
+     0.008966651044730156,
+     -0.06007677949802371,
+     0.07363385506285694
+    ]
+   },
+   "C1, 30": [
+    -0.1542392857142857,
+    -0.2119618346345967,
+    -0.09651673679397468
+   ],
+   "C1, 60": [
+    -0.017951190476190478,
+    -0.06548354153671693,
+    0.029581160584335967
+   ],
+   "C2": [
+    0.052004766450144714,
+    -0.037149212539594155,
+    0.14115874543988358
+   ]
+  },
+  "e": {
+   "A": [
+    0.16425,
+    0.09657839601424527,
+    0.23192160398575473
+   ],
+   "A, one scan": [
+    0.25762500000000016,
+    0.20245550797598724,
+    0.31279449202401305
+   ],
+   "A, each copy": [
+    0.1486,
+    0.1593,
+    0.1849
+   ],
+   "B1": [
+    0.012039323891635423,
+    -0.027431241670667288,
+    0.05020145548996574
+   ],
+   "B1, beyond age and sex": [
+    0.0020676768665844844,
+    -0.037040418211945814,
+    0.039729781452410594
+   ],
+   "B1, reader fitted on unseen people only": [
+    -0.022364367476483033,
+    -0.06459155174888681,
+    0.019681009832610032
+   ],
+   "B1, each marker": {
+    "ptau217": [
+     0.05746149041965679,
+     -0.0029146989899424265,
+     0.11462543504639572
+    ],
+    "ab42_40": [
+     0.007941111986167723,
+     -0.02262431031548631,
+     0.04304894002356656
+    ],
+    "nfl": [
+     0.01940407899270243,
+     -0.04280722914312996,
+     0.0822861681968173
+    ],
+    "tau_ent": [
+     0.0018612822642544529,
+     -0.0855163156401282,
+     0.08236321876233386
+    ],
+    "tau_meta": [
+     -0.026471344204604324,
+     -0.09851605117258963,
+     0.04093315936730889
+    ]
+   },
+   "C1, 30": [
+    -0.017208333333333332,
+    -0.059990594458756555,
+    0.02557392779208989
+   ],
+   "C1, 60": [
+    -0.0421952380952381,
+    -0.0966270450069911,
+    0.0122365688165149
+   ],
+   "C2": [
+    0.046686223737827104,
+    -0.06403447231218058,
+    0.15740691978783478
+   ]
+  }
+ },
+ "linked": {
+  "g": [
+   "tau_ent"
+  ],
+  "c": [],
+  "e": [],
+  "q": [
+   "tau_ent"
+  ],
+  "r": []
+ },
+ "linked, site and settings out": {
+  "g": [],
+  "c": [],
+  "e": [],
+  "q": [],
+  "r": []
+ },
+ "direct": {
+  "g": {
+   "ab42_40": "not found",
+   "ptau217": "not found",
+   "nfl": "direct, but not after correction"
+  },
+  "c": {
+   "ab42_40": "not found",
+   "ptau217": "not found",
+   "nfl": "not found"
+  },
+  "e": {
+   "ab42_40": "not found",
+   "ptau217": "not found",
+   "nfl": "direct, but not after correction"
+  },
+  "q": {
+   "ab42_40": "not found",
+   "ptau217": "not found",
+   "nfl": "not found"
+  },
+  "r": {
+   "ab42_40": "not found",
+   "ptau217": "not found",
+   "nfl": "direct, but not after correction"
+  }
+ },
+ "pairs": {
+  "g": {
+   "ab42_40|ptau217": "STAYS LINKED",
+   "ab42_40|nfl": "not shown",
+   "ptau217|nfl": "STAYS LINKED"
+  },
+  "c": {
+   "ab42_40|ptau217": "STAYS LINKED",
+   "ab42_40|nfl": "not shown",
+   "ptau217|nfl": "STAYS LINKED"
+  },
+  "e": {
+   "ab42_40|ptau217": "STAYS LINKED",
+   "ab42_40|nfl": "not shown",
+   "ptau217|nfl": "STAYS LINKED"
+  },
+  "q": {
+   "ab42_40|ptau217": "STAYS LINKED",
+   "ab42_40|nfl": "not shown",
+   "ptau217|nfl": "STAYS LINKED"
+  },
+  "r": {
+   "ab42_40|ptau217": "STAYS LINKED",
+   "ab42_40|nfl": "not shown",
+   "ptau217|nfl": "STAYS LINKED"
+  }
+ },
+ "A": {
+  "g": {
+   "F1": [
+    0.6903333333333334,
+    0.6238225607408511,
+    0.7568441059258156
+   ],
+   "copies": [
+    0.6903333333333334
+   ],
+   "one scan": [
+    0.6652500000000001,
+    0.6021964145070156,
+    0.7283035854929847
+   ],
+   "found of 2": 1.215,
+   "false": 0.09749999999999999,
+   "read": {
+    "grey matter": 0.6570929092043678,
+    "ventricle": 0.8637960798681528,
+    "lesion load": 0.7465919157979028,
+    "hippocampus": 0.4980595713140687,
+    "entorhinal thickness": 0.2970583363084899,
+    "thalamus": 0.4715842945632069,
+    "frontal area": 0.43815722490764175
+   },
+   "link found": {
+    "grey matter": 0.5444444444444444,
+    "ventricle": 0.8803418803418803,
+    "lesion load": 0.8943089430894308,
+    "hippocampus": 0.3983050847457627,
+    "entorhinal thickness": 0.3333333333333333,
+    "thalamus": 0.5089285714285714,
+    "frontal area": 0.6666666666666666
+   }
+  },
+  "c": {
+   "F1": [
+    0.5842777777777778,
+    0.5167907779673728,
+    0.6517647775881827
+   ],
+   "copies": [
+    0.5941666666666667,
+    0.6076666666666667,
+    0.5509999999999999
+   ],
+   "one scan": [
+    0.5871111111111111,
+    0.5262507323405794,
+    0.6479714898816429
+   ],
+   "found of 2": 0.995,
+   "false": 0.12166666666666666,
+   "read": {
+    "grey matter": 0.5637761167934398,
+    "ventricle": 0.8631300985968559,
+    "lesion load": 0.6439706164556512,
+    "hippocampus": 0.43829344979867013,
+    "entorhinal thickness": 0.24421136644162275,
+    "thalamus": 0.4289435925706078,
+    "frontal area": 0.30318355678769043
+   },
+   "link found": {
+    "grey matter": 0.46296296296296297,
+    "ventricle": 0.8917378917378916,
+    "lesion load": 0.880758807588076,
+    "hippocampus": 0.2598870056497175,
+    "entorhinal thickness": 0.1388888888888889,
+    "thalamus": 0.38095238095238093,
+    "frontal area": 0.4472222222222222
+   }
+  },
+  "e": {
+   "F1": [
+    0.5260833333333333,
+    0.4601780244984518,
+    0.5919886421682149
+   ],
+   "copies": [
+    0.54175,
+    0.5054166666666667,
+    0.5310833333333334
+   ],
+   "one scan": [
+    0.40762499999999996,
+    0.35364630345764103,
+    0.4616036965423589
+   ],
+   "found of 2": 0.8716666666666667,
+   "false": 0.12666666666666668,
+   "read": {
+    "grey matter": 0.5488118576537542,
+    "ventricle": 0.8674288765217647,
+    "lesion load": 0.5109591474372936,
+    "hippocampus": 0.40888878033630044,
+    "entorhinal thickness": 0.20494073292864942,
+    "thalamus": 0.38807929645986056,
+    "frontal area": 0.2831900166240588
+   },
+   "link found": {
+    "grey matter": 0.5296296296296296,
+    "ventricle": 0.849002849002849,
+    "lesion load": 0.7262872628726287,
+    "hippocampus": 0.268361581920904,
+    "entorhinal thickness": 0.13888888888888887,
+    "thalamus": 0.23214285714285712,
+    "frontal area": 0.31666666666666665
+   }
+  },
+  "q": {
+   "F1": [
+    0.6824722222222221,
+    0.6272038772092287,
+    0.7377405672352156
+   ],
+   "copies": [
+    0.68375,
+    0.68825,
+    0.6754166666666667
+   ],
+   "one scan": [
+    0.657888888888889,
+    0.6022834379560771,
+    0.7134943398217009
+   ],
+   "found of 2": 1.2008333333333334,
+   "false": 0.10166666666666668,
+   "read": {
+    "grey matter": 0.6594432704700997,
+    "ventricle": 0.8853964118183916,
+    "lesion load": 0.765969576490888,
+    "hippocampus": 0.5223125092704122,
+    "entorhinal thickness": 0.3195498682426874,
+    "thalamus": 0.5020162926744237,
+    "frontal area": 0.40030502141457164
+   },
+   "link found": {
+    "grey matter": 0.6074074074074075,
+    "ventricle": 0.8917378917378916,
+    "lesion load": 0.9132791327913279,
+    "hippocampus": 0.3898305084745763,
+    "entorhinal thickness": 0.325,
+    "thalamus": 0.5327380952380952,
+    "frontal area": 0.5361111111111111
+   }
+  },
+  "r": {
+   "F1": [
+    0.6899444444444445,
+    0.6377851479170462,
+    0.7421037409718427
+   ],
+   "copies": [
+    0.6911666666666666,
+    0.6903333333333334,
+    0.6883333333333335
+   ],
+   "one scan": [
+    0.6380694444444445,
+    0.5845418410732042,
+    0.6915970478156848
+   ],
+   "found of 2": 1.2225,
+   "false": 0.11166666666666665,
+   "read": {
+    "grey matter": 0.6327413567004805,
+    "ventricle": 0.8768383221096325,
+    "lesion load": 0.7784216686206094,
+    "hippocampus": 0.49251629060727,
+    "entorhinal thickness": 0.30162774238502416,
+    "thalamus": 0.4981221512748856,
+    "frontal area": 0.4017091867142502
+   },
+   "link found": {
+    "grey matter": 0.6148148148148148,
+    "ventricle": 0.8888888888888888,
+    "lesion load": 0.913279132791328,
+    "hippocampus": 0.4011299435028248,
+    "entorhinal thickness": 0.3499999999999999,
+    "thalamus": 0.5416666666666666,
+    "frontal area": 0.5611111111111111
+   }
+  }
+ },
+ "B": {
+  "people": {
+   "people": 1129,
+   "no network saw": 311,
+   "all, trained on, unseen": {
+    "ptau217": [
+     831,
+     593,
+     238
+    ],
+    "ab42_40": [
+     831,
+     593,
+     238
+    ],
+    "nfl": [
+     607,
+     430,
+     177
+    ],
+    "tau_ent": [
+     607,
+     432,
+     175
+    ],
+    "tau_meta": [
+     607,
+     432,
+     175
+    ]
+   },
+   "unseen with FreeSurfer": {
+    "ptau217": 156,
+    "ab42_40": 156,
+    "nfl": 130,
+    "tau_ent": 137,
+    "tau_meta": 137
+   },
+   "classes": {
+    "site": 66,
+    "t1_protocol": 41,
+    "flair_protocol": 19,
+    "adni4_protocol": 2,
+    "phase": 3,
+    "field_strength": 2
+   }
+  },
+  "itself": {
+   "g": {
+    "ptau217": [
+     0.245740364691175,
+     0.14278944601684776,
+     0.3281585276324299
+    ],
+    "ab42_40": [
+     0.0447410081845695,
+     -0.001464348643499384,
+     0.07561661181392755
+    ],
+    "nfl": [
+     0.30829588147059794,
+     0.1887930567734371,
+     0.4091965080567892
+    ],
+    "tau_ent": [
+     0.1935479512695839,
+     0.07013139490729697,
+     0.30202166914214457
+    ],
+    "tau_meta": [
+     0.18627154374371846,
+     0.0696150255939996,
+     0.28499866135926627
+    ],
+    "mean of the five": [
+     0.19571934987192896,
+     0.13075286860469354,
+     0.24940275585257668
+    ]
+   },
+   "c": {
+    "ptau217": [
+     0.1885766345745775,
+     0.09544342212196508,
+     0.26684187264031617
+    ],
+    "ab42_40": [
+     0.035225012904878374,
+     -0.018614623753861477,
+     0.07405588870467172
+    ],
+    "nfl": [
+     0.28770501834629675,
+     0.17284199283582666,
+     0.38817915443816176
+    ],
+    "tau_ent": [
+     0.16983258393038583,
+     0.0777511227604773,
+     0.2499769092573366
+    ],
+    "tau_meta": [
+     0.1773048926989883,
+     0.07471730762780422,
+     0.26454018703850196
+    ],
+    "mean of the five": [
+     0.17172882849102536,
+     0.10930457229420644,
+     0.22211377753298725
+    ]
+   },
+   "e": {
+    "ptau217": [
+     0.1882788742715182,
+     0.09814451375100527,
+     0.2627870288571024
+    ],
+    "ab42_40": [
+     0.03679989619840177,
+     -0.029149978778858894,
+     0.08505715289203339
+    ],
+    "nfl": [
+     0.28889180247789553,
+     0.17344709730199115,
+     0.38795445492297576
+    ],
+    "tau_ent": [
+     0.19168666900532946,
+     0.08749270863540606,
+     0.2819909556707906
+    ],
+    "tau_meta": [
+     0.21274288794832277,
+     0.10694729856850367,
+     0.3036251826848996
+    ],
+    "mean of the five": [
+     0.18368002598029354,
+     0.12105458176061251,
+     0.23625174422132914
+    ]
+   },
+   "q": {
+    "ptau217": [
+     0.2657076635990136,
+     0.170773859627788,
+     0.34496765821078074
+    ],
+    "ab42_40": [
+     0.050346023467728616,
+     0.0017127105729606777,
+     0.08341645375826466
+    ],
+    "nfl": [
+     0.32446013952469144,
+     0.20967682386412556,
+     0.41885044699150437
+    ],
+    "tau_ent": [
+     0.2097305673238866,
+     0.08807531666431706,
+     0.3125934380397161
+    ],
+    "tau_meta": [
+     0.20317191963922618,
+     0.08457774609656799,
+     0.30323021802239064
+    ],
+    "mean of the five": [
+     0.21068326271090929,
+     0.14489684946688494,
+     0.2650391067721672
+    ]
+   },
+   "r": {
+    "ptau217": [
+     0.2646695822887021,
+     0.1793032296430475,
+     0.3349137390498342
+    ],
+    "ab42_40": [
+     0.04113387828807461,
+     -0.005614988473957756,
+     0.07234470046952633
+    ],
+    "nfl": [
+     0.29837720771851006,
+     0.18584240288265452,
+     0.3967158961446491
+    ],
+    "tau_ent": [
+     0.19130193078702204,
+     0.07221565497488303,
+     0.2932720351251566
+    ],
+    "tau_meta": [
+     0.20116827538192228,
+     0.08492291201507586,
+     0.30058227572660334
+    ],
+    "mean of the five": [
+     0.1993301748928462,
+     0.1351673856972223,
+     0.2507125350528606
+    ]
+   },
+   "age and sex": {
+    "ptau217": [
+     0.1244865341376179,
+     0.049062769660133704,
+     0.18514915196440376
+    ],
+    "ab42_40": [
+     0.0354859646627087,
+     -0.029077656237252683,
+     0.08599705938134053
+    ],
+    "nfl": [
+     0.2440989545793666,
+     0.11351168692865911,
+     0.3569372304059923
+    ],
+    "tau_ent": [
+     0.04855928126835696,
+     -0.02497207192380893,
+     0.11124387588911344
+    ],
+    "tau_meta": [
+     0.049933792742303806,
+     -0.026427628943673946,
+     0.11435246152117426
+    ],
+    "mean of the five": [
+     0.10051290547807079,
+     0.041223005668103774,
+     0.14590262890624744
+    ]
+   }
+  },
+  "beyond age and sex": {
+   "g": {
+    "ptau217": [
+     0.12303886573323586,
+     0.032814794805551266,
+     0.20389042473325417
+    ],
+    "ab42_40": [
+     0.01313191828279281,
+     -0.011554386505462694,
+     0.03578244764770169
+    ],
+    "nfl": [
+     0.06831154295143504,
+     0.00407112312455023,
+     0.13094253539759917
+    ],
+    "tau_ent": [
+     0.14062222816245706,
+     0.031837104407507276,
+     0.2449833417278038
+    ],
+    "tau_meta": [
+     0.13208167283069305,
+     0.027430064382630424,
+     0.230605658519418
+    ],
+    "mean of the five": [
+     0.09543724559212279,
+     0.04340500637632137,
+     0.1423720776864191
+    ]
+   },
+   "c": {
+    "ptau217": [
+     0.07342064606159486,
+     -0.015023700781928155,
+     0.15194362674850367
+    ],
+    "ab42_40": [
+     0.004060655139094001,
+     -0.01631625372243766,
+     0.023453320265241013
+    ],
+    "nfl": [
+     0.02257911048825963,
+     -0.028098472469460713,
+     0.07434725434430166
+    ],
+    "tau_ent": [
+     0.12201633446319882,
+     0.04561974749844379,
+     0.19793606824127247
+    ],
+    "tau_meta": [
+     0.12437720583249101,
+     0.02800396329347397,
+     0.21543976055688296
+    ],
+    "mean of the five": [
+     0.06929079039692766,
+     0.025737705405160516,
+     0.11053615294206398
+    ]
+   },
+   "e": {
+    "ptau217": [
+     0.0768861353076598,
+     0.007303297267556117,
+     0.14086958299578525
+    ],
+    "ab42_40": [
+     0.006821441826234564,
+     -0.019173464533983164,
+     0.03214363736022932
+    ],
+    "nfl": [
+     0.06482282171601465,
+     -0.01607868023074217,
+     0.14327965021396807
+    ],
+    "tau_ent": [
+     0.1536623496958995,
+     0.07636737040341916,
+     0.2317567289264416
+    ],
+    "tau_meta": [
+     0.16465509508188295,
+     0.07612906707529979,
+     0.24825666446938552
+    ],
+    "mean of the five": [
+     0.0933695687255383,
+     0.04870947573200992,
+     0.13676800277313975
+    ]
+   },
+   "q": {
+    "ptau217": [
+     0.1558764746637641,
+     0.06241690555685276,
+     0.2387098994569082
+    ],
+    "ab42_40": [
+     0.004133682837464699,
+     -0.01966967785230396,
+     0.026212748123939256
+    ],
+    "nfl": [
+     0.06758845875840318,
+     -0.006244325077765017,
+     0.13688608527534363
+    ],
+    "tau_ent": [
+     0.16147272959254788,
+     0.047494972472410926,
+     0.262071123021102
+    ],
+    "tau_meta": [
+     0.14607879748865885,
+     0.03756858744219166,
+     0.2452378603466949
+    ],
+    "mean of the five": [
+     0.10703002866816773,
+     0.05112416164554291,
+     0.15656746233075935
+    ]
+   },
+   "r": {
+    "ptau217": [
+     0.1517569018315302,
+     0.06845469677871241,
+     0.2249961087671112
+    ],
+    "ab42_40": [
+     0.0016927769410456002,
+     -0.02228456424873319,
+     0.02453358924445794
+    ],
+    "nfl": [
+     0.07903119331480017,
+     0.007462056268387251,
+     0.14517448100970098
+    ],
+    "tau_ent": [
+     0.13895579107899578,
+     0.02748597949699877,
+     0.24120064350282122
+    ],
+    "tau_meta": [
+     0.14599297555094293,
+     0.04394013076205657,
+     0.24230308189934513
+    ],
+    "mean of the five": [
+     0.10348592774346294,
+     0.05015358525474574,
+     0.15256661022476778
+    ]
+   }
+  },
+  "links": {
+   "g": {
+    "ptau217": {
+     "T": 1.2089206692751873,
+     "p": 0.015949202539873007,
+     "corrected": 0.33493325333733315,
+     "found 4 times in 5": 0.5
+    },
+    "ab42_40": {
+     "T": 1.1124383547988452,
+     "p": 0.12049397530123494,
+     "corrected": 0.7157142142892855,
+     "found 4 times in 5": 0.5
+    },
+    "nfl": {
+     "T": 1.2542273803797575,
+     "p": 0.00974951252437378,
+     "corrected": 0.22423878806059697,
+     "found 4 times in 5": 0.8
+    },
+    "tau_ent": {
+     "T": 1.3514952902694555,
+     "p": 0.0002999850007499625,
+     "corrected": 0.011699415029248537,
+     "found 4 times in 5": 0.65
+    },
+    "tau_meta": {
+     "T": 1.164070868234591,
+     "p": 0.042897855107244635,
+     "corrected": 0.49527523623818814,
+     "found 4 times in 5": 0.65
+    }
+   },
+   "c": {
+    "ptau217": {
+     "T": 1.4071257167290216,
+     "p": 0.02069896505174741,
+     "corrected": 0.3638318084095795,
+     "found 4 times in 5": 0.32
+    },
+    "ab42_40": {
+     "T": 1.212692319437964,
+     "p": 0.11634418279086045,
+     "corrected": 0.7157142142892855,
+     "found 4 times in 5": 0.32
+    },
+    "nfl": {
+     "T": 1.0622885507584885,
+     "p": 0.33148342582870854,
+     "corrected": 0.7157142142892855,
+     "found 4 times in 5": 0.4
+    },
+    "tau_ent": {
+     "T": 1.385154069628844,
+     "p": 0.022998850057497126,
+     "corrected": 0.3638318084095795,
+     "found 4 times in 5": 0.4
+    },
+    "tau_meta": {
+     "T": 1.168036228129059,
+     "p": 0.1664916754162292,
+     "corrected": 0.7157142142892855,
+     "found 4 times in 5": 0.4
+    }
+   },
+   "e": {
+    "ptau217": {
+     "T": 1.4035456016330785,
+     "p": 0.022448877556122192,
+     "corrected": 0.3638318084095795,
+     "found 4 times in 5": 0.4
+    },
+    "ab42_40": {
+     "T": 1.0821427887702717,
+     "p": 0.2890855457227139,
+     "corrected": 0.7157142142892855,
+     "found 4 times in 5": 0.4
+    },
+    "nfl": {
+     "T": 1.4176051750944594,
+     "p": 0.019249037548122593,
+     "corrected": 0.3638318084095795,
+     "found 4 times in 5": 0.5
+    },
+    "tau_ent": {
+     "T": 1.4597101758112825,
+     "p": 0.011699415029248537,
+     "corrected": 0.2573871306434678,
+     "found 4 times in 5": 0.5
+    },
+    "tau_meta": {
+     "T": 1.4193966227577732,
+     "p": 0.016449177541122944,
+     "corrected": 0.33493325333733315,
+     "found 4 times in 5": 0.5
+    }
+   },
+   "q": {
+    "ptau217": {
+     "T": 1.3458924590247352,
+     "p": 0.006949652517374131,
+     "corrected": 0.16679166041697915,
+     "found 4 times in 5": 0.4
+    },
+    "ab42_40": {
+     "T": 1.1639013536457532,
+     "p": 0.10224488775561222,
+     "corrected": 0.7157142142892855,
+     "found 4 times in 5": 0.4
+    },
+    "nfl": {
+     "T": 1.1874553326336152,
+     "p": 0.08064596770161492,
+     "corrected": 0.6451677416129193,
+     "found 4 times in 5": 0.65
+    },
+    "tau_ent": {
+     "T": 1.4331312529079296,
+     "p": 0.0012499375031248437,
+     "corrected": 0.039998000099995,
+     "found 4 times in 5": 0.65
+    },
+    "tau_meta": {
+     "T": 1.2290816019870259,
+     "p": 0.03944802759862007,
+     "corrected": 0.49527523623818814,
+     "found 4 times in 5": 0.65
+    }
+   },
+   "r": {
+    "ptau217": {
+     "T": 1.2589807968835236,
+     "p": 0.005749712514374282,
+     "corrected": 0.14374281285935703,
+     "found 4 times in 5": 0.5
+    },
+    "ab42_40": {
+     "T": 1.071138844959664,
+     "p": 0.23218839058047097,
+     "corrected": 0.7157142142892855,
+     "found 4 times in 5": 0.5
+    },
+    "nfl": {
+     "T": 1.2152931906456474,
+     "p": 0.02304884755762212,
+     "corrected": 0.3638318084095795,
+     "found 4 times in 5": 0.65
+    },
+    "tau_ent": {
+     "T": 1.2809027954775842,
+     "p": 0.0023998800059997,
+     "corrected": 0.0671966401679916,
+     "found 4 times in 5": 0.65
+    },
+    "tau_meta": {
+     "T": 1.2020265473048497,
+     "p": 0.019149042547872606,
+     "corrected": 0.3638318084095795,
+     "found 4 times in 5": 0.65
+    }
+   }
+  },
+  "links, site and settings out": {
+   "g": {
+    "ptau217": 0.25438728063596816,
+    "ab42_40": 0.5897705114744263,
+    "nfl": 0.14309284535773212,
+    "tau_ent": 0.36748162591870404,
+    "tau_meta": 0.7507124643767812
+   },
+   "c": {
+    "ptau217": 0.14309284535773212,
+    "ab42_40": 0.5897705114744263,
+    "nfl": 0.7507124643767812,
+    "tau_ent": 0.7507124643767812,
+    "tau_meta": 0.7507124643767812
+   },
+   "e": {
+    "ptau217": 0.34868256587170643,
+    "ab42_40": 0.7507124643767812,
+    "nfl": 0.36748162591870404,
+    "tau_ent": 0.36748162591870404,
+    "tau_meta": 0.36748162591870404
+   },
+   "q": {
+    "ptau217": 0.13579321033948302,
+    "ab42_40": 0.5897705114744263,
+    "nfl": 0.6007699615019249,
+    "tau_ent": 0.36748162591870404,
+    "tau_meta": 0.7507124643767812
+   },
+   "r": {
+    "ptau217": 0.14309284535773212,
+    "ab42_40": 0.5897705114744263,
+    "nfl": 0.32313384330783457,
+    "tau_ent": 0.375981200939953,
+    "tau_meta": 0.7507124643767812
+   }
+  }
+ },
+ "C1": {
+  "nothing adjusted for": [
+   0.9652142857142857,
+   0.9652142857142857
+  ],
+  "shuffled block": [
+   0.9251714285714286,
+   0.8525999999999999
+  ],
+  "u": [
+   0.7152714285714286,
+   0.5999142857142857
+  ],
+  "g": [
+   0.5857857142857144,
+   0.43711428571428573
+  ],
+  "c": [
+   0.7400285714285715,
+   0.4550571428571429
+  ],
+  "e": [
+   0.603,
+   0.4793142857142857
+  ],
+  "q": [
+   0.5933142857142857,
+   0.4185428571428571
+  ],
+  "r": [
+   0.5656857142857142,
+   0.41712857142857146
+  ],
+  "FreeSurfer": [
+   0.3079714285714285,
+   0.1717
+  ],
+  "the measure itself": [
+   0.049571428571428565,
+   0.049571428571428565
+  ]
+ },
+ "C2": {
+  "people": 177,
+  "nodes": [
+   "age",
+   "sex",
+   "APOE4",
+   "ab42_40",
+   "ptau217",
+   "nfl",
+   "cognition",
+   "brain"
+  ],
+  "share of repeats": {
+   "g": {
+    "age|ab42_40": 0.0,
+    "age|ptau217": 0.0,
+    "age|nfl": 0.02,
+    "age|cognition": 0.0,
+    "age|brain": 1.0,
+    "sex|ab42_40": 0.0,
+    "sex|ptau217": 0.0,
+    "sex|nfl": 0.0,
+    "sex|cognition": 0.0,
+    "sex|brain": 1.0,
+    "APOE4|ab42_40": 1.0,
+    "APOE4|ptau217": 0.06,
+    "APOE4|nfl": 0.0,
+    "APOE4|cognition": 0.0,
+    "APOE4|brain": 0.068,
+    "ab42_40|ptau217": 1.0,
+    "ab42_40|nfl": 0.0,
+    "ab42_40|cognition": 0.0,
+    "ab42_40|brain": 0.003,
+    "ptau217|nfl": 1.0,
+    "ptau217|cognition": 0.917,
+    "ptau217|brain": 0.037,
+    "nfl|cognition": 0.0,
+    "nfl|brain": 0.892,
+    "cognition|brain": 1.0
+   },
+   "c": {
+    "age|ab42_40": 0.0,
+    "age|ptau217": 0.026,
+    "age|nfl": 0.961,
+    "age|cognition": 0.012,
+    "age|brain": 0.49,
+    "sex|ab42_40": 0.0,
+    "sex|ptau217": 0.0,
+    "sex|nfl": 0.0,
+    "sex|cognition": 0.003,
+    "sex|brain": 1.0,
+    "APOE4|ab42_40": 1.0,
+    "APOE4|ptau217": 0.063,
+    "APOE4|nfl": 0.0,
+    "APOE4|cognition": 0.0,
+    "APOE4|brain": 0.002,
+    "ab42_40|ptau217": 1.0,
+    "ab42_40|nfl": 0.0,
+    "ab42_40|cognition": 0.0,
+    "ab42_40|brain": 0.035,
+    "ptau217|nfl": 1.0,
+    "ptau217|cognition": 0.828,
+    "ptau217|brain": 0.068,
+    "nfl|cognition": 0.229,
+    "nfl|brain": 0.138,
+    "cognition|brain": 0.713
+   },
+   "e": {
+    "age|ab42_40": 0.0,
+    "age|ptau217": 0.0,
+    "age|nfl": 0.438,
+    "age|cognition": 0.008,
+    "age|brain": 1.0,
+    "sex|ab42_40": 0.0,
+    "sex|ptau217": 0.0,
+    "sex|nfl": 0.0,
+    "sex|cognition": 0.003,
+    "sex|brain": 1.0,
+    "APOE4|ab42_40": 1.0,
+    "APOE4|ptau217": 0.045,
+    "APOE4|nfl": 0.0,
+    "APOE4|cognition": 0.0,
+    "APOE4|brain": 0.001,
+    "ab42_40|ptau217": 1.0,
+    "ab42_40|nfl": 0.0,
+    "ab42_40|cognition": 0.0,
+    "ab42_40|brain": 0.018,
+    "ptau217|nfl": 1.0,
+    "ptau217|cognition": 0.825,
+    "ptau217|brain": 0.311,
+    "nfl|cognition": 0.028,
+    "nfl|brain": 0.74,
+    "cognition|brain": 0.982
+   },
+   "q": {
+    "age|ab42_40": 0.0,
+    "age|ptau217": 0.0,
+    "age|nfl": 0.094,
+    "age|cognition": 0.0,
+    "age|brain": 1.0,
+    "sex|ab42_40": 0.0,
+    "sex|ptau217": 0.0,
+    "sex|nfl": 0.0,
+    "sex|cognition": 0.001,
+    "sex|brain": 1.0,
+    "APOE4|ab42_40": 1.0,
+    "APOE4|ptau217": 0.06,
+    "APOE4|nfl": 0.0,
+    "APOE4|cognition": 0.0,
+    "APOE4|brain": 0.01,
+    "ab42_40|ptau217": 1.0,
+    "ab42_40|nfl": 0.0,
+    "ab42_40|cognition": 0.0,
+    "ab42_40|brain": 0.003,
+    "ptau217|nfl": 1.0,
+    "ptau217|cognition": 0.857,
+    "ptau217|brain": 0.058,
+    "nfl|cognition": 0.013,
+    "nfl|brain": 0.158,
+    "cognition|brain": 0.999
+   },
+   "r": {
+    "age|ab42_40": 0.0,
+    "age|ptau217": 0.0,
+    "age|nfl": 0.004,
+    "age|cognition": 0.0,
+    "age|brain": 1.0,
+    "sex|ab42_40": 0.0,
+    "sex|ptau217": 0.0,
+    "sex|nfl": 0.0,
+    "sex|cognition": 0.001,
+    "sex|brain": 1.0,
+    "APOE4|ab42_40": 1.0,
+    "APOE4|ptau217": 0.057,
+    "APOE4|nfl": 0.0,
+    "APOE4|cognition": 0.0,
+    "APOE4|brain": 0.007,
+    "ab42_40|ptau217": 1.0,
+    "ab42_40|nfl": 0.0,
+    "ab42_40|cognition": 0.0,
+    "ab42_40|brain": 0.075,
+    "ptau217|nfl": 0.999,
+    "ptau217|cognition": 0.978,
+    "ptau217|brain": 0.023,
+    "nfl|cognition": 0.002,
+    "nfl|brain": 0.662,
+    "cognition|brain": 0.922
+   }
+  },
+  "brain links": {
+   "g": {
+    "APOE4": {
+     "p": 0.104,
+     "largest p": 0.151,
+     "share": 0.0634,
+     "share beside the others": 0.0709
+    },
+    "ab42_40": {
+     "p": 0.468,
+     "largest p": 0.496,
+     "share": 0.0009,
+     "share beside the others": 0.1036,
+     "p, corrected": 1.0,
+     "largest p, corrected": 1.0,
+     "word": "not found"
+    },
+    "ptau217": {
+     "p": 0.0846,
+     "largest p": 0.202,
+     "share": 0.0699,
+     "share beside the others": 0.1138,
+     "p, corrected": 1.0,
+     "largest p, corrected": 1.0,
+     "word": "not found"
+    },
+    "nfl": {
+     "p": 0.00102,
+     "largest p": 0.00273,
+     "share": 0.174,
+     "share beside the others": 0.1899,
+     "p, corrected": 0.0214,
+     "largest p, corrected": 0.0573,
+     "word": "direct, but not after correction"
+    },
+    "cognition": {
+     "p": 1.51e-07,
+     "largest p": 0.000153,
+     "share": 0.3098,
+     "share beside the others": 0.213
+    }
+   },
+   "c": {
+    "APOE4": {
+     "p": 0.235,
+     "largest p": 0.339,
+     "share": 0.0339,
+     "share beside the others": 0.0517
+    },
+    "ab42_40": {
+     "p": 0.151,
+     "largest p": 0.156,
+     "share": 0.0507,
+     "share beside the others": 0.0693,
+     "p, corrected": 1.0,
+     "largest p, corrected": 1.0,
+     "word": "not found"
+    },
+    "ptau217": {
+     "p": 0.097,
+     "largest p": 0.179,
+     "share": 0.0656,
+     "share beside the others": 0.0964,
+     "p, corrected": 1.0,
+     "largest p, corrected": 1.0,
+     "word": "not found"
+    },
+    "nfl": {
+     "p": 0.141,
+     "largest p": 0.147,
+     "share": 0.0532,
+     "share beside the others": 0.0875,
+     "p, corrected": 1.0,
+     "largest p, corrected": 1.0,
+     "word": "not found"
+    },
+    "cognition": {
+     "p": 0.000603,
+     "largest p": 0.0175,
+     "share": 0.1838,
+     "share beside the others": 0.1294
+    }
+   },
+   "e": {
+    "APOE4": {
+     "p": 0.274,
+     "largest p": 0.526,
+     "share": 0.0276,
+     "share beside the others": 0.0408
+    },
+    "ab42_40": {
+     "p": 0.213,
+     "largest p": 0.262,
+     "share": 0.0378,
+     "share beside the others": 0.0485,
+     "p, corrected": 1.0,
+     "largest p, corrected": 1.0,
+     "word": "not found"
+    },
+    "ptau217": {
+     "p": 0.0116,
+     "largest p": 0.0663,
+     "share": 0.1228,
+     "share beside the others": 0.0788,
+     "p, corrected": 0.197,
+     "largest p, corrected": 1.0,
+     "word": "not found"
+    },
+    "nfl": {
+     "p": 0.00119,
+     "largest p": 0.00514,
+     "share": 0.1709,
+     "share beside the others": 0.1529,
+     "p, corrected": 0.0238,
+     "largest p, corrected": 0.103,
+     "word": "direct, but not after correction"
+    },
+    "cognition": {
+     "p": 6.68e-06,
+     "largest p": 0.000578,
+     "share": 0.2576,
+     "share beside the others": 0.1889
+    }
+   },
+   "q": {
+    "APOE4": {
+     "p": 0.167,
+     "largest p": 0.37,
+     "share": 0.0472,
+     "share beside the others": 0.0412
+    },
+    "ab42_40": {
+     "p": 0.448,
+     "largest p": 0.481,
+     "share": 0.0034,
+     "share beside the others": 0.0553,
+     "p, corrected": 1.0,
+     "largest p, corrected": 1.0,
+     "word": "not found"
+    },
+    "ptau217": {
+     "p": 0.101,
+     "largest p": 0.338,
+     "share": 0.0643,
+     "share beside the others": 0.0488,
+     "p, corrected": 1.0,
+     "largest p, corrected": 1.0,
+     "word": "not found"
+    },
+    "nfl": {
+     "p": 0.0657,
+     "largest p": 0.163,
+     "share": 0.0776,
+     "share beside the others": 0.0669,
+     "p, corrected": 0.92,
+     "largest p, corrected": 1.0,
+     "word": "not found"
+    },
+    "cognition": {
+     "p": 1.06e-06,
+     "largest p": 0.000286,
+     "share": 0.2838,
+     "share beside the others": 0.2044
+    }
+   },
+   "r": {
+    "APOE4": {
+     "p": 0.125,
+     "largest p": 0.439,
+     "share": 0.0573,
+     "share beside the others": 0.0475
+    },
+    "ab42_40": {
+     "p": 0.349,
+     "largest p": 0.379,
+     "share": 0.0165,
+     "share beside the others": 0.0537,
+     "p, corrected": 1.0,
+     "largest p, corrected": 1.0,
+     "word": "not found"
+    },
+    "ptau217": {
+     "p": 0.123,
+     "largest p": 0.582,
+     "share": 0.0579,
+     "share beside the others": 0.0232,
+     "p, corrected": 1.0,
+     "largest p, corrected": 1.0,
+     "word": "not found"
+    },
+    "nfl": {
+     "p": 0.00352,
+     "largest p": 0.0224,
+     "share": 0.1491,
+     "share beside the others": 0.1233,
+     "p, corrected": 0.0669,
+     "largest p, corrected": 0.426,
+     "word": "direct, but not after correction"
+    },
+    "cognition": {
+     "p": 5.91e-05,
+     "largest p": 0.00482,
+     "share": 0.2239,
+     "share beside the others": 0.146
+    }
+   }
+  },
+  "pairs": {
+   "g": {
+    "APOE4|ab42_40": {
+     "p": 6.18e-09,
+     "largest p without the brain": 0.000121,
+     "p beside the brain": 1.22e-08,
+     "largest p": 0.000121,
+     "r2": 0.174,
+     "r2 beside the brain": 0.199,
+     "r2 beside the others": 0.0781,
+     "r2 beside the others and the brain": 0.0955
+    },
+    "APOE4|ptau217": {
+     "p": 1.24e-06,
+     "largest p without the brain": 0.0127,
+     "p beside the brain": 2.53e-05,
+     "largest p": 0.0987,
+     "r2": 0.123,
+     "r2 beside the brain": 0.112,
+     "r2 beside the others": 0.0357,
+     "r2 beside the others and the brain": 0.014
+    },
+    "APOE4|nfl": {
+     "p": 0.689,
+     "largest p without the brain": 0.914,
+     "p beside the brain": 0.963,
+     "largest p": 0.963,
+     "r2": -0.00488,
+     "r2 beside the brain": -0.00703,
+     "r2 beside the others": -4.35e-06,
+     "r2 beside the others and the brain": -0.00495
+    },
+    "APOE4|cognition": {
+     "p": 0.00363,
+     "largest p without the brain": 0.227,
+     "p beside the brain": 0.193,
+     "largest p": 0.808,
+     "r2": 0.0426,
+     "r2 beside the brain": 0.00495,
+     "r2 beside the others": 0.00758,
+     "r2 beside the others and the brain": -0.00643
+    },
+    "ab42_40|ptau217": {
+     "p": 4.28e-12,
+     "largest p without the brain": 3.26e-08,
+     "p beside the brain": 1.29e-11,
+     "largest p": 3.26e-08,
+     "r2": 0.24,
+     "r2 beside the brain": 0.272,
+     "r2 beside the others": 0.173,
+     "r2 beside the others and the brain": 0.236,
+     "largest p, corrected": 7.82e-07,
+     "word": "STAYS LINKED"
+    },
+    "ab42_40|nfl": {
+     "p": 0.474,
+     "largest p without the brain": 0.547,
+     "p beside the brain": 0.739,
+     "largest p": 0.739,
+     "r2": -0.00281,
+     "r2 beside the brain": -0.00625,
+     "r2 beside the others": 0.0126,
+     "r2 beside the others and the brain": 0.0511,
+     "largest p, corrected": 1.0,
+     "word": "not shown"
+    },
+    "ab42_40|cognition": {
+     "p": 0.0177,
+     "largest p without the brain": 0.908,
+     "p beside the brain": 0.111,
+     "largest p": 0.965,
+     "r2": 0.0267,
+     "r2 beside the brain": 0.0109,
+     "r2 beside the others": -0.00528,
+     "r2 beside the others and the brain": -0.00718
+    },
+    "ptau217|nfl": {
+     "p": 2.4e-07,
+     "largest p without the brain": 2.4e-07,
+     "p beside the brain": 1.29e-05,
+     "largest p": 1.29e-05,
+     "r2": 0.139,
+     "r2 beside the brain": 0.12,
+     "r2 beside the others": 0.165,
+     "r2 beside the others and the brain": 0.185,
+     "largest p, corrected": 0.000181,
+     "word": "STAYS LINKED"
+    },
+    "ptau217|cognition": {
+     "p": 9.31e-08,
+     "largest p without the brain": 0.000969,
+     "p beside the brain": 0.0014,
+     "largest p": 0.0399,
+     "r2": 0.148,
+     "r2 beside the brain": 0.0631,
+     "r2 beside the others": 0.057,
+     "r2 beside the others and the brain": 0.0231
+    },
+    "nfl|cognition": {
+     "p": 0.000171,
+     "largest p without the brain": 0.0422,
+     "p beside the brain": 0.0594,
+     "largest p": 0.4,
+     "r2": 0.0737,
+     "r2 beside the brain": 0.0179,
+     "r2 beside the others": 0.0212,
+     "r2 beside the others and the brain": -0.00182
+    }
+   },
+   "c": {
+    "APOE4|ab42_40": {
+     "p": 6.18e-09,
+     "largest p without the brain": 0.000121,
+     "p beside the brain": 7.18e-08,
+     "largest p": 0.000202,
+     "r2": 0.174,
+     "r2 beside the brain": 0.18,
+     "r2 beside the others": 0.0781,
+     "r2 beside the others and the brain": 0.0878
+    },
+    "APOE4|ptau217": {
+     "p": 1.24e-06,
+     "largest p without the brain": 0.0127,
+     "p beside the brain": 3.51e-05,
+     "largest p": 0.0673,
+     "r2": 0.123,
+     "r2 beside the brain": 0.108,
+     "r2 beside the others": 0.0357,
+     "r2 beside the others and the brain": 0.0308
+    },
+    "APOE4|nfl": {
+     "p": 0.689,
+     "largest p without the brain": 0.914,
+     "p beside the brain": 0.721,
+     "largest p": 0.914,
+     "r2": -0.00488,
+     "r2 beside the brain": -0.00613,
+     "r2 beside the others": -4.35e-06,
+     "r2 beside the others and the brain": 0.0134
+    },
+    "APOE4|cognition": {
+     "p": 0.00363,
+     "largest p without the brain": 0.227,
+     "p beside the brain": 0.0438,
+     "largest p": 0.374,
+     "r2": 0.0426,
+     "r2 beside the brain": 0.0215,
+     "r2 beside the others": 0.00758,
+     "r2 beside the others and the brain": 0.00448
+    },
+    "ab42_40|ptau217": {
+     "p": 4.28e-12,
+     "largest p without the brain": 3.26e-08,
+     "p beside the brain": 2.55e-10,
+     "largest p": 1.38e-07,
+     "r2": 0.24,
+     "r2 beside the brain": 0.241,
+     "r2 beside the others": 0.173,
+     "r2 beside the others and the brain": 0.188,
+     "largest p, corrected": 2.9e-06,
+     "word": "STAYS LINKED"
+    },
+    "ab42_40|nfl": {
+     "p": 0.474,
+     "largest p without the brain": 0.547,
+     "p beside the brain": 0.664,
+     "largest p": 0.664,
+     "r2": -0.00281,
+     "r2 beside the brain": -0.0057,
+     "r2 beside the others": 0.0126,
+     "r2 beside the others and the brain": 0.0145,
+     "largest p, corrected": 1.0,
+     "word": "not shown"
+    },
+    "ab42_40|cognition": {
+     "p": 0.0177,
+     "largest p without the brain": 0.908,
+     "p beside the brain": 0.025,
+     "largest p": 0.969,
+     "r2": 0.0267,
+     "r2 beside the brain": 0.0281,
+     "r2 beside the others": -0.00528,
+     "r2 beside the others and the brain": -0.0063
+    },
+    "ptau217|nfl": {
+     "p": 2.4e-07,
+     "largest p without the brain": 2.4e-07,
+     "p beside the brain": 7.71e-07,
+     "largest p": 7.71e-07,
+     "r2": 0.139,
+     "r2 beside the brain": 0.153,
+     "r2 beside the others": 0.165,
+     "r2 beside the others and the brain": 0.195,
+     "largest p, corrected": 1.39e-05,
+     "word": "STAYS LINKED"
+    },
+    "ptau217|cognition": {
+     "p": 9.31e-08,
+     "largest p without the brain": 0.000969,
+     "p beside the brain": 0.000234,
+     "largest p": 0.107,
+     "r2": 0.148,
+     "r2 beside the brain": 0.0848,
+     "r2 beside the others": 0.057,
+     "r2 beside the others and the brain": 0.0116
+    },
+    "nfl|cognition": {
+     "p": 0.000171,
+     "largest p without the brain": 0.0422,
+     "p beside the brain": 0.000694,
+     "largest p": 0.0422,
+     "r2": 0.0737,
+     "r2 beside the brain": 0.0716,
+     "r2 beside the others": 0.0212,
+     "r2 beside the others and the brain": 0.0371
+    }
+   },
+   "e": {
+    "APOE4|ab42_40": {
+     "p": 6.18e-09,
+     "largest p without the brain": 0.000121,
+     "p beside the brain": 3.6e-08,
+     "largest p": 0.000121,
+     "r2": 0.174,
+     "r2 beside the brain": 0.187,
+     "r2 beside the others": 0.0781,
+     "r2 beside the others and the brain": 0.106
+    },
+    "APOE4|ptau217": {
+     "p": 1.24e-06,
+     "largest p without the brain": 0.0127,
+     "p beside the brain": 0.000129,
+     "largest p": 0.115,
+     "r2": 0.123,
+     "r2 beside the brain": 0.0921,
+     "r2 beside the others": 0.0357,
+     "r2 beside the others and the brain": 0.0234
+    },
+    "APOE4|nfl": {
+     "p": 0.689,
+     "largest p without the brain": 0.914,
+     "p beside the brain": 0.64,
+     "largest p": 0.914,
+     "r2": -0.00488,
+     "r2 beside the brain": -0.00549,
+     "r2 beside the others": -4.35e-06,
+     "r2 beside the others and the brain": 0.011
+    },
+    "APOE4|cognition": {
+     "p": 0.00363,
+     "largest p without the brain": 0.227,
+     "p beside the brain": 0.0177,
+     "largest p": 0.227,
+     "r2": 0.0426,
+     "r2 beside the brain": 0.0322,
+     "r2 beside the others": 0.00758,
+     "r2 beside the others and the brain": 0.0088
+    },
+    "ab42_40|ptau217": {
+     "p": 4.28e-12,
+     "largest p without the brain": 3.26e-08,
+     "p beside the brain": 4.43e-09,
+     "largest p": 1.98e-06,
+     "r2": 0.24,
+     "r2 beside the brain": 0.21,
+     "r2 beside the others": 0.173,
+     "r2 beside the others and the brain": 0.144,
+     "largest p, corrected": 3.17e-05,
+     "word": "STAYS LINKED"
+    },
+    "ab42_40|nfl": {
+     "p": 0.474,
+     "largest p without the brain": 0.547,
+     "p beside the brain": 0.559,
+     "largest p": 0.559,
+     "r2": -0.00281,
+     "r2 beside the brain": -0.00462,
+     "r2 beside the others": 0.0126,
+     "r2 beside the others and the brain": 0.00263,
+     "largest p, corrected": 1.0,
+     "word": "not shown"
+    },
+    "ab42_40|cognition": {
+     "p": 0.0177,
+     "largest p without the brain": 0.908,
+     "p beside the brain": 0.0345,
+     "largest p": 0.927,
+     "r2": 0.0267,
+     "r2 beside the brain": 0.0243,
+     "r2 beside the others": -0.00528,
+     "r2 beside the others and the brain": -0.00682
+    },
+    "ptau217|nfl": {
+     "p": 2.4e-07,
+     "largest p without the brain": 2.4e-07,
+     "p beside the brain": 1.06e-05,
+     "largest p": 1.06e-05,
+     "r2": 0.139,
+     "r2 beside the brain": 0.122,
+     "r2 beside the others": 0.165,
+     "r2 beside the others and the brain": 0.148,
+     "largest p, corrected": 0.000159,
+     "word": "STAYS LINKED"
+    },
+    "ptau217|cognition": {
+     "p": 9.31e-08,
+     "largest p without the brain": 0.000969,
+     "p beside the brain": 0.000306,
+     "largest p": 0.0532,
+     "r2": 0.148,
+     "r2 beside the brain": 0.0816,
+     "r2 beside the others": 0.057,
+     "r2 beside the others and the brain": 0.0196
+    },
+    "nfl|cognition": {
+     "p": 0.000171,
+     "largest p without the brain": 0.0422,
+     "p beside the brain": 0.024,
+     "largest p": 0.282,
+     "r2": 0.0737,
+     "r2 beside the brain": 0.0286,
+     "r2 beside the others": 0.0212,
+     "r2 beside the others and the brain": 0.00647
+    }
+   },
+   "q": {
+    "APOE4|ab42_40": {
+     "p": 6.18e-09,
+     "largest p without the brain": 0.000121,
+     "p beside the brain": 2.81e-08,
+     "largest p": 0.000121,
+     "r2": 0.174,
+     "r2 beside the brain": 0.19,
+     "r2 beside the others": 0.0781,
+     "r2 beside the others and the brain": 0.102
+    },
+    "APOE4|ptau217": {
+     "p": 1.24e-06,
+     "largest p without the brain": 0.0127,
+     "p beside the brain": 0.000127,
+     "largest p": 0.188,
+     "r2": 0.123,
+     "r2 beside the brain": 0.0922,
+     "r2 beside the others": 0.0357,
+     "r2 beside the others and the brain": 0.0133
+    },
+    "APOE4|nfl": {
+     "p": 0.689,
+     "largest p without the brain": 0.914,
+     "p beside the brain": 0.643,
+     "largest p": 0.914,
+     "r2": -0.00488,
+     "r2 beside the brain": -0.00551,
+     "r2 beside the others": -4.35e-06,
+     "r2 beside the others and the brain": 0.0023
+    },
+    "APOE4|cognition": {
+     "p": 0.00363,
+     "largest p without the brain": 0.227,
+     "p beside the brain": 0.0898,
+     "largest p": 0.628,
+     "r2": 0.0426,
+     "r2 beside the brain": 0.0132,
+     "r2 beside the others": 0.00758,
+     "r2 beside the others and the brain": -0.00453
+    },
+    "ab42_40|ptau217": {
+     "p": 4.28e-12,
+     "largest p without the brain": 3.26e-08,
+     "p beside the brain": 1.03e-10,
+     "largest p": 1.1e-07,
+     "r2": 0.24,
+     "r2 beside the brain": 0.25,
+     "r2 beside the others": 0.173,
+     "r2 beside the others and the brain": 0.199,
+     "largest p, corrected": 2.42e-06,
+     "word": "STAYS LINKED"
+    },
+    "ab42_40|nfl": {
+     "p": 0.474,
+     "largest p without the brain": 0.547,
+     "p beside the brain": 0.949,
+     "largest p": 0.949,
+     "r2": -0.00281,
+     "r2 beside the brain": -0.00701,
+     "r2 beside the others": 0.0126,
+     "r2 beside the others and the brain": 0.0228,
+     "largest p, corrected": 1.0,
+     "word": "not shown"
+    },
+    "ab42_40|cognition": {
+     "p": 0.0177,
+     "largest p without the brain": 0.908,
+     "p beside the brain": 0.0195,
+     "largest p": 0.908,
+     "r2": 0.0267,
+     "r2 beside the brain": 0.0311,
+     "r2 beside the others": -0.00528,
+     "r2 beside the others and the brain": -0.00249
+    },
+    "ptau217|nfl": {
+     "p": 2.4e-07,
+     "largest p without the brain": 2.4e-07,
+     "p beside the brain": 2.74e-05,
+     "largest p": 2.74e-05,
+     "r2": 0.139,
+     "r2 beside the brain": 0.111,
+     "r2 beside the others": 0.165,
+     "r2 beside the others and the brain": 0.161,
+     "largest p, corrected": 0.000356,
+     "word": "STAYS LINKED"
+    },
+    "ptau217|cognition": {
+     "p": 9.31e-08,
+     "largest p without the brain": 0.000969,
+     "p beside the brain": 0.000657,
+     "largest p": 0.0731,
+     "r2": 0.148,
+     "r2 beside the brain": 0.0723,
+     "r2 beside the others": 0.057,
+     "r2 beside the others and the brain": 0.0159
+    },
+    "nfl|cognition": {
+     "p": 0.000171,
+     "largest p without the brain": 0.0422,
+     "p beside the brain": 0.0215,
+     "largest p": 0.244,
+     "r2": 0.0737,
+     "r2 beside the brain": 0.0299,
+     "r2 beside the others": 0.0212,
+     "r2 beside the others and the brain": 0.00835
+    }
+   },
+   "r": {
+    "APOE4|ab42_40": {
+     "p": 6.18e-09,
+     "largest p without the brain": 0.000121,
+     "p beside the brain": 6.58e-08,
+     "largest p": 0.000121,
+     "r2": 0.174,
+     "r2 beside the brain": 0.181,
+     "r2 beside the others": 0.0781,
+     "r2 beside the others and the brain": 0.0977
+    },
+    "APOE4|ptau217": {
+     "p": 1.24e-06,
+     "largest p without the brain": 0.0127,
+     "p beside the brain": 0.000424,
+     "largest p": 0.27,
+     "r2": 0.123,
+     "r2 beside the brain": 0.0776,
+     "r2 beside the others": 0.0357,
+     "r2 beside the others and the brain": 0.0118
+    },
+    "APOE4|nfl": {
+     "p": 0.689,
+     "largest p without the brain": 0.914,
+     "p beside the brain": 0.328,
+     "largest p": 0.914,
+     "r2": -0.00488,
+     "r2 beside the brain": -0.000246,
+     "r2 beside the others": -4.35e-06,
+     "r2 beside the others and the brain": 0.0122
+    },
+    "APOE4|cognition": {
+     "p": 0.00363,
+     "largest p without the brain": 0.227,
+     "p beside the brain": 0.123,
+     "largest p": 0.695,
+     "r2": 0.0426,
+     "r2 beside the brain": 0.00976,
+     "r2 beside the others": 0.00758,
+     "r2 beside the others and the brain": -0.00521
+    },
+    "ab42_40|ptau217": {
+     "p": 4.28e-12,
+     "largest p without the brain": 3.26e-08,
+     "p beside the brain": 3.84e-10,
+     "largest p": 9.39e-08,
+     "r2": 0.24,
+     "r2 beside the brain": 0.237,
+     "r2 beside the others": 0.173,
+     "r2 beside the others and the brain": 0.194,
+     "largest p, corrected": 2.16e-06,
+     "word": "STAYS LINKED"
+    },
+    "ab42_40|nfl": {
+     "p": 0.474,
+     "largest p without the brain": 0.547,
+     "p beside the brain": 0.805,
+     "largest p": 0.811,
+     "r2": -0.00281,
+     "r2 beside the brain": -0.00661,
+     "r2 beside the others": 0.0126,
+     "r2 beside the others and the brain": 0.00694,
+     "largest p, corrected": 1.0,
+     "word": "not shown"
+    },
+    "ab42_40|cognition": {
+     "p": 0.0177,
+     "largest p without the brain": 0.908,
+     "p beside the brain": 0.027,
+     "largest p": 0.908,
+     "r2": 0.0267,
+     "r2 beside the brain": 0.0272,
+     "r2 beside the others": -0.00528,
+     "r2 beside the others and the brain": -0.00666
+    },
+    "ptau217|nfl": {
+     "p": 2.4e-07,
+     "largest p without the brain": 2.4e-07,
+     "p beside the brain": 7.55e-05,
+     "largest p": 7.55e-05,
+     "r2": 0.139,
+     "r2 beside the brain": 0.0985,
+     "r2 beside the others": 0.165,
+     "r2 beside the others and the brain": 0.134,
+     "largest p, corrected": 0.000906,
+     "word": "STAYS LINKED"
+    },
+    "ptau217|cognition": {
+     "p": 9.31e-08,
+     "largest p without the brain": 0.000969,
+     "p beside the brain": 0.000117,
+     "largest p": 0.0107,
+     "r2": 0.148,
+     "r2 beside the brain": 0.0932,
+     "r2 beside the others": 0.057,
+     "r2 beside the others and the brain": 0.0391
+    },
+    "nfl|cognition": {
+     "p": 0.000171,
+     "largest p without the brain": 0.0422,
+     "p beside the brain": 0.0459,
+     "largest p": 0.398,
+     "r2": 0.0737,
+     "r2 beside the brain": 0.0209,
+     "r2 beside the others": 0.0212,
+     "r2 beside the others and the brain": -0.000335
+    }
+   }
+  }
+ },
+ "D": {
+  "ptau217": {
+   "people": 156,
+   "FreeSurfer": [
+    0.0,
+    0.0075,
+    0.06,
+    0.905,
+    0.0,
+    0.9775,
+    0.0
+   ],
+   "g": [
+    0.0,
+    0.0075,
+    0.0,
+    0.8649999999999999,
+    0.0,
+    0.0575,
+    0.0
+   ],
+   "c": [
+    0.0,
+    0.015,
+    0.11750000000000001,
+    0.26333333333333336,
+    0.0,
+    0.02666666666666667,
+    0.0
+   ],
+   "e": [
+    0.0,
+    0.0,
+    0.009166666666666668,
+    0.3233333333333333,
+    0.0,
+    0.0033333333333333335,
+    0.0
+   ],
+   "q": [
+    0.0,
+    0.0,
+    0.005,
+    0.13833333333333334,
+    0.0,
+    0.06666666666666667,
+    0.0
+   ],
+   "r": [
+    0.0,
+    0.0,
+    0.0033333333333333335,
+    0.08083333333333333,
+    0.0008333333333333334,
+    0.13916666666666666,
+    0.0
+   ],
+   "agreement of the marker's links": {
+    "g": 0.5508333333333334,
+    "c": 0.18922222222222218,
+    "e": 0.20475,
+    "q": 0.13288888888888886,
+    "r": 0.1456111111111111
+   }
+  },
+  "ab42_40": {
+   "people": 156,
+   "FreeSurfer": [
+    0.0,
+    0.0,
+    0.0,
+    0.0125,
+    0.0,
+    0.05,
+    0.0
+   ],
+   "g": [
+    0.0,
+    0.0,
+    0.0,
+    0.345,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "c": [
+    0.0008333333333333334,
+    0.0,
+    0.0,
+    0.005,
+    0.0,
+    0.01916666666666667,
+    0.0
+   ],
+   "e": [
+    0.0025,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0025,
+    0.0
+   ],
+   "q": [
+    0.0,
+    0.0,
+    0.0,
+    0.1075,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "r": [
+    0.0,
+    0.0,
+    0.0,
+    0.18583333333333338,
+    0.0,
+    0.0008333333333333334,
+    0.0
+   ],
+   "agreement of the marker's links": {
+    "g": 0.012500000000000002,
+    "c": 0.006666666666666667,
+    "e": 0.0008333333333333334,
+    "q": 0.006666666666666667,
+    "r": 0.006666666666666667
+   }
+  },
+  "nfl": {
+   "people": 130,
+   "FreeSurfer": [
+    0.0225,
+    0.4975,
+    0.1125,
+    0.9975,
+    0.0,
+    0.215,
+    0.0
+   ],
+   "g": [
+    0.0,
+    0.115,
+    0.2575,
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "c": [
+    0.0,
+    0.4116666666666667,
+    0.24749999999999997,
+    0.565,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "e": [
+    0.0,
+    0.06583333333333334,
+    0.04083333333333333,
+    0.4091666666666667,
+    0.0008333333333333334,
+    0.0,
+    0.0
+   ],
+   "q": [
+    0.0,
+    0.1925,
+    0.09333333333333334,
+    0.9475000000000001,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "r": [
+    0.0,
+    0.22583333333333333,
+    0.1575,
+    0.9808333333333333,
+    0.0008333333333333334,
+    0.0,
+    0.0
+   ],
+   "agreement of the marker's links": {
+    "g": 0.7592500000000001,
+    "c": 0.5408611111111111,
+    "e": 0.3495,
+    "q": 0.7620833333333334,
+    "r": 0.7863888888888889
+   }
+  },
+  "tau_ent": {
+   "people": 137,
+   "FreeSurfer": [
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.3975,
+    0.0025,
+    0.0
+   ],
+   "g": [
+    0.0,
+    0.0,
+    0.0,
+    0.995,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "c": [
+    0.005833333333333334,
+    0.0,
+    0.02,
+    0.08,
+    0.012499999999999999,
+    0.0,
+    0.0
+   ],
+   "e": [
+    0.0,
+    0.0,
+    0.004166666666666667,
+    0.7408333333333333,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "q": [
+    0.0,
+    0.0,
+    0.0,
+    0.9874999999999999,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "r": [
+    0.0,
+    0.0,
+    0.0,
+    0.9991666666666666,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "agreement of the marker's links": {
+    "g": 0.8633333333333333,
+    "c": 0.07694444444444444,
+    "e": 0.6413888888888889,
+    "q": 0.8572222222222221,
+    "r": 0.866111111111111
+   }
+  },
+  "tau_meta": {
+   "people": 137,
+   "FreeSurfer": [
+    0.0,
+    0.0,
+    0.02,
+    0.9975,
+    0.0175,
+    0.0375,
+    0.0
+   ],
+   "g": [
+    0.0,
+    0.0,
+    0.0025,
+    0.9875000000000002,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "c": [
+    0.009166666666666667,
+    0.0,
+    0.1125,
+    0.01,
+    0.01916666666666667,
+    0.0,
+    0.0
+   ],
+   "e": [
+    0.0016666666666666668,
+    0.0,
+    0.008333333333333333,
+    0.3125,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "q": [
+    0.0,
+    0.0,
+    0.005,
+    0.9508333333333333,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "r": [
+    0.0,
+    0.0,
+    0.005,
+    0.9841666666666665,
+    0.0,
+    0.0008333333333333334,
+    0.0
+   ],
+   "agreement of the marker's links": {
+    "g": 0.96125,
+    "c": 0.01361111111111111,
+    "e": 0.30777777777777776,
+    "q": 0.9234722222222222,
+    "r": 0.9554166666666667
+   }
+  }
+ }
+}

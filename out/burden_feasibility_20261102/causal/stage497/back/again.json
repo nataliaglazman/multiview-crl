@@ -1,0 +1,13 @@
+{
+ "ok": true,
+ "distances": {
+  "lesion volumes": 1.0658141036401503e-14,
+  "F1 n42": 0.0,
+  "F1 n1": 0.0,
+  "F1 n2": 0.0,
+  "F1 c42": 0.0,
+  "F1 c1": 0.0,
+  "F1 c2": 0.0
+ },
+ "word 1": "BETTER GRAPH"
+}

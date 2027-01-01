@@ -1,0 +1,78 @@
+{
+ "failed": [
+  "detail: loss, own FLAIR on the other side of 0.01"
+ ],
+ "distances": {
+  "agreement one": 0.0,
+  "253 measures one both": 1.4988010832439613e-15,
+  "253 measures one T1": 3.608224830031759e-15,
+  "253 measures one FLAIR": 1.1102230246251565e-15,
+  "own parts one": 1.6859549034631272e-09,
+  "F1 one": 0.0,
+  "people shuffled one": -0.00684362518195476,
+  "agreement detail": 3.765528056032252e-09,
+  "253 measures detail both": 6.106226635438361e-16,
+  "253 measures detail T1": 3.885780586188048e-16,
+  "253 measures detail FLAIR": 1.1102230246251565e-16,
+  "own parts detail": 2.287841138759461e-09,
+  "F1 detail": 0.0,
+  "people shuffled detail": -0.006128011568851659,
+  "agreement agnostic": 3.31686950127974e-09,
+  "253 measures agnostic both": 1.163197499431945e-08,
+  "253 measures agnostic T1": 1.1790677378886727e-08,
+  "253 measures agnostic FLAIR": 9.303815162731155e-09,
+  "own parts agnostic": 1.0103125447358252e-08,
+  "F1 agnostic": 0.0,
+  "people shuffled agnostic": -0.007588122883413725,
+  "agreement aligned": 2.0791934174368976e-08,
+  "253 measures aligned both": 2.4734658765623863e-09,
+  "253 measures aligned T1": 5.94009452736799e-10,
+  "253 measures aligned FLAIR": 7.205123220277443e-09,
+  "own parts aligned": 6.389565959663557e-09,
+  "F1 aligned": 0.0,
+  "people shuffled aligned": -0.007047601360117561
+ },
+ "second program": {
+  "different": [
+   "detail: loss, own FLAIR on the other side of 0.01"
+  ],
+  "first and second": {
+   "detail": {
+    "low guess": [
+     0.35885945175054274,
+     0.364369634664649
+    ],
+    "high guess": [
+     0.5990487891236762,
+     0.6036303791764038
+    ],
+    "loss, own FLAIR": [
+     0.009662335987556184,
+     0.01030938869635388
+    ],
+    "agreeing pairs": [
+     136.4,
+     136.8
+    ]
+   },
+   "agnostic": {
+    "low guess": [
+     0.47609270928914255,
+     0.4560033716332772
+    ],
+    "high guess": [
+     0.6899947168559645,
+     0.6752802171197355
+    ],
+    "loss, own FLAIR": [
+     0.005685041782260508,
+     0.009753923036248113
+    ],
+    "agreeing pairs": [
+     236.0,
+     222.0
+    ]
+   }
+  }
+ }
+}

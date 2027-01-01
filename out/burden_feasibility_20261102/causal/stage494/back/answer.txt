@@ -1,0 +1,79 @@
+GATES PASS
+  1, largest distance 0.00000; 2, second program {"F1": 0.0, "match": 3.043966190219294e-10}, same words: True
+
+IN ONE LINE: not explained
+
+1. match of T1 and FLAIR, LD projected before the alignment: MATCH LESS
+   LD projected, before the alignment: general pattern 0.899 [0.880, 0.914] (0.896, 0.894, 0.906), own parts 0.760 [0.736, 0.780] (0.754, 0.755, 0.772); difference -0.138 [-0.164, -0.114] (-0.142, -0.139, -0.134)
+   new network, its code: general pattern 0.923 [0.909, 0.934] (0.923, 0.924, 0.922), own parts 0.832 [0.812, 0.849] (0.827, 0.838, 0.833); difference -0.091 [-0.111, -0.071] (-0.096, -0.087, -0.089)
+   usual network: general pattern 0.902 [0.886, 0.918] (0.910, 0.901, 0.896), own parts 0.812 [0.790, 0.830] (0.808, 0.814, 0.812); difference -0.091 [-0.116, -0.068] (-0.102, -0.087, -0.084)
+
+2. loss of two trips: CAN'T TELL
+   loss: +0.087 [+0.044, +0.130] (+0.092, +0.093, +0.076)
+   own parts: +0.065 [+0.027, +0.104] (+0.069, +0.073, +0.053)
+   general pattern: +0.022 [-0.000, +0.044] (+0.023, +0.020, +0.023)
+   own minus general: +0.043 [-0.002, +0.088] (+0.046, +0.053, +0.030)
+   own parts' share of it: 0.75
+
+3. gain of the new network's code over the usual one: CAN'T TELL
+   loss: +0.073 [+0.013, +0.134] (+0.067, +0.049, +0.103)
+   own parts: +0.066 [+0.015, +0.117] (+0.047, +0.061, +0.089)
+   general pattern: +0.008 [-0.027, +0.042] (+0.020, -0.012, +0.014)
+   own minus general: +0.058 [-0.003, +0.119] (+0.027, +0.073, +0.075)
+   own parts' share of it: 0.90
+
+one trip (no word, no interval)
+   loss: +0.029 [+0.029, +0.029] (+0.042, +0.027, +0.017)
+   own parts: +0.026 [+0.026, +0.026] (+0.033, +0.029, +0.015)
+   general pattern: +0.003 [+0.003, +0.003] (+0.009, -0.002, +0.001)
+   own minus general: +0.023 [+0.023, +0.023] (+0.024, +0.030, +0.014)
+   own parts' share of it: 0.89
+
+answers against the code (no word, no interval)
+   loss: +0.018 [+0.018, +0.018] (+0.024, +0.017, +0.013)
+   own parts: +0.001 [+0.001, +0.001] (+0.011, +0.001, -0.007)
+   general pattern: +0.017 [+0.017, +0.017] (+0.013, +0.017, +0.020)
+   own minus general: -0.015 [-0.015, -0.015] (-0.002, -0.016, -0.027)
+   own parts' share of it: 0.08
+
+F1 of the mixtures: general pattern from + own parts from (copies)
+   x0 + x0: 0.669 (0.668, 0.677, 0.661)
+   x0 + x2: 0.623 (0.617, 0.626, 0.626)
+   x2 + x0: 0.666 (0.663, 0.679, 0.656)
+   x2 + x2: 0.582 (0.576, 0.584, 0.585)
+   n + n: 0.657 (0.662, 0.656, 0.654)
+   n + c: 0.613 (0.635, 0.607, 0.597)
+   c + n: 0.671 (0.661, 0.680, 0.672)
+   c + c: 0.584 (0.594, 0.608, 0.551)
+   x0 + x1: 0.645 (0.643, 0.642, 0.652)
+   x1 + x0: 0.668 (0.667, 0.672, 0.666)
+   x1 + x1: 0.640 (0.626, 0.650, 0.645)
+   n + s: 0.659 (0.653, 0.650, 0.674)
+   s + n: 0.644 (0.651, 0.634, 0.647)
+   s + s: 0.639 (0.637, 0.639, 0.642)
+   x0 + none: 0.062 (0.058, 0.061, 0.069)
+   x0 + others: 0.188 (0.187, 0.168, 0.208)
+   n + none: 0.084 (0.084, 0.087, 0.082)
+   n + others: 0.179 (0.181, 0.180, 0.175)
+
+R2 read, mean of seven: whole, general pattern, own part
+   LD projected, before the alignment: 0.564, 0.675, 0.340
+   after one trip (the draft's): 0.532, 0.651, 0.303
+   after two trips: 0.503, 0.619, 0.274
+   new network, its code: 0.572, 0.687, 0.328
+   new network, its answers: 0.564, 0.685, 0.313
+   usual network: 0.498, 0.615, 0.257
+
+own parts' R2 from T1 alone, FLAIR alone
+   LD projected, before the alignment: 0.303, 0.297
+   new network, its code: 0.308, 0.293
+   usual network: 0.260, 0.248
+
+match by measure (general, own), LD projected
+   grey matter: 0.87, 0.75
+   ventricle: 0.90, 0.91
+   lesion load: 0.95, 0.75
+   hippocampus: 0.92, 0.77
+   entorhinal thickness: 0.88, 0.68
+   thalamus: 0.93, 0.78
+   frontal area: 0.84, 0.68

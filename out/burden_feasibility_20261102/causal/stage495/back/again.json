@@ -1,0 +1,20 @@
+{
+ "largest distances": {
+  "F1": 0.0,
+  "whole": 1.6869707564204361e-07,
+  "own": 1.9202938605911157e-07,
+  "found": 0.0,
+  "raw numbers": 8.609633494684809e-06,
+  "weights": 5.273615984044097e-07
+ },
+ "words, second program": {
+  "stand-in": "GOOD ENOUGH",
+  "1": "CAN'T TELL",
+  "2": "NEEDS THE NETWORK",
+  "3, m": "NO CLEAR DIFFERENCE",
+  "3, k": "NO CLEAR DIFFERENCE",
+  "in one line": "can't tell whether the better graph takes the network"
+ },
+ "same words": true,
+ "ok": true
+}

@@ -1,0 +1,29 @@
+{
+ "people drawn": 177,
+ "of": 287,
+ "5": {
+  "a link of a fifth found": 0.3177142857142857,
+  "false link left": 0.8509214285714285,
+  "beside a shuffled block": 0.9533142857142858,
+  "score": 0.21005357142857145
+ },
+ "10": {
+  "a link of a fifth found": 0.33257142857142863,
+  "false link left": 0.8019000000000001,
+  "beside a shuffled block": 0.947557142857143,
+  "score": 0.23911428571428572
+ },
+ "20": {
+  "a link of a fifth found": 0.31909999999999994,
+  "false link left": 0.7291809523809524,
+  "beside a shuffled block": 0.9332857142857143,
+  "score": 0.2616023809523809
+ },
+ "30": {
+  "a link of a fifth found": 0.3123761904761905,
+  "false link left": 0.6465095238095238,
+  "beside a shuffled block": 0.9172714285714286,
+  "score": 0.29156904761904767
+ },
+ "chosen": 30
+}
